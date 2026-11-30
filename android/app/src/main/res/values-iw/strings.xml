@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">הצטרפו לתומכי Bubble</string>
-    <string name="ads_remove_price">%1$s פעם אחת · בלי פרסומות, טבעת תומכים, 2 ערכות נושא, ‏XP כפול בפס, 15 חברים</string>
-    <string name="ads_remove_once">תשלום חד־פעמי · בלי פרסומות, טבעת תומכים, 2 ערכות נושא, ‏XP כפול בפס, 15 חברים</string>
+    <string name="ads_remove_price">%1$s פעם אחת · בלי פרסומות, אפקטים של ניצחון, שם בזהב, 3 סמלים, טבעת תומכים, 2 ערכות נושא, ‏XP כפול בפס, 15 חברים</string>
+    <string name="ads_remove_once">תשלום חד־פעמי · בלי פרסומות, אפקטים של ניצחון, שם בזהב, 3 סמלים, טבעת תומכים, 2 ערכות נושא, ‏XP כפול בפס, 15 חברים</string>
     <string name="ads_removed_title">אתם תומכי Bubble</string>
     <string name="ads_removed_sub">תודה שאתם תומכים ב-BrawlZone!</string>
     <string name="ads_restore">שחזור רכישה</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">לתומכים</string>
     <string name="theme_obsidian">אובסידיאן</string>
     <string name="theme_holo">הולו</string>
-    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות לתמיד, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
-    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות לתמיד, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, תגובות תומכים, 3 סמלי אפליקציה, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, תגובות תומכים, 3 סמלי אפליקציה, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
     <string name="ads_offer_buy">קבלו</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">דוח המשחק מוכן</string>
+    <string name="look_icon">סמל האפליקציה</string>
+    <string name="look_icon_named">סמל האפליקציה · %1$s</string>
+    <string name="icon_classic">קלאסי</string>
+    <string name="icon_changed">הסמל הוחלף. זה יכול לקחת כמה שניות, ובחלק מהטלפונים צריך להוסיף שוב את הסמל למסך הבית.</string>
+    <string name="fx_title">אפקטים של ניצחון</string>
+    <string name="fx_body">קונפטי בניצחון, כתר לשחקן הכוכב, זיקוקים בעלייה בדרגה</string>
+    <string name="badge_title">הצגת תג התומכים שלי</string>
+    <string name="badge_body">החברים רואים את השם שלך בזהב. תגובות התומכים דורשות שזה יהיה פועל.</string>
 </resources>

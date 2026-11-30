@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Zostań Wspierającym Bubble</string>
-    <string name="ads_remove_price">%1$s jednorazowo · Bez reklam, pierścień Wspierającego, 2 motywy, 2× XP w Passie, 15 znajomych</string>
-    <string name="ads_remove_once">Jedna płatność · Bez reklam, pierścień Wspierającego, 2 motywy, 2× XP w Passie, 15 znajomych</string>
+    <string name="ads_remove_price">%1$s jednorazowo · Bez reklam, efekty zwycięstwa, złota nazwa, 3 ikony, pierścień Wspierającego, 2 motywy, 2× XP w Passie, 15 znajomych</string>
+    <string name="ads_remove_once">Jedna płatność · Bez reklam, efekty zwycięstwa, złota nazwa, 3 ikony, pierścień Wspierającego, 2 motywy, 2× XP w Passie, 15 znajomych</string>
     <string name="ads_removed_title">Wspierasz Bubble</string>
     <string name="ads_removed_sub">Dzięki za wspieranie BrawlZone!</string>
     <string name="ads_restore">Przywróć zakup</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">Dla wspierających</string>
     <string name="theme_obsidian">Obsydian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Zapłać raz %1$s: bez reklam na zawsze, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
-    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam na zawsze, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body">Zapłać raz %1$s: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, reakcje Wspierającego, 3 ikony aplikacji, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, reakcje Wspierającego, 3 ikony aplikacji, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
     <string name="ads_offer_buy">Biorę</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">Raport z meczu gotowy</string>
+    <string name="look_icon">Ikona aplikacji</string>
+    <string name="look_icon_named">Ikona aplikacji · %1$s</string>
+    <string name="icon_classic">Klasyczna</string>
+    <string name="icon_changed">Ikona zmieniona. Może to potrwać kilka sekund, a na niektórych telefonach trzeba ponownie dodać ikonę na ekran główny.</string>
+    <string name="fx_title">Efekty zwycięstwa</string>
+    <string name="fx_body">Konfetti po wygranej, korona dla Gwiazdy meczu, fajerwerki przy awansie rangi</string>
+    <string name="badge_title">Pokazuj moją odznakę Wspierającego</string>
+    <string name="badge_body">Znajomi widzą twoją nazwę na złoto. Reakcje Wspierającego wymagają włączenia.</string>
 </resources>

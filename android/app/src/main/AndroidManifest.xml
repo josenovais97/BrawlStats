@@ -51,14 +51,18 @@
         android:label="${appLabel}"
         android:theme="@style/Theme.BrawlZone">
 
+        <!--
+          The app's screen. Until 1.46 this was ".MainActivity" with the
+          launcher entry on it; 1.47 moved the launcher entry to aliases so a
+          Bubble Supporter can pick the app icon (AppIcons). The class is
+          HomeActivity (MainActivity is a Kotlin typealias for it), and the
+          classic alias keeps the name ".MainActivity", so icons already pinned
+          to home screens keep working after the update.
+        -->
         <activity
-            android:name=".MainActivity"
+            android:name=".HomeActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
             <!--
               Friend invites (1.42): brawlzone.net/bubble/invite opens
               brawlzonebubble://invite/CODE when the app is installed (Invite).
@@ -70,6 +74,54 @@
                 <data android:scheme="brawlzonebubble" android:host="invite" />
             </intent-filter>
         </activity>
+
+        <!-- Launcher entries (1.47): one on at a time, chosen in Bubble look (AppIcons). -->
+        <activity-alias
+            android:name=".MainActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:targetActivity=".HomeActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconSupporter"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_supporter"
+            android:roundIcon="@mipmap/ic_launcher_supporter"
+            android:targetActivity=".HomeActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconObsidian"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_obsidian"
+            android:roundIcon="@mipmap/ic_launcher_obsidian"
+            android:targetActivity=".HomeActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".IconHolo"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_holo"
+            android:roundIcon="@mipmap/ic_launcher_holo"
+            android:targetActivity=".HomeActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <!--
           Ask Bubble by voice (1.42): a see-through screen that opens the

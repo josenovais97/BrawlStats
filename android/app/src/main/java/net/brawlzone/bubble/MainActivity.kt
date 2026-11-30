@@ -24,6 +24,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowInsetsCompat.Type
 
+
+/**
+ * The app's screen is HomeActivity since 1.47 (the launcher entry named
+ * ".MainActivity" is now an alias of it, see AppIcons); the old name stays as
+ * an alias so the rest of the code reads as before.
+ */
+typealias MainActivity = HomeActivity
+
 /**
  * The launcher screen, which exists to do one thing: get the overlay permission
  * and start the bubble.
@@ -37,7 +45,7 @@ import androidx.core.view.WindowInsetsCompat.Type
  * Kotlin, which is how it ended up passing raw pixels to `setPadding`: the
  * margins were a third of their intended size on any modern display.
  */
-class MainActivity : AppCompatActivity() {
+class HomeActivity : AppCompatActivity() {
 
     private companion object {
         const val NOTIFICATIONS = 4210
@@ -168,6 +176,8 @@ class MainActivity : AppCompatActivity() {
         Ads.start(this, findViewById(R.id.ad_slot)) {
             paintAdsOffer()
             if (tab == Tabs.SETTINGS) paintSettingsPages()
+            // 1.47: a purchase (or a refund) unlocks or locks the supporter looks at once.
+            repaintSupporterLook?.invoke()
         }
     }
 
@@ -411,6 +421,10 @@ class MainActivity : AppCompatActivity() {
         restricted.visibility = if (!granted && asked) View.VISIBLE else View.GONE
         paintWidgets()
         paintRingRow()
+        // 1.47: a refunded supporter gets the classic icon back; the badge friends see follows the purchase and the tag.
+        AppIcons.check(this)
+        val app = applicationContext
+        Thread { runCatching { Supporter.sync(app) } }.start()
         Stats.opened(this, Account.tag(this).isNotEmpty())
     }
 
@@ -974,6 +988,16 @@ class MainActivity : AppCompatActivity() {
             name.text = (if (row.data.tag == crown) "\uD83D\uDC51 " else "") +
                 if (row.you) getString(R.string.friends_you, row.data.name) else row.data.name
             if (row.you) name.setTextColor(getColor(R.color.brand))
+            // 1.47: a Bubble Supporter's name in gold and the Supporter ring round the badge.
+            val gold = if (row.you) Supporter.badgeShown(this) else row.data.supporter
+            if (gold) {
+                name.text = Supporter.goldName(name.text, true)
+                view.findViewById<android.widget.FrameLayout>(R.id.friend_badge_frame).addView(
+                    Rings.view(this, Rings.SUPPORTER, 3 * resources.displayMetrics.density).apply { outlineProvider = null },
+                    0,
+                    android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT),
+                )
+            }
             view.findViewById<TextView>(R.id.friend_rank).text = row.data.rank ?: ""
             view.findViewById<TextView>(R.id.friend_elo).text = row.data.elo?.let { fmt.format(it) } ?: "–"
             // 1.42: a game in the last 20 minutes beats the week's record on the right.
@@ -1250,9 +1274,9 @@ class MainActivity : AppCompatActivity() {
                             .hideSoftInputFromWindow(field.windowToken, 0)
                     }
                     setOnLongClickListener {
-                        Account.forgetAccount(this@MainActivity, account.tag)
+                        Account.forgetAccount(this@HomeActivity, account.tag)
                         android.widget.Toast.makeText(
-                            this@MainActivity,
+                            this@HomeActivity,
                             getString(R.string.account_forgotten, account.name.ifBlank { "#${account.tag}" }),
                             android.widget.Toast.LENGTH_SHORT,
                         ).show()
@@ -1474,6 +1498,9 @@ class MainActivity : AppCompatActivity() {
      * preferences, so a bubble already over the game changes as the option is
      * chosen -- the quickest way to judge a size is to see it there.
      */
+    /** The look card's supporter parts (themes, app icons, win effects), set by wireLook (1.47). */
+    private var repaintSupporterLook: (() -> Unit)? = null
+
     private fun wireLook() {
         val sizeRow = findViewById<LinearLayout>(R.id.look_size)
         val idleRow = findViewById<LinearLayout>(R.id.look_idle)
@@ -1638,7 +1665,7 @@ class MainActivity : AppCompatActivity() {
                 val cell = android.widget.FrameLayout(this).apply {
                     addView(swatch, android.widget.FrameLayout.LayoutParams(px(48), px(48)))
                     if (theme.supporter) addView(
-                        TextView(this@MainActivity).apply {
+                        TextView(this@HomeActivity).apply {
                             text = "⭐"
                             textSize = 12f
                         },
@@ -1652,10 +1679,10 @@ class MainActivity : AppCompatActivity() {
                     isFocusable = true
                     setOnClickListener {
                         if (locked) {
-                            Ads.buy(this@MainActivity)
+                            Ads.buy(this@HomeActivity)
                             return@setOnClickListener
                         }
-                        BubbleLook.setTheme(this@MainActivity, theme.id)
+                        BubbleLook.setTheme(this@HomeActivity, theme.id)
                         paintThemes()
                         paintPreview()
                     }
@@ -1664,6 +1691,90 @@ class MainActivity : AppCompatActivity() {
             }
         }
         paintThemes()
+
+        // 1.47: Bubble Supporter app icons, a tile each; a locked one opens the purchase.
+        val iconRow = findViewById<LinearLayout>(R.id.look_icon)
+        val iconLabel = findViewById<TextView>(R.id.look_icon_label)
+        val iconScroll = findViewById<View>(R.id.look_icon_scroll)
+        iconLabel.visibility = if (Ads.SOLD) View.VISIBLE else View.GONE
+        iconScroll.visibility = if (Ads.SOLD) View.VISIBLE else View.GONE
+        fun paintIcons() {
+            iconRow.removeAllViews()
+            if (!Ads.SOLD) return
+            val chosen = AppIcons.current(this)
+            iconLabel.text = getString(R.string.look_icon_named, getString(chosen.label))
+            for (icon in AppIcons.ALL) {
+                val locked = icon.id != "classic" && !Supporter.active(this)
+                val on = icon.id == chosen.id
+                val tile = android.widget.ImageView(this).apply {
+                    setImageResource(icon.icon)
+                    contentDescription = getString(icon.label)
+                    if (locked) alpha = 0.55f
+                    val p = px(4)
+                    setPadding(p, p, p, p)
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        cornerRadius = px(16).toFloat()
+                        setColor(android.graphics.Color.TRANSPARENT)
+                        setStroke(px(3), if (on) getColor(R.color.foreground) else android.graphics.Color.TRANSPARENT)
+                    }
+                }
+                val cell = android.widget.FrameLayout(this).apply {
+                    addView(tile, android.widget.FrameLayout.LayoutParams(px(60), px(60)))
+                    if (icon.id != "classic") addView(
+                        TextView(this@HomeActivity).apply {
+                            text = "⭐"
+                            textSize = 12f
+                        },
+                        android.widget.FrameLayout.LayoutParams(
+                            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                            android.view.Gravity.END or android.view.Gravity.BOTTOM,
+                        ),
+                    )
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener {
+                        if (locked) {
+                            Ads.buy(this@HomeActivity)
+                            return@setOnClickListener
+                        }
+                        if (on) return@setOnClickListener
+                        if (AppIcons.set(this@HomeActivity, icon.id)) {
+                            android.widget.Toast.makeText(this@HomeActivity, R.string.icon_changed, android.widget.Toast.LENGTH_LONG).show()
+                            // The app shortcuts belong to the launcher entry: published again on the new one.
+                            it.postDelayed({ Shortcuts.publish(applicationContext) }, 1500)
+                        }
+                        paintIcons()
+                    }
+                }
+                iconRow.addView(cell, LinearLayout.LayoutParams(px(60), px(60)).apply { marginEnd = px(8) })
+            }
+        }
+        paintIcons()
+
+        // 1.47: win effects, a supporter's; off here. Locked: the switch opens the purchase.
+        val fxRow = findViewById<View>(R.id.look_fx_row)
+        val fxSwitch = findViewById<Switch>(R.id.look_fx)
+        fxRow.visibility = if (Ads.SOLD) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.look_fx_title).text = getString(R.string.fx_title) + "  ⭐"
+        fun paintFx() {
+            fxSwitch.setOnCheckedChangeListener(null)
+            fxSwitch.isChecked = BubbleLook.winFx(this)
+            fxSwitch.setOnCheckedChangeListener { _, on ->
+                if (!Supporter.active(this)) {
+                    fxSwitch.isChecked = false
+                    Ads.buy(this)
+                    return@setOnCheckedChangeListener
+                }
+                BubbleLook.setWinFx(this, on)
+            }
+        }
+        paintFx()
+        repaintSupporterLook = {
+            paintThemes()
+            paintIcons()
+            paintFx()
+        }
 
         tuck.isChecked = BubbleLook.tuck(this)
         tuck.setOnCheckedChangeListener { _, on ->
@@ -1734,7 +1845,7 @@ class MainActivity : AppCompatActivity() {
                 isFocusable = true
                 setOnClickListener {
                     dialog.dismiss()
-                    if (AppLang.set(this@MainActivity, lang.code)) recreate()
+                    if (AppLang.set(this@HomeActivity, lang.code)) recreate()
                 }
             }
             row.addView(TextView(this).apply {

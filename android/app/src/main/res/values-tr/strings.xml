@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Bubble Destekçisi ol</string>
-    <string name="ads_remove_price">%1$s tek sefer · Reklamsız, Destekçi halkası, 2 tema, 2× Pass XP’si, 15 arkadaş</string>
-    <string name="ads_remove_once">Tek ödeme · Reklamsız, Destekçi halkası, 2 tema, 2× Pass XP’si, 15 arkadaş</string>
+    <string name="ads_remove_price">%1$s tek sefer · Reklamsız, galibiyet efektleri, altın isim, 3 simge, Destekçi halkası, 2 tema, 2× Pass XP’si, 15 arkadaş</string>
+    <string name="ads_remove_once">Tek ödeme · Reklamsız, galibiyet efektleri, altın isim, 3 simge, Destekçi halkası, 2 tema, 2× Pass XP’si, 15 arkadaş</string>
     <string name="ads_removed_title">Bubble Destekçisisin</string>
     <string name="ads_removed_sub">BrawlZone’u desteklediğin için teşekkürler!</string>
     <string name="ads_restore">Satın alımı geri yükle</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">Destekçilere</string>
     <string name="theme_obsidian">Obsidyen</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">%1$s bir kez öde: sonsuza dek reklamsız, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
-    <string name="ads_offer_body_noprice">Bir kez öde: sonsuza dek reklamsız, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body">%1$s bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, Destekçi tepkileri, 3 uygulama simgesi, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body_noprice">Bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, Destekçi tepkileri, 3 uygulama simgesi, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
     <string name="ads_offer_buy">Al</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">Maç raporu hazır</string>
+    <string name="look_icon">Uygulama simgesi</string>
+    <string name="look_icon_named">Uygulama simgesi · %1$s</string>
+    <string name="icon_classic">Klasik</string>
+    <string name="icon_changed">Simge değişti. Birkaç saniye sürebilir ve bazı telefonlarda ana ekrandaki simgeyi yeniden eklemen gerekir.</string>
+    <string name="fx_title">Galibiyet efektleri</string>
+    <string name="fx_body">Galibiyette konfeti, Yıldız oyuncuya taç, rütbe atlayınca havai fişek</string>
+    <string name="badge_title">Destekçi rozetimi göster</string>
+    <string name="badge_body">Arkadaşların adını altın renginde görür. Destekçi tepkileri için açık olmalı.</string>
 </resources>

@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">มาเป็นผู้สนับสนุน Bubble</string>
-    <string name="ads_remove_price">%1$s ครั้งเดียว · ไม่มีโฆษณา วงแหวนผู้สนับสนุน 2 ธีม XP พาส 2 เท่า เพื่อน 15 คน</string>
-    <string name="ads_remove_once">จ่ายครั้งเดียว · ไม่มีโฆษณา วงแหวนผู้สนับสนุน 2 ธีม XP พาส 2 เท่า เพื่อน 15 คน</string>
+    <string name="ads_remove_price">%1$s ครั้งเดียว · ไม่มีโฆษณา เอฟเฟกต์ชัยชนะ ชื่อสีทอง 3 ไอคอน วงแหวนผู้สนับสนุน 2 ธีม XP พาส 2 เท่า เพื่อน 15 คน</string>
+    <string name="ads_remove_once">จ่ายครั้งเดียว · ไม่มีโฆษณา เอฟเฟกต์ชัยชนะ ชื่อสีทอง 3 ไอคอน วงแหวนผู้สนับสนุน 2 ธีม XP พาส 2 เท่า เพื่อน 15 คน</string>
     <string name="ads_removed_title">คุณคือผู้สนับสนุน Bubble</string>
     <string name="ads_removed_sub">ขอบคุณที่สนับสนุน BrawlZone!</string>
     <string name="ads_restore">กู้คืนการซื้อ</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">สำหรับผู้สนับสนุน</string>
     <string name="theme_obsidian">ออบซิเดียน</string>
     <string name="theme_holo">โฮโล</string>
-    <string name="ads_offer_body">จ่าย %1$s ครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมวงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
-    <string name="ads_offer_body_noprice">จ่ายครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมวงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
+    <string name="ads_offer_body">จ่าย %1$s ครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมเอฟเฟกต์ชัยชนะ ชื่อสีทองที่เพื่อนเห็น รีแอคชันผู้สนับสนุน ไอคอนแอป 3 แบบ วงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
+    <string name="ads_offer_body_noprice">จ่ายครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมเอฟเฟกต์ชัยชนะ ชื่อสีทองที่เพื่อนเห็น รีแอคชันผู้สนับสนุน ไอคอนแอป 3 แบบ วงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
     <string name="ads_offer_buy">รับเลย</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">รายงานแมตช์พร้อมแล้ว</string>
+    <string name="look_icon">ไอคอนแอป</string>
+    <string name="look_icon_named">ไอคอนแอป · %1$s</string>
+    <string name="icon_classic">คลาสสิก</string>
+    <string name="icon_changed">เปลี่ยนไอคอนแล้ว อาจใช้เวลาสักครู่ และในโทรศัพท์บางรุ่นต้องเพิ่มไอคอนบนหน้าจอหลักใหม่</string>
+    <string name="fx_title">เอฟเฟกต์ชัยชนะ</string>
+    <string name="fx_body">กระดาษสีเมื่อชนะ มงกุฎเมื่อเป็นผู้เล่นดาวเด่น พลุเมื่อเลื่อนแรงก์</string>
+    <string name="badge_title">แสดงตราผู้สนับสนุนของฉัน</string>
+    <string name="badge_body">เพื่อนจะเห็นชื่อของคุณเป็นสีทอง รีแอคชันผู้สนับสนุนต้องเปิดตัวเลือกนี้</string>
 </resources>

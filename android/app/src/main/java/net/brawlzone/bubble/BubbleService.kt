@@ -270,9 +270,13 @@ class BubbleService : Service() {
     private val reviewLoop = object : Runnable {
         override fun run() {
             pollReview()
-            handler.postDelayed(this, Review.POLL_MS)
+            // 1.47: every minute during a session, every two otherwise.
+            handler.postDelayed(this, Review.nextPoll(applicationContext))
         }
     }
+
+    /** 1.47: the "Game report ready" note and a supporter's win effects (BubbleFx). */
+    private val fx by lazy { BubbleFx(this, windows, overlayType()) }
 
     /** Skipped with the screen off or no tag: nobody is about to look. */
     private fun pollReview() {
@@ -304,6 +308,28 @@ class BubbleService : Service() {
         pulseBubble(found.win)
         // Already open (rare: the game just ended with the panel up): show it now.
         if (panel != null && panelLoaded) applyPendingReview()
+        if (panel == null) celebrate(found)
+    }
+
+    /**
+     * 1.47: the report's moment. The game ended a minute or more ago (the
+     * battle log is that slow), so the bubble says the report is ready rather
+     * than pretending the game just ended; a supporter's win effects go off
+     * with it.
+     */
+    private fun celebrate(found: Review.Found) {
+        val params = bubbleParams ?: return
+        val spot = BubbleFx.Spot(params.x, params.y, params.width, screenW, screenH)
+        runCatching { fx.showNote(spot, found.win, str(R.string.report_ready)) }
+        if (!BubbleLook.winFx(this)) return
+        val kinds = buildSet {
+            if (found.win) add(BubbleFx.Kind.WIN)
+            if (found.star) add(BubbleFx.Kind.STAR)
+            if (found.win && found.rankUp) add(BubbleFx.Kind.RANK_UP)
+        }
+        if (kinds.isEmpty()) return
+        runCatching { fx.play(spot, kinds) }
+        buzz(bubble, "success")
     }
 
     private fun resultColor(win: Boolean) = if (win) 0xFF35D07F.toInt() else 0xFFFF5C72.toInt()
@@ -520,6 +546,7 @@ class BubbleService : Service() {
         running = false
         hideQuickMenu()
         hideTiltCard()
+        runCatching { fx.clear() }
         BubbleLook.prefs(this).unregisterOnSharedPreferenceChangeListener(lookListener)
         AppLang.prefs(this).unregisterOnSharedPreferenceChangeListener(langListener)
         slide?.cancel()
@@ -1770,6 +1797,8 @@ class BubbleService : Service() {
      */
     private fun showPanel() {
         val params = bubbleParams ?: return
+        // 1.47: the report note and effects make way for the panel.
+        runCatching { fx.clear() }
         // One more draft with the bubble, for the review prompt (1.40).
         Alerts.countDraft(this)
         // On the edge and solid before anything is placed against it: the panel

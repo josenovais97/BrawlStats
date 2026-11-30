@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Diventa Sostenitore di Bubble</string>
-    <string name="ads_remove_price">%1$s una volta · Niente pubblicità, anello Sostenitore, 2 temi, 2× XP del Pass, 15 amici</string>
-    <string name="ads_remove_once">Un solo pagamento · Niente pubblicità, anello Sostenitore, 2 temi, 2× XP del Pass, 15 amici</string>
+    <string name="ads_remove_price">%1$s una volta · Niente pubblicità, effetti vittoria, nome in oro, 3 icone, anello Sostenitore, 2 temi, 2× XP del Pass, 15 amici</string>
+    <string name="ads_remove_once">Un solo pagamento · Niente pubblicità, effetti vittoria, nome in oro, 3 icone, anello Sostenitore, 2 temi, 2× XP del Pass, 15 amici</string>
     <string name="ads_removed_title">Sei un Sostenitore di Bubble</string>
     <string name="ads_removed_sub">Grazie per il tuo supporto a BrawlZone!</string>
     <string name="ads_restore">Ripristina acquisto</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">Sostenitori</string>
     <string name="theme_obsidian">Ossidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una volta: niente pubblicità per sempre, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
-    <string name="ads_offer_body_noprice">Paga una volta: niente pubblicità per sempre, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
+    <string name="ads_offer_body">Paga %1$s una volta: niente pubblicità per sempre, effetti vittoria, un nome in oro che vedono i tuoi amici, reazioni Sostenitore, 3 icone dell’app, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
+    <string name="ads_offer_body_noprice">Paga una volta: niente pubblicità per sempre, effetti vittoria, un nome in oro che vedono i tuoi amici, reazioni Sostenitore, 3 icone dell’app, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
     <string name="ads_offer_buy">Lo voglio</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">Report della partita pronto</string>
+    <string name="look_icon">Icona dell’app</string>
+    <string name="look_icon_named">Icona dell’app · %1$s</string>
+    <string name="icon_classic">Classica</string>
+    <string name="icon_changed">Icona cambiata. Può volerci qualche secondo, e su alcuni telefoni l’icona va aggiunta di nuovo alla schermata Home.</string>
+    <string name="fx_title">Effetti vittoria</string>
+    <string name="fx_body">Coriandoli quando vinci, una corona per il Giocatore stella, fuochi d’artificio quando sali di rango</string>
+    <string name="badge_title">Mostra il mio badge Sostenitore</string>
+    <string name="badge_body">Gli amici vedono il tuo nome in oro. Le reazioni Sostenitore richiedono che sia attivo.</string>
 </resources>

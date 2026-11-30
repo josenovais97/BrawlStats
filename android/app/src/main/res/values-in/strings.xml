@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Jadi Pendukung Bubble</string>
-    <string name="ads_remove_price">%1$s sekali · Tanpa iklan, cincin Pendukung, 2 tema, XP Pass 2×, 15 teman</string>
-    <string name="ads_remove_once">Sekali bayar · Tanpa iklan, cincin Pendukung, 2 tema, XP Pass 2×, 15 teman</string>
+    <string name="ads_remove_price">%1$s sekali · Tanpa iklan, efek kemenangan, nama emas, 3 ikon, cincin Pendukung, 2 tema, XP Pass 2×, 15 teman</string>
+    <string name="ads_remove_once">Sekali bayar · Tanpa iklan, efek kemenangan, nama emas, 3 ikon, cincin Pendukung, 2 tema, XP Pass 2×, 15 teman</string>
     <string name="ads_removed_title">Kamu Pendukung Bubble</string>
     <string name="ads_removed_sub">Terima kasih sudah mendukung BrawlZone!</string>
     <string name="ads_restore">Pulihkan pembelian</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">Pendukung</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Bayar %1$s sekali: tanpa iklan selamanya, cincin Pendukung, 2 tema eksklusif, XP Bubble Pass 2×, dan tempat untuk 15 teman. Bukan langganan.</string>
-    <string name="ads_offer_body_noprice">Bayar sekali: tanpa iklan selamanya, cincin Pendukung, 2 tema eksklusif, XP Bubble Pass 2×, dan tempat untuk 15 teman. Bukan langganan.</string>
+    <string name="ads_offer_body">Bayar %1$s sekali: tanpa iklan selamanya, efek kemenangan, nama emas yang dilihat temanmu, reaksi Pendukung, 3 ikon aplikasi, cincin Pendukung, 2 tema eksklusif, XP Bubble Pass 2×, dan tempat untuk 15 teman. Bukan langganan.</string>
+    <string name="ads_offer_body_noprice">Bayar sekali: tanpa iklan selamanya, efek kemenangan, nama emas yang dilihat temanmu, reaksi Pendukung, 3 ikon aplikasi, cincin Pendukung, 2 tema eksklusif, XP Bubble Pass 2×, dan tempat untuk 15 teman. Bukan langganan.</string>
     <string name="ads_offer_buy">Dapatkan</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">Laporan pertandingan siap</string>
+    <string name="look_icon">Ikon aplikasi</string>
+    <string name="look_icon_named">Ikon aplikasi · %1$s</string>
+    <string name="icon_classic">Klasik</string>
+    <string name="icon_changed">Ikon diganti. Bisa butuh beberapa detik, dan di beberapa HP ikon di layar utama harus ditambahkan lagi.</string>
+    <string name="fx_title">Efek kemenangan</string>
+    <string name="fx_body">Konfeti saat menang, mahkota untuk Pemain bintang, kembang api saat naik rank</string>
+    <string name="badge_title">Tampilkan lencana Pendukungku</string>
+    <string name="badge_body">Teman melihat namamu berwarna emas. Reaksi Pendukung butuh ini aktif.</string>
 </resources>

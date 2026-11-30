@@ -18,12 +18,20 @@
         android:textSize="14sp"
         android:textStyle="bold" />
 
-    <ImageView
-        android:id="@+id/friend_badge"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:contentDescription="@null"
-        android:scaleType="fitCenter" />
+    <!-- 1.47: a Bubble Supporter's rank badge wears the gold Supporter ring (added in code). -->
+    <FrameLayout
+        android:id="@+id/friend_badge_frame"
+        android:layout_width="44dp"
+        android:layout_height="44dp">
+
+        <ImageView
+            android:id="@+id/friend_badge"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"

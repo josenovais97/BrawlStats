@@ -28,6 +28,8 @@ object BubbleLook {
     const val KEY_TUCK = "tuck"
     /** The break card after a losing streak (1.42: "never show it again"); on by default. */
     const val KEY_TILT = "tilt"
+    /** Bubble Supporter's win effects (1.47, BubbleFx): on unless turned off. */
+    const val KEY_FX = "win_fx"
     /** The bubble's colours (1.42), which the panel's accent follows. */
     const val KEY_THEME = "theme"
     /** A brawler portrait as the bubble's face (1.42, Face): its URL, or unset for the player's icon. */
@@ -129,6 +131,15 @@ object BubbleLook {
 
     fun setTilt(context: Context, on: Boolean) {
         prefs(context).edit().putBoolean(KEY_TILT, on).apply()
+    }
+
+    /** Win effects (1.47): a supporter's, with the switch on. */
+    fun winFx(context: Context): Boolean = Supporter.active(context) && prefs(context).getBoolean(KEY_FX, true)
+
+    fun winFxSwitch(context: Context): Boolean = prefs(context).getBoolean(KEY_FX, true)
+
+    fun setWinFx(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean(KEY_FX, on).apply()
     }
 
     /** The ring the bubble wears (1.43): only one the player owns. */

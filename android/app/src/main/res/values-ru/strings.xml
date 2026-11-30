@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Стань спонсором Bubble</string>
-    <string name="ads_remove_price">%1$s один раз · Без рекламы, кольцо спонсора, 2 темы, 2× опыт пропуска, 15 друзей</string>
-    <string name="ads_remove_once">Один платёж · Без рекламы, кольцо спонсора, 2 темы, 2× опыт пропуска, 15 друзей</string>
+    <string name="ads_remove_price">%1$s один раз · Без рекламы, эффекты победы, золотое имя, 3 иконки, кольцо спонсора, 2 темы, 2× опыт пропуска, 15 друзей</string>
+    <string name="ads_remove_once">Один платёж · Без рекламы, эффекты победы, золотое имя, 3 иконки, кольцо спонсора, 2 темы, 2× опыт пропуска, 15 друзей</string>
     <string name="ads_removed_title">Ты спонсор Bubble</string>
     <string name="ads_removed_sub">Спасибо, что поддерживаешь BrawlZone!</string>
     <string name="ads_restore">Восстановить покупку</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">Для спонсоров</string>
     <string name="theme_obsidian">Обсидиан</string>
     <string name="theme_holo">Голо</string>
-    <string name="ads_offer_body">Заплати %1$s один раз: никакой рекламы навсегда, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
-    <string name="ads_offer_body_noprice">Заплати один раз: никакой рекламы навсегда, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body">Заплати %1$s один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, реакции спонсора, 3 иконки приложения, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body_noprice">Заплати один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, реакции спонсора, 3 иконки приложения, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
     <string name="ads_offer_buy">Хочу</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">Отчёт о матче готов</string>
+    <string name="look_icon">Иконка приложения</string>
+    <string name="look_icon_named">Иконка приложения · %1$s</string>
+    <string name="icon_classic">Классическая</string>
+    <string name="icon_changed">Иконка изменена. Это может занять несколько секунд, а на некоторых телефонах иконку на главном экране придётся добавить заново.</string>
+    <string name="fx_title">Эффекты победы</string>
+    <string name="fx_body">Конфетти за победу, корона за звёздного игрока, фейерверк при повышении ранга</string>
+    <string name="badge_title">Показывать мой значок спонсора</string>
+    <string name="badge_body">Друзья видят твоё имя золотым. Для реакций спонсора это должно быть включено.</string>
 </resources>

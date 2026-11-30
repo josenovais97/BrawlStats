@@ -37,9 +37,15 @@ object Feed {
     /** The six reactions, in the order the bar shows them; keys as the site stores them. */
     val REACTIONS = listOf("fire" to "🔥", "lol" to "😂", "crown" to "👑", "wow" to "😱", "dead" to "💀", "clap" to "👏")
 
+    /** 1.47: three more only Bubble Supporters can send (the site checks); everyone sees them. */
+    val SUPPORTER_REACTIONS = listOf("gem" to "💎", "goat" to "🐐", "rocket" to "🚀")
+
+    fun glyph(r: String): String = (REACTIONS + SUPPORTER_REACTIONS).firstOrNull { it.first == r }?.second ?: ""
+
     data class Post(val id: String, val at: Long, val kind: String, val tag: String, val name: String, val icon: String?, val args: JSONObject)
 
-    data class Reaction(val tag: String, val name: String, val r: String)
+    /** `s` (1.47): the player shows a Bubble Supporter badge, so the name is drawn in gold. */
+    data class Reaction(val tag: String, val name: String, val r: String, val s: Boolean = false)
 
     private data class Member(val tag: String, val data: Me.Data, val you: Boolean)
 
@@ -375,7 +381,7 @@ object Feed {
         val a = o.optJSONArray(id) ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val r = a.optJSONObject(i) ?: return@mapNotNull null
-            Reaction(r.optString("tag"), r.optString("name"), r.optString("r"))
+            Reaction(r.optString("tag"), r.optString("name"), r.optString("r"), r.optBoolean("s"))
         }
     }
 
@@ -417,9 +423,11 @@ object Feed {
         if (tag.isEmpty()) return false
         val name = Me.last(context)?.name ?: ""
         val current = reactions(context, id).filter { it.tag != tag }.toMutableList()
-        if (r != null) current += Reaction(tag, name, r)
+        if (r != null) current += Reaction(tag, name, r, Supporter.badgeShown(context))
         val local = JSONArray()
-        for (x in current) local.put(JSONObject().put("tag", x.tag).put("name", x.name).put("r", x.r))
+        for (x in current) {
+            local.put(JSONObject().put("tag", x.tag).put("name", x.name).put("r", x.r).apply { if (x.s) put("s", true) })
+        }
         storeReactions(context, id, local)
         return true
     }
@@ -459,7 +467,7 @@ object Feed {
         if (!post) return
         val local = AppLang.wrap(context)
         val first = rows.first()
-        val emoji = REACTIONS.firstOrNull { it.first == first.optString("r") }?.second ?: ""
+        val emoji = glyph(first.optString("r"))
         val known = posts(context).firstOrNull { it.id == first.optString("post") }
         val title = if (rows.size == 1) {
             local.getString(R.string.feed_react_title, first.optString("name"), emoji)
@@ -470,7 +478,7 @@ object Feed {
             known?.let { text(context, it).first } ?: local.getString(R.string.feed_title)
         } else {
             rows.take(4).joinToString(" · ") { r ->
-                r.optString("name") + " " + (REACTIONS.firstOrNull { it.first == r.optString("r") }?.second ?: "")
+                r.optString("name") + " " + glyph(r.optString("r"))
             }
         }
         Notify.postReaction(context, title, text)

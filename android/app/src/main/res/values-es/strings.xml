@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Hazte Colaborador de Bubble</string>
-    <string name="ads_remove_price">%1$s una vez · Sin anuncios, anillo de Colaborador, 2 temas, 2× XP del Pass, 15 amigos</string>
-    <string name="ads_remove_once">Un solo pago · Sin anuncios, anillo de Colaborador, 2 temas, 2× XP del Pass, 15 amigos</string>
+    <string name="ads_remove_price">%1$s una vez · Sin anuncios, efectos de victoria, nombre dorado, 3 iconos, anillo de Colaborador, 2 temas, 2× XP del Pass, 15 amigos</string>
+    <string name="ads_remove_once">Un solo pago · Sin anuncios, efectos de victoria, nombre dorado, 3 iconos, anillo de Colaborador, 2 temas, 2× XP del Pass, 15 amigos</string>
     <string name="ads_removed_title">Eres Colaborador de Bubble</string>
     <string name="ads_removed_sub">¡Gracias por apoyar BrawlZone!</string>
     <string name="ads_restore">Restaurar compra</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">Colaboradores</string>
     <string name="theme_obsidian">Obsidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios para siempre, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
-    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios para siempre, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, reacciones de Colaborador, 3 iconos de la app, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, reacciones de Colaborador, 3 iconos de la app, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
     <string name="ads_offer_buy">Lo quiero</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">Informe de la partida listo</string>
+    <string name="look_icon">Icono de la app</string>
+    <string name="look_icon_named">Icono de la app · %1$s</string>
+    <string name="icon_classic">Clásico</string>
+    <string name="icon_changed">Icono cambiado. Puede tardar unos segundos y, en algunos teléfonos, hay que volver a añadir el icono a la pantalla de inicio.</string>
+    <string name="fx_title">Efectos de victoria</string>
+    <string name="fx_body">Confeti al ganar, una corona al Jugador estelar, fuegos artificiales al subir de rango</string>
+    <string name="badge_title">Mostrar mi insignia de Colaborador</string>
+    <string name="badge_body">Tus amigos ven tu nombre en dorado. Las reacciones de Colaborador lo necesitan activado.</string>
 </resources>

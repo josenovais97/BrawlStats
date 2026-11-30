@@ -47,6 +47,8 @@ object Me {
         /** 1.45: brawler faces by id and mode art by key, for the games listed. */
         val icons: Map<Int, String> = emptyMap(),
         val modeIcons: Map<String, String> = emptyMap(),
+        /** 1.47: the player shows a Bubble Supporter badge (friends' apps draw a gold name). */
+        val supporter: Boolean = false,
     )
 
     private const val KEY = "me"
@@ -121,6 +123,7 @@ object Me {
             modeIcons = j.optJSONObject("modeIcons")?.let { o ->
                 o.keys().asSequence().associateWith { o.optString(it) }.filterValues { it.startsWith("https://") }
             }.orEmpty(),
+            supporter = j.optBoolean("supporter"),
         )
     }
 }

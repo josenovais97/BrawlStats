@@ -14,6 +14,9 @@ object Ads {
     @Suppress("UNUSED_PARAMETER")
     fun removed(context: Context): Boolean = true
 
+    /** Nothing bought here, so no Supporter badge to put up (1.47). */
+    fun token(context: Context): String? = null
+
     fun price(): String? = null
 
     @Suppress("UNUSED_PARAMETER")

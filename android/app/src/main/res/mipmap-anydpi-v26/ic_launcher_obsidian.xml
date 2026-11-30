@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bubble Supporter app icon (1.47). Bitmap layers, like ic_launcher.xml: an app icon must have real dimensions. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_obsidian_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_obsidian_foreground" />
+</adaptive-icon>

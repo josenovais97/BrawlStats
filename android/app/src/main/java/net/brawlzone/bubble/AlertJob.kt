@@ -133,6 +133,8 @@ class AlertJob : JobService() {
             Feed.pollAbout(context, post)
             // 1.43: Bubble Pass quests, rings and the new week.
             runCatching { Pass.update(context, post) }
+            // 1.47: the Supporter badge friends see, if the purchase, the switch or the tag changed.
+            runCatching { Supporter.sync(context) }
             if (me != null) Versus.fetch(context)
             Widgets.prefetch(context, alerts, me)
             Widgets.updateAll(context)

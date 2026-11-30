@@ -97,7 +97,12 @@ internal fun MainActivity.paintSquadTable() {
                         val icon = Ui.image(this@paintSquadTable, 34, 10)
                         addView(icon)
                         Ui.load(this@paintSquadTable, icon, r.data.iconUrl)
-                        addView(Ui.text(this@paintSquadTable, if (r.you) getString(R.string.you) else r.data.name, 15f, if (r.you) Ui.GOLD else 0xFFEEF1FA.toInt(), bold = true, lines = 1).grow())
+                        addView(
+                            Ui.text(this@paintSquadTable, if (r.you) getString(R.string.you) else r.data.name, 15f, if (r.you) Ui.GOLD else 0xFFEEF1FA.toInt(), bold = true, lines = 1).apply {
+                                // 1.47: a Bubble Supporter friend's name in gold.
+                                if (!r.you && r.data.supporter) setTextColor(Supporter.GOLD)
+                            }.grow(),
+                        )
                         fun cell(value: String, on: Boolean, color: Int = 0xFFEEF1FA.toInt()) = addView(
                             Ui.text(this@paintSquadTable, value, 15f, color, bold = on, lines = 1).apply {
                                 gravity = Gravity.END

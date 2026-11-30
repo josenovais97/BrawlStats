@@ -23,6 +23,20 @@ object Review {
 
     const val POLL_MS = 2 * 60 * 1000L
 
+    /**
+     * 1.47: every minute while the player is in a session (a Ranked game in
+     * the last 20 minutes), so the next game's report arrives sooner. The
+     * battle log's own delay stays; this halves the wait on top of it.
+     */
+    const val POLL_FAST_MS = 60 * 1000L
+    private const val SESSION_MS = 20 * 60 * 1000L
+    private const val KEY_PLAYED = "last_played"
+
+    fun nextPoll(context: Context): Long {
+        val played = prefs(context).getLong(KEY_PLAYED, 0L)
+        return if (System.currentTimeMillis() - played < SESSION_MS) POLL_FAST_MS else POLL_MS
+    }
+
     private const val PREFS = "brawlzone-review"
     private const val KEY_TAG = "tag"
     private const val KEY_SINCE = "since"
@@ -33,7 +47,8 @@ object Review {
     /** 1.43: the newest reviewed game, for the Home tab's "Last game" card. */
     private const val KEY_LAST_GAME = "last_game"
 
-    data class Found(val json: JSONObject, val win: Boolean)
+    /** 1.47: `star` (the player was Star Player) and `rankUp` set off a supporter's win effects. */
+    data class Found(val json: JSONObject, val win: Boolean, val star: Boolean = false, val rankUp: Boolean = false)
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -84,6 +99,9 @@ object Review {
             }
         }.orEmpty()
         if (games.isNotEmpty()) {
+            games.mapNotNull { Tally.time(it.time) }.maxOrNull()?.let { newest ->
+                if (newest > p.getLong(KEY_PLAYED, 0L)) p.edit().putLong(KEY_PLAYED, newest).apply()
+            }
             val firstLook = !Tally.known(context, tag)
             val fresh = Tally.merge(context, tag, games)
             // 1.44: the elo from the poll before these games, for the session recap, and its alarm.
@@ -146,7 +164,8 @@ object Review {
         val elo = base.optInt("elo")
         val j = fetch(context, tag, since, if (elo > 0) (if (won) elo - 38 else elo + 38) else 0) ?: return null
         val game = j.optJSONObject("game") ?: return null
-        return decorate(context, tag, game, 1)
+        // 1.47: the test button shows the note and every win effect at once, whatever the game was.
+        return decorate(context, tag, game, 1).copy(win = true, star = true, rankUp = true)
     }
 
     /** What the panel cannot know: how many games, today's record, the goal. */
@@ -169,7 +188,11 @@ object Review {
             )
         }
         prefs(context).edit().putString(KEY_LAST_GAME, game.toString()).apply()
-        return Found(game, game.optString("result") == "victory")
+        val mine = game.optJSONArray("mine")
+        val star = mine != null && (0 until mine.length()).any { i ->
+            mine.optJSONObject(i)?.let { it.optBoolean("you") && it.optBoolean("star") } == true
+        }
+        return Found(game, game.optString("result") == "victory", star, game.optBoolean("rankUp"))
     }
 
     /** The newest game the bubble reviewed for this tag (1.43), or null. */

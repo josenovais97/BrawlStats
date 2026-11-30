@@ -127,6 +127,10 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
     val rows = mutableListOf<View>()
     if (Ads.removed(this@adsCard)) {
         rows += plainRow("✨", getString(R.string.ads_removed_title), getString(R.string.ads_removed_sub), null)
+        // 1.47: whether friends see the badge (a gold name) and can get supporter reactions.
+        rows += switchRow("🏅", getString(R.string.badge_title), getString(R.string.badge_body), Supporter.showBadge(this@adsCard)) { on ->
+            Supporter.setShowBadge(this@adsCard, on)
+        }
     } else {
         val price = Ads.price()
         rows += plainRow(
@@ -146,6 +150,18 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
         })
         addView(row)
     }
+}
+
+/** A plain row with a switch at its end (1.47). */
+private fun MainActivity.switchRow(icon: String, title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit): View {
+    val row = plainRow(icon, title, sub, null) as android.view.ViewGroup
+    row.addView(
+        android.widget.Switch(this).apply {
+            isChecked = checked
+            setOnCheckedChangeListener { _, on -> onChange(on) }
+        },
+    )
+    return row
 }
 
 /** A row like the menu's own, for things that are not a group. */

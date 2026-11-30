@@ -111,20 +111,34 @@ object FeedView {
         fun px(dp: Int) = (dp * density).toInt()
         val all = Feed.reactions(app, post.id)
         val mine = Feed.mine(app, post.id)
-        val bar = view.findViewById<LinearLayout>(R.id.post_bar)
-        bar.removeAllViews()
-        for ((key, glyph) in Feed.REACTIONS) {
+        val supporter = Supporter.active(app)
+
+        fun chip(key: String, glyph: String, gold: Boolean, locked: Boolean): TextView {
             val count = all.count { it.r == key }
             val chip = TextView(activity).apply {
                 text = if (count > 0) "$glyph $count" else glyph
                 textSize = 15f
                 gravity = Gravity.CENTER
                 setTextColor(activity.getColor(R.color.foreground))
-                setBackgroundResource(if (mine == key) R.drawable.chip_active else R.drawable.chip)
+                if (gold && mine != key) {
+                    // 1.47: the supporter reactions sit on a gold rim.
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        cornerRadius = px(12).toFloat()
+                        setColor(0x22FFC53D)
+                        setStroke(px(1), 0xAAFFC53D.toInt())
+                    }
+                } else {
+                    setBackgroundResource(if (mine == key) R.drawable.chip_active else R.drawable.chip)
+                }
                 setPadding(px(9), px(5), px(9), px(8))
-                alpha = if (mine != null && mine != key && count == 0) 0.6f else 1f
+                alpha = if (locked && count == 0) 0.5f else if (mine != null && mine != key && count == 0) 0.6f else 1f
             }
             chip.setOnClickListener {
+                // Not a supporter: a gold reaction opens the purchase instead.
+                if (locked) {
+                    Ads.buy(activity)
+                    return@setOnClickListener
+                }
                 val next = if (mine == key) null else key
                 if (!Feed.reactLocal(app, post.id, next)) return@setOnClickListener
                 chip.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
@@ -141,15 +155,43 @@ object FeedView {
                     }
                 }.start()
             }
-            bar.addView(chip, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = px(5) })
+            return chip
         }
+
+        val bar = view.findViewById<LinearLayout>(R.id.post_bar)
+        bar.removeAllViews()
+        for ((key, glyph) in Feed.REACTIONS) {
+            bar.addView(chip(key, glyph, gold = false, locked = false), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = px(5) })
+        }
+        /*
+         * 1.47: the supporter row. A supporter always has it; anyone else sees
+         * it once a supporter has used one here (a tap then offers the purchase),
+         * so the free feed stays one row. Needs the badge on: the site only
+         * takes a gold reaction from a player whose badge it has.
+         */
+        val gold = view.findViewById<LinearLayout>(R.id.post_bar_gold)
+        gold.removeAllViews()
+        val canSend = supporter && Supporter.badgeShown(app)
+        val used = all.any { r -> Feed.SUPPORTER_REACTIONS.any { it.first == r.r } }
+        gold.visibility = if (canSend || (Ads.SOLD && used)) View.VISIBLE else View.GONE
+        if (gold.visibility == View.VISIBLE) {
+            for ((key, glyph) in Feed.SUPPORTER_REACTIONS) {
+                gold.addView(chip(key, glyph, gold = true, locked = !canSend), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = px(5) })
+            }
+            // Three chips at the width of the six above, starting under the first.
+            gold.addView(View(activity), LinearLayout.LayoutParams(0, 1, 3f))
+        }
+
         val who = view.findViewById<TextView>(R.id.post_who)
-        val names = all.map { if (it.tag == Account.tag(app)) activity.getString(R.string.duel_you) else it.name }.filter { it.isNotEmpty() }
+        val names = all.filter { it.name.isNotEmpty() || it.tag == Account.tag(app) }.map {
+            val shown = if (it.tag == Account.tag(app)) activity.getString(R.string.duel_you) else it.name
+            Supporter.goldName(shown, it.s)
+        }
         who.visibility = if (names.isEmpty()) View.GONE else View.VISIBLE
         who.text = when {
             names.isEmpty() -> ""
-            names.size <= 2 -> activity.getString(R.string.feed_reacted, names.joinToString(", "))
-            else -> activity.getString(R.string.feed_reacted_more, names.take(2).joinToString(", "), names.size - 2)
+            names.size <= 2 -> Supporter.format(activity.getString(R.string.feed_reacted), Supporter.join(names))
+            else -> Supporter.format(activity.getString(R.string.feed_reacted_more), Supporter.join(names.take(2)), names.size - 2)
         }
     }
 

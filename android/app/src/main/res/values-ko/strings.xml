@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Bubble 서포터 되기</string>
-    <string name="ads_remove_price">%1$s 한 번 · 광고 없음, 서포터 링, 테마 2종, 패스 XP 2배, 친구 15명</string>
-    <string name="ads_remove_once">한 번 결제 · 광고 없음, 서포터 링, 테마 2종, 패스 XP 2배, 친구 15명</string>
+    <string name="ads_remove_price">%1$s 한 번 · 광고 없음, 승리 효과, 금색 이름, 아이콘 3종, 서포터 링, 테마 2종, 패스 XP 2배, 친구 15명</string>
+    <string name="ads_remove_once">한 번 결제 · 광고 없음, 승리 효과, 금색 이름, 아이콘 3종, 서포터 링, 테마 2종, 패스 XP 2배, 친구 15명</string>
     <string name="ads_removed_title">Bubble 서포터예요</string>
     <string name="ads_removed_sub">BrawlZone을 응원해 줘서 고마워요!</string>
     <string name="ads_restore">구매 복원</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">서포터 전용</string>
     <string name="theme_obsidian">흑요석</string>
     <string name="theme_holo">홀로</string>
-    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고가 영원히 사라지고, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
-    <string name="ads_offer_body_noprice">한 번만 결제하면 광고가 영원히 사라지고, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 서포터 리액션, 앱 아이콘 3종, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body_noprice">한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 서포터 리액션, 앱 아이콘 3종, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
     <string name="ads_offer_buy">받기</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">경기 리포트 준비 완료</string>
+    <string name="look_icon">앱 아이콘</string>
+    <string name="look_icon_named">앱 아이콘 · %1$s</string>
+    <string name="icon_classic">클래식</string>
+    <string name="icon_changed">아이콘을 바꿨어요. 몇 초 걸릴 수 있고, 일부 폰에서는 홈 화면에 아이콘을 다시 추가해야 해요.</string>
+    <string name="fx_title">승리 효과</string>
+    <string name="fx_body">이기면 꽃가루, 스타 플레이어는 왕관, 랭크 업은 불꽃놀이</string>
+    <string name="badge_title">서포터 배지 표시</string>
+    <string name="badge_body">친구들에게 내 이름이 금색으로 보여요. 서포터 리액션을 쓰려면 켜 두어야 해요.</string>
 </resources>

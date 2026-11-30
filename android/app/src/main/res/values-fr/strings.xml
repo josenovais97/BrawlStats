@@ -591,8 +591,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Deviens Soutien de Bubble</string>
-    <string name="ads_remove_price">%1$s une fois · Sans pubs, anneau Soutien, 2 thèmes, 2× XP du Pass, 15 amis</string>
-    <string name="ads_remove_once">Un seul paiement · Sans pubs, anneau Soutien, 2 thèmes, 2× XP du Pass, 15 amis</string>
+    <string name="ads_remove_price">%1$s une fois · Sans pubs, effets de victoire, nom en or, 3 icônes, anneau Soutien, 2 thèmes, 2× XP du Pass, 15 amis</string>
+    <string name="ads_remove_once">Un seul paiement · Sans pubs, effets de victoire, nom en or, 3 icônes, anneau Soutien, 2 thèmes, 2× XP du Pass, 15 amis</string>
     <string name="ads_removed_title">Tu es Soutien de Bubble</string>
     <string name="ads_removed_sub">Merci de soutenir BrawlZone !</string>
     <string name="ads_restore">Restaurer l’achat</string>
@@ -606,7 +606,17 @@
     <string name="ring_supporters_only">Soutiens</string>
     <string name="theme_obsidian">Obsidienne</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paie %1$s une fois : plus jamais de pubs, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
-    <string name="ads_offer_body_noprice">Paie une fois : plus jamais de pubs, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
+    <string name="ads_offer_body">Paie %1$s une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, les réactions Soutien, 3 icônes d’app, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
+    <string name="ads_offer_body_noprice">Paie une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, les réactions Soutien, 3 icônes d’app, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
     <string name="ads_offer_buy">Je le veux</string>
+    <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
+    <string name="report_ready">Rapport de partie prêt</string>
+    <string name="look_icon">Icône de l’app</string>
+    <string name="look_icon_named">Icône de l’app · %1$s</string>
+    <string name="icon_classic">Classique</string>
+    <string name="icon_changed">Icône changée. Ça peut prendre quelques secondes, et sur certains téléphones il faut remettre l’icône sur l’écran d’accueil.</string>
+    <string name="fx_title">Effets de victoire</string>
+    <string name="fx_body">Des confettis à chaque victoire, une couronne pour le Joueur star, un feu d’artifice quand tu montes de rang</string>
+    <string name="badge_title">Afficher mon badge Soutien</string>
+    <string name="badge_body">Tes amis voient ton nom en or. Les réactions Soutien en ont besoin.</string>
 </resources>

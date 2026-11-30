@@ -79,6 +79,15 @@ object Ads {
     /** Bought, as far as this phone knows. */
     fun removed(context: Context): Boolean = prefs(context).getBoolean(KEY_REMOVED, false)
 
+    /**
+     * The purchase's Play token (1.47), kept after a refund so the Supporter
+     * badge it put up can be taken down (Supporter.sync). The test build's
+     * pretend purchase has a stand-in.
+     */
+    fun token(context: Context): String? = prefs(context).getString(KEY_TOKEN, null)
+
+    private const val KEY_TOKEN = "token"
+
     /** How many different days a banner has been on screen (Home offers the removal from 3). */
     fun adDays(context: Context): Int = prefs(context).getInt(KEY_AD_DAYS, 0)
 
@@ -314,6 +323,7 @@ object Ads {
         when (purchase.purchaseState) {
             Purchase.PurchaseState.PURCHASED -> {
                 val fresh = !removed(app)
+                if (token(app) != purchase.purchaseToken) prefs(app).edit().putString(KEY_TOKEN, purchase.purchaseToken).apply()
                 setRemoved(app, true)
                 // The ring is part of what was bought: worn straight away unless another is on.
                 if (fresh && BubbleLook.ring(app) == null) BubbleLook.setRing(app, Rings.SUPPORTER.id)
@@ -333,6 +343,9 @@ object Ads {
         if (removed(app) == value) return
         prefs(app).edit().putBoolean(KEY_REMOVED, value).apply()
         if (value) hideBanner()
+        // 1.47: the badge friends see goes up or down with the purchase; a refund puts the classic icon back.
+        Thread { runCatching { Supporter.sync(app) } }.start()
+        if (!value) runCatching { AppIcons.check(app) }
         changed?.invoke()
     }
 
@@ -346,6 +359,7 @@ object Ads {
          */
         if (BuildConfig.BUILD_TYPE == "qa") {
             val app = activity.applicationContext
+            prefs(app).edit().putString(KEY_TOKEN, "qa-test-" + Account.tag(app).ifEmpty { "none" }).apply()
             setRemoved(app, true)
             if (BubbleLook.ring(app) == null) BubbleLook.setRing(app, Rings.SUPPORTER.id)
             Toast.makeText(activity, "Test build: pretend purchase. Restore purchase undoes it.", Toast.LENGTH_LONG).show()
