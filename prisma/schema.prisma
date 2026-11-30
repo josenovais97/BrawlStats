@@ -914,3 +914,18 @@ model BubbleReaction {
   @@index([createdAt])
   @@map("bubble_reactions")
 }
+
+/// Bubble Supporter (app 1.47): players who bought it in the Play app and
+/// let their friends see it (the app's "Show my Supporter badge" switch).
+/// Friends' apps read the flag through /api/bubble/me and the reactions, to
+/// draw the gold name and allow the three supporter reactions. The token is a
+/// SHA-256 of the Play purchase token, so only a phone holding the purchase
+/// can take the flag down again; the token itself is never stored.
+model BubbleSupporter {
+  tag       String   @id
+  tokenHash String   @map("token_hash")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("bubble_supporters")
+}

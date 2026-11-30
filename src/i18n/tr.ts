@@ -5630,6 +5630,9 @@ export const TR: Record<string, string> = {
     "; yani açmak burada anonim bir sayfa görüntüleme sayılır, başka bir şey değil. Tüm trafik şifrelidir (HTTPS). Banner için Google AdMob dışında (bkz. Reklamlar) uygulamada hiçbir reklam veya istatistik SDK'sı yoktur ve üçüncü taraflarla hiçbir şey paylaşmaz.",
   "Installed from Google Play, the app is covered by Google's own privacy policy for the Play Store, and Google gives us aggregate statistics such as install counts and crash reports.":
     "Google Play'den yüklendiğinde uygulama, Google'ın Play Store gizlilik politikası kapsamındadır ve Google bize yükleme sayıları ve çökme raporları gibi toplu istatistikler verir.",
-  "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play; nothing about the purchase is sent to brawlzone.net.":
-    "Bubble Destekçisi, Google Play üzerinden tek seferlik bir satın almadır. Ödemeyi Google yönetir; kart veya ödeme bilgilerini asla görmeyiz. Satın alıp almadığın telefonunda tutulur ve Google Play ile kontrol edilir; satın almayla ilgili hiçbir şey brawlzone.net'e gönderilmez.",
+  "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
+    "Bubble Destekçisi, Google Play üzerinden tek seferlik bir satın almadır. Ödemeyi Google yönetir; kart veya ödeme bilgilerini asla görmeyiz. Satın alıp almadığın telefonunda tutulur ve Google Play ile kontrol edilir.",
+  // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
+  "Since version 1.47, so your friends' apps can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
+    "Sürüm 1.47'den beri, arkadaşlarının uygulamaları Destekçi rozetini gösterebilsin diye uygulama brawlzone.net'e oyuncu etiketini ve satın almayı tanımlayan bir kod gönderir. Bu kodun yalnızca bir hash'ini saklarız. Uygulamanın ayarlarında \"Destekçi rozetimi göster\"i kapatırsan ikisi de silinir.",
 };

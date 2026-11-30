@@ -100,7 +100,15 @@ export async function GET(request: NextRequest) {
   const elo = player?.rankedElo ?? null;
   const moved = elo !== null && Number.isFinite(prevElo) && prevElo > 0 ? elo - prevElo : null;
   const eloChange = fresh.length === 1 && moved !== null && moved !== 0 && Math.abs(moved) < 400 ? moved : null;
-  return okResponse({ latest, newGames: fresh.length, elo, games, game: toGame(entry, tag, read, elo, eloChange) }, 30);
+  /*
+   * A rank-up since the last look (app 1.47: a supporter's bubble sets off a
+   * firework). Measured against the elo the app saw before these games, under
+   * the same sanity bound as eloChange, so a reinstall or a new tag never
+   * reads as a jump of five ranks.
+   */
+  const rankUp = moved !== null && moved > 0 && moved < 400 && rankIndexOf(elo) > rankIndexOf(prevElo);
+  const game = toGame(entry, tag, read, elo, eloChange);
+  return okResponse({ latest, newGames: fresh.length, elo, games, game: { ...game, rankUp } }, 30);
 }
 
 /** The review the panel draws, for one Ranked game of the log. */
@@ -179,6 +187,12 @@ function toGame(
       ? { outId: review.betterPick.outId, inId: review.betterPick.inId, gain: Math.round(review.betterPick.gain * 10) / 10 }
       : null,
   };
+}
+
+/** The rank's place in RANK_ELO_FLOORS, -1 without one. */
+function rankIndexOf(elo: number | null): number {
+  const progress = rankProgress(elo);
+  return progress ? RANK_ELO_FLOORS.findIndex(([n]) => n === progress.rank.toUpperCase()) : -1;
 }
 
 function absolute(url: string | null): string | null {

@@ -5630,6 +5630,9 @@ export const PT: Record<string, string> = {
     ", então abri-lo conta como uma visualização anônima de página aqui e nada mais. Todo o tráfego é criptografado (HTTPS). Além do Google AdMob para o banner (veja Publicidade), o app não tem nenhum SDK de publicidade ou de estatísticas e não compartilha nada com terceiros.",
   "Installed from Google Play, the app is covered by Google's own privacy policy for the Play Store, and Google gives us aggregate statistics such as install counts and crash reports.":
     "Instalado pelo Google Play, o app é coberto pela própria política de privacidade do Google para a Play Store, e o Google nos dá estatísticas agregadas, como número de instalações e relatórios de falhas.",
-  "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play; nothing about the purchase is sent to brawlzone.net.":
-    "O Apoiador do Bubble é uma compra única pelo Google Play. O Google cuida do pagamento, e nós nunca vemos dados de cartão ou de pagamento. Se você comprou fica guardado no seu celular e é conferido com o Google Play; nada sobre a compra é enviado ao brawlzone.net.",
+  "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
+    "O Apoiador do Bubble é uma compra única pelo Google Play. O Google cuida do pagamento, e nós nunca vemos dados de cartão ou de pagamento. Se você comprou fica guardado no seu celular e é conferido com o Google Play.",
+  // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
+  "Since version 1.47, so your friends' apps can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
+    "Desde a versão 1.47, para que os apps dos seus amigos mostrem seu selo de Apoiador, o app envia ao brawlzone.net sua tag de jogador e um código que identifica a compra. Guardamos só um hash desse código. Desligue \"Mostrar meu selo de Apoiador\" nas configurações do app e os dois são apagados.",
 };

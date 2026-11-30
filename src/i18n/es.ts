@@ -5630,6 +5630,9 @@ export const ES: Record<string, string> = {
     ", así que abrirlo cuenta como una visita anónima a una página aquí y nada más. Todo el tráfico va cifrado (HTTPS). Aparte de Google AdMob para el banner (ver Publicidad), la app no contiene ningún SDK de publicidad ni de estadísticas y no comparte nada con terceros.",
   "Installed from Google Play, the app is covered by Google's own privacy policy for the Play Store, and Google gives us aggregate statistics such as install counts and crash reports.":
     "Instalada desde Google Play, la app está cubierta por la política de privacidad de Google para Play Store, y Google nos da estadísticas agregadas como el número de instalaciones y los informes de fallos.",
-  "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play; nothing about the purchase is sent to brawlzone.net.":
-    "Colaborador de Bubble es una compra única a través de Google Play. Google gestiona el pago y nosotros nunca vemos datos de tarjeta ni de pago. Si lo compraste se guarda en tu teléfono y se comprueba con Google Play; nada sobre la compra se envía a brawlzone.net.",
+  "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
+    "Colaborador de Bubble es una compra única a través de Google Play. Google gestiona el pago y nosotros nunca vemos datos de tarjeta ni de pago. Si lo compraste se guarda en tu teléfono y se comprueba con Google Play.",
+  // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
+  "Since version 1.47, so your friends' apps can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
+    "Desde la versión 1.47, para que las apps de tus amigos muestren tu insignia de Colaborador, la app envía a brawlzone.net tu tag de jugador y un código que identifica la compra. Solo guardamos un hash de ese código. Desactiva \"Mostrar mi insignia de Colaborador\" en los ajustes de la app y se borran los dos.",
 };

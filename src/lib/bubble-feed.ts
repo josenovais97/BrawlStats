@@ -1,7 +1,8 @@
 import 'server-only';
 
 import { getPlayer } from '@/lib/bs-api';
-import { parsePostId, type FeedReaction } from '@/lib/bubble-feed-id';
+import { isSupporterReaction, parsePostId, type FeedReaction } from '@/lib/bubble-feed-id';
+import { isSupporter, supporterTags } from '@/lib/bubble-supporter';
 import { isOptedOut } from '@/lib/opted-out';
 import { getPrisma } from '@/lib/prisma';
 
@@ -13,6 +14,9 @@ import { getPrisma } from '@/lib/prisma';
  * fixed emoji, and the name shown with it comes from the official API rather
  * than from the app, so nothing anyone types ever reaches another player.
  * One reaction per player per post; kept 30 days.
+ *
+ * App 1.47: three more reactions only Bubble Supporters can send, and `s`
+ * on each reaction from a supporter, so friends' apps draw the name in gold.
  */
 
 const KEEP_DAYS = 30;
@@ -23,6 +27,8 @@ export interface FeedReactionRow {
   tag: string;
   name: string;
   r: string;
+  /** 1.47: the reacting player shows a Supporter badge. */
+  s?: true;
 }
 
 /** Sets (or with `reaction` null, removes) `tag`'s reaction on `post`. */
@@ -35,6 +41,7 @@ export async function react(post: string, tag: string, reaction: FeedReaction | 
     await prisma.bubbleReaction.deleteMany({ where: { post, tag } });
     return 'ok';
   }
+  if (isSupporterReaction(reaction) && !(await isSupporter(tag))) return 'bad';
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
   if ((await prisma.bubbleReaction.count({ where: { tag, createdAt: { gte: since } } })) >= MAX_PER_DAY) return 'busy';
   let name: string;
@@ -64,7 +71,10 @@ export async function reactionsFor(posts: string[]): Promise<Record<string, Feed
   const out: Record<string, FeedReactionRow[]> = {};
   if (!prisma || ids.length === 0) return out;
   const rows = await prisma.bubbleReaction.findMany({ where: { post: { in: ids } }, orderBy: { createdAt: 'asc' } });
-  for (const row of rows) (out[row.post] ??= []).push({ tag: row.tag, name: row.name, r: row.emoji });
+  const gold = await supporterTags(rows.map((r) => r.tag)).catch(() => new Set<string>());
+  for (const row of rows) {
+    (out[row.post] ??= []).push({ tag: row.tag, name: row.name, r: row.emoji, ...(gold.has(row.tag) ? { s: true as const } : {}) });
+  }
   return out;
 }
 
@@ -77,5 +87,13 @@ export async function reactionsAbout(subject: string, since: Date) {
     orderBy: { createdAt: 'desc' },
     take: 30,
   });
-  return rows.map((row) => ({ post: row.post, tag: row.tag, name: row.name, r: row.emoji, at: row.createdAt.getTime() }));
+  const gold = await supporterTags(rows.map((r) => r.tag)).catch(() => new Set<string>());
+  return rows.map((row) => ({
+    post: row.post,
+    tag: row.tag,
+    name: row.name,
+    r: row.emoji,
+    at: row.createdAt.getTime(),
+    ...(gold.has(row.tag) ? { s: true as const } : {}),
+  }));
 }

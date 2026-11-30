@@ -5631,6 +5631,9 @@ export const RU: Record<string, string> = {
     ", поэтому её открытие считается здесь анонимным просмотром страницы, и ничем больше. Весь трафик зашифрован (HTTPS). Кроме Google AdMob для баннера (см. «Реклама»), в приложении нет ни одного рекламного или аналитического SDK, и оно ничего не передаёт третьим лицам.",
   "Installed from Google Play, the app is covered by Google's own privacy policy for the Play Store, and Google gives us aggregate statistics such as install counts and crash reports.":
     "При установке из Google Play на приложение распространяется политика конфиденциальности Google для Play Store, а Google даёт нам общую статистику, например число установок и отчёты о сбоях.",
-  "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play; nothing about the purchase is sent to brawlzone.net.":
-    "Спонсор Bubble — разовая покупка через Google Play. Платёж обрабатывает Google, и мы никогда не видим данные карты или платежа. Факт покупки хранится на твоём телефоне и проверяется через Google Play; ничего о покупке не отправляется на brawlzone.net.",
+  "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
+    "Спонсор Bubble — разовая покупка через Google Play. Платёж обрабатывает Google, и мы никогда не видим данные карты или платежа. Факт покупки хранится на твоём телефоне и проверяется через Google Play.",
+  // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
+  "Since version 1.47, so your friends' apps can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
+    "С версии 1.47 приложение отправляет на brawlzone.net твой тег игрока и код, который обозначает покупку, чтобы приложения твоих друзей могли показывать твой значок спонсора. Мы храним только хеш этого кода. Выключи «Показывать мой значок спонсора» в настройках приложения, и всё это удалится.",
 };

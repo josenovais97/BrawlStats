@@ -12,7 +12,9 @@
 
 export const FEED_KINDS = ['rank', 'pass', 'streak', 'tilt', 'session', 'duel', 'lead', 'mvp', 'awards'] as const;
 export const REACTIONS = ['fire', 'lol', 'crown', 'wow', 'dead', 'clap'] as const;
-export type FeedReaction = (typeof REACTIONS)[number];
+/** App 1.47: three more that only Bubble Supporters can send (lib/bubble-supporter). */
+export const SUPPORTER_REACTIONS = ['gem', 'goat', 'rocket'] as const;
+export type FeedReaction = (typeof REACTIONS)[number] | (typeof SUPPORTER_REACTIONS)[number];
 
 const TAG = /^[0289PYLQGRJCUV]{3,12}$/;
 const PART = /^[0-9A-Za-z]{1,16}$/;
@@ -38,5 +40,9 @@ export function parsePostId(id: unknown): FeedPostId | null {
 }
 
 export function isReaction(value: unknown): value is FeedReaction {
-  return typeof value === 'string' && (REACTIONS as readonly string[]).includes(value);
+  return typeof value === 'string' && ((REACTIONS as readonly string[]).includes(value) || isSupporterReaction(value));
+}
+
+export function isSupporterReaction(value: unknown): boolean {
+  return typeof value === 'string' && (SUPPORTER_REACTIONS as readonly string[]).includes(value);
 }

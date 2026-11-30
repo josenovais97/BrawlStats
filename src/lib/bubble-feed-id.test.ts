@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { isReaction, parsePostId } from './bubble-feed-id';
+import { isReaction, isSupporterReaction, parsePostId } from './bubble-feed-id';
 
 test('post ids name their players', () => {
   assert.deepEqual(parsePostId('rank.2PP8L9QY.51.7'), { kind: 'rank', tags: ['2PP8L9QY'] });
@@ -19,4 +19,8 @@ test('reactions are a fixed set', () => {
   assert.equal(isReaction('fire'), true);
   assert.equal(isReaction('💩'), false);
   assert.equal(isReaction('FIRE'), false);
+  // 1.47: the supporter reactions are reactions too; who may send them is checked in react().
+  assert.equal(isReaction('gem'), true);
+  assert.equal(isSupporterReaction('gem'), true);
+  assert.equal(isSupporterReaction('fire'), false);
 });
