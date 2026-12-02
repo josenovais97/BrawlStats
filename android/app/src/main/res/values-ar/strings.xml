@@ -619,4 +619,12 @@
     <string name="fx_body">قصاصات ملونة عند الفوز، وتاج لنجم المباراة، وألعاب نارية عند الترقية</string>
     <string name="badge_title">إظهار شارة الداعم</string>
     <string name="badge_body">يرى أصدقاؤك اسمك بالذهبي. تفاعلات الداعم تحتاج إلى تشغيله.</string>
+    <string name="tab_profile">الملف</string>
+    <string name="tab_builds">البناءات</string>
+    <string name="profile_no_tag">أضف وسم اللاعب لترى ملفك كاملًا هنا: الأبطال والمعارك والتصنيف والكؤوس.</string>
+    <string name="friends_full_title">قائمة أصدقائك ممتلئة</string>
+    <string name="friends_full_offer">يمكنك إضافة %1$d أصدقاء. مع داعم Bubble تصبح %2$d.</string>
+    <string name="pass_boost_watch">▶ شاهد فيديو: ‎2× XP لمدة 24 ساعة</string>
+    <string name="pass_boost_on">⚡ ‎2× XP · بقي %1$d س</string>
+    <string name="pass_boost_started">‎2× XP مفعّل لمدة 24 ساعة: المهام التي تنهيها الآن تُحسب مضاعفة.</string>
 </resources>

@@ -78,7 +78,7 @@ export function HomeBubble() {
           </ul>
 
           <ul className="grid gap-2 sm:grid-cols-2">
-            {["Free forever", "No ads", "No account", "No tracking"].map(
+            {["Free", "No account", "No ads over the game", "Remove ads with one purchase"].map(
               (item) => (
                 <li
                   key={item}

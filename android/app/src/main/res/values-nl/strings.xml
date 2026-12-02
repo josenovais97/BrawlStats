@@ -619,4 +619,12 @@
     <string name="fx_body">Confetti bij een overwinning, een kroon voor Sterspeler, vuurwerk als je een rang stijgt</string>
     <string name="badge_title">Mijn Supporter-badge tonen</string>
     <string name="badge_body">Vrienden zien je naam in goud. Supporter-reacties hebben dit nodig.</string>
+    <string name="tab_profile">Profiel</string>
+    <string name="tab_builds">Builds</string>
+    <string name="profile_no_tag">Voeg je spelerstag toe om hier je volledige profiel te zien: brawlers, gevechten, Ranked en trofeeën.</string>
+    <string name="friends_full_title">Je vriendenlijst is vol</string>
+    <string name="friends_full_offer">Je kunt %1$d vrienden toevoegen. Met Bubble Supporter worden het er %2$d.</string>
+    <string name="pass_boost_watch">▶ Bekijk een video: 2× XP voor 24 uur</string>
+    <string name="pass_boost_on">⚡ 2× XP · nog %1$d u</string>
+    <string name="pass_boost_started">2× XP staat 24 uur aan: quests die je nu voltooit tellen dubbel.</string>
 </resources>

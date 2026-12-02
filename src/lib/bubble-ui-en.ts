@@ -259,6 +259,16 @@ export const UI_EN = {
   'draft.mostBanned': "Most banned here",
   'draft.leftOpen': "Strong, rarely banned",
   'meta.banRates': "Sorted by how often it is banned here. The win rate is for when it gets through.",
+  'tab.builds': "Builds",
+  'chooser.builds': "Any brawler's build: what to buy first",
+  'builds.search': "Find a brawler…",
+  'builds.all': "All",
+  'builds.mine': "Mine",
+  'builds.none': "No brawler matches that name.",
+  'build.buyFirst': "Buy first",
+  'build.chose': "{n}% chose it",
+  'build.wins': "{n}% wins",
+  'build.buyFirstCaveat': "From {n} players who own just one of the two.",
 } as const;
 
 export type UiKey = keyof typeof UI_EN;

@@ -19,12 +19,17 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
+import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
@@ -88,7 +93,7 @@ object Ads {
 
     private const val KEY_TOKEN = "token"
 
-    /** How many different days a banner has been on screen (Home offers the removal from 3). */
+    /** How many different days a banner has been on screen (Home offers the removal from 2 since 1.47). */
     fun adDays(context: Context): Int = prefs(context).getInt(KEY_AD_DAYS, 0)
 
     private fun adShown(context: Context) {
@@ -150,14 +155,20 @@ object Ads {
             ConsentRequestParameters.Builder().build(),
             {
                 UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { _ ->
-                    if (info.canRequestAds()) showBanner(activity)
+                    if (info.canRequestAds()) adsAllowed(activity)
                     changed?.invoke()
                 }
             },
-            { _ -> if (info.canRequestAds()) showBanner(activity) },
+            { _ -> if (info.canRequestAds()) adsAllowed(activity) },
         )
         // An answer given on an earlier visit counts straight away.
-        if (info.canRequestAds()) showBanner(activity)
+        if (info.canRequestAds()) adsAllowed(activity)
+    }
+
+    /** Consent allows ads: the banner, and a rewarded video waiting (1.47). */
+    private fun adsAllowed(activity: Activity) {
+        showBanner(activity)
+        loadRewarded(activity) { changed?.invoke() }
     }
 
     /** The EU consent message asks for a way back to it; Settings shows one when it applies. */
@@ -174,20 +185,7 @@ object Ads {
     private fun showBanner(activity: Activity) {
         val holder = slot ?: return
         if (banner != null || removed(activity) || activity.isFinishing || activity.isDestroyed) return
-        if (!initialized) {
-            initialized = true
-            /*
-             * Rated for a general audience: the people who open this are
-             * Brawl Stars players, and plenty of them are young.
-             */
-            MobileAds.setRequestConfiguration(
-                RequestConfiguration.Builder()
-                    .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_PG)
-                    .build(),
-            )
-            val app = activity.applicationContext
-            Thread { MobileAds.initialize(app) {} }.start()
-        }
+        initAds(activity)
         holder.post {
             if (banner != null || slot !== holder || removed(activity) || activity.isDestroyed) return@post
             val metrics = activity.resources.displayMetrics
@@ -209,6 +207,93 @@ object Ads {
             banner = view
             view.loadAd(AdRequest.Builder().build())
         }
+    }
+
+    private fun initAds(activity: Activity) {
+        if (initialized) return
+        initialized = true
+        /*
+         * Rated for a general audience: the people who open this are
+         * Brawl Stars players, and plenty of them are young.
+         */
+        MobileAds.setRequestConfiguration(
+            RequestConfiguration.Builder()
+                .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_PG)
+                .build(),
+        )
+        val app = activity.applicationContext
+        Thread { MobileAds.initialize(app) {} }.start()
+    }
+
+    // ------------------------------------------------------------ rewarded
+
+    /*
+     * "Watch a video: 2x XP for 24 hours" (1.47). One rewarded video, only
+     * when the player taps for it, never on its own: a rewarded ad pays many
+     * times what a banner view does, and it gives a taste of the Supporter
+     * pack's double XP. Off for Supporters (they have it already) and in any
+     * build without a rewarded unit (BuildConfig.REWARDED_UNIT empty), and
+     * asked for only once the consent message allows ads, like the banner.
+     * A loaded video keeps for an hour, so one is fetched ahead and the button
+     * only shows when it is there: a tap never waits on a spinner.
+     */
+    private var rewarded: RewardedAd? = null
+    private var rewardedLoading = false
+    private val rewardedListeners = mutableListOf<() -> Unit>()
+
+    /** This build has a rewarded video to offer at all. */
+    val REWARDED: Boolean get() = BuildConfig.REWARDED_UNIT.isNotEmpty()
+
+    /** A video is loaded and the player may watch it. */
+    fun rewardedReady(context: Context): Boolean = REWARDED && rewarded != null && !removed(context)
+
+    /** Fetches a video if none is waiting; [onReady] runs once one is. */
+    fun loadRewarded(activity: Activity, onReady: (() -> Unit)? = null) {
+        if (!REWARDED || removed(activity) || activity.isFinishing || activity.isDestroyed) return
+        if (rewarded != null) { onReady?.invoke(); return }
+        if (onReady != null) rewardedListeners += onReady
+        if (rewardedLoading) return
+        if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
+        initAds(activity)
+        rewardedLoading = true
+        RewardedAd.load(activity, BuildConfig.REWARDED_UNIT, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
+            override fun onAdLoaded(ad: RewardedAd) {
+                rewardedLoading = false
+                rewarded = ad
+                val waitingNow = rewardedListeners.toList()
+                rewardedListeners.clear()
+                waitingNow.forEach { it() }
+            }
+
+            override fun onAdFailedToLoad(error: LoadAdError) {
+                rewardedLoading = false
+                rewardedListeners.clear()
+            }
+        })
+    }
+
+    /**
+     * Plays the waiting video. [onReward] runs only if Google says it was
+     * watched to the end; closing it early gives nothing. False when there
+     * was no video to play.
+     */
+    fun showRewarded(activity: Activity, onReward: () -> Unit, onClosed: () -> Unit = {}): Boolean {
+        val ad = rewarded ?: return false
+        if (removed(activity)) return false
+        rewarded = null
+        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+            override fun onAdDismissedFullScreenContent() {
+                onClosed()
+                loadRewarded(activity)
+            }
+
+            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                onClosed()
+                loadRewarded(activity)
+            }
+        }
+        ad.show(activity) { _ -> main.post(onReward) }
+        return true
     }
 
     private fun hideBanner() {

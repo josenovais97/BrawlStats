@@ -10,12 +10,13 @@ import { PanelDraft, type DraftBrawler } from '@/components/bubble/panel-draft';
 import { LanguagePicker, usePanelI18n } from '@/components/bubble/panel-i18n';
 import { PanelTiers, type PanelMode } from '@/components/bubble/panel-tiers';
 import { PanelTrophies } from '@/components/bubble/panel-trophies';
+import { PanelBuilds } from '@/components/bubble/panel-builds';
 import { useBubbleAccount } from '@/components/bubble/use-bubble-account';
 import { useLastRankedGame, useSinceTagRecord, type PanelSeason } from '@/components/bubble/panel-record';
 import { PanelClub } from '@/components/bubble/panel-club';
 import { PanelHistory } from '@/components/bubble/panel-history';
 import { PanelReview, type PostGameReview } from '@/components/bubble/panel-review';
-import { BarChart3, Check, ChevronDown, History, LayoutGrid, MoreVertical, Search, Shield, Sparkles, Trophy, Users, X } from 'lucide-react';
+import { BarChart3, Check, ChevronDown, Hammer, History, LayoutGrid, MoreVertical, Search, Shield, Sparkles, Trophy, Users, X } from 'lucide-react';
 import { PanelAsk } from '@/components/bubble/panel-ask';
 import { MIN_COMBAT_GAMES, combatRates } from '@/lib/combat';
 import { rankProgress, winsToNext, type EloRate } from '@/lib/ranked-elo';
@@ -42,7 +43,7 @@ import { usePanelTheme } from '@/components/bubble/panel-theme';
 
 const STORED_TAB = 'brawlzone.bubble.tab';
 
-type Tab = 'meta' | 'comps' | 'draft' | 'counters' | 'trophies';
+type Tab = 'meta' | 'comps' | 'draft' | 'counters' | 'builds' | 'trophies';
 
 export function PanelShell({
   modes,
@@ -80,7 +81,7 @@ export function PanelShell({
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORED_TAB);
-      if (saved === 'meta' || saved === 'draft' || saved === 'comps' || saved === 'counters' || saved === 'trophies') {
+      if (saved === 'meta' || saved === 'draft' || saved === 'comps' || saved === 'counters' || saved === 'builds' || saved === 'trophies') {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setTab(saved);
       }
@@ -117,7 +118,7 @@ export function PanelShell({
     const open = (next: string) => {
       if (next === 'history') setHistoryOpen(true);
       else if (next === 'ask') setAskOpen(true);
-      else if (next === 'meta' || next === 'draft' || next === 'comps' || next === 'counters' || next === 'trophies') chooseRef.current(next);
+      else if (next === 'meta' || next === 'draft' || next === 'comps' || next === 'counters' || next === 'builds' || next === 'trophies') chooseRef.current(next);
     };
     (window as unknown as { __bzOpenTab?: (t: string) => void }).__bzOpenTab = open;
     const fromHash = new URLSearchParams(window.location.hash.slice(1)).get('tab');
@@ -526,7 +527,9 @@ export function PanelShell({
       ) : null}
       </div>
 
-      {/* Five tabs with icons (1.43): the icon reads faster than the word, and
+      {/* Six tabs since Builds (2026-12-02), so the icons now go below 32rem
+          (the real landscape panel is ~460 dp) and the words drop to 11 px.
+          Five tabs with icons (1.43): the icon reads faster than the word, and
           short words stop "Team comp" being cut to "Teamco…". In a narrow
           panel (2026-11-26) the icons go and the words stay: at 360 px, the
           panel with the phone upright, every language was cut ("Me…",
@@ -538,6 +541,7 @@ export function PanelShell({
             ['comps', t('tab.comps'), Users],
             ['draft', t('tab.draft'), LayoutGrid],
             ['counters', t('tab.counters'), Shield],
+            ['builds', t('tab.builds'), Hammer],
             ['trophies', t('tab.trophies'), Trophy],
           ] as const
         ).map(([key, label, Icon]) => (
@@ -547,11 +551,11 @@ export function PanelShell({
             role="tab"
             aria-selected={tab === key}
             onClick={() => choose(key)}
-            className={`inline-flex min-w-0 flex-auto items-center justify-center gap-1 px-1.5 py-1.5 text-[12px] leading-tight @max-[27.5rem]:px-1 ${
+            className={`inline-flex min-w-0 flex-auto items-center justify-center gap-1 px-1.5 py-1.5 text-[12px] leading-tight @max-[32rem]:px-1 @max-[32rem]:text-[11px] ${
               tab === key ? 'bz-chip-on' : 'bz-chip'
             }`}
           >
-            <Icon className="size-3.5 shrink-0 @max-[27.5rem]:hidden" strokeWidth={2.6} aria-hidden />
+            <Icon className="size-3.5 shrink-0 @max-[32rem]:hidden" strokeWidth={2.6} aria-hidden />
             <span className="truncate">{label}</span>
           </button>
         ))}
@@ -568,6 +572,7 @@ export function PanelShell({
                 ['comps', t('tab.comps'), t('chooser.comps')],
                 ['draft', t('tab.draft'), t('chooser.draft')],
                 ['counters', t('tab.counters'), t('chooser.counters')],
+                ['builds', t('tab.builds'), t('chooser.builds')],
                 ['trophies', t('tab.trophies'), t('chooser.trophies')],
               ] as const
             ).map(([key, label, hint]) => (
@@ -608,6 +613,8 @@ export function PanelShell({
         <PanelComps modes={modes} comps={comps} />
       ) : tab === 'counters' ? (
         <PanelCounters modes={modes} roster={roster} />
+      ) : tab === 'builds' ? (
+        <PanelBuilds modes={modes} roster={roster} />
       ) : tab === 'trophies' ? (
         <PanelTrophies />
       ) : (

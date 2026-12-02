@@ -619,4 +619,12 @@
     <string name="fx_body">Konfetti bei einem Sieg, eine Krone für Star-Spieler, Feuerwerk beim Rangaufstieg</string>
     <string name="badge_title">Mein Unterstützer-Abzeichen zeigen</string>
     <string name="badge_body">Freunde sehen deinen Namen in Gold. Unterstützer-Reaktionen brauchen das.</string>
+    <string name="tab_profile">Profil</string>
+    <string name="tab_builds">Builds</string>
+    <string name="profile_no_tag">Füge deinen Spieler-Tag hinzu, um hier dein ganzes Profil zu sehen: Brawler, Kämpfe, Ranked und Trophäen.</string>
+    <string name="friends_full_title">Deine Freundesliste ist voll</string>
+    <string name="friends_full_offer">Du kannst %1$d Freunde hinzufügen. Als Bubble-Unterstützer sind es %2$d.</string>
+    <string name="pass_boost_watch">▶ Video ansehen: 2× XP für 24 Stunden</string>
+    <string name="pass_boost_on">⚡ 2× XP · noch %1$d h</string>
+    <string name="pass_boost_started">2× XP ist 24 Stunden aktiv: Quests, die du jetzt schaffst, zählen doppelt.</string>
 </resources>

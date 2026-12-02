@@ -240,6 +240,16 @@ const pl: UiStrings = {
   'draft.mostBanned': "Najczęściej blokowani tutaj",
   'draft.leftOpen': "Silni, rzadko blokowani",
   'meta.banRates': "Według tego, jak często są tu blokowani. Procent wygranych liczy się, gdy przejdą.",
+  'tab.builds': "Buildy",
+  'chooser.builds': "Build każdego zadymiarza: co kupić najpierw",
+  'builds.search': "Szukaj zadymiarza…",
+  'builds.all': "Wszyscy",
+  'builds.mine': "Moi",
+  'builds.none': "Brak zadymiarza o tej nazwie.",
+  'build.buyFirst': "Kup najpierw",
+  'build.chose': "wybrało {n}%",
+  'build.wins': "{n}% wygranych",
+  'build.buyFirstCaveat': "Spośród {n} graczy, którzy mają tylko jedno z dwóch.",
 };
 
 export default pl;

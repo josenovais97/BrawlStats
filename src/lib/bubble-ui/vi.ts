@@ -240,6 +240,16 @@ const vi: UiStrings = {
   'draft.mostBanned': "Bị cấm nhiều nhất ở đây",
   'draft.leftOpen': "Mạnh mà ít bị cấm",
   'meta.banRates': "Xếp theo tần suất bị cấm ở đây. Tỉ lệ thắng là khi không bị cấm.",
+  'tab.builds': "Trang bị",
+  'chooser.builds': "Trang bị của mọi chiến binh: nên mua gì trước",
+  'builds.search': "Tìm chiến binh…",
+  'builds.all': "Tất cả",
+  'builds.mine': "Của tôi",
+  'builds.none': "Không có chiến binh nào tên như vậy.",
+  'build.buyFirst': "Mua trước",
+  'build.chose': "{n}% chọn",
+  'build.wins': "thắng {n}%",
+  'build.buyFirstCaveat': "Từ {n} người chơi chỉ sở hữu một trong hai.",
 };
 
 export default vi;

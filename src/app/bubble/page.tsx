@@ -50,15 +50,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/bubble" },
   title: "BrawlZone Bubble for Android",
   description:
-    "A draft helper that floats over Brawl Stars: tier lists at your rank, the best picks for your map, counters, team comps and builds, with your own brawlers marked. Free, no ads, no account.",
+    "A draft helper that floats over Brawl Stars: tier lists at your rank, the best picks for your map, counters, team comps and builds, with your own brawlers marked. Free, no account, no ads over the game.",
   openGraph: {
     title: "BrawlZone Bubble for Android",
     description:
-      "The Ranked tier list, floating on top of the game. Free download, no ads, no account.",
+      "The Ranked tier list, floating on top of the game. Free download, no account.",
   },
 };
 
-const TRUST = ["Free forever", "No ads", "No account", "No tracking"];
+// Since 1.46 (2026-12-01) the app's own screens carry one banner, so "No ads"
+// and "No tracking" (AdMob uses the advertising ID) stopped being true.
+const TRUST = ["Free", "No account", "No ads over the game", "Remove ads with one purchase"];
 
 /*
  * What the panel does, in the order a draft asks for it (rewritten for 1.29:
@@ -394,7 +396,7 @@ export default function BubblePage() {
             <ShieldCheck className="size-6 shrink-0 text-brand" />
             <div className="space-y-3 text-sm leading-relaxed text-muted">
               <p>{t('The bubble does not read your screen, your match, or which map you are on. It asks to draw over other apps and to show a notification, the one that says it is running. No screen capture, no storage access, nothing else.')}</p>
-              <p>{t('It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No ads, no sign-up, no in-app purchases.')}</p>
+              <p>{t('It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app\'s own screens show one small banner, which the one-time Bubble Supporter purchase removes. The bubble, its panel and the widgets never show ads.')}</p>
             </div>
           </div>
         </div>

@@ -626,4 +626,12 @@
     <string name="fx_body">Confetti on a win, a crown for Star Player, fireworks on a rank-up</string>
     <string name="badge_title">Show my Supporter badge</string>
     <string name="badge_body">Friends see your name in gold. Supporter reactions need it on.</string>
+    <string name="tab_profile">Profile</string>
+    <string name="tab_builds">Builds</string>
+    <string name="profile_no_tag">Add your player tag to see your full profile here: brawlers, battles, Ranked and trophies.</string>
+    <string name="friends_full_title">Your friends list is full</string>
+    <string name="friends_full_offer">You can add %1$d friends. Bubble Supporter makes it %2$d.</string>
+    <string name="pass_boost_watch">▶ Watch a video: 2× XP for 24 hours</string>
+    <string name="pass_boost_on">⚡ 2× XP · %1$d h left</string>
+    <string name="pass_boost_started">2× XP is on for 24 hours: quests you finish now count double.</string>
 </resources>

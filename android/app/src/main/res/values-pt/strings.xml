@@ -619,4 +619,12 @@
     <string name="fx_body">Confete na vitória, coroa para o Craque da partida, fogos ao subir de rank</string>
     <string name="badge_title">Mostrar meu selo de Apoiador</string>
     <string name="badge_body">Seus amigos veem seu nome em dourado. As reações de Apoiador precisam disso ligado.</string>
+    <string name="tab_profile">Perfil</string>
+    <string name="tab_builds">Builds</string>
+    <string name="profile_no_tag">Adicione sua tag de jogador para ver seu perfil completo aqui: brawlers, batalhas, Ranqueado e troféus.</string>
+    <string name="friends_full_title">Sua lista de amigos está cheia</string>
+    <string name="friends_full_offer">Você pode adicionar %1$d amigos. Com Apoiador do Bubble, são %2$d.</string>
+    <string name="pass_boost_watch">▶ Assista a um vídeo: 2× XP por 24 horas</string>
+    <string name="pass_boost_on">⚡ 2× XP · faltam %1$d h</string>
+    <string name="pass_boost_started">2× XP ativo por 24 horas: missões que você completar agora contam em dobro.</string>
 </resources>

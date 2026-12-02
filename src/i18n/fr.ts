@@ -5636,4 +5636,29 @@ export const FR: Record<string, string> = {
   // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
   "Since version 1.47, so your friends' apps can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
     "Depuis la version 1.47, pour que les apps de tes amis affichent ton badge Soutien, l'app envoie à brawlzone.net ton tag de joueur et un code qui identifie l'achat. Nous ne gardons qu'un hash de ce code. Désactive « Afficher mon badge Soutien » dans les réglages de l'app et les deux sont supprimés.",
+  // The app card on Ranked, tier list, draft and brawler pages, and the app's
+  // ad wording since 1.46 (2026-12-02).
+  "A draft helper that floats over Brawl Stars: tier lists at your rank, the best picks for your map, counters, team comps and builds, with your own brawlers marked. Free, no account, no ads over the game.":
+    "Un assistant de draft qui flotte au-dessus de Brawl Stars : tier lists à ton rang, meilleurs picks pour ta carte, counters, compos d'équipe et builds, avec tes propres brawlers marqués. Gratuit, sans compte, aucune pub par-dessus le jeu.",
+  "The Ranked tier list, floating on top of the game. Free download, no account.":
+    "La tier list Classé, par-dessus le jeu. Téléchargement gratuit, sans compte.",
+  "It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app's own screens show one small banner, which the one-time Bubble Supporter purchase removes. The bubble, its panel and the widgets never show ads.":
+    "Elle montre les stats ; c'est toi qui fais les picks. Elle ne touche pas au jeu et ne se connecte pas à ton compte : ton tag de joueur sert seulement à consulter ton profil public, le même que tout le monde peut voir sur le site. Pas d'inscription. Les écrans de l'appli affichent une petite bannière, que l'achat unique Bubble Supporter retire. La bulle, son panneau et les widgets n'affichent jamais de pub.",
+  "Join the Google Play test of BrawlZone Bubble, the draft helper that floats over Brawl Stars. Three taps, free.":
+    "Rejoins le test Google Play de BrawlZone Bubble, l'assistant de draft qui flotte au-dessus de Brawl Stars. Trois taps, gratuit.",
+  "The best picks for your map and what beats the enemy, floating over Brawl Stars while you draft. Free.":
+    "Les meilleurs picks pour ta carte et ce qui bat l'ennemi, par-dessus Brawl Stars pendant que tu draftes. Gratuit.",
+  "No ads over the game":
+    "Aucune pub par-dessus le jeu",
+  "Remove ads with one purchase":
+    "Retire les pubs en un seul achat",
+  "Check this mid-draft, without leaving the game":
+    "Regarde en plein draft, sans quitter le jeu",
+  "BrawlZone Bubble is a free Android app that floats over Brawl Stars with the tier list at your rank, counters and every brawler's build. Tap it during the draft.":
+    "BrawlZone Bubble est une appli Android gratuite qui flotte au-dessus de Brawl Stars : tier list à ton rang, counters et build de chaque brawler. Touche-la pendant le draft.",
+  // Bubble 1.46 changelog (live on Play 2026-12-01).
+  "Bubble Supporter: one purchase removes the banner and adds a Supporter ring, two themes, double Bubble Pass XP and room for 15 friends.":
+    "Bubble Supporter : un seul achat retire la bannière et ajoute un anneau Supporter, deux thèmes, le double d'XP du Bubble Pass et de la place pour 15 amis.",
+  "The app's own screens show one small banner. The bubble, its panel and the widgets have no ads.":
+    "Les écrans de l'appli affichent une petite bannière. La bulle, son panneau et les widgets n'ont pas de pub.",
 };

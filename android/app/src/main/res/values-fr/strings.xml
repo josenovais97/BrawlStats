@@ -619,4 +619,12 @@
     <string name="fx_body">Des confettis à chaque victoire, une couronne pour le Joueur star, un feu d’artifice quand tu montes de rang</string>
     <string name="badge_title">Afficher mon badge Soutien</string>
     <string name="badge_body">Tes amis voient ton nom en or. Les réactions Soutien en ont besoin.</string>
+    <string name="tab_profile">Profil</string>
+    <string name="tab_builds">Builds</string>
+    <string name="profile_no_tag">Ajoute ton tag de joueur pour voir ton profil complet ici : brawlers, combats, Ranked et trophées.</string>
+    <string name="friends_full_title">Ta liste d’amis est pleine</string>
+    <string name="friends_full_offer">Tu peux ajouter %1$d amis. Avec Soutien de Bubble, c’est %2$d.</string>
+    <string name="pass_boost_watch">▶ Regarde une vidéo : 2× XP pendant 24 heures</string>
+    <string name="pass_boost_on">⚡ 2× XP · encore %1$d h</string>
+    <string name="pass_boost_started">2× XP activé pour 24 heures : les quêtes que tu finis maintenant comptent double.</string>
 </resources>

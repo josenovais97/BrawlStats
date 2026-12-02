@@ -619,4 +619,12 @@
     <string name="fx_body">กระดาษสีเมื่อชนะ มงกุฎเมื่อเป็นผู้เล่นดาวเด่น พลุเมื่อเลื่อนแรงก์</string>
     <string name="badge_title">แสดงตราผู้สนับสนุนของฉัน</string>
     <string name="badge_body">เพื่อนจะเห็นชื่อของคุณเป็นสีทอง รีแอคชันผู้สนับสนุนต้องเปิดตัวเลือกนี้</string>
+    <string name="tab_profile">โปรไฟล์</string>
+    <string name="tab_builds">บิลด์</string>
+    <string name="profile_no_tag">เพิ่มแท็กผู้เล่นเพื่อดูโปรไฟล์เต็มที่นี่: บรอว์เลอร์ การต่อสู้ แรงก์ และถ้วยรางวัล</string>
+    <string name="friends_full_title">รายชื่อเพื่อนเต็มแล้ว</string>
+    <string name="friends_full_offer">เพิ่มเพื่อนได้ %1$d คน ถ้าเป็นผู้สนับสนุน Bubble ได้ %2$d คน</string>
+    <string name="pass_boost_watch">▶ ดูวิดีโอ: XP 2 เท่า 24 ชั่วโมง</string>
+    <string name="pass_boost_on">⚡ XP 2 เท่า · เหลือ %1$d ชม.</string>
+    <string name="pass_boost_started">XP 2 เท่าเปิดอยู่ 24 ชั่วโมง: เควสต์ที่ทำสำเร็จตอนนี้นับสองเท่า</string>
 </resources>

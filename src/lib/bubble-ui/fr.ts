@@ -240,6 +240,16 @@ const fr: UiStrings = {
   'draft.mostBanned': "Les plus bannis ici",
   'draft.leftOpen': "Forts, rarement bannis",
   'meta.banRates': "Classés selon leur fréquence de bannissement ici. Le taux de victoire vaut quand ils passent.",
+  'tab.builds': "Builds",
+  'chooser.builds': "Le build de n'importe quel brawler : quoi acheter en premier",
+  'builds.search': "Cherche un brawler…",
+  'builds.all': "Tous",
+  'builds.mine': "Les miens",
+  'builds.none': "Aucun brawler à ce nom.",
+  'build.buyFirst': "À acheter d'abord",
+  'build.chose': "{n} % l'ont choisi",
+  'build.wins': "{n} % de victoires",
+  'build.buyFirstCaveat': "Sur {n} joueurs qui n'ont qu'un des deux.",
 };
 
 export default fr;

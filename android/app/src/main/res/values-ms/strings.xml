@@ -619,4 +619,12 @@
     <string name="fx_body">Konfeti bila menang, mahkota untuk Pemain bintang, bunga api bila naik rank</string>
     <string name="badge_title">Tunjukkan lencana Penyokong saya</string>
     <string name="badge_body">Rakan nampak nama anda berwarna emas. Reaksi Penyokong perlukan ini dihidupkan.</string>
+    <string name="tab_profile">Profil</string>
+    <string name="tab_builds">Binaan</string>
+    <string name="profile_no_tag">Tambah tag pemain anda untuk lihat profil penuh di sini: brawler, pertempuran, Ranked dan trofi.</string>
+    <string name="friends_full_title">Senarai rakan anda penuh</string>
+    <string name="friends_full_offer">Anda boleh tambah %1$d rakan. Dengan Penyokong Bubble jadi %2$d.</string>
+    <string name="pass_boost_watch">▶ Tonton video: 2× XP selama 24 jam</string>
+    <string name="pass_boost_on">⚡ 2× XP · tinggal %1$d jam</string>
+    <string name="pass_boost_started">2× XP aktif selama 24 jam: misi yang anda siapkan sekarang dikira berganda.</string>
 </resources>

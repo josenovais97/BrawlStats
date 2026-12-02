@@ -240,6 +240,16 @@ const ms: UiStrings = {
   'draft.mostBanned': "Paling kerap dilarang di sini",
   'draft.leftOpen': "Kuat, jarang dilarang",
   'meta.banRates': "Disusun ikut kekerapan dilarang di sini. Kadar menang ialah apabila ia terlepas.",
+  'tab.builds': "Binaan",
+  'chooser.builds': "Binaan mana-mana brawler: apa nak beli dulu",
+  'builds.search': "Cari brawler…",
+  'builds.all': "Semua",
+  'builds.mine': "Milik saya",
+  'builds.none': "Tiada brawler dengan nama itu.",
+  'build.buyFirst': "Beli dahulu",
+  'build.chose': "{n}% memilihnya",
+  'build.wins': "{n}% menang",
+  'build.buyFirstCaveat': "Daripada {n} pemain yang hanya memiliki satu daripada dua.",
 };
 
 export default ms;

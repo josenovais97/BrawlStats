@@ -107,11 +107,11 @@ function HomePlayLaunch() {
           </div>
 
           <p className="max-w-xl leading-relaxed text-foreground/85">
-            {t('The best picks for your map and what beats the enemy, floating over Brawl Stars while you draft. Free, no ads.')}
+            {t('The best picks for your map and what beats the enemy, floating over Brawl Stars while you draft. Free.')}
           </p>
 
           <ul className="flex flex-wrap gap-2">
-            {['Free', 'No ads', 'No account'].map((chip) => (
+            {['Free', 'No account', 'No ads over the game'].map((chip) => (
               <li key={chip} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold backdrop-blur-sm">
                 <Check className="size-3.5 text-victory" />
                 {t(chip)}

@@ -240,6 +240,16 @@ const fi: UiStrings = {
   'draft.mostBanned': "Täällä eniten estetyt",
   'draft.leftOpen': "Vahvat, harvoin estetyt",
   'meta.banRates': "Järjestetty sen mukaan, kuinka usein ne täällä estetään. Voittoprosentti on peleistä, joissa ei estetty.",
+  'tab.builds': "Buildit",
+  'chooser.builds': "Minkä tahansa rämäpään build: mitä ostaa ensin",
+  'builds.search': "Etsi rämäpää…",
+  'builds.all': "Kaikki",
+  'builds.mine': "Omat",
+  'builds.none': "Sen nimistä rämäpäätä ei löydy.",
+  'build.buyFirst': "Osta ensin",
+  'build.chose': "{n} % valitsi",
+  'build.wins': "{n} % voittoja",
+  'build.buyFirstCaveat': "{n} pelaajalta, joilla on vain toinen kahdesta.",
 };
 
 export default fi;

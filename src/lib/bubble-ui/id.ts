@@ -240,6 +240,16 @@ const id: UiStrings = {
   'draft.mostBanned': "Paling sering diblokir di sini",
   'draft.leftOpen': "Kuat, jarang diblokir",
   'meta.banRates': "Diurutkan dari yang paling sering diblokir di sini. Persentase menang dihitung saat ia lolos.",
+  'tab.builds': "Build",
+  'chooser.builds': "Build jagoan mana pun: apa yang dibeli dulu",
+  'builds.search': "Cari jagoan…",
+  'builds.all': "Semua",
+  'builds.mine': "Punyaku",
+  'builds.none': "Tidak ada jagoan dengan nama itu.",
+  'build.buyFirst': "Beli dulu",
+  'build.chose': "{n}% memilihnya",
+  'build.wins': "{n}% menang",
+  'build.buyFirstCaveat': "Dari {n} pemain yang hanya punya salah satu dari keduanya.",
 };
 
 export default id;

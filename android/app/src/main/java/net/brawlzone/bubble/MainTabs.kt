@@ -25,7 +25,8 @@ import java.time.format.FormatStyle
 import org.json.JSONObject
 
 /**
- * The app screen's four tabs (1.43): Home, Season, Squad, Settings.
+ * The app screen's tabs: Home, Season, Squad, Settings (1.43), and Profile
+ * and Builds between them (1.47, WebTabs).
  *
  * Before 1.43 the screen was one 17-section scroll, with the squad feed and
  * the friends ladder in the middle of it for everyone, though almost nobody
@@ -38,13 +39,16 @@ import org.json.JSONObject
 internal object Tabs {
     const val HOME = 0
     const val SEASON = 1
-    const val SQUAD = 2
-    const val SETTINGS = 3
-    val PAGES = intArrayOf(R.id.scroll, R.id.scroll_season, R.id.scroll_squad, R.id.scroll_settings)
-    val NAV = intArrayOf(R.id.nav_home, R.id.nav_season, R.id.nav_squad, R.id.nav_settings)
-    val ICONS = intArrayOf(R.id.nav_home_icon, R.id.nav_season_icon, R.id.nav_squad_icon, R.id.nav_settings_icon)
-    val LABELS = intArrayOf(R.id.nav_home_label, R.id.nav_season_label, R.id.nav_squad_label, R.id.nav_settings_label)
-    val NAMES = arrayOf("home", "season", "squad", "settings")
+    // 1.47: the site's profile and every brawler's build, as web pages (WebTabs).
+    const val PROFILE = 2
+    const val BUILDS = 3
+    const val SQUAD = 4
+    const val SETTINGS = 5
+    val PAGES = intArrayOf(R.id.scroll, R.id.scroll_season, R.id.page_profile, R.id.page_builds, R.id.scroll_squad, R.id.scroll_settings)
+    val NAV = intArrayOf(R.id.nav_home, R.id.nav_season, R.id.nav_profile, R.id.nav_builds, R.id.nav_squad, R.id.nav_settings)
+    val ICONS = intArrayOf(R.id.nav_home_icon, R.id.nav_season_icon, R.id.nav_profile_icon, R.id.nav_builds_icon, R.id.nav_squad_icon, R.id.nav_settings_icon)
+    val LABELS = intArrayOf(R.id.nav_home_label, R.id.nav_season_label, R.id.nav_profile_label, R.id.nav_builds_label, R.id.nav_squad_label, R.id.nav_settings_label)
+    val NAMES = arrayOf("home", "season", "profile", "builds", "squad", "settings")
 
     const val PREFS = "brawlzone-home"
 
@@ -114,9 +118,11 @@ private fun MainActivity.paintPassCard() {
     if (week == null) {
         card.visibility = View.GONE
         findViewById<View>(R.id.pass_card_quests).visibility = View.GONE
+        findViewById<View>(R.id.pass_card_boost).visibility = View.GONE
         return
     }
     card.visibility = View.VISIBLE
+    PassBoost.paint(this, findViewById(R.id.pass_card_boost), "home") { paintHome() }
     val holder = findViewById<android.widget.FrameLayout>(R.id.pass_card_ring)
     if (holder.tag != week.legendary.id) {
         holder.removeAllViews()
@@ -335,14 +341,16 @@ private fun MainActivity.paintPin() {
 
 /**
  * "Remove ads forever" on Home (1.46, Play build): once the banner has shown
- * on three different days, so a first visit is not greeted by a sales card.
+ * on two different days (three until 1.47), so a first visit is not greeted
+ * by a sales card.
  * "Not now" puts it away for two weeks; buying puts it away for good.
  */
 internal fun MainActivity.paintAdsOffer() {
     val card = findViewById<View>(R.id.ads_offer) ?: return
     val prefs = getSharedPreferences(Tabs.PREFS, android.content.Context.MODE_PRIVATE)
     // The test build offers it from the first day, so it can be looked at straight away.
-    val days = if (BuildConfig.BUILD_TYPE == "qa") 1 else 3
+    // 3 -> 2 days (1.47): 4 in 5 new players had stopped opening the app before day 3.
+    val days = if (BuildConfig.BUILD_TYPE == "qa") 1 else 2
     val show = Ads.SOLD && !Ads.removed(this) && Ads.adDays(this) >= days &&
         System.currentTimeMillis() >= prefs.getLong(Tabs.KEY_ADS_OFFER_UNTIL, 0L)
     card.visibility = if (show) View.VISIBLE else View.GONE
@@ -504,7 +512,12 @@ private fun MainActivity.paintMates() {
                     val message = when (result) {
                         Friends.AddResult.ADDED -> null
                         Friends.AddResult.NOT_FOUND -> getString(R.string.friends_not_found)
-                        Friends.AddResult.FULL -> getString(R.string.friends_full, Friends.max(this))
+                        Friends.AddResult.FULL -> {
+                            friendsFull()
+                            add.isEnabled = true
+                            add.text = getString(R.string.mates_add)
+                            return@runOnUiThread
+                        }
                         Friends.AddResult.ALREADY -> getString(R.string.friends_already)
                         Friends.AddResult.FAILED -> getString(R.string.friends_failed)
                     }
@@ -634,4 +647,28 @@ internal fun MainActivity.paintWidgets() {
     }
     // Lilita One on the new labels, like the rest of the screen.
     gameType(rows)
+}
+
+/**
+ * The friends list is full (1.47). Supporters get 15 places instead of 5, so
+ * for anyone who has not bought it, this is the moment the pack answers a
+ * want they just had: an offer with the price and a buy button, where it was
+ * a toast saying no. Supporters, and the site build, still get the toast.
+ */
+internal fun MainActivity.friendsFull() {
+    if (!Ads.SOLD || Supporter.active(this)) {
+        Toast.makeText(this, getString(R.string.friends_full, Friends.max(this)), Toast.LENGTH_SHORT).show()
+        return
+    }
+    Stats.event(this, "app_offer", mapOf("from" to "friends_full"))
+    val pack = Ads.price()?.let { getString(R.string.ads_offer_body, it) } ?: getString(R.string.ads_offer_body_noprice)
+    androidx.appcompat.app.AlertDialog.Builder(this)
+        .setTitle(R.string.friends_full_title)
+        .setMessage(getString(R.string.friends_full_offer, Friends.MAX, Friends.MAX_SUPPORTER) + "\n\n" + pack)
+        .setPositiveButton(R.string.ads_offer_buy) { _, _ ->
+            Stats.event(this, "app_offer_buy", mapOf("from" to "friends_full"))
+            Ads.buy(this)
+        }
+        .setNegativeButton(R.string.pin_later, null)
+        .show()
 }

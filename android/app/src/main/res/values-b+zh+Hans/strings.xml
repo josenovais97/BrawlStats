@@ -619,4 +619,12 @@
     <string name="fx_body">胜利时撒彩带，全场最佳戴皇冠，升段时放烟花</string>
     <string name="badge_title">显示我的支持者徽章</string>
     <string name="badge_body">好友会看到你的金色名字。支持者专属回应需要开启此项。</string>
+    <string name="tab_profile">资料</string>
+    <string name="tab_builds">配置</string>
+    <string name="profile_no_tag">添加玩家标签，即可在这里看到完整资料：英雄、对战、排位和奖杯。</string>
+    <string name="friends_full_title">好友列表已满</string>
+    <string name="friends_full_offer">你可以添加 %1$d 位好友。成为 Bubble 支持者可达 %2$d 位。</string>
+    <string name="pass_boost_watch">▶ 看一段视频：24 小时双倍 XP</string>
+    <string name="pass_boost_on">⚡ 双倍 XP · 剩余 %1$d 小时</string>
+    <string name="pass_boost_started">双倍 XP 已开启 24 小时：现在完成的任务按双倍计算。</string>
 </resources>

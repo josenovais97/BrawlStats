@@ -240,6 +240,16 @@ const th: UiStrings = {
   'draft.mostBanned': "โดนแบนบ่อยสุดที่นี่",
   'draft.leftOpen': "แรงแต่ไม่ค่อยโดนแบน",
   'meta.banRates': "เรียงตามความถี่ที่ถูกแบนที่นี่ อัตราชนะคือตอนที่ไม่ถูกแบน",
+  'tab.builds': "บิลด์",
+  'chooser.builds': "บิลด์ของบรอว์เลอร์ทุกตัว: ควรซื้ออะไรก่อน",
+  'builds.search': "ค้นหาบรอว์เลอร์…",
+  'builds.all': "ทั้งหมด",
+  'builds.mine': "ของฉัน",
+  'builds.none': "ไม่มีบรอว์เลอร์ชื่อนี้",
+  'build.buyFirst': "ซื้อก่อน",
+  'build.chose': "{n}% เลือก",
+  'build.wins': "ชนะ {n}%",
+  'build.buyFirstCaveat': "จากผู้เล่น {n} คนที่มีเพียงหนึ่งในสองอย่าง",
 };
 
 export default th;

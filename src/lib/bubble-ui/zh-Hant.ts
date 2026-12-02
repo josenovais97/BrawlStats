@@ -240,6 +240,16 @@ const zhHant: UiStrings = {
   'draft.mostBanned': "此處最常被禁用",
   'draft.leftOpen': "強力但很少被禁",
   'meta.banRates': "依在這裡被禁用的頻率排序。勝率為未被禁用時的數據。",
+  'tab.builds': "配置",
+  'chooser.builds': "任何英雄的配置：先買什麼",
+  'builds.search': "搜尋英雄…",
+  'builds.all': "全部",
+  'builds.mine': "我的",
+  'builds.none': "沒有這個名字的英雄。",
+  'build.buyFirst': "優先購買",
+  'build.chose': "{n}% 選擇",
+  'build.wins': "勝率 {n}%",
+  'build.buyFirstCaveat': "根據 {n} 名只擁有其中之一的玩家。",
 };
 
 export default zhHant;

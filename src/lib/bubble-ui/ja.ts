@@ -240,6 +240,16 @@ const ja: UiStrings = {
   'draft.mostBanned': "ここで最も禁止されるキャラ",
   'draft.leftOpen': "強いのに禁止されにくい",
   'meta.banRates': "ここで禁止される頻度順。勝率は禁止されなかった試合のもの。",
+  'tab.builds': "ビルド",
+  'chooser.builds': "どのキャラのビルドも：先に買うべきもの",
+  'builds.search': "キャラを検索…",
+  'builds.all': "すべて",
+  'builds.mine': "所持",
+  'builds.none': "その名前のキャラはいません。",
+  'build.buyFirst': "先に買う",
+  'build.chose': "{n}%が選択",
+  'build.wins': "勝率{n}%",
+  'build.buyFirstCaveat': "2つのうち1つだけを持つ{n}人のプレイヤーから。",
 };
 
 export default ja;

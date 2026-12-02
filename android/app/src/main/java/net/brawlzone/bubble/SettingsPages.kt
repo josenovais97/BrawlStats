@@ -237,12 +237,15 @@ internal fun MainActivity.wireRefresh() {
     val pull = findViewById<SwipeRefreshLayout>(R.id.refresh)
     pull.setColorSchemeColors(getColor(R.color.brand_ink))
     pull.setProgressBackgroundColorSchemeColor(Ui.GOLD)
-    // The pages are four scrolling views in one frame: only the open one counts.
+    // The pages are scrolling views in one frame: only the open one counts.
+    // 1.47: Profile and Builds are web pages, which answer for themselves.
     pull.setOnChildScrollUpCallback { _, _ ->
-        Tabs.PAGES.map { findViewById<ScrollView>(it) }.firstOrNull { it.visibility == View.VISIBLE }?.canScrollVertically(-1) ?: false
+        if (webTabs.isWeb(tab)) webTabs.canScrollUp(tab)
+        else (findViewById<View>(Tabs.PAGES[tab]) as? ScrollView)?.canScrollVertically(-1) ?: false
     }
     pull.setOnRefreshListener {
-        pullRefresh { pull.isRefreshing = false }
+        if (webTabs.isWeb(tab)) webTabs.reload(tab) { pull.isRefreshing = false }
+        else pullRefresh { pull.isRefreshing = false }
     }
     val density = resources.displayMetrics.density
     seasonSwipe = GestureDetector(

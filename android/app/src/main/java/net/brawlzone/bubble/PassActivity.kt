@@ -102,6 +102,8 @@ class PassActivity : AppCompatActivity() {
             else getString(R.string.pass_xp, week.xpInTier, Pass.XP_PER_TIER, week.tier + 1) +
                 // Bubble Supporter (1.46): the doubled XP says so.
                 if (Supporter.active(this)) "  ·  ⭐ 2× XP" else ""
+        // 1.47: a rewarded video for 2x XP, or how long the one watched has left.
+        PassBoost.paint(this, findViewById(R.id.pass_boost), "pass") { paint(animate = false) }
         findViewById<TextView>(R.id.pass_resets).text = getString(R.string.pass_resets, Pass.resetsOn(this, week))
         val streak = findViewById<TextView>(R.id.pass_streak)
         streak.visibility = if (week.streak > 0) View.VISIBLE else View.GONE

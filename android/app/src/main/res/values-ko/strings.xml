@@ -619,4 +619,12 @@
     <string name="fx_body">이기면 꽃가루, 스타 플레이어는 왕관, 랭크 업은 불꽃놀이</string>
     <string name="badge_title">서포터 배지 표시</string>
     <string name="badge_body">친구들에게 내 이름이 금색으로 보여요. 서포터 리액션을 쓰려면 켜 두어야 해요.</string>
+    <string name="tab_profile">프로필</string>
+    <string name="tab_builds">빌드</string>
+    <string name="profile_no_tag">플레이어 태그를 추가하면 여기서 전체 프로필을 볼 수 있어요: 브롤러, 전투, 랭크, 트로피.</string>
+    <string name="friends_full_title">친구 목록이 가득 찼어요</string>
+    <string name="friends_full_offer">친구를 %1$d명까지 추가할 수 있어요. Bubble 서포터는 %2$d명.</string>
+    <string name="pass_boost_watch">▶ 영상 보기: 24시간 동안 XP 2배</string>
+    <string name="pass_boost_on">⚡ XP 2배 · %1$d시간 남음</string>
+    <string name="pass_boost_started">24시간 동안 XP 2배: 지금 완료한 퀘스트는 두 배로 계산돼요.</string>
 </resources>

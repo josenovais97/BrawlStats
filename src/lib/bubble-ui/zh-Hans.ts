@@ -240,6 +240,16 @@ const zhHans: UiStrings = {
   'draft.mostBanned': "此处最常被禁用",
   'draft.leftOpen': "强力但很少被禁",
   'meta.banRates': "按在这里被禁用的频率排序。胜率为未被禁用时的数据。",
+  'tab.builds': "配置",
+  'chooser.builds': "任意英雄的配置：先买什么",
+  'builds.search': "搜索英雄…",
+  'builds.all': "全部",
+  'builds.mine': "我的",
+  'builds.none': "没有这个名字的英雄。",
+  'build.buyFirst': "优先购买",
+  'build.chose': "{n}% 选择",
+  'build.wins': "胜率 {n}%",
+  'build.buyFirstCaveat': "基于 {n} 名只拥有其中之一的玩家。",
 };
 
 export default zhHans;

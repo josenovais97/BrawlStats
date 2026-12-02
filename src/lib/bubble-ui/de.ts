@@ -240,6 +240,16 @@ const de: UiStrings = {
   'draft.mostBanned': "Hier am meisten gesperrt",
   'draft.leftOpen': "Stark, selten gesperrt",
   'meta.banRates': "Sortiert danach, wie oft er hier gesperrt wird. Die Siegquote gilt, wenn er durchkommt.",
+  'tab.builds': "Builds",
+  'chooser.builds': "Der Build für jeden Brawler: was du zuerst kaufst",
+  'builds.search': "Brawler suchen…",
+  'builds.all': "Alle",
+  'builds.mine': "Meine",
+  'builds.none': "Kein Brawler mit diesem Namen.",
+  'build.buyFirst': "Zuerst kaufen",
+  'build.chose': "{n}% wählten es",
+  'build.wins': "{n}% Siege",
+  'build.buyFirstCaveat': "Von {n} Spielern, die nur eins von beiden besitzen.",
 };
 
 export default de;

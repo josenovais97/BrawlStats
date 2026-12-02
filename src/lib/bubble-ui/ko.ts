@@ -240,6 +240,16 @@ const ko: UiStrings = {
   'draft.mostBanned': "여기서 가장 많이 밴",
   'draft.leftOpen': "강한데 잘 안 밴됨",
   'meta.banRates': "여기서 밴되는 빈도순이에요. 승률은 밴되지 않았을 때 기준이에요.",
+  'tab.builds': "빌드",
+  'chooser.builds': "모든 브롤러의 빌드: 먼저 살 것",
+  'builds.search': "브롤러 검색…",
+  'builds.all': "전체",
+  'builds.mine': "내 브롤러",
+  'builds.none': "그 이름의 브롤러가 없어요.",
+  'build.buyFirst': "먼저 구매",
+  'build.chose': "{n}%가 선택",
+  'build.wins': "승률 {n}%",
+  'build.buyFirstCaveat': "둘 중 하나만 가진 플레이어 {n}명 기준.",
 };
 
 export default ko;

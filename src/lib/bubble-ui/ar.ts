@@ -240,6 +240,16 @@ const ar: UiStrings = {
   'draft.mostBanned': "الأكثر حظرًا هنا",
   'draft.leftOpen': "قوي ونادرًا ما يُحظر",
   'meta.banRates': "مرتبة حسب عدد مرات الحظر هنا. نسبة الفوز تُحسب عندما لا يُحظر.",
+  'tab.builds': "البناءات",
+  'chooser.builds': "بناء أي بطل: ماذا تشتري أولًا",
+  'builds.search': "ابحث عن بطل…",
+  'builds.all': "الكل",
+  'builds.mine': "أبطالي",
+  'builds.none': "لا يوجد بطل بهذا الاسم.",
+  'build.buyFirst': "اشترِ أولًا",
+  'build.chose': "اختاره {n}%",
+  'build.wins': "فوز {n}%",
+  'build.buyFirstCaveat': "من {n} لاعبًا يملكون واحدًا فقط من الاثنين.",
 };
 
 export default ar;

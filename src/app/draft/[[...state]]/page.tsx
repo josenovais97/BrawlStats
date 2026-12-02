@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { BubbleAppStrip } from '@/components/bubble/app-strip';
 import { BrawlerChooser } from '@/components/draft/brawler-chooser';
 import { DraftPicks } from '@/components/draft/draft-picks';
 import { MapArt } from '@/components/maps/map-art';
@@ -551,6 +552,9 @@ export default async function DraftPage({ params }: PageProps) {
           </section>
         </>
       )}
+
+      {/* This tool without leaving the game: the bubble's Draft tab (2026-12-02). */}
+      {pool.length > 0 ? <BubbleAppStrip from="draft" /> : null}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { gadgetIconUrl, gearIconUrl, getBrawlerMap, starPowerIconUrl } from '@/l
 import { getOfficialBrawlers } from '@/lib/bs-api';
 import { BrawlApiError } from '@/lib/errors';
 import { errorResponse, okResponse } from '@/lib/route-helpers';
-import { getBrawlerBuild } from '@/lib/stats';
+import { getBrawlerAbilityChoices, getBrawlerBuild, type AbilityChoice } from '@/lib/stats';
 
 /**
  * GET /api/v1/brawler-build/123
@@ -30,16 +30,19 @@ export async function GET(
       return errorResponse(new BrawlApiError('notFound', 'Not a brawler id'));
     }
 
-    const [build, brawlerMeta, official] = await Promise.all([
+    const [build, brawlerMeta, official, choices] = await Promise.all([
       getBrawlerBuild(brawlerId),
       getBrawlerMap().catch(() => new Map()),
       getOfficialBrawlers()
         .then((r) => r.items.find((b) => b.id === brawlerId))
         .catch(() => undefined),
+      // Which one people buy first (2026-12-02, the Builds tab): a failure
+      // here costs the card that block, never the build itself.
+      getBrawlerAbilityChoices(brawlerId).catch(() => null),
     ]);
 
     if (!build || build.sampleSize === 0) {
-      return okResponse({ brawlerId, owners: 0, gears: [], starPower: null, gadget: null });
+      return okResponse({ brawlerId, owners: 0, gears: [], starPower: null, gadget: null, firstBuy: null });
     }
 
     // The artwork mirror names star powers and gadgets; the official catalogue
@@ -75,6 +78,34 @@ export async function GET(
       };
     };
 
+    /*
+     * "Buy first" (2026-12-02): among players who own exactly one of the two
+     * gadgets (or star powers), the one most of them chose. The same reading
+     * as the brawler page's "Most owners buy ... first" line, and published on
+     * the same terms: only with two options to choose between, so a brawler
+     * with one known gadget never gets advice that is no choice at all.
+     */
+    const firstPick = (rows: AbilityChoice[] | undefined) => {
+      const top = rows && rows.length > 1 ? rows[0] : undefined;
+      const named = top ? accessories.get(top.itemId) : undefined;
+      if (!top || !named) return null;
+      return {
+        itemId: top.itemId,
+        name: named.name,
+        imageUrl: named.imageUrl,
+        share: top.share,
+        winRate: top.winRate,
+      };
+    };
+    const firstBuy = choices
+      ? {
+          gadget: firstPick(choices.gadgets),
+          starPower: firstPick(choices.starPowers),
+          players: choices.sampleSize,
+          confidence: choices.confidence,
+        }
+      : null;
+
     return okResponse({
       brawlerId,
       owners: build.sampleSize,
@@ -87,6 +118,7 @@ export async function GET(
       })),
       starPower: ability(build.starPowers),
       gadget: ability(build.gadgets),
+      firstBuy: firstBuy && (firstBuy.gadget || firstBuy.starPower) ? firstBuy : null,
     });
   } catch (error) {
     return errorResponse(error);

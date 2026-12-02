@@ -104,11 +104,14 @@ class HomeActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         gameType(findViewById(R.id.root))
         fitSystemBars()
-        // 1.43: four tabs over a bottom bar.
+        // 1.47: Profile and Builds, the two web pages among the tabs.
+        webTabs = WebTabs(this)
+        // 1.43: tabs over a bottom bar.
         for ((index, id) in Tabs.NAV.withIndex()) findViewById<View>(id).setOnClickListener {
             // 1.45: the open tab's own button goes back to its start: the Settings menu, or the top of the page.
             if (index == tab) {
                 if (index == Tabs.SETTINGS && SettingsPages.open >= 0) openSettingsGroup(-1)
+                else if (webTabs.isWeb(index)) webTabs.toTop(index)
                 else findViewById<android.widget.ScrollView>(Tabs.PAGES[index]).smoothScrollTo(0, 0)
             } else selectTab(index)
         }
@@ -199,7 +202,8 @@ class HomeActivity : AppCompatActivity() {
         // 1.43: four scrolling pages over a bottom bar. The pages take the top
         // and sides; the bar takes the gesture area; with the keyboard up the
         // bar steps aside and the open page scrolls the field into view.
-        val pages = Tabs.PAGES.map { findViewById<android.widget.ScrollView>(it) }
+        // 1.47: two of them are frames holding a WebView, so ViewGroup, not ScrollView.
+        val pages = Tabs.PAGES.map { findViewById<android.view.ViewGroup>(it) }
         val nav = findViewById<View>(R.id.bottom_nav)
         val adFrame = findViewById<View>(R.id.ad_frame)
         for (page in pages) page.clipToPadding = false
@@ -212,7 +216,7 @@ class HomeActivity : AppCompatActivity() {
             nav.setPadding(bars.left, 0, bars.right, bars.bottom)
             for (page in pages) page.setPadding(bars.left, bars.top, bars.right, if (ime > 0) ime else 0)
             if (ime > 0) {
-                val scroll = pages.firstOrNull { it.visibility == View.VISIBLE }
+                val scroll = pages.firstOrNull { it.visibility == View.VISIBLE } as? android.widget.ScrollView
                 scroll?.findFocus()?.let { focused ->
                     scroll.post {
                         val box = android.graphics.Rect()
@@ -334,6 +338,7 @@ class HomeActivity : AppCompatActivity() {
     override fun onDestroy() {
         Store.release()
         Ads.release()
+        if (::webTabs.isInitialized) webTabs.destroy()
         super.onDestroy()
     }
 
@@ -451,7 +456,11 @@ class HomeActivity : AppCompatActivity() {
 
     // ---------------------------------------------------------- 1.43: tabs
 
-    private var tab = Tabs.HOME
+    internal var tab = Tabs.HOME
+        private set
+
+    /** 1.47: the Profile and Builds pages (made in onCreate, before the first tab is shown). */
+    internal lateinit var webTabs: WebTabs
 
     /** Shows a tab; counted (anonymously) when a person taps it. */
     internal fun selectTab(index: Int, track: Boolean = true) {
@@ -459,6 +468,7 @@ class HomeActivity : AppCompatActivity() {
         if (track && next != tab) Stats.event(this, "app_tab", mapOf("tab" to Tabs.NAMES[next]))
         tab = next
         paintTabs(next)
+        webTabs.shown(next)
         if (next == Tabs.SQUAD) paintSquad()
         // 1.45: leaving Settings closes the open group, so it starts at its menu again.
         if (next == Tabs.SETTINGS) paintSettingsPages() else if (SettingsPages.open >= 0) SettingsPages.open = -1
@@ -475,7 +485,7 @@ class HomeActivity : AppCompatActivity() {
         selectTab(index, track = false)
         // 1.45: a setting lives in a group of the Settings menu; open the one that holds it.
         if (index == Tabs.SETTINGS) openSettingsGroupOf(target)
-        val scroll = page as android.widget.ScrollView
+        val scroll = page as? android.widget.ScrollView ?: return
         scroll.post {
             val box = android.graphics.Rect()
             target.getDrawingRect(box)
@@ -735,7 +745,7 @@ class HomeActivity : AppCompatActivity() {
         val go = findViewById<TextView>(R.id.friends_go)
         add.setOnClickListener {
             if (Friends.tags(this).size >= Friends.max(this)) {
-                android.widget.Toast.makeText(this, getString(R.string.friends_full, Friends.max(this)), android.widget.Toast.LENGTH_SHORT).show()
+                friendsFull()
                 return@setOnClickListener
             }
             editor.visibility = View.VISIBLE
@@ -763,7 +773,10 @@ class HomeActivity : AppCompatActivity() {
                     val message = when (result) {
                         Friends.AddResult.ADDED -> null
                         Friends.AddResult.NOT_FOUND -> getString(R.string.friends_not_found)
-                        Friends.AddResult.FULL -> getString(R.string.friends_full, Friends.max(this))
+                        Friends.AddResult.FULL -> {
+                            friendsFull()
+                            return@runOnUiThread
+                        }
                         Friends.AddResult.ALREADY -> getString(R.string.friends_already)
                         Friends.AddResult.FAILED -> getString(R.string.friends_failed)
                     }
@@ -837,10 +850,11 @@ class HomeActivity : AppCompatActivity() {
                                 if (isFinishing || isDestroyed) return@told
                                 val message = when (result) {
                                     Friends.AddResult.ADDED, Friends.AddResult.ALREADY -> getString(R.string.invite_added, name)
-                                    Friends.AddResult.FULL -> getString(R.string.friends_full, Friends.max(this))
+                                    Friends.AddResult.FULL -> null
                                     else -> getString(R.string.friends_failed)
                                 }
-                                android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
+                                if (message == null) friendsFull()
+                                else android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
                                 paintFriends()
                                 Thread { Widgets.updateAll(app) }.start()
                             }

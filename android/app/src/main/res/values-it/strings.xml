@@ -619,4 +619,12 @@
     <string name="fx_body">Coriandoli quando vinci, una corona per il Giocatore stella, fuochi d’artificio quando sali di rango</string>
     <string name="badge_title">Mostra il mio badge Sostenitore</string>
     <string name="badge_body">Gli amici vedono il tuo nome in oro. Le reazioni Sostenitore richiedono che sia attivo.</string>
+    <string name="tab_profile">Profilo</string>
+    <string name="tab_builds">Build</string>
+    <string name="profile_no_tag">Aggiungi il tuo tag giocatore per vedere qui il profilo completo: brawler, battaglie, Ranked e trofei.</string>
+    <string name="friends_full_title">La tua lista amici è piena</string>
+    <string name="friends_full_offer">Puoi aggiungere %1$d amici. Con Sostenitore di Bubble diventano %2$d.</string>
+    <string name="pass_boost_watch">▶ Guarda un video: 2× XP per 24 ore</string>
+    <string name="pass_boost_on">⚡ 2× XP · ancora %1$d h</string>
+    <string name="pass_boost_started">2× XP attivo per 24 ore: le missioni che completi ora contano doppio.</string>
 </resources>

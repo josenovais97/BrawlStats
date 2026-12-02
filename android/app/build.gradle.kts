@@ -61,6 +61,8 @@ android {
      */
     manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
     buildConfigField("String", "BANNER_UNIT", "\"ca-app-pub-3940256099942544/9214589741\"")
+    // The rewarded video (1.47): Google's sample unit outside a release.
+    buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-3940256099942544/5224354917\"")
   }
 
   /*
@@ -133,6 +135,9 @@ android {
       // The real AdMob app and its one banner (1.46).
       manifestPlaceholders["admobAppId"] = "ca-app-pub-9381565116085110~9819416082"
       buildConfigField("String", "BANNER_UNIT", "\"ca-app-pub-9381565116085110/8599889090\"")
+      // The real rewarded unit (1.47). Empty turns the video off in the
+      // release, so it ships dark until the owner creates the unit in AdMob.
+      buildConfigField("String", "REWARDED_UNIT", "\"\"")
     }
     /*
      * "Bubble Test" (1.40): a release build under its own package and name,
@@ -151,6 +156,7 @@ android {
       // Back to Google's sample ad IDs: a test build never shows a real ad.
       manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
       buildConfigField("String", "BANNER_UNIT", "\"ca-app-pub-3940256099942544/9214589741\"")
+      buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-3940256099942544/5224354917\"")
     }
   }
   /*

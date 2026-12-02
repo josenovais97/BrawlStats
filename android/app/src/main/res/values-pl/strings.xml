@@ -619,4 +619,12 @@
     <string name="fx_body">Konfetti po wygranej, korona dla Gwiazdy meczu, fajerwerki przy awansie rangi</string>
     <string name="badge_title">Pokazuj moją odznakę Wspierającego</string>
     <string name="badge_body">Znajomi widzą twoją nazwę na złoto. Reakcje Wspierającego wymagają włączenia.</string>
+    <string name="tab_profile">Profil</string>
+    <string name="tab_builds">Buildy</string>
+    <string name="profile_no_tag">Dodaj swój tag gracza, aby zobaczyć tu cały profil: brawlerów, bitwy, Ranked i trofea.</string>
+    <string name="friends_full_title">Twoja lista znajomych jest pełna</string>
+    <string name="friends_full_offer">Możesz dodać %1$d znajomych. Ze Wspierającym Bubble aż %2$d.</string>
+    <string name="pass_boost_watch">▶ Obejrzyj wideo: 2× XP na 24 godziny</string>
+    <string name="pass_boost_on">⚡ 2× XP · zostało %1$d h</string>
+    <string name="pass_boost_started">2× XP włączone na 24 godziny: zadania ukończone teraz liczą się podwójnie.</string>
 </resources>

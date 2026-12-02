@@ -619,4 +619,12 @@
     <string name="fx_body">קונפטי בניצחון, כתר לשחקן הכוכב, זיקוקים בעלייה בדרגה</string>
     <string name="badge_title">הצגת תג התומכים שלי</string>
     <string name="badge_body">החברים רואים את השם שלך בזהב. תגובות התומכים דורשות שזה יהיה פועל.</string>
+    <string name="tab_profile">פרופיל</string>
+    <string name="tab_builds">בניות</string>
+    <string name="profile_no_tag">הוסיפו את תג השחקן כדי לראות כאן את הפרופיל המלא: ברולרים, קרבות, Ranked וגביעים.</string>
+    <string name="friends_full_title">רשימת החברים מלאה</string>
+    <string name="friends_full_offer">אפשר להוסיף %1$d חברים. עם תומכי Bubble זה %2$d.</string>
+    <string name="pass_boost_watch">▶ צפו בסרטון: ‎2× XP ל-24 שעות</string>
+    <string name="pass_boost_on">⚡ ‎2× XP · נשארו %1$d שע׳</string>
+    <string name="pass_boost_started">‎2× XP פעיל ל-24 שעות: משימות שתסיימו עכשיו נספרות כפול.</string>
 </resources>

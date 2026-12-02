@@ -619,4 +619,12 @@
     <string name="fx_body">Конфетти за победу, корона за звёздного игрока, фейерверк при повышении ранга</string>
     <string name="badge_title">Показывать мой значок спонсора</string>
     <string name="badge_body">Друзья видят твоё имя золотым. Для реакций спонсора это должно быть включено.</string>
+    <string name="tab_profile">Профиль</string>
+    <string name="tab_builds">Сборки</string>
+    <string name="profile_no_tag">Добавь свой тег игрока, чтобы видеть здесь весь профиль: бойцы, бои, рейтинговые и кубки.</string>
+    <string name="friends_full_title">Список друзей заполнен</string>
+    <string name="friends_full_offer">Можно добавить %1$d друзей. Со спонсорством Bubble — %2$d.</string>
+    <string name="pass_boost_watch">▶ Посмотри видео: 2× XP на 24 часа</string>
+    <string name="pass_boost_on">⚡ 2× XP · осталось %1$d ч</string>
+    <string name="pass_boost_started">2× XP включён на 24 часа: задания, выполненные сейчас, считаются вдвойне.</string>
 </resources>

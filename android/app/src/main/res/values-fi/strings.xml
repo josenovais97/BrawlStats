@@ -619,4 +619,12 @@
     <string name="fx_body">Konfettia voitosta, kruunu tähtipelaajalle, ilotulitus rankin noustessa</string>
     <string name="badge_title">Näytä tukijamerkkini</string>
     <string name="badge_body">Kaverit näkevät nimesi kultaisena. Tukijan reaktiot vaativat tämän päälle.</string>
+    <string name="tab_profile">Profiili</string>
+    <string name="tab_builds">Buildit</string>
+    <string name="profile_no_tag">Lisää pelaajatagisi, niin näet koko profiilisi täällä: brawlerit, ottelut, Ranked ja pokaalit.</string>
+    <string name="friends_full_title">Kaverilistasi on täynnä</string>
+    <string name="friends_full_offer">Voit lisätä %1$d kaveria. Bubble-tukijana %2$d.</string>
+    <string name="pass_boost_watch">▶ Katso video: 2× XP 24 tunniksi</string>
+    <string name="pass_boost_on">⚡ 2× XP · %1$d h jäljellä</string>
+    <string name="pass_boost_started">2× XP on päällä 24 tuntia: nyt suoritetut tehtävät lasketaan tuplana.</string>
 </resources>

@@ -240,6 +240,16 @@ const he: UiStrings = {
   'draft.mostBanned': "הכי נפסלים כאן",
   'draft.leftOpen': "חזקים שכמעט לא נפסלים",
   'meta.banRates': "מסודר לפי כמה פעמים נפסל כאן. אחוז הניצחון הוא כשהוא לא נפסל.",
+  'tab.builds': "בניות",
+  'chooser.builds': "הבנייה של כל בראולר: מה לקנות קודם",
+  'builds.search': "חפשו בראולר…",
+  'builds.all': "הכול",
+  'builds.mine': "שלי",
+  'builds.none': "אין בראולר בשם הזה.",
+  'build.buyFirst': "לקנות קודם",
+  'build.chose': "{n}% בחרו בו",
+  'build.wins': "{n}% ניצחונות",
+  'build.buyFirstCaveat': "מתוך {n} שחקנים שיש להם רק אחד מהשניים.",
 };
 
 export default he;

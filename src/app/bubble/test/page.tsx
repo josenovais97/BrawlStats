@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/bubble/test' },
   title: 'Help launch BrawlZone Bubble on Google Play',
   description:
-    'Join the Google Play test of BrawlZone Bubble, the draft helper that floats over Brawl Stars. Three taps, free, no ads.',
+    'Join the Google Play test of BrawlZone Bubble, the draft helper that floats over Brawl Stars. Three taps, free.',
   robots: { index: false, follow: true },
 };
 
@@ -147,7 +147,7 @@ export default function BubbleTestPage() {
           )}
 
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {[t('Free'), t('No ads'), t('Updates through Google Play'), t('Keeps your tag and settings')].map((item) => (
+            {[t('Free'), t('No ads over the game'), t('Updates through Google Play'), t('Keeps your tag and settings')].map((item) => (
               <li key={item} className="flex items-center gap-2 text-sm font-semibold">
                 <Check aria-hidden className="size-4 text-victory" />
                 {item}

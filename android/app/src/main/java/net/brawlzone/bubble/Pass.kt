@@ -44,6 +44,12 @@ object Pass {
     private const val KEY_SEEN_XP = "seen_xp"
     private const val KEY_NEW_WEEK_SENT = "new_week_sent"
     private const val KEY_LAST_WEEK_QUESTS = "last_week_quests"
+    private const val KEY_BOOST_UNTIL = "boost_until"
+    private const val KEY_BOOSTED = "boosted"
+    private const val KEY_BOOSTED_WEEK = "boosted_week"
+
+    /** How long one rewarded video doubles quest XP (1.47). */
+    const val BOOST_MS = 24 * 60 * 60 * 1000L
 
     /** App events the panel and the app report (BubbleService.AppBridge.quest, reviewSeen, FeedView). */
     val APP_EVENTS = setOf("draft", "ask", "counters", "review", "react")
@@ -183,7 +189,26 @@ object Pass {
         }
     }
 
-    /** The week as it stands, without side effects. Null without a tag. */
+    /*
+     * 2x XP for 24 hours, for watching one video (1.47, Play build; see Ads).
+     *
+     * Quests finished while it runs are written down, and those stay double
+     * for the rest of the week. Doubling every quest while the 24 hours last
+     * would take the XP (and a tier) back away when they end, because the week
+     * is worked out again from the games each time it is drawn.
+     */
+    fun boostUntil(context: Context): Long = prefs(context).getLong(KEY_BOOST_UNTIL, 0L)
+
+    fun boostActive(context: Context): Boolean = boostUntil(context) > System.currentTimeMillis()
+
+    fun startBoost(context: Context) {
+        prefs(context).edit().putLong(KEY_BOOST_UNTIL, System.currentTimeMillis() + BOOST_MS).apply()
+    }
+
+    /**
+     * The week as it stands. Null without a tag. Its one side effect (1.47):
+     * a quest seen finished during a 2x boost is recorded as boosted.
+     */
     fun week(context: Context): Week? {
         val tag = Account.tag(context).ifEmpty { return null }
         val start = weekStart()
@@ -193,11 +218,23 @@ object Pass {
         // The week's games, read once for all seven quests (this runs on the main thread).
         val since = start.toInstant().toEpochMilli()
         val games = Tally.battles(context, tag).filter { it.at >= since }.sortedBy { it.at }
-        // Bubble Supporter (1.46): every quest is worth double.
-        val boost = if (Supporter.active(context)) 2 else 1
+        // Bubble Supporter (1.46): every quest is worth double. A rewarded
+        // video (1.47): the quests finished in its 24 hours are.
+        val supporter = Supporter.active(context)
+        val boostOn = !supporter && boostActive(context)
+        val p = prefs(context)
+        val id = weekId(start)
+        val boosted = (if (p.getString(KEY_BOOSTED_WEEK, null) == id) p.getStringSet(KEY_BOOSTED, null) else null)
+            ?.toMutableSet() ?: mutableSetOf()
+        var grew = false
         val quests = picked.map { (kind, mode) ->
-            Quest(kind, progress(context, tag, start, games, kind, mode), mode, (Math.round(kind.xp * factor / 25.0) * 25).toInt() * boost)
+            val progress = progress(context, tag, start, games, kind, mode)
+            val key = kind.key + ":" + (mode ?: "")
+            if (boostOn && progress >= kind.target && boosted.add(key)) grew = true
+            val double = supporter || key in boosted
+            Quest(kind, progress, mode, (Math.round(kind.xp * factor / 25.0) * 25).toInt() * if (double) 2 else 1)
         }
+        if (grew) p.edit().putString(KEY_BOOSTED_WEEK, id).putStringSet(KEY_BOOSTED, boosted).apply()
         val xp = quests.filter { it.done }.sumOf { it.xp }
         val tier = (xp / XP_PER_TIER).coerceAtMost(TIERS)
         return Week(start, quests, xp, tier, Rings.legendaryFor(start.toLocalDate().toEpochDay()), prefs(context).getInt(KEY_STREAK, 0))

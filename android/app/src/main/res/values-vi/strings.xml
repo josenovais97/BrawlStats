@@ -619,4 +619,12 @@
     <string name="fx_body">Pháo giấy khi thắng, vương miện cho Ngôi sao trận đấu, pháo hoa khi lên hạng</string>
     <string name="badge_title">Hiện huy hiệu Người ủng hộ của tôi</string>
     <string name="badge_body">Bạn bè thấy tên bạn màu vàng. Biểu cảm Người ủng hộ cần bật mục này.</string>
+    <string name="tab_profile">Hồ sơ</string>
+    <string name="tab_builds">Trang bị</string>
+    <string name="profile_no_tag">Thêm tag người chơi để xem toàn bộ hồ sơ tại đây: brawler, trận đấu, Xếp hạng và cúp.</string>
+    <string name="friends_full_title">Danh sách bạn bè đã đầy</string>
+    <string name="friends_full_offer">Bạn có thể thêm %1$d bạn. Người ủng hộ Bubble được %2$d.</string>
+    <string name="pass_boost_watch">▶ Xem video: 2× XP trong 24 giờ</string>
+    <string name="pass_boost_on">⚡ 2× XP · còn %1$d giờ</string>
+    <string name="pass_boost_started">2× XP bật trong 24 giờ: nhiệm vụ hoàn thành bây giờ được tính gấp đôi.</string>
 </resources>

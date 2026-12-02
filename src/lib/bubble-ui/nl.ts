@@ -240,6 +240,16 @@ const nl: UiStrings = {
   'draft.mostBanned': "Hier het vaakst geblokkeerd",
   'draft.leftOpen': "Sterk, zelden geblokkeerd",
   'meta.banRates': "Gesorteerd op hoe vaak hij hier geblokkeerd wordt. Het winstpercentage geldt als hij erdoor komt.",
+  'tab.builds': "Builds",
+  'chooser.builds': "De build van elke knokker: wat je eerst koopt",
+  'builds.search': "Zoek een knokker…",
+  'builds.all': "Alle",
+  'builds.mine': "Mijn",
+  'builds.none': "Geen knokker met die naam.",
+  'build.buyFirst': "Eerst kopen",
+  'build.chose': "{n}% koos dit",
+  'build.wins': "{n}% winst",
+  'build.buyFirstCaveat': "Van {n} spelers die maar één van de twee hebben.",
 };
 
 export default nl;

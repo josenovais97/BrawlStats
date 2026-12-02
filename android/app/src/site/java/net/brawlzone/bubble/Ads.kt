@@ -42,4 +42,16 @@ object Ads {
 
     @Suppress("UNUSED_PARAMETER")
     fun restore(activity: Activity) = Unit
+
+    /** No rewarded video either (1.47). */
+    val REWARDED: Boolean get() = false
+
+    @Suppress("UNUSED_PARAMETER")
+    fun rewardedReady(context: Context): Boolean = false
+
+    @Suppress("UNUSED_PARAMETER")
+    fun loadRewarded(activity: Activity, onReady: (() -> Unit)? = null) = Unit
+
+    @Suppress("UNUSED_PARAMETER")
+    fun showRewarded(activity: Activity, onReward: () -> Unit, onClosed: () -> Unit = {}): Boolean = false
 }

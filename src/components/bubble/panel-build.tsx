@@ -40,6 +40,19 @@ interface BuildResponse {
   gears: BuildItem[];
   starPower: BuildItem | null;
   gadget: BuildItem | null;
+  /** Which one players who own just one of the two chose (2026-12-02). */
+  firstBuy?: FirstBuy | null;
+}
+
+interface FirstBuyItem extends BuildItem {
+  /** 0-1, among the players who chose this one; null below the sample floor. */
+  winRate: number | null;
+}
+
+interface FirstBuy {
+  gadget: FirstBuyItem | null;
+  starPower: FirstBuyItem | null;
+  players: number;
 }
 
 /**
@@ -92,6 +105,8 @@ export function BuildCard({
   onPickBrawler,
   onPickMap,
   onClose,
+  buildFirst = false,
+  counterButton = true,
 }: {
   ref: React.Ref<HTMLElement>;
   entry: BuildBrawler & { metaScore?: number | null; tier?: Tier };
@@ -100,6 +115,10 @@ export function BuildCard({
   onPickBrawler?: (brawlerId: number) => void;
   onPickMap?: (modeKey: string, mapName: string) => void;
   onClose?: () => void;
+  /** Opened from the Builds tab: what to buy goes straight under the name. */
+  buildFirst?: boolean;
+  /** "Show what beats it" needs the panel's Counters tab; the app's Builds page has none. */
+  counterButton?: boolean;
 }) {
   const { t, name, lang } = usePanelI18n();
   const account = useBubbleAccount();
@@ -127,6 +146,36 @@ export function BuildCard({
     w.__bzOpenTab?.('counters');
     w.__bzOpenCounter?.(entry.brawlerId);
   };
+
+  /* What to buy: "Buy first" when there is a choice to make, then what owners
+     have. Above everything else when the Builds tab opened the sheet, since
+     that is the one question it was opened to answer. */
+  const buildBlock = (
+    <>
+      {build && build !== 'error' && build.firstBuy ? <BuyFirst first={build.firstBuy} /> : null}
+      <div>
+        <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-muted">{t('build.mostOwned')}</p>
+        {build === undefined ? (
+          <p className="text-xs text-muted">{t('build.loading')}</p>
+        ) : build === 'error' || build.owners === 0 ? (
+          <p className="text-xs leading-relaxed text-muted">{t('build.noOwners')}</p>
+        ) : (
+          <div className="grid gap-1.5 rounded-xl bg-surface-2/50 p-2">
+            {build.starPower ? <BuildRow item={build.starPower} kind={name('Star Power')} /> : null}
+            {build.gadget ? <BuildRow item={build.gadget} kind={name('Gadget')} /> : null}
+            {build.gears.map((gear) => (
+              <BuildRow key={gear.itemId} item={gear} kind={name('Gear')} />
+            ))}
+            {build.gears.length === 0 && !build.starPower && !build.gadget ? (
+              <p className="text-xs leading-relaxed text-muted">{t('build.nothing')}</p>
+            ) : (
+              <p className="pt-0.5 text-[10px] leading-relaxed text-muted">{t('build.caveat', { n: build.owners.toLocaleString(lang) })}</p>
+            )}
+          </div>
+        )}
+      </div>
+    </>
+  );
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={name(entry.brawlerName)}>
@@ -187,6 +236,7 @@ export function BuildCard({
         </header>
 
         <div className="space-y-3.5 px-3.5 pb-5 pt-3">
+          {buildFirst ? buildBlock : null}
           {modes ? <BrawlerExtras id={entry.brawlerId} modes={modes} onPickBrawler={onPickBrawler} onPickMap={onPickMap} /> : null}
 
           {detail && detail.strong.length > 0 ? (
@@ -196,33 +246,15 @@ export function BuildCard({
             <Faces title={t('sheet.bestWith')} rows={detail.mates.slice(0, 4)} portraits={portraits} onPick={onPickBrawler} positive />
           ) : null}
 
-          <div>
-            <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-muted">{t('build.mostOwned')}</p>
-            {build === undefined ? (
-              <p className="text-xs text-muted">{t('build.loading')}</p>
-            ) : build === 'error' || build.owners === 0 ? (
-              <p className="text-xs leading-relaxed text-muted">{t('build.noOwners')}</p>
-            ) : (
-              <div className="grid gap-1.5 rounded-xl bg-surface-2/50 p-2">
-                {build.starPower ? <BuildRow item={build.starPower} kind={name('Star Power')} /> : null}
-                {build.gadget ? <BuildRow item={build.gadget} kind={name('Gadget')} /> : null}
-                {build.gears.map((gear) => (
-                  <BuildRow key={gear.itemId} item={gear} kind={name('Gear')} />
-                ))}
-                {build.gears.length === 0 && !build.starPower && !build.gadget ? (
-                  <p className="text-xs leading-relaxed text-muted">{t('build.nothing')}</p>
-                ) : (
-                  <p className="pt-0.5 text-[10px] leading-relaxed text-muted">{t('build.caveat', { n: build.owners.toLocaleString(lang) })}</p>
-                )}
-              </div>
-            )}
-          </div>
+          {buildFirst ? null : buildBlock}
 
           {detail ? <MiniTrend points={detail.trend} title={t('sheet.trend')} /> : null}
 
-          <button type="button" onClick={counterIt} className="btn-game flex w-full items-center justify-center gap-2 bg-brand px-3 py-2 text-sm text-brand-ink">
-            {t('sheet.counterIt')}
-          </button>
+          {counterButton ? (
+            <button type="button" onClick={counterIt} className="btn-game flex w-full items-center justify-center gap-2 bg-brand px-3 py-2 text-sm text-brand-ink">
+              {t('sheet.counterIt')}
+            </button>
+          ) : null}
         </div>
       </section>
     </div>
@@ -448,6 +480,51 @@ function BrawlerExtras({
           </ul>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * "Buy first" (2026-12-02): of the players who own just one of a brawler's two
+ * gadgets (or star powers), the share who chose this one, and how their games
+ * on it went. A real choice, unlike "most owned", where long-time owners hold
+ * both and the split sits near 50%.
+ */
+function BuyFirst({ first }: { first: FirstBuy }) {
+  const { t, name, lang } = usePanelI18n();
+  return (
+    <div>
+      <p className="mb-1 text-[10px] font-bold uppercase tracking-wide text-brand">{t('build.buyFirst')}</p>
+      <div className="grid gap-1.5 rounded-xl border-2 border-brand/45 bg-brand/10 p-2">
+        {first.gadget ? <FirstBuyRow item={first.gadget} kind={name('Gadget')} /> : null}
+        {first.starPower ? <FirstBuyRow item={first.starPower} kind={name('Star Power')} /> : null}
+        <p className="pt-0.5 text-[10px] leading-relaxed text-muted">
+          {t('build.buyFirstCaveat', { n: first.players.toLocaleString(lang) })}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function FirstBuyRow({ item, kind }: { item: FirstBuyItem; kind: string }) {
+  const { t, name } = usePanelI18n();
+  return (
+    <div className="flex items-center gap-2">
+      {item.imageUrl ? (
+        <Image src={item.imageUrl} alt="" width={28} height={28} className="size-7 shrink-0" unoptimized />
+      ) : (
+        <span className="size-7 shrink-0 rounded bg-surface-2" />
+      )}
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] font-bold">{name(item.name)}</span>
+        <span className="block text-[10px] text-muted">{kind}</span>
+      </span>
+      <span className="shrink-0 text-end leading-tight">
+        <span className="block text-xs font-bold tabular-nums text-brand">{t('build.chose', { n: Math.round(item.share * 100) })}</span>
+        {item.winRate !== null ? (
+          <span className="block text-[10px] font-semibold tabular-nums text-victory">{t('build.wins', { n: Math.round(item.winRate * 100) })}</span>
+        ) : null}
+      </span>
     </div>
   );
 }

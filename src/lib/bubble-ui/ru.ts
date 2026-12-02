@@ -240,6 +240,16 @@ const ru: UiStrings = {
   'draft.mostBanned': "Чаще всего запрещают здесь",
   'draft.leftOpen': "Сильные, редко запрещают",
   'meta.banRates': "По тому, как часто их здесь запрещают. Процент побед — когда их не запретили.",
+  'tab.builds': "Сборки",
+  'chooser.builds': "Сборка любого бойца: что купить первым",
+  'builds.search': "Найди бойца…",
+  'builds.all': "Все",
+  'builds.mine': "Мои",
+  'builds.none': "Нет бойца с таким именем.",
+  'build.buyFirst': "Купить первым",
+  'build.chose': "выбрали {n}%",
+  'build.wins': "{n}% побед",
+  'build.buyFirstCaveat': "По {n} игрокам, у которых есть только одно из двух.",
 };
 
 export default ru;

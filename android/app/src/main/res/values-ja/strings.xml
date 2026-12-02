@@ -619,4 +619,12 @@
     <string name="fx_body">勝つと紙吹雪、スタープレイヤーで王冠、ランクアップで花火</string>
     <string name="badge_title">サポーターバッジを表示</string>
     <string name="badge_body">フレンドにあなたの名前が金色で表示されます。サポーターリアクションにはオンが必要です。</string>
+    <string name="tab_profile">プロフィール</string>
+    <string name="tab_builds">ビルド</string>
+    <string name="profile_no_tag">プレイヤータグを追加すると、ここでプロフィール全体を見られます：キャラ、バトル、ランク戦、トロフィー。</string>
+    <string name="friends_full_title">フレンドリストがいっぱいです</string>
+    <string name="friends_full_offer">フレンドは%1$d人まで追加できます。Bubble サポーターなら%2$d人。</string>
+    <string name="pass_boost_watch">▶ 動画を見る：24時間XP2倍</string>
+    <string name="pass_boost_on">⚡ XP2倍・残り%1$d時間</string>
+    <string name="pass_boost_started">24時間XP2倍：今クリアしたクエストは2倍でカウントされます。</string>
 </resources>

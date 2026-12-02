@@ -37,6 +37,7 @@ import { localePath } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
 import { mapNamer } from '@/lib/i18n-game';
 import { YoutubeCard } from '@/components/youtube-card';
+import { BubbleAppStrip } from '@/components/bubble/app-strip';
 
 /*
  * A function, so the month is the month the page was last regenerated. With
@@ -447,6 +448,9 @@ export default async function RankedPage() {
       {/* After the map picks, because a reader arriving from "best brawlers
           for <map>" wants the answer first — but before the methodology,
           because this is a finding rather than a footnote. */}
+      {/* These map picks inside the game, from the bubble (2026-12-02). */}
+      <BubbleAppStrip from="ranked" />
+
       <RankedLadder ladder={ladder} />
 
       <YoutubeCard />

@@ -240,6 +240,16 @@ const tr: UiStrings = {
   'draft.mostBanned': "Burada en çok yasaklananlar",
   'draft.leftOpen': "Güçlü, nadiren yasaklanan",
   'meta.banRates': "Burada ne sıklıkla yasaklandığına göre sıralı. Kazanma oranı yasaklanmadığı maçlardan.",
+  'tab.builds': "Dizilimler",
+  'chooser.builds': "Her savaşçının dizilimi: önce ne alınır",
+  'builds.search': "Savaşçı ara…",
+  'builds.all': "Tümü",
+  'builds.mine': "Benimkiler",
+  'builds.none': "Bu isimde savaşçı yok.",
+  'build.buyFirst': "Önce al",
+  'build.chose': "%{n} seçti",
+  'build.wins': "%{n} galibiyet",
+  'build.buyFirstCaveat': "İkisinden yalnızca birine sahip {n} oyuncudan.",
 };
 
 export default tr;

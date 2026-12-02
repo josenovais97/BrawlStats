@@ -73,6 +73,7 @@ import type { BABrawler } from '@/types/brawlapi';
 import type { ModeBestPicks, Tier, TierListEntry } from '@/types/stats';
 import { getBrawlerArtMap } from '@/lib/brawler-catalog';
 import { YoutubeCard } from '@/components/youtube-card';
+import { BubbleAppStrip } from '@/components/bubble/app-strip';
 import { getLiveSeasonNumber } from '@/lib/ranked-seasons';
 
 /** How many meta movers to show on each side. */
@@ -572,6 +573,9 @@ export async function TierListView({
         )}
       </RankedMapSwitch>
       </PendingArea>
+
+      {/* Ranked only: the bubble is this list, over the draft (2026-12-02). */}
+      {format === 'ranked' ? <BubbleAppStrip from="tier-list" /> : null}
 
       {/*
         Placed under the tiers rather than above them: the ranking is what the

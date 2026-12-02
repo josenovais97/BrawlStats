@@ -17,6 +17,7 @@ import { liveSlots } from '@/lib/live-slots';
 import { BrawlerTrend } from '@/components/brawlers/brawler-trend';
 import { BuildAndUpgrades } from '@/components/brawlers/build-upgrades';
 import { RecommendedBuild } from '@/components/brawlers/recommended-build';
+import { BubbleAppStrip } from '@/components/bubble/app-strip';
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/seo/structured-data';
 import { cache } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -1163,6 +1164,9 @@ export default async function BrawlerDetailPage({ params }: PageProps) {
         abilityChoices={abilityChoices}
         wiki={wiki}
       />
+
+      {/* The same build inside the game, from the bubble (2026-12-02). */}
+      <BubbleAppStrip from="brawler" />
 
       <section>
         <SectionHeading title={t('Performance')} />
