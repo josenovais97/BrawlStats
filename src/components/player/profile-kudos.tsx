@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from 'react';
 
-import { useT } from '@/components/i18n/use-t';
-
 /**
  * Kudos on a Bubble Supporter's profile (2026-12-02, owner): 🔥 👑 💪 with
  * their counts. One tap a day per visitor; the server keeps the count
  * (lib/profile-kudos) and this remembers the day so the buttons show it.
+ * Its two words come from the server's dictionary (PlayerHeader).
  */
 
 type Kind = 'fire' | 'crown' | 'muscle';
@@ -21,8 +20,15 @@ const KINDS: { kind: Kind; emoji: string }[] = [
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export function ProfileKudos({ tag, initial }: { tag: string; initial: Totals }) {
-  const t = useT();
+export function ProfileKudos({
+  tag,
+  initial,
+  labels,
+}: {
+  tag: string;
+  initial: Totals;
+  labels: { give: string; thanks: string };
+}) {
   const [totals, setTotals] = useState(initial);
   const [given, setGiven] = useState<Kind | null>(null);
   const key = `bz-kudos-${tag}`;
@@ -50,7 +56,7 @@ export function ProfileKudos({ tag, initial }: { tag: string; initial: Totals })
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="text-[11px] font-bold text-[var(--bz-hi)] sm:text-xs">{given ? t('Thanks!') : t('Give kudos')}</span>
+      <span className="text-[11px] font-bold text-[var(--bz-hi)] sm:text-xs">{given ? labels.thanks : labels.give}</span>
       {KINDS.map(({ kind, emoji }) => (
         <button
           key={kind}
@@ -65,7 +71,7 @@ export function ProfileKudos({ tag, initial }: { tag: string; initial: Totals })
           }`}
         >
           <span aria-hidden>{emoji}</span>
-          {totals[kind].toLocaleString()}
+          {totals[kind]}
         </button>
       ))}
     </div>

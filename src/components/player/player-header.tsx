@@ -258,7 +258,7 @@ export function PlayerHeader({
             ) : null}
             {supporter && kudos ? (
               <div className="mt-1.5">
-                <ProfileKudos tag={player.tag} initial={kudos} />
+                <ProfileKudos tag={player.tag} initial={kudos} labels={{ give: t('Give kudos'), thanks: t('Thanks!') }} />
               </div>
             ) : null}
             {/*
