@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Sostenitori</string>
     <string name="theme_obsidian">Ossidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una volta: niente pubblicità per sempre, effetti vittoria, un nome in oro che vedono i tuoi amici, reazioni Sostenitore, 3 icone dell’app, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
-    <string name="ads_offer_body_noprice">Paga una volta: niente pubblicità per sempre, effetti vittoria, un nome in oro che vedono i tuoi amici, reazioni Sostenitore, 3 icone dell’app, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
+    <string name="ads_offer_body">Paga %1$s una volta: niente pubblicità per sempre, effetti vittoria, un nome in oro che vedono i tuoi amici, un profilo e card da condividere in oro, reazioni Sostenitore, 3 icone dell’app, stili dei widget, tutte le stagioni passate, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
+    <string name="ads_offer_body_noprice">Paga una volta: niente pubblicità per sempre, effetti vittoria, un nome in oro che vedono i tuoi amici, un profilo e card da condividere in oro, reazioni Sostenitore, 3 icone dell’app, stili dei widget, tutte le stagioni passate, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
     <string name="ads_offer_buy">Lo voglio</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Report della partita pronto</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Effetti vittoria</string>
     <string name="fx_body">Coriandoli quando vinci, una corona per il Giocatore stella, fuochi d’artificio quando sali di rango</string>
     <string name="badge_title">Mostra il mio badge Sostenitore</string>
-    <string name="badge_body">Gli amici vedono il tuo nome in oro. Le reazioni Sostenitore richiedono che sia attivo.</string>
+    <string name="badge_body">Gli amici vedono il tuo nome in oro, e il tuo profilo su brawlzone.net e le card da condividere diventano d’oro. Le reazioni Sostenitore richiedono che sia attivo.</string>
     <string name="tab_profile">Profilo</string>
     <string name="tab_builds">Build</string>
     <string name="profile_no_tag">Aggiungi il tuo tag giocatore per vedere qui il profilo completo: brawler, battaglie, Ranked e trofei.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Guarda un video: 2× XP per 24 ore</string>
     <string name="pass_boost_on">⚡ 2× XP · ancora %1$d h</string>
     <string name="pass_boost_started">2× XP attivo per 24 ore: le missioni che completi ora contano doppio.</string>
+    <string name="widget_look">Stile dei widget</string>
+    <string name="widget_look_classic">Classico</string>
+    <string name="widget_look_locked">I widget Ossidiana e Holo arrivano con Sostenitore di Bubble.</string>
+    <string name="archive_caption">Stagioni passate</string>
+    <string name="archive_locked">Stagioni salvate su questo telefono: %1$d</string>
+    <string name="archive_locked_body">Sostenitore di Bubble conserva qui ogni stagione Ranked che finisci: percentuale di vittorie, record, miglior brawler e rango massimo.</string>
+    <string name="archive_unlock">Sblocca le stagioni passate</string>
+    <string name="archive_empty">Ogni stagione Ranked che finisci verrà salvata qui.</string>
+    <string name="archive_peak">Massimo: %1$s</string>
+    <string name="archive_best">Migliore: %1$s</string>
 </resources>

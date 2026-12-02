@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">支持者專屬</string>
     <string name="theme_obsidian">黑曜石</string>
     <string name="theme_holo">幻彩</string>
-    <string name="ads_offer_body">一次付 %1$s：永久無廣告，外加勝利特效、好友看得到的金色名字、支持者專屬回應、3 款應用程式圖示、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
-    <string name="ads_offer_body_noprice">付一次：永久無廣告，外加勝利特效、好友看得到的金色名字、支持者專屬回應、3 款應用程式圖示、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
+    <string name="ads_offer_body">一次付 %1$s：永久無廣告，外加勝利特效、好友看得到的金色名字、金色個人頁面和分享卡、支持者專屬回應、3 款應用程式圖示、小工具外觀、所有過往賽季、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
+    <string name="ads_offer_body_noprice">付一次：永久無廣告，外加勝利特效、好友看得到的金色名字、金色個人頁面和分享卡、支持者專屬回應、3 款應用程式圖示、小工具外觀、所有過往賽季、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
     <string name="ads_offer_buy">立即取得</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">對戰報告已就緒</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">勝利特效</string>
     <string name="fx_body">勝利時灑彩帶，全場最佳戴皇冠，升段時放煙火</string>
     <string name="badge_title">顯示我的支持者徽章</string>
-    <string name="badge_body">好友會看到你的金色名字。支持者專屬回應需要開啟此項。</string>
+    <string name="badge_body">好友會看到你的金色名字，你在 brawlzone.net 的個人頁面和分享卡也會變成金色。支持者專屬回應需要開啟此項。</string>
     <string name="tab_profile">資料</string>
     <string name="tab_builds">配置</string>
     <string name="profile_no_tag">加入玩家標籤，就能在這裡看到完整資料：英雄、對戰、排位和獎盃。</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ 看一段影片：24 小時雙倍 XP</string>
     <string name="pass_boost_on">⚡ 雙倍 XP · 剩餘 %1$d 小時</string>
     <string name="pass_boost_started">雙倍 XP 已開啟 24 小時：現在完成的任務以雙倍計算。</string>
+    <string name="widget_look">小工具外觀</string>
+    <string name="widget_look_classic">經典</string>
+    <string name="widget_look_locked">黑曜石和幻彩小工具隨 Bubble 支持者提供。</string>
+    <string name="archive_caption">過往賽季</string>
+    <string name="archive_locked">此手機已儲存的賽季：%1$d</string>
+    <string name="archive_locked_body">Bubble 支持者會在這裡保留你打完的每個排位賽季：勝率、戰績、最佳英雄和最高段位。</string>
+    <string name="archive_unlock">解鎖過往賽季</string>
+    <string name="archive_empty">你打完的每個排位賽季都會保存在這裡。</string>
+    <string name="archive_peak">最高 %1$s</string>
+    <string name="archive_best">最佳：%1$s</string>
 </resources>

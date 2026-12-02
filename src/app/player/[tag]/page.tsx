@@ -32,6 +32,7 @@ import { ProfileTabs } from '@/components/player/profile-tabs';
 import { PlayerValueTeaser } from '@/components/player/player-value-teaser';
 import { RecentSearchRecorder } from '@/components/recent-search-recorder';
 import { RosterRecorder } from '@/components/player/roster-recorder';
+import { supporterSince } from '@/lib/bubble-supporter';
 import { PlayerInsights } from '@/components/player/player-insights';
 import { PlayerPlacements } from '@/components/player/player-placements';
 import { PlayerRanked } from '@/components/player/player-ranked';
@@ -195,6 +196,8 @@ export default async function PlayerPage({ params }: PageProps) {
     : null;
   const releasedBuffies = await getReleasedBuffieCount();
   const trophyHistory = await getTrophyHistory(normalizedTag);
+  // Bubble Supporter: the gold frame and badge on the header (2026-12-02).
+  const supporter = await supporterSince(normalizedTag).catch(() => null);
   // The trophy tier list, joined against this roster below and onto every tile
   // in the grid. Empty without a database, which every consumer handles.
   const metaIndex = await getMetaIndex('trophy', 7);
@@ -316,6 +319,7 @@ export default async function PlayerPage({ params }: PageProps) {
       />
       <PlayerHeader
         player={player}
+        supporterSince={supporter}
         lastOnline={
           <Suspense fallback={null}>
             <LastOnline tag={tag} />

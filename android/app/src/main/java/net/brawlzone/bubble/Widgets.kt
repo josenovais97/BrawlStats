@@ -47,6 +47,7 @@ object Widgets {
 
     private const val PREFS = "brawlzone-widgets"
     private const val IMAGES = "widget-images"
+    private const val KEY_LOOK = "look"
 
     private val PROVIDERS: List<Pair<Class<out AppWidgetProvider>, Kind>> = listOf(
         SmallRewardWidget::class.java to Kind.SMALL,
@@ -134,7 +135,7 @@ object Widgets {
     private fun small(context: Context, id: Int, data: Alerts.Data?): RemoteViews {
         val local = AppLang.wrap(context)
         val v = RemoteViews(context.packageName, R.layout.widget_small)
-        background(v, settings(context, id))
+        background(context, v, settings(context, id))
         v.setOnClickPendingIntent(R.id.widget_root, openApp(context, id))
         v.setTextViewText(R.id.widget_reward_label, local.getString(R.string.widget_reward_label))
         reward(context, v, id, data, local)
@@ -145,7 +146,7 @@ object Widgets {
         val local = AppLang.wrap(context)
         val s = settings(context, id)
         val v = RemoteViews(context.packageName, R.layout.widget_rewards)
-        background(v, s)
+        background(context, v, s)
         header(context, v, id, RewardsWidget::class.java, local)
         v.setOnClickPendingIntent(R.id.widget_root, openApp(context, id))
         v.setViewVisibility(R.id.widget_reward_block, if (s.reward) View.VISIBLE else View.GONE)
@@ -176,7 +177,7 @@ object Widgets {
         val local = AppLang.wrap(context)
         val s = settings(context, id)
         val v = RemoteViews(context.packageName, R.layout.widget_meta)
-        background(v, s)
+        background(context, v, s)
         header(context, v, id, MetaWidget::class.java, local)
         v.setOnClickPendingIntent(R.id.widget_root, openApp(context, id))
         v.setViewVisibility(R.id.widget_reward_block, if (s.reward) View.VISIBLE else View.GONE)
@@ -219,7 +220,7 @@ object Widgets {
     private fun rank(context: Context, id: Int, me: Me.Data?): RemoteViews {
         val local = AppLang.wrap(context)
         val v = RemoteViews(context.packageName, R.layout.widget_rank)
-        background(v, settings(context, id))
+        background(context, v, settings(context, id))
         header(context, v, id, RankWidget::class.java, local)
         v.setOnClickPendingIntent(R.id.widget_root, openApp(context, id))
         if (me == null || me.rank == null) {
@@ -296,7 +297,7 @@ object Widgets {
     private fun friends(context: Context, id: Int): RemoteViews {
         val local = AppLang.wrap(context)
         val v = RemoteViews(context.packageName, R.layout.widget_friends)
-        background(v, settings(context, id))
+        background(context, v, settings(context, id))
         header(context, v, id, FriendsWidget::class.java, local)
         v.setOnClickPendingIntent(R.id.widget_root, openApp(context, id))
         v.setTextViewText(R.id.widget_friends_label, local.getString(R.string.widget_friends_label))
@@ -339,7 +340,7 @@ object Widgets {
     private fun trophies(context: Context, id: Int): RemoteViews {
         val local = AppLang.wrap(context)
         val v = RemoteViews(context.packageName, R.layout.widget_trophies)
-        background(v, settings(context, id))
+        background(context, v, settings(context, id))
         header(context, v, id, TrophiesWidget::class.java, local)
         v.setOnClickPendingIntent(
             R.id.widget_root,
@@ -393,7 +394,7 @@ object Widgets {
     private fun goal(context: Context, id: Int, me: Me.Data?): RemoteViews {
         val local = AppLang.wrap(context)
         val v = RemoteViews(context.packageName, R.layout.widget_goal)
-        background(v, settings(context, id))
+        background(context, v, settings(context, id))
         header(context, v, id, GoalWidget::class.java, local)
         v.setOnClickPendingIntent(R.id.widget_root, openApp(context, id))
         v.setTextViewText(R.id.widget_goal_label, local.getString(R.string.widget_goal_label))
@@ -476,13 +477,48 @@ object Widgets {
         v.setOnClickPendingIntent(R.id.widget_refresh, refresh)
     }
 
-    private fun background(v: RemoteViews, s: Settings) {
-        val res = when {
-            s.opacity <= 50 -> R.drawable.widget_background_50
-            s.opacity <= 80 -> R.drawable.widget_background_80
-            else -> R.drawable.widget_background
+    private fun background(context: Context, v: RemoteViews, s: Settings) {
+        val res = when (look(context)) {
+            LOOK_OBSIDIAN -> when {
+                s.opacity <= 50 -> R.drawable.widget_background_obsidian_50
+                s.opacity <= 80 -> R.drawable.widget_background_obsidian_80
+                else -> R.drawable.widget_background_obsidian
+            }
+            LOOK_HOLO -> when {
+                s.opacity <= 50 -> R.drawable.widget_background_holo_50
+                s.opacity <= 80 -> R.drawable.widget_background_holo_80
+                else -> R.drawable.widget_background_holo
+            }
+            else -> when {
+                s.opacity <= 50 -> R.drawable.widget_background_50
+                s.opacity <= 80 -> R.drawable.widget_background_80
+                else -> R.drawable.widget_background
+            }
         }
         v.setInt(R.id.widget_root, "setBackgroundResource", res)
+    }
+
+    /*
+     * The widgets' look (1.47, Bubble Supporter): Classic for everyone, or
+     * the two Supporter themes, Obsidian and Holo, for every widget at once.
+     * Chosen in the app's Widgets section. A refund (or a phone without the
+     * purchase) draws Classic again without forgetting the choice.
+     */
+    const val LOOK_CLASSIC = "classic"
+    const val LOOK_OBSIDIAN = "obsidian"
+    const val LOOK_HOLO = "holo"
+    val LOOKS = listOf(LOOK_CLASSIC, LOOK_OBSIDIAN, LOOK_HOLO)
+
+    /** The look chosen, whatever the purchase says (the picker's tick). */
+    fun chosenLook(context: Context): String =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_LOOK, LOOK_CLASSIC)
+            ?.takeIf { it in LOOKS } ?: LOOK_CLASSIC
+
+    /** The look drawn: Supporter looks only for a supporter. */
+    fun look(context: Context): String = chosenLook(context).takeIf { it == LOOK_CLASSIC || Supporter.active(context) } ?: LOOK_CLASSIC
+
+    fun setLook(context: Context, look: String) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_LOOK, look).apply()
     }
 
     private fun seasonLine(context: Context, data: Alerts.Data?, local: Context): String {

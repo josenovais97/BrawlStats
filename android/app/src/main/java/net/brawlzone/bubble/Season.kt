@@ -36,12 +36,18 @@ object Season {
         val best: String?,
         /** The top three by wins: name, games, wins. */
         val top: List<Triple<String, Int, Int>> = emptyList(),
+        /** The peak's name and badge as the site gave them (1.47; older seasons have none). */
+        val peakName: String? = null,
+        val peakIcon: String? = null,
     )
 
     private const val PREFS = "brawlzone-season"
     private const val KEY_NOW = "now"
     private const val KEY_LAST = "last"
     private const val KEEP_LAST_DAYS = 7L
+    /** 1.47: every finished season, per tag, newest first (see [archived]). */
+    private const val KEY_ARCHIVE = "archive"
+    private const val ARCHIVE_MAX = 60
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -59,6 +65,9 @@ object Season {
         if (saved == null || !sameTag || saved.optInt("number") != season.number) {
             if (saved != null && sameTag && saved.optInt("number") < season.number && saved.optInt("games") > 0) {
                 saved.put("ended", LocalDate.now(ZoneOffset.UTC).toString())
+                // 1.47: into the archive, and the one before it too, which 1.46 kept nowhere else.
+                archive(context, p.getString(KEY_LAST, null))
+                archive(context, saved.toString())
                 p.edit().putString(KEY_LAST, saved.toString()).apply()
                 if (post) Notify.postWrapped(context, saved.optInt("number"), saved.optInt("games"), saved.optInt("wins"), saved.optInt("longest"))
             }
@@ -79,7 +88,13 @@ object Season {
             now = saved
             count(now, fresh)
         }
-        now.put("peak", maxOf(now.optInt("peak", -1), me.rankIndex))
+        val oldPeak = now.optInt("peak", -1)
+        // 1.47: the peak's name and badge, for the season archive.
+        if (me.rankIndex >= 0 && me.rankIndex >= oldPeak && me.rank != null) {
+            now.put("peakName", me.rank)
+            if (me.rankIcon != null) now.put("peakIcon", me.rankIcon)
+        }
+        now.put("peak", maxOf(oldPeak, me.rankIndex))
         if (me.elo != null) now.put("eloLast", me.elo)
         p.edit().putString(KEY_NOW, now.toString()).apply()
     }
@@ -126,7 +141,44 @@ object Season {
             peak = j.optInt("peak", -1),
             best = best(j.optJSONObject("brawlers")),
             top = top(j.optJSONObject("brawlers")),
+            peakName = j.optString("peakName").takeIf { it.isNotEmpty() },
+            peakIcon = j.optString("peakIcon").takeIf { it.isNotEmpty() },
         )
+    }
+
+    /*
+     * The season archive (1.47, Bubble Supporter; owner 2026-12-02). Every
+     * finished season is kept on the phone for everyone, and Supporters see
+     * the list on the Season tab: so a player who buys later finds every
+     * season since they got Bubble already there. Before 1.47 a season was
+     * forgotten once the next one ended.
+     */
+    private fun archive(context: Context, json: String?) {
+        val season = json?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return
+        val tag = season.optString("tag")
+        val number = season.optInt("number")
+        if (tag.isEmpty() || number <= 0 || season.optInt("games") <= 0) return
+        val p = prefs(context)
+        val all = p.getString(KEY_ARCHIVE, null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
+        val old = all.optJSONArray(tag) ?: JSONArray()
+        val kept = (0 until old.length()).mapNotNull { old.optJSONObject(it) }.filter { it.optInt("number") != number } + season
+        val list = JSONArray()
+        kept.sortedByDescending { it.optInt("number") }.take(ARCHIVE_MAX).forEach { list.put(it) }
+        all.put(tag, list)
+        p.edit().putString(KEY_ARCHIVE, all.toString()).apply()
+    }
+
+    /** Every finished season kept for this tag, newest first; the last one even if it ended before 1.47. */
+    fun archived(context: Context, tag: String): List<Stats> {
+        val p = prefs(context)
+        val all = p.getString(KEY_ARCHIVE, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
+        val list = all?.optJSONArray(tag)
+        val seasons = (0 until (list?.length() ?: 0)).mapNotNull { list?.optJSONObject(it) }.toMutableList()
+        val last = p.getString(KEY_LAST, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
+        if (last != null && last.optString("tag") == tag && last.optInt("games") > 0 && seasons.none { it.optInt("number") == last.optInt("number") }) {
+            seasons += last
+        }
+        return seasons.sortedByDescending { it.optInt("number") }.map { stats(it) }
     }
 
     fun current(context: Context, tag: String): Stats? {

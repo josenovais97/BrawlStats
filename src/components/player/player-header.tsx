@@ -20,15 +20,38 @@ import { getT } from '@/lib/t';
 import { localePath } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
 
+/** The supporter header's few twinkling stars: where, how big, and out of step. */
+const SPARKS = [
+  { left: '6%', top: '14%', size: 12, delay: '0s' },
+  { left: '30%', top: '8%', size: 9, delay: '1.1s' },
+  { left: '58%', top: '18%', size: 11, delay: '2.3s' },
+  { left: '88%', top: '10%', size: 14, delay: '0.6s' },
+  { left: '94%', top: '62%', size: 9, delay: '1.8s' },
+];
+
 export function PlayerHeader({
   player,
   lastOnline,
+  supporterSince = null,
 }: {
   player: BSPlayer;
   /** Streamed in separately; derived from the battle log, not the player payload. */
   lastOnline?: React.ReactNode;
+  /** When this account became a Bubble Supporter (its app shows the badge), else null. */
+  supporterSince?: Date | null;
 }) {
   const t = getT(requestLocale());
+  /*
+   * Bubble Supporter (2026-12-02, owner: "add like a nice border as well!
+   * pump up supporters profiles!"): a gold frame turning slowly round the
+   * header, a gold ring on the icon, and a badge under the name that leads to
+   * the app's page. Only for tags whose app keeps "Show my Supporter badge"
+   * on (lib/bubble-supporter).
+   */
+  const supporter = supporterSince != null;
+  const since = supporterSince
+    ? new Intl.DateTimeFormat(requestLocale(), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(supporterSince)
+    : null;
   const lp = (path: string) => localePath(requestLocale(), path);
   const nameColor = nameColorToCss(player.nameColor);
 
@@ -61,7 +84,7 @@ export function PlayerHeader({
   const shareText = `${player.name} (${player.tag}) has ${formatNumber(player.trophies)} trophies on BrawlZone`;
 
   return (
-    <header className="card card-glow relative overflow-hidden">
+    <header className={`card card-glow relative overflow-hidden${supporter ? ' bz-supporter' : ''}`}>
       {/*
        * A wash tinted by the player's own name colour, so two profiles never
        * look identical and the header feels bespoke rather than templated.
@@ -73,6 +96,26 @@ export function PlayerHeader({
           background: `radial-gradient(40rem 12rem at 18% 0%, ${nameColor}, transparent 70%)`,
         }}
       />
+      {supporter ? (
+        <>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-30"
+            style={{ background: 'radial-gradient(30rem 14rem at 100% 0%, #ffc53d, transparent 70%)' }}
+          />
+          {SPARKS.map((k) => (
+            <svg
+              key={k.left}
+              aria-hidden
+              viewBox="0 0 24 24"
+              className="bz-spark pointer-events-none absolute text-[#ffd76a]"
+              style={{ left: k.left, top: k.top, width: k.size, height: k.size, animationDelay: k.delay }}
+            >
+              <path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+            </svg>
+          ))}
+        </>
+      ) : null}
 
       {/*
        * Three rows that collapse into two from `sm` up, rather than three
@@ -95,8 +138,8 @@ export function PlayerHeader({
           <div className="relative shrink-0">
             <span
               aria-hidden
-              className="absolute -inset-1.5 rounded-[1.4rem] opacity-40 blur-md"
-              style={{ background: nameColor }}
+              className={`absolute -inset-1.5 rounded-[1.4rem] blur-md ${supporter ? 'opacity-70' : 'opacity-40'}`}
+              style={{ background: supporter ? '#ffc53d' : nameColor }}
             />
             <Image
               src={playerIconUrl(player.icon?.id)}
@@ -104,7 +147,7 @@ export function PlayerHeader({
               width={104}
               height={104}
               sizes="(max-width: 640px) 56px, 104px"
-              className="relative size-14 rounded-2xl bg-surface-2 ring-1 ring-border-strong sm:size-[104px]"
+              className={`relative size-14 rounded-2xl bg-surface-2 sm:size-[104px] ${supporter ? 'ring-2 ring-[#ffc53d] sm:ring-[3px]' : 'ring-1 ring-border-strong'}`}
               priority
               unoptimized
             />
@@ -121,6 +164,15 @@ export function PlayerHeader({
             >
               {player.name}
             </h1>
+            {supporter ? (
+              <Link href={lp('/bubble')} className="bz-supporter-badge mt-1.5 text-[11px] sm:text-xs">
+                <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 shrink-0 sm:size-4">
+                  <path fill="currentColor" d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z" />
+                </svg>
+                <span>{t('Bubble Supporter')}</span>
+                {since ? <span className="font-semibold opacity-75">· {t('since {date}', { date: since })}</span> : null}
+              </Link>
+            ) : null}
             {/*
               On a phone Save and Share ride on the tag line as icons.
 

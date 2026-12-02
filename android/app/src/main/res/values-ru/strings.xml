@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Для спонсоров</string>
     <string name="theme_obsidian">Обсидиан</string>
     <string name="theme_holo">Голо</string>
-    <string name="ads_offer_body">Заплати %1$s один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, реакции спонсора, 3 иконки приложения, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
-    <string name="ads_offer_body_noprice">Заплати один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, реакции спонсора, 3 иконки приложения, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body">Заплати %1$s один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, золотой профиль и карточки, реакции спонсора, 3 иконки приложения, оформление виджетов, все прошлые сезоны, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body_noprice">Заплати один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, золотой профиль и карточки, реакции спонсора, 3 иконки приложения, оформление виджетов, все прошлые сезоны, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
     <string name="ads_offer_buy">Хочу</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Отчёт о матче готов</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Эффекты победы</string>
     <string name="fx_body">Конфетти за победу, корона за звёздного игрока, фейерверк при повышении ранга</string>
     <string name="badge_title">Показывать мой значок спонсора</string>
-    <string name="badge_body">Друзья видят твоё имя золотым. Для реакций спонсора это должно быть включено.</string>
+    <string name="badge_body">Друзья видят твоё имя золотым, а твой профиль на brawlzone.net и карточки для публикации становятся золотыми. Для реакций спонсора это должно быть включено.</string>
     <string name="tab_profile">Профиль</string>
     <string name="tab_builds">Сборки</string>
     <string name="profile_no_tag">Добавь свой тег игрока, чтобы видеть здесь весь профиль: бойцы, бои, рейтинговые и кубки.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Посмотри видео: 2× XP на 24 часа</string>
     <string name="pass_boost_on">⚡ 2× XP · осталось %1$d ч</string>
     <string name="pass_boost_started">2× XP включён на 24 часа: задания, выполненные сейчас, считаются вдвойне.</string>
+    <string name="widget_look">Вид виджетов</string>
+    <string name="widget_look_classic">Классика</string>
+    <string name="widget_look_locked">Виджеты «Обсидиан» и «Голо» — для спонсоров Bubble.</string>
+    <string name="archive_caption">Прошлые сезоны</string>
+    <string name="archive_locked">Сезонов сохранено на этом телефоне: %1$d</string>
+    <string name="archive_locked_body">Спонсорство Bubble хранит здесь каждый завершённый рейтинговый сезон: процент побед, счёт, лучший боец и высший ранг.</string>
+    <string name="archive_unlock">Открыть прошлые сезоны</string>
+    <string name="archive_empty">Каждый завершённый рейтинговый сезон будет сохранён здесь.</string>
+    <string name="archive_peak">Пик: %1$s</string>
+    <string name="archive_best">Лучший: %1$s</string>
 </resources>

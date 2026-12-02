@@ -140,6 +140,8 @@ internal fun MainActivity.paintSeasonPages() {
         else -> Unit
     }
     paintSeasonShare(number, lastNumber)
+    // 1.47: every finished season, at the foot of the Rank page (Bubble Supporter).
+    paintSeasonArchive()
     findViewById<View>(R.id.season_insights).visibility = if (SeasonPages.page == SeasonPages.STATS && !last) View.VISIBLE else View.GONE
     gameType(top)
 }

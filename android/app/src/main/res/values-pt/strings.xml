@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Apoiadores</string>
     <string name="theme_obsidian">Obsidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Pague %1$s uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, reações de Apoiador, 3 ícones do app, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
-    <string name="ads_offer_body_noprice">Pague uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, reações de Apoiador, 3 ícones do app, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
+    <string name="ads_offer_body">Pague %1$s uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, perfil e cards de compartilhar dourados, reações de Apoiador, 3 ícones do app, visuais de widget, todas as temporadas passadas, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
+    <string name="ads_offer_body_noprice">Pague uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, perfil e cards de compartilhar dourados, reações de Apoiador, 3 ícones do app, visuais de widget, todas as temporadas passadas, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
     <string name="ads_offer_buy">Quero</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Relatório da partida pronto</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Efeitos de vitória</string>
     <string name="fx_body">Confete na vitória, coroa para o Craque da partida, fogos ao subir de rank</string>
     <string name="badge_title">Mostrar meu selo de Apoiador</string>
-    <string name="badge_body">Seus amigos veem seu nome em dourado. As reações de Apoiador precisam disso ligado.</string>
+    <string name="badge_body">Seus amigos veem seu nome em dourado, e seu perfil no brawlzone.net e seus cards de compartilhar ficam dourados. As reações de Apoiador precisam disso ligado.</string>
     <string name="tab_profile">Perfil</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Adicione sua tag de jogador para ver seu perfil completo aqui: brawlers, batalhas, Ranqueado e troféus.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Assista a um vídeo: 2× XP por 24 horas</string>
     <string name="pass_boost_on">⚡ 2× XP · faltam %1$d h</string>
     <string name="pass_boost_started">2× XP ativo por 24 horas: missões que você completar agora contam em dobro.</string>
+    <string name="widget_look">Visual dos widgets</string>
+    <string name="widget_look_classic">Clássico</string>
+    <string name="widget_look_locked">Os widgets Obsidiana e Holo vêm com o Apoiador do Bubble.</string>
+    <string name="archive_caption">Temporadas passadas</string>
+    <string name="archive_locked">Temporadas salvas neste celular: %1$d</string>
+    <string name="archive_locked_body">O Apoiador do Bubble guarda aqui cada temporada do Ranqueado que você termina: taxa de vitória, campanha, melhor brawler e rank máximo.</string>
+    <string name="archive_unlock">Desbloquear temporadas passadas</string>
+    <string name="archive_empty">Cada temporada do Ranqueado que você terminar fica guardada aqui.</string>
+    <string name="archive_peak">Máximo: %1$s</string>
+    <string name="archive_best">Melhor: %1$s</string>
 </resources>

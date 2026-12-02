@@ -6,6 +6,8 @@ import { brawlerIconUrl, playerIconUrl, rankedTierIconUrl } from '@/lib/brawlapi
 import { getBrawlerArtMap } from '@/lib/brawler-catalog';
 import { getBattleLog, getPlayer } from '@/lib/bs-api';
 import { appNames, localRank } from '@/lib/bubble-app-l10n';
+import { isSupporter } from '@/lib/bubble-supporter';
+import { GOLD_FRAME_BG, GoldPanel, SupporterRibbon, cornerStars, innerBox } from '@/lib/supporter-art';
 import { MIN_COMBAT_GAMES, combatRates } from '@/lib/combat';
 import { isIntlLocale, type Locale } from '@/lib/i18n';
 import { RANK_ELO_FLOORS, rankProgress, winsToNext } from '@/lib/ranked-elo';
@@ -35,6 +37,11 @@ import type { BABrawler } from '@/types/brawlapi';
  * sends what it counted itself (g, w, best, streak, gain, peak) for everyone
  * else and for what the database cannot know. The texts follow the site's
  * seven languages; names follow the app's language.
+ *
+ * A Bubble Supporter's card (2026-12-02, owner: "make it nice") comes in a
+ * gold frame with stars in the corners and a "Bubble Supporter" ribbon under
+ * the name, so every card a supporter posts shows it. Read from
+ * bubble_supporters by tag, so it needs no app update.
  */
 
 export const dynamic = 'force-dynamic';
@@ -60,13 +67,14 @@ export async function GET(request: NextRequest) {
   const t = (text: string, vars?: Record<string, string | number>) => translate(locale, text, vars);
   const kind = q.get('kind') === 'season' ? 'season' : q.get('kind') === 'versus' ? 'versus' : 'rank';
 
-  const [fonts, player, name, rates, pair, logo] = await Promise.all([
+  const [fonts, player, name, rates, pair, logo, gold] = await Promise.all([
     slideFonts(),
     getPlayer(tag).catch(() => null),
     appNames(lang),
     getRankedEloRates().catch(() => ({})),
     getSeasonPair().catch(() => ({ now: null, last: null })),
     loadLogo(96),
+    isSupporter(tag).catch(() => false),
   ]);
   // The running season, or the one before it with which=last (the site's
   // Ranked tab); the app names its own season in n, from and to.
@@ -87,10 +95,22 @@ export async function GET(request: NextRequest) {
       <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 52, letterSpacing: 2, color: FG }}>BRAWLZONE</div>
     </div>
   );
+  const ribbon = gold ? <SupporterRibbon label={t('Bubble Supporter').toLocaleUpperCase(locale)} fontFamily={DISPLAY} /> : null;
   const who = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 26 }}>
-      {icon ? <img alt="" src={icon} width={130} height={130} style={{ borderRadius: 28, border: `5px solid ${BRAND}` }} /> : null}
-      <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 76, color: FG }}>{player.name}</div>
+      {icon ? (
+        <img
+          alt=""
+          src={icon}
+          width={130}
+          height={130}
+          style={{ borderRadius: 28, border: `${gold ? 7 : 5}px solid ${BRAND}`, boxShadow: gold ? '0 0 36px rgba(255,197,61,0.75)' : 'none' }}
+        />
+      ) : null}
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14 }}>
+        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 76, color: FG }}>{player.name}</div>
+        {ribbon}
+      </div>
     </div>
   );
   const footer = (
@@ -397,22 +417,22 @@ export async function GET(request: NextRequest) {
           flexDirection: 'column',
           alignItems: 'center',
           padding: '80px 70px 260px 70px',
-          background: BG,
+          background: gold ? GOLD_FRAME_BG : BG,
           color: FG,
           fontFamily: BODY,
         }}
       >
+        {gold ? <GoldPanel width={W} height={H} background={BG} /> : null}
         <div
           style={{
             position: 'absolute',
-            top: 0,
-            left: 0,
-            width: W,
-            height: H,
-            background: 'linear-gradient(165deg, rgba(255,197,61,0.26), rgba(11,15,29,0) 42%, rgba(53,208,255,0.12) 100%)',
+            ...(gold ? innerBox(W, H) : { top: 0, left: 0, width: W, height: H }),
+            background: gold
+              ? 'linear-gradient(165deg, rgba(255,197,61,0.34), rgba(11,15,29,0) 46%, rgba(255,197,61,0.16) 100%)'
+              : 'linear-gradient(165deg, rgba(255,197,61,0.26), rgba(11,15,29,0) 42%, rgba(53,208,255,0.12) 100%)',
           }}
         />
-        <div style={{ position: 'absolute', top: 0, left: 0, width: W, height: 12, background: BRAND }} />
+        {gold ? cornerStars(W, H) : <div style={{ position: 'absolute', top: 0, left: 0, width: W, height: 12, background: BRAND }} />}
         {header}
         {body}
         {footer}

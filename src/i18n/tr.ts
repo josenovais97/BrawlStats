@@ -5633,8 +5633,8 @@ export const TR: Record<string, string> = {
   "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
     "Bubble Destekçisi, Google Play üzerinden tek seferlik bir satın almadır. Ödemeyi Google yönetir; kart veya ödeme bilgilerini asla görmeyiz. Satın alıp almadığın telefonunda tutulur ve Google Play ile kontrol edilir.",
   // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
-  "Since version 1.47, so your friends' apps can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
-    "Sürüm 1.47'den beri, arkadaşlarının uygulamaları Destekçi rozetini gösterebilsin diye uygulama brawlzone.net'e oyuncu etiketini ve satın almayı tanımlayan bir kod gönderir. Bu kodun yalnızca bir hash'ini saklarız. Uygulamanın ayarlarında \"Destekçi rozetimi göster\"i kapatırsan ikisi de silinir.",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile and your share cards can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
+    "Sürüm 1.47'den beri, arkadaşlarının uygulamaları, brawlzone.net profilin ve paylaşım kartların Destekçi rozetini gösterebilsin diye uygulama brawlzone.net'e oyuncu etiketini ve satın almayı tanımlayan bir kod gönderir. Bu kodun yalnızca bir hash'ini saklarız. Uygulamanın ayarlarında \"Destekçi rozetimi göster\"i kapatırsan ikisi de silinir.",
   // The app card on Ranked, tier list, draft and brawler pages, and the app's
   // ad wording since 1.46 (2026-12-02).
   "A draft helper that floats over Brawl Stars: tier lists at your rank, the best picks for your map, counters, team comps and builds, with your own brawlers marked. Free, no account, no ads over the game.":
@@ -5660,4 +5660,9 @@ export const TR: Record<string, string> = {
     "Bubble Destekçisi: tek bir satın alım banner'ı kaldırır; Destekçi halkası, iki tema, iki kat Bubble Pass XP'si ve 15 arkadaşlık yer ekler.",
   "The app's own screens show one small banner. The bubble, its panel and the widgets have no ads.":
     "Uygulamanın kendi ekranlarında küçük bir banner var. Baloncukta, panelinde ve widget'larda reklam yok.",
+  // Supporter badge on the profile header (2026-12-02).
+  "Bubble Supporter":
+    "Bubble Destekçisi",
+  "since {date}":
+    "{date} tarihinden beri",
 };

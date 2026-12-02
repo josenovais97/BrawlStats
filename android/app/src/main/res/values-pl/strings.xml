@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Dla wspierających</string>
     <string name="theme_obsidian">Obsydian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Zapłać raz %1$s: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, reakcje Wspierającego, 3 ikony aplikacji, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
-    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, reakcje Wspierającego, 3 ikony aplikacji, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body">Zapłać raz %1$s: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, złoty profil i karty do udostępniania, reakcje Wspierającego, 3 ikony aplikacji, wygląd widżetów, wszystkie minione sezony, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, złoty profil i karty do udostępniania, reakcje Wspierającego, 3 ikony aplikacji, wygląd widżetów, wszystkie minione sezony, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
     <string name="ads_offer_buy">Biorę</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Raport z meczu gotowy</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Efekty zwycięstwa</string>
     <string name="fx_body">Konfetti po wygranej, korona dla Gwiazdy meczu, fajerwerki przy awansie rangi</string>
     <string name="badge_title">Pokazuj moją odznakę Wspierającego</string>
-    <string name="badge_body">Znajomi widzą twoją nazwę na złoto. Reakcje Wspierającego wymagają włączenia.</string>
+    <string name="badge_body">Znajomi widzą twoją nazwę na złoto, a twój profil na brawlzone.net i karty do udostępniania stają się złote. Reakcje Wspierającego wymagają włączenia.</string>
     <string name="tab_profile">Profil</string>
     <string name="tab_builds">Buildy</string>
     <string name="profile_no_tag">Dodaj swój tag gracza, aby zobaczyć tu cały profil: brawlerów, bitwy, Ranked i trofea.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Obejrzyj wideo: 2× XP na 24 godziny</string>
     <string name="pass_boost_on">⚡ 2× XP · zostało %1$d h</string>
     <string name="pass_boost_started">2× XP włączone na 24 godziny: zadania ukończone teraz liczą się podwójnie.</string>
+    <string name="widget_look">Wygląd widżetów</string>
+    <string name="widget_look_classic">Klasyczny</string>
+    <string name="widget_look_locked">Widżety Obsydian i Holo są w pakiecie Wspierającego Bubble.</string>
+    <string name="archive_caption">Minione sezony</string>
+    <string name="archive_locked">Sezony zapisane na tym telefonie: %1$d</string>
+    <string name="archive_locked_body">Wspierający Bubble zachowuje tu każdy ukończony sezon Ranked: procent wygranych, bilans, najlepszego brawlera i najwyższą rangę.</string>
+    <string name="archive_unlock">Odblokuj minione sezony</string>
+    <string name="archive_empty">Każdy ukończony sezon Ranked zostanie tu zapisany.</string>
+    <string name="archive_peak">Najwyżej: %1$s</string>
+    <string name="archive_best">Najlepszy: %1$s</string>
 </resources>

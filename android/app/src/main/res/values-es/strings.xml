@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Colaboradores</string>
     <string name="theme_obsidian">Obsidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, reacciones de Colaborador, 3 iconos de la app, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
-    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, reacciones de Colaborador, 3 iconos de la app, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, un perfil y tarjetas para compartir dorados, reacciones de Colaborador, 3 iconos de la app, estilos de widget, todas tus temporadas pasadas, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, un perfil y tarjetas para compartir dorados, reacciones de Colaborador, 3 iconos de la app, estilos de widget, todas tus temporadas pasadas, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
     <string name="ads_offer_buy">Lo quiero</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Informe de la partida listo</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Efectos de victoria</string>
     <string name="fx_body">Confeti al ganar, una corona al Jugador estelar, fuegos artificiales al subir de rango</string>
     <string name="badge_title">Mostrar mi insignia de Colaborador</string>
-    <string name="badge_body">Tus amigos ven tu nombre en dorado. Las reacciones de Colaborador lo necesitan activado.</string>
+    <string name="badge_body">Tus amigos ven tu nombre en dorado, y tu perfil de brawlzone.net y tus tarjetas para compartir se vuelven doradas. Las reacciones de Colaborador lo necesitan activado.</string>
     <string name="tab_profile">Perfil</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Añade tu tag de jugador para ver aquí tu perfil completo: brawlers, batallas, Ranked y trofeos.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Ve un vídeo: 2× XP durante 24 horas</string>
     <string name="pass_boost_on">⚡ 2× XP · quedan %1$d h</string>
     <string name="pass_boost_started">2× XP activo durante 24 horas: las misiones que completes ahora cuentan doble.</string>
+    <string name="widget_look">Estilo de widget</string>
+    <string name="widget_look_classic">Clásico</string>
+    <string name="widget_look_locked">Los widgets Obsidiana y Holo vienen con Colaborador de Bubble.</string>
+    <string name="archive_caption">Temporadas pasadas</string>
+    <string name="archive_locked">Temporadas guardadas en este teléfono: %1$d</string>
+    <string name="archive_locked_body">Colaborador de Bubble guarda aquí cada temporada de Ranked que terminas: porcentaje de victorias, récord, mejor brawler y rango máximo.</string>
+    <string name="archive_unlock">Desbloquear temporadas pasadas</string>
+    <string name="archive_empty">Aquí se guardará cada temporada de Ranked que termines.</string>
+    <string name="archive_peak">Máximo: %1$s</string>
+    <string name="archive_best">Mejor: %1$s</string>
 </resources>

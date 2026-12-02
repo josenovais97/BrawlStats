@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">للداعمين</string>
     <string name="theme_obsidian">سبج</string>
     <string name="theme_holo">هولو</string>
-    <string name="ads_offer_body">ادفع %1$s مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وتفاعلات الداعم، و3 أيقونات للتطبيق، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
-    <string name="ads_offer_body_noprice">ادفع مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وتفاعلات الداعم، و3 أيقونات للتطبيق، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
+    <string name="ads_offer_body">ادفع %1$s مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وملف شخصي وبطاقات مشاركة ذهبية، وتفاعلات الداعم، و3 أيقونات للتطبيق، ومظاهر للأدوات، وكل مواسمك السابقة، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
+    <string name="ads_offer_body_noprice">ادفع مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وملف شخصي وبطاقات مشاركة ذهبية، وتفاعلات الداعم، و3 أيقونات للتطبيق، ومظاهر للأدوات، وكل مواسمك السابقة، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
     <string name="ads_offer_buy">احصل عليه</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">تقرير المباراة جاهز</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">مؤثرات الفوز</string>
     <string name="fx_body">قصاصات ملونة عند الفوز، وتاج لنجم المباراة، وألعاب نارية عند الترقية</string>
     <string name="badge_title">إظهار شارة الداعم</string>
-    <string name="badge_body">يرى أصدقاؤك اسمك بالذهبي. تفاعلات الداعم تحتاج إلى تشغيله.</string>
+    <string name="badge_body">يرى أصدقاؤك اسمك بالذهبي، ويصبح ملفك على brawlzone.net وبطاقات المشاركة ذهبية. تفاعلات الداعم تحتاج إلى تشغيله.</string>
     <string name="tab_profile">الملف</string>
     <string name="tab_builds">البناءات</string>
     <string name="profile_no_tag">أضف وسم اللاعب لترى ملفك كاملًا هنا: الأبطال والمعارك والتصنيف والكؤوس.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ شاهد فيديو: ‎2× XP لمدة 24 ساعة</string>
     <string name="pass_boost_on">⚡ ‎2× XP · بقي %1$d س</string>
     <string name="pass_boost_started">‎2× XP مفعّل لمدة 24 ساعة: المهام التي تنهيها الآن تُحسب مضاعفة.</string>
+    <string name="widget_look">مظهر الأدوات</string>
+    <string name="widget_look_classic">كلاسيكي</string>
+    <string name="widget_look_locked">أدوات سبج وهولو متاحة مع داعم Bubble.</string>
+    <string name="archive_caption">المواسم السابقة</string>
+    <string name="archive_locked">مواسم محفوظة على هذا الهاتف: %1$d</string>
+    <string name="archive_locked_body">يحتفظ داعم Bubble هنا بكل موسم تصنيفي تنهيه: نسبة الفوز والسجل وأفضل بطل وأعلى رتبة.</string>
+    <string name="archive_unlock">افتح المواسم السابقة</string>
+    <string name="archive_empty">سيُحفظ هنا كل موسم تصنيفي تنهيه.</string>
+    <string name="archive_peak">الأعلى: %1$s</string>
+    <string name="archive_best">الأفضل: %1$s</string>
 </resources>

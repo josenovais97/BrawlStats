@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">サポーター限定</string>
     <string name="theme_obsidian">オブシディアン</string>
     <string name="theme_holo">ホロ</string>
-    <string name="ads_offer_body">%1$s を一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、サポーターリアクション、アプリアイコン3種、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
-    <string name="ads_offer_body_noprice">一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、サポーターリアクション、アプリアイコン3種、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
+    <string name="ads_offer_body">%1$s を一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、金色のプロフィールとシェアカード、サポーターリアクション、アプリアイコン3種、ウィジェットの見た目、過去の全シーズン、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
+    <string name="ads_offer_body_noprice">一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、金色のプロフィールとシェアカード、サポーターリアクション、アプリアイコン3種、ウィジェットの見た目、過去の全シーズン、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
     <string name="ads_offer_buy">手に入れる</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">試合レポートができました</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">勝利エフェクト</string>
     <string name="fx_body">勝つと紙吹雪、スタープレイヤーで王冠、ランクアップで花火</string>
     <string name="badge_title">サポーターバッジを表示</string>
-    <string name="badge_body">フレンドにあなたの名前が金色で表示されます。サポーターリアクションにはオンが必要です。</string>
+    <string name="badge_body">フレンドにあなたの名前が金色で表示され、brawlzone.net のプロフィールとシェアカードも金色になります。サポーターリアクションにはオンが必要です。</string>
     <string name="tab_profile">プロフィール</string>
     <string name="tab_builds">ビルド</string>
     <string name="profile_no_tag">プレイヤータグを追加すると、ここでプロフィール全体を見られます：キャラ、バトル、ランク戦、トロフィー。</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ 動画を見る：24時間XP2倍</string>
     <string name="pass_boost_on">⚡ XP2倍・残り%1$d時間</string>
     <string name="pass_boost_started">24時間XP2倍：今クリアしたクエストは2倍でカウントされます。</string>
+    <string name="widget_look">ウィジェットの見た目</string>
+    <string name="widget_look_classic">クラシック</string>
+    <string name="widget_look_locked">オブシディアンとホロのウィジェットは Bubble サポーター特典です。</string>
+    <string name="archive_caption">過去のシーズン</string>
+    <string name="archive_locked">このスマホに保存されたシーズン：%1$d</string>
+    <string name="archive_locked_body">Bubble サポーターなら、終えたランク戦シーズンをすべてここに残せます：勝率、戦績、ベストキャラ、最高ランク。</string>
+    <string name="archive_unlock">過去のシーズンを解放</string>
+    <string name="archive_empty">終えたランク戦シーズンはすべてここに残ります。</string>
+    <string name="archive_peak">最高 %1$s</string>
+    <string name="archive_best">ベスト：%1$s</string>
 </resources>

@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Tukijoille</string>
     <string name="theme_obsidian">Obsidiaani</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Maksa %1$s kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, tukijan reaktiot, 3 sovelluskuvaketta, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
-    <string name="ads_offer_body_noprice">Maksa kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, tukijan reaktiot, 3 sovelluskuvaketta, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
+    <string name="ads_offer_body">Maksa %1$s kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, kultainen profiili ja jakokortit, tukijan reaktiot, 3 sovelluskuvaketta, widgettien tyylit, kaikki menneet kaudet, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
+    <string name="ads_offer_body_noprice">Maksa kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, kultainen profiili ja jakokortit, tukijan reaktiot, 3 sovelluskuvaketta, widgettien tyylit, kaikki menneet kaudet, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
     <string name="ads_offer_buy">Hanki</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Ottelun raportti on valmis</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Voittoefektit</string>
     <string name="fx_body">Konfettia voitosta, kruunu tähtipelaajalle, ilotulitus rankin noustessa</string>
     <string name="badge_title">Näytä tukijamerkkini</string>
-    <string name="badge_body">Kaverit näkevät nimesi kultaisena. Tukijan reaktiot vaativat tämän päälle.</string>
+    <string name="badge_body">Kaverit näkevät nimesi kultaisena, ja brawlzone.net-profiilisi ja jakokorttisi muuttuvat kultaisiksi. Tukijan reaktiot vaativat tämän päälle.</string>
     <string name="tab_profile">Profiili</string>
     <string name="tab_builds">Buildit</string>
     <string name="profile_no_tag">Lisää pelaajatagisi, niin näet koko profiilisi täällä: brawlerit, ottelut, Ranked ja pokaalit.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Katso video: 2× XP 24 tunniksi</string>
     <string name="pass_boost_on">⚡ 2× XP · %1$d h jäljellä</string>
     <string name="pass_boost_started">2× XP on päällä 24 tuntia: nyt suoritetut tehtävät lasketaan tuplana.</string>
+    <string name="widget_look">Widgettien tyyli</string>
+    <string name="widget_look_classic">Klassinen</string>
+    <string name="widget_look_locked">Obsidiaani- ja Holo-widgetit tulevat Bubble-tukijan mukana.</string>
+    <string name="archive_caption">Menneet kaudet</string>
+    <string name="archive_locked">Tähän puhelimeen tallennetut kaudet: %1$d</string>
+    <string name="archive_locked_body">Bubble-tukija säilyttää täällä jokaisen pelaamasi Ranked-kauden: voittoprosentti, tulokset, paras brawler ja korkein sijoitus.</string>
+    <string name="archive_unlock">Avaa menneet kaudet</string>
+    <string name="archive_empty">Jokainen pelaamasi Ranked-kausi tallennetaan tänne.</string>
+    <string name="archive_peak">Korkein: %1$s</string>
+    <string name="archive_best">Paras: %1$s</string>
 </resources>

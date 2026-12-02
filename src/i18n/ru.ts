@@ -5634,8 +5634,8 @@ export const RU: Record<string, string> = {
   "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
     "Спонсор Bubble — разовая покупка через Google Play. Платёж обрабатывает Google, и мы никогда не видим данные карты или платежа. Факт покупки хранится на твоём телефоне и проверяется через Google Play.",
   // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
-  "Since version 1.47, so your friends' apps can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
-    "С версии 1.47 приложение отправляет на brawlzone.net твой тег игрока и код, который обозначает покупку, чтобы приложения твоих друзей могли показывать твой значок спонсора. Мы храним только хеш этого кода. Выключи «Показывать мой значок спонсора» в настройках приложения, и всё это удалится.",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile and your share cards can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
+    "С версии 1.47 приложение отправляет на brawlzone.net твой тег игрока и код, который обозначает покупку, чтобы приложения твоих друзей, твой профиль на brawlzone.net и карточки для публикации могли показывать твой значок спонсора. Мы храним только хеш этого кода. Выключи «Показывать мой значок спонсора» в настройках приложения, и всё это удалится.",
   // The app card on Ranked, tier list, draft and brawler pages, and the app's
   // ad wording since 1.46 (2026-12-02).
   "A draft helper that floats over Brawl Stars: tier lists at your rank, the best picks for your map, counters, team comps and builds, with your own brawlers marked. Free, no account, no ads over the game.":
@@ -5661,4 +5661,9 @@ export const RU: Record<string, string> = {
     "Bubble Supporter: одна покупка убирает баннер и добавляет кольцо Supporter, две темы, двойной опыт Bubble Pass и место для 15 друзей.",
   "The app's own screens show one small banner. The bubble, its panel and the widgets have no ads.":
     "На собственных экранах приложения есть небольшой баннер. В пузыре, его панели и виджетах рекламы нет.",
+  // Supporter badge on the profile header (2026-12-02).
+  "Bubble Supporter":
+    "Спонсор Bubble",
+  "since {date}":
+    "с {date}",
 };

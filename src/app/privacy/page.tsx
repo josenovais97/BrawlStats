@@ -266,8 +266,8 @@ export default function PrivacyPage() {
               <p>{t('Installed from Google Play, the app is covered by Google\'s own privacy policy for the Play Store, and Google gives us aggregate statistics such as install counts and crash reports.')}</p>
               {/* 1.46 (2026-11-27): Bubble Supporter, the one-time purchase. */}
               <p>{t('Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.')}</p>
-              {/* 1.47 (2026-11-30): the Supporter badge friends' apps show. */}
-              <p>{t('Since version 1.47, so your friends\' apps can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off "Show my Supporter badge" in the app\'s settings and both are deleted.')}</p>
+              {/* 1.47 (2026-11-30): the Supporter badge friends' apps show; profile and share cards since 2026-12-02. */}
+              <p>{t('Since version 1.47, so your friends\' apps, your brawlzone.net profile and your share cards can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off "Show my Supporter badge" in the app\'s settings and both are deleted.')}</p>
             </div>
           </div>
         </div>

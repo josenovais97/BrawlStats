@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Supporters</string>
     <string name="theme_obsidian">Obsidiaan</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Betaal één keer %1$s: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, Supporter-reacties, 3 app-iconen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
-    <string name="ads_offer_body_noprice">Betaal één keer: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, Supporter-reacties, 3 app-iconen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
+    <string name="ads_offer_body">Betaal één keer %1$s: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, een gouden profiel en deelkaarten, Supporter-reacties, 3 app-iconen, widget-looks, al je vorige seizoenen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
+    <string name="ads_offer_body_noprice">Betaal één keer: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, een gouden profiel en deelkaarten, Supporter-reacties, 3 app-iconen, widget-looks, al je vorige seizoenen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
     <string name="ads_offer_buy">Nemen</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Wedstrijdverslag klaar</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Overwinningseffecten</string>
     <string name="fx_body">Confetti bij een overwinning, een kroon voor Sterspeler, vuurwerk als je een rang stijgt</string>
     <string name="badge_title">Mijn Supporter-badge tonen</string>
-    <string name="badge_body">Vrienden zien je naam in goud. Supporter-reacties hebben dit nodig.</string>
+    <string name="badge_body">Vrienden zien je naam in goud, en je brawlzone.net-profiel en deelkaarten worden goud. Supporter-reacties hebben dit nodig.</string>
     <string name="tab_profile">Profiel</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Voeg je spelerstag toe om hier je volledige profiel te zien: brawlers, gevechten, Ranked en trofeeën.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Bekijk een video: 2× XP voor 24 uur</string>
     <string name="pass_boost_on">⚡ 2× XP · nog %1$d u</string>
     <string name="pass_boost_started">2× XP staat 24 uur aan: quests die je nu voltooit tellen dubbel.</string>
+    <string name="widget_look">Widget-look</string>
+    <string name="widget_look_classic">Klassiek</string>
+    <string name="widget_look_locked">Obsidiaan- en Holo-widgets krijg je met Bubble Supporter.</string>
+    <string name="archive_caption">Vorige seizoenen</string>
+    <string name="archive_locked">Seizoenen bewaard op deze telefoon: %1$d</string>
+    <string name="archive_locked_body">Bubble Supporter bewaart hier elk Ranked-seizoen dat je afmaakt: winstpercentage, score, beste brawler en hoogste rang.</string>
+    <string name="archive_unlock">Vorige seizoenen ontgrendelen</string>
+    <string name="archive_empty">Elk Ranked-seizoen dat je afmaakt wordt hier bewaard.</string>
+    <string name="archive_peak">Hoogste: %1$s</string>
+    <string name="archive_best">Beste: %1$s</string>
 </resources>

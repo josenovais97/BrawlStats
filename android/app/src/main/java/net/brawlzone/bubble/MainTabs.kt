@@ -645,8 +645,64 @@ internal fun MainActivity.paintWidgets() {
             setPadding(0, px(6), 0, 0)
         })
     }
+    // 1.47: one look for every widget; Obsidian and Holo for Bubble Supporters.
+    if (Ads.SOLD) rows.addView(widgetLookRow(::px))
     // Lilita One on the new labels, like the rest of the screen.
     gameType(rows)
+}
+
+/** "Widget look: Classic · Obsidian · Holo" (1.47). A locked look opens the Supporter offer. */
+private fun MainActivity.widgetLookRow(px: (Int) -> Int): View {
+    val box = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(0, px(12), 0, px(4))
+    }
+    box.addView(TextView(this).apply {
+        setText(R.string.widget_look)
+        setTextColor(getColor(R.color.foreground))
+        textSize = 15f
+        setTypeface(typeface, android.graphics.Typeface.BOLD)
+    })
+    val chips = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        setPadding(0, px(8), 0, 0)
+    }
+    val supporter = Supporter.active(this)
+    val drawn = Widgets.look(this)
+    val looks = listOf(
+        Widgets.LOOK_CLASSIC to R.string.widget_look_classic,
+        Widgets.LOOK_OBSIDIAN to R.string.theme_obsidian,
+        Widgets.LOOK_HOLO to R.string.theme_holo,
+    )
+    for ((look, label) in looks) {
+        val locked = look != Widgets.LOOK_CLASSIC && !supporter
+        val on = look == drawn
+        chips.addView(TextView(this).apply {
+            text = (if (locked) "⭐ " else if (on) "✓ " else "") + getString(label)
+            textSize = 13f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(getColor(if (on) R.color.brand else if (locked) R.color.muted else R.color.foreground))
+            if (on) setBackgroundResource(R.drawable.btn_outline)
+            setPadding(px(14), px(7), px(14), px(8))
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                marginEnd = px(6)
+            }
+            setOnClickListener {
+                if (locked) {
+                    supporterOffer("widget_look", R.string.widget_look, getString(R.string.widget_look_locked))
+                    return@setOnClickListener
+                }
+                if (look == drawn) return@setOnClickListener
+                Widgets.setLook(this@widgetLookRow, look)
+                Stats.event(this@widgetLookRow, "app_widget_look", mapOf("look" to look))
+                val app = applicationContext
+                Thread { Widgets.updateAll(app) }.start()
+                paintWidgets()
+            }
+        })
+    }
+    box.addView(chips)
+    return box
 }
 
 /**
@@ -660,13 +716,22 @@ internal fun MainActivity.friendsFull() {
         Toast.makeText(this, getString(R.string.friends_full, Friends.max(this)), Toast.LENGTH_SHORT).show()
         return
     }
-    Stats.event(this, "app_offer", mapOf("from" to "friends_full"))
+    supporterOffer("friends_full", R.string.friends_full_title, getString(R.string.friends_full_offer, Friends.MAX, Friends.MAX_SUPPORTER))
+}
+
+/**
+ * The Supporter pack offered where someone just reached for a Supporter
+ * thing (1.47): [lead] says what they reached for, then the pack, its price
+ * and a buy button. [from] goes to the anonymous app_offer count.
+ */
+internal fun MainActivity.supporterOffer(from: String, title: Int, lead: String) {
+    Stats.event(this, "app_offer", mapOf("from" to from))
     val pack = Ads.price()?.let { getString(R.string.ads_offer_body, it) } ?: getString(R.string.ads_offer_body_noprice)
     androidx.appcompat.app.AlertDialog.Builder(this)
-        .setTitle(R.string.friends_full_title)
-        .setMessage(getString(R.string.friends_full_offer, Friends.MAX, Friends.MAX_SUPPORTER) + "\n\n" + pack)
+        .setTitle(title)
+        .setMessage(lead + "\n\n" + pack)
         .setPositiveButton(R.string.ads_offer_buy) { _, _ ->
-            Stats.event(this, "app_offer_buy", mapOf("from" to "friends_full"))
+            Stats.event(this, "app_offer_buy", mapOf("from" to from))
             Ads.buy(this)
         }
         .setNegativeButton(R.string.pin_later, null)

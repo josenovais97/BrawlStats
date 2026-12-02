@@ -1810,6 +1810,14 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical" />
                 </LinearLayout>
+
+                <!-- 1.47: past seasons kept on the phone (Bubble Supporter), filled in SeasonArchive. -->
+                <LinearLayout
+                    android:id="@+id/season_archive"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
                 </LinearLayout>
 
                 <!-- 1.45: the last season's Rank page, then Stats and Brawlers for either season. -->

@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Penyokong</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Bayar %1$s sekali: tiada iklan selama-lamanya, kesan kemenangan, nama emas yang rakan anda nampak, reaksi Penyokong, 3 ikon aplikasi, cincin Penyokong, 2 tema eksklusif, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
-    <string name="ads_offer_body_noprice">Bayar sekali: tiada iklan selama-lamanya, kesan kemenangan, nama emas yang rakan anda nampak, reaksi Penyokong, 3 ikon aplikasi, cincin Penyokong, 2 tema eksklusif, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
+    <string name="ads_offer_body">Bayar %1$s sekali: tiada iklan selama-lamanya, kesan kemenangan, nama emas yang rakan anda nampak, profil dan kad kongsi emas, reaksi Penyokong, 3 ikon aplikasi, gaya widget, semua musim lepas, cincin Penyokong, 2 tema eksklusif, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
+    <string name="ads_offer_body_noprice">Bayar sekali: tiada iklan selama-lamanya, kesan kemenangan, nama emas yang rakan anda nampak, profil dan kad kongsi emas, reaksi Penyokong, 3 ikon aplikasi, gaya widget, semua musim lepas, cincin Penyokong, 2 tema eksklusif, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
     <string name="ads_offer_buy">Dapatkan</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Laporan perlawanan sedia</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Kesan kemenangan</string>
     <string name="fx_body">Konfeti bila menang, mahkota untuk Pemain bintang, bunga api bila naik rank</string>
     <string name="badge_title">Tunjukkan lencana Penyokong saya</string>
-    <string name="badge_body">Rakan nampak nama anda berwarna emas. Reaksi Penyokong perlukan ini dihidupkan.</string>
+    <string name="badge_body">Rakan nampak nama anda berwarna emas, dan profil brawlzone.net serta kad kongsi anda jadi emas. Reaksi Penyokong perlukan ini dihidupkan.</string>
     <string name="tab_profile">Profil</string>
     <string name="tab_builds">Binaan</string>
     <string name="profile_no_tag">Tambah tag pemain anda untuk lihat profil penuh di sini: brawler, pertempuran, Ranked dan trofi.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Tonton video: 2× XP selama 24 jam</string>
     <string name="pass_boost_on">⚡ 2× XP · tinggal %1$d jam</string>
     <string name="pass_boost_started">2× XP aktif selama 24 jam: misi yang anda siapkan sekarang dikira berganda.</string>
+    <string name="widget_look">Gaya widget</string>
+    <string name="widget_look_classic">Klasik</string>
+    <string name="widget_look_locked">Widget Obsidian dan Holo datang dengan Penyokong Bubble.</string>
+    <string name="archive_caption">Musim lepas</string>
+    <string name="archive_locked">Musim yang disimpan dalam telefon ini: %1$d</string>
+    <string name="archive_locked_body">Penyokong Bubble menyimpan setiap musim Ranked yang anda tamatkan di sini: kadar menang, rekod, brawler terbaik dan pangkat tertinggi.</string>
+    <string name="archive_unlock">Buka musim lepas</string>
+    <string name="archive_empty">Setiap musim Ranked yang anda tamatkan akan disimpan di sini.</string>
+    <string name="archive_peak">Tertinggi: %1$s</string>
+    <string name="archive_best">Terbaik: %1$s</string>
 </resources>

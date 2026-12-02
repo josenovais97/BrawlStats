@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Soutiens</string>
     <string name="theme_obsidian">Obsidienne</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paie %1$s une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, les réactions Soutien, 3 icônes d’app, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
-    <string name="ads_offer_body_noprice">Paie une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, les réactions Soutien, 3 icônes d’app, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
+    <string name="ads_offer_body">Paie %1$s une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, un profil et des cartes de partage en or, les réactions Soutien, 3 icônes d’app, des styles de widgets, toutes tes saisons passées, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
+    <string name="ads_offer_body_noprice">Paie une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, un profil et des cartes de partage en or, les réactions Soutien, 3 icônes d’app, des styles de widgets, toutes tes saisons passées, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
     <string name="ads_offer_buy">Je le veux</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Rapport de partie prêt</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Effets de victoire</string>
     <string name="fx_body">Des confettis à chaque victoire, une couronne pour le Joueur star, un feu d’artifice quand tu montes de rang</string>
     <string name="badge_title">Afficher mon badge Soutien</string>
-    <string name="badge_body">Tes amis voient ton nom en or. Les réactions Soutien en ont besoin.</string>
+    <string name="badge_body">Tes amis voient ton nom en or, et ton profil brawlzone.net et tes cartes de partage passent en or. Les réactions Soutien en ont besoin.</string>
     <string name="tab_profile">Profil</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Ajoute ton tag de joueur pour voir ton profil complet ici : brawlers, combats, Ranked et trophées.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Regarde une vidéo : 2× XP pendant 24 heures</string>
     <string name="pass_boost_on">⚡ 2× XP · encore %1$d h</string>
     <string name="pass_boost_started">2× XP activé pour 24 heures : les quêtes que tu finis maintenant comptent double.</string>
+    <string name="widget_look">Style des widgets</string>
+    <string name="widget_look_classic">Classique</string>
+    <string name="widget_look_locked">Les widgets Obsidienne et Holo viennent avec Soutien de Bubble.</string>
+    <string name="archive_caption">Saisons passées</string>
+    <string name="archive_locked">Saisons enregistrées sur ce téléphone : %1$d</string>
+    <string name="archive_locked_body">Soutien de Bubble garde ici chaque saison Ranked que tu termines : taux de victoire, bilan, meilleur brawler et rang max.</string>
+    <string name="archive_unlock">Débloquer les saisons passées</string>
+    <string name="archive_empty">Chaque saison Ranked que tu termines sera gardée ici.</string>
+    <string name="archive_peak">Max : %1$s</string>
+    <string name="archive_best">Meilleur : %1$s</string>
 </resources>

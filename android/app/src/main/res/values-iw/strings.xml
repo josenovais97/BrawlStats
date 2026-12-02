@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">לתומכים</string>
     <string name="theme_obsidian">אובסידיאן</string>
     <string name="theme_holo">הולו</string>
-    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, תגובות תומכים, 3 סמלי אפליקציה, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
-    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, תגובות תומכים, 3 סמלי אפליקציה, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, פרופיל וכרטיסי שיתוף בזהב, תגובות תומכים, 3 סמלי אפליקציה, עיצובים לווידג׳טים, כל העונות הקודמות, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, פרופיל וכרטיסי שיתוף בזהב, תגובות תומכים, 3 סמלי אפליקציה, עיצובים לווידג׳טים, כל העונות הקודמות, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
     <string name="ads_offer_buy">קבלו</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">דוח המשחק מוכן</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">אפקטים של ניצחון</string>
     <string name="fx_body">קונפטי בניצחון, כתר לשחקן הכוכב, זיקוקים בעלייה בדרגה</string>
     <string name="badge_title">הצגת תג התומכים שלי</string>
-    <string name="badge_body">החברים רואים את השם שלך בזהב. תגובות התומכים דורשות שזה יהיה פועל.</string>
+    <string name="badge_body">החברים רואים את השם שלך בזהב, והפרופיל שלך ב־brawlzone.net וכרטיסי השיתוף הופכים לזהב. תגובות התומכים דורשות שזה יהיה פועל.</string>
     <string name="tab_profile">פרופיל</string>
     <string name="tab_builds">בניות</string>
     <string name="profile_no_tag">הוסיפו את תג השחקן כדי לראות כאן את הפרופיל המלא: ברולרים, קרבות, Ranked וגביעים.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ צפו בסרטון: ‎2× XP ל-24 שעות</string>
     <string name="pass_boost_on">⚡ ‎2× XP · נשארו %1$d שע׳</string>
     <string name="pass_boost_started">‎2× XP פעיל ל-24 שעות: משימות שתסיימו עכשיו נספרות כפול.</string>
+    <string name="widget_look">עיצוב ווידג׳טים</string>
+    <string name="widget_look_classic">קלאסי</string>
+    <string name="widget_look_locked">ווידג׳טים באובסידיאן ובהולו מגיעים עם תומכי Bubble.</string>
+    <string name="archive_caption">עונות קודמות</string>
+    <string name="archive_locked">עונות שנשמרו בטלפון הזה: %1$d</string>
+    <string name="archive_locked_body">תומכי Bubble שומרים כאן כל עונת Ranked שסיימתם: אחוז ניצחונות, מאזן, הבראולר הכי טוב והדרגה הגבוהה.</string>
+    <string name="archive_unlock">לפתוח עונות קודמות</string>
+    <string name="archive_empty">כל עונת Ranked שתסיימו תישמר כאן.</string>
+    <string name="archive_peak">שיא: %1$s</string>
+    <string name="archive_best">הכי טוב: %1$s</string>
 </resources>

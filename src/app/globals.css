@@ -1441,3 +1441,129 @@ html.fx-ready [data-fx='stamp'].fx-in:not(.fx-instant) { animation-name: fx-stam
 body:has([data-panel-overlay]) [data-panel-footer] {
   display: none;
 }
+
+/*
+ * Bubble Supporter profile (2026-12-02, owner: "add like a nice border as
+ * well! pump up supporters profiles!"). PlayerHeader adds `bz-supporter` for
+ * a tag in bubble_supporters: a gold frame whose shine turns slowly round the
+ * header, a warm glow under it, a few twinkling stars and a gold badge with a
+ * light sweep. Everything stands still under prefers-reduced-motion.
+ */
+@property --bz-spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.bz-supporter {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 4px 0 var(--ink),
+    0 0 0 1px rgb(255 197 61 / 0.4),
+    0 20px 50px -20px rgb(255 176 32 / 0.6);
+}
+
+.bz-supporter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--bz-spin),
+    #c9760a,
+    #ffc53d 10%,
+    #fff4c2 16%,
+    #ffc53d 22%,
+    #e8930c 40%,
+    #ffc53d 55%,
+    #fff4c2 61%,
+    #ffc53d 67%,
+    #c9760a 85%,
+    #c9760a
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: bz-spin 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes bz-spin {
+  to {
+    --bz-spin: 360deg;
+  }
+}
+
+.bz-spark {
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgb(255 214 106 / 0.9));
+  animation: bz-twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes bz-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+.bz-supporter-badge {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.35rem;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem 0.2rem 0.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #3a2300;
+  background: linear-gradient(180deg, #fff1b3, #ffc53d 55%, #e8930c);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 2px 0 #7a4600,
+    0 0 16px -2px rgb(255 197 61 / 0.7);
+}
+
+.bz-supporter-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.75) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: bz-sweep 4s ease-in-out infinite;
+}
+
+@keyframes bz-sweep {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-supporter::before,
+  .bz-supporter-badge::after {
+    animation: none;
+  }
+
+  .bz-spark {
+    animation: none;
+    opacity: 0.8;
+  }
+}

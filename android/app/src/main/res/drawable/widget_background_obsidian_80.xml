@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Supporter widget look (1.47): Obsidian: dark stone with a gold rim and a gold strip.
+     Chosen in the app's Widgets section; see Widgets.look. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#CC050A1F" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <gradient android:type="linear" android:angle="270"
+                android:startColor="#CC3A3346" android:endColor="#CC15121C" />
+            <corners android:radius="22dp" />
+            <stroke android:width="2dp" android:color="#CCFFC53D" />
+        </shape>
+    </item>
+    <item android:left="22dp" android:top="4dp" android:right="22dp" android:height="4dp" android:gravity="top|fill_horizontal">
+        <shape android:shape="rectangle">
+            <gradient android:type="linear" android:angle="0"
+                android:startColor="#FFE08A" android:centerColor="#FFC53D" android:endColor="#C9760A" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</layer-list>

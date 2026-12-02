@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">支持者专属</string>
     <string name="theme_obsidian">黑曜石</string>
     <string name="theme_holo">幻彩</string>
-    <string name="ads_offer_body">一次付 %1$s：永久无广告，外加胜利特效、好友可见的金色名字、支持者专属回应、3 款应用图标、支持者光环、2 款专属主题、Bubble Pass 双倍经验和 15 个好友位。不是订阅。</string>
-    <string name="ads_offer_body_noprice">付一次：永久无广告，外加胜利特效、好友可见的金色名字、支持者专属回应、3 款应用图标、支持者光环、2 款专属主题、Bubble Pass 双倍经验和 15 个好友位。不是订阅。</string>
+    <string name="ads_offer_body">一次付 %1$s：永久无广告，外加胜利特效、好友可见的金色名字、金色个人主页和分享卡、支持者专属回应、3 款应用图标、小组件外观、所有过往赛季、支持者光环、2 款专属主题、Bubble Pass 双倍经验和 15 个好友位。不是订阅。</string>
+    <string name="ads_offer_body_noprice">付一次：永久无广告，外加胜利特效、好友可见的金色名字、金色个人主页和分享卡、支持者专属回应、3 款应用图标、小组件外观、所有过往赛季、支持者光环、2 款专属主题、Bubble Pass 双倍经验和 15 个好友位。不是订阅。</string>
     <string name="ads_offer_buy">立即获取</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">对局报告已就绪</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">胜利特效</string>
     <string name="fx_body">胜利时撒彩带，全场最佳戴皇冠，升段时放烟花</string>
     <string name="badge_title">显示我的支持者徽章</string>
-    <string name="badge_body">好友会看到你的金色名字。支持者专属回应需要开启此项。</string>
+    <string name="badge_body">好友会看到你的金色名字，你在 brawlzone.net 的个人主页和分享卡也会变成金色。支持者专属回应需要开启此项。</string>
     <string name="tab_profile">资料</string>
     <string name="tab_builds">配置</string>
     <string name="profile_no_tag">添加玩家标签，即可在这里看到完整资料：英雄、对战、排位和奖杯。</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ 看一段视频：24 小时双倍 XP</string>
     <string name="pass_boost_on">⚡ 双倍 XP · 剩余 %1$d 小时</string>
     <string name="pass_boost_started">双倍 XP 已开启 24 小时：现在完成的任务按双倍计算。</string>
+    <string name="widget_look">小组件外观</string>
+    <string name="widget_look_classic">经典</string>
+    <string name="widget_look_locked">黑曜石和幻彩小组件随 Bubble 支持者提供。</string>
+    <string name="archive_caption">过往赛季</string>
+    <string name="archive_locked">此手机已保存的赛季：%1$d</string>
+    <string name="archive_locked_body">Bubble 支持者会在这里保留你打完的每个排位赛季：胜率、战绩、最佳英雄和最高段位。</string>
+    <string name="archive_unlock">解锁过往赛季</string>
+    <string name="archive_empty">你打完的每个排位赛季都会保存在这里。</string>
+    <string name="archive_peak">最高 %1$s</string>
+    <string name="archive_best">最佳：%1$s</string>
 </resources>

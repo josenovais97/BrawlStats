@@ -613,8 +613,8 @@
     <string name="ring_supporters_only">Supporters</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Pay %1$s once: no ads forever, win effects, a gold name your friends see, Supporter reactions, 3 app icons, the Supporter ring, 2 exclusive themes, double Bubble Pass XP and room for 15 friends. No subscription.</string>
-    <string name="ads_offer_body_noprice">Pay once: no ads forever, win effects, a gold name your friends see, Supporter reactions, 3 app icons, the Supporter ring, 2 exclusive themes, double Bubble Pass XP and room for 15 friends. No subscription.</string>
+    <string name="ads_offer_body">Pay %1$s once: no ads forever, win effects, a gold name your friends see, a gold profile and share cards, Supporter reactions, 3 app icons, widget looks, every past season, the Supporter ring, 2 exclusive themes, double Bubble Pass XP and room for 15 friends. No subscription.</string>
+    <string name="ads_offer_body_noprice">Pay once: no ads forever, win effects, a gold name your friends see, a gold profile and share cards, Supporter reactions, 3 app icons, widget looks, every past season, the Supporter ring, 2 exclusive themes, double Bubble Pass XP and room for 15 friends. No subscription.</string>
     <string name="ads_offer_buy">Get it</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Game report ready</string>
@@ -625,7 +625,7 @@
     <string name="fx_title">Win effects</string>
     <string name="fx_body">Confetti on a win, a crown for Star Player, fireworks on a rank-up</string>
     <string name="badge_title">Show my Supporter badge</string>
-    <string name="badge_body">Friends see your name in gold. Supporter reactions need it on.</string>
+    <string name="badge_body">Friends see your name in gold, and your brawlzone.net profile and share cards turn gold. Supporter reactions need it on.</string>
     <string name="tab_profile">Profile</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Add your player tag to see your full profile here: brawlers, battles, Ranked and trophies.</string>
@@ -634,4 +634,14 @@
     <string name="pass_boost_watch">▶ Watch a video: 2× XP for 24 hours</string>
     <string name="pass_boost_on">⚡ 2× XP · %1$d h left</string>
     <string name="pass_boost_started">2× XP is on for 24 hours: quests you finish now count double.</string>
+    <string name="widget_look">Widget look</string>
+    <string name="widget_look_classic">Classic</string>
+    <string name="widget_look_locked">Obsidian and Holo widgets come with Bubble Supporter.</string>
+    <string name="archive_caption">Past seasons</string>
+    <string name="archive_locked">Seasons saved on this phone: %1$d</string>
+    <string name="archive_locked_body">Bubble Supporter keeps every Ranked season you finish here: win rate, record, best brawler and peak rank.</string>
+    <string name="archive_unlock">Unlock past seasons</string>
+    <string name="archive_empty">Every Ranked season you finish will be kept here.</string>
+    <string name="archive_peak">Peak %1$s</string>
+    <string name="archive_best">Best: %1$s</string>
 </resources>

@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">서포터 전용</string>
     <string name="theme_obsidian">흑요석</string>
     <string name="theme_holo">홀로</string>
-    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 서포터 리액션, 앱 아이콘 3종, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
-    <string name="ads_offer_body_noprice">한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 서포터 리액션, 앱 아이콘 3종, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 금색 프로필과 공유 카드, 서포터 리액션, 앱 아이콘 3종, 위젯 스타일, 지난 시즌 전체, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body_noprice">한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 금색 프로필과 공유 카드, 서포터 리액션, 앱 아이콘 3종, 위젯 스타일, 지난 시즌 전체, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
     <string name="ads_offer_buy">받기</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">경기 리포트 준비 완료</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">승리 효과</string>
     <string name="fx_body">이기면 꽃가루, 스타 플레이어는 왕관, 랭크 업은 불꽃놀이</string>
     <string name="badge_title">서포터 배지 표시</string>
-    <string name="badge_body">친구들에게 내 이름이 금색으로 보여요. 서포터 리액션을 쓰려면 켜 두어야 해요.</string>
+    <string name="badge_body">친구들에게 내 이름이 금색으로 보이고, brawlzone.net 프로필과 공유 카드도 금색이 돼요. 서포터 리액션을 쓰려면 켜 두어야 해요.</string>
     <string name="tab_profile">프로필</string>
     <string name="tab_builds">빌드</string>
     <string name="profile_no_tag">플레이어 태그를 추가하면 여기서 전체 프로필을 볼 수 있어요: 브롤러, 전투, 랭크, 트로피.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ 영상 보기: 24시간 동안 XP 2배</string>
     <string name="pass_boost_on">⚡ XP 2배 · %1$d시간 남음</string>
     <string name="pass_boost_started">24시간 동안 XP 2배: 지금 완료한 퀘스트는 두 배로 계산돼요.</string>
+    <string name="widget_look">위젯 스타일</string>
+    <string name="widget_look_classic">클래식</string>
+    <string name="widget_look_locked">흑요석·홀로 위젯은 Bubble 서포터 혜택이에요.</string>
+    <string name="archive_caption">지난 시즌</string>
+    <string name="archive_locked">이 폰에 저장된 시즌: %1$d</string>
+    <string name="archive_locked_body">Bubble 서포터는 끝낸 랭크 시즌을 모두 여기에 보관해요: 승률, 전적, 최고 브롤러, 최고 랭크.</string>
+    <string name="archive_unlock">지난 시즌 잠금 해제</string>
+    <string name="archive_empty">끝낸 랭크 시즌은 모두 여기에 보관돼요.</string>
+    <string name="archive_peak">최고 %1$s</string>
+    <string name="archive_best">최고 브롤러: %1$s</string>
 </resources>

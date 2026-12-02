@@ -17,7 +17,9 @@ import {
   loadIcon,
   slideFonts,
 } from '@/lib/slide-chrome';
-import { displayTag } from '@/lib/tags';
+import { isSupporter } from '@/lib/bubble-supporter';
+import { GOLD_FRAME_BG, GoldPanel, SupporterRibbon, cornerStars, innerBox } from '@/lib/supporter-art';
+import { displayTag, normalizeTag } from '@/lib/tags';
 import { translate } from '@/lib/t';
 import { NUMBER_LOCALE } from '@/lib/i18n';
 
@@ -37,6 +39,9 @@ import { NUMBER_LOCALE } from '@/lib/i18n';
  *
  * Nothing important sits in the bottom ~330px or the right ~200px, where a
  * story's own buttons and caption cover the picture.
+ *
+ * A Bubble Supporter's card is framed in gold with a ribbon under the name
+ * (2026-12-02, lib/supporter-art), like the app's cards.
  */
 
 /*
@@ -80,6 +85,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
   };
 
   const top = [...player.brawlers].sort((a, b) => b.trophies - a.trophies).slice(0, 3);
+  const gold = await isSupporter(normalizeTag(player.tag)).catch(() => false);
+  const W = SLIDE_SIZE.width;
+  const H = SLIDE_SIZE.height;
   const [icon, ...portraits] = await Promise.all([
     loadIcon(playerIconUrl(player.icon?.id), 240),
     ...top.map((b) => loadIcon(brawlerIconUrl(b.id), 220)),
@@ -101,29 +109,38 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
           display: 'flex',
           flexDirection: 'column',
           padding: '110px 84px 330px 84px',
-          background: BG,
+          background: gold ? GOLD_FRAME_BG : BG,
           color: FG,
           fontFamily: BODY,
         }}
       >
+        {gold ? <GoldPanel width={W} height={H} background={BG} /> : null}
         {/* A wash in the player's own name colour, as on the profile page. */}
         <div
           style={{
             position: 'absolute',
-            top: 0,
-            left: 0,
-            width: SLIDE_SIZE.width,
-            height: SLIDE_SIZE.height,
+            ...(gold ? innerBox(W, H) : { top: 0, left: 0, width: W, height: H }),
             background: `linear-gradient(165deg, ${accent} 0%, rgba(11,15,29,0) 45%)`,
             opacity: 0.35,
           }}
         />
-        <div style={{ position: 'absolute', top: 0, left: 0, width: SLIDE_SIZE.width, height: 10, background: BRAND }} />
+        {gold ? cornerStars(W, H) : <div style={{ position: 'absolute', top: 0, left: 0, width: W, height: 10, background: BRAND }} />}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 32, flexShrink: 0 }}>
           {icon ? (
             // eslint-disable-next-line @next/next/no-img-element -- Satori draws a plain <img>
-            <img src={icon} alt="" width={170} height={170} style={{ borderRadius: 32, background: '#1b2136' }} />
+            <img
+              src={icon}
+              alt=""
+              width={170}
+              height={170}
+              style={{
+                borderRadius: 32,
+                background: '#1b2136',
+                border: gold ? `7px solid ${BRAND}` : 'none',
+                boxShadow: gold ? '0 0 40px rgba(255,197,61,0.75)' : 'none',
+              }}
+            />
           ) : null}
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
             <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 84, color: accent, lineHeight: 1.05 }}>
@@ -132,6 +149,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
             <div style={{ display: 'flex', fontSize: 38, color: DIM, marginTop: 10 }}>
               {`${displayTag(player.tag)}${player.club?.name ? `  ·  ${player.club.name}` : ''}`}
             </div>
+            {gold ? (
+              <div style={{ display: 'flex', marginTop: 16 }}>
+                <SupporterRibbon label={t('Bubble Supporter').toLocaleUpperCase(locale)} fontFamily={DISPLAY} size={32} />
+              </div>
+            ) : null}
           </div>
         </div>
 

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Supporter widget look (1.47): Holo: deep violet with a lilac rim and a holographic strip.
+     Chosen in the app's Widgets section; see Widgets.look. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#CC050A1F" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <gradient android:type="linear" android:angle="270"
+                android:startColor="#CC262048" android:endColor="#CC0E1424" />
+            <corners android:radius="22dp" />
+            <stroke android:width="2dp" android:color="#CCC7A8FF" />
+        </shape>
+    </item>
+    <item android:left="22dp" android:top="4dp" android:right="22dp" android:height="4dp" android:gravity="top|fill_horizontal">
+        <shape android:shape="rectangle">
+            <gradient android:type="linear" android:angle="0"
+                android:startColor="#FFB3E6" android:centerColor="#8FE3FF" android:endColor="#B8FFD9" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</layer-list>

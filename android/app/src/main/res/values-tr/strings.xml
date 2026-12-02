@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Destekçilere</string>
     <string name="theme_obsidian">Obsidyen</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">%1$s bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, Destekçi tepkileri, 3 uygulama simgesi, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
-    <string name="ads_offer_body_noprice">Bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, Destekçi tepkileri, 3 uygulama simgesi, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body">%1$s bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, altın profil ve paylaşım kartları, Destekçi tepkileri, 3 uygulama simgesi, widget görünümleri, tüm geçmiş sezonlar, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body_noprice">Bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, altın profil ve paylaşım kartları, Destekçi tepkileri, 3 uygulama simgesi, widget görünümleri, tüm geçmiş sezonlar, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
     <string name="ads_offer_buy">Al</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Maç raporu hazır</string>
@@ -618,7 +618,7 @@
     <string name="fx_title">Galibiyet efektleri</string>
     <string name="fx_body">Galibiyette konfeti, Yıldız oyuncuya taç, rütbe atlayınca havai fişek</string>
     <string name="badge_title">Destekçi rozetimi göster</string>
-    <string name="badge_body">Arkadaşların adını altın renginde görür. Destekçi tepkileri için açık olmalı.</string>
+    <string name="badge_body">Arkadaşların adını altın renginde görür; brawlzone.net profilin ve paylaşım kartların da altın olur. Destekçi tepkileri için açık olmalı.</string>
     <string name="tab_profile">Profil</string>
     <string name="tab_builds">Dizilimler</string>
     <string name="profile_no_tag">Tam profilini burada görmek için oyuncu etiketini ekle: savaşçılar, maçlar, Dereceli ve kupalar.</string>
@@ -627,4 +627,14 @@
     <string name="pass_boost_watch">▶ Video izle: 24 saat 2× XP</string>
     <string name="pass_boost_on">⚡ 2× XP · %1$d sa kaldı</string>
     <string name="pass_boost_started">24 saat boyunca 2× XP açık: şimdi bitirdiğin görevler çift sayılır.</string>
+    <string name="widget_look">Widget görünümü</string>
+    <string name="widget_look_classic">Klasik</string>
+    <string name="widget_look_locked">Obsidyen ve Holo widget\'lar Bubble Destekçisi ile gelir.</string>
+    <string name="archive_caption">Geçmiş sezonlar</string>
+    <string name="archive_locked">Bu telefonda kayıtlı sezon: %1$d</string>
+    <string name="archive_locked_body">Bubble Destekçisi bitirdiğin her Dereceli sezonu burada saklar: galibiyet oranı, sonuçlar, en iyi savaşçı ve en yüksek rütbe.</string>
+    <string name="archive_unlock">Geçmiş sezonları aç</string>
+    <string name="archive_empty">Bitirdiğin her Dereceli sezon burada saklanacak.</string>
+    <string name="archive_peak">En yüksek: %1$s</string>
+    <string name="archive_best">En iyi: %1$s</string>
 </resources>

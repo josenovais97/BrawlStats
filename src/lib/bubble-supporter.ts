@@ -64,3 +64,15 @@ export async function supporterTags(tags: readonly string[]): Promise<Set<string
 export async function isSupporter(tag: string): Promise<boolean> {
   return (await supporterTags([tag])).has(tag);
 }
+
+/**
+ * When this tag's badge went up, or null for a tag without one. For the gold
+ * profile (2026-12-02): the badge says "Supporter since Dec 2026". A badge
+ * switched off and on again starts over, since switching off deletes the row.
+ */
+export async function supporterSince(tag: string): Promise<Date | null> {
+  const prisma = getPrisma();
+  if (!prisma || isOptedOut(tag)) return null;
+  const row = await prisma.bubbleSupporter.findUnique({ where: { tag }, select: { createdAt: true } });
+  return row?.createdAt ?? null;
+}
