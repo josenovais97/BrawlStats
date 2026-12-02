@@ -99,6 +99,20 @@ object Feed {
         prefs(context).edit().putString(KEY_POSTS, a.toString()).apply()
     }
 
+    /**
+     * Posts made elsewhere (2026-12-02: Challenges, Daily). A post already
+     * kept is updated in place and keeps its time, so a daily result that
+     * grows does not jump back to the top.
+     */
+    fun put(context: Context, add: List<Post>) {
+        val list = posts(context).associateBy { it.id }.toMutableMap()
+        for (p in add) {
+            val old = list[p.id]
+            list[p.id] = if (old == null) p else p.copy(at = old.at)
+        }
+        write(context, list.values.toList())
+    }
+
     /** Posts not seen on the feed yet (the caption's "3 new"). */
     fun unseen(context: Context): Int {
         val seen = prefs(context).getLong(KEY_SEEN, 0L)
@@ -323,6 +337,14 @@ object Feed {
             "lead" -> local.getString(R.string.feed_lead, p.name) to local.getString(R.string.feed_wins_week, a.optInt("w"))
             "duel" -> local.getString(R.string.feed_duel, p.name) to local.getString(R.string.feed_duel_sub, a.optInt("w"))
             "mvp" -> local.getString(R.string.feed_mvp, p.name) to "${a.optInt("w")}–${a.optInt("l")}"
+            // 2026-12-02: friend challenges (Challenges) and the daily challenge (Daily).
+            "challenge" -> local.getString(
+                if (a.optBoolean("draw")) R.string.feed_challenge_draw else R.string.feed_challenge,
+                p.name,
+                a.optString("other"),
+            ) to local.getString(R.string.feed_challenge_sub, a.optInt("w"), a.optInt("l"), a.optInt("n"))
+            "daily" -> local.getString(R.string.feed_daily, p.name) to
+                Daily.line(local, Daily.MODES.filter { a.has(it) }.associateWith { a.optInt(it) })
             "awards" -> {
                 val week = runCatching {
                     LocalDate.parse(a.optString("week"), DAY).format(DateTimeFormatter.ofPattern("d MMM", java.util.Locale.forLanguageTag(AppLang.current(context))))
@@ -361,6 +383,8 @@ object Feed {
         "duel" -> "🏆"
         "mvp" -> "⭐"
         "awards" -> "🏅"
+        "challenge" -> "⚔️"
+        "daily" -> "🧩"
         else -> "✨"
     }
 
@@ -368,6 +392,8 @@ object Feed {
     fun color(p: Post): Int = when (p.kind) {
         "rank", "lead", "duel", "mvp" -> 0xFFFFC53D.toInt()
         "pass", "awards" -> 0xFF8B6BFF.toInt()
+        "challenge" -> 0xFFFF5C7A.toInt()
+        "daily" -> 0xFF35D0C0.toInt()
         "streak" -> 0xFFFF7A2B.toInt()
         "tilt" -> 0xFF4A9BFF.toInt()
         "session" -> if (p.args.optBoolean("hot")) 0xFF35D07F.toInt() else 0xFF4A9BFF.toInt()

@@ -69,6 +69,13 @@ internal class WebTabs(private val activity: MainActivity) {
             activity.findViewById(R.id.builds_spinner),
             activity.findViewById(R.id.builds_retry),
         ),
+        // 2026-12-02: the daily challenge (Daily), opened from its Home card.
+        Tabs.DAILY to Page(
+            Tabs.DAILY,
+            activity.findViewById(R.id.page_daily),
+            activity.findViewById(R.id.daily_spinner),
+            activity.findViewById(R.id.daily_retry),
+        ),
     )
 
     init {
@@ -153,6 +160,7 @@ internal class WebTabs(private val activity: MainActivity) {
             val tag = Account.tag(activity)
             if (tag.isEmpty()) null else profileUrl(sitePrefix(), tag)
         }
+        Tabs.DAILY -> BuildConfig.PANEL_ORIGIN + sitePrefix() + "/daily-challenge/app?app=bubble"
         else -> BuildConfig.PANEL_ORIGIN + "/bubble/panel/builds?app=bubble#th=" + BubbleLook.theme(activity).id
     }
 
@@ -264,13 +272,23 @@ internal class WebTabs(private val activity: MainActivity) {
         runCatching { activity.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
     }
 
-    /** What the page's click handler calls (see [CLICKS]). Only ever routes a link. */
+    /** What the pages call: the click handler (see [CLICKS]), and the daily challenge's board. */
     private inner class Bridge(private val web: WebView) {
         @JavascriptInterface
         fun open(href: String) {
             val uri = runCatching { Uri.parse(href) }.getOrNull() ?: return
             activity.runOnUiThread {
                 if (!activity.isFinishing && !activity.isDestroyed) route(web, uri)
+            }
+        }
+
+        /** 2026-12-02: a finished daily puzzle (components/challenge/daily-hub), for the streak and the squad feed. */
+        @JavascriptInterface
+        fun solved(mode: String, solved: Boolean, guesses: Int, day: String) {
+            val app = activity.applicationContext
+            if (!Daily.record(app, day, mode, solved, guesses)) return
+            activity.runOnUiThread {
+                if (!activity.isFinishing && !activity.isDestroyed) activity.paintDaily()
             }
         }
     }
@@ -282,7 +300,7 @@ internal class WebTabs(private val activity: MainActivity) {
         val SITE_LANGS = setOf("es", "pt", "tr", "de", "ru", "fr")
 
         /** The app's own pages: the profile's app view and the panel's pages. */
-        val APP_PATH = Regex("^(/(es|pt|tr|de|ru|fr))?/(player/[^/]+/app|bubble/panel)(/.*)?$")
+        val APP_PATH = Regex("^(/(es|pt|tr|de|ru|fr))?/(player/[^/]+/app|bubble/panel|daily-challenge/app)(/.*)?$")
 
         /** A site profile, which opens as the app's profile instead. */
         val PROFILE_PATH = Regex("^((?:/(?:es|pt|tr|de|ru|fr))?)/player/([^/]+)/?$")
@@ -313,7 +331,7 @@ internal class WebTabs(private val activity: MainActivity) {
                 if (u.protocol !== 'https:' && u.protocol !== 'http:') return;
                 if (u.origin === location.origin) {
                   if (u.pathname === location.pathname) return;
-                  if (/^(\/(es|pt|tr|de|ru|fr))?\/(player\/[^/]+\/app|bubble\/panel)(\/|$)/.test(u.pathname)) return;
+                  if (/^(\/(es|pt|tr|de|ru|fr))?\/(player\/[^/]+\/app|bubble\/panel|daily-challenge\/app)(\/|$)/.test(u.pathname)) return;
                 }
                 e.preventDefault();
                 e.stopPropagation();

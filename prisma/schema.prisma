@@ -960,3 +960,34 @@ model ProfileKudos {
   @@index([day])
   @@map("profile_kudos")
 }
+
+/// Friend challenges in the Bubble app (2026-12-02), see lib/bubble-challenge.
+model BubbleChallenge {
+  id       String   @id
+  fromTag  String   @map("from_tag")
+  toTag    String   @map("to_tag")
+  fromName String   @map("from_name")
+  toName   String   @map("to_name")
+  target   Int
+  startsAt DateTime @default(now()) @map("starts_at")
+  endsAt   DateTime @map("ends_at")
+  declined Boolean  @default(false)
+
+  @@index([fromTag])
+  @@index([toTag])
+  @@index([endsAt])
+  @@map("bubble_challenges")
+}
+
+/// Daily challenge results sent by the Bubble app (2026-12-02), see lib/bubble-daily.
+model BubbleDaily {
+  tag     String
+  day     DateTime @db.Date
+  mode    String
+  solved  Boolean
+  guesses Int
+
+  @@id([tag, day, mode])
+  @@index([day])
+  @@map("bubble_daily")
+}

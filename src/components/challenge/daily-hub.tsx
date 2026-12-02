@@ -40,6 +40,16 @@ interface Status {
 }
 
 const NONE: Status = { done: false, solved: false, guesses: 0 };
+
+/**
+ * Inside the Bubble app (2026-12-02, /daily-challenge/app): each finished
+ * puzzle goes to the app, which sends it on for the squad feed. A no-op in a
+ * browser, where `BrawlZoneTab` does not exist.
+ */
+function tellApp(mode: Mode, status: Status, date: string) {
+  const bridge = (window as { BrawlZoneTab?: { solved?: (m: string, s: boolean, g: number, d: string) => void } }).BrawlZoneTab;
+  if (status.done && status.guesses > 0) bridge?.solved?.(mode, status.solved, status.guesses, date);
+}
 const MODES: { key: Mode; icon: string; label: string }[] = [
   { key: 'classic', icon: '🧩', label: 'Classic' },
   { key: 'shadow', icon: '👤', label: 'Shadow' },
@@ -121,6 +131,8 @@ export function DailyHub({ date, picker }: { date: string; picker: PickerEntry[]
     };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot read of browser storage
     setStatus(read);
+    // The app again, in case a send failed last time (it ignores repeats).
+    for (const m of MODES) tellApp(m.key, read[m.key], date);
     // Open on the first puzzle not finished yet, so a returning player lands
     // where they left off.
     const next = MODES.find((m) => !read[m.key].done);
@@ -145,6 +157,7 @@ export function DailyHub({ date, picker }: { date: string; picker: PickerEntry[]
     // Counted once, on the guess that finishes the puzzle; a reload reads the
     // finished board from storage and never comes through here.
     if (next.done && !before.done) {
+      tellApp(key, next, date);
       const played = recordPlay(loadPlay(), date);
       try {
         localStorage.setItem(PLAY_KEY, JSON.stringify(played));

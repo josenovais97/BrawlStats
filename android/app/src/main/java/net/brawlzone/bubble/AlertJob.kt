@@ -123,6 +123,9 @@ class AlertJob : JobService() {
                 WeekRecap.check(context, me.tag, post)
             }
             Friends.refresh(context, me, season, post)
+            // 2026-12-02: friend challenges and the daily challenge, once the friends' games are in.
+            runCatching { Challenges.check(context, post) }
+            runCatching { Daily.check(context, post) }
             // 1.42: invites both ways, Monday's duel verdict, this season vs last.
             Invite.finish(context)
             Invite.poll(context, post)

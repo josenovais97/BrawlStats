@@ -73,10 +73,19 @@ export async function GET(request: NextRequest) {
   const rankIndex = progress ? RANK_ELO_FLOORS.findIndex(([n]) => n === progress.rank.toUpperCase()) : -1;
   const me = `#${tag}`;
 
+  const seen = new Map<number, string>();
   const games = log
     .filter((e) => RANKED.has(e.battle.type ?? '') && (e.battle.result === 'victory' || e.battle.result === 'defeat'))
     .map((e) => {
-      const mine = (e.battle.teams ?? []).flat().find((p) => normalizeTag(p.tag) === tag);
+      const teams = e.battle.teams ?? [];
+      const mine = teams.flat().find((p) => normalizeTag(p.tag) === tag);
+      // 2026-12-02: the other team's brawlers, for "your nemesis" (the app's Rivals).
+      const foes = teams
+        .filter((team) => !team.some((p) => normalizeTag(p.tag) === tag))
+        .flat()
+        .map((p) => p.brawler?.id)
+        .filter((id): id is number => typeof id === 'number');
+      for (const p of teams.flat()) if (p.brawler?.id && p.brawler.name) seen.set(p.brawler.id, p.brawler.name);
       return {
         t: e.battleTime,
         win: e.battle.result === 'victory',
@@ -88,6 +97,9 @@ export async function GET(request: NextRequest) {
         // kills, deaths and damage (the log carries them since November).
         bid: mine?.brawler?.id ?? null,
         map: e.event?.map ? name(e.event.map) : null,
+        // 2026-12-02: the map's English name, as the bubble panel keys maps.
+        mk: e.event?.map ?? null,
+        foes,
         ...gameNumbers(e, tag),
       };
     });
@@ -101,8 +113,13 @@ export async function GET(request: NextRequest) {
   const icon = absolute(playerIconUrl(player.icon?.id));
   // 1.45: faces and mode art for the games above, once each.
   const icons = Object.fromEntries(
-    [...new Set(games.map((g) => g.bid).filter((id): id is number => id !== null))].map((id) => [id, absolute(art.get(id)?.imageUrl ?? brawlerIconUrl(id))]),
+    [...new Set([...games.map((g) => g.bid), ...games.flatMap((g) => g.foes)].filter((id): id is number => id !== null))].map((id) => [
+      id,
+      absolute(art.get(id)?.imageUrl ?? brawlerIconUrl(id)),
+    ]),
   );
+  // 2026-12-02: every brawler in those games by id, in the app's language (the nemesis line).
+  const bnames = Object.fromEntries([...seen].map(([id, english]) => [id, name(english)]));
   const modeIcons = Object.fromEntries(Object.keys(modes).map((m) => [m, absolute(modeMeta.get(m.toLowerCase())?.imageUrl ?? null)]));
 
   const body = {
@@ -126,6 +143,7 @@ export async function GET(request: NextRequest) {
       games,
       modes,
       icons,
+      bnames,
       modeIcons,
       supporter: supporter != null,
       // 2026-12-02: the short profile link, for the app's Settings.

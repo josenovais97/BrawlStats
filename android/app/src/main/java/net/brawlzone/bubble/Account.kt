@@ -164,9 +164,12 @@ object Account {
         val lang = AppLang.chosen(context)
             ?.let { "localStorage.setItem('brawlzone.bubble.lang', ${org.json.JSONObject.quote(it)});" }
             .orEmpty()
+        // 2026-12-02: the player's map records and nemesis, for the panel's Draft tab (Rivals).
+        val mine = org.json.JSONObject.quote(runCatching { Rivals.panelJson(context) }.getOrDefault("{}"))
         return """
             (function () {
               try {
+                localStorage.setItem('brawlzone-bubble-mine', $mine);
                 localStorage.setItem('brawlzone-bubble-tag', $tag);
                 localStorage.setItem('brawlzone-bubble-filter', $filter);
                 localStorage.setItem('brawlzone-bubble-hide', $hide);

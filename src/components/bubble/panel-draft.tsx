@@ -14,6 +14,7 @@ import type { UiKey } from '@/lib/bubble-ui-en';
 import { appQuest, panelTrack } from '@/lib/panel-telemetry';
 import { slugify } from '@/lib/slugs';
 import type { PanelMap, PanelMode } from '@/components/bubble/panel-tiers';
+import { bestOnMap, useMyStats } from '@/components/bubble/panel-mine';
 
 /**
  * The draft board, at overlay scale.
@@ -387,6 +388,12 @@ export function PanelDraft({
   const here = map ? bans?.maps[map.mapName] ?? null : null;
   const mostBanned = (here?.bans ?? []).filter(([id, rate]) => rate >= 0.03 && !taken.has(id) && byId.has(id)).slice(0, 6);
   const banHere = new Map(here?.bans ?? []);
+  // 2026-12-02: the player's own numbers from the app (panel-mine): their
+  // record on this map, and the enemy brawler that beats them most.
+  const myStats = useMyStats();
+  const myMap = map ? myStats?.maps[map.mapName] ?? null : null;
+  const myBest = myMap ? bestOnMap(myMap) : null;
+  const myBan = myStats?.ban && !taken.has(myStats.ban.id) && byId.has(myStats.ban.id) ? myStats.ban : null;
   const leftOpen =
     here && map
       ? map.picks.filter((p) => p.score >= 0.52 && (banHere.get(p.brawlerId) ?? 0) < 0.1 && !taken.has(p.brawlerId) && byId.has(p.brawlerId)).slice(0, 4)
@@ -581,6 +588,15 @@ export function PanelDraft({
         </>
       )}
 
+      {map && !changing && myMap && myMap.w + myMap.l >= 2 ? (
+        <p className="px-1 text-[11px] leading-tight text-muted">
+          <span className="font-bold text-foreground">{t('draft.youHere', { w: myMap.w, l: myMap.l })}</span>
+          {myBest && byId.has(myBest.id) ? (
+            <span> · {t('draft.youBest', { brawler: byId.get(myBest.id)?.localName ?? '', w: myBest.w, l: myBest.l })}</span>
+          ) : null}
+        </p>
+      ) : null}
+
       {!map ? (
         <p className="px-2 py-6 text-center text-xs leading-relaxed text-muted">
           {t('draft.pickMap')}
@@ -686,14 +702,24 @@ export function PanelDraft({
           ) : null}
 
           {/* While the bans are still open: who gets banned here, one tap each. */}
-          {picked.allies.length + picked.enemies.length === 0 && mine === null && picking !== 'bans' && picked.bans.length < LIMITS.bans && mostBanned.length > 0 ? (
+          {picked.allies.length + picked.enemies.length === 0 && mine === null && picking !== 'bans' && picked.bans.length < LIMITS.bans && (mostBanned.length > 0 || myBan) ? (
             <div className="bz-panel flex flex-wrap items-start gap-x-3 gap-y-1.5 px-2 py-1.5">
+              {myBan ? (
+                <BanFaces
+                  title={t('draft.yourBan')}
+                  rows={[{ id: myBan.id, value: `${myBan.lost}/${myBan.of}`, tone: 'text-defeat' }]}
+                  byId={byId}
+                  onPick={(id) => add('bans', id)}
+                />
+              ) : null}
+              {mostBanned.length > 0 ? (
               <BanFaces
                 title={here?.wide ? `${t('draft.mostBanned')} · ${t('bracket.all')}` : t('draft.mostBanned')}
                 rows={mostBanned.map(([id, rate]) => ({ id, value: `${Math.round(rate * 100)}%`, tone: 'text-defeat' }))}
                 byId={byId}
                 onPick={(id) => add('bans', id)}
               />
+              ) : null}
               {leftOpen.length > 0 ? (
                 <BanFaces
                   title={t('draft.leftOpen')}

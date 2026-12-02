@@ -34,13 +34,16 @@ object Tally {
         val damage: Int = -1,
         val bid: Int = 0,
         val map: String? = null,
+        /** 2026-12-02: the other team's brawler ids, and the map's English name (Rivals, the bubble panel). */
+        val foes: List<Int> = emptyList(),
+        val mapKey: String? = null,
     ) {
         /** Whether the game carries its numbers (the battle log does since November 2026). */
         val fought get() = kills >= 0 && deaths >= 0
     }
 
     private fun of(at: Long, g: Me.Game) =
-        Battle(at, g.win, g.brawler, g.mode, g.star, g.kills, g.deaths, g.damage, g.bid, g.map)
+        Battle(at, g.win, g.brawler, g.mode, g.star, g.kills, g.deaths, g.damage, g.bid, g.map, g.foes, g.mapKey)
 
     /** A game of the battle log as Tally keeps it, or null when its time cannot be read. */
     fun of(g: Me.Game): Battle? = time(g.time)?.let { of(it, g) }
@@ -74,6 +77,8 @@ object Tally {
                 row.optInt(7, -1),
                 row.optInt(8, 0),
                 row.optString(9).takeIf { it.isNotEmpty() },
+                row.optString(10).split(',').mapNotNull { it.toIntOrNull() },
+                row.optString(11).takeIf { it.isNotEmpty() },
             )
         }
     }
@@ -103,6 +108,8 @@ object Tally {
                 damage = if (b.damage >= 0) b.damage else g.damage,
                 bid = if (b.bid != 0) b.bid else g.bid,
                 map = b.map ?: g.map,
+                foes = b.foes.ifEmpty { g.foes },
+                mapKey = b.mapKey ?: g.mapKey,
             )
         }
         val all = (filled + fresh).filter { it.at >= cutoff }.sortedBy { it.at }
@@ -110,7 +117,8 @@ object Tally {
         for (b in all) {
             out.put(
                 JSONArray().put(b.at).put(if (b.win) 1 else 0).put(b.brawler ?: "").put(b.mode ?: "").put(if (b.star) 1 else 0)
-                    .put(b.kills).put(b.deaths).put(b.damage).put(b.bid).put(b.map ?: ""),
+                    .put(b.kills).put(b.deaths).put(b.damage).put(b.bid).put(b.map ?: "")
+                    .put(b.foes.joinToString(",")).put(b.mapKey ?: ""),
             )
         }
         prefs(context).edit().putString("b_$tag", out.toString()).apply()

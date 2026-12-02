@@ -882,6 +882,15 @@
                     </LinearLayout>
                 </LinearLayout>
 
+                <!-- 2026-12-02: the daily challenge (Daily): today's three, the streak, friends. -->
+                <LinearLayout
+                    android:id="@+id/home_daily"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <!-- 1.47: last week in Ranked (WeekRecap), shown all week until hidden. -->
                 <LinearLayout
                     android:id="@+id/home_week"
@@ -1957,6 +1966,15 @@
                     android:textColor="@color/foreground"
                     android:textSize="26sp"
                     android:textStyle="bold" />
+
+                <!-- 2026-12-02: friend challenges, first to N Ranked wins (Challenges). -->
+                <LinearLayout
+                    android:id="@+id/squad_challenges"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <LinearLayout
                     android:id="@+id/squad_no_tag"
@@ -3899,6 +3917,34 @@
 
             <TextView
                 android:id="@+id/builds_retry"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:padding="32dp"
+                android:text="@string/panel_retry"
+                android:textColor="@color/muted"
+                android:textSize="15sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- 2026-12-02: the daily challenge, brawlzone.net/daily-challenge/app (WebTabs, Daily). -->
+        <FrameLayout
+            android:id="@+id/page_daily"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/background"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@+id/daily_spinner"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/brand"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/daily_retry"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"

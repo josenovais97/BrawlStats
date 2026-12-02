@@ -200,6 +200,11 @@ private fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) {
     val box = findViewById<LinearLayout>(R.id.home_coach)
     box.removeAllViews()
     val lines = coachLines(season).toMutableList()
+    // 2026-12-02: the brawler that beats the player most leads (Rivals; the bubble offers it as a ban).
+    Rivals.nemesis(this, tag)?.let { n ->
+        val name = Rivals.name(this, n.id)
+        if (name != null) lines.add(0, Triple(Me.last(this)?.icons?.get(n.id), getString(R.string.nemesis_line, name, n.lost, n.faced), false))
+    }
     val read = Insights.read(this, tag)
     for (line in read.lines) {
         if (lines.size >= 2) break

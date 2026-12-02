@@ -5689,4 +5689,6 @@ export const TR: Record<string, string> = {
     "Teşekkürler!",
   "Kudos given on a Supporter's profile are counted the same way: only the numbers, never who gave them.":
     "Bir Destekçinin profiline verilen tebrikler de aynı şekilde sayılır: yalnızca sayılar, kimin verdiği asla.",
+  "Friend challenges you send or receive in the app, and the daily challenge puzzles you finish there, are sent with your player tag so your friends' apps can show them. Challenges are deleted after 30 days and puzzle results after 14.":
+    "Uygulamada gönderdiğin ya da aldığın arkadaş meydan okumaları ve orada bitirdiğin günlük bulmacalar, arkadaşlarının uygulamaları gösterebilsin diye oyuncu etiketinle gönderilir. Meydan okumalar 30 gün, bulmaca sonuçları 14 gün sonra silinir.",
 };

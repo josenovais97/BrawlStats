@@ -5690,4 +5690,6 @@ export const DE: Record<string, string> = {
     "Danke!",
   "Kudos given on a Supporter's profile are counted the same way: only the numbers, never who gave them.":
     "Kudos auf dem Profil eines Unterstützers werden genauso gezählt: nur die Zahlen, nie wer sie gegeben hat.",
+  "Friend challenges you send or receive in the app, and the daily challenge puzzles you finish there, are sent with your player tag so your friends' apps can show them. Challenges are deleted after 30 days and puzzle results after 14.":
+    "Freundes-Herausforderungen, die du in der App sendest oder bekommst, und die Rätsel der Tages-Challenge, die du dort löst, werden mit deinem Spieler-Tag gesendet, damit die Apps deiner Freunde sie zeigen können. Herausforderungen werden nach 30 Tagen gelöscht, Rätselergebnisse nach 14.",
 };

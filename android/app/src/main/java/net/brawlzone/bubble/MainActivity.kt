@@ -128,7 +128,7 @@ class HomeActivity : AppCompatActivity() {
             this,
             object : androidx.activity.OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    if (tab == Tabs.SETTINGS && SettingsPages.open < 0) {
+                    if ((tab == Tabs.SETTINGS && SettingsPages.open < 0) || tab == Tabs.DAILY) {
                         selectTab(tabBeforeSettings)
                         return
                     }
@@ -533,7 +533,9 @@ class HomeActivity : AppCompatActivity() {
     internal fun selectTab(index: Int, track: Boolean = true) {
         val next = index.coerceIn(0, Tabs.PAGES.size - 1)
         if (track && next != tab) Stats.event(this, "app_tab", mapOf("tab" to Tabs.NAMES[next]))
-        if (next == Tabs.SETTINGS && tab != Tabs.SETTINGS) tabBeforeSettings = tab
+        // Settings and the daily challenge have no bar button: back returns to the tab they were opened from.
+        val aside = setOf(Tabs.SETTINGS, Tabs.DAILY)
+        if (next in aside && tab !in aside) tabBeforeSettings = tab
         tab = next
         paintTabs(next)
         if (next == Tabs.FEED) {

@@ -135,6 +135,10 @@ object Notify {
     fun postRecap(context: Context, title: String, text: String) =
         post(context, CH_PROGRESS, 7600, title, text, Tabs.ACTION_OPEN_HOME)
 
+    /** The daily challenge is waiting (2026-12-02, Daily); tapping opens Home, where its card is. */
+    fun postDaily(context: Context, title: String, text: String) =
+        post(context, CH_PROGRESS, 7720, title, text, Tabs.ACTION_OPEN_HOME)
+
     /** Monday's recap of last week (1.47, WeekRecap). */
     fun postWeekly(context: Context, title: String, text: String) =
         post(context, CH_PROGRESS, 7601, title, text, Tabs.ACTION_OPEN_HOME)

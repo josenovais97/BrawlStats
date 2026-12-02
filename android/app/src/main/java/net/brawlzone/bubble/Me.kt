@@ -23,6 +23,10 @@ object Me {
         val damage: Int = -1,
         val bid: Int = 0,
         val map: String? = null,
+        /** 2026-12-02: the other team's brawler ids (Rivals: the nemesis). */
+        val foes: List<Int> = emptyList(),
+        /** 2026-12-02: the map's English name, as the bubble panel keys maps. */
+        val mapKey: String? = null,
     )
 
     data class Data(
@@ -55,6 +59,8 @@ object Me {
         val link: String? = null,
         /** 2026-12-02: kudos visitors gave the profile, this week and in all. */
         val kudos: Kudos? = null,
+        /** 2026-12-02: every brawler in the games listed, by id, in the app's language. */
+        val brawlerNames: Map<Int, String> = emptyMap(),
     )
 
     data class Kudos(val week: Int, val total: Int)
@@ -95,6 +101,8 @@ object Me {
         damage = g.optInt("dmg", -1),
         bid = g.optInt("bid", 0),
         map = g.optString("map").takeIf { it.isNotEmpty() && it != "null" },
+        foes = g.optJSONArray("foes")?.let { a -> (0 until a.length()).map { a.optInt(it) }.filter { it > 0 } }.orEmpty(),
+        mapKey = g.optString("mk").takeIf { it.isNotEmpty() && it != "null" },
     )
 
     fun parse(body: String): Data {
@@ -137,6 +145,9 @@ object Me {
             views = j.optJSONObject("views")?.let { Views(it.optInt("week"), it.optInt("previous")) },
             link = j.optString("link").takeIf { it.startsWith("https://") },
             kudos = j.optJSONObject("kudos")?.let { Kudos(it.optInt("week"), it.optInt("total")) },
+            brawlerNames = j.optJSONObject("bnames")?.let { o ->
+                o.keys().asSequence().mapNotNull { k -> k.toIntOrNull()?.let { id -> id to o.optString(k) } }.filter { it.second.isNotEmpty() }.toMap()
+            }.orEmpty(),
         )
     }
 }

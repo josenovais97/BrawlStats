@@ -47,10 +47,13 @@ internal object Tabs {
     const val SETTINGS = 5
     // 1.47 (owner, 2026-12-02): the squad feed as a tab of its own, not the foot of Squad.
     const val FEED = 6
+    // 2026-12-02: the daily challenge, a web page opened from its Home card (no bar button).
+    const val DAILY = 7
     val PAGES = intArrayOf(
         R.id.scroll, R.id.scroll_season, R.id.page_profile, R.id.page_builds, R.id.scroll_squad, R.id.scroll_settings, R.id.scroll_feed,
+        R.id.page_daily,
     )
-    val NAMES = arrayOf("home", "season", "profile", "builds", "squad", "settings", "feed")
+    val NAMES = arrayOf("home", "season", "profile", "builds", "squad", "settings", "feed", "daily")
 
     /** A bottom bar button: the page it opens, the button, its icon and its label. */
     class Bar(val page: Int, val button: Int, val icon: Int, val label: Int)
@@ -118,6 +121,7 @@ internal fun MainActivity.paintHome() {
     }
     findViewById<View>(R.id.first_run).visibility = if (Welcome.wasBubbleUsed(this)) View.GONE else View.VISIBLE
     paintStart()
+    paintDaily()
     paintToday(tag)
     paintHomeFight()
     paintPassCard()
@@ -317,12 +321,16 @@ private fun MainActivity.paintHomeRank(me: Me.Data?, tag: String) {
     findViewById<TextView>(R.id.home_rank_name).text = me.rank
     findViewById<TextView>(R.id.home_rank_elo).text = me.elo?.let { fmt.format(it) } ?: ""
     findViewById<ProgressBar>(R.id.home_rank_bar).progress = ((me.share ?: 1.0) * 100).toInt().coerceIn(0, 100)
-    findViewById<TextView>(R.id.home_rank_next).text = when {
+    val toGo = when {
         me.next == null -> getString(R.string.widget_rank_top)
         me.winsToNext != null && me.winsToNext >= 2 -> getString(R.string.widget_rank_wins, me.winsToNext, me.next)
         me.toNext != null -> getString(R.string.widget_rank_elo_to, fmt.format(me.toNext), me.next)
         else -> ""
     }
+    // 2026-12-02: the day the next rank comes at this week's pace (Rivals.forecast).
+    val forecast = Rivals.forecast(this, me, Alerts.last(this)?.season?.number)
+    findViewById<TextView>(R.id.home_rank_next).text =
+        if (forecast == null) toGo else toGo + "\n" + getString(R.string.forecast_line, forecast.rank, Rivals.dayLabel(this, forecast.day))
     val badge = findViewById<ImageView>(R.id.home_rank_badge)
     val app = applicationContext
     Thread {
@@ -460,6 +468,7 @@ private fun MainActivity.paintInsights(tag: String) {
     val read = Insights.read(this, tag)
     val rows = findViewById<LinearLayout>(R.id.insights_rows)
     rows.removeAllViews()
+    val nemesis = Rivals.nemesis(this, tag)?.let { n -> Rivals.name(this, n.id)?.let { n to it } }
     val note = findViewById<TextView>(R.id.insights_note)
     val density = resources.displayMetrics.density
     fun add(icon: String, text: String) {
@@ -471,6 +480,8 @@ private fun MainActivity.paintInsights(tag: String) {
         }
         rows.addView(view)
     }
+    // 2026-12-02: the enemy brawler that beats the player most (Rivals).
+    nemesis?.let { (n, name) -> add("😈", getString(R.string.nemesis_line, name, n.lost, n.faced) + " " + getString(R.string.nemesis_ban)) }
     if (read.lines.isEmpty()) {
         add("⏳", if (read.games < Insights.MIN_GAMES) getString(R.string.ins_empty, Insights.MIN_GAMES - read.games) else getString(R.string.ins_flat))
         note.visibility = View.GONE
@@ -505,6 +516,7 @@ internal fun MainActivity.paintSquad() {
     findViewById<View>(R.id.squad_no_tag).visibility = if (tag.isEmpty()) View.VISIBLE else View.GONE
     val hasFriends = Friends.tags(this).isNotEmpty()
     findViewById<View>(R.id.squad_empty_head).visibility = if (tag.isNotEmpty() && !hasFriends) View.VISIBLE else View.GONE
+    paintChallenges()
     paintSquadTable()
     paintMates()
     if (tag.isNotEmpty() && Teammates.isStale(this) && Friends.tags(this).size < Friends.max(this)) {
