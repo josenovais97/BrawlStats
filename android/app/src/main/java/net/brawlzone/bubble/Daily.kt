@@ -128,13 +128,20 @@ object Daily {
 
         val p = prefs(context)
         val yesterday = LocalDate.now(ZoneOffset.UTC).minusDays(1).toString()
-        if (post && LocalTime.now().hour >= 17 && p.getString(KEY_NUDGED, null) != day &&
+        if (post && LocalTime.now().hour >= 17 && p.getString(KEY_NUDGED, null) != day && !inFront() &&
             results(context, yesterday).isNotEmpty() && results(context, day).isEmpty()
         ) {
             p.edit().putString(KEY_NUDGED, day).apply()
             val local = AppLang.wrap(context)
             Notify.postDaily(context, local.getString(R.string.daily_nudge_title, streak(context)), local.getString(R.string.daily_nudge_text))
         }
+    }
+
+    /** The app is on screen (a pull-to-refresh runs this check too): no reminder then; the next hourly check sends it. */
+    private fun inFront(): Boolean {
+        val info = android.app.ActivityManager.RunningAppProcessInfo()
+        android.app.ActivityManager.getMyMemoryState(info)
+        return info.importance == android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
     }
 
     /** One feed post per player and day, updated as they finish more. */
