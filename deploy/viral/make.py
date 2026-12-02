@@ -2999,6 +2999,11 @@ PLAN_KINDS = ('quiz', 'shadowquiz', 'zoomquiz', 'skinquiz', 'iconquiz', 'everyra
 # while /rewards gets 50 to 110 a day, so rewards took its place.
 HOOKS = [{'lead': 'FREE REWARDS EVERY DAY', 'url': 'brawlzone.net/rewards'},
          {'lead': 'SEE WHAT YOUR ACCOUNT IS WORTH', 'url': 'brawlzone.net/account-value'}]
+# 2026-12-02, owner ("add them all"): the Shorts made from Ranked lists also
+# end on the Bubble app every third day, since it shows those lists mid-draft.
+# /bubble is its page, so Umami counts it like the other two.
+APP_HOOK = {'lead': 'FREE APP: TIER LIST MID-DRAFT', 'url': 'brawlzone.net/bubble'}
+APP_HOOK_KINDS = ('everyrank', 'classrank', 'seasonclimb', 'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow')
 # The lists built from every rank's Ranked games, labelled so (2026-11-23).
 ALL_RANK_KINDS = ('everyrank', 'classrank', 'seasonclimb', 'newseason', 'modes', 'stop', 'broken',
                   'higherlower', 'hiddenop', 'wrrace', 'pickrow')
@@ -3339,7 +3344,8 @@ def export_plan(out):
             day = datetime.date.fromisoformat(str(data.get('date'))[:10])
         except ValueError:
             day = datetime.date.today()
-        plan['hook'] = HOOKS[day.toordinal() % len(HOOKS)]
+        hooks = HOOKS + [APP_HOOK] if KIND in APP_HOOK_KINDS else HOOKS
+        plan['hook'] = hooks[day.toordinal() % len(hooks)]
     json.dump(plan, open(f'{out}/plan.json', 'w'), ensure_ascii=False)
     print(KIND, 'plan', len(segs), 'segments', round(tl.dur, 2), 's')
 
