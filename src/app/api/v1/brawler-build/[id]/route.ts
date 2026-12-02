@@ -20,6 +20,19 @@ import { getBrawlerAbilityChoices, getBrawlerBuild, type AbilityChoice } from '@
  */
 export const revalidate = 3600;
 
+/*
+ * How long the build waits for the "buy first" numbers. Uncached, that query
+ * took about two minutes a brawler while the sampler ran (measured
+ * 2026-12-02, right after a deploy), and the bubble's build sheet must never
+ * hang on it: past this the build answers without the block, the query goes
+ * on filling the cache (brawler pages share it), and a later open has it.
+ */
+const FIRST_BUY_WAIT_MS = 1500;
+
+function within<T>(promise: Promise<T>, ms: number): Promise<T | null> {
+  return Promise.race([promise, new Promise<null>((resolve) => setTimeout(() => resolve(null), ms))]);
+}
+
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
@@ -38,7 +51,7 @@ export async function GET(
         .catch(() => undefined),
       // Which one people buy first (2026-12-02, the Builds tab): a failure
       // here costs the card that block, never the build itself.
-      getBrawlerAbilityChoices(brawlerId).catch(() => null),
+      within(getBrawlerAbilityChoices(brawlerId).catch(() => null), FIRST_BUY_WAIT_MS),
     ]);
 
     if (!build || build.sampleSize === 0) {
@@ -105,6 +118,8 @@ export async function GET(
           confidence: choices.confidence,
         }
       : null;
+    // Without the numbers (not cached yet), ask again sooner.
+    const maxAge = choices ? 60 : 10;
 
     return okResponse({
       brawlerId,
@@ -119,7 +134,7 @@ export async function GET(
       starPower: ability(build.starPowers),
       gadget: ability(build.gadgets),
       firstBuy: firstBuy && (firstBuy.gadget || firstBuy.starPower) ? firstBuy : null,
-    });
+    }, maxAge);
   } catch (error) {
     return errorResponse(error);
   }
