@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Destekçilere</string>
     <string name="theme_obsidian">Obsidyen</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">%1$s bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, altın profil ve paylaşım kartları, Destekçi tepkileri, 3 uygulama simgesi, widget görünümleri, tüm geçmiş sezonlar, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
-    <string name="ads_offer_body_noprice">Bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, altın profil ve paylaşım kartları, Destekçi tepkileri, 3 uygulama simgesi, widget görünümleri, tüm geçmiş sezonlar, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body">%1$s bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, altın profil ve paylaşım kartları, profil kapağı ve durumu, profil görüntülenmeleri, Destekçi duvarında yer, Destekçi tepkileri, 3 uygulama simgesi, widget görünümleri, tüm geçmiş sezonlar, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body_noprice">Bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, altın profil ve paylaşım kartları, profil kapağı ve durumu, profil görüntülenmeleri, Destekçi duvarında yer, Destekçi tepkileri, 3 uygulama simgesi, widget görünümleri, tüm geçmiş sezonlar, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
     <string name="ads_offer_buy">Al</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Maç raporu hazır</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Bitirdiğin her Dereceli sezon burada saklanacak.</string>
     <string name="archive_peak">En yüksek: %1$s</string>
     <string name="archive_best">En iyi: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Profilindeki durum</string>
+    <string name="status_none">Yok</string>
+    <string name="status_duo">Düo arıyorum</string>
+    <string name="status_club">Kulüp arıyorum</string>
+    <string name="status_trophies">Kupa kasıyorum</string>
+    <string name="status_ranked">Aşamalı kasıyorum</string>
+    <string name="status_masters">Hedef Ustalar</string>
+    <string name="status_fun">Eğlencesine oynuyorum</string>
+    <string name="status_main">Ana brawler: en iyi brawlerım</string>
+    <string name="wall_title">Destekçi duvarı</string>
+    <string name="wall_sub">Bubble\'ı destekleyen oyuncular</string>
+    <string name="wall_count">Destekçiler: %1$d</string>
+    <string name="wall_empty">Henüz kimse yok. İlk sen ol!</string>
+    <string name="wall_error">Duvar yüklenemedi. Sonra tekrar dene.</string>
+    <string name="wall_join">Aralarına katıl</string>
+    <string name="wall_join_lead">Adın duvarda, altın renkte.</string>
+    <string name="wall_hidden">Destekçi rozetin kapalı, bu yüzden burada görünmüyorsun.</string>
+    <string name="wall_since">%1$s tarihinden beri</string>
+    <string name="views_title">Bu haftaki profil görüntülenmeleri</string>
+    <string name="views_locked">Bu hafta brawlzone.net profilini kaç kişinin açtığını gör.</string>
+    <string name="views_last">Geçen hafta: %1$s</string>
+    <string name="badge_wall">Destekçi duvarında da görünürsün.</string>
 </resources>

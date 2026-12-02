@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">สำหรับผู้สนับสนุน</string>
     <string name="theme_obsidian">ออบซิเดียน</string>
     <string name="theme_holo">โฮโล</string>
-    <string name="ads_offer_body">จ่าย %1$s ครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมเอฟเฟกต์ชัยชนะ ชื่อสีทองที่เพื่อนเห็น โปรไฟล์และการ์ดแชร์สีทอง รีแอคชันผู้สนับสนุน ไอคอนแอป 3 แบบ หน้าตาวิดเจ็ต ทุกซีซันที่ผ่านมา วงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
-    <string name="ads_offer_body_noprice">จ่ายครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมเอฟเฟกต์ชัยชนะ ชื่อสีทองที่เพื่อนเห็น โปรไฟล์และการ์ดแชร์สีทอง รีแอคชันผู้สนับสนุน ไอคอนแอป 3 แบบ หน้าตาวิดเจ็ต ทุกซีซันที่ผ่านมา วงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
+    <string name="ads_offer_body">จ่าย %1$s ครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมเอฟเฟกต์ชัยชนะ ชื่อสีทองที่เพื่อนเห็น โปรไฟล์และการ์ดแชร์สีทอง ปกและสถานะโปรไฟล์ ยอดเข้าชมโปรไฟล์ ที่บนกำแพงผู้สนับสนุน รีแอคชันผู้สนับสนุน ไอคอนแอป 3 แบบ หน้าตาวิดเจ็ต ทุกซีซันที่ผ่านมา วงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
+    <string name="ads_offer_body_noprice">จ่ายครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมเอฟเฟกต์ชัยชนะ ชื่อสีทองที่เพื่อนเห็น โปรไฟล์และการ์ดแชร์สีทอง ปกและสถานะโปรไฟล์ ยอดเข้าชมโปรไฟล์ ที่บนกำแพงผู้สนับสนุน รีแอคชันผู้สนับสนุน ไอคอนแอป 3 แบบ หน้าตาวิดเจ็ต ทุกซีซันที่ผ่านมา วงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
     <string name="ads_offer_buy">รับเลย</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">รายงานแมตช์พร้อมแล้ว</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">ทุกซีซันแรงก์ที่คุณเล่นจบจะถูกเก็บไว้ที่นี่</string>
     <string name="archive_peak">สูงสุด %1$s</string>
     <string name="archive_best">ดีที่สุด: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">สถานะบนโปรไฟล์</string>
+    <string name="status_none">ไม่มี</string>
+    <string name="status_duo">หาคู่เล่นดูโอ</string>
+    <string name="status_club">หาคลับ</string>
+    <string name="status_trophies">กำลังดันถ้วย</string>
+    <string name="status_ranked">กำลังปั่นแรงค์</string>
+    <string name="status_masters">มุ่งสู่มาสเตอร์</string>
+    <string name="status_fun">เล่นเอาสนุก</string>
+    <string name="status_main">ตัวหลัก: บรอว์เลอร์ที่ดีที่สุดของฉัน</string>
+    <string name="wall_title">กำแพงผู้สนับสนุน</string>
+    <string name="wall_sub">ผู้เล่นที่สนับสนุน Bubble</string>
+    <string name="wall_count">ผู้สนับสนุน: %1$d</string>
+    <string name="wall_empty">ยังไม่มีใคร มาเป็นคนแรกกัน!</string>
+    <string name="wall_error">โหลดกำแพงไม่ได้ ลองใหม่ภายหลัง</string>
+    <string name="wall_join">เข้าร่วม</string>
+    <string name="wall_join_lead">ให้ชื่อคุณขึ้นกำแพงเป็นสีทอง</string>
+    <string name="wall_hidden">ป้ายผู้สนับสนุนของคุณปิดอยู่ จึงไม่แสดงที่นี่</string>
+    <string name="wall_since">ตั้งแต่ %1$s</string>
+    <string name="views_title">ยอดเข้าชมโปรไฟล์สัปดาห์นี้</string>
+    <string name="views_locked">ดูว่ามีกี่คนเปิดโปรไฟล์ brawlzone.net ของคุณในสัปดาห์นี้</string>
+    <string name="views_last">สัปดาห์ที่แล้ว: %1$s</string>
+    <string name="badge_wall">คุณยังอยู่บนกำแพงผู้สนับสนุนด้วย</string>
 </resources>

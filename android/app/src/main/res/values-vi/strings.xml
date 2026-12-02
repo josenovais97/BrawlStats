@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Cho người ủng hộ</string>
     <string name="theme_obsidian">Hắc diện thạch</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Trả %1$s một lần: không quảng cáo mãi mãi, hiệu ứng chiến thắng, tên vàng bạn bè nhìn thấy, hồ sơ và thẻ chia sẻ màu vàng, biểu cảm Người ủng hộ, 3 biểu tượng ứng dụng, giao diện widget, mọi mùa đã qua, vòng Người ủng hộ, 2 giao diện độc quyền, gấp đôi XP Bubble Pass và chỗ cho 15 bạn. Không phải gói đăng ký.</string>
-    <string name="ads_offer_body_noprice">Trả một lần: không quảng cáo mãi mãi, hiệu ứng chiến thắng, tên vàng bạn bè nhìn thấy, hồ sơ và thẻ chia sẻ màu vàng, biểu cảm Người ủng hộ, 3 biểu tượng ứng dụng, giao diện widget, mọi mùa đã qua, vòng Người ủng hộ, 2 giao diện độc quyền, gấp đôi XP Bubble Pass và chỗ cho 15 bạn. Không phải gói đăng ký.</string>
+    <string name="ads_offer_body">Trả %1$s một lần: không quảng cáo mãi mãi, hiệu ứng chiến thắng, tên vàng bạn bè nhìn thấy, hồ sơ và thẻ chia sẻ màu vàng, ảnh bìa và trạng thái hồ sơ, lượt xem hồ sơ, một chỗ trên bức tường Người ủng hộ, biểu cảm Người ủng hộ, 3 biểu tượng ứng dụng, giao diện widget, mọi mùa đã qua, vòng Người ủng hộ, 2 giao diện độc quyền, gấp đôi XP Bubble Pass và chỗ cho 15 bạn. Không phải gói đăng ký.</string>
+    <string name="ads_offer_body_noprice">Trả một lần: không quảng cáo mãi mãi, hiệu ứng chiến thắng, tên vàng bạn bè nhìn thấy, hồ sơ và thẻ chia sẻ màu vàng, ảnh bìa và trạng thái hồ sơ, lượt xem hồ sơ, một chỗ trên bức tường Người ủng hộ, biểu cảm Người ủng hộ, 3 biểu tượng ứng dụng, giao diện widget, mọi mùa đã qua, vòng Người ủng hộ, 2 giao diện độc quyền, gấp đôi XP Bubble Pass và chỗ cho 15 bạn. Không phải gói đăng ký.</string>
     <string name="ads_offer_buy">Nhận ngay</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Báo cáo trận đấu đã sẵn sàng</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Mọi mùa Xếp hạng bạn chơi xong sẽ được giữ ở đây.</string>
     <string name="archive_peak">Cao nhất: %1$s</string>
     <string name="archive_best">Tốt nhất: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Trạng thái trên hồ sơ</string>
+    <string name="status_none">Không có</string>
+    <string name="status_duo">Tìm bạn đánh đôi</string>
+    <string name="status_club">Tìm câu lạc bộ</string>
+    <string name="status_trophies">Đang leo cúp</string>
+    <string name="status_ranked">Đang cày Xếp hạng</string>
+    <string name="status_masters">Hướng tới Cao thủ</string>
+    <string name="status_fun">Chơi cho vui</string>
+    <string name="status_main">Chủ lực: brawler mạnh nhất của tôi</string>
+    <string name="wall_title">Bức tường Người ủng hộ</string>
+    <string name="wall_sub">Những người chơi ủng hộ Bubble</string>
+    <string name="wall_count">Người ủng hộ: %1$d</string>
+    <string name="wall_empty">Chưa có ai. Hãy là người đầu tiên!</string>
+    <string name="wall_error">Không tải được bức tường. Thử lại sau.</string>
+    <string name="wall_join">Tham gia cùng họ</string>
+    <string name="wall_join_lead">Tên bạn trên bức tường, màu vàng.</string>
+    <string name="wall_hidden">Huy hiệu Người ủng hộ của bạn đang tắt nên bạn không hiện ở đây.</string>
+    <string name="wall_since">từ %1$s</string>
+    <string name="views_title">Lượt xem hồ sơ tuần này</string>
+    <string name="views_locked">Xem có bao nhiêu người đã mở hồ sơ brawlzone.net của bạn tuần này.</string>
+    <string name="views_last">Tuần trước: %1$s</string>
+    <string name="badge_wall">Bạn cũng có mặt trên bức tường Người ủng hộ.</string>
 </resources>

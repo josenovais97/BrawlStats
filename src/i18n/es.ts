@@ -5633,8 +5633,6 @@ export const ES: Record<string, string> = {
   "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
     "Colaborador de Bubble es una compra única a través de Google Play. Google gestiona el pago y nosotros nunca vemos datos de tarjeta ni de pago. Si lo compraste se guarda en tu teléfono y se comprueba con Google Play.",
   // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
-  "Since version 1.47, so your friends' apps, your brawlzone.net profile and your share cards can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
-    "Desde la versión 1.47, para que las apps de tus amigos, tu perfil de brawlzone.net y tus tarjetas para compartir muestren tu insignia de Colaborador, la app envía a brawlzone.net tu tag de jugador y un código que identifica la compra. Solo guardamos un hash de ese código. Desactiva \"Mostrar mi insignia de Colaborador\" en los ajustes de la app y se borran los dos.",
   // The app card on Ranked, tier list, draft and brawler pages, and the app's
   // ad wording since 1.46 (2026-12-02).
   "A draft helper that floats over Brawl Stars: tier lists at your rank, the best picks for your map, counters, team comps and builds, with your own brawlers marked. Free, no account, no ads over the game.":
@@ -5665,4 +5663,22 @@ export const ES: Record<string, string> = {
     "Colaborador de Bubble",
   "since {date}":
     "desde {date}",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
+    "Desde la versión 1.47, para que las apps de tus amigos, tu perfil de brawlzone.net, tus tarjetas para compartir y el muro de Colaboradores de la app muestren tu insignia de Colaborador, la app envía a brawlzone.net tu tag de jugador, el estado que elijas (si eliges uno) y un código que identifica la compra. Solo guardamos un hash de ese código. Desactiva \"Mostrar mi insignia de Colaborador\" en los ajustes de la app y se borra todo.",
+  "We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.":
+    "También contamos cuántas veces se abre cada perfil al día, para que su dueño vea las visitas a su perfil en la app Bubble. Solo guardamos el número, nunca quién lo abrió.",
+  "Looking for a duo":
+    "Busco dúo",
+  "Looking for a club":
+    "Busco club",
+  "Pushing trophies":
+    "Subiendo trofeos",
+  "Grinding Ranked":
+    "A tope en Competitivo",
+  "Pushing for Masters":
+    "Rumbo a Maestros",
+  "Playing for fun":
+    "Jugando por diversión",
+  "Main: {brawler}":
+    "Main: {brawler}",
 };

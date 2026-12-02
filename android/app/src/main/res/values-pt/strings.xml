@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Apoiadores</string>
     <string name="theme_obsidian">Obsidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Pague %1$s uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, perfil e cards de compartilhar dourados, reações de Apoiador, 3 ícones do app, visuais de widget, todas as temporadas passadas, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
-    <string name="ads_offer_body_noprice">Pague uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, perfil e cards de compartilhar dourados, reações de Apoiador, 3 ícones do app, visuais de widget, todas as temporadas passadas, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
+    <string name="ads_offer_body">Pague %1$s uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, perfil e cards de compartilhar dourados, capa e status no perfil, visitas ao perfil, um lugar no mural de Apoiadores, reações de Apoiador, 3 ícones do app, visuais de widget, todas as temporadas passadas, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
+    <string name="ads_offer_body_noprice">Pague uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, perfil e cards de compartilhar dourados, capa e status no perfil, visitas ao perfil, um lugar no mural de Apoiadores, reações de Apoiador, 3 ícones do app, visuais de widget, todas as temporadas passadas, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
     <string name="ads_offer_buy">Quero</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Relatório da partida pronto</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Cada temporada do Ranqueado que você terminar fica guardada aqui.</string>
     <string name="archive_peak">Máximo: %1$s</string>
     <string name="archive_best">Melhor: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Status no seu perfil</string>
+    <string name="status_none">Nenhum</string>
+    <string name="status_duo">Procurando dupla</string>
+    <string name="status_club">Procurando clube</string>
+    <string name="status_trophies">Subindo troféus</string>
+    <string name="status_ranked">Focado no Ranqueado</string>
+    <string name="status_masters">Rumo a Mestres</string>
+    <string name="status_fun">Jogando por diversão</string>
+    <string name="status_main">Main: meu melhor brawler</string>
+    <string name="wall_title">Mural de Apoiadores</string>
+    <string name="wall_sub">Os jogadores que apoiam o Bubble</string>
+    <string name="wall_count">Apoiadores: %1$d</string>
+    <string name="wall_empty">Ninguém ainda. Seja o primeiro!</string>
+    <string name="wall_error">Não deu para carregar o mural. Tente mais tarde.</string>
+    <string name="wall_join">Junte-se a eles</string>
+    <string name="wall_join_lead">Seu nome no mural, em dourado.</string>
+    <string name="wall_hidden">Seu selo de Apoiador está desligado, então você não aparece aqui.</string>
+    <string name="wall_since">desde %1$s</string>
+    <string name="views_title">Visitas ao perfil nesta semana</string>
+    <string name="views_locked">Veja quantas pessoas abriram seu perfil no brawlzone.net nesta semana.</string>
+    <string name="views_last">Semana passada: %1$s</string>
+    <string name="badge_wall">Você também aparece no mural de Apoiadores.</string>
 </resources>

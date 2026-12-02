@@ -926,6 +926,19 @@ model BubbleSupporter {
   tokenHash String   @map("token_hash")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+  /// The profile status line (lib/supporter-status), or null.
+  status    String?
 
   @@map("bubble_supporters")
+}
+
+/// Profile views per tag and day (2026-12-02), see lib/profile-views.
+model ProfileView {
+  tag   String
+  day   DateTime @db.Date
+  views Int      @default(0)
+
+  @@id([tag, day])
+  @@index([day])
+  @@map("profile_views")
 }

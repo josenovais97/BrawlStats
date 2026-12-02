@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Unterstützer</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Zahl einmal %1$s: für immer keine Werbung, dazu Sieg-Effekte, ein goldener Name für deine Freunde, ein goldenes Profil und goldene Teilen-Karten, Unterstützer-Reaktionen, 3 App-Symbole, Widget-Looks, alle vergangenen Saisons, der Unterstützer-Ring, 2 exklusive Designs, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
-    <string name="ads_offer_body_noprice">Einmal zahlen: für immer keine Werbung, dazu Sieg-Effekte, ein goldener Name für deine Freunde, ein goldenes Profil und goldene Teilen-Karten, Unterstützer-Reaktionen, 3 App-Symbole, Widget-Looks, alle vergangenen Saisons, der Unterstützer-Ring, 2 exklusive Designs, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
+    <string name="ads_offer_body">Zahl einmal %1$s: für immer keine Werbung, dazu Sieg-Effekte, ein goldener Name für deine Freunde, ein goldenes Profil und goldene Teilen-Karten, ein Profil-Cover und ein Status, Profilaufrufe, ein Platz an der Unterstützer-Wand, Unterstützer-Reaktionen, 3 App-Symbole, Widget-Looks, alle vergangenen Saisons, der Unterstützer-Ring, 2 exklusive Designs, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
+    <string name="ads_offer_body_noprice">Einmal zahlen: für immer keine Werbung, dazu Sieg-Effekte, ein goldener Name für deine Freunde, ein goldenes Profil und goldene Teilen-Karten, ein Profil-Cover und ein Status, Profilaufrufe, ein Platz an der Unterstützer-Wand, Unterstützer-Reaktionen, 3 App-Symbole, Widget-Looks, alle vergangenen Saisons, der Unterstützer-Ring, 2 exklusive Designs, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
     <string name="ads_offer_buy">Holen</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Spielbericht ist fertig</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Jede Ranked-Saison, die du beendest, wird hier gespeichert.</string>
     <string name="archive_peak">Höchster Rang: %1$s</string>
     <string name="archive_best">Bester: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Status in deinem Profil</string>
+    <string name="status_none">Keiner</string>
+    <string name="status_duo">Suche ein Duo</string>
+    <string name="status_club">Suche einen Club</string>
+    <string name="status_trophies">Pushe Trophäen</string>
+    <string name="status_ranked">Grinde Ranked</string>
+    <string name="status_masters">Auf dem Weg zu Meister</string>
+    <string name="status_fun">Spiele zum Spaß</string>
+    <string name="status_main">Main: mein Top-Brawler</string>
+    <string name="wall_title">Unterstützer-Wand</string>
+    <string name="wall_sub">Die Spieler, die Bubble unterstützen</string>
+    <string name="wall_count">Unterstützer: %1$d</string>
+    <string name="wall_empty">Noch niemand. Sei der Erste!</string>
+    <string name="wall_error">Die Wand konnte nicht geladen werden. Versuch es später.</string>
+    <string name="wall_join">Mach mit</string>
+    <string name="wall_join_lead">Dein Name an der Wand, in Gold.</string>
+    <string name="wall_hidden">Dein Unterstützer-Abzeichen ist aus, deshalb wirst du hier nicht gezeigt.</string>
+    <string name="wall_since">seit %1$s</string>
+    <string name="views_title">Profilaufrufe diese Woche</string>
+    <string name="views_locked">Sieh, wie viele Leute diese Woche dein brawlzone.net-Profil geöffnet haben.</string>
+    <string name="views_last">Letzte Woche: %1$s</string>
+    <string name="badge_wall">Du stehst auch an der Unterstützer-Wand.</string>
 </resources>

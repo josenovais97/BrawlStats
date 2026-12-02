@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Soutiens</string>
     <string name="theme_obsidian">Obsidienne</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paie %1$s une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, un profil et des cartes de partage en or, les réactions Soutien, 3 icônes d’app, des styles de widgets, toutes tes saisons passées, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
-    <string name="ads_offer_body_noprice">Paie une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, un profil et des cartes de partage en or, les réactions Soutien, 3 icônes d’app, des styles de widgets, toutes tes saisons passées, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
+    <string name="ads_offer_body">Paie %1$s une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, un profil et des cartes de partage en or, une bannière et un statut sur ton profil, les vues de ton profil, une place sur le mur des Soutiens, les réactions Soutien, 3 icônes d’app, des styles de widgets, toutes tes saisons passées, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
+    <string name="ads_offer_body_noprice">Paie une fois : plus jamais de pubs, des effets de victoire, un nom en or que tes amis voient, un profil et des cartes de partage en or, une bannière et un statut sur ton profil, les vues de ton profil, une place sur le mur des Soutiens, les réactions Soutien, 3 icônes d’app, des styles de widgets, toutes tes saisons passées, l’anneau Soutien, 2 thèmes exclusifs, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
     <string name="ads_offer_buy">Je le veux</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Rapport de partie prêt</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Chaque saison Ranked que tu termines sera gardée ici.</string>
     <string name="archive_peak">Max : %1$s</string>
     <string name="archive_best">Meilleur : %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Statut sur ton profil</string>
+    <string name="status_none">Aucun</string>
+    <string name="status_duo">Cherche un duo</string>
+    <string name="status_club">Cherche un club</string>
+    <string name="status_trophies">Je monte les trophées</string>
+    <string name="status_ranked">À fond en Classé</string>
+    <string name="status_masters">En route vers Maîtres</string>
+    <string name="status_fun">Je joue pour le fun</string>
+    <string name="status_main">Main : mon meilleur brawler</string>
+    <string name="wall_title">Mur des Soutiens</string>
+    <string name="wall_sub">Les joueurs qui soutiennent Bubble</string>
+    <string name="wall_count">Soutiens : %1$d</string>
+    <string name="wall_empty">Personne pour l\'instant. Sois le premier !</string>
+    <string name="wall_error">Impossible de charger le mur. Réessaie plus tard.</string>
+    <string name="wall_join">Rejoins-les</string>
+    <string name="wall_join_lead">Ton nom sur le mur, en or.</string>
+    <string name="wall_hidden">Ton badge Soutien est désactivé, donc tu n\'apparais pas ici.</string>
+    <string name="wall_since">depuis %1$s</string>
+    <string name="views_title">Vues du profil cette semaine</string>
+    <string name="views_locked">Vois combien de personnes ont ouvert ton profil brawlzone.net cette semaine.</string>
+    <string name="views_last">Semaine dernière : %1$s</string>
+    <string name="badge_wall">Tu apparais aussi sur le mur des Soutiens.</string>
 </resources>

@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">לתומכים</string>
     <string name="theme_obsidian">אובסידיאן</string>
     <string name="theme_holo">הולו</string>
-    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, פרופיל וכרטיסי שיתוף בזהב, תגובות תומכים, 3 סמלי אפליקציה, עיצובים לווידג׳טים, כל העונות הקודמות, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
-    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, פרופיל וכרטיסי שיתוף בזהב, תגובות תומכים, 3 סמלי אפליקציה, עיצובים לווידג׳טים, כל העונות הקודמות, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, פרופיל וכרטיסי שיתוף בזהב, תמונת נושא וסטטוס לפרופיל, צפיות בפרופיל, מקום על קיר התומכים, תגובות תומכים, 3 סמלי אפליקציה, עיצובים לווידג׳טים, כל העונות הקודמות, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, פרופיל וכרטיסי שיתוף בזהב, תמונת נושא וסטטוס לפרופיל, צפיות בפרופיל, מקום על קיר התומכים, תגובות תומכים, 3 סמלי אפליקציה, עיצובים לווידג׳טים, כל העונות הקודמות, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
     <string name="ads_offer_buy">קבלו</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">דוח המשחק מוכן</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">כל עונת Ranked שתסיימו תישמר כאן.</string>
     <string name="archive_peak">שיא: %1$s</string>
     <string name="archive_best">הכי טוב: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">סטטוס בפרופיל שלך</string>
+    <string name="status_none">ללא</string>
+    <string name="status_duo">מחפש שותף לדואו</string>
+    <string name="status_club">מחפש מועדון</string>
+    <string name="status_trophies">דוחף גביעים</string>
+    <string name="status_ranked">טוחן מדורג</string>
+    <string name="status_masters">בדרך למאסטרס</string>
+    <string name="status_fun">משחק בשביל הכיף</string>
+    <string name="status_main">ראשי: הלוחם הכי טוב שלי</string>
+    <string name="wall_title">קיר התומכים</string>
+    <string name="wall_sub">השחקנים שתומכים ב־Bubble</string>
+    <string name="wall_count">תומכים: %1$d</string>
+    <string name="wall_empty">עוד אין אף אחד. תהיו הראשונים!</string>
+    <string name="wall_error">לא הצלחנו לטעון את הקיר. נסו שוב מאוחר יותר.</string>
+    <string name="wall_join">הצטרפו אליהם</string>
+    <string name="wall_join_lead">השם שלכם על הקיר, בזהב.</string>
+    <string name="wall_hidden">תג התומך שלכם כבוי, לכן אתם לא מוצגים כאן.</string>
+    <string name="wall_since">מאז %1$s</string>
+    <string name="views_title">צפיות בפרופיל השבוע</string>
+    <string name="views_locked">ראו כמה אנשים פתחו את הפרופיל שלכם ב־brawlzone.net השבוע.</string>
+    <string name="views_last">שבוע שעבר: %1$s</string>
+    <string name="badge_wall">אתם מופיעים גם על קיר התומכים.</string>
 </resources>

@@ -128,8 +128,17 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
     if (Ads.removed(this@adsCard)) {
         rows += plainRow("✨", getString(R.string.ads_removed_title), getString(R.string.ads_removed_sub), null)
         // 1.47: whether friends see the badge (a gold name) and can get supporter reactions.
-        rows += switchRow("🏅", getString(R.string.badge_title), getString(R.string.badge_body), Supporter.showBadge(this@adsCard)) { on ->
+        rows += switchRow(
+            "🏅",
+            getString(R.string.badge_title),
+            getString(R.string.badge_body) + " " + getString(R.string.badge_wall),
+            Supporter.showBadge(this@adsCard),
+        ) { on ->
             Supporter.setShowBadge(this@adsCard, on)
+        }
+        // 2026-12-02: the status line on the brawlzone.net profile.
+        rows += plainRow("💬", getString(R.string.status_title), Supporter.statusName(this@adsCard) ?: getString(R.string.status_none)) {
+            pickStatus()
         }
     } else {
         val price = Ads.price()
@@ -140,6 +149,7 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
         ) { Ads.buy(this@adsCard) }
         rows += plainRow("↺", getString(R.string.ads_restore), "") { Ads.restore(this@adsCard) }
     }
+    rows += plainRow("👑", getString(R.string.wall_title), getString(R.string.wall_sub)) { openSupporterWall() }
     if (Ads.privacyChoicesNeeded(this@adsCard)) {
         rows += plainRow("🛡️", getString(R.string.ads_privacy), "") { Ads.showPrivacyChoices(this@adsCard) }
     }
@@ -150,6 +160,22 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
         })
         addView(row)
     }
+}
+
+/** The status picker (2026-12-02): none or one of Supporter.STATUSES. */
+private fun MainActivity.pickStatus() {
+    val keys = listOf("") + Supporter.STATUSES.map { it.first }
+    val names = (listOf(getString(R.string.status_none)) + Supporter.STATUSES.map { getString(it.second) }).toTypedArray()
+    androidx.appcompat.app.AlertDialog.Builder(this)
+        .setTitle(R.string.status_title)
+        .setSingleChoiceItems(names, keys.indexOf(Supporter.status(this)).coerceAtLeast(0)) { dialog, which ->
+            Supporter.setStatus(this, keys[which])
+            Stats.event(this, "app_status", mapOf("status" to keys[which].ifEmpty { "none" }))
+            dialog.dismiss()
+            paintSettingsPages()
+        }
+        .setNegativeButton(android.R.string.cancel, null)
+        .show()
 }
 
 /** A plain row with a switch at its end (1.47). */

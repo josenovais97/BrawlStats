@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">서포터 전용</string>
     <string name="theme_obsidian">흑요석</string>
     <string name="theme_holo">홀로</string>
-    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 금색 프로필과 공유 카드, 서포터 리액션, 앱 아이콘 3종, 위젯 스타일, 지난 시즌 전체, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
-    <string name="ads_offer_body_noprice">한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 금색 프로필과 공유 카드, 서포터 리액션, 앱 아이콘 3종, 위젯 스타일, 지난 시즌 전체, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 금색 프로필과 공유 카드, 프로필 커버와 상태, 프로필 조회수, 서포터 월 등재, 서포터 리액션, 앱 아이콘 3종, 위젯 스타일, 지난 시즌 전체, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body_noprice">한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 금색 프로필과 공유 카드, 프로필 커버와 상태, 프로필 조회수, 서포터 월 등재, 서포터 리액션, 앱 아이콘 3종, 위젯 스타일, 지난 시즌 전체, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
     <string name="ads_offer_buy">받기</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">경기 리포트 준비 완료</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">끝낸 랭크 시즌은 모두 여기에 보관돼요.</string>
     <string name="archive_peak">최고 %1$s</string>
     <string name="archive_best">최고 브롤러: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">프로필 상태</string>
+    <string name="status_none">없음</string>
+    <string name="status_duo">듀오 구해요</string>
+    <string name="status_club">클럽 구해요</string>
+    <string name="status_trophies">트로피 올리는 중</string>
+    <string name="status_ranked">경쟁전 달리는 중</string>
+    <string name="status_masters">마스터 가는 중</string>
+    <string name="status_fun">재미로 하는 중</string>
+    <string name="status_main">주력: 트로피 1위 브롤러</string>
+    <string name="wall_title">서포터 월</string>
+    <string name="wall_sub">Bubble을 응원하는 플레이어들</string>
+    <string name="wall_count">서포터: %1$d</string>
+    <string name="wall_empty">아직 아무도 없어요. 첫 번째가 되어 보세요!</string>
+    <string name="wall_error">서포터 월을 불러오지 못했어요. 나중에 다시 시도하세요.</string>
+    <string name="wall_join">함께하기</string>
+    <string name="wall_join_lead">내 이름을 금색으로 서포터 월에.</string>
+    <string name="wall_hidden">서포터 배지가 꺼져 있어서 여기에 표시되지 않아요.</string>
+    <string name="wall_since">%1$s부터</string>
+    <string name="views_title">이번 주 프로필 조회수</string>
+    <string name="views_locked">이번 주에 몇 명이 내 brawlzone.net 프로필을 열었는지 확인하세요.</string>
+    <string name="views_last">지난주: %1$s</string>
+    <string name="badge_wall">서포터 월에도 표시돼요.</string>
 </resources>

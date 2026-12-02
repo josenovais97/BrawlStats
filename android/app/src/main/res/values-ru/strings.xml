@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Для спонсоров</string>
     <string name="theme_obsidian">Обсидиан</string>
     <string name="theme_holo">Голо</string>
-    <string name="ads_offer_body">Заплати %1$s один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, золотой профиль и карточки, реакции спонсора, 3 иконки приложения, оформление виджетов, все прошлые сезоны, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
-    <string name="ads_offer_body_noprice">Заплати один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, золотой профиль и карточки, реакции спонсора, 3 иконки приложения, оформление виджетов, все прошлые сезоны, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body">Заплати %1$s один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, золотой профиль и карточки, обложка и статус в профиле, просмотры профиля, место на стене спонсоров, реакции спонсора, 3 иконки приложения, оформление виджетов, все прошлые сезоны, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body_noprice">Заплати один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, золотой профиль и карточки, обложка и статус в профиле, просмотры профиля, место на стене спонсоров, реакции спонсора, 3 иконки приложения, оформление виджетов, все прошлые сезоны, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
     <string name="ads_offer_buy">Хочу</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Отчёт о матче готов</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Каждый завершённый рейтинговый сезон будет сохранён здесь.</string>
     <string name="archive_peak">Пик: %1$s</string>
     <string name="archive_best">Лучший: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Статус в профиле</string>
+    <string name="status_none">Нет</string>
+    <string name="status_duo">Ищу напарника</string>
+    <string name="status_club">Ищу клуб</string>
+    <string name="status_trophies">Апаю кубки</string>
+    <string name="status_ranked">Гриню ранговые бои</string>
+    <string name="status_masters">Иду в Мастера</string>
+    <string name="status_fun">Играю для удовольствия</string>
+    <string name="status_main">Мейн: мой лучший боец</string>
+    <string name="wall_title">Стена спонсоров</string>
+    <string name="wall_sub">Игроки, которые поддерживают Bubble</string>
+    <string name="wall_count">Спонсоры: %1$d</string>
+    <string name="wall_empty">Пока никого. Стань первым!</string>
+    <string name="wall_error">Не удалось загрузить стену. Попробуй позже.</string>
+    <string name="wall_join">Присоединиться</string>
+    <string name="wall_join_lead">Твоё имя на стене, золотом.</string>
+    <string name="wall_hidden">Твой значок спонсора выключен, поэтому тебя здесь нет.</string>
+    <string name="wall_since">с %1$s</string>
+    <string name="views_title">Просмотры профиля за неделю</string>
+    <string name="views_locked">Узнай, сколько человек открыли твой профиль на brawlzone.net за эту неделю.</string>
+    <string name="views_last">Прошлая неделя: %1$s</string>
+    <string name="badge_wall">Ты также есть на стене спонсоров.</string>
 </resources>

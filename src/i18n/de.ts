@@ -5634,8 +5634,6 @@ export const DE: Record<string, string> = {
   "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
     "Bubble-Unterstützer ist ein einmaliger Kauf über Google Play. Google wickelt die Zahlung ab, und wir sehen nie Karten- oder Zahlungsdaten. Ob du gekauft hast, wird auf deinem Handy gespeichert und mit Google Play abgeglichen.",
   // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
-  "Since version 1.47, so your friends' apps, your brawlzone.net profile and your share cards can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
-    "Seit Version 1.47 sendet die App deinen Spieler-Tag und einen Code, der den Kauf identifiziert, an brawlzone.net, damit die Apps deiner Freunde, dein brawlzone.net-Profil und deine Teilen-Karten dein Unterstützer-Abzeichen zeigen können. Wir speichern nur einen Hash dieses Codes. Schalte „Mein Unterstützer-Abzeichen zeigen“ in den Einstellungen der App aus, und beides wird gelöscht.",
   // The app card on Ranked, tier list, draft and brawler pages, and the app's
   // ad wording since 1.46 (2026-12-02).
   "A draft helper that floats over Brawl Stars: tier lists at your rank, the best picks for your map, counters, team comps and builds, with your own brawlers marked. Free, no account, no ads over the game.":
@@ -5666,4 +5664,22 @@ export const DE: Record<string, string> = {
     "Bubble-Unterstützer",
   "since {date}":
     "seit {date}",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
+    "Seit Version 1.47 sendet die App deinen Spieler-Tag, den Status, den du wählst (falls du einen wählst), und einen Code, der den Kauf identifiziert, an brawlzone.net, damit die Apps deiner Freunde, dein brawlzone.net-Profil, deine Teilen-Karten und die Unterstützer-Wand der App dein Unterstützer-Abzeichen zeigen können. Wir speichern nur einen Hash dieses Codes. Schalte „Mein Unterstützer-Abzeichen zeigen“ in den Einstellungen der App aus, und alles wird gelöscht.",
+  "We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.":
+    "Außerdem zählen wir, wie oft jedes Profil pro Tag geöffnet wird, damit sein Besitzer seine Profilaufrufe in der Bubble-App sehen kann. Gespeichert wird nur die Zahl, nie wer es geöffnet hat.",
+  "Looking for a duo":
+    "Suche ein Duo",
+  "Looking for a club":
+    "Suche einen Club",
+  "Pushing trophies":
+    "Pushe Trophäen",
+  "Grinding Ranked":
+    "Grinde Ranked",
+  "Pushing for Masters":
+    "Auf dem Weg zu Meister",
+  "Playing for fun":
+    "Spiele zum Spaß",
+  "Main: {brawler}":
+    "Main: {brawler}",
 };

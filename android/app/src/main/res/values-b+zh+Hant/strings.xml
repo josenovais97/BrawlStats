@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">支持者專屬</string>
     <string name="theme_obsidian">黑曜石</string>
     <string name="theme_holo">幻彩</string>
-    <string name="ads_offer_body">一次付 %1$s：永久無廣告，外加勝利特效、好友看得到的金色名字、金色個人頁面和分享卡、支持者專屬回應、3 款應用程式圖示、小工具外觀、所有過往賽季、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
-    <string name="ads_offer_body_noprice">付一次：永久無廣告，外加勝利特效、好友看得到的金色名字、金色個人頁面和分享卡、支持者專屬回應、3 款應用程式圖示、小工具外觀、所有過往賽季、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
+    <string name="ads_offer_body">一次付 %1$s：永久無廣告，外加勝利特效、好友看得到的金色名字、金色個人頁面和分享卡、個人頁面封面和狀態、個人頁面瀏覽次數、支持者牆上的位置、支持者專屬回應、3 款應用程式圖示、小工具外觀、所有過往賽季、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
+    <string name="ads_offer_body_noprice">付一次：永久無廣告，外加勝利特效、好友看得到的金色名字、金色個人頁面和分享卡、個人頁面封面和狀態、個人頁面瀏覽次數、支持者牆上的位置、支持者專屬回應、3 款應用程式圖示、小工具外觀、所有過往賽季、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
     <string name="ads_offer_buy">立即取得</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">對戰報告已就緒</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">你打完的每個排位賽季都會保存在這裡。</string>
     <string name="archive_peak">最高 %1$s</string>
     <string name="archive_best">最佳：%1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">個人頁面狀態</string>
+    <string name="status_none">無</string>
+    <string name="status_duo">找雙排隊友</string>
+    <string name="status_club">找戰隊</string>
+    <string name="status_trophies">衝獎盃</string>
+    <string name="status_ranked">肝排位賽</string>
+    <string name="status_masters">衝擊大師</string>
+    <string name="status_fun">隨便玩玩</string>
+    <string name="status_main">主玩：我獎盃最高的英雄</string>
+    <string name="wall_title">支持者牆</string>
+    <string name="wall_sub">支持 Bubble 的玩家</string>
+    <string name="wall_count">支持者：%1$d</string>
+    <string name="wall_empty">還沒有人。來當第一個吧！</string>
+    <string name="wall_error">無法載入支持者牆，請稍後再試。</string>
+    <string name="wall_join">加入他們</string>
+    <string name="wall_join_lead">讓你的名字以金色出現在牆上。</string>
+    <string name="wall_hidden">你的支持者徽章已關閉，所以這裡不顯示你。</string>
+    <string name="wall_since">自 %1$s</string>
+    <string name="views_title">本週個人頁面瀏覽次數</string>
+    <string name="views_locked">看看本週有多少人打開了你的 brawlzone.net 個人頁面。</string>
+    <string name="views_last">上週：%1$s</string>
+    <string name="badge_wall">你也會出現在支持者牆上。</string>
 </resources>

@@ -22,6 +22,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import net.brawlzone.bubble.Ui.grow
 import org.json.JSONObject
 
 /**
@@ -101,6 +102,7 @@ internal fun MainActivity.paintHome() {
     paintPassCard()
     paintLastGame(me, tag)
     paintHomeRank(me, tag)
+    paintHomeViews(me, tag)
     paintPin()
     paintAdsOffer()
 }
@@ -345,6 +347,45 @@ private fun MainActivity.paintPin() {
  * by a sales card.
  * "Not now" puts it away for two weeks; buying puts it away for good.
  */
+/**
+ * Profile views on Home (1.47, owner 2026-12-02): how many people opened the
+ * player's brawlzone.net profile this week (lib/profile-views on the site).
+ * A Supporter sees the number and last week's; anyone else sees the card
+ * locked, and a tap is the offer. Play build only.
+ */
+private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
+    val box = findViewById<LinearLayout>(R.id.home_views) ?: return
+    box.removeAllViews()
+    val views = me?.views
+    if (!Ads.SOLD || tag.isEmpty() || views == null) {
+        box.visibility = View.GONE
+        return
+    }
+    box.visibility = View.VISIBLE
+    val open = Supporter.active(this)
+    val fmt = java.text.NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this)))
+    val card = Ui.card(this, 4)
+    card.addView(
+        Ui.row(this, 14).apply {
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            addView(Ui.text(this@paintHomeViews, "👀", 28f))
+            addView(
+                Ui.column(this@paintHomeViews).apply {
+                    addView(Ui.text(this@paintHomeViews, getString(R.string.views_title), 13f, Ui.MUTED, bold = true, lines = 1))
+                    addView(Ui.text(this@paintHomeViews, if (open) fmt.format(views.week) else "🔒 ••", 26f, Ui.GOLD, bold = true, lines = 1))
+                }.grow(),
+            )
+            if (open) addView(Ui.text(this@paintHomeViews, getString(R.string.views_last, fmt.format(views.previous)), 12.5f, Ui.MUTED, lines = 1))
+        },
+    )
+    if (!open) {
+        card.addView(Ui.text(this, getString(R.string.views_locked), 12.5f, Ui.MUTED))
+        card.isClickable = true
+        card.setOnClickListener { supporterOffer("profile_views", R.string.views_title, getString(R.string.views_locked)) }
+    }
+    box.addView(card)
+}
+
 internal fun MainActivity.paintAdsOffer() {
     val card = findViewById<View>(R.id.ads_offer) ?: return
     val prefs = getSharedPreferences(Tabs.PREFS, android.content.Context.MODE_PRIVATE)
@@ -735,5 +776,7 @@ internal fun MainActivity.supporterOffer(from: String, title: Int, lead: String)
             Ads.buy(this)
         }
         .setNegativeButton(R.string.pin_later, null)
+        // 1.47: the players who already bought it (SupporterWall).
+        .apply { if (from != "supporter_wall") setNeutralButton(R.string.wall_title) { _, _ -> openSupporterWall() } }
         .show()
 }

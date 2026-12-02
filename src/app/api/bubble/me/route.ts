@@ -13,6 +13,7 @@ import { normalizeTag } from '@/lib/tags';
 import type { BABrawler, BAGameMode } from '@/types/brawlapi';
 import { lastBubble, rememberBubble } from '@/lib/bubble-last';
 import { isSupporter } from '@/lib/bubble-supporter';
+import { profileViews } from '@/lib/profile-views';
 import { toApiError } from '@/lib/errors';
 
 /**
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
   if (!tag) return Response.json({ error: 'no tag' }, { status: 400 });
 
   let failure: unknown = null;
-  const [player, log, rates, name, modeMeta, art, supporter] = await Promise.all([
+  const [player, log, rates, name, modeMeta, art, supporter, views] = await Promise.all([
     getPlayer(tag).catch((err) => {
       failure = err;
       return null;
@@ -51,6 +52,8 @@ export async function GET(request: NextRequest) {
     getBrawlerArtMap().catch(() => new Map<number, BABrawler>()),
     // 1.47: a friend's app draws a Bubble Supporter's name in gold.
     isSupporter(tag).catch(() => false),
+    // 1.47: "Profile views this week" on Home (lib/profile-views).
+    profileViews(tag).catch(() => null),
   ]);
   if (!player) {
     // During an outage, the last good answer (see lib/bubble-last), so the
@@ -122,6 +125,7 @@ export async function GET(request: NextRequest) {
       icons,
       modeIcons,
       supporter,
+      views,
   };
   rememberBubble('me', tag, body).catch(() => {
     /* A lost copy only matters during the next outage. */

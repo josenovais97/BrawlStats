@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Tukijoille</string>
     <string name="theme_obsidian">Obsidiaani</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Maksa %1$s kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, kultainen profiili ja jakokortit, tukijan reaktiot, 3 sovelluskuvaketta, widgettien tyylit, kaikki menneet kaudet, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
-    <string name="ads_offer_body_noprice">Maksa kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, kultainen profiili ja jakokortit, tukijan reaktiot, 3 sovelluskuvaketta, widgettien tyylit, kaikki menneet kaudet, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
+    <string name="ads_offer_body">Maksa %1$s kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, kultainen profiili ja jakokortit, profiilin kansikuva ja tila, profiilin katselut, paikka tukijoiden seinällä, tukijan reaktiot, 3 sovelluskuvaketta, widgettien tyylit, kaikki menneet kaudet, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
+    <string name="ads_offer_body_noprice">Maksa kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, kultainen profiili ja jakokortit, profiilin kansikuva ja tila, profiilin katselut, paikka tukijoiden seinällä, tukijan reaktiot, 3 sovelluskuvaketta, widgettien tyylit, kaikki menneet kaudet, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
     <string name="ads_offer_buy">Hanki</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Ottelun raportti on valmis</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Jokainen pelaamasi Ranked-kausi tallennetaan tänne.</string>
     <string name="archive_peak">Korkein: %1$s</string>
     <string name="archive_best">Paras: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Tila profiilissasi</string>
+    <string name="status_none">Ei mitään</string>
+    <string name="status_duo">Etsin duo-kaveria</string>
+    <string name="status_club">Etsin kerhoa</string>
+    <string name="status_trophies">Nostan pokaaleja</string>
+    <string name="status_ranked">Grindaan Rankedia</string>
+    <string name="status_masters">Kohti Mestareita</string>
+    <string name="status_fun">Pelaan huvikseni</string>
+    <string name="status_main">Main: paras brawlerini</string>
+    <string name="wall_title">Tukijoiden seinä</string>
+    <string name="wall_sub">Pelaajat, jotka tukevat Bubblea</string>
+    <string name="wall_count">Tukijat: %1$d</string>
+    <string name="wall_empty">Ei vielä ketään. Ole ensimmäinen!</string>
+    <string name="wall_error">Seinää ei voitu ladata. Yritä myöhemmin.</string>
+    <string name="wall_join">Liity heihin</string>
+    <string name="wall_join_lead">Nimesi seinälle, kultaisena.</string>
+    <string name="wall_hidden">Tukijamerkkisi on pois päältä, joten sinua ei näytetä täällä.</string>
+    <string name="wall_since">alkaen %1$s</string>
+    <string name="views_title">Profiilin katselut tällä viikolla</string>
+    <string name="views_locked">Katso, moniko avasi brawlzone.net-profiilisi tällä viikolla.</string>
+    <string name="views_last">Viime viikko: %1$s</string>
+    <string name="badge_wall">Olet myös tukijoiden seinällä.</string>
 </resources>

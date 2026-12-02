@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Penyokong</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Bayar %1$s sekali: tiada iklan selama-lamanya, kesan kemenangan, nama emas yang rakan anda nampak, profil dan kad kongsi emas, reaksi Penyokong, 3 ikon aplikasi, gaya widget, semua musim lepas, cincin Penyokong, 2 tema eksklusif, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
-    <string name="ads_offer_body_noprice">Bayar sekali: tiada iklan selama-lamanya, kesan kemenangan, nama emas yang rakan anda nampak, profil dan kad kongsi emas, reaksi Penyokong, 3 ikon aplikasi, gaya widget, semua musim lepas, cincin Penyokong, 2 tema eksklusif, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
+    <string name="ads_offer_body">Bayar %1$s sekali: tiada iklan selama-lamanya, kesan kemenangan, nama emas yang rakan anda nampak, profil dan kad kongsi emas, kulit dan status profil, tontonan profil, tempat di dinding Penyokong, reaksi Penyokong, 3 ikon aplikasi, gaya widget, semua musim lepas, cincin Penyokong, 2 tema eksklusif, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
+    <string name="ads_offer_body_noprice">Bayar sekali: tiada iklan selama-lamanya, kesan kemenangan, nama emas yang rakan anda nampak, profil dan kad kongsi emas, kulit dan status profil, tontonan profil, tempat di dinding Penyokong, reaksi Penyokong, 3 ikon aplikasi, gaya widget, semua musim lepas, cincin Penyokong, 2 tema eksklusif, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
     <string name="ads_offer_buy">Dapatkan</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Laporan perlawanan sedia</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Setiap musim Ranked yang anda tamatkan akan disimpan di sini.</string>
     <string name="archive_peak">Tertinggi: %1$s</string>
     <string name="archive_best">Terbaik: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Status di profil anda</string>
+    <string name="status_none">Tiada</string>
+    <string name="status_duo">Cari duo</string>
+    <string name="status_club">Cari kelab</string>
+    <string name="status_trophies">Sedang tolak trofi</string>
+    <string name="status_ranked">Sedang grind Ranked</string>
+    <string name="status_masters">Menuju Masters</string>
+    <string name="status_fun">Main suka-suka</string>
+    <string name="status_main">Main: brawler terbaik saya</string>
+    <string name="wall_title">Dinding Penyokong</string>
+    <string name="wall_sub">Pemain yang menyokong Bubble</string>
+    <string name="wall_count">Penyokong: %1$d</string>
+    <string name="wall_empty">Belum ada sesiapa. Jadilah yang pertama!</string>
+    <string name="wall_error">Dinding tidak dapat dimuatkan. Cuba lagi nanti.</string>
+    <string name="wall_join">Sertai mereka</string>
+    <string name="wall_join_lead">Letak nama anda di dinding, warna emas.</string>
+    <string name="wall_hidden">Lencana Penyokong anda dimatikan, jadi anda tidak ditunjukkan di sini.</string>
+    <string name="wall_since">sejak %1$s</string>
+    <string name="views_title">Tontonan profil minggu ini</string>
+    <string name="views_locked">Lihat berapa ramai orang membuka profil brawlzone.net anda minggu ini.</string>
+    <string name="views_last">Minggu lepas: %1$s</string>
+    <string name="badge_wall">Anda juga ada di dinding Penyokong.</string>
 </resources>

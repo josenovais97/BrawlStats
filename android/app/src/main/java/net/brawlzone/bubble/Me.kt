@@ -49,7 +49,11 @@ object Me {
         val modeIcons: Map<String, String> = emptyMap(),
         /** 1.47: the player shows a Bubble Supporter badge (friends' apps draw a gold name). */
         val supporter: Boolean = false,
+        /** 1.47 (2026-12-02): brawlzone.net profile views, this week and the week before. */
+        val views: Views? = null,
     )
+
+    data class Views(val week: Int, val previous: Int)
 
     private const val KEY = "me"
 
@@ -124,6 +128,7 @@ object Me {
                 o.keys().asSequence().associateWith { o.optString(it) }.filterValues { it.startsWith("https://") }
             }.orEmpty(),
             supporter = j.optBoolean("supporter"),
+            views = j.optJSONObject("views")?.let { Views(it.optInt("week"), it.optInt("previous")) },
         )
     }
 }

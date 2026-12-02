@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Dla wspierających</string>
     <string name="theme_obsidian">Obsydian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Zapłać raz %1$s: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, złoty profil i karty do udostępniania, reakcje Wspierającego, 3 ikony aplikacji, wygląd widżetów, wszystkie minione sezony, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
-    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, złoty profil i karty do udostępniania, reakcje Wspierającego, 3 ikony aplikacji, wygląd widżetów, wszystkie minione sezony, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body">Zapłać raz %1$s: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, złoty profil i karty do udostępniania, okładka i status na profilu, wyświetlenia profilu, miejsce na ścianie Wspierających, reakcje Wspierającego, 3 ikony aplikacji, wygląd widżetów, wszystkie minione sezony, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, złoty profil i karty do udostępniania, okładka i status na profilu, wyświetlenia profilu, miejsce na ścianie Wspierających, reakcje Wspierającego, 3 ikony aplikacji, wygląd widżetów, wszystkie minione sezony, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
     <string name="ads_offer_buy">Biorę</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Raport z meczu gotowy</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Każdy ukończony sezon Ranked zostanie tu zapisany.</string>
     <string name="archive_peak">Najwyżej: %1$s</string>
     <string name="archive_best">Najlepszy: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Status na profilu</string>
+    <string name="status_none">Brak</string>
+    <string name="status_duo">Szukam duo</string>
+    <string name="status_club">Szukam klubu</string>
+    <string name="status_trophies">Pushuję puchary</string>
+    <string name="status_ranked">Grinduję Rankingowe</string>
+    <string name="status_masters">W drodze do Mistrzów</string>
+    <string name="status_fun">Gram dla zabawy</string>
+    <string name="status_main">Main: mój najlepszy zadymiarz</string>
+    <string name="wall_title">Ściana Wspierających</string>
+    <string name="wall_sub">Gracze, którzy wspierają Bubble</string>
+    <string name="wall_count">Wspierający: %1$d</string>
+    <string name="wall_empty">Jeszcze nikogo. Bądź pierwszy!</string>
+    <string name="wall_error">Nie udało się wczytać ściany. Spróbuj później.</string>
+    <string name="wall_join">Dołącz do nich</string>
+    <string name="wall_join_lead">Twoja nazwa na ścianie, w złocie.</string>
+    <string name="wall_hidden">Twoja odznaka Wspierającego jest wyłączona, więc nie widać cię tutaj.</string>
+    <string name="wall_since">od %1$s</string>
+    <string name="views_title">Wyświetlenia profilu w tym tygodniu</string>
+    <string name="views_locked">Zobacz, ile osób otworzyło twój profil na brawlzone.net w tym tygodniu.</string>
+    <string name="views_last">Zeszły tydzień: %1$s</string>
+    <string name="badge_wall">Jesteś też na ścianie Wspierających.</string>
 </resources>

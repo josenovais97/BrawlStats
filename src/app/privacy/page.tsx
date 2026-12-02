@@ -221,6 +221,7 @@ export default function PrivacyPage() {
             <Database className="size-6 shrink-0 text-brand" />
             <div className="space-y-3 text-sm leading-relaxed text-muted">
               <p>{t('Searching a player tag, on the site or in the app, sends it to the official Brawl Stars API to fetch that profile. The public game stats that come back (player name, tag, trophies, rank and brawler counts) are saved once a day so the profile can show progress over time, and the account joins the pool sampled for statistics. Nothing about the person searching is stored: no IP address, no device, no link between a search and whoever made it.')}</p>
+              <p>{t('We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.')}</p>
               <p>{t('Separately, BrawlZone samples public profiles and battle logs from that same official API to build the statistics the site is for — tier lists, map picks, matchups. That data is public in the game, is stored as aggregates rather than as a dossier on any player, and is bounded by retention windows. There is more about where it comes from on the')}{' '}
                 <Link href={lp('/about')} className="font-semibold text-foreground underline underline-offset-2">{t('about page')}</Link>
                 .
@@ -267,7 +268,7 @@ export default function PrivacyPage() {
               {/* 1.46 (2026-11-27): Bubble Supporter, the one-time purchase. */}
               <p>{t('Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.')}</p>
               {/* 1.47 (2026-11-30): the Supporter badge friends' apps show; profile and share cards since 2026-12-02. */}
-              <p>{t('Since version 1.47, so your friends\' apps, your brawlzone.net profile and your share cards can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off "Show my Supporter badge" in the app\'s settings and both are deleted.')}</p>
+              <p>{t('Since version 1.47, so your friends\' apps, your brawlzone.net profile, your share cards and the app\'s Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off "Show my Supporter badge" in the app\'s settings and all of it is deleted.')}</p>
             </div>
           </div>
         </div>

@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">للداعمين</string>
     <string name="theme_obsidian">سبج</string>
     <string name="theme_holo">هولو</string>
-    <string name="ads_offer_body">ادفع %1$s مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وملف شخصي وبطاقات مشاركة ذهبية، وتفاعلات الداعم، و3 أيقونات للتطبيق، ومظاهر للأدوات، وكل مواسمك السابقة، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
-    <string name="ads_offer_body_noprice">ادفع مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وملف شخصي وبطاقات مشاركة ذهبية، وتفاعلات الداعم، و3 أيقونات للتطبيق، ومظاهر للأدوات، وكل مواسمك السابقة، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
+    <string name="ads_offer_body">ادفع %1$s مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وملف شخصي وبطاقات مشاركة ذهبية، وغلاف وحالة للملف الشخصي، ومشاهدات الملف الشخصي، ومكان على جدار الداعمين، وتفاعلات الداعم، و3 أيقونات للتطبيق، ومظاهر للأدوات، وكل مواسمك السابقة، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
+    <string name="ads_offer_body_noprice">ادفع مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وملف شخصي وبطاقات مشاركة ذهبية، وغلاف وحالة للملف الشخصي، ومشاهدات الملف الشخصي، ومكان على جدار الداعمين، وتفاعلات الداعم، و3 أيقونات للتطبيق، ومظاهر للأدوات، وكل مواسمك السابقة، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
     <string name="ads_offer_buy">احصل عليه</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">تقرير المباراة جاهز</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">سيُحفظ هنا كل موسم تصنيفي تنهيه.</string>
     <string name="archive_peak">الأعلى: %1$s</string>
     <string name="archive_best">الأفضل: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">الحالة في ملفك الشخصي</string>
+    <string name="status_none">بلا</string>
+    <string name="status_duo">أبحث عن ثنائي</string>
+    <string name="status_club">أبحث عن نادٍ</string>
+    <string name="status_trophies">أرفع الكؤوس</string>
+    <string name="status_ranked">أطحن في التصنيفي</string>
+    <string name="status_masters">في الطريق إلى الأساتذة</string>
+    <string name="status_fun">ألعب للمتعة</string>
+    <string name="status_main">الرئيسي: أفضل مقاتل لدي</string>
+    <string name="wall_title">جدار الداعمين</string>
+    <string name="wall_sub">اللاعبون الذين يدعمون Bubble</string>
+    <string name="wall_count">الداعمون: %1$d</string>
+    <string name="wall_empty">لا أحد بعد. كن الأول!</string>
+    <string name="wall_error">تعذّر تحميل الجدار. حاول لاحقًا.</string>
+    <string name="wall_join">انضم إليهم</string>
+    <string name="wall_join_lead">ضع اسمك على الجدار، بالذهبي.</string>
+    <string name="wall_hidden">شارة الداعم لديك مطفأة، لذلك لا تظهر هنا.</string>
+    <string name="wall_since">منذ %1$s</string>
+    <string name="views_title">مشاهدات الملف الشخصي هذا الأسبوع</string>
+    <string name="views_locked">اعرف كم شخصًا فتح ملفك على brawlzone.net هذا الأسبوع.</string>
+    <string name="views_last">الأسبوع الماضي: %1$s</string>
+    <string name="badge_wall">وتظهر أيضًا على جدار الداعمين.</string>
 </resources>

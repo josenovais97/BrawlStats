@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">サポーター限定</string>
     <string name="theme_obsidian">オブシディアン</string>
     <string name="theme_holo">ホロ</string>
-    <string name="ads_offer_body">%1$s を一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、金色のプロフィールとシェアカード、サポーターリアクション、アプリアイコン3種、ウィジェットの見た目、過去の全シーズン、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
-    <string name="ads_offer_body_noprice">一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、金色のプロフィールとシェアカード、サポーターリアクション、アプリアイコン3種、ウィジェットの見た目、過去の全シーズン、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
+    <string name="ads_offer_body">%1$s を一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、金色のプロフィールとシェアカード、プロフィールのカバーとステータス、プロフィール閲覧数、サポーターウォールへの掲載、サポーターリアクション、アプリアイコン3種、ウィジェットの見た目、過去の全シーズン、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
+    <string name="ads_offer_body_noprice">一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、金色のプロフィールとシェアカード、プロフィールのカバーとステータス、プロフィール閲覧数、サポーターウォールへの掲載、サポーターリアクション、アプリアイコン3種、ウィジェットの見た目、過去の全シーズン、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
     <string name="ads_offer_buy">手に入れる</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">試合レポートができました</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">終えたランク戦シーズンはすべてここに残ります。</string>
     <string name="archive_peak">最高 %1$s</string>
     <string name="archive_best">ベスト：%1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">プロフィールのステータス</string>
+    <string name="status_none">なし</string>
+    <string name="status_duo">デュオ相手募集中</string>
+    <string name="status_club">クラブ募集中</string>
+    <string name="status_trophies">トロフィー上げ中</string>
+    <string name="status_ranked">ガチバトル周回中</string>
+    <string name="status_masters">マスター目指し中</string>
+    <string name="status_fun">エンジョイ勢</string>
+    <string name="status_main">メイン：トロフィー最多のキャラ</string>
+    <string name="wall_title">サポーターウォール</string>
+    <string name="wall_sub">Bubbleを応援しているプレイヤー</string>
+    <string name="wall_count">サポーター：%1$d</string>
+    <string name="wall_empty">まだ誰もいません。最初の一人に！</string>
+    <string name="wall_error">ウォールを読み込めませんでした。後でもう一度お試しください。</string>
+    <string name="wall_join">仲間になる</string>
+    <string name="wall_join_lead">あなたの名前を金色でウォールに。</string>
+    <string name="wall_hidden">サポーターバッジがオフなので、ここには表示されません。</string>
+    <string name="wall_since">%1$sから</string>
+    <string name="views_title">今週のプロフィール閲覧数</string>
+    <string name="views_locked">今週あなたのbrawlzone.netプロフィールを何人が開いたか見られます。</string>
+    <string name="views_last">先週：%1$s</string>
+    <string name="badge_wall">サポーターウォールにも表示されます。</string>
 </resources>

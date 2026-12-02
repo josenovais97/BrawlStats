@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Supporters</string>
     <string name="theme_obsidian">Obsidiaan</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Betaal één keer %1$s: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, een gouden profiel en deelkaarten, Supporter-reacties, 3 app-iconen, widget-looks, al je vorige seizoenen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
-    <string name="ads_offer_body_noprice">Betaal één keer: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, een gouden profiel en deelkaarten, Supporter-reacties, 3 app-iconen, widget-looks, al je vorige seizoenen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
+    <string name="ads_offer_body">Betaal één keer %1$s: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, een gouden profiel en deelkaarten, een profielbanner en status, profielweergaven, een plek op de Supporter-muur, Supporter-reacties, 3 app-iconen, widget-looks, al je vorige seizoenen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
+    <string name="ads_offer_body_noprice">Betaal één keer: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, een gouden profiel en deelkaarten, een profielbanner en status, profielweergaven, een plek op de Supporter-muur, Supporter-reacties, 3 app-iconen, widget-looks, al je vorige seizoenen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
     <string name="ads_offer_buy">Nemen</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Wedstrijdverslag klaar</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Elk Ranked-seizoen dat je afmaakt wordt hier bewaard.</string>
     <string name="archive_peak">Hoogste: %1$s</string>
     <string name="archive_best">Beste: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Status op je profiel</string>
+    <string name="status_none">Geen</string>
+    <string name="status_duo">Zoek een duo</string>
+    <string name="status_club">Zoek een club</string>
+    <string name="status_trophies">Trofeeën pushen</string>
+    <string name="status_ranked">Ranked grinden</string>
+    <string name="status_masters">Op weg naar Meesters</string>
+    <string name="status_fun">Speel voor de lol</string>
+    <string name="status_main">Main: mijn beste brawler</string>
+    <string name="wall_title">Supporter-muur</string>
+    <string name="wall_sub">De spelers die Bubble steunen</string>
+    <string name="wall_count">Supporters: %1$d</string>
+    <string name="wall_empty">Nog niemand. Wees de eerste!</string>
+    <string name="wall_error">De muur kon niet laden. Probeer het later.</string>
+    <string name="wall_join">Doe mee</string>
+    <string name="wall_join_lead">Je naam op de muur, in goud.</string>
+    <string name="wall_hidden">Je Supporter-badge staat uit, dus je staat hier niet tussen.</string>
+    <string name="wall_since">sinds %1$s</string>
+    <string name="views_title">Profielweergaven deze week</string>
+    <string name="views_locked">Zie hoeveel mensen je brawlzone.net-profiel deze week hebben geopend.</string>
+    <string name="views_last">Vorige week: %1$s</string>
+    <string name="badge_wall">Je staat ook op de Supporter-muur.</string>
 </resources>

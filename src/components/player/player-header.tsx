@@ -19,6 +19,10 @@ import { CLUB_LINK_REL } from '@/lib/link-rel';
 import { getT } from '@/lib/t';
 import { localePath } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
+import type { SupporterProfile } from '@/lib/bubble-supporter';
+import { fankitBody, fankitSkin } from '@/lib/fankit';
+import { mains, skinLabel } from '@/lib/player-showcase';
+import { SUPPORTER_STATUSES } from '@/lib/supporter-status';
 
 /** The supporter header's few twinkling stars: where, how big, and out of step. */
 const SPARKS = [
@@ -32,13 +36,13 @@ const SPARKS = [
 export function PlayerHeader({
   player,
   lastOnline,
-  supporterSince = null,
+  supporter: supporterInfo = null,
 }: {
   player: BSPlayer;
   /** Streamed in separately; derived from the battle log, not the player payload. */
   lastOnline?: React.ReactNode;
-  /** When this account became a Bubble Supporter (its app shows the badge), else null. */
-  supporterSince?: Date | null;
+  /** The account's Bubble Supporter details (its app shows the badge), else null. */
+  supporter?: SupporterProfile | null;
 }) {
   const t = getT(requestLocale());
   /*
@@ -48,10 +52,27 @@ export function PlayerHeader({
    * the app's page. Only for tags whose app keeps "Show my Supporter badge"
    * on (lib/bubble-supporter).
    */
-  const supporter = supporterSince != null;
-  const since = supporterSince
-    ? new Intl.DateTimeFormat(requestLocale(), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(supporterSince)
+  const supporter = supporterInfo != null;
+  const since = supporterInfo
+    ? new Intl.DateTimeFormat(requestLocale(), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(supporterInfo.since)
     : null;
+  /*
+   * And two more (2026-12-02, owner): a cover across the top with the
+   * account's main in the skin it wears, and the status line picked in the
+   * app ("Looking for a duo"; lib/supporter-status). Fan Kit art only; no
+   * art, no cover.
+   */
+  const main = supporter ? mains(player.brawlers, 1)[0] : undefined;
+  const skin = main ? skinLabel(main) : null;
+  const coverArt = main ? ((skin ? fankitSkin(main.id, main.name, skin) : null) ?? fankitBody(main.id)) : null;
+  const status = supporterInfo?.status;
+  const statusText = !status
+    ? null
+    : status === 'main'
+      ? main
+        ? t(SUPPORTER_STATUSES.main, { brawler: titleCaseLabel(main.name) })
+        : null
+      : t(SUPPORTER_STATUSES[status]);
   const lp = (path: string) => localePath(requestLocale(), path);
   const nameColor = nameColorToCss(player.nameColor);
 
@@ -133,6 +154,33 @@ export function PlayerHeader({
        * wrap as whole blocks, and the chips are a full-width row of their own
        * at every width instead of being nested inside a shrinking column.
        */}
+      {main && coverArt ? (
+        <div aria-hidden className="pointer-events-none relative h-24 overflow-hidden border-b border-[#ffc53d]/25 sm:h-36">
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(26rem 10rem at 82% 100%, rgba(255,197,61,0.5), transparent 70%), repeating-linear-gradient(135deg, rgba(255,215,106,0.07) 0 14px, transparent 14px 28px)',
+            }}
+          />
+          <div className="absolute right-0 top-[6%] h-[175%] w-[52%] sm:right-[4%] sm:w-[38%]">
+            <Image
+              src={coverArt}
+              alt=""
+              fill
+              unoptimized
+              sizes="(max-width: 640px) 52vw, 420px"
+              className="object-contain object-top drop-shadow-[0_6px_0_rgb(5_10_31/0.45)]"
+            />
+          </div>
+          <div className="absolute bottom-2.5 left-5 sm:bottom-4 sm:left-7">
+            <p className="label-game text-[10px] text-[#ffd76a] sm:text-xs">{t('Main')}</p>
+            <p className="display text-game-stroke text-xl leading-none sm:text-3xl">{titleCaseLabel(main.name)}</p>
+            {skin ? <p className="mt-0.5 text-[11px] font-semibold text-white/75 sm:text-xs">{titleCaseLabel(skin)}</p> : null}
+          </div>
+        </div>
+      ) : null}
+
       <div className="relative flex flex-wrap items-center gap-x-5 gap-y-4 p-5 sm:p-7">
         <div className="flex min-w-0 flex-1 basis-64 items-center gap-4">
           <div className="relative shrink-0">
@@ -165,13 +213,23 @@ export function PlayerHeader({
               {player.name}
             </h1>
             {supporter ? (
-              <Link href={lp('/bubble')} className="bz-supporter-badge mt-1.5 text-[11px] sm:text-xs">
-                <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 shrink-0 sm:size-4">
-                  <path fill="currentColor" d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z" />
-                </svg>
-                <span>{t('Bubble Supporter')}</span>
-                {since ? <span className="font-semibold opacity-75">· {t('since {date}', { date: since })}</span> : null}
-              </Link>
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                <Link href={lp('/bubble')} className="bz-supporter-badge text-[11px] sm:text-xs">
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 shrink-0 sm:size-4">
+                    <path fill="currentColor" d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z" />
+                  </svg>
+                  <span>{t('Bubble Supporter')}</span>
+                  {since ? <span className="font-semibold opacity-75">· {t('since {date}', { date: since })}</span> : null}
+                </Link>
+                {statusText ? (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#ffc53d]/45 bg-[#ffc53d]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#ffe08a] sm:text-xs">
+                    <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 shrink-0">
+                      <path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+                    </svg>
+                    {statusText}
+                  </span>
+                ) : null}
+              </div>
             ) : null}
             {/*
               On a phone Save and Share ride on the tag line as icons.

@@ -606,8 +606,8 @@
     <string name="ring_supporters_only">Colaboradores</string>
     <string name="theme_obsidian">Obsidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, un perfil y tarjetas para compartir dorados, reacciones de Colaborador, 3 iconos de la app, estilos de widget, todas tus temporadas pasadas, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
-    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, un perfil y tarjetas para compartir dorados, reacciones de Colaborador, 3 iconos de la app, estilos de widget, todas tus temporadas pasadas, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, un perfil y tarjetas para compartir dorados, portada y estado en tu perfil, visitas a tu perfil, un lugar en el muro de Colaboradores, reacciones de Colaborador, 3 iconos de la app, estilos de widget, todas tus temporadas pasadas, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, un perfil y tarjetas para compartir dorados, portada y estado en tu perfil, visitas a tu perfil, un lugar en el muro de Colaboradores, reacciones de Colaborador, 3 iconos de la app, estilos de widget, todas tus temporadas pasadas, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
     <string name="ads_offer_buy">Lo quiero</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Informe de la partida listo</string>
@@ -637,4 +637,27 @@
     <string name="archive_empty">Aquí se guardará cada temporada de Ranked que termines.</string>
     <string name="archive_peak">Máximo: %1$s</string>
     <string name="archive_best">Mejor: %1$s</string>
+    <!-- 1.47 (2026-12-02): profile status, Supporter wall, profile views. -->
+    <string name="status_title">Estado en tu perfil</string>
+    <string name="status_none">Ninguno</string>
+    <string name="status_duo">Busco dúo</string>
+    <string name="status_club">Busco club</string>
+    <string name="status_trophies">Subiendo trofeos</string>
+    <string name="status_ranked">A tope en Competitivo</string>
+    <string name="status_masters">Rumbo a Maestros</string>
+    <string name="status_fun">Jugando por diversión</string>
+    <string name="status_main">Main: mi mejor brawler</string>
+    <string name="wall_title">Muro de Colaboradores</string>
+    <string name="wall_sub">Los jugadores que apoyan Bubble</string>
+    <string name="wall_count">Colaboradores: %1$d</string>
+    <string name="wall_empty">Nadie todavía. ¡Sé el primero!</string>
+    <string name="wall_error">No se pudo cargar el muro. Inténtalo más tarde.</string>
+    <string name="wall_join">Únete</string>
+    <string name="wall_join_lead">Pon tu nombre en el muro, en dorado.</string>
+    <string name="wall_hidden">Tu insignia de Colaborador está desactivada, así que no apareces aquí.</string>
+    <string name="wall_since">desde %1$s</string>
+    <string name="views_title">Visitas a tu perfil esta semana</string>
+    <string name="views_locked">Mira cuántas personas abrieron tu perfil de brawlzone.net esta semana.</string>
+    <string name="views_last">Semana pasada: %1$s</string>
+    <string name="badge_wall">También apareces en el muro de Colaboradores.</string>
 </resources>

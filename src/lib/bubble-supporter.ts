@@ -2,8 +2,11 @@ import 'server-only';
 
 import { createHash } from 'node:crypto';
 
+import { playerIconUrl } from '@/lib/brawlapi';
+import { getPlayer } from '@/lib/bs-api';
 import { isOptedOut } from '@/lib/opted-out';
 import { getPrisma } from '@/lib/prisma';
+import { type SupporterStatus, isSupporterStatus } from '@/lib/supporter-status';
 
 /**
  * Bubble Supporter badges (app 1.47, 2026-11-30).
@@ -31,8 +34,17 @@ function hash(token: string): string {
   return createHash('sha256').update(token).digest('hex');
 }
 
-/** Puts the badge up (`on`) or takes it down. 'denied': down with a token that did not put it up. */
-export async function setSupporter(tag: string, token: string, on: boolean): Promise<'ok' | 'bad' | 'denied'> {
+/**
+ * Puts the badge up (`on`) or takes it down. 'denied': down with a token that
+ * did not put it up. `status` (1.47, 2026-12-02) goes up with the badge: a
+ * key of lib/supporter-status, null for none, undefined to leave it as it is.
+ */
+export async function setSupporter(
+  tag: string,
+  token: string,
+  on: boolean,
+  status?: SupporterStatus | null,
+): Promise<'ok' | 'bad' | 'denied'> {
   const prisma = getPrisma();
   if (!prisma || !isSupporterToken(token)) return 'bad';
   if (isOptedOut(tag)) return 'bad';
@@ -40,8 +52,8 @@ export async function setSupporter(tag: string, token: string, on: boolean): Pro
   if (on) {
     await prisma.bubbleSupporter.upsert({
       where: { tag },
-      create: { tag, tokenHash },
-      update: { tokenHash },
+      create: { tag, tokenHash, status: status ?? null },
+      update: status === undefined ? { tokenHash } : { tokenHash, status },
     });
     return 'ok';
   }
@@ -65,14 +77,71 @@ export async function isSupporter(tag: string): Promise<boolean> {
   return (await supporterTags([tag])).has(tag);
 }
 
+export interface SupporterProfile {
+  /** When the badge went up. A badge switched off and on again starts over. */
+  since: Date;
+  status: SupporterStatus | null;
+}
+
 /**
- * When this tag's badge went up, or null for a tag without one. For the gold
- * profile (2026-12-02): the badge says "Supporter since Dec 2026". A badge
- * switched off and on again starts over, since switching off deletes the row.
+ * The gold profile's details (2026-12-02), or null for a tag without a badge:
+ * "Supporter since Dec 2026" and the status line.
  */
-export async function supporterSince(tag: string): Promise<Date | null> {
+export async function supporterProfile(tag: string): Promise<SupporterProfile | null> {
   const prisma = getPrisma();
   if (!prisma || isOptedOut(tag)) return null;
-  const row = await prisma.bubbleSupporter.findUnique({ where: { tag }, select: { createdAt: true } });
-  return row?.createdAt ?? null;
+  const row = await prisma.bubbleSupporter.findUnique({ where: { tag }, select: { createdAt: true, status: true } });
+  if (!row) return null;
+  return { since: row.createdAt, status: isSupporterStatus(row.status) ? row.status : null };
+}
+
+export interface WallEntry {
+  tag: string;
+  name: string;
+  icon: string;
+  since: string;
+}
+
+const WALL_TTL_MS = 10 * 60_000;
+const WALL_MAX = 300;
+/** Names the wall may look up live per rebuild, for supporters whose profile was never opened here. */
+const WALL_LOOKUPS = 10;
+let wall: { at: number; entries: WallEntry[]; count: number } | null = null;
+
+/**
+ * The Supporter wall (app 1.47, 2026-12-02): every supporter whose badge is
+ * up, newest first, with the name and icon from the name search's list
+ * (player_names) or, for a few at a time, a live lookup. Rebuilt every ten
+ * minutes at most.
+ */
+export async function supporterWall(): Promise<{ count: number; entries: WallEntry[] }> {
+  if (wall && Date.now() - wall.at < WALL_TTL_MS) return wall;
+  const prisma = getPrisma();
+  if (!prisma) return { count: 0, entries: [] };
+  const rows = (
+    await prisma.bubbleSupporter.findMany({ select: { tag: true, createdAt: true }, orderBy: { createdAt: 'desc' } })
+  ).filter((r) => !isOptedOut(r.tag));
+  const shown = rows.slice(0, WALL_MAX);
+  const names = new Map(
+    (
+      await prisma.playerName.findMany({
+        where: { tag: { in: shown.map((r) => r.tag) } },
+        select: { tag: true, name: true, iconId: true },
+      })
+    ).map((n) => [n.tag, n]),
+  );
+  let lookups = 0;
+  const entries: WallEntry[] = [];
+  for (const r of shown) {
+    let known: { name: string; iconId: number | null | undefined } | undefined = names.get(r.tag);
+    if (!known && lookups < WALL_LOOKUPS) {
+      lookups++;
+      const player = await getPlayer(r.tag).catch(() => null);
+      if (player) known = { name: player.name, iconId: player.icon?.id };
+    }
+    if (!known) continue;
+    entries.push({ tag: r.tag, name: known.name, icon: playerIconUrl(known.iconId ?? undefined), since: r.createdAt.toISOString() });
+  }
+  wall = { at: Date.now(), entries, count: rows.length };
+  return wall;
 }

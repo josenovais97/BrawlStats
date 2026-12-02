@@ -861,6 +861,15 @@
                     </LinearLayout>
                 </LinearLayout>
 
+                <!-- 1.47: brawlzone.net profile views this week (Supporters; others see it locked). -->
+                <LinearLayout
+                    android:id="@+id/home_views"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <!-- Until the bubble has been used once: what it does and how. -->
                 <LinearLayout
                     android:id="@+id/first_run"

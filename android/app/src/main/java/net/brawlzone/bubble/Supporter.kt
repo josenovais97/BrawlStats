@@ -28,8 +28,36 @@ object Supporter {
 
     private const val PREFS = "brawlzone-supporter"
     private const val KEY_SHOW = "show_badge"
-    /** What the site was last told: "TAG:1" (badge up) or "TAG:0". */
+    /** What the site was last told: "TAG:1:status" (badge up) or "TAG:0". */
     private const val KEY_SYNCED = "synced"
+    private const val KEY_STATUS = "status"
+
+    /**
+     * The status line on the player's brawlzone.net profile (2026-12-02):
+     * the site's keys (lib/supporter-status) and their names here. "" is none.
+     * It goes up with the badge, so it shows only while the badge does.
+     */
+    val STATUSES = listOf(
+        "duo" to R.string.status_duo,
+        "club" to R.string.status_club,
+        "trophies" to R.string.status_trophies,
+        "ranked" to R.string.status_ranked,
+        "masters" to R.string.status_masters,
+        "fun" to R.string.status_fun,
+        "main" to R.string.status_main,
+    )
+
+    fun status(context: Context): String = prefs(context).getString(KEY_STATUS, "").orEmpty()
+
+    /** The chosen status's name, or null for none. */
+    fun statusName(context: Context): String? =
+        STATUSES.firstOrNull { it.first == status(context) }?.let { context.getString(it.second) }
+
+    fun setStatus(context: Context, key: String) {
+        prefs(context).edit().putString(KEY_STATUS, key).apply()
+        val app = context.applicationContext
+        Thread { runCatching { sync(app) } }.start()
+    }
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -57,7 +85,7 @@ object Supporter {
         val p = prefs(context)
         val last = p.getString(KEY_SYNCED, null)
         val lastTag = last?.substringBefore(':')
-        val lastOn = last?.endsWith(":1") == true
+        val lastOn = last?.split(':')?.getOrNull(1) == "1"
         // A tag that had the badge and is no longer the account: down first.
         if (lastTag != null && lastTag != tag && lastOn) {
             if (!post(lastTag, token, false)) return
@@ -65,15 +93,18 @@ object Supporter {
         }
         if (tag.isEmpty()) return
         val want = badgeShown(context)
-        val state = "$tag:${if (want) 1 else 0}"
+        val status = status(context)
+        val state = if (want) "$tag:1:$status" else "$tag:0"
         if (state == p.getString(KEY_SYNCED, null)) return
         // Never put up for this tag: nothing to take down.
         if (!want && p.getString(KEY_SYNCED, null)?.startsWith("$tag:") != true) return
-        if (post(tag, token, want)) p.edit().putString(KEY_SYNCED, state).apply()
+        if (post(tag, token, want, status)) p.edit().putString(KEY_SYNCED, state).apply()
     }
 
-    private fun post(tag: String, token: String, on: Boolean): Boolean {
-        val body = JSONObject().put("tag", tag).put("token", token).put("on", on).toString()
+    private fun post(tag: String, token: String, on: Boolean, status: String = ""): Boolean {
+        val json = JSONObject().put("tag", tag).put("token", token).put("on", on)
+        if (on) json.put("status", if (status.isEmpty()) JSONObject.NULL else status)
+        val body = json.toString()
         val answer = runCatching { Http.postJson("${Http.SITE}/api/bubble/supporter", body) }.getOrNull() ?: return false
         // 403: put up by another purchase; nothing this phone can do about it.
         return answer.code in 200..299 || answer.code == 403

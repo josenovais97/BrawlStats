@@ -5633,8 +5633,6 @@ export const TR: Record<string, string> = {
   "Bubble Supporter is a one-time purchase through Google Play. Google handles the payment, and we never see card or payment details. Whether you bought it is kept on your phone and checked with Google Play.":
     "Bubble Destekçisi, Google Play üzerinden tek seferlik bir satın almadır. Ödemeyi Google yönetir; kart veya ödeme bilgilerini asla görmeyiz. Satın alıp almadığın telefonunda tutulur ve Google Play ile kontrol edilir.",
   // Privacy policy for the 1.47 app (2026-11-30): the Supporter badge friends see.
-  "Since version 1.47, so your friends' apps, your brawlzone.net profile and your share cards can show your Supporter badge, the app sends brawlzone.net your player tag and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and both are deleted.":
-    "Sürüm 1.47'den beri, arkadaşlarının uygulamaları, brawlzone.net profilin ve paylaşım kartların Destekçi rozetini gösterebilsin diye uygulama brawlzone.net'e oyuncu etiketini ve satın almayı tanımlayan bir kod gönderir. Bu kodun yalnızca bir hash'ini saklarız. Uygulamanın ayarlarında \"Destekçi rozetimi göster\"i kapatırsan ikisi de silinir.",
   // The app card on Ranked, tier list, draft and brawler pages, and the app's
   // ad wording since 1.46 (2026-12-02).
   "A draft helper that floats over Brawl Stars: tier lists at your rank, the best picks for your map, counters, team comps and builds, with your own brawlers marked. Free, no account, no ads over the game.":
@@ -5665,4 +5663,22 @@ export const TR: Record<string, string> = {
     "Bubble Destekçisi",
   "since {date}":
     "{date} tarihinden beri",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
+    "Sürüm 1.47'den beri, arkadaşlarının uygulamaları, brawlzone.net profilin, paylaşım kartların ve uygulamadaki Destekçi duvarı Destekçi rozetini gösterebilsin diye uygulama brawlzone.net'e oyuncu etiketini, seçtiğin durumu (seçersen) ve satın almayı tanımlayan bir kod gönderir. Bu kodun yalnızca bir hash'ini saklarız. Uygulamanın ayarlarında \"Destekçi rozetimi göster\"i kapatırsan hepsi silinir.",
+  "We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.":
+    "Ayrıca her profilin günde kaç kez açıldığını sayarız, böylece sahibi profil görüntülenmelerini Bubble uygulamasında görebilir. Yalnızca sayı saklanır, kimin açtığı asla.",
+  "Looking for a duo":
+    "Düo arıyorum",
+  "Looking for a club":
+    "Kulüp arıyorum",
+  "Pushing trophies":
+    "Kupa kasıyorum",
+  "Grinding Ranked":
+    "Aşamalı kasıyorum",
+  "Pushing for Masters":
+    "Hedef Ustalar",
+  "Playing for fun":
+    "Eğlencesine oynuyorum",
+  "Main: {brawler}":
+    "Ana brawler: {brawler}",
 };
