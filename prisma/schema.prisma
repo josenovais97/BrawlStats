@@ -932,6 +932,8 @@ model BubbleSupporter {
   cover     Int?
   /// The short profile link, brawlzone.net/u/<slug> (lib/profile-slug).
   slug      String?  @unique
+  /// The profile theme (lib/supporter-theme), or null for gold.
+  theme     String?
 
   @@map("bubble_supporters")
 }
@@ -945,4 +947,16 @@ model ProfileView {
   @@id([tag, day])
   @@index([day])
   @@map("profile_views")
+}
+
+/// Kudos visitors give a Supporter's profile (2026-12-02), see lib/profile-kudos.
+model ProfileKudos {
+  tag   String
+  day   DateTime @db.Date
+  kind  String
+  count Int      @default(0)
+
+  @@id([tag, day, kind])
+  @@index([day])
+  @@map("profile_kudos")
 }

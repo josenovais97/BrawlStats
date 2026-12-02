@@ -37,6 +37,9 @@ object Goal {
 
     fun goal(context: Context): Int = prefs(context).getInt(KEY_GOAL, 3)
 
+    /** Whether the player ever picked a goal (1.47: one of the first days' three things, Start). */
+    fun chosen(context: Context): Boolean = prefs(context).contains(KEY_GOAL)
+
     fun setGoal(context: Context, wins: Int) {
         prefs(context).edit().putInt(KEY_GOAL, wins).apply()
         val tag = Account.tag(context)

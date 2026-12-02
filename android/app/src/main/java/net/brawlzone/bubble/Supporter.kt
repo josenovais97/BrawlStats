@@ -34,6 +34,7 @@ object Supporter {
     private const val KEY_COVER = "cover"
     private const val KEY_COVER_NAME = "cover_name"
     private const val KEY_LINK = "link"
+    private const val KEY_THEME = "theme"
 
     /**
      * The status line on the player's brawlzone.net profile (2026-12-02):
@@ -72,6 +73,30 @@ object Supporter {
 
     fun setCover(context: Context, id: Int, name: String?) {
         prefs(context).edit().putInt(KEY_COVER, id).putString(KEY_COVER_NAME, name).apply()
+        val app = context.applicationContext
+        Thread { runCatching { sync(app) } }.start()
+    }
+
+    /**
+     * The profile theme (2026-12-02): the colour of the gold profile and share
+     * cards, the site's keys (lib/supporter-theme). "" is gold. Goes up with
+     * the badge, like the status.
+     */
+    val THEMES = listOf(
+        "" to R.string.theme_gold,
+        "diamond" to R.string.theme_diamond,
+        "ruby" to R.string.theme_ruby,
+        "emerald" to R.string.theme_emerald,
+        "galaxy" to R.string.theme_galaxy,
+    )
+
+    fun theme(context: Context): String = prefs(context).getString(KEY_THEME, "").orEmpty()
+
+    fun themeName(context: Context): String =
+        context.getString((THEMES.firstOrNull { it.first == theme(context) } ?: THEMES[0]).second)
+
+    fun setTheme(context: Context, key: String) {
+        prefs(context).edit().putString(KEY_THEME, key).apply()
         val app = context.applicationContext
         Thread { runCatching { sync(app) } }.start()
     }
@@ -116,18 +141,20 @@ object Supporter {
         val want = badgeShown(context)
         val status = status(context)
         val cover = cover(context)
-        val state = if (want) "$tag:1:$status:$cover" else "$tag:0"
+        val theme = theme(context)
+        val state = if (want) "$tag:1:$status:$cover:$theme" else "$tag:0"
         if (state == p.getString(KEY_SYNCED, null)) return
         // Never put up for this tag: nothing to take down.
         if (!want && p.getString(KEY_SYNCED, null)?.startsWith("$tag:") != true) return
-        if (post(context, tag, token, want, status, cover)) p.edit().putString(KEY_SYNCED, state).apply()
+        if (post(context, tag, token, want, status, cover, theme)) p.edit().putString(KEY_SYNCED, state).apply()
     }
 
-    private fun post(context: Context, tag: String, token: String, on: Boolean, status: String = "", cover: Int = 0): Boolean {
+    private fun post(context: Context, tag: String, token: String, on: Boolean, status: String = "", cover: Int = 0, theme: String = ""): Boolean {
         val json = JSONObject().put("tag", tag).put("token", token).put("on", on)
         if (on) {
             json.put("status", if (status.isEmpty()) JSONObject.NULL else status)
             json.put("cover", if (cover == 0) JSONObject.NULL else cover)
+            json.put("theme", if (theme.isEmpty()) JSONObject.NULL else theme)
         }
         val body = json.toString()
         val answer = runCatching { Http.postJson("${Http.SITE}/api/bubble/supporter", body) }.getOrNull() ?: return false

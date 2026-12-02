@@ -665,4 +665,27 @@
     <string name="cover_auto">הלוחם הכי טוב שלי</string>
     <string name="link_title">הקישור לפרופיל שלך</string>
     <string name="link_share">שיתוף הפרופיל שלי</string>
+    <string name="tab_feed">פיד</string>
+    <string name="feed_no_friends">הוסיפו חבר בחבורה כדי לראות כאן את המשחקים, עליות הדרגה והשיאים של החבורה.</string>
+    <string name="start_title">3 הימים הראשונים שלך</string>
+    <string name="start_reward">השלימו את שלושתם כדי לפתוח את טבעת הטירון.</string>
+    <string name="start_bubble">השתמשו בבועה במשחק</string>
+    <string name="start_goal">בחרו יעד ניצחונות יומי</string>
+    <string name="start_share">שתפו את כרטיס הדרגה</string>
+    <string name="start_claim">קבלו את טבעת הטירון</string>
+    <string name="start_claimed">טבעת הטירון נפתחה. היא על הבועה שלכם עכשיו.</string>
+    <string name="start_hide">הסתרה</string>
+    <string name="ring_rookie">טירון</string>
+    <string name="ring_from_start">ימים ראשונים</string>
+    <string name="week_title">השבוע שעבר</string>
+    <string name="week_notif_title">השבוע שלך במדורג</string>
+    <string name="week_summary">משחקים: %1$d · ניצחונות: %2$d · %3$s</string>
+    <string name="week_best">הבראולר הכי טוב: %s</string>
+    <string name="week_social">👀 צפיות בפרופיל: %1$s · 🔥 כל הכבוד: %2$s</string>
+    <string name="week_social_locked">🔒 צפיות בפרופיל וכל הכבוד הם לתומכים</string>
+    <string name="home_kudos">🔥 כל הכבוד השבוע: %s</string>
+    <string name="theme_title">ערכת צבעים לפרופיל</string>
+    <string name="theme_ruby">אודם</string>
+    <string name="theme_galaxy">גלקסיה</string>
+    <string name="theme_done">נשמר. הפרופיל וכרטיסי השיתוף ישתנו תוך דקה.</string>
 </resources>

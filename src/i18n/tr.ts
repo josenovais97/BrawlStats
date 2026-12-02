@@ -5663,8 +5663,8 @@ export const TR: Record<string, string> = {
     "Bubble Destekçisi",
   "since {date}":
     "{date} tarihinden beri",
-  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status and cover brawler you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
-    "Sürüm 1.47'den beri, arkadaşlarının uygulamaları, brawlzone.net profilin, paylaşım kartların ve uygulamadaki Destekçi duvarı Destekçi rozetini gösterebilsin diye uygulama brawlzone.net'e oyuncu etiketini, seçtiğin durumu ve kapak brawlerını (seçersen) ve satın almayı tanımlayan bir kod gönderir. Bu kodun yalnızca bir hash'ini saklarız. Uygulamanın ayarlarında \"Destekçi rozetimi göster\"i kapatırsan hepsi silinir.",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status, cover brawler and theme you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
+    "Sürüm 1.47'den beri, arkadaşlarının uygulamaları, brawlzone.net profilin, paylaşım kartların ve uygulamadaki Destekçi duvarı Destekçi rozetini gösterebilsin diye uygulama brawlzone.net'e oyuncu etiketini, seçtiğin durumu, kapak brawlerını ve temayı (seçersen) ve satın almayı tanımlayan bir kod gönderir. Bu kodun yalnızca bir hash'ini saklarız. Uygulamanın ayarlarında \"Destekçi rozetimi göster\"i kapatırsan hepsi silinir.",
   "We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.":
     "Ayrıca her profilin günde kaç kez açıldığını sayarız, böylece sahibi profil görüntülenmelerini Bubble uygulamasında görebilir. Yalnızca sayı saklanır, kimin açtığı asla.",
   "Looking for a duo":
@@ -5683,4 +5683,10 @@ export const TR: Record<string, string> = {
     "Ana brawler: {brawler}",
   "Favourite":
     "Favori",
+  "Give kudos":
+    "Tebrik et",
+  "Thanks!":
+    "Teşekkürler!",
+  "Kudos given on a Supporter's profile are counted the same way: only the numbers, never who gave them.":
+    "Bir Destekçinin profiline verilen tebrikler de aynı şekilde sayılır: yalnızca sayılar, kimin verdiği asla.",
 };

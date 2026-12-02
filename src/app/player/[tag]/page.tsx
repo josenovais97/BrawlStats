@@ -33,6 +33,7 @@ import { PlayerValueTeaser } from '@/components/player/player-value-teaser';
 import { RecentSearchRecorder } from '@/components/recent-search-recorder';
 import { RosterRecorder } from '@/components/player/roster-recorder';
 import { ensureSlug, supporterProfile } from '@/lib/bubble-supporter';
+import { kudosTotals } from '@/lib/profile-kudos';
 import { recordProfileView } from '@/lib/profile-views';
 import { PlayerInsights } from '@/components/player/player-insights';
 import { PlayerPlacements } from '@/components/player/player-placements';
@@ -207,6 +208,8 @@ export default async function PlayerPage({ params }: PageProps) {
   const supporter = await supporterProfile(normalizedTag).catch(() => null);
   // The short link is made from the name the first time the gold profile is seen without one.
   if (supporter && !supporter.slug) after(() => ensureSlug(normalizedTag, player.name).catch(() => null));
+  // Kudos visitors gave the gold profile (lib/profile-kudos).
+  const kudos = supporter ? await kudosTotals(normalizedTag).catch(() => null) : null;
   // The trophy tier list, joined against this roster below and onto every tile
   // in the grid. Empty without a database, which every consumer handles.
   const metaIndex = await getMetaIndex('trophy', 7);
@@ -329,6 +332,7 @@ export default async function PlayerPage({ params }: PageProps) {
       <PlayerHeader
         player={player}
         supporter={supporter}
+        kudos={kudos}
         lastOnline={
           <Suspense fallback={null}>
             <LastOnline tag={tag} />

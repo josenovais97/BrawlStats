@@ -53,7 +53,11 @@ object Me {
         val views: Views? = null,
         /** 2026-12-02: a Supporter's short profile link, brawlzone.net/u/name. */
         val link: String? = null,
+        /** 2026-12-02: kudos visitors gave the profile, this week and in all. */
+        val kudos: Kudos? = null,
     )
+
+    data class Kudos(val week: Int, val total: Int)
 
     data class Views(val week: Int, val previous: Int)
 
@@ -132,6 +136,7 @@ object Me {
             supporter = j.optBoolean("supporter"),
             views = j.optJSONObject("views")?.let { Views(it.optInt("week"), it.optInt("previous")) },
             link = j.optString("link").takeIf { it.startsWith("https://") },
+            kudos = j.optJSONObject("kudos")?.let { Kudos(it.optInt("week"), it.optInt("total")) },
         )
     }
 }

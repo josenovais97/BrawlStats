@@ -2,6 +2,7 @@ import type { NextRequest } from 'next/server';
 
 import { ensureSlug, isSupporterToken, setSupporter, shortLink } from '@/lib/bubble-supporter';
 import { isSupporterStatus } from '@/lib/supporter-status';
+import { isSupporterTheme } from '@/lib/supporter-theme';
 import { normalizeTag } from '@/lib/tags';
 
 /**
@@ -16,7 +17,8 @@ import { normalizeTag } from '@/lib/tags';
  *
  * cover (2026-12-02): the same for the brawler on the profile cover, an id
  * or null for the trophy main. The answer to a badge going up carries the
- * short profile link, { link }, made on the spot if need be.
+ * short profile link, { link }, made on the spot if need be. theme likewise:
+ * the profile's colour (lib/supporter-theme), null for gold.
  */
 
 export const dynamic = 'force-dynamic';
@@ -30,6 +32,7 @@ export async function POST(request: NextRequest) {
     on?: unknown;
     status?: unknown;
     cover?: unknown;
+    theme?: unknown;
   } | null;
   const tag = normalizeTag(typeof body?.tag === 'string' ? body.tag : null);
   const token = body?.token;
@@ -43,7 +46,8 @@ export async function POST(request: NextRequest) {
       : Number.isInteger(body.cover) && (body.cover as number) >= 16_000_000 && (body.cover as number) < 17_000_000
         ? (body.cover as number)
         : null;
-  const result = await setSupporter(tag, token, body.on, status, cover);
+  const theme = body.theme === undefined ? undefined : isSupporterTheme(body.theme) ? body.theme : null;
+  const result = await setSupporter(tag, token, body.on, status, cover, theme);
   if (result === 'bad') return Response.json({ error: 'refused' }, { status: 400, headers: NO_STORE });
   if (result === 'denied') return Response.json({ error: 'not yours' }, { status: 403, headers: NO_STORE });
   const slug = body.on ? await ensureSlug(tag).catch(() => null) : null;

@@ -144,6 +144,10 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
         rows += plainRow("🖼️", getString(R.string.cover_title), Supporter.coverName(this@adsCard) ?: getString(R.string.cover_auto)) {
             Face.pickCover(this@adsCard) { paintSettingsPages() }
         }
+        // The profile's colour: gold, diamond, ruby, emerald or galaxy.
+        rows += plainRow("🎨", getString(R.string.theme_title), Supporter.themeName(this@adsCard)) {
+            pickTheme()
+        }
         Supporter.link(this@adsCard)?.let { link ->
             rows += plainRow("🔗", getString(R.string.link_title), link.removePrefix("https://")) {
                 Stats.event(this@adsCard, "app_profile_link")
@@ -190,6 +194,24 @@ private fun MainActivity.pickStatus() {
             Stats.event(this, "app_status", mapOf("status" to keys[which].ifEmpty { "none" }))
             dialog.dismiss()
             paintSettingsPages()
+        }
+        .setNegativeButton(android.R.string.cancel, null)
+        .show()
+}
+
+/** The theme picker (2026-12-02): Supporter.THEMES, the profile and share cards in that colour. */
+private fun MainActivity.pickTheme() {
+    val keys = Supporter.THEMES.map { it.first }
+    val dots = listOf("🟡", "💎", "🔴", "🟢", "🌌")
+    val names = Supporter.THEMES.mapIndexed { i, it -> "${dots[i]}  ${getString(it.second)}" }.toTypedArray()
+    androidx.appcompat.app.AlertDialog.Builder(this)
+        .setTitle(R.string.theme_title)
+        .setSingleChoiceItems(names, keys.indexOf(Supporter.theme(this)).coerceAtLeast(0)) { dialog, which ->
+            Supporter.setTheme(this, keys[which])
+            Stats.event(this, "app_theme", mapOf("theme" to keys[which].ifEmpty { "gold" }))
+            dialog.dismiss()
+            paintSettingsPages()
+            android.widget.Toast.makeText(this, R.string.theme_done, android.widget.Toast.LENGTH_SHORT).show()
         }
         .setNegativeButton(android.R.string.cancel, null)
         .show()

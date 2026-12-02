@@ -665,4 +665,27 @@
     <string name="cover_auto">Mon meilleur brawler</string>
     <string name="link_title">Le lien de ton profil</string>
     <string name="link_share">Partager mon profil</string>
+    <string name="tab_feed">Fil</string>
+    <string name="feed_no_friends">Ajoute un ami dans Équipe pour voir ici les parties, montées de rang et records de ton équipe.</string>
+    <string name="start_title">Tes 3 premiers jours</string>
+    <string name="start_reward">Fais les trois pour débloquer l\'anneau Recrue.</string>
+    <string name="start_bubble">Utilise la bulle en match</string>
+    <string name="start_goal">Choisis un objectif de victoires par jour</string>
+    <string name="start_share">Partage ta carte de rang</string>
+    <string name="start_claim">Récupérer l\'anneau Recrue</string>
+    <string name="start_claimed">Anneau Recrue débloqué. Il est sur ta bulle.</string>
+    <string name="start_hide">Masquer</string>
+    <string name="ring_rookie">Recrue</string>
+    <string name="ring_from_start">Premiers jours</string>
+    <string name="week_title">La semaine dernière</string>
+    <string name="week_notif_title">Ta semaine en Classé</string>
+    <string name="week_summary">Parties : %1$d · Victoires : %2$d · %3$s</string>
+    <string name="week_best">Meilleur brawler : %s</string>
+    <string name="week_social">👀 Vues du profil : %1$s · 🔥 Kudos : %2$s</string>
+    <string name="week_social_locked">🔒 Les vues du profil et les kudos sont réservés aux Soutiens</string>
+    <string name="home_kudos">🔥 Kudos cette semaine : %s</string>
+    <string name="theme_title">Thème du profil</string>
+    <string name="theme_ruby">Rubis</string>
+    <string name="theme_galaxy">Galaxie</string>
+    <string name="theme_done">Enregistré. Ton profil et tes cartes de partage changent d\'ici une minute.</string>
 </resources>

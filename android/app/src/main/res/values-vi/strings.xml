@@ -665,4 +665,27 @@
     <string name="cover_auto">Brawler mạnh nhất của tôi</string>
     <string name="link_title">Liên kết hồ sơ của bạn</string>
     <string name="link_share">Chia sẻ hồ sơ của tôi</string>
+    <string name="tab_feed">Bảng tin</string>
+    <string name="feed_no_friends">Thêm bạn trong Đội để xem trận đấu, lên hạng và kỷ lục của đội bạn ở đây.</string>
+    <string name="start_title">3 ngày đầu của bạn</string>
+    <string name="start_reward">Làm đủ cả ba để mở khóa vòng Tân binh.</string>
+    <string name="start_bubble">Dùng bong bóng trong một trận</string>
+    <string name="start_goal">Chọn mục tiêu thắng mỗi ngày</string>
+    <string name="start_share">Chia sẻ thẻ hạng của bạn</string>
+    <string name="start_claim">Nhận vòng Tân binh</string>
+    <string name="start_claimed">Đã mở khóa vòng Tân binh. Vòng đã gắn trên bong bóng của bạn.</string>
+    <string name="start_hide">Ẩn</string>
+    <string name="ring_rookie">Tân binh</string>
+    <string name="ring_from_start">Những ngày đầu</string>
+    <string name="week_title">Tuần trước</string>
+    <string name="week_notif_title">Tuần Xếp hạng của bạn</string>
+    <string name="week_summary">Trận: %1$d · Thắng: %2$d · %3$s</string>
+    <string name="week_best">Đấu sĩ tốt nhất: %s</string>
+    <string name="week_social">👀 Lượt xem hồ sơ: %1$s · 🔥 Lời khen: %2$s</string>
+    <string name="week_social_locked">🔒 Lượt xem hồ sơ và lời khen dành cho Người ủng hộ</string>
+    <string name="home_kudos">🔥 Lời khen tuần này: %s</string>
+    <string name="theme_title">Chủ đề hồ sơ</string>
+    <string name="theme_ruby">Hồng ngọc</string>
+    <string name="theme_galaxy">Thiên hà</string>
+    <string name="theme_done">Đã lưu. Hồ sơ và thẻ chia sẻ sẽ đổi trong vòng một phút.</string>
 </resources>

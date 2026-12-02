@@ -1449,6 +1449,17 @@ body:has([data-panel-overlay]) [data-panel-footer] {
  * header, a warm glow under it, a few twinkling stars and a gold badge with a
  * light sweep. Everything stands still under prefers-reduced-motion.
  */
+:root {
+  /* The supporter profile's theme (lib/supporter-theme); gold unless the
+     header sets another (PlayerHeader, 2026-12-02). */
+  --bz-hi: #fff4c2;
+  --bz-a: #ffc53d;
+  --bz-mid: #e8930c;
+  --bz-lo: #c9760a;
+  --bz-ink: #3a2300;
+  --bz-ledge: #7a4600;
+}
+
 @property --bz-spin {
   syntax: '<angle>';
   inherits: false;
@@ -1459,8 +1470,8 @@ body:has([data-panel-overlay]) [data-panel-footer] {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
     0 4px 0 var(--ink),
-    0 0 0 1px rgb(255 197 61 / 0.4),
-    0 20px 50px -20px rgb(255 176 32 / 0.6);
+    0 0 0 1px color-mix(in srgb, var(--bz-a) 40%, transparent),
+    0 20px 50px -20px color-mix(in srgb, var(--bz-mid) 60%, transparent);
 }
 
 .bz-supporter::before {
@@ -1472,16 +1483,16 @@ body:has([data-panel-overlay]) [data-panel-footer] {
   border-radius: inherit;
   background: conic-gradient(
     from var(--bz-spin),
-    #c9760a,
-    #ffc53d 10%,
-    #fff4c2 16%,
-    #ffc53d 22%,
-    #e8930c 40%,
-    #ffc53d 55%,
-    #fff4c2 61%,
-    #ffc53d 67%,
-    #c9760a 85%,
-    #c9760a
+    var(--bz-lo),
+    var(--bz-a) 10%,
+    var(--bz-hi) 16%,
+    var(--bz-a) 22%,
+    var(--bz-mid) 40%,
+    var(--bz-a) 55%,
+    var(--bz-hi) 61%,
+    var(--bz-a) 67%,
+    var(--bz-lo) 85%,
+    var(--bz-lo)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -1500,7 +1511,7 @@ body:has([data-panel-overlay]) [data-panel-footer] {
 
 .bz-spark {
   opacity: 0;
-  filter: drop-shadow(0 0 4px rgb(255 214 106 / 0.9));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--bz-hi) 90%, transparent));
   animation: bz-twinkle 3.2s ease-in-out infinite;
 }
 
@@ -1528,12 +1539,12 @@ body:has([data-panel-overlay]) [data-panel-footer] {
   font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
-  color: #3a2300;
-  background: linear-gradient(180deg, #fff1b3, #ffc53d 55%, #e8930c);
+  color: var(--bz-ink);
+  background: linear-gradient(180deg, var(--bz-hi), var(--bz-a) 55%, var(--bz-mid));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 2px 0 #7a4600,
-    0 0 16px -2px rgb(255 197 61 / 0.7);
+    0 2px 0 var(--bz-ledge),
+    0 0 16px -2px color-mix(in srgb, var(--bz-a) 70%, transparent);
 }
 
 .bz-supporter-badge::after {
@@ -1556,9 +1567,50 @@ body:has([data-panel-overlay]) [data-panel-footer] {
   }
 }
 
+/* A glint running across a supporter's name now and then (2026-12-02): the
+   name again on top, with no stroke, its fill a moving light clipped to the
+   letters. PlayerHeader puts the name in data-text. */
+.bz-shimmer {
+  position: relative;
+}
+
+.bz-shimmer::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  background: linear-gradient(
+      100deg,
+      transparent 40%,
+      color-mix(in srgb, var(--bz-hi) 85%, transparent) 50%,
+      transparent 60%
+    )
+    no-repeat;
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: bz-shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bz-shimmer {
+  0%,
+  55% {
+    background-position: 120% 0;
+  }
+  90%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bz-supporter::before,
-  .bz-supporter-badge::after {
+  .bz-supporter-badge::after,
+  .bz-shimmer::after {
     animation: none;
   }
 

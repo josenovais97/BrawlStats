@@ -665,4 +665,27 @@
     <string name="cover_auto">Mein Top-Brawler</string>
     <string name="link_title">Dein Profil-Link</string>
     <string name="link_share">Mein Profil teilen</string>
+    <string name="tab_feed">Feed</string>
+    <string name="feed_no_friends">Füge in Squad einen Freund hinzu, dann siehst du hier die Spiele, Rangaufstiege und Rekorde deines Squads.</string>
+    <string name="start_title">Deine ersten 3 Tage</string>
+    <string name="start_reward">Schaff alle drei und schalte den Neuling-Ring frei.</string>
+    <string name="start_bubble">Nutze die Bubble in einem Match</string>
+    <string name="start_goal">Wähle ein tägliches Siegziel</string>
+    <string name="start_share">Teile deine Rangkarte</string>
+    <string name="start_claim">Neuling-Ring holen</string>
+    <string name="start_claimed">Neuling-Ring freigeschaltet. Er ist jetzt an deiner Bubble.</string>
+    <string name="start_hide">Ausblenden</string>
+    <string name="ring_rookie">Neuling</string>
+    <string name="ring_from_start">Erste Tage</string>
+    <string name="week_title">Letzte Woche</string>
+    <string name="week_notif_title">Deine Woche in der Rangliste</string>
+    <string name="week_summary">Spiele: %1$d · Siege: %2$d · %3$s</string>
+    <string name="week_best">Bester Brawler: %s</string>
+    <string name="week_social">👀 Profilaufrufe: %1$s · 🔥 Kudos: %2$s</string>
+    <string name="week_social_locked">🔒 Profilaufrufe und Kudos gibt es für Unterstützer</string>
+    <string name="home_kudos">🔥 Kudos diese Woche: %s</string>
+    <string name="theme_title">Profil-Design</string>
+    <string name="theme_ruby">Rubin</string>
+    <string name="theme_galaxy">Galaxie</string>
+    <string name="theme_done">Gespeichert. Dein Profil und deine Teilen-Karten ändern sich innerhalb einer Minute.</string>
 </resources>

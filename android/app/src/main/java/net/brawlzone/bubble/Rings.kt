@@ -36,6 +36,8 @@ object Rings {
         val sparks: Int = 0,
         /** Bubble Supporter's own ring (1.46): never in the pass, worn by those who bought it. */
         val supporter: Boolean = false,
+        /** 1.47: the Rookie ring, only from the first days' checklist (Start). */
+        val starter: Boolean = false,
     )
 
     /**
@@ -70,7 +72,16 @@ object Rings {
         Ring("candy", R.string.ring_candy, intArrayOf(0xFFFF7AC8.toInt(), 0xFFFFFFFF.toInt(), 0xFF7AE1FF.toInt(), 0xFFFF7AC8.toInt()), true, 3),
     )
 
-    val ALL = listOf(SUPPORTER) + COMMON + LEGENDARY
+    /** The first days' checklist's ring (1.47, Start): mint and white, two sparks. */
+    val ROOKIE = Ring(
+        "rookie",
+        R.string.ring_rookie,
+        intArrayOf(0xFF5CFFD0.toInt(), 0xFFFFFFFF.toInt(), 0xFF2EC4B6.toInt(), 0xFFFFFFFF.toInt()),
+        sparks = 2,
+        starter = true,
+    )
+
+    val ALL = listOf(SUPPORTER) + COMMON + LEGENDARY + ROOKIE
 
     /** The tier each common ring comes from. */
     val COMMON_TIER = mapOf("spark" to 2, "ember" to 4, "frost" to 6, "toxic" to 8)

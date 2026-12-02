@@ -665,4 +665,27 @@
     <string name="cover_auto">トロフィー最多のキャラ</string>
     <string name="link_title">あなたのプロフィールリンク</string>
     <string name="link_share">プロフィールをシェア</string>
+    <string name="tab_feed">フィード</string>
+    <string name="feed_no_friends">チームでフレンドを追加すると、チームの試合やランクアップ、記録がここに表示されます。</string>
+    <string name="start_title">はじめの3日間</string>
+    <string name="start_reward">3つすべてクリアでルーキーリングを獲得。</string>
+    <string name="start_bubble">試合中にバブルを使う</string>
+    <string name="start_goal">1日の勝利目標を選ぶ</string>
+    <string name="start_share">ランクカードをシェアする</string>
+    <string name="start_claim">ルーキーリングを受け取る</string>
+    <string name="start_claimed">ルーキーリングを獲得。バブルに装着しました。</string>
+    <string name="start_hide">非表示</string>
+    <string name="ring_rookie">ルーキー</string>
+    <string name="ring_from_start">はじめの日々</string>
+    <string name="week_title">先週</string>
+    <string name="week_notif_title">ガチバトルの1週間</string>
+    <string name="week_summary">試合：%1$d · 勝利：%2$d · %3$s</string>
+    <string name="week_best">ベストキャラ：%s</string>
+    <string name="week_social">👀 プロフィール閲覧：%1$s · 🔥 いいね：%2$s</string>
+    <string name="week_social_locked">🔒 プロフィール閲覧といいねはサポーター限定</string>
+    <string name="home_kudos">🔥 今週のいいね：%s</string>
+    <string name="theme_title">プロフィールテーマ</string>
+    <string name="theme_ruby">ルビー</string>
+    <string name="theme_galaxy">ギャラクシー</string>
+    <string name="theme_done">保存しました。プロフィールとシェアカードは1分以内に変わります。</string>
 </resources>

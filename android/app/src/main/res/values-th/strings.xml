@@ -665,4 +665,27 @@
     <string name="cover_auto">บรอว์เลอร์ที่ดีที่สุดของฉัน</string>
     <string name="link_title">ลิงก์โปรไฟล์ของคุณ</string>
     <string name="link_share">แชร์โปรไฟล์ของฉัน</string>
+    <string name="tab_feed">ฟีด</string>
+    <string name="feed_no_friends">เพิ่มเพื่อนในทีมเพื่อดูเกม การเลื่อนแรงก์ และสถิติของทีมคุณที่นี่</string>
+    <string name="start_title">3 วันแรกของคุณ</string>
+    <string name="start_reward">ทำครบทั้งสามเพื่อปลดล็อกวงแหวนมือใหม่</string>
+    <string name="start_bubble">ใช้บับเบิลระหว่างแมตช์</string>
+    <string name="start_goal">เลือกเป้าหมายชนะต่อวัน</string>
+    <string name="start_share">แชร์การ์ดแรงก์ของคุณ</string>
+    <string name="start_claim">รับวงแหวนมือใหม่</string>
+    <string name="start_claimed">ปลดล็อกวงแหวนมือใหม่แล้ว ใส่ไว้ที่บับเบิลของคุณแล้ว</string>
+    <string name="start_hide">ซ่อน</string>
+    <string name="ring_rookie">มือใหม่</string>
+    <string name="ring_from_start">วันแรก ๆ</string>
+    <string name="week_title">สัปดาห์ที่แล้ว</string>
+    <string name="week_notif_title">สัปดาห์ของคุณในโหมดจัดอันดับ</string>
+    <string name="week_summary">เกม: %1$d · ชนะ: %2$d · %3$s</string>
+    <string name="week_best">บรอว์เลอร์ที่ดีที่สุด: %s</string>
+    <string name="week_social">👀 ยอดเข้าชมโปรไฟล์: %1$s · 🔥 คำชม: %2$s</string>
+    <string name="week_social_locked">🔒 ยอดเข้าชมโปรไฟล์และคำชมสำหรับผู้สนับสนุน</string>
+    <string name="home_kudos">🔥 คำชมสัปดาห์นี้: %s</string>
+    <string name="theme_title">ธีมโปรไฟล์</string>
+    <string name="theme_ruby">ทับทิม</string>
+    <string name="theme_galaxy">กาแล็กซี</string>
+    <string name="theme_done">บันทึกแล้ว โปรไฟล์และการ์ดแชร์จะเปลี่ยนภายในหนึ่งนาที</string>
 </resources>

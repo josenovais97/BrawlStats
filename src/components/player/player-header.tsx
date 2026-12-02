@@ -22,7 +22,10 @@ import { requestLocale } from '@/lib/request-locale';
 import { type SupporterProfile, shortLink } from '@/lib/bubble-supporter';
 import { fankitBody, fankitSkin } from '@/lib/fankit';
 import { mains, skinLabel } from '@/lib/player-showcase';
+import { ProfileKudos } from '@/components/player/profile-kudos';
+import type { KudosTotals } from '@/lib/profile-kudos';
 import { SUPPORTER_STATUSES } from '@/lib/supporter-status';
+import { themeColors } from '@/lib/supporter-theme';
 
 /** The supporter header's few twinkling stars: where, how big, and out of step. */
 const SPARKS = [
@@ -37,12 +40,15 @@ export function PlayerHeader({
   player,
   lastOnline,
   supporter: supporterInfo = null,
+  kudos = null,
 }: {
   player: BSPlayer;
   /** Streamed in separately; derived from the battle log, not the player payload. */
   lastOnline?: React.ReactNode;
   /** The account's Bubble Supporter details (its app shows the badge), else null. */
   supporter?: SupporterProfile | null;
+  /** A supporter's kudos so far (lib/profile-kudos). */
+  kudos?: KudosTotals | null;
 }) {
   const t = getT(requestLocale());
   /*
@@ -109,7 +115,10 @@ export function PlayerHeader({
   const shareText = `${player.name} (${player.tag}) has ${formatNumber(player.trophies)} trophies on BrawlZone`;
 
   return (
-    <header className={`card card-glow relative overflow-hidden${supporter ? ' bz-supporter' : ''}`}>
+    <header
+      className={`card card-glow relative overflow-hidden${supporter ? ' bz-supporter' : ''}`}
+      style={supporterInfo ? themeStyle(supporterInfo) : undefined}
+    >
       {/*
        * A wash tinted by the player's own name colour, so two profiles never
        * look identical and the header feels bespoke rather than templated.
@@ -126,14 +135,14 @@ export function PlayerHeader({
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-30"
-            style={{ background: 'radial-gradient(30rem 14rem at 100% 0%, #ffc53d, transparent 70%)' }}
+            style={{ background: 'radial-gradient(30rem 14rem at 100% 0%, var(--bz-a), transparent 70%)' }}
           />
           {SPARKS.map((k) => (
             <svg
               key={k.left}
               aria-hidden
               viewBox="0 0 24 24"
-              className="bz-spark pointer-events-none absolute text-[#ffd76a]"
+              className="bz-spark pointer-events-none absolute text-[var(--bz-hi)]"
               style={{ left: k.left, top: k.top, width: k.size, height: k.size, animationDelay: k.delay }}
             >
               <path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
@@ -159,12 +168,12 @@ export function PlayerHeader({
        * at every width instead of being nested inside a shrinking column.
        */}
       {featured && coverArt ? (
-        <div aria-hidden className="pointer-events-none relative h-24 overflow-hidden border-b border-[#ffc53d]/25 sm:h-36">
+        <div aria-hidden className="pointer-events-none relative h-24 overflow-hidden border-b border-[var(--bz-a)]/25 sm:h-36">
           <div
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(26rem 10rem at 82% 100%, rgba(255,197,61,0.5), transparent 70%), repeating-linear-gradient(135deg, rgba(255,215,106,0.07) 0 14px, transparent 14px 28px)',
+                'radial-gradient(26rem 10rem at 82% 100%, color-mix(in srgb, var(--bz-a) 50%, transparent), transparent 70%), repeating-linear-gradient(135deg, color-mix(in srgb, var(--bz-hi) 7%, transparent) 0 14px, transparent 14px 28px)',
             }}
           />
           <div className="absolute right-0 top-[6%] h-[175%] w-[52%] sm:right-[4%] sm:w-[38%]">
@@ -178,7 +187,7 @@ export function PlayerHeader({
             />
           </div>
           <div className="absolute bottom-2.5 left-5 sm:bottom-4 sm:left-7">
-            <p className="label-game text-[10px] text-[#ffd76a] sm:text-xs">{t(featured === main ? 'Main' : 'Favourite')}</p>
+            <p className="label-game text-[10px] text-[var(--bz-hi)] sm:text-xs">{t(featured === main ? 'Main' : 'Favourite')}</p>
             <p className="display text-game-stroke text-xl leading-none sm:text-3xl">{titleCaseLabel(featured.name)}</p>
             {skin ? <p className="mt-0.5 text-[11px] font-semibold text-white/75 sm:text-xs">{titleCaseLabel(skin)}</p> : null}
           </div>
@@ -191,7 +200,7 @@ export function PlayerHeader({
             <span
               aria-hidden
               className={`absolute -inset-1.5 rounded-[1.4rem] blur-md ${supporter ? 'opacity-70' : 'opacity-40'}`}
-              style={{ background: supporter ? '#ffc53d' : nameColor }}
+              style={{ background: supporter ? 'var(--bz-a)' : nameColor }}
             />
             <Image
               src={playerIconUrl(player.icon?.id)}
@@ -199,7 +208,7 @@ export function PlayerHeader({
               width={104}
               height={104}
               sizes="(max-width: 640px) 56px, 104px"
-              className={`relative size-14 rounded-2xl bg-surface-2 sm:size-[104px] ${supporter ? 'ring-2 ring-[#ffc53d] sm:ring-[3px]' : 'ring-1 ring-border-strong'}`}
+              className={`relative size-14 rounded-2xl bg-surface-2 sm:size-[104px] ${supporter ? 'ring-2 ring-[var(--bz-a)] sm:ring-[3px]' : 'ring-1 ring-border-strong'}`}
               priority
               unoptimized
             />
@@ -211,8 +220,9 @@ export function PlayerHeader({
                 rather than an ellipsis there, because the end of a name is
                 where players put the emoji and the clan suffix. */}
             <h1
-              className="display text-game-stroke line-clamp-2 break-words text-2xl sm:line-clamp-1 sm:text-4xl lg:text-5xl"
+              className={`display text-game-stroke line-clamp-2 break-words text-2xl sm:line-clamp-1 sm:text-4xl lg:text-5xl${supporter ? ' bz-shimmer' : ''}`}
               style={{ color: nameColor }}
+              data-text={supporter ? player.name : undefined}
             >
               {player.name}
             </h1>
@@ -226,7 +236,7 @@ export function PlayerHeader({
                   {since ? <span className="font-semibold opacity-75">· {t('since {date}', { date: since })}</span> : null}
                 </Link>
                 {statusText ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#ffc53d]/45 bg-[#ffc53d]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#ffe08a] sm:text-xs">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--bz-a)]/45 bg-[var(--bz-a)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--bz-hi)] sm:text-xs">
                     <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 shrink-0">
                       <path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
                     </svg>
@@ -236,7 +246,7 @@ export function PlayerHeader({
                 {link ? (
                   <a
                     href={link}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#ffc53d]/30 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#ffe08a]/90 hover:border-[#ffc53d]/60 sm:text-xs"
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--bz-a)]/30 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--bz-hi)]/90 hover:border-[var(--bz-a)]/60 sm:text-xs"
                   >
                     <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
                       <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
@@ -244,6 +254,11 @@ export function PlayerHeader({
                     {link.replace(/^https?:\/\//, '')}
                   </a>
                 ) : null}
+              </div>
+            ) : null}
+            {supporter && kudos ? (
+              <div className="mt-1.5">
+                <ProfileKudos tag={player.tag} initial={kudos} />
               </div>
             ) : null}
             {/*
@@ -408,4 +423,20 @@ export function PlayerHeader({
       </div>
     </header>
   );
+}
+
+/**
+ * The profile theme's colours (2026-12-02, picked in the app; lib/supporter-theme)
+ * as the CSS variables the gold look reads (globals.css, .bz-supporter).
+ */
+function themeStyle(info: SupporterProfile): React.CSSProperties {
+  const c = themeColors(info.theme);
+  return {
+    '--bz-hi': c.hi,
+    '--bz-a': c.a,
+    '--bz-mid': c.mid,
+    '--bz-lo': c.lo,
+    '--bz-ink': c.ink,
+    '--bz-ledge': c.ledge,
+  } as React.CSSProperties;
 }

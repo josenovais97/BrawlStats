@@ -665,4 +665,27 @@
     <string name="cover_auto">Il mio brawler migliore</string>
     <string name="link_title">Il link del tuo profilo</string>
     <string name="link_share">Condividi il mio profilo</string>
+    <string name="tab_feed">Feed</string>
+    <string name="feed_no_friends">Aggiungi un amico in Squadra per vedere qui le partite, le promozioni e i record della tua squadra.</string>
+    <string name="start_title">I tuoi primi 3 giorni</string>
+    <string name="start_reward">Completali tutti e tre per sbloccare l\'anello Recluta.</string>
+    <string name="start_bubble">Usa la bolla in una partita</string>
+    <string name="start_goal">Scegli un obiettivo di vittorie al giorno</string>
+    <string name="start_share">Condividi la tua carta del grado</string>
+    <string name="start_claim">Riscatta l\'anello Recluta</string>
+    <string name="start_claimed">Anello Recluta sbloccato. Ora è sulla tua bolla.</string>
+    <string name="start_hide">Nascondi</string>
+    <string name="ring_rookie">Recluta</string>
+    <string name="ring_from_start">Primi giorni</string>
+    <string name="week_title">La settimana scorsa</string>
+    <string name="week_notif_title">La tua settimana in Classificata</string>
+    <string name="week_summary">Partite: %1$d · Vittorie: %2$d · %3$s</string>
+    <string name="week_best">Miglior brawler: %s</string>
+    <string name="week_social">👀 Visite al profilo: %1$s · 🔥 Kudos: %2$s</string>
+    <string name="week_social_locked">🔒 Visite al profilo e kudos sono per i Sostenitori</string>
+    <string name="home_kudos">🔥 Kudos questa settimana: %s</string>
+    <string name="theme_title">Tema del profilo</string>
+    <string name="theme_ruby">Rubino</string>
+    <string name="theme_galaxy">Galassia</string>
+    <string name="theme_done">Salvato. Il tuo profilo e le carte da condividere cambiano entro un minuto.</string>
 </resources>

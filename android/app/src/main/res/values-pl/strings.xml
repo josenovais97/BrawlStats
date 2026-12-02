@@ -665,4 +665,27 @@
     <string name="cover_auto">Mój najlepszy zadymiarz</string>
     <string name="link_title">Link do twojego profilu</string>
     <string name="link_share">Udostępnij mój profil</string>
+    <string name="tab_feed">Feed</string>
+    <string name="feed_no_friends">Dodaj znajomego w Ekipie, żeby widzieć tu mecze, awanse i rekordy swojej ekipy.</string>
+    <string name="start_title">Twoje pierwsze 3 dni</string>
+    <string name="start_reward">Zrób wszystkie trzy i odblokuj pierścień Nowicjusza.</string>
+    <string name="start_bubble">Użyj bańki w meczu</string>
+    <string name="start_goal">Wybierz dzienny cel wygranych</string>
+    <string name="start_share">Udostępnij kartę rangi</string>
+    <string name="start_claim">Odbierz pierścień Nowicjusza</string>
+    <string name="start_claimed">Pierścień Nowicjusza odblokowany. Jest już na twojej bańce.</string>
+    <string name="start_hide">Ukryj</string>
+    <string name="ring_rookie">Nowicjusz</string>
+    <string name="ring_from_start">Pierwsze dni</string>
+    <string name="week_title">Zeszły tydzień</string>
+    <string name="week_notif_title">Twój tydzień w rankingowym</string>
+    <string name="week_summary">Mecze: %1$d · Wygrane: %2$d · %3$s</string>
+    <string name="week_best">Najlepszy zadymiarz: %s</string>
+    <string name="week_social">👀 Wyświetlenia profilu: %1$s · 🔥 Brawa: %2$s</string>
+    <string name="week_social_locked">🔒 Wyświetlenia profilu i brawa są dla Wspierających</string>
+    <string name="home_kudos">🔥 Brawa w tym tygodniu: %s</string>
+    <string name="theme_title">Motyw profilu</string>
+    <string name="theme_ruby">Rubin</string>
+    <string name="theme_galaxy">Galaktyka</string>
+    <string name="theme_done">Zapisano. Twój profil i karty do udostępniania zmienią się w ciągu minuty.</string>
 </resources>

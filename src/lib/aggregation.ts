@@ -1580,6 +1580,8 @@ export async function pruneOldSamples(): Promise<number> {
 
     // Profile views (2026-12-02): the app reads two weeks.
     await prisma.$executeRaw`DELETE FROM profile_views WHERE day < current_date - 60`;
+    // Kudos (2026-12-02): the profile shows the last year's.
+    await prisma.$executeRaw`DELETE FROM profile_kudos WHERE day < current_date - 366`;
 
     // Elo per win, per rank and day (2026-11-06): a few rows a day; the panel reads 14 days.
     await prisma.$executeRaw`DELETE FROM ranked_elo_rates WHERE day < current_date - 60`;

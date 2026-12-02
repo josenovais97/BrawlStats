@@ -115,7 +115,28 @@
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
+
+                    <!-- 1.47 (2026-12-02): Settings left the bottom bar for this gear. -->
+                    <ImageView
+                        android:id="@+id/home_settings"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/tab_settings"
+                        android:padding="8dp"
+                        android:src="@drawable/nav_settings"
+                        android:tint="@color/muted" />
                 </LinearLayout>
+
+                <!-- 1.47: the first days' checklist (Start): three things, the Rookie ring. -->
+                <LinearLayout
+                    android:id="@+id/home_start"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <!--
                   A Play update finished downloading (1.40, Play build only). One tap
@@ -860,6 +881,15 @@
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
+
+                <!-- 1.47: last week in Ranked (WeekRecap), shown all week until hidden. -->
+                <LinearLayout
+                    android:id="@+id/home_week"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <!-- 1.47: brawlzone.net profile views this week (Supporters; others see it locked). -->
                 <LinearLayout
@@ -2202,62 +2232,86 @@
                         android:orientation="vertical" />
                 </LinearLayout>
 
-                <!--
-                  The squad feed (1.42): the newest posts about the player and their
-                  friends, with reactions; the whole feed is FeedActivity.
-                -->
-                <TextView
-                    android:id="@+id/feed_caption"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="26dp"
-                    android:letterSpacing="0.12"
-                    android:text="@string/feed_caption"
-                    android:textColor="@color/muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
+            </LinearLayout>
+        </ScrollView>
 
-                <LinearLayout
-                    android:id="@+id/feed_box"
+        <!-- 1.47 (2026-12-02): the squad feed as a tab of its own (was the foot of Squad). -->
+        <ScrollView
+            android:id="@+id/scroll_feed"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="20dp"
+                android:paddingBottom="28dp">
+
+                <TextView
+                    android:id="@+id/feed_page_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_feed"
+                    android:textColor="@color/foreground"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingMultiplier="1.2"
+                    android:text="@string/feed_intro"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp" />
+
+                <!-- No friends yet: what the feed is, and the way to Squad. -->
+                <LinearLayout
+                    android:id="@+id/feed_page_none"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/card_surface"
                     android:orientation="vertical"
+                    android:padding="18dp"
                     android:visibility="gone">
 
-                    <LinearLayout
-                        android:id="@+id/feed_rows"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-
                     <TextView
-                        android:id="@+id/feed_empty"
+                        android:id="@+id/feed_page_none_text"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/card_surface"
                         android:lineSpacingMultiplier="1.25"
-                        android:padding="18dp"
-                        android:text="@string/feed_empty"
-                        android:textColor="@color/muted"
-                        android:textSize="13sp"
-                        android:visibility="gone" />
+                        android:text="@string/feed_no_friends"
+                        android:textColor="@color/foreground"
+                        android:textSize="14sp" />
 
                     <TextView
-                        android:id="@+id/feed_all"
+                        android:id="@+id/feed_page_cta"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
                         android:background="@drawable/btn_outline"
                         android:gravity="center"
                         android:paddingTop="13dp"
                         android:paddingBottom="15dp"
-                        android:text="@string/feed_see_all"
+                        android:text="@string/friends_add"
                         android:textColor="@color/foreground"
                         android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:visibility="gone" />
+                        android:textStyle="bold" />
                 </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/feed_page_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical" />
             </LinearLayout>
         </ScrollView>
 
@@ -3956,42 +4010,6 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/nav_profile"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:id="@+id/nav_profile_icon"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:contentDescription="@null"
-                android:src="@drawable/nav_profile" />
-
-            <TextView
-                android:id="@+id/nav_profile_label"
-                android:layout_width="match_parent"
-                android:layout_height="18dp"
-                android:layout_marginTop="3dp"
-                android:autoSizeMaxTextSize="11sp"
-                android:autoSizeMinTextSize="8sp"
-                android:autoSizeTextType="uniform"
-                android:gravity="center"
-                android:maxLines="1"
-                android:paddingStart="2dp"
-                android:paddingEnd="2dp"
-                android:text="@string/tab_profile"
-                android:textColor="@color/muted"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
             android:id="@+id/nav_builds"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -4022,6 +4040,42 @@
                 android:paddingStart="2dp"
                 android:paddingEnd="2dp"
                 android:text="@string/tab_builds"
+                android:textColor="@color/muted"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_feed"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/nav_feed_icon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@null"
+                android:src="@drawable/nav_feed" />
+
+            <TextView
+                android:id="@+id/nav_feed_label"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:layout_marginTop="3dp"
+                android:autoSizeMaxTextSize="11sp"
+                android:autoSizeMinTextSize="8sp"
+                android:autoSizeTextType="uniform"
+                android:gravity="center"
+                android:maxLines="1"
+                android:paddingStart="2dp"
+                android:paddingEnd="2dp"
+                android:text="@string/tab_feed"
                 android:textColor="@color/muted"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -4064,7 +4118,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/nav_settings"
+            android:id="@+id/nav_profile"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -4075,14 +4129,14 @@
             android:orientation="vertical">
 
             <ImageView
-                android:id="@+id/nav_settings_icon"
+                android:id="@+id/nav_profile_icon"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:contentDescription="@null"
-                android:src="@drawable/nav_settings" />
+                android:src="@drawable/nav_profile" />
 
             <TextView
-                android:id="@+id/nav_settings_label"
+                android:id="@+id/nav_profile_label"
                 android:layout_width="match_parent"
                 android:layout_height="18dp"
                 android:layout_marginTop="3dp"
@@ -4093,10 +4147,11 @@
                 android:maxLines="1"
                 android:paddingStart="2dp"
                 android:paddingEnd="2dp"
-                android:text="@string/tab_settings"
+                android:text="@string/tab_profile"
                 android:textColor="@color/muted"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
+
     </LinearLayout>
 </LinearLayout>

@@ -48,6 +48,8 @@ typealias MainActivity = HomeActivity
 class HomeActivity : AppCompatActivity() {
 
     private companion object {
+        /** A tab opened again within this only repaints (refreshTab). */
+        const val REFRESH_GAP_MS = 45_000L
         const val NOTIFICATIONS = 4210
         private const val KEY_TAB = "tab"
     }
@@ -107,14 +109,36 @@ class HomeActivity : AppCompatActivity() {
         // 1.47: Profile and Builds, the two web pages among the tabs.
         webTabs = WebTabs(this)
         // 1.43: tabs over a bottom bar.
-        for ((index, id) in Tabs.NAV.withIndex()) findViewById<View>(id).setOnClickListener {
-            // 1.45: the open tab's own button goes back to its start: the Settings menu, or the top of the page.
+        for (b in Tabs.BAR) findViewById<View>(b.button).setOnClickListener {
+            val index = b.page
+            // 1.45: the open tab's own button goes back to the top of the page.
+            // 1.47 (owner): and looks again, so nobody has to pull down to refresh.
             if (index == tab) {
-                if (index == Tabs.SETTINGS && SettingsPages.open >= 0) openSettingsGroup(-1)
-                else if (webTabs.isWeb(index)) webTabs.toTop(index)
+                if (webTabs.isWeb(index)) webTabs.toTop(index)
                 else findViewById<android.widget.ScrollView>(Tabs.PAGES[index]).smoothScrollTo(0, 0)
-            } else selectTab(index)
+                refreshTab(index, force = true)
+            } else {
+                selectTab(index)
+                refreshTab(index)
+            }
         }
+        // 1.47: Settings is the gear on Home now; back from it returns to the tab it was opened from.
+        findViewById<View>(R.id.home_settings).setOnClickListener { selectTab(Tabs.SETTINGS) }
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : androidx.activity.OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (tab == Tabs.SETTINGS && SettingsPages.open < 0) {
+                        selectTab(tabBeforeSettings)
+                        return
+                    }
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                    isEnabled = true
+                }
+            },
+        )
+        findViewById<View>(R.id.feed_page_cta).setOnClickListener { selectTab(Tabs.SQUAD) }
         selectTab(savedInstanceState?.getInt(KEY_TAB, Tabs.HOME) ?: Tabs.HOME, track = false)
         Stats.firstOpen(this)
 
@@ -150,10 +174,8 @@ class HomeActivity : AppCompatActivity() {
         wireVersus()
         // 1.42: a welcome-week tip that lands here (the Friends card, or adding a widget).
         Welcome.handle(this, intent)
-        // 1.42: the squad feed, and a reaction notification opening it.
-        findViewById<View>(R.id.feed_all).setOnClickListener { startActivity(Intent(this, FeedActivity::class.java)) }
-        findViewById<View>(R.id.feed_caption).setOnClickListener { startActivity(Intent(this, FeedActivity::class.java)) }
-        if (intent?.action == Feed.ACTION_OPEN) startActivity(Intent(this, FeedActivity::class.java))
+        // 1.42: a reaction notification opens the squad feed (1.47: its own tab).
+        if (intent?.action == Feed.ACTION_OPEN) selectTab(Tabs.FEED, track = false)
         // 1.43: a Bubble Pass notification opens the pass.
         if (intent?.action == Pass.ACTION_OPEN) startActivity(Intent(this, PassActivity::class.java))
         // 1.44: a notification about the season, the squad or today opens that tab.
@@ -315,7 +337,8 @@ class HomeActivity : AppCompatActivity() {
         }
         if (Welcome.handle(this, intent)) return
         if (intent.action == Feed.ACTION_OPEN) {
-            startActivity(Intent(this, FeedActivity::class.java))
+            selectTab(Tabs.FEED, track = false)
+            refreshTab(Tabs.FEED, force = true)
             return
         }
         if (intent.action == Pass.ACTION_OPEN) {
@@ -459,6 +482,50 @@ class HomeActivity : AppCompatActivity() {
     internal var tab = Tabs.HOME
         private set
 
+    /** The tab Settings was opened from, for the back button (1.47). */
+    private var tabBeforeSettings = Tabs.HOME
+
+    /** When each tab last looked again (1.47), so switching back and forth does not ask every time. */
+    private val refreshedAt = LongArray(Tabs.PAGES.size)
+    private var refreshing = false
+
+    /**
+     * A tab looks again when it is opened, and when its button is tapped while
+     * it is open (owner, 2026-12-02: "I keep having to scroll down to
+     * refresh"). The pull spinner shows while it works. Switching back to a
+     * tab within REFRESH_GAP_MS only repaints; a tap on the open tab always asks.
+     */
+    internal fun refreshTab(index: Int, force: Boolean = false) {
+        if (index == Tabs.SETTINGS || refreshing) return
+        val now = System.currentTimeMillis()
+        if (!force && now - refreshedAt[index] < REFRESH_GAP_MS) return
+        refreshedAt[index] = now
+        refreshing = true
+        val pull = findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.refresh)
+        pull.isRefreshing = true
+        val done = {
+            refreshing = false
+            pull.isRefreshing = false
+        }
+        when {
+            webTabs.isWeb(index) -> webTabs.reload(index, done)
+            index == Tabs.FEED -> {
+                val app = applicationContext
+                pullRefresh {
+                    Feed.markSeen(this)
+                    Thread {
+                        runCatching { Feed.syncReactions(app) }
+                        runOnUiThread {
+                            if (!isFinishing && !isDestroyed) paintFeed()
+                            done()
+                        }
+                    }.start()
+                }
+            }
+            else -> pullRefresh(done)
+        }
+    }
+
     /** 1.47: the Profile and Builds pages (made in onCreate, before the first tab is shown). */
     internal lateinit var webTabs: WebTabs
 
@@ -466,8 +533,13 @@ class HomeActivity : AppCompatActivity() {
     internal fun selectTab(index: Int, track: Boolean = true) {
         val next = index.coerceIn(0, Tabs.PAGES.size - 1)
         if (track && next != tab) Stats.event(this, "app_tab", mapOf("tab" to Tabs.NAMES[next]))
+        if (next == Tabs.SETTINGS && tab != Tabs.SETTINGS) tabBeforeSettings = tab
         tab = next
         paintTabs(next)
+        if (next == Tabs.FEED) {
+            paintFeed()
+            Feed.markSeen(this)
+        }
         webTabs.shown(next)
         if (next == Tabs.SQUAD) paintSquad()
         // 1.45: leaving Settings closes the open group, so it starts at its menu again.
@@ -936,27 +1008,23 @@ class HomeActivity : AppCompatActivity() {
     }
 
     /** The squad feed's newest three posts (1.42); the rest are a tap away. */
+    /**
+     * The Feed tab (1.47; the foot of Squad before): every post on the phone,
+     * newest first. Without friends, what it is and the way to Squad. The bar
+     * counts new posts while the tab is closed.
+     */
     private fun paintFeed() {
-        val caption = findViewById<TextView>(R.id.feed_caption)
-        val box = findViewById<LinearLayout>(R.id.feed_box)
-        // 1.43: the feed lives on the Squad tab and shows once a friend is in.
-        if (Account.tag(this).isEmpty() || Friends.tags(this).isEmpty()) {
-            caption.visibility = View.GONE
-            box.visibility = View.GONE
-            return
-        }
-        caption.visibility = View.VISIBLE
-        box.visibility = View.VISIBLE
-        val fresh = Feed.unseen(this)
-        caption.text = getString(R.string.feed_caption) +
-            if (fresh > 0) "  \u00B7  " + getString(R.string.feed_new, fresh).uppercase() else ""
-        caption.setTextColor(getColor(if (fresh > 0) R.color.brand else R.color.muted))
-        val rows = findViewById<LinearLayout>(R.id.feed_rows)
-        rows.removeAllViews()
-        val posts = Feed.posts(this)
-        for (post in posts.take(3)) rows.addView(FeedView.inflate(this, rows, post))
-        findViewById<View>(R.id.feed_empty).visibility = if (posts.isEmpty()) View.VISIBLE else View.GONE
-        findViewById<View>(R.id.feed_all).visibility = if (posts.size > 3) View.VISIBLE else View.GONE
+        val list = findViewById<LinearLayout>(R.id.feed_page_list)
+        val noFriends = Account.tag(this).isEmpty() || Friends.tags(this).isEmpty()
+        val posts = if (noFriends) emptyList() else Feed.posts(this)
+        list.removeAllViews()
+        for (post in posts) list.addView(FeedView.inflate(this, list, post))
+        findViewById<View>(R.id.feed_page_none).visibility = if (noFriends || posts.isEmpty()) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.feed_page_none_text).setText(if (noFriends) R.string.feed_no_friends else R.string.feed_empty)
+        findViewById<View>(R.id.feed_page_cta).visibility = if (noFriends) View.VISIBLE else View.GONE
+        val fresh = if (tab == Tabs.FEED) 0 else Feed.unseen(this)
+        findViewById<TextView>(R.id.nav_feed_label).text =
+            if (fresh > 0) "${getString(R.string.tab_feed)} · $fresh" else getString(R.string.tab_feed)
     }
 
     private fun paintFriends() {

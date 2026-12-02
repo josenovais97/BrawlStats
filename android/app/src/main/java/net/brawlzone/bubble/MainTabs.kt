@@ -45,11 +45,29 @@ internal object Tabs {
     const val BUILDS = 3
     const val SQUAD = 4
     const val SETTINGS = 5
-    val PAGES = intArrayOf(R.id.scroll, R.id.scroll_season, R.id.page_profile, R.id.page_builds, R.id.scroll_squad, R.id.scroll_settings)
-    val NAV = intArrayOf(R.id.nav_home, R.id.nav_season, R.id.nav_profile, R.id.nav_builds, R.id.nav_squad, R.id.nav_settings)
-    val ICONS = intArrayOf(R.id.nav_home_icon, R.id.nav_season_icon, R.id.nav_profile_icon, R.id.nav_builds_icon, R.id.nav_squad_icon, R.id.nav_settings_icon)
-    val LABELS = intArrayOf(R.id.nav_home_label, R.id.nav_season_label, R.id.nav_profile_label, R.id.nav_builds_label, R.id.nav_squad_label, R.id.nav_settings_label)
-    val NAMES = arrayOf("home", "season", "profile", "builds", "squad", "settings")
+    // 1.47 (owner, 2026-12-02): the squad feed as a tab of its own, not the foot of Squad.
+    const val FEED = 6
+    val PAGES = intArrayOf(
+        R.id.scroll, R.id.scroll_season, R.id.page_profile, R.id.page_builds, R.id.scroll_squad, R.id.scroll_settings, R.id.scroll_feed,
+    )
+    val NAMES = arrayOf("home", "season", "profile", "builds", "squad", "settings", "feed")
+
+    /** A bottom bar button: the page it opens, the button, its icon and its label. */
+    class Bar(val page: Int, val button: Int, val icon: Int, val label: Int)
+
+    /**
+     * The bottom bar, left to right (1.47): Home, Season, Builds, Feed, Squad,
+     * Profile. Settings left the bar for the gear on Home; its page is still
+     * a tab, with no button lit while it is open.
+     */
+    val BAR = listOf(
+        Bar(HOME, R.id.nav_home, R.id.nav_home_icon, R.id.nav_home_label),
+        Bar(SEASON, R.id.nav_season, R.id.nav_season_icon, R.id.nav_season_label),
+        Bar(BUILDS, R.id.nav_builds, R.id.nav_builds_icon, R.id.nav_builds_label),
+        Bar(FEED, R.id.nav_feed, R.id.nav_feed_icon, R.id.nav_feed_label),
+        Bar(SQUAD, R.id.nav_squad, R.id.nav_squad_icon, R.id.nav_squad_label),
+        Bar(PROFILE, R.id.nav_profile, R.id.nav_profile_icon, R.id.nav_profile_label),
+    )
 
     const val PREFS = "brawlzone-home"
 
@@ -78,11 +96,13 @@ internal object Tabs {
 internal fun MainActivity.paintTabs(selected: Int) {
     for (i in Tabs.PAGES.indices) {
         findViewById<View>(Tabs.PAGES[i]).visibility = if (i == selected) View.VISIBLE else View.GONE
-        val on = i == selected
+    }
+    for (b in Tabs.BAR) {
+        val on = b.page == selected
         val color = getColor(if (on) R.color.brand else R.color.muted)
-        findViewById<ImageView>(Tabs.ICONS[i]).imageTintList = ColorStateList.valueOf(color)
-        findViewById<TextView>(Tabs.LABELS[i]).setTextColor(color)
-        findViewById<View>(Tabs.NAV[i]).isSelected = on
+        findViewById<ImageView>(b.icon).imageTintList = ColorStateList.valueOf(color)
+        findViewById<TextView>(b.label).setTextColor(color)
+        findViewById<View>(b.button).isSelected = on
     }
 }
 
@@ -97,12 +117,14 @@ internal fun MainActivity.paintHome() {
         else -> getString(R.string.tagline_short)
     }
     findViewById<View>(R.id.first_run).visibility = if (Welcome.wasBubbleUsed(this)) View.GONE else View.VISIBLE
+    paintStart()
     paintToday(tag)
     paintHomeFight()
     paintPassCard()
     paintLastGame(me, tag)
     paintHomeRank(me, tag)
     paintHomeViews(me, tag)
+    paintWeekRecap(me, tag)
     paintPin()
     paintAdsOffer()
 }
@@ -378,6 +400,9 @@ private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
             if (open) addView(Ui.text(this@paintHomeViews, getString(R.string.views_last, fmt.format(views.previous)), 12.5f, Ui.MUTED, lines = 1))
         },
     )
+    // 2026-12-02: the kudos visitors gave the gold profile this week.
+    val kudos = me?.kudos
+    if (open && kudos != null) card.addView(Ui.text(this, getString(R.string.home_kudos, fmt.format(kudos.week)), 13f, Ui.MUTED))
     if (!open) {
         card.addView(Ui.text(this, getString(R.string.views_locked), 12.5f, Ui.MUTED))
         card.isClickable = true

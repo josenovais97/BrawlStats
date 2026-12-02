@@ -282,6 +282,7 @@ class PassActivity : AppCompatActivity() {
                         on -> getString(R.string.ring_equipped)
                         have -> getString(R.string.ring_equip)
                         ring!!.supporter -> getString(R.string.ring_supporters_only)
+                        ring.starter -> getString(R.string.ring_from_start)
                         ring.legendary -> getString(R.string.ring_legendary)
                         else -> getString(R.string.pass_tier, Rings.COMMON_TIER[ring?.id ?: ""] ?: 0)
                     }

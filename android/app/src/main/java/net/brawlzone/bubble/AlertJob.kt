@@ -119,6 +119,8 @@ class AlertJob : JobService() {
                 // 1.42: personal records, and the recap once a session has ended.
                 Records.update(context, me, fresh, post)
                 SessionRecap.check(context, me, post)
+                // 1.47: Monday's recap of last week.
+                WeekRecap.check(context, me.tag, post)
             }
             Friends.refresh(context, me, season, post)
             // 1.42: invites both ways, Monday's duel verdict, this season vs last.

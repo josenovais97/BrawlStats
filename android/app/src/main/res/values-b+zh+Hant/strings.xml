@@ -665,4 +665,27 @@
     <string name="cover_auto">我獎盃最高的英雄</string>
     <string name="link_title">你的個人頁面連結</string>
     <string name="link_share">分享我的個人頁面</string>
+    <string name="tab_feed">動態</string>
+    <string name="feed_no_friends">在小隊裡加入好友，就能在這裡看到小隊的對戰、升段和紀錄。</string>
+    <string name="start_title">前 3 天</string>
+    <string name="start_reward">完成全部三項，解鎖新秀光環。</string>
+    <string name="start_bubble">在對戰中使用懸浮球</string>
+    <string name="start_goal">選一個每日勝場目標</string>
+    <string name="start_share">分享你的段位卡</string>
+    <string name="start_claim">領取新秀光環</string>
+    <string name="start_claimed">新秀光環已解鎖，已經戴在你的懸浮球上。</string>
+    <string name="start_hide">隱藏</string>
+    <string name="ring_rookie">新秀</string>
+    <string name="ring_from_start">前幾天</string>
+    <string name="week_title">上週</string>
+    <string name="week_notif_title">你的排位賽一週</string>
+    <string name="week_summary">對戰：%1$d · 勝場：%2$d · %3$s</string>
+    <string name="week_best">最佳英雄：%s</string>
+    <string name="week_social">👀 個人頁面瀏覽：%1$s · 🔥 讚：%2$s</string>
+    <string name="week_social_locked">🔒 個人頁面瀏覽和讚僅限支持者</string>
+    <string name="home_kudos">🔥 本週讚數：%s</string>
+    <string name="theme_title">個人頁面主題</string>
+    <string name="theme_ruby">紅寶石</string>
+    <string name="theme_galaxy">星河</string>
+    <string name="theme_done">已儲存。你的個人頁面和分享卡一分鐘內更新。</string>
 </resources>

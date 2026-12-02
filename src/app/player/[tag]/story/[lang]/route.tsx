@@ -17,8 +17,9 @@ import {
   loadIcon,
   slideFonts,
 } from '@/lib/slide-chrome';
-import { isSupporter } from '@/lib/bubble-supporter';
-import { GOLD_FRAME_BG, GoldPanel, SupporterRibbon, cornerStars, innerBox } from '@/lib/supporter-art';
+import { supporterProfile } from '@/lib/bubble-supporter';
+import { GoldPanel, SupporterRibbon, cornerStars, frameBackground, innerBox } from '@/lib/supporter-art';
+import { alpha, themeColors } from '@/lib/supporter-theme';
 import { displayTag, normalizeTag } from '@/lib/tags';
 import { translate } from '@/lib/t';
 import { NUMBER_LOCALE } from '@/lib/i18n';
@@ -85,7 +86,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
   };
 
   const top = [...player.brawlers].sort((a, b) => b.trophies - a.trophies).slice(0, 3);
-  const gold = await isSupporter(normalizeTag(player.tag)).catch(() => false);
+  const supporter = await supporterProfile(normalizeTag(player.tag)).catch(() => null);
+  // In the supporter's profile theme (gold unless picked, lib/supporter-theme).
+  const gold = supporter != null;
+  const colors = themeColors(supporter?.theme);
   const W = SLIDE_SIZE.width;
   const H = SLIDE_SIZE.height;
   const [icon, ...portraits] = await Promise.all([
@@ -109,12 +113,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
           display: 'flex',
           flexDirection: 'column',
           padding: '110px 84px 330px 84px',
-          background: gold ? GOLD_FRAME_BG : BG,
+          background: gold ? frameBackground(colors) : BG,
           color: FG,
           fontFamily: BODY,
         }}
       >
-        {gold ? <GoldPanel width={W} height={H} background={BG} /> : null}
+        {gold ? <GoldPanel width={W} height={H} background={BG} colors={colors} /> : null}
         {/* A wash in the player's own name colour, as on the profile page. */}
         <div
           style={{
@@ -124,7 +128,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
             opacity: 0.35,
           }}
         />
-        {gold ? cornerStars(W, H) : <div style={{ position: 'absolute', top: 0, left: 0, width: W, height: 10, background: BRAND }} />}
+        {gold ? cornerStars(W, H, colors) : <div style={{ position: 'absolute', top: 0, left: 0, width: W, height: 10, background: BRAND }} />}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 32, flexShrink: 0 }}>
           {icon ? (
@@ -137,8 +141,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
               style={{
                 borderRadius: 32,
                 background: '#1b2136',
-                border: gold ? `7px solid ${BRAND}` : 'none',
-                boxShadow: gold ? '0 0 40px rgba(255,197,61,0.75)' : 'none',
+                border: gold ? `7px solid ${colors.a}` : 'none',
+                boxShadow: gold ? `0 0 40px ${alpha(colors.a, 0.75)}` : 'none',
               }}
             />
           ) : null}
@@ -151,7 +155,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
             </div>
             {gold ? (
               <div style={{ display: 'flex', marginTop: 16 }}>
-                <SupporterRibbon label={t('Bubble Supporter').toLocaleUpperCase(locale)} fontFamily={DISPLAY} size={32} />
+                <SupporterRibbon label={t('Bubble Supporter').toLocaleUpperCase(locale)} fontFamily={DISPLAY} size={32} colors={colors} />
               </div>
             ) : null}
           </div>

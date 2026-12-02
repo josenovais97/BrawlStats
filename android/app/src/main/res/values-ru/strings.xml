@@ -665,4 +665,27 @@
     <string name="cover_auto">Мой лучший боец</string>
     <string name="link_title">Ссылка на твой профиль</string>
     <string name="link_share">Поделиться профилем</string>
+    <string name="tab_feed">Лента</string>
+    <string name="feed_no_friends">Добавь друга в Отряде, чтобы видеть здесь игры, повышения ранга и рекорды отряда.</string>
+    <string name="start_title">Твои первые 3 дня</string>
+    <string name="start_reward">Выполни все три и открой кольцо Новичка.</string>
+    <string name="start_bubble">Используй пузырь в матче</string>
+    <string name="start_goal">Выбери дневную цель по победам</string>
+    <string name="start_share">Поделись карточкой ранга</string>
+    <string name="start_claim">Забрать кольцо Новичка</string>
+    <string name="start_claimed">Кольцо Новичка открыто. Оно уже на твоём пузыре.</string>
+    <string name="start_hide">Скрыть</string>
+    <string name="ring_rookie">Новичок</string>
+    <string name="ring_from_start">Первые дни</string>
+    <string name="week_title">Прошлая неделя</string>
+    <string name="week_notif_title">Твоя неделя в ранговых боях</string>
+    <string name="week_summary">Игры: %1$d · Победы: %2$d · %3$s</string>
+    <string name="week_best">Лучший боец: %s</string>
+    <string name="week_social">👀 Просмотры профиля: %1$s · 🔥 Реакции: %2$s</string>
+    <string name="week_social_locked">🔒 Просмотры профиля и реакции — для спонсоров</string>
+    <string name="home_kudos">🔥 Реакции за неделю: %s</string>
+    <string name="theme_title">Тема профиля</string>
+    <string name="theme_ruby">Рубин</string>
+    <string name="theme_galaxy">Галактика</string>
+    <string name="theme_done">Сохранено. Профиль и карточки изменятся в течение минуты.</string>
 </resources>

@@ -665,4 +665,27 @@
     <string name="cover_auto">트로피 1위 브롤러</string>
     <string name="link_title">내 프로필 링크</string>
     <string name="link_share">내 프로필 공유</string>
+    <string name="tab_feed">피드</string>
+    <string name="feed_no_friends">팀에서 친구를 추가하면 팀의 게임, 랭크 업, 기록이 여기에 보여요.</string>
+    <string name="start_title">첫 3일</string>
+    <string name="start_reward">세 가지를 모두 하면 루키 링이 열려요.</string>
+    <string name="start_bubble">게임 중에 버블 사용하기</string>
+    <string name="start_goal">하루 승리 목표 정하기</string>
+    <string name="start_share">랭크 카드 공유하기</string>
+    <string name="start_claim">루키 링 받기</string>
+    <string name="start_claimed">루키 링 획득! 버블에 장착했어요.</string>
+    <string name="start_hide">숨기기</string>
+    <string name="ring_rookie">루키</string>
+    <string name="ring_from_start">첫날들</string>
+    <string name="week_title">지난주</string>
+    <string name="week_notif_title">경쟁전 한 주</string>
+    <string name="week_summary">게임: %1$d · 승리: %2$d · %3$s</string>
+    <string name="week_best">최고의 브롤러: %s</string>
+    <string name="week_social">👀 프로필 조회: %1$s · 🔥 응원: %2$s</string>
+    <string name="week_social_locked">🔒 프로필 조회와 응원은 서포터 전용</string>
+    <string name="home_kudos">🔥 이번 주 응원: %s</string>
+    <string name="theme_title">프로필 테마</string>
+    <string name="theme_ruby">루비</string>
+    <string name="theme_galaxy">갤럭시</string>
+    <string name="theme_done">저장했어요. 프로필과 공유 카드가 1분 안에 바뀌어요.</string>
 </resources>

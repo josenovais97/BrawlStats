@@ -665,4 +665,27 @@
     <string name="cover_auto">أفضل مقاتل لدي</string>
     <string name="link_title">رابط ملفك الشخصي</string>
     <string name="link_share">مشاركة ملفي الشخصي</string>
+    <string name="tab_feed">الأخبار</string>
+    <string name="feed_no_friends">أضف صديقًا في الفريق لترى هنا مباريات فريقك وترقيات الرتب والأرقام القياسية.</string>
+    <string name="start_title">أيامك الثلاثة الأولى</string>
+    <string name="start_reward">أنجز الثلاثة لتفتح حلقة المبتدئ.</string>
+    <string name="start_bubble">استخدم الفقاعة في مباراة</string>
+    <string name="start_goal">اختر هدف انتصارات يومي</string>
+    <string name="start_share">شارك بطاقة رتبتك</string>
+    <string name="start_claim">احصل على حلقة المبتدئ</string>
+    <string name="start_claimed">فُتحت حلقة المبتدئ. إنها على فقاعتك الآن.</string>
+    <string name="start_hide">إخفاء</string>
+    <string name="ring_rookie">المبتدئ</string>
+    <string name="ring_from_start">الأيام الأولى</string>
+    <string name="week_title">الأسبوع الماضي</string>
+    <string name="week_notif_title">أسبوعك في المصنف</string>
+    <string name="week_summary">المباريات: %1$d · الانتصارات: %2$d · %3$s</string>
+    <string name="week_best">أفضل مقاتل: %s</string>
+    <string name="week_social">👀 مشاهدات الملف: %1$s · 🔥 التشجيعات: %2$s</string>
+    <string name="week_social_locked">🔒 مشاهدات الملف والتشجيعات للداعمين</string>
+    <string name="home_kudos">🔥 التشجيعات هذا الأسبوع: %s</string>
+    <string name="theme_title">سمة الملف الشخصي</string>
+    <string name="theme_ruby">ياقوتي</string>
+    <string name="theme_galaxy">مجرّي</string>
+    <string name="theme_done">تم الحفظ. يتغير ملفك وبطاقات المشاركة خلال دقيقة.</string>
 </resources>

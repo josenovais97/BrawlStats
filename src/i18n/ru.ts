@@ -5664,8 +5664,8 @@ export const RU: Record<string, string> = {
     "Спонсор Bubble",
   "since {date}":
     "с {date}",
-  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status and cover brawler you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
-    "С версии 1.47 приложение отправляет на brawlzone.net твой тег игрока, выбранные статус и бойца для обложки (если выбраны) и код, который обозначает покупку, чтобы приложения твоих друзей, твой профиль на brawlzone.net, карточки для публикации и стена спонсоров в приложении могли показывать твой значок спонсора. Мы храним только хеш этого кода. Выключи «Показывать мой значок спонсора» в настройках приложения, и всё это удалится.",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status, cover brawler and theme you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
+    "С версии 1.47 приложение отправляет на brawlzone.net твой тег игрока, выбранные статус, бойца для обложки и тему (если выбраны) и код, который обозначает покупку, чтобы приложения твоих друзей, твой профиль на brawlzone.net, карточки для публикации и стена спонсоров в приложении могли показывать твой значок спонсора. Мы храним только хеш этого кода. Выключи «Показывать мой значок спонсора» в настройках приложения, и всё это удалится.",
   "We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.":
     "Ещё мы считаем, сколько раз в день открывают каждый профиль, чтобы владелец видел просмотры профиля в приложении Bubble. Хранится только число, а не то, кто открывал.",
   "Looking for a duo":
@@ -5684,4 +5684,10 @@ export const RU: Record<string, string> = {
     "Мейн: {brawler}",
   "Favourite":
     "Любимый",
+  "Give kudos":
+    "Поддержать",
+  "Thanks!":
+    "Спасибо!",
+  "Kudos given on a Supporter's profile are counted the same way: only the numbers, never who gave them.":
+    "Реакции на профиле спонсора считаются так же: только числа, а не кто их поставил.",
 };

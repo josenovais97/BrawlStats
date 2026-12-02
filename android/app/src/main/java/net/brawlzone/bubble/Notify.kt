@@ -135,6 +135,10 @@ object Notify {
     fun postRecap(context: Context, title: String, text: String) =
         post(context, CH_PROGRESS, 7600, title, text, Tabs.ACTION_OPEN_HOME)
 
+    /** Monday's recap of last week (1.47, WeekRecap). */
+    fun postWeekly(context: Context, title: String, text: String) =
+        post(context, CH_PROGRESS, 7601, title, text, Tabs.ACTION_OPEN_HOME)
+
     /** A finished season's Wrapped (1.40, Season). Tapping makes the card and opens the share sheet. */
     /**
      * The season just ended: its Wrapped, with the player's own numbers in the

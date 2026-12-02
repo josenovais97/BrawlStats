@@ -665,4 +665,27 @@
     <string name="cover_auto">En iyi brawlerım</string>
     <string name="link_title">Profil bağlantın</string>
     <string name="link_share">Profilimi paylaş</string>
+    <string name="tab_feed">Akış</string>
+    <string name="feed_no_friends">Ekipte bir arkadaş ekle, ekibinin maçlarını, rütbe atlamalarını ve rekorlarını burada gör.</string>
+    <string name="start_title">İlk 3 günün</string>
+    <string name="start_reward">Üçünü de yap, Çaylak halkasını aç.</string>
+    <string name="start_bubble">Bir maçta baloncuğu kullan</string>
+    <string name="start_goal">Günlük galibiyet hedefi seç</string>
+    <string name="start_share">Rütbe kartını paylaş</string>
+    <string name="start_claim">Çaylak halkasını al</string>
+    <string name="start_claimed">Çaylak halkası açıldı. Artık baloncuğunda.</string>
+    <string name="start_hide">Gizle</string>
+    <string name="ring_rookie">Çaylak</string>
+    <string name="ring_from_start">İlk günler</string>
+    <string name="week_title">Geçen hafta</string>
+    <string name="week_notif_title">Aşamalı\'daki haftan</string>
+    <string name="week_summary">Maç: %1$d · Galibiyet: %2$d · %3$s</string>
+    <string name="week_best">En iyi savaşçı: %s</string>
+    <string name="week_social">👀 Profil görüntülenmesi: %1$s · 🔥 Tebrik: %2$s</string>
+    <string name="week_social_locked">🔒 Profil görüntülenmeleri ve tebrikler Destekçiler için</string>
+    <string name="home_kudos">🔥 Bu haftaki tebrikler: %s</string>
+    <string name="theme_title">Profil teması</string>
+    <string name="theme_ruby">Yakut</string>
+    <string name="theme_galaxy">Galaksi</string>
+    <string name="theme_done">Kaydedildi. Profilin ve paylaşım kartların bir dakika içinde değişir.</string>
 </resources>

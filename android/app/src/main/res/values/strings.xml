@@ -672,4 +672,27 @@
     <string name="cover_auto">My top brawler</string>
     <string name="link_title">Your profile link</string>
     <string name="link_share">Share my profile</string>
+    <string name="tab_feed">Feed</string>
+    <string name="feed_no_friends">Add a friend in Squad to see your squad\'s games, rank-ups and records here.</string>
+    <string name="start_title">Your first 3 days</string>
+    <string name="start_reward">Do all three to unlock the Rookie ring.</string>
+    <string name="start_bubble">Use the bubble in a match</string>
+    <string name="start_goal">Pick a daily win goal</string>
+    <string name="start_share">Share your rank card</string>
+    <string name="start_claim">Claim the Rookie ring</string>
+    <string name="start_claimed">Rookie ring unlocked. It\'s on your bubble now.</string>
+    <string name="start_hide">Hide</string>
+    <string name="ring_rookie">Rookie</string>
+    <string name="ring_from_start">First days</string>
+    <string name="week_title">Last week</string>
+    <string name="week_notif_title">Your week in Ranked</string>
+    <string name="week_summary">Games: %1$d · Wins: %2$d · %3$s</string>
+    <string name="week_best">Best brawler: %s</string>
+    <string name="week_social">👀 Profile views: %1$s · 🔥 Kudos: %2$s</string>
+    <string name="week_social_locked">🔒 Profile views and kudos are for Supporters</string>
+    <string name="home_kudos">🔥 Kudos this week: %s</string>
+    <string name="theme_title">Profile theme</string>
+    <string name="theme_ruby">Ruby</string>
+    <string name="theme_galaxy">Galaxy</string>
+    <string name="theme_done">Saved. Your profile and share cards change within a minute.</string>
 </resources>

@@ -665,4 +665,27 @@
     <string name="cover_auto">我奖杯最高的英雄</string>
     <string name="link_title">你的主页链接</string>
     <string name="link_share">分享我的主页</string>
+    <string name="tab_feed">动态</string>
+    <string name="feed_no_friends">在小队里添加好友，就能在这里看到小队的对局、升段和纪录。</string>
+    <string name="start_title">前 3 天</string>
+    <string name="start_reward">完成全部三项，解锁新秀光环。</string>
+    <string name="start_bubble">在对局中使用悬浮球</string>
+    <string name="start_goal">选一个每日胜场目标</string>
+    <string name="start_share">分享你的段位卡</string>
+    <string name="start_claim">领取新秀光环</string>
+    <string name="start_claimed">新秀光环已解锁，已经戴在你的悬浮球上。</string>
+    <string name="start_hide">隐藏</string>
+    <string name="ring_rookie">新秀</string>
+    <string name="ring_from_start">前几天</string>
+    <string name="week_title">上周</string>
+    <string name="week_notif_title">你的排位赛一周</string>
+    <string name="week_summary">对局：%1$d · 胜场：%2$d · %3$s</string>
+    <string name="week_best">最佳英雄：%s</string>
+    <string name="week_social">👀 主页浏览：%1$s · 🔥 点赞：%2$s</string>
+    <string name="week_social_locked">🔒 主页浏览和点赞仅限支持者</string>
+    <string name="home_kudos">🔥 本周点赞：%s</string>
+    <string name="theme_title">主页主题</string>
+    <string name="theme_ruby">红宝石</string>
+    <string name="theme_galaxy">星河</string>
+    <string name="theme_done">已保存。你的主页和分享卡一分钟内更新。</string>
 </resources>

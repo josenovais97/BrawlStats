@@ -665,4 +665,27 @@
     <string name="cover_auto">Brawler terbaik saya</string>
     <string name="link_title">Pautan profil anda</string>
     <string name="link_share">Kongsi profil saya</string>
+    <string name="tab_feed">Suapan</string>
+    <string name="feed_no_friends">Tambah rakan dalam Skuad untuk lihat perlawanan, kenaikan peringkat dan rekod skuad anda di sini.</string>
+    <string name="start_title">3 hari pertama anda</string>
+    <string name="start_reward">Siapkan ketiga-tiganya untuk buka cincin Pemula.</string>
+    <string name="start_bubble">Guna gelembung dalam perlawanan</string>
+    <string name="start_goal">Pilih sasaran kemenangan harian</string>
+    <string name="start_share">Kongsi kad peringkat anda</string>
+    <string name="start_claim">Tuntut cincin Pemula</string>
+    <string name="start_claimed">Cincin Pemula dibuka. Ia kini pada gelembung anda.</string>
+    <string name="start_hide">Sembunyi</string>
+    <string name="ring_rookie">Pemula</string>
+    <string name="ring_from_start">Hari pertama</string>
+    <string name="week_title">Minggu lepas</string>
+    <string name="week_notif_title">Minggu anda dalam Berperingkat</string>
+    <string name="week_summary">Perlawanan: %1$d · Menang: %2$d · %3$s</string>
+    <string name="week_best">Brawler terbaik: %s</string>
+    <string name="week_social">👀 Tontonan profil: %1$s · 🔥 Pujian: %2$s</string>
+    <string name="week_social_locked">🔒 Tontonan profil dan pujian untuk Penyokong</string>
+    <string name="home_kudos">🔥 Pujian minggu ini: %s</string>
+    <string name="theme_title">Tema profil</string>
+    <string name="theme_ruby">Delima</string>
+    <string name="theme_galaxy">Galaksi</string>
+    <string name="theme_done">Disimpan. Profil dan kad kongsi anda bertukar dalam masa seminit.</string>
 </resources>

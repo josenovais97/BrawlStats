@@ -665,4 +665,27 @@
     <string name="cover_auto">Mijn beste brawler</string>
     <string name="link_title">Je profiellink</string>
     <string name="link_share">Mijn profiel delen</string>
+    <string name="tab_feed">Feed</string>
+    <string name="feed_no_friends">Voeg een vriend toe in Squad om hier de potjes, rangstijgingen en records van je squad te zien.</string>
+    <string name="start_title">Je eerste 3 dagen</string>
+    <string name="start_reward">Doe alle drie en speel de Rookie-ring vrij.</string>
+    <string name="start_bubble">Gebruik de bubbel in een potje</string>
+    <string name="start_goal">Kies een dagelijks winstdoel</string>
+    <string name="start_share">Deel je rangkaart</string>
+    <string name="start_claim">Rookie-ring ophalen</string>
+    <string name="start_claimed">Rookie-ring vrijgespeeld. Hij zit nu om je bubbel.</string>
+    <string name="start_hide">Verbergen</string>
+    <string name="ring_rookie">Rookie</string>
+    <string name="ring_from_start">Eerste dagen</string>
+    <string name="week_title">Vorige week</string>
+    <string name="week_notif_title">Jouw week in de ladder</string>
+    <string name="week_summary">Potjes: %1$d · Zeges: %2$d · %3$s</string>
+    <string name="week_best">Beste brawler: %s</string>
+    <string name="week_social">👀 Profielweergaven: %1$s · 🔥 Kudos: %2$s</string>
+    <string name="week_social_locked">🔒 Profielweergaven en kudos zijn voor Supporters</string>
+    <string name="home_kudos">🔥 Kudos deze week: %s</string>
+    <string name="theme_title">Profielthema</string>
+    <string name="theme_ruby">Robijn</string>
+    <string name="theme_galaxy">Melkweg</string>
+    <string name="theme_done">Opgeslagen. Je profiel en deelkaarten veranderen binnen een minuut.</string>
 </resources>

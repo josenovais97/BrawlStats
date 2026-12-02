@@ -5664,8 +5664,8 @@ export const FR: Record<string, string> = {
     "Soutien de Bubble",
   "since {date}":
     "depuis {date}",
-  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status and cover brawler you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
-    "Depuis la version 1.47, pour que les apps de tes amis, ton profil brawlzone.net, tes cartes de partage et le mur des Soutiens de l'app affichent ton badge Soutien, l'app envoie à brawlzone.net ton tag de joueur, le statut et le brawler de bannière que tu choisis (si tu les choisis) et un code qui identifie l'achat. Nous ne gardons qu'un hash de ce code. Désactive « Afficher mon badge Soutien » dans les réglages de l'app et tout est supprimé.",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status, cover brawler and theme you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
+    "Depuis la version 1.47, pour que les apps de tes amis, ton profil brawlzone.net, tes cartes de partage et le mur des Soutiens de l'app affichent ton badge Soutien, l'app envoie à brawlzone.net ton tag de joueur, le statut, le brawler de bannière et le thème que tu choisis (si tu les choisis) et un code qui identifie l'achat. Nous ne gardons qu'un hash de ce code. Désactive « Afficher mon badge Soutien » dans les réglages de l'app et tout est supprimé.",
   "We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.":
     "Nous comptons aussi combien de fois chaque profil est ouvert par jour, pour que son propriétaire voie les vues de son profil dans l'app Bubble. Seul le nombre est gardé, jamais qui l'a ouvert.",
   "Looking for a duo":
@@ -5684,4 +5684,10 @@ export const FR: Record<string, string> = {
     "Main : {brawler}",
   "Favourite":
     "Favori",
+  "Give kudos":
+    "Donner des kudos",
+  "Thanks!":
+    "Merci !",
+  "Kudos given on a Supporter's profile are counted the same way: only the numbers, never who gave them.":
+    "Les kudos donnés sur le profil d'un Soutien sont comptés de la même façon : seulement les nombres, jamais qui les a donnés.",
 };

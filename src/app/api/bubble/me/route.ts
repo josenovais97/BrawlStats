@@ -13,6 +13,7 @@ import { normalizeTag } from '@/lib/tags';
 import type { BABrawler, BAGameMode } from '@/types/brawlapi';
 import { lastBubble, rememberBubble } from '@/lib/bubble-last';
 import { shortLink, supporterProfile } from '@/lib/bubble-supporter';
+import { kudosSummary } from '@/lib/profile-kudos';
 import { profileViews } from '@/lib/profile-views';
 import { toApiError } from '@/lib/errors';
 
@@ -38,7 +39,7 @@ export async function GET(request: NextRequest) {
   if (!tag) return Response.json({ error: 'no tag' }, { status: 400 });
 
   let failure: unknown = null;
-  const [player, log, rates, name, modeMeta, art, supporter, views] = await Promise.all([
+  const [player, log, rates, name, modeMeta, art, supporter, views, kudos] = await Promise.all([
     getPlayer(tag).catch((err) => {
       failure = err;
       return null;
@@ -54,6 +55,8 @@ export async function GET(request: NextRequest) {
     supporterProfile(tag).catch(() => null),
     // 1.47: "Profile views this week" on Home (lib/profile-views).
     profileViews(tag).catch(() => null),
+    // 2026-12-02: kudos visitors gave the gold profile (lib/profile-kudos).
+    kudosSummary(tag).catch(() => null),
   ]);
   if (!player) {
     // During an outage, the last good answer (see lib/bubble-last), so the
@@ -128,6 +131,7 @@ export async function GET(request: NextRequest) {
       // 2026-12-02: the short profile link, for the app's Settings.
       link: supporter?.slug ? shortLink(supporter.slug) : null,
       views,
+      kudos,
   };
   rememberBubble('me', tag, body).catch(() => {
     /* A lost copy only matters during the next outage. */

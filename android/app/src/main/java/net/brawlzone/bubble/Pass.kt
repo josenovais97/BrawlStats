@@ -242,6 +242,14 @@ object Pass {
 
     fun owned(context: Context): Set<String> = prefs(context).getStringSet(KEY_OWNED, null) ?: emptySet()
 
+    /** A ring given outside the pass (1.47: the Rookie ring, Start), shown on the pass screen like a tier's. */
+    fun grant(context: Context, ringId: String) {
+        val owned = HashSet(owned(context))
+        if (!owned.add(ringId)) return
+        val reveal = pendingReveals(context) + ringId
+        prefs(context).edit().putStringSet(KEY_OWNED, owned).putString(KEY_REVEAL, reveal.joinToString(",")).apply()
+    }
+
     /** Rings unlocked since the pass screen last showed them, oldest first. */
     fun pendingReveals(context: Context): List<String> =
         prefs(context).getString(KEY_REVEAL, null)?.split(',')?.filter { it.isNotEmpty() } ?: emptyList()

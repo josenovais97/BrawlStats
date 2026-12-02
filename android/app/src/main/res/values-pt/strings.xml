@@ -665,4 +665,27 @@
     <string name="cover_auto">Meu melhor brawler</string>
     <string name="link_title">O link do seu perfil</string>
     <string name="link_share">Compartilhar meu perfil</string>
+    <string name="tab_feed">Feed</string>
+    <string name="feed_no_friends">Adicione um amigo na Galera para ver aqui as partidas, subidas de rank e recordes da sua galera.</string>
+    <string name="start_title">Seus 3 primeiros dias</string>
+    <string name="start_reward">Complete os três para desbloquear o anel Novato.</string>
+    <string name="start_bubble">Use a bolha numa partida</string>
+    <string name="start_goal">Escolha uma meta diária de vitórias</string>
+    <string name="start_share">Compartilhe seu card de rank</string>
+    <string name="start_claim">Pegar o anel Novato</string>
+    <string name="start_claimed">Anel Novato desbloqueado. Já está na sua bolha.</string>
+    <string name="start_hide">Ocultar</string>
+    <string name="ring_rookie">Novato</string>
+    <string name="ring_from_start">Primeiros dias</string>
+    <string name="week_title">Semana passada</string>
+    <string name="week_notif_title">Sua semana no Ranqueado</string>
+    <string name="week_summary">Partidas: %1$d · Vitórias: %2$d · %3$s</string>
+    <string name="week_best">Melhor brawler: %s</string>
+    <string name="week_social">👀 Visitas ao perfil: %1$s · 🔥 Kudos: %2$s</string>
+    <string name="week_social_locked">🔒 Visitas ao perfil e kudos são para Apoiadores</string>
+    <string name="home_kudos">🔥 Kudos nesta semana: %s</string>
+    <string name="theme_title">Tema do perfil</string>
+    <string name="theme_ruby">Rubi</string>
+    <string name="theme_galaxy">Galáxia</string>
+    <string name="theme_done">Salvo. Seu perfil e seus cards mudam em até um minuto.</string>
 </resources>

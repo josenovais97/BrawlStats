@@ -9,6 +9,7 @@ import { getPrisma } from '@/lib/prisma';
 import { slugBase, slugCandidate } from '@/lib/profile-slug';
 import { SITE_URL } from '@/lib/site';
 import { type SupporterStatus, isSupporterStatus } from '@/lib/supporter-status';
+import { type SupporterTheme, isSupporterTheme } from '@/lib/supporter-theme';
 
 /**
  * Bubble Supporter badges (app 1.47, 2026-11-30).
@@ -41,7 +42,8 @@ function hash(token: string): string {
  * did not put it up. `status` (1.47, 2026-12-02) goes up with the badge: a
  * key of lib/supporter-status, null for none, undefined to leave it as it is.
  * `cover` likewise: the brawler id on the profile cover, null for the
- * trophy main.
+ * trophy main; and `theme`, the profile's colour (lib/supporter-theme), null
+ * for gold.
  */
 export async function setSupporter(
   tag: string,
@@ -49,6 +51,7 @@ export async function setSupporter(
   on: boolean,
   status?: SupporterStatus | null,
   cover?: number | null,
+  theme?: SupporterTheme | null,
 ): Promise<'ok' | 'bad' | 'denied'> {
   const prisma = getPrisma();
   if (!prisma || !isSupporterToken(token)) return 'bad';
@@ -57,11 +60,12 @@ export async function setSupporter(
   if (on) {
     await prisma.bubbleSupporter.upsert({
       where: { tag },
-      create: { tag, tokenHash, status: status ?? null, cover: cover ?? null },
+      create: { tag, tokenHash, status: status ?? null, cover: cover ?? null, theme: theme ?? null },
       update: {
         tokenHash,
         ...(status === undefined ? {} : { status }),
         ...(cover === undefined ? {} : { cover }),
+        ...(theme === undefined ? {} : { theme }),
       },
     });
     return 'ok';
@@ -94,6 +98,8 @@ export interface SupporterProfile {
   cover: number | null;
   /** The short link's name (brawlzone.net/u/<slug>), once made. */
   slug: string | null;
+  /** The profile's colour, gold unless picked. */
+  theme: SupporterTheme;
 }
 
 /**
@@ -105,7 +111,7 @@ export async function supporterProfile(tag: string): Promise<SupporterProfile | 
   if (!prisma || isOptedOut(tag)) return null;
   const row = await prisma.bubbleSupporter.findUnique({
     where: { tag },
-    select: { createdAt: true, status: true, cover: true, slug: true },
+    select: { createdAt: true, status: true, cover: true, slug: true, theme: true },
   });
   if (!row) return null;
   return {
@@ -113,6 +119,7 @@ export async function supporterProfile(tag: string): Promise<SupporterProfile | 
     status: isSupporterStatus(row.status) ? row.status : null,
     cover: row.cover,
     slug: row.slug,
+    theme: isSupporterTheme(row.theme) ? row.theme : 'gold',
   };
 }
 
