@@ -31,6 +31,9 @@ object Supporter {
     /** What the site was last told: "TAG:1:status" (badge up) or "TAG:0". */
     private const val KEY_SYNCED = "synced"
     private const val KEY_STATUS = "status"
+    private const val KEY_COVER = "cover"
+    private const val KEY_COVER_NAME = "cover_name"
+    private const val KEY_LINK = "link"
 
     /**
      * The status line on the player's brawlzone.net profile (2026-12-02):
@@ -58,6 +61,24 @@ object Supporter {
         val app = context.applicationContext
         Thread { runCatching { sync(app) } }.start()
     }
+
+    /**
+     * The brawler on the profile cover (2026-12-02): its id, or 0 for the
+     * trophy main. Goes up with the badge, like the status.
+     */
+    fun cover(context: Context): Int = prefs(context).getInt(KEY_COVER, 0)
+
+    fun coverName(context: Context): String? = prefs(context).getString(KEY_COVER_NAME, null)?.takeIf { cover(context) != 0 }
+
+    fun setCover(context: Context, id: Int, name: String?) {
+        prefs(context).edit().putInt(KEY_COVER, id).putString(KEY_COVER_NAME, name).apply()
+        val app = context.applicationContext
+        Thread { runCatching { sync(app) } }.start()
+    }
+
+    /** The short profile link (brawlzone.net/u/name), once the site has made it. */
+    fun link(context: Context): String? =
+        prefs(context).getString(KEY_LINK, null) ?: Me.last(context)?.link
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -88,24 +109,33 @@ object Supporter {
         val lastOn = last?.split(':')?.getOrNull(1) == "1"
         // A tag that had the badge and is no longer the account: down first.
         if (lastTag != null && lastTag != tag && lastOn) {
-            if (!post(lastTag, token, false)) return
+            if (!post(context, lastTag, token, false)) return
             p.edit().putString(KEY_SYNCED, "$lastTag:0").apply()
         }
         if (tag.isEmpty()) return
         val want = badgeShown(context)
         val status = status(context)
-        val state = if (want) "$tag:1:$status" else "$tag:0"
+        val cover = cover(context)
+        val state = if (want) "$tag:1:$status:$cover" else "$tag:0"
         if (state == p.getString(KEY_SYNCED, null)) return
         // Never put up for this tag: nothing to take down.
         if (!want && p.getString(KEY_SYNCED, null)?.startsWith("$tag:") != true) return
-        if (post(tag, token, want, status)) p.edit().putString(KEY_SYNCED, state).apply()
+        if (post(context, tag, token, want, status, cover)) p.edit().putString(KEY_SYNCED, state).apply()
     }
 
-    private fun post(tag: String, token: String, on: Boolean, status: String = ""): Boolean {
+    private fun post(context: Context, tag: String, token: String, on: Boolean, status: String = "", cover: Int = 0): Boolean {
         val json = JSONObject().put("tag", tag).put("token", token).put("on", on)
-        if (on) json.put("status", if (status.isEmpty()) JSONObject.NULL else status)
+        if (on) {
+            json.put("status", if (status.isEmpty()) JSONObject.NULL else status)
+            json.put("cover", if (cover == 0) JSONObject.NULL else cover)
+        }
         val body = json.toString()
         val answer = runCatching { Http.postJson("${Http.SITE}/api/bubble/supporter", body) }.getOrNull() ?: return false
+        // The short profile link comes back with a badge going up (2026-12-02).
+        if (answer.code in 200..299) {
+            val link = runCatching { JSONObject(answer.body ?: "").optString("link") }.getOrNull()
+            prefs(context).edit().apply { if (on && !link.isNullOrEmpty() && link.startsWith("https://")) putString(KEY_LINK, link) else remove(KEY_LINK) }.apply()
+        }
         // 403: put up by another purchase; nothing this phone can do about it.
         return answer.code in 200..299 || answer.code == 403
     }

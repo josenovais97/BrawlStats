@@ -32,7 +32,7 @@ import { ProfileTabs } from '@/components/player/profile-tabs';
 import { PlayerValueTeaser } from '@/components/player/player-value-teaser';
 import { RecentSearchRecorder } from '@/components/recent-search-recorder';
 import { RosterRecorder } from '@/components/player/roster-recorder';
-import { supporterProfile } from '@/lib/bubble-supporter';
+import { ensureSlug, supporterProfile } from '@/lib/bubble-supporter';
 import { recordProfileView } from '@/lib/profile-views';
 import { PlayerInsights } from '@/components/player/player-insights';
 import { PlayerPlacements } from '@/components/player/player-placements';
@@ -205,6 +205,8 @@ export default async function PlayerPage({ params }: PageProps) {
   const trophyHistory = await getTrophyHistory(normalizedTag);
   // Bubble Supporter: the gold frame, badge, cover and status on the header (2026-12-02).
   const supporter = await supporterProfile(normalizedTag).catch(() => null);
+  // The short link is made from the name the first time the gold profile is seen without one.
+  if (supporter && !supporter.slug) after(() => ensureSlug(normalizedTag, player.name).catch(() => null));
   // The trophy tier list, joined against this roster below and onto every tile
   // in the grid. Empty without a database, which every consumer handles.
   const metaIndex = await getMetaIndex('trophy', 7);

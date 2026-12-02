@@ -6,6 +6,8 @@ import { playerIconUrl } from '@/lib/brawlapi';
 import { getPlayer } from '@/lib/bs-api';
 import { isOptedOut } from '@/lib/opted-out';
 import { getPrisma } from '@/lib/prisma';
+import { slugBase, slugCandidate } from '@/lib/profile-slug';
+import { SITE_URL } from '@/lib/site';
 import { type SupporterStatus, isSupporterStatus } from '@/lib/supporter-status';
 
 /**
@@ -38,12 +40,15 @@ function hash(token: string): string {
  * Puts the badge up (`on`) or takes it down. 'denied': down with a token that
  * did not put it up. `status` (1.47, 2026-12-02) goes up with the badge: a
  * key of lib/supporter-status, null for none, undefined to leave it as it is.
+ * `cover` likewise: the brawler id on the profile cover, null for the
+ * trophy main.
  */
 export async function setSupporter(
   tag: string,
   token: string,
   on: boolean,
   status?: SupporterStatus | null,
+  cover?: number | null,
 ): Promise<'ok' | 'bad' | 'denied'> {
   const prisma = getPrisma();
   if (!prisma || !isSupporterToken(token)) return 'bad';
@@ -52,8 +57,12 @@ export async function setSupporter(
   if (on) {
     await prisma.bubbleSupporter.upsert({
       where: { tag },
-      create: { tag, tokenHash, status: status ?? null },
-      update: status === undefined ? { tokenHash } : { tokenHash, status },
+      create: { tag, tokenHash, status: status ?? null, cover: cover ?? null },
+      update: {
+        tokenHash,
+        ...(status === undefined ? {} : { status }),
+        ...(cover === undefined ? {} : { cover }),
+      },
     });
     return 'ok';
   }
@@ -81,6 +90,10 @@ export interface SupporterProfile {
   /** When the badge went up. A badge switched off and on again starts over. */
   since: Date;
   status: SupporterStatus | null;
+  /** The brawler picked for the cover, or null for the trophy main. */
+  cover: number | null;
+  /** The short link's name (brawlzone.net/u/<slug>), once made. */
+  slug: string | null;
 }
 
 /**
@@ -90,9 +103,62 @@ export interface SupporterProfile {
 export async function supporterProfile(tag: string): Promise<SupporterProfile | null> {
   const prisma = getPrisma();
   if (!prisma || isOptedOut(tag)) return null;
-  const row = await prisma.bubbleSupporter.findUnique({ where: { tag }, select: { createdAt: true, status: true } });
+  const row = await prisma.bubbleSupporter.findUnique({
+    where: { tag },
+    select: { createdAt: true, status: true, cover: true, slug: true },
+  });
   if (!row) return null;
-  return { since: row.createdAt, status: isSupporterStatus(row.status) ? row.status : null };
+  return {
+    since: row.createdAt,
+    status: isSupporterStatus(row.status) ? row.status : null,
+    cover: row.cover,
+    slug: row.slug,
+  };
+}
+
+/** The short profile link, full. */
+export function shortLink(slug: string): string {
+  return `${SITE_URL}/u/${slug}`;
+}
+
+/**
+ * Gives a supporter their short link if they have none yet (2026-12-02), from
+ * the in-game name (lib/profile-slug); the name is looked up when not given.
+ * Kept once made, even if the name changes, so a shared link never breaks.
+ * Null for a tag without a badge, or when the name cannot be had right now.
+ */
+export async function ensureSlug(tag: string, name?: string): Promise<string | null> {
+  const prisma = getPrisma();
+  if (!prisma || isOptedOut(tag)) return null;
+  const row = await prisma.bubbleSupporter.findUnique({ where: { tag }, select: { slug: true } });
+  if (!row) return null;
+  if (row.slug) return row.slug;
+  const known =
+    name ??
+    (await prisma.playerName.findUnique({ where: { tag }, select: { name: true } }))?.name ??
+    (await getPlayer(tag).catch(() => null))?.name;
+  if (!known) return null;
+  const base = slugBase(known, tag);
+  for (let n = 1; n <= 50; n++) {
+    const slug = slugCandidate(base, n);
+    const taken = await prisma.bubbleSupporter.findUnique({ where: { slug }, select: { tag: true } });
+    if (taken) continue;
+    // The unique index settles a race between two badges going up at once.
+    const saved = await prisma.bubbleSupporter
+      .update({ where: { tag }, data: { slug } })
+      .then(() => true)
+      .catch(() => false);
+    if (saved) return slug;
+  }
+  return null;
+}
+
+/** Whose short link this is, or null. */
+export async function tagForSlug(slug: string): Promise<string | null> {
+  const prisma = getPrisma();
+  if (!prisma) return null;
+  const row = await prisma.bubbleSupporter.findUnique({ where: { slug }, select: { tag: true } });
+  return row && !isOptedOut(row.tag) ? row.tag : null;
 }
 
 export interface WallEntry {

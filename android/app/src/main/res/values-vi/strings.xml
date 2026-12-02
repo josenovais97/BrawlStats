@@ -660,4 +660,9 @@
     <string name="views_locked">Xem có bao nhiêu người đã mở hồ sơ brawlzone.net của bạn tuần này.</string>
     <string name="views_last">Tuần trước: %1$s</string>
     <string name="badge_wall">Bạn cũng có mặt trên bức tường Người ủng hộ.</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">Ảnh bìa hồ sơ</string>
+    <string name="cover_auto">Brawler mạnh nhất của tôi</string>
+    <string name="link_title">Liên kết hồ sơ của bạn</string>
+    <string name="link_share">Chia sẻ hồ sơ của tôi</string>
 </resources>

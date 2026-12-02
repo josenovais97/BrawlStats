@@ -667,4 +667,9 @@
     <string name="views_locked">See how many people opened your brawlzone.net profile this week.</string>
     <string name="views_last">Last week: %1$s</string>
     <string name="badge_wall">You\'re also on the Supporter wall.</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">Profile cover</string>
+    <string name="cover_auto">My top brawler</string>
+    <string name="link_title">Your profile link</string>
+    <string name="link_share">Share my profile</string>
 </resources>

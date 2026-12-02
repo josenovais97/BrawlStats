@@ -660,4 +660,9 @@
     <string name="views_locked">Lihat berapa ramai orang membuka profil brawlzone.net anda minggu ini.</string>
     <string name="views_last">Minggu lepas: %1$s</string>
     <string name="badge_wall">Anda juga ada di dinding Penyokong.</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">Kulit profil</string>
+    <string name="cover_auto">Brawler terbaik saya</string>
+    <string name="link_title">Pautan profil anda</string>
+    <string name="link_share">Kongsi profil saya</string>
 </resources>

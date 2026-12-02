@@ -50,6 +50,52 @@ object Face {
     /** The picker: "My player icon" first, then every brawler. */
     fun pick(activity: Activity, onChosen: () -> Unit) {
         val app = activity.applicationContext
+        grid(
+            activity,
+            R.string.look_face_title,
+            activity.getString(R.string.look_face_player),
+            onTop = {
+                BubbleLook.prefs(app).edit().remove(BubbleLook.KEY_FACE).remove(KEY_NAME).apply()
+                onChosen()
+            },
+        ) { o, done ->
+            Thread {
+                // Saved to the cache first, so the bubble can draw it straight away.
+                val ok = Widgets.badge(app, o.icon) != null
+                activity.runOnUiThread {
+                    if (ok) BubbleLook.prefs(app).edit().putString(BubbleLook.KEY_FACE, o.icon).putString(KEY_NAME, o.name).apply()
+                    done()
+                    onChosen()
+                }
+            }.start()
+        }
+    }
+
+    /**
+     * The profile cover picker (2026-12-02, Bubble Supporter): "My top
+     * brawler" first, then every brawler. The site shows the pick in the skin
+     * the player wears on it, and falls back to the top brawler for one the
+     * account does not own.
+     */
+    fun pickCover(activity: Activity, onChosen: () -> Unit) {
+        grid(
+            activity,
+            R.string.cover_title,
+            activity.getString(R.string.cover_auto),
+            onTop = {
+                Supporter.setCover(activity, 0, null)
+                onChosen()
+            },
+        ) { o, done ->
+            Supporter.setCover(activity, o.id, o.name)
+            done()
+            onChosen()
+        }
+    }
+
+    /** A dialog with one wide button on top and every brawler in a grid below. */
+    private fun grid(activity: Activity, title: Int, top: String, onTop: () -> Unit, onPick: (option: Option, done: () -> Unit) -> Unit) {
+        val app = activity.applicationContext
         val d = activity.resources.displayMetrics.density
         fun px(dp: Int) = (dp * d).toInt()
         val root = LinearLayout(activity).apply {
@@ -57,7 +103,7 @@ object Face {
             setPadding(px(16), px(8), px(16), 0)
         }
         val mine = TextView(activity).apply {
-            text = activity.getString(R.string.look_face_player)
+            text = top
             textSize = 15f
             setTypeface(typeface, android.graphics.Typeface.BOLD)
             setTextColor(activity.getColor(R.color.foreground))
@@ -76,14 +122,13 @@ object Face {
         }
         root.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, px(380)).apply { topMargin = px(10) })
         val dialog = androidx.appcompat.app.AlertDialog.Builder(activity)
-            .setTitle(R.string.look_face_title)
+            .setTitle(title)
             .setView(root)
             .setNegativeButton(android.R.string.cancel, null)
             .show()
         mine.setOnClickListener {
-            BubbleLook.prefs(app).edit().remove(BubbleLook.KEY_FACE).remove(KEY_NAME).apply()
             dialog.dismiss()
-            onChosen()
+            onTop()
         }
         Thread {
             val options = list(app)
@@ -93,17 +138,8 @@ object Face {
                 grid.visibility = View.VISIBLE
                 grid.adapter = Adapter(activity, options, px(52))
                 grid.setOnItemClickListener { _, _, position, _ ->
-                    val o = options[position]
                     grid.isEnabled = false
-                    Thread {
-                        // Saved to the cache first, so the bubble can draw it straight away.
-                        val ok = Widgets.badge(app, o.icon) != null
-                        activity.runOnUiThread {
-                            if (ok) BubbleLook.prefs(app).edit().putString(BubbleLook.KEY_FACE, o.icon).putString(KEY_NAME, o.name).apply()
-                            dialog.dismiss()
-                            onChosen()
-                        }
-                    }.start()
+                    onPick(options[position]) { dialog.dismiss() }
                 }
             }
         }.start()

@@ -660,4 +660,9 @@
     <string name="views_locked">Katso, moniko avasi brawlzone.net-profiilisi tällä viikolla.</string>
     <string name="views_last">Viime viikko: %1$s</string>
     <string name="badge_wall">Olet myös tukijoiden seinällä.</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">Profiilin kansikuva</string>
+    <string name="cover_auto">Paras brawlerini</string>
+    <string name="link_title">Profiilisi linkki</string>
+    <string name="link_share">Jaa profiilini</string>
 </resources>

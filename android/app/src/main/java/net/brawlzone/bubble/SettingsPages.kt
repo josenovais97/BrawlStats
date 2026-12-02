@@ -140,6 +140,23 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
         rows += plainRow("💬", getString(R.string.status_title), Supporter.statusName(this@adsCard) ?: getString(R.string.status_none)) {
             pickStatus()
         }
+        // The brawler on the profile's cover, and the short profile link.
+        rows += plainRow("🖼️", getString(R.string.cover_title), Supporter.coverName(this@adsCard) ?: getString(R.string.cover_auto)) {
+            Face.pickCover(this@adsCard) { paintSettingsPages() }
+        }
+        Supporter.link(this@adsCard)?.let { link ->
+            rows += plainRow("🔗", getString(R.string.link_title), link.removePrefix("https://")) {
+                Stats.event(this@adsCard, "app_profile_link")
+                runCatching {
+                    startActivity(
+                        android.content.Intent.createChooser(
+                            android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, link),
+                            getString(R.string.link_share),
+                        ),
+                    )
+                }
+            }
+        }
     } else {
         val price = Ads.price()
         rows += plainRow(

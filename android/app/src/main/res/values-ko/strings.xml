@@ -660,4 +660,9 @@
     <string name="views_locked">이번 주에 몇 명이 내 brawlzone.net 프로필을 열었는지 확인하세요.</string>
     <string name="views_last">지난주: %1$s</string>
     <string name="badge_wall">서포터 월에도 표시돼요.</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">프로필 커버</string>
+    <string name="cover_auto">트로피 1위 브롤러</string>
+    <string name="link_title">내 프로필 링크</string>
+    <string name="link_share">내 프로필 공유</string>
 </resources>

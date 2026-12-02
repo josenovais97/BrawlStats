@@ -19,7 +19,7 @@ import { CLUB_LINK_REL } from '@/lib/link-rel';
 import { getT } from '@/lib/t';
 import { localePath } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
-import type { SupporterProfile } from '@/lib/bubble-supporter';
+import { type SupporterProfile, shortLink } from '@/lib/bubble-supporter';
 import { fankitBody, fankitSkin } from '@/lib/fankit';
 import { mains, skinLabel } from '@/lib/player-showcase';
 import { SUPPORTER_STATUSES } from '@/lib/supporter-status';
@@ -63,8 +63,12 @@ export function PlayerHeader({
    * art, no cover.
    */
   const main = supporter ? mains(player.brawlers, 1)[0] : undefined;
-  const skin = main ? skinLabel(main) : null;
-  const coverArt = main ? ((skin ? fankitSkin(main.id, main.name, skin) : null) ?? fankitBody(main.id)) : null;
+  // The cover: the brawler picked in the app if the account owns it, else the trophy main.
+  const featured = (supporterInfo?.cover ? player.brawlers.find((b) => b.id === supporterInfo.cover) : undefined) ?? main;
+  const skin = featured ? skinLabel(featured) : null;
+  const coverArt = featured ? ((skin ? fankitSkin(featured.id, featured.name, skin) : null) ?? fankitBody(featured.id)) : null;
+  // And the short link (brawlzone.net/u/woody), which Share hands out instead of the long one.
+  const link = supporterInfo?.slug ? shortLink(supporterInfo.slug) : undefined;
   const status = supporterInfo?.status;
   const statusText = !status
     ? null
@@ -154,7 +158,7 @@ export function PlayerHeader({
        * wrap as whole blocks, and the chips are a full-width row of their own
        * at every width instead of being nested inside a shrinking column.
        */}
-      {main && coverArt ? (
+      {featured && coverArt ? (
         <div aria-hidden className="pointer-events-none relative h-24 overflow-hidden border-b border-[#ffc53d]/25 sm:h-36">
           <div
             className="absolute inset-0"
@@ -174,8 +178,8 @@ export function PlayerHeader({
             />
           </div>
           <div className="absolute bottom-2.5 left-5 sm:bottom-4 sm:left-7">
-            <p className="label-game text-[10px] text-[#ffd76a] sm:text-xs">{t('Main')}</p>
-            <p className="display text-game-stroke text-xl leading-none sm:text-3xl">{titleCaseLabel(main.name)}</p>
+            <p className="label-game text-[10px] text-[#ffd76a] sm:text-xs">{t(featured === main ? 'Main' : 'Favourite')}</p>
+            <p className="display text-game-stroke text-xl leading-none sm:text-3xl">{titleCaseLabel(featured.name)}</p>
             {skin ? <p className="mt-0.5 text-[11px] font-semibold text-white/75 sm:text-xs">{titleCaseLabel(skin)}</p> : null}
           </div>
         </div>
@@ -229,6 +233,17 @@ export function PlayerHeader({
                     {statusText}
                   </span>
                 ) : null}
+                {link ? (
+                  <a
+                    href={link}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#ffc53d]/30 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#ffe08a]/90 hover:border-[#ffc53d]/60 sm:text-xs"
+                  >
+                    <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+                    </svg>
+                    {link.replace(/^https?:\/\//, '')}
+                  </a>
+                ) : null}
               </div>
             ) : null}
             {/*
@@ -251,7 +266,7 @@ export function PlayerHeader({
                   name={player.name}
                   compact
                 />
-                <ShareButton title={shareTitle} text={shareText} compact />
+                <ShareButton title={shareTitle} text={shareText} url={link} compact />
               </div>
             </div>
           </div>
@@ -337,7 +352,7 @@ export function PlayerHeader({
               tag={normalizeTag(player.tag)}
               name={player.name}
             />
-            <ShareButton title={shareTitle} text={shareText} />
+            <ShareButton title={shareTitle} text={shareText} url={link} />
           </div>
           {/* The profile as a story image, for posting rather than linking. */}
           <ShareImageButton

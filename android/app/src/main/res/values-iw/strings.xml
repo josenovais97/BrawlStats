@@ -660,4 +660,9 @@
     <string name="views_locked">ראו כמה אנשים פתחו את הפרופיל שלכם ב־brawlzone.net השבוע.</string>
     <string name="views_last">שבוע שעבר: %1$s</string>
     <string name="badge_wall">אתם מופיעים גם על קיר התומכים.</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">תמונת נושא לפרופיל</string>
+    <string name="cover_auto">הלוחם הכי טוב שלי</string>
+    <string name="link_title">הקישור לפרופיל שלך</string>
+    <string name="link_share">שיתוף הפרופיל שלי</string>
 </resources>

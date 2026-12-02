@@ -12,7 +12,7 @@ import { getRankedEloRates } from '@/lib/stats';
 import { normalizeTag } from '@/lib/tags';
 import type { BABrawler, BAGameMode } from '@/types/brawlapi';
 import { lastBubble, rememberBubble } from '@/lib/bubble-last';
-import { isSupporter } from '@/lib/bubble-supporter';
+import { shortLink, supporterProfile } from '@/lib/bubble-supporter';
 import { profileViews } from '@/lib/profile-views';
 import { toApiError } from '@/lib/errors';
 
@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
     getGameModeMap().catch(() => new Map<string, BAGameMode>()),
     getBrawlerArtMap().catch(() => new Map<number, BABrawler>()),
     // 1.47: a friend's app draws a Bubble Supporter's name in gold.
-    isSupporter(tag).catch(() => false),
+    supporterProfile(tag).catch(() => null),
     // 1.47: "Profile views this week" on Home (lib/profile-views).
     profileViews(tag).catch(() => null),
   ]);
@@ -124,7 +124,9 @@ export async function GET(request: NextRequest) {
       modes,
       icons,
       modeIcons,
-      supporter,
+      supporter: supporter != null,
+      // 2026-12-02: the short profile link, for the app's Settings.
+      link: supporter?.slug ? shortLink(supporter.slug) : null,
       views,
   };
   rememberBubble('me', tag, body).catch(() => {

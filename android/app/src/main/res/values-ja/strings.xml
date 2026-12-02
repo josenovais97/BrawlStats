@@ -660,4 +660,9 @@
     <string name="views_locked">今週あなたのbrawlzone.netプロフィールを何人が開いたか見られます。</string>
     <string name="views_last">先週：%1$s</string>
     <string name="badge_wall">サポーターウォールにも表示されます。</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">プロフィールのカバー</string>
+    <string name="cover_auto">トロフィー最多のキャラ</string>
+    <string name="link_title">あなたのプロフィールリンク</string>
+    <string name="link_share">プロフィールをシェア</string>
 </resources>

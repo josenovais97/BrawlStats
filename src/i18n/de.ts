@@ -5664,8 +5664,8 @@ export const DE: Record<string, string> = {
     "Bubble-Unterstützer",
   "since {date}":
     "seit {date}",
-  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
-    "Seit Version 1.47 sendet die App deinen Spieler-Tag, den Status, den du wählst (falls du einen wählst), und einen Code, der den Kauf identifiziert, an brawlzone.net, damit die Apps deiner Freunde, dein brawlzone.net-Profil, deine Teilen-Karten und die Unterstützer-Wand der App dein Unterstützer-Abzeichen zeigen können. Wir speichern nur einen Hash dieses Codes. Schalte „Mein Unterstützer-Abzeichen zeigen“ in den Einstellungen der App aus, und alles wird gelöscht.",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status and cover brawler you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
+    "Seit Version 1.47 sendet die App deinen Spieler-Tag, den Status und den Cover-Brawler, die du wählst (falls du sie wählst), und einen Code, der den Kauf identifiziert, an brawlzone.net, damit die Apps deiner Freunde, dein brawlzone.net-Profil, deine Teilen-Karten und die Unterstützer-Wand der App dein Unterstützer-Abzeichen zeigen können. Wir speichern nur einen Hash dieses Codes. Schalte „Mein Unterstützer-Abzeichen zeigen“ in den Einstellungen der App aus, und alles wird gelöscht.",
   "We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.":
     "Außerdem zählen wir, wie oft jedes Profil pro Tag geöffnet wird, damit sein Besitzer seine Profilaufrufe in der Bubble-App sehen kann. Gespeichert wird nur die Zahl, nie wer es geöffnet hat.",
   "Looking for a duo":
@@ -5682,4 +5682,6 @@ export const DE: Record<string, string> = {
     "Spiele zum Spaß",
   "Main: {brawler}":
     "Main: {brawler}",
+  "Favourite":
+    "Favorit",
 };

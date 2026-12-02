@@ -660,4 +660,9 @@
     <string name="views_locked">看看本週有多少人打開了你的 brawlzone.net 個人頁面。</string>
     <string name="views_last">上週：%1$s</string>
     <string name="badge_wall">你也會出現在支持者牆上。</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">個人頁面封面</string>
+    <string name="cover_auto">我獎盃最高的英雄</string>
+    <string name="link_title">你的個人頁面連結</string>
+    <string name="link_share">分享我的個人頁面</string>
 </resources>

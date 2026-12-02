@@ -17,9 +17,12 @@ export function ShareButton({
   title,
   text,
   compact = false,
+  url,
 }: {
   title: string;
   text: string;
+  /** The link to share instead of this page's (a Bubble Supporter's short link). */
+  url?: string;
   /** Icon only, for the profile header on a phone. */
   compact?: boolean;
 }) {
@@ -27,11 +30,11 @@ export function ShareButton({
   const [copied, setCopied] = useState(false);
 
   async function share() {
-    const url = window.location.href;
+    const link = url ?? window.location.href;
 
     if (navigator.share) {
       try {
-        await navigator.share({ title, text, url });
+        await navigator.share({ title, text, url: link });
         haptic('success');
         return;
       } catch {
@@ -41,7 +44,7 @@ export function ShareButton({
     }
 
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(link);
       haptic('success');
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);

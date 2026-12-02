@@ -5663,8 +5663,8 @@ export const ES: Record<string, string> = {
     "Colaborador de Bubble",
   "since {date}":
     "desde {date}",
-  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
-    "Desde la versión 1.47, para que las apps de tus amigos, tu perfil de brawlzone.net, tus tarjetas para compartir y el muro de Colaboradores de la app muestren tu insignia de Colaborador, la app envía a brawlzone.net tu tag de jugador, el estado que elijas (si eliges uno) y un código que identifica la compra. Solo guardamos un hash de ese código. Desactiva \"Mostrar mi insignia de Colaborador\" en los ajustes de la app y se borra todo.",
+  "Since version 1.47, so your friends' apps, your brawlzone.net profile, your share cards and the app's Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status and cover brawler you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off \"Show my Supporter badge\" in the app's settings and all of it is deleted.":
+    "Desde la versión 1.47, para que las apps de tus amigos, tu perfil de brawlzone.net, tus tarjetas para compartir y el muro de Colaboradores de la app muestren tu insignia de Colaborador, la app envía a brawlzone.net tu tag de jugador, el estado y el brawler de portada que elijas (si eliges) y un código que identifica la compra. Solo guardamos un hash de ese código. Desactiva \"Mostrar mi insignia de Colaborador\" en los ajustes de la app y se borra todo.",
   "We also count how many times each profile is opened each day, so its owner can see their profile views in the Bubble app. Only the number is kept, never who opened it.":
     "También contamos cuántas veces se abre cada perfil al día, para que su dueño vea las visitas a su perfil en la app Bubble. Solo guardamos el número, nunca quién lo abrió.",
   "Looking for a duo":
@@ -5681,4 +5681,6 @@ export const ES: Record<string, string> = {
     "Jugando por diversión",
   "Main: {brawler}":
     "Main: {brawler}",
+  "Favourite":
+    "Favorito",
 };

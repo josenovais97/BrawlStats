@@ -928,6 +928,10 @@ model BubbleSupporter {
   updatedAt DateTime @updatedAt @map("updated_at")
   /// The profile status line (lib/supporter-status), or null.
   status    String?
+  /// The brawler id on the profile cover, or null for the trophy main.
+  cover     Int?
+  /// The short profile link, brawlzone.net/u/<slug> (lib/profile-slug).
+  slug      String?  @unique
 
   @@map("bubble_supporters")
 }

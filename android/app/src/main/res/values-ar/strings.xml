@@ -660,4 +660,9 @@
     <string name="views_locked">اعرف كم شخصًا فتح ملفك على brawlzone.net هذا الأسبوع.</string>
     <string name="views_last">الأسبوع الماضي: %1$s</string>
     <string name="badge_wall">وتظهر أيضًا على جدار الداعمين.</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">غلاف الملف الشخصي</string>
+    <string name="cover_auto">أفضل مقاتل لدي</string>
+    <string name="link_title">رابط ملفك الشخصي</string>
+    <string name="link_share">مشاركة ملفي الشخصي</string>
 </resources>

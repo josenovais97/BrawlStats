@@ -660,4 +660,9 @@
     <string name="views_locked">Bu hafta brawlzone.net profilini kaç kişinin açtığını gör.</string>
     <string name="views_last">Geçen hafta: %1$s</string>
     <string name="badge_wall">Destekçi duvarında da görünürsün.</string>
+    <!-- 2026-12-02: profile cover pick, short profile link. -->
+    <string name="cover_title">Profil kapağı</string>
+    <string name="cover_auto">En iyi brawlerım</string>
+    <string name="link_title">Profil bağlantın</string>
+    <string name="link_share">Profilimi paylaş</string>
 </resources>
