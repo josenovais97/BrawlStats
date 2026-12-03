@@ -1,0 +1,109 @@
+/**
+ * Ad networks on the website, after AdSense's third refusal (2026-12-03, the
+ * owner's OK): Infolinks and Adsterra side by side. Neither asks for
+ * exclusivity. AdSense's own loader stays as it was.
+ *
+ * Only plain formats. Never the ones that cover the page or leave it: Adsterra
+ * Popunder, Social Bar and Smartlink, and Infolinks InScreen (switched off in
+ * its dashboard). The audience is young, and pop-ups are what gets a site
+ * flagged for abusive ads.
+ */
+
+/** From the Infolinks dashboard ("Integration"). Not a secret: it is in every page. */
+export const INFOLINKS = { pid: 3450224, wsid: 0 } as const;
+
+export const INFOLINKS_SRC = 'https://resources.infolinks.com/js/infolinks_main.js';
+
+/**
+ * Adsterra units, from its dashboard ("Get code"). A unit left empty is not
+ * shown and reserves no space.
+ */
+export const ADSTERRA = {
+  /** 320x50 at the top of the page, phones only. `src` is the invoke.js address. */
+  top: { key: '', src: '', width: 320, height: 50 },
+  /** 300x250 under the page's content. */
+  rectangle: { key: '', src: '', width: 300, height: 250 },
+  /** Native banner above the footer: its script address and the id of the div it fills. */
+  native: { src: '', container: '' },
+};
+
+export type BannerUnit = 'top' | 'rectangle';
+
+/** True when a banner unit has what it needs to run. */
+export function bannerReady(unit: { key: string; src: string }): boolean {
+  return /^[0-9a-f]{16,}$/i.test(unit.key) && /^https:\/\//.test(unit.src);
+}
+
+export function nativeReady(unit: { src: string; container: string }): boolean {
+  return /^https:\/\//.test(unit.src) && /^container-[0-9a-z]+$/i.test(unit.container);
+}
+
+/**
+ * The pages the Android app shows inside itself (the Bubble panel, the app's
+ * profile and daily puzzle) and the Bubble tester page. The app's Play
+ * listing and Data safety form cover AdMob only, so nothing here: no ad and
+ * no ad message.
+ */
+const APP_PAGES = [
+  /^(?:\/(?:es|pt|tr|de|ru|fr))?\/bubble\/(?:panel|test)(?:\/|$)/,
+  /^(?:\/(?:es|pt|tr|de|ru|fr))?\/player\/[^/]+\/app(?:\/|$)/,
+  /^(?:\/(?:es|pt|tr|de|ru|fr))?\/daily-challenge\/app(?:\/|$)/,
+];
+
+/** The privacy page explains the ads and carries none (the message still shows there). */
+const PRIVACY = /^(?:\/(?:es|pt|tr|de|ru|fr))?\/privacy(?:\/|$)/;
+
+export function isAppPage(path: string): boolean {
+  return APP_PAGES.some((re) => re.test(path));
+}
+
+/** Pages that never carry an ad, in any language. */
+export function isAdFree(path: string): boolean {
+  return isAppPage(path) || PRIVACY.test(path);
+}
+
+/** Where nothing loads before the visitor agrees: the EEA, the UK and Switzerland. */
+export const CONSENT_COUNTRIES = new Set([
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT',
+  'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+]);
+
+/** The country in Cloudflare's /cdn-cgi/trace answer, or null. */
+export function traceCountry(text: string): string | null {
+  const m = /^loc=([A-Z]{2})$/m.exec(text);
+  return m ? m[1] : null;
+}
+
+/**
+ * Whether to ask first. With no country (the lookup failed), any European
+ * time zone counts as Europe: asking someone who did not need it costs a tap,
+ * the other mistake costs much more.
+ */
+export function needsConsent(country: string | null, timeZone: string): boolean {
+  if (country && country !== 'XX' && country !== 'T1') return CONSENT_COUNTRIES.has(country);
+  return /^Europe\//.test(timeZone) || /^Atlantic\/(?:Azores|Madeira|Canary|Faroe|Reykjavik)$/.test(timeZone);
+}
+
+/** The visitor's answer, kept in localStorage: yes / no where asked, `seen` for the notice elsewhere. */
+export type AdChoice = 'yes' | 'no' | 'seen';
+
+export const AD_CHOICE_KEY = 'bz-ad-choice';
+
+/** Fired on window when the answer changes, or when the footer's "Ad choices" asks again. */
+export const AD_CHOICE_EVENT = 'bz-ad-choice';
+
+/** Ads may load: asked and agreed, or not asked (outside Europe). */
+export function adsAllowed(ask: boolean, choice: AdChoice | null): boolean {
+  return ask ? choice === 'yes' : true;
+}
+
+/** The message is shown until answered (Europe) or acknowledged (elsewhere). */
+export function showMessage(ask: boolean, choice: AdChoice | null): boolean {
+  return ask ? choice !== 'yes' && choice !== 'no' : choice === null;
+}
+
+/** The page Adsterra's banner code expects, alone in its own frame. */
+export function bannerDoc(unit: { key: string; src: string; width: number; height: number }): string {
+  const options = JSON.stringify({ key: unit.key, format: 'iframe', height: unit.height, width: unit.width, params: {} });
+  return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>atOptions=${options};</script><script src="${unit.src}"></script></body></html>`;
+}

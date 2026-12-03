@@ -33,12 +33,12 @@ export const metadata: Metadata = {
 const NOTHING = [
   'No account, because there is nothing to sign in to.',
   'No cookies of our own. The website\'s ads may set some, and in Europe only after you agree.',
-  'No trackers beyond Google\'s ad services: AdSense on the website, and AdMob for the banner in the Google Play app.',
+  'No trackers beyond ad services: Infolinks, Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.',
   'No email address, name, phone number or payment details — none are ever asked for.',
 ];
 
 /** Bump when the policy text changes; shown at the bottom of the page. */
-const UPDATED = '2026-11-27T00:00:00Z';
+const UPDATED = '2026-12-03T00:00:00Z';
 
 export default function PrivacyPage() {
   const t = getT(requestLocale());
@@ -156,6 +156,13 @@ export default function PrivacyPage() {
                   rel="noopener noreferrer"
                   className="font-semibold text-foreground underline underline-offset-2"
                 >{t('Google\'s own policy')}</a>
+                .
+              </p>
+              {/* 2026-12-03: Infolinks and Adsterra on the website, after AdSense's third refusal. */}
+              <p>{t('Since December 2026 the website also shows ads from Infolinks and Adsterra. They and their partners receive the visitor\'s IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of their code loads until you tap Accept on the site\'s ad message. The Ad choices link at the bottom of every page changes the answer. Their own policies:')}{' '}
+                <a href="https://www.infolinks.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-2">Infolinks</a>
+                ,{' '}
+                <a href="https://adsterra.com/privacy-policy-managed/" target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-2">Adsterra</a>
                 .
               </p>
               {/* 1.46 (2026-11-27): one AdMob banner in the Google Play app. */}

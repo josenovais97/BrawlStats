@@ -3,6 +3,7 @@
 import { Camera, Coffee, Mail, MessageCircle, MessagesSquare, Music2, PlayCircle, Send } from 'lucide-react';
 import Link from 'next/link';
 
+import { askAgain } from '@/components/ads/site-ads';
 import { BrandMark } from '@/components/brand-mark';
 import { useLocale } from '@/components/i18n/use-locale';
 import { useT } from '@/components/i18n/use-t';
@@ -130,7 +131,7 @@ const WORDS: Record<Locale, Record<string, string>> = {
     follow: 'Síguenos y apóyanos', coffee: 'Invítame a un café', free: 'Gratis y sin pagos.',
     googlePlay: 'BrawlZone Bubble en Google Play',
     getGame: 'BrawlZone Bubble: el asistente de draft que flota sobre el juego. Gratis.', about: 'Sobre', privacy: 'Privacidad',
-    terms: 'Términos', contact: 'Contacto', sources: 'Datos e imágenes de',
+    terms: 'Términos', adChoices: 'Opciones de anuncios', contact: 'Contacto', sources: 'Datos e imágenes de',
     disclaimer: 'Este material no es oficial y no está respaldado por Supercell. Para más información, consulta la',
     policy: 'Política de contenido de fans de Supercell', notAffiliated: 'no está afiliado a Supercell',
   },
@@ -147,7 +148,7 @@ const WORDS: Record<Locale, Record<string, string>> = {
     follow: 'Siga e apoie', coffee: 'Me pague um café', free: 'Grátis e sem pagamento.',
     googlePlay: 'BrawlZone Bubble no Google Play',
     getGame: 'BrawlZone Bubble: o ajudante de draft que flutua sobre o jogo. Grátis.', about: 'Sobre o', privacy: 'Privacidade',
-    terms: 'Termos', contact: 'Contato', sources: 'Dados e imagens de',
+    terms: 'Termos', adChoices: 'Opções de anúncios', contact: 'Contato', sources: 'Dados e imagens de',
     disclaimer: 'Este material não é oficial e não é endossado pela Supercell. Para mais informações, veja a',
     policy: 'Política de Conteúdo de Fãs da Supercell', notAffiliated: 'não tem ligação com a Supercell',
   },
@@ -164,7 +165,7 @@ const WORDS: Record<Locale, Record<string, string>> = {
     follow: 'Takip et ve destekle', coffee: 'Bana bir kahve ısmarla', free: 'Ücretsiz, ödeme yok.',
     googlePlay: "Google Play'de BrawlZone Bubble",
     getGame: 'BrawlZone Bubble: oyunun üzerinde duran draft yardımcısı. Ücretsiz.', about: 'Hakkında:', privacy: 'Gizlilik',
-    terms: 'Koşullar', contact: 'İletişim', sources: 'Veriler ve görseller:',
+    terms: 'Koşullar', adChoices: 'Reklam tercihleri', contact: 'İletişim', sources: 'Veriler ve görseller:',
     disclaimer: 'Bu içerik resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için:',
     policy: 'Supercell Hayran İçeriği Politikası', notAffiliated: 'Supercell ile bağlantılı değildir',
   },
@@ -181,7 +182,7 @@ const WORDS: Record<Locale, Record<string, string>> = {
     follow: 'Folgen und unterstützen', coffee: 'Spendier mir einen Kaffee', free: 'Kostenlos, ohne Bezahlschranke.',
     googlePlay: 'BrawlZone Bubble bei Google Play',
     getGame: 'BrawlZone Bubble: der Draft-Helfer, der über dem Spiel schwebt. Kostenlos.', about: 'Über', privacy: 'Datenschutz',
-    terms: 'Nutzungsbedingungen', contact: 'Kontakt', sources: 'Daten und Grafiken von',
+    terms: 'Nutzungsbedingungen', adChoices: 'Werbeeinstellungen', contact: 'Kontakt', sources: 'Daten und Grafiken von',
     disclaimer: 'Dieses Material ist inoffiziell und wird nicht von Supercell unterstützt. Weitere Informationen findest du in der',
     policy: 'Fan-Content-Richtlinie von Supercell', notAffiliated: 'steht in keiner Verbindung zu Supercell',
   },
@@ -198,7 +199,7 @@ const WORDS: Record<Locale, Record<string, string>> = {
     follow: 'Подписаться и поддержать', coffee: 'Угости меня кофе', free: 'Бесплатно, без платного доступа.',
     googlePlay: 'BrawlZone Bubble в Google Play',
     getGame: 'BrawlZone Bubble: помощник драфта поверх игры. Бесплатно.', about: 'О сайте', privacy: 'Конфиденциальность',
-    terms: 'Условия использования', contact: 'Контакты', sources: 'Данные и изображения:',
+    terms: 'Условия использования', adChoices: 'Настройки рекламы', contact: 'Контакты', sources: 'Данные и изображения:',
     disclaimer: 'Этот материал неофициальный и не одобрен Supercell. Подробнее читай в',
     policy: 'Правилах Supercell для фан-контента', notAffiliated: 'не связан с Supercell',
   },
@@ -215,7 +216,7 @@ const WORDS: Record<Locale, Record<string, string>> = {
     follow: 'Suivre et soutenir', coffee: 'Offre-moi un café', free: 'Gratuit, sans paywall.',
     googlePlay: 'BrawlZone Bubble sur Google Play',
     getGame: "BrawlZone Bubble : l'assistant de draft qui flotte au-dessus du jeu. Gratuit.", about: 'À propos', privacy: 'Confidentialité',
-    terms: 'Conditions', contact: 'Contact', sources: 'Données et images de',
+    terms: 'Conditions', adChoices: 'Choix des pubs', contact: 'Contact', sources: 'Données et images de',
     disclaimer: "Ce contenu n'est pas officiel et n'est pas approuvé par Supercell. Pour en savoir plus, consulte la",
     policy: 'Politique de Supercell relative au contenu des fans', notAffiliated: "n'est pas affilié à Supercell",
   },
@@ -226,7 +227,7 @@ const EN: Record<string, string> = {
     'Brawl Stars stats that show where you stand. Player and club lookups, tier lists and map picks, from battles we sample ourselves.',
   follow: 'Follow and support', coffee: 'Buy me a coffee', free: 'Free, no paywall.',
   googlePlay: 'BrawlZone Bubble on Google Play',
-  getGame: 'BrawlZone Bubble: the draft helper that floats over the game. Free.', about: 'About', privacy: 'Privacy', terms: 'Terms',
+  getGame: 'BrawlZone Bubble: the draft helper that floats over the game. Free.', about: 'About', privacy: 'Privacy', terms: 'Terms', adChoices: 'Ad choices',
   contact: 'Contact', sources: 'Data and artwork from',
   disclaimer: 'This material is unofficial and is not endorsed by Supercell. For more information see',
   policy: 'Supercell’s Fan Content Policy', notAffiliated: 'is not affiliated with Supercell',
@@ -348,6 +349,8 @@ export function SiteFooter() {
             </Link>
             <Link href={href('/privacy')} prefetch={false} className="hover:text-foreground">{t('privacy')}</Link>
             <Link href={href('/terms')} prefetch={false} className="hover:text-foreground">{t('terms')}</Link>
+            {/* Shows the ad message again, so the answer can be changed (2026-12-03). */}
+            <button type="button" onClick={askAgain} className="hover:text-foreground">{t('adChoices')}</button>
             <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-1.5 hover:text-foreground">
               <Mail aria-hidden className="size-3.5 shrink-0" />{t('contact')}
             </a>
