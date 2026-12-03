@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { after } from 'next/server';
 
-import { AdsterraBanner } from '@/components/ads/site-ads';
 import { BattleLog } from '@/components/player/battle-log';
 import { LastOnline } from '@/components/player/last-online';
 import { PlayerBrawlers } from '@/components/player/player-brawlers';
@@ -662,8 +661,6 @@ export default async function PlayerPage({ params }: PageProps) {
         ]}
       />
 
-      {/* Site ad (2026-12-03): after the tabs, never inside one. */}
-      <AdsterraBanner unit="rectangle" />
       <YoutubeCard />
 
       <SupportLine />

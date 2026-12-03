@@ -128,9 +128,11 @@ export default function RootLayout({
           <GiveawayStrip />
           <LanguageSuggest />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-            {/* Site ads (2026-12-03): one banner on top on phones, one native block at the end. */}
-            <AdsterraBanner unit="top" className="-mt-4 mb-4 md:hidden" />
+            {/* Site ads (2026-12-03), every page but the app's: a banner on top,
+                a 300x250 and a native block at the end. */}
+            <AdsterraBanner unit="top" className="-mt-4 mb-4" />
             {children}
+            <AdsterraBanner unit="rectangle" className="mt-10" />
             <AdsterraNative className="mt-10" />
           </main>
           <SiteFooter />

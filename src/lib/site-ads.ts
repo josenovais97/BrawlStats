@@ -19,9 +19,9 @@ export const INFOLINKS_SRC = 'https://resources.infolinks.com/js/infolinks_main.
  * shown and reserves no space.
  */
 export const ADSTERRA = {
-  /** 320x50 at the top of the page, phones only. `src` is the script address in their code. */
+  /** 320x50 at the top of every page. `src` is the script address in their code. */
   top: { key: 'e94162dc478ac8bdc89719a4c4b6cb43', src: 'https://bauval.org/22/e94162dc478ac8bdc89719a4c4b6cb43', width: 320, height: 50 },
-  /** 300x250 mid-page on the busiest pages: /rewards, brawler pages, profiles. */
+  /** 300x250 at the end of every page, and mid-page on /rewards and brawler pages. */
   rectangle: { key: 'bb00a70428be788e817bd64887665ac8', src: 'https://bauval.org/22/bb00a70428be788e817bd64887665ac8', width: 300, height: 250 },
   /** Native banner above the footer: its script address and the id of the div it fills. */
   native: { src: 'https://bauval.org/21/3b16a61156d00f444e378bb3a99375c6', container: 'container-3b16a61156d00f444e378bb3a99375c6' },
@@ -39,27 +39,26 @@ export function nativeReady(unit: { src: string; container: string }): boolean {
 }
 
 /**
- * The pages the Android app shows inside itself (the Bubble panel, the app's
- * profile and daily puzzle) and the Bubble tester page. The app's Play
- * listing and Data safety form cover AdMob only, so nothing here: no ad and
- * no ad message.
+ * The only pages without ads (owner, 2026-12-03: "only panel no ads, the
+ * rest ads in everything"): the pages the Android app shows inside itself,
+ * that is the Bubble panel (Builds tab) and the app's own profile and daily
+ * puzzle. The app's Play listing and Data safety form cover AdMob only, and
+ * Play's ad rules apply to anything shown inside the app. No ad message there
+ * either.
  */
 const APP_PAGES = [
-  /^(?:\/(?:es|pt|tr|de|ru|fr))?\/bubble\/(?:panel|test)(?:\/|$)/,
+  /^(?:\/(?:es|pt|tr|de|ru|fr))?\/bubble\/panel(?:\/|$)/,
   /^(?:\/(?:es|pt|tr|de|ru|fr))?\/player\/[^/]+\/app(?:\/|$)/,
   /^(?:\/(?:es|pt|tr|de|ru|fr))?\/daily-challenge\/app(?:\/|$)/,
 ];
-
-/** The privacy page explains the ads and carries none (the message still shows there). */
-const PRIVACY = /^(?:\/(?:es|pt|tr|de|ru|fr))?\/privacy(?:\/|$)/;
 
 export function isAppPage(path: string): boolean {
   return APP_PAGES.some((re) => re.test(path));
 }
 
-/** Pages that never carry an ad, in any language. */
+/** Pages that never carry an ad, in any language: the app's pages, nothing else. */
 export function isAdFree(path: string): boolean {
-  return isAppPage(path) || PRIVACY.test(path);
+  return isAppPage(path);
 }
 
 /** Where nothing loads before the visitor agrees: the EEA, the UK and Switzerland. */

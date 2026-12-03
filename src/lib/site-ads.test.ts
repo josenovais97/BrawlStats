@@ -15,16 +15,12 @@ import {
   traceCountry,
 } from '@/lib/site-ads';
 
-test('the pages the app shows inside itself never carry an ad, in any language', () => {
-  for (const p of ['/bubble/panel', '/de/bubble/panel/builds', '/bubble/test', '/fr/bubble/test', '/player/2PP/app', '/pt/player/2PP/app', '/daily-challenge/app', '/ru/daily-challenge/app']) {
+test('only the pages the app shows inside itself go without ads, in any language', () => {
+  for (const p of ['/bubble/panel', '/de/bubble/panel/builds', '/player/2PP/app', '/pt/player/2PP/app', '/daily-challenge/app', '/ru/daily-challenge/app']) {
     assert.equal(isAppPage(p), true, p);
     assert.equal(isAdFree(p), true, p);
   }
-  for (const p of ['/privacy', '/tr/privacy']) {
-    assert.equal(isAppPage(p), false, p);
-    assert.equal(isAdFree(p), true, p);
-  }
-  for (const p of ['/', '/bubble', '/es/rewards', '/player/2PP', '/daily-challenge', '/bubble/panels', '/brawlers/shade']) {
+  for (const p of ['/', '/bubble', '/bubble/test', '/privacy', '/tr/privacy', '/es/rewards', '/player/2PP', '/daily-challenge', '/bubble/panels', '/brawlers/shade']) {
     assert.equal(isAdFree(p), false, p);
   }
 });
