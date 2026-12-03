@@ -74,5 +74,5 @@ test('ad units: empty ones stay off, filled ones are well formed', () => {
 test("a banner's frame holds only its own options and script", () => {
   const doc = bannerDoc({ key: 'abc', src: 'https://x/abc/invoke.js', width: 320, height: 50 });
   assert.match(doc, /atOptions=\{"key":"abc","format":"iframe","height":50,"width":320,"params":\{\}\};/);
-  assert.match(doc, /<script data-cfasync="false" src="https:\/\/x\/abc\/invoke\.js"><\/script>/);
+  assert.match(doc, /<script data-cfasync="false" src="https:\/\/x\/abc\/invoke\.js" onerror="window\.__bzBlocked=true"><\/script>/);
 });

@@ -105,5 +105,5 @@ export function showMessage(ask: boolean, choice: AdChoice | null): boolean {
 /** The page Adsterra's banner code expects, alone in its own frame. */
 export function bannerDoc(unit: { key: string; src: string; width: number; height: number }): string {
   const options = JSON.stringify({ key: unit.key, format: 'iframe', height: unit.height, width: unit.width, params: {} });
-  return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>atOptions=${options};</script><script data-cfasync="false" src="${unit.src}"></script></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>atOptions=${options};</script><script data-cfasync="false" src="${unit.src}" onerror="window.__bzBlocked=true"></script></body></html>`;
 }

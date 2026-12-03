@@ -90,6 +90,23 @@ function start() {
     });
 }
 
+/** How long after a unit's code runs before it is judged filled or empty. */
+const FILL_CHECK_MS = 8000;
+
+/**
+ * Whether an ad actually showed, reported to Umami (cookieless, no personal
+ * data) as `ad_fill` {unit, result}; the event carries the page. The only
+ * proof that ads display for real visitors: the networks serve nothing to a
+ * server, and a bot loading real ads would be invalid traffic on the
+ * accounts. `blocked` = the network's script never loaded (an ad blocker).
+ */
+function reportFill(unit: string, result: 'filled' | 'empty' | 'blocked') {
+  (window as Window & { umami?: { track: (e: string, d?: Record<string, unknown>) => void } }).umami?.track('ad_fill', {
+    unit,
+    result,
+  });
+}
+
 let infolinksLoaded = false;
 
 function loadInfolinks() {
@@ -101,7 +118,33 @@ function loadInfolinks() {
   const s = document.createElement('script');
   s.src = INFOLINKS_SRC;
   s.async = true;
+  let blocked = false;
+  s.onerror = () => {
+    blocked = true;
+  };
   document.body.append(s);
+  // Infolinks' own elements carry IL_ ids and classes (in-text links, the bottom bar).
+  window.setTimeout(() => {
+    const shown = document.querySelector('[id^="IL_"], [class*="IL_"], iframe[src*="infolinks"]');
+    reportFill('infolinks', blocked ? 'blocked' : shown ? 'filled' : 'empty');
+  }, FILL_CHECK_MS + 4000);
+}
+
+/** A banner frame, judged once per page: anything visible beside their two scripts is an ad. */
+function checkBanner(frame: HTMLIFrameElement, unit: string) {
+  window.setTimeout(() => {
+    if (!frame.isConnected) return;
+    let result: 'filled' | 'empty' | 'blocked' = 'empty';
+    try {
+      const w = frame.contentWindow as (Window & { __bzBlocked?: boolean }) | null;
+      const d = frame.contentDocument;
+      if (w?.__bzBlocked) result = 'blocked';
+      else if (d?.body && (d.querySelector('iframe, img') || [...d.body.children].some((c) => c.tagName !== 'SCRIPT' && c.getBoundingClientRect().height > 0))) {
+        result = 'filled';
+      }
+    } catch {}
+    reportFill(unit, result);
+  }, FILL_CHECK_MS);
 }
 
 /** Saves the answer. Saying no after ads have loaded reloads the page, which is the only way to unload them. */
@@ -259,6 +302,7 @@ export function AdsterraBanner({ unit, className }: { unit: BannerUnit; classNam
             scrolling="no"
             sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             className="block border-0"
+            onLoad={(e) => checkBanner(e.currentTarget, unit)}
           />
         ) : null}
       </div>
@@ -281,8 +325,19 @@ export function AdsterraNative({ className }: { className?: string }) {
     s.async = true;
     s.dataset.cfasync = 'false';
     s.src = ADSTERRA.native.src;
+    let blocked = false;
+    s.onerror = () => {
+      blocked = true;
+    };
     el.append(box, s);
-    return () => el.replaceChildren();
+    const timer = window.setTimeout(() => {
+      if (!box.isConnected) return;
+      reportFill('native', blocked ? 'blocked' : box.childElementCount > 0 && box.offsetHeight > 0 ? 'filled' : 'empty');
+    }, FILL_CHECK_MS);
+    return () => {
+      window.clearTimeout(timer);
+      el.replaceChildren();
+    };
   }, [on, path]);
 
   if (!on) return null;
