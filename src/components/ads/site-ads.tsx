@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 
 import { useLocale } from '@/components/i18n/use-locale';
 import { localePath, type Locale } from '@/lib/i18n';
@@ -11,6 +11,8 @@ import {
   ADSTERRA,
   INFOLINKS,
   INFOLINKS_SRC,
+  RAIL_QUERY,
+  WIDE_TOP_QUERY,
   adsAllowed,
   bannerDoc,
   bannerReady,
@@ -273,40 +275,108 @@ export function SiteAds() {
   );
 }
 
+/** Whether a media query matches; false on the server and during hydration. */
+function useMedia(query: string): boolean {
+  const sub = useCallback(
+    (l: () => void) => {
+      const m = window.matchMedia(query);
+      m.addEventListener('change', l);
+      return () => m.removeEventListener('change', l);
+    },
+    [query],
+  );
+  return useSyncExternalStore(sub, () => window.matchMedia(query).matches, () => false);
+}
+
 /**
  * One Adsterra banner, alone in a sandboxed frame: their code reads a global
  * (`atOptions`), so two on a page would collide, and the sandbox has no
  * `allow-top-navigation`, so neither their script nor the ad inside it (the
  * flags carry down) can send the page elsewhere; clicks open a new tab.
  * `allow-same-origin` is there because ad code that touches cookies or
- * storage throws in an opaque origin and then shows nothing. The space is
- * held from the first paint so the page does not jump when the ad arrives;
- * it is given back only when the visitor says no.
+ * storage throws in an opaque origin and then shows nothing. A new frame per
+ * page, so each page view is its own impression.
  */
-export function AdsterraBanner({ unit, className }: { unit: BannerUnit; className?: string }) {
+function BannerFrame({ unit }: { unit: BannerUnit }) {
+  const path = usePathname() ?? '/';
+  const cfg = ADSTERRA[unit];
+  return (
+    <iframe
+      key={path}
+      title="Ad"
+      srcDoc={bannerDoc(cfg)}
+      width={cfg.width}
+      height={cfg.height}
+      scrolling="no"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+      className="block border-0"
+      onLoad={(e) => checkBanner(e.currentTarget, unit)}
+    />
+  );
+}
+
+/** Whether a page slot exists at all: its space stays reserved until the visitor says no. */
+function useSlot(): { show: boolean; on: boolean } {
   const path = usePathname() ?? '/';
   const s = useAdState();
   const on = useAdsOn();
+  return { show: PROD && !isAdFree(path) && s.choice !== 'no', on };
+}
+
+/**
+ * A banner in the page. The space is held from the first paint so the page
+ * does not jump when the ad arrives.
+ */
+export function AdsterraBanner({ unit, className }: { unit: 'rectangle'; className?: string }) {
+  const { show, on } = useSlot();
   const cfg = ADSTERRA[unit];
-  if (!PROD || !bannerReady(cfg) || isAdFree(path) || s.choice === 'no') return null;
+  if (!show || !bannerReady(cfg)) return null;
   return (
     <div className={className}>
       <div className="mx-auto" style={{ width: cfg.width, height: cfg.height }}>
-        {on ? (
-          <iframe
-            key={path}
-            title="Ad"
-            srcDoc={bannerDoc(cfg)}
-            width={cfg.width}
-            height={cfg.height}
-            scrolling="no"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-            className="block border-0"
-            onLoad={(e) => checkBanner(e.currentTarget, unit)}
-          />
-        ) : null}
+        {on ? <BannerFrame unit={unit} /> : null}
       </div>
     </div>
+  );
+}
+
+/**
+ * The banner at the top of every page: 320x50 on phones, 728x90 from 800px
+ * up. Only the one that fits is loaded (a hidden frame would still count an
+ * impression); CSS reserves the right size before the script knows.
+ */
+export function AdsterraTop({ className }: { className?: string }) {
+  const { show, on } = useSlot();
+  const wide = useMedia(WIDE_TOP_QUERY);
+  const unit: BannerUnit = wide ? 'leaderboard' : 'top';
+  if (!show || !bannerReady(ADSTERRA.top) || !bannerReady(ADSTERRA.leaderboard)) return null;
+  return (
+    <div className={className}>
+      <div className="mx-auto h-[50px] w-[320px] min-[800px]:h-[90px] min-[800px]:w-[728px]">
+        {on ? <BannerFrame key={unit} unit={unit} /> : null}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The 160x600 beside the content, fixed on the right under the sticky header,
+ * only where the screen leaves it room (`RAIL_QUERY`). Placed from the
+ * viewport's centre, so it sits in the empty margin next to main's 72rem
+ * column; below the header and any dialog.
+ */
+export function AdsterraRail() {
+  const { on } = useSlot();
+  const fits = useMedia(RAIL_QUERY);
+  if (!on || !fits || !bannerReady(ADSTERRA.rail)) return null;
+  return (
+    <aside
+      aria-label="Ad"
+      className="fixed top-24 z-30"
+      style={{ right: 'calc((100vw - 72rem) / 2 - 11rem)', width: ADSTERRA.rail.width, height: ADSTERRA.rail.height }}
+    >
+      <BannerFrame unit="rail" />
+    </aside>
   );
 }
 

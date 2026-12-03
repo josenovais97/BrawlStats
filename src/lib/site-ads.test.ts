@@ -4,6 +4,9 @@ import { test } from 'node:test';
 import {
   ADSTERRA,
   INFOLINKS,
+  RAIL_MIN_WIDTH_PX,
+  RAIL_QUERY,
+  WIDE_TOP_PX,
   adsAllowed,
   bannerDoc,
   bannerReady,
@@ -63,8 +66,18 @@ test('ad units: empty ones stay off, filled ones are well formed', () => {
   assert.equal(bannerReady({ key: '0123456789abcdef0123456789abcdef', src: 'https://x/invoke.js' }), true);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'container-abc123' }), true);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'abc' }), false);
-  for (const unit of [ADSTERRA.top, ADSTERRA.rectangle]) assert.equal(bannerReady(unit), true, unit.key);
+  for (const unit of [ADSTERRA.top, ADSTERRA.rectangle, ADSTERRA.leaderboard, ADSTERRA.rail]) {
+    assert.equal(bannerReady(unit), true, unit.key);
+  }
   assert.equal(nativeReady(ADSTERRA.native), true);
+});
+
+test('the wide banners only show where they fit', () => {
+  // main: 72rem column, 24px side padding from 640px up.
+  assert.equal(ADSTERRA.leaderboard.width + 2 * 24 <= WIDE_TOP_PX, true);
+  assert.equal(ADSTERRA.top.width + 2 * 16 <= WIDE_TOP_PX, true);
+  assert.equal(1152 + 2 * (ADSTERRA.rail.width + 16) <= RAIL_MIN_WIDTH_PX, true);
+  assert.equal(RAIL_QUERY.includes(`${RAIL_MIN_WIDTH_PX}px`), true);
 });
 
 test("a banner's frame holds only its own options and script", () => {

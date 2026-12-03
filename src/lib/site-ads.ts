@@ -23,11 +23,30 @@ export const ADSTERRA = {
   top: { key: 'e94162dc478ac8bdc89719a4c4b6cb43', src: 'https://bauval.org/22/e94162dc478ac8bdc89719a4c4b6cb43', width: 320, height: 50 },
   /** 300x250 at the end of every page, and mid-page on /rewards and brawler pages. */
   rectangle: { key: 'bb00a70428be788e817bd64887665ac8', src: 'https://bauval.org/22/bb00a70428be788e817bd64887665ac8', width: 300, height: 250 },
+  /** 728x90 at the top in place of the 320x50, where the screen is wide enough (`WIDE_TOP_QUERY`). */
+  leaderboard: { key: '061672bcf1d5ccc8cd0fe139e32abf98', src: 'https://bauval.org/22/061672bcf1d5ccc8cd0fe139e32abf98', width: 728, height: 90 },
+  /** 160x600 fixed beside the content on the right, on wide screens only (`RAIL_QUERY`). */
+  rail: { key: '99e99fccf9b0eda90bb3ef2630b695b7', src: 'https://bauval.org/22/99e99fccf9b0eda90bb3ef2630b695b7', width: 160, height: 600 },
   /** Native banner above the footer: its script address and the id of the div it fills. */
   native: { src: 'https://bauval.org/21/3b16a61156d00f444e378bb3a99375c6', container: 'container-3b16a61156d00f444e378bb3a99375c6' },
 };
 
-export type BannerUnit = 'top' | 'rectangle';
+export type BannerUnit = 'top' | 'rectangle' | 'leaderboard' | 'rail';
+
+/**
+ * Where the 728x90 replaces the 320x50: 728px plus main's 24px padding on each
+ * side, with room to spare. The layout reserves the same sizes with
+ * `min-[800px]:`, so keep the two in step.
+ */
+export const WIDE_TOP_PX = 800;
+export const WIDE_TOP_QUERY = `(min-width: ${WIDE_TOP_PX}px)`;
+
+/**
+ * Where the 160x600 rail fits: beside main's 72rem (1152px) column with a gap,
+ * and tall enough to sit under the sticky header without running off screen.
+ */
+export const RAIL_MIN_WIDTH_PX = 1536;
+export const RAIL_QUERY = `(min-width: ${RAIL_MIN_WIDTH_PX}px) and (min-height: 720px)`;
 
 /** True when a banner unit has what it needs to run. */
 export function bannerReady(unit: { key: string; src: string }): boolean {
