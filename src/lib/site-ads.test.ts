@@ -67,14 +67,12 @@ test('ad units: empty ones stay off, filled ones are well formed', () => {
   assert.equal(bannerReady({ key: '0123456789abcdef0123456789abcdef', src: 'https://x/invoke.js' }), true);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'container-abc123' }), true);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'abc' }), false);
-  for (const unit of [ADSTERRA.top, ADSTERRA.rectangle]) {
-    if (unit.key || unit.src) assert.equal(bannerReady(unit), true, unit.key);
-  }
-  if (ADSTERRA.native.src || ADSTERRA.native.container) assert.equal(nativeReady(ADSTERRA.native), true);
+  for (const unit of [ADSTERRA.top, ADSTERRA.rectangle]) assert.equal(bannerReady(unit), true, unit.key);
+  assert.equal(nativeReady(ADSTERRA.native), true);
 });
 
 test("a banner's frame holds only its own options and script", () => {
   const doc = bannerDoc({ key: 'abc', src: 'https://x/abc/invoke.js', width: 320, height: 50 });
   assert.match(doc, /atOptions=\{"key":"abc","format":"iframe","height":50,"width":320,"params":\{\}\};/);
-  assert.match(doc, /<script src="https:\/\/x\/abc\/invoke\.js"><\/script>/);
+  assert.match(doc, /<script data-cfasync="false" src="https:\/\/x\/abc\/invoke\.js"><\/script>/);
 });

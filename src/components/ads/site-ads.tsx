@@ -233,7 +233,10 @@ export function SiteAds() {
 /**
  * One Adsterra banner, alone in a sandboxed frame: their code reads a global
  * (`atOptions`), so two on a page would collide, and the sandbox has no
- * `allow-top-navigation`, so an ad can never redirect the page. The space is
+ * `allow-top-navigation`, so neither their script nor the ad inside it (the
+ * flags carry down) can send the page elsewhere; clicks open a new tab.
+ * `allow-same-origin` is there because ad code that touches cookies or
+ * storage throws in an opaque origin and then shows nothing. The space is
  * held from the first paint so the page does not jump when the ad arrives;
  * it is given back only when the visitor says no.
  */
@@ -254,7 +257,7 @@ export function AdsterraBanner({ unit, className }: { unit: BannerUnit; classNam
             width={cfg.width}
             height={cfg.height}
             scrolling="no"
-            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             className="block border-0"
           />
         ) : null}

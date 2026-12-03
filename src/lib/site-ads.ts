@@ -19,12 +19,12 @@ export const INFOLINKS_SRC = 'https://resources.infolinks.com/js/infolinks_main.
  * shown and reserves no space.
  */
 export const ADSTERRA = {
-  /** 320x50 at the top of the page, phones only. `src` is the invoke.js address. */
-  top: { key: '', src: '', width: 320, height: 50 },
-  /** 300x250 under the page's content. */
-  rectangle: { key: '', src: '', width: 300, height: 250 },
+  /** 320x50 at the top of the page, phones only. `src` is the script address in their code. */
+  top: { key: 'e94162dc478ac8bdc89719a4c4b6cb43', src: 'https://bauval.org/22/e94162dc478ac8bdc89719a4c4b6cb43', width: 320, height: 50 },
+  /** 300x250 mid-page on the busiest pages: /rewards, brawler pages, profiles. */
+  rectangle: { key: 'bb00a70428be788e817bd64887665ac8', src: 'https://bauval.org/22/bb00a70428be788e817bd64887665ac8', width: 300, height: 250 },
   /** Native banner above the footer: its script address and the id of the div it fills. */
-  native: { src: '', container: '' },
+  native: { src: 'https://bauval.org/21/3b16a61156d00f444e378bb3a99375c6', container: 'container-3b16a61156d00f444e378bb3a99375c6' },
 };
 
 export type BannerUnit = 'top' | 'rectangle';
@@ -105,5 +105,5 @@ export function showMessage(ask: boolean, choice: AdChoice | null): boolean {
 /** The page Adsterra's banner code expects, alone in its own frame. */
 export function bannerDoc(unit: { key: string; src: string; width: number; height: number }): string {
   const options = JSON.stringify({ key: unit.key, format: 'iframe', height: unit.height, width: unit.width, params: {} });
-  return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>atOptions=${options};</script><script src="${unit.src}"></script></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body><script>atOptions=${options};</script><script data-cfasync="false" src="${unit.src}"></script></body></html>`;
 }

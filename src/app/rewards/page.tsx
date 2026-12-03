@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ChevronDown } from 'lucide-react';
 
+import { AdsterraBanner } from '@/components/ads/site-ads';
 import { GiveawayBanner } from '@/components/giveaway/giveaway-banner';
 import { ClaimNudge } from '@/components/rewards/claim-nudge';
 import { DailyGift } from '@/components/rewards/daily-gift';
@@ -145,6 +146,9 @@ export default async function RewardsPage() {
           </ul>
         </section>
       ) : null}
+
+      {/* Site ad (2026-12-03): after the rewards, never between a reward and its Claim button. */}
+      <AdsterraBanner unit="rectangle" />
 
       {hero ? <FollowBand /> : null}
 
