@@ -355,7 +355,7 @@ function MyEntries({ status, onChange }: { status: Status; onChange: () => Promi
   const [copied, setCopied] = useState<string | null>(null);
   const link = `https://brawlzone.net/giveaway?ref=${status.code}`;
   const { entries } = status;
-  const share = encodeURIComponent(t('Free Brawl Stars giveaway: win a €10 gift card for the Brawl Pass. Enter here:') + ' ' + link);
+  const share = encodeURIComponent(t('Free Brawl Stars giveaway: win the Whale Watch Nita skin. Enter here:') + ' ' + link);
 
   function copy(text: string, what: string) {
     navigator.clipboard?.writeText(text).then(() => setCopied(what)).catch(() => {});

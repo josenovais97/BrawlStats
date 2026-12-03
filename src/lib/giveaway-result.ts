@@ -25,13 +25,13 @@ export interface GiveawayResult {
 
 const HEX64 = /^[0-9a-f]{64}$/;
 
-/** The file as a result, or null for anything that does not add up. */
-export function parseGiveawayResult(raw: unknown): GiveawayResult | null {
+/** The file as a result for giveaway `id`, or null for anything that does not add up. */
+export function parseGiveawayResult(raw: unknown, id = GIVEAWAY.id): GiveawayResult | null {
   const r = raw as {
     giveaway?: unknown; winner?: { name?: unknown; tag?: unknown }; ticket?: unknown; tickets?: unknown; round?: unknown;
     randomness?: unknown; digest?: unknown; video?: unknown; list?: unknown;
   } | null;
-  if (!r || r.giveaway !== GIVEAWAY.id || !Array.isArray(r.list)) return null;
+  if (!r || r.giveaway !== id || !Array.isArray(r.list)) return null;
   const name = typeof r.winner?.name === 'string' ? r.winner.name.trim() : '';
   if (!name || name.length > 40) return null;
   if (typeof r.randomness !== 'string' || !HEX64.test(r.randomness) || typeof r.digest !== 'string' || !HEX64.test(r.digest)) return null;

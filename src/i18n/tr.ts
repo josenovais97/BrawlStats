@@ -5693,4 +5693,44 @@ export const TR: Record<string, string> = {
     "Bir Destekçinin profiline verilen tebrikler de aynı şekilde sayılır: yalnızca sayılar, kimin verdiği asla.",
   "Friend challenges you send or receive in the app, and the daily challenge puzzles you finish there, are sent with your player tag so your friends' apps can show them. Challenges are deleted after 30 days and puzzle results after 14.":
     "Uygulamada gönderdiğin ya da aldığın arkadaş meydan okumaları ve orada bitirdiğin günlük bulmacalar, arkadaşlarının uygulamaları gösterebilsin diye oyuncu etiketinle gönderilir. Meydan okumalar 30 gün, bulmaca sonuçları 14 gün sonra silinir.",
+  "Brawl Stars giveaway: win the Whale Watch Nita skin":
+    "Brawl Stars çekilişi: Whale Watch Nita kostümünü kazan",
+  "BrawlZone (brawlzone.net), an unofficial Brawl Stars fan project. Contact: {email}. The skins come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "BrawlZone (brawlzone.net), resmi olmayan bir Brawl Stars hayran projesi. İletişim: {email}. Kostümler Supercell Creators programından geliyor; çekilişin kendisi Supercell, Google, Apple, YouTube, TikTok, Instagram veya Discord tarafından yürütülmez veya onaylanmaz.",
+  "Enter once and you are in every draw until you win.":
+    "Bir kez katıl, kazanana kadar her çekilişte yer al.",
+  "Every winner is revealed in a video":
+    "Her kazanan bir videoda açıklanacak",
+  "Fake tags, fake email addresses, other people's tags or several entries for one person are removed, along with any points they brought. At most {n} entries a day are accepted from one network. Winners are checked before being announced.":
+    "Sahte etiketler, sahte e-posta adresleri, başkalarının etiketleri veya bir kişi için birden fazla katılım, getirdikleri puanlarla birlikte silinir. Bir ağdan günde en fazla {n} katılım kabul edilir. Kazananlar duyurulmadan önce kontrol edilir.",
+  "Giveaway: win the Whale Watch Nita skin":
+    "Çekiliş: Whale Watch Nita kostümünü kazan",
+  "More points, more chances. Winners are drawn at random every week, with a public random number nobody can know in advance, so nobody can rig it, us included.":
+    "Daha fazla puan, daha fazla şans. Kazananlar her hafta, kimsenin önceden bilemeyeceği herkese açık rastgele bir sayıyla rastgele çekilir; bu yüzden biz dahil kimse hile yapamaz.",
+  "Next draw in":
+    "Sonraki çekilişe",
+  "Run by BrawlZone, an unofficial fan project. The skins come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "Resmi olmayan bir hayran projesi olan BrawlZone tarafından düzenlenir. Kostümler Supercell Creators programından geliyor; çekilişin kendisi Supercell, Google, Apple, YouTube, TikTok, Instagram veya Discord tarafından yürütülmez veya onaylanmaz.",
+  "The draws":
+    "Çekilişler",
+  "We email each winner their link from {email}. If the skin is not claimed within 14 days, or the winner breaks these rules, a new winner is drawn the same way.":
+    "Her kazanana bağlantısını {email} adresinden e-postayla göndeririz. Kostüm 14 gün içinde alınmazsa ya da kazanan bu kuralları ihlal ederse aynı şekilde yeni bir kazanan çekilir.",
+  "Win the Whale Watch Nita skin":
+    "Whale Watch Nita kostümünü kazan",
+  "{k} winners are drawn on each of these dates: {dates}, at 20:00 UTC. Each draw uses every entry made before it, weighted by points (each point is one ticket), and the first drand public randomness round after the draw time (drand.love). A winner leaves the later draws; everyone else stays in. After each draw the entry list (tags and points, no emails) and the round used are published so anyone can check it. Winners are announced in a video and on brawlzone.net.":
+    "Şu tarihlerin her birinde {k} kazanan çekilir: {dates}, saat 20:00 UTC. Her çekiliş, ondan önce yapılan tüm katılımları puanlara göre ağırlıklı olarak (her puan bir bilet) ve çekiliş saatinden sonraki ilk drand herkese açık rastgelelik turunu (drand.love) kullanır. Kazanan sonraki çekilişlerden çıkar; diğer herkes devam eder. Her çekilişten sonra katılım listesi (etiketler ve puanlar, e-posta yok) ve kullanılan tur yayınlanır, böylece herkes kontrol edebilir. Kazananlar bir videoda ve brawlzone.net'te duyurulur.",
+  "{n} Whale Watch Nita skins for Brawl Stars, one per winner. Each winner gets a personal link by email that adds the skin in the game; it works until {date}. The prize cannot be swapped for cash.":
+    "Brawl Stars için {n} Whale Watch Nita kostümü, kazanan başına bir tane. Her kazanan, kostümü oyuna ekleyen kişisel bir bağlantıyı e-postayla alır; bağlantı {date} tarihine kadar çalışır. Ödül nakde çevrilemez.",
+  "{n} Whale Watch Nita skins, 2 drawn every week until New Year. Free to enter with your player tag. More points, more chances.":
+    "{n} Whale Watch Nita kostümü, Yılbaşına kadar her hafta 2 tane çekiliyor. Oyuncu etiketinle ücretsiz katıl. Daha fazla puan, daha fazla şans.",
+  "{n} skins":
+    "{n} kostüm",
+  "{n} skins to give away: 2 winners every week until New Year. Free to enter. Next draw: {date}.":
+    "Dağıtılacak {n} kostüm: Yılbaşına kadar her hafta 2 kazanan. Katılım ücretsiz. Sonraki çekiliş: {date}.",
+  "{n} skins, 2 winners every week until New Year. Free to enter.":
+    "{n} kostüm, Yılbaşına kadar her hafta 2 kazanan. Katılım ücretsiz.",
+  "Free Brawl Stars giveaway: win the Whale Watch Nita skin. Enter here:":
+    "Ücretsiz Brawl Stars çekilişi: Whale Watch Nita kostümünü kazan. Buradan katıl:",
+  "Win the Whale Watch Nita skin: {n} to give away, free to enter.":
+    "Whale Watch Nita kostümünü kazan: {n} tane dağıtılıyor, katılım ücretsiz.",
 };

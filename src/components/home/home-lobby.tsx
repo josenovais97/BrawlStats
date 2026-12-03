@@ -3,7 +3,7 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import { Countdown } from '@/components/giveaway/countdown';
 import { getDailyGift, getFreeRewards } from '@/lib/free-rewards';
-import { BRAWL_PASS_ART, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_FALLBACK_ART, hasClosed } from '@/lib/giveaway';
+import { GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_ART, hasClosed, nextDraw } from '@/lib/giveaway';
 import { localePath } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
 import { getT } from '@/lib/t';
@@ -84,17 +84,14 @@ export async function HomeLobby() {
             href={lp('/giveaway')}
             tone="linear-gradient(180deg, #a06bff 0%, #5a2fd1 100%)"
             label={t('Giveaway')}
-            badge={<Countdown to={GIVEAWAY.closesAt} />}
-            title={t('Win a €10 gift card for the Brawl Pass')}
+            badge={<Countdown to={nextDraw() ?? GIVEAWAY.closesAt} />}
+            title={t('Win the Whale Watch Nita skin')}
             cta={t('Enter for free')}
             ctaClass="bg-brand text-brand-ink"
             umami="giveaway_banner"
             art={
-              /* The Brawl Pass, falling back to our box if the Fan Kit's art does not load. */
-              <object data={BRAWL_PASS_ART} type="image/png" aria-label={t('Brawl Pass')} className="reward-float block h-32 w-52 sm:h-36 sm:w-56">
-                {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed icon */}
-                <img src={PRIZE_FALLBACK_ART} alt="" width={140} height={140} className="mx-auto size-32 object-contain" />
-              </object>
+              /* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */
+              <img src={PRIZE_ART} alt={GIVEAWAY.prize} width={198} height={300} className="reward-float block h-36 w-auto sm:h-40" />
             }
           />
         ) : null}

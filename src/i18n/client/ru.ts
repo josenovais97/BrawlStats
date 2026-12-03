@@ -668,4 +668,8 @@ export const CLIENT_RU: Record<string, string> = {
     "Частота банов",
   "{k} kills, {d} deaths":
     "Убийств: {k}, смертей: {d}",
+  "Free Brawl Stars giveaway: win the Whale Watch Nita skin. Enter here:":
+    "Бесплатный розыгрыш Brawl Stars: выиграй скин Whale Watch Nita. Участвуй здесь:",
+  "Win the Whale Watch Nita skin: {n} to give away, free to enter.":
+    "Выиграй скин Whale Watch Nita: разыгрываем {n}, участие бесплатное.",
 };

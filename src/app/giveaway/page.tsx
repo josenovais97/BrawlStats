@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Countdown } from '@/components/giveaway/countdown';
 import { GiveawayEnded } from '@/components/giveaway/giveaway-ended';
 import { GiveawayPanel } from '@/components/giveaway/giveaway-panel';
-import { BRAWL_PASS_ART, DISCORD_BONUS, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_FALLBACK_ART, hasClosed, isOpen, notOpenYet } from '@/lib/giveaway';
+import { DISCORD_BONUS, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_ART, PRIZE_COUNT, hasClosed, isOpen, nextDraw, notOpenYet } from '@/lib/giveaway';
 import { leaderboard } from '@/lib/giveaway-data';
 import { getGiveawayResult } from '@/lib/giveaway-result';
 import { localePath } from '@/lib/i18n';
@@ -14,9 +14,9 @@ import { getT } from '@/lib/t';
 import { DATE_LOCALE } from '@/lib/i18n';
 
 /**
- * The first BrawlZone giveaway (2026-10-27): a €10 gift card, one month, won
- * by whoever has the most points -- for entering, for confirming in Discord
- * and for every friend they bring. Built to bring visits and followers; see
+ * The BrawlZone giveaway. Now the second one (2026-12-03): eight Whale Watch
+ * Nita skins, two drawn every week until New Year, tickets from entering,
+ * Discord, follows and friends. Built to bring visits and followers; see
  * lib/giveaway for the rules as code. The leaderboard is the hook: names and
  * points only, refreshed with the page every five minutes.
  */
@@ -36,8 +36,8 @@ export function generateMetadata(): Metadata {
   }
   return {
     alternates: { canonical: '/giveaway' },
-    title: t('Brawl Stars giveaway: win a €10 gift card for the Brawl Pass'),
-    description: t('Free to enter with your player tag. Get points on Discord, for following and for every friend you bring. More points, more chances.'),
+    title: t('Brawl Stars giveaway: win the Whale Watch Nita skin'),
+    description: t('{n} Whale Watch Nita skins, 2 drawn every week until New Year. Free to enter with your player tag. More points, more chances.', { n: PRIZE_COUNT }),
     ...(GIVEAWAY_PUBLIC ? {} : { robots: { index: false, follow: false } }),
   };
 }
@@ -52,13 +52,15 @@ export default async function GiveawayPage() {
   const opens = new Date(GIVEAWAY.opensAt).toLocaleString(DATE_LOCALE[locale], {
     day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
   });
-  const ends = new Date(GIVEAWAY.closesAt).toLocaleString(DATE_LOCALE[locale], {
-    day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
+  const next = nextDraw() ?? GIVEAWAY.closesAt;
+  const nextLabel = new Date(next).toLocaleString(DATE_LOCALE[locale], {
+    weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
   });
+  const day = (iso: string) => new Date(iso).toLocaleDateString(DATE_LOCALE[locale], { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
   const follow = (text: string) => (
     <section className="rounded-3xl bg-surface p-6 text-center sm:p-8">
-      <h2 className="display text-2xl">{t('The winner is revealed in a video')}</h2>
+      <h2 className="display text-2xl">{t('Every winner is revealed in a video')}</h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted">{text}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-3">
         <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="btn-game bg-[#ff0033] px-5 py-3 text-white [--btn-shadow:#a3001f]">YouTube</a>
@@ -85,24 +87,37 @@ export default async function GiveawayPage() {
         <div aria-hidden className="reward-rays" />
         <p className="inline-flex items-center gap-2 rounded-full bg-black/35 px-3 py-1.5 text-sm font-semibold">
           <span className="live-dot" />
-          {t('Ends in')} <Countdown to={GIVEAWAY.closesAt} />
+          {t('Next draw in')} <Countdown to={next} />
         </p>
         <div className="relative mx-auto mt-6 w-fit">
-          {/* The Brawl Pass, falling back to our box if the wiki's art does not load. */}
-          <object data={BRAWL_PASS_ART} type="image/png" aria-label={t('Brawl Pass')} className="reward-float mx-auto block h-32 w-52 sm:h-56 sm:w-96">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed icon */}
-            <img src={PRIZE_FALLBACK_ART} alt="" width={240} height={240} className="mx-auto size-32 object-contain sm:size-56" />
-          </object>
-          <span className="display absolute -right-4 -top-2 rotate-12 rounded-2xl border-[3px] border-[#10142a] bg-brand px-3 py-1 text-3xl text-brand-ink shadow-[0_4px_0_#10142a]">
-            €10
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */}
+          <img
+            src={PRIZE_ART}
+            alt={GIVEAWAY.prize}
+            width={198}
+            height={300}
+            className="reward-float mx-auto block h-44 w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] sm:h-64"
+          />
+          <span className="display absolute -right-8 top-2 rotate-12 rounded-2xl border-[3px] border-[#10142a] bg-brand px-3 py-1 text-3xl text-brand-ink shadow-[0_4px_0_#10142a]">
+            ×{PRIZE_COUNT}
           </span>
         </div>
         <h1 className="display text-game-stroke mx-auto mt-4 max-w-2xl text-4xl leading-tight text-white sm:text-6xl">
-          {t('Win a €10 gift card for the Brawl Pass')}
+          {t('Win the Whale Watch Nita skin')}
         </h1>
         <p className="mx-auto mt-3 max-w-md text-white/80">
-          {t('Google Play or App Store, your choice. Free to enter. One winner on {date}.', { date: ends })}
+          {t('{n} skins to give away: 2 winners every week until New Year. Free to enter. Next draw: {date}.', { n: PRIZE_COUNT, date: nextLabel })}
         </p>
+        <ol className="mx-auto mt-5 flex max-w-md flex-wrap justify-center gap-2 text-sm">
+          {GIVEAWAY.draws.map((d) => {
+            const done = Date.parse(d) < Date.parse(next);
+            return (
+              <li key={d} className={`rounded-full px-3 py-1 font-semibold ${done ? 'bg-black/25 text-white/50 line-through' : d === next ? 'bg-brand text-brand-ink' : 'bg-black/35 text-white'}`}>
+                {day(d)} · {t('{n} skins', { n: GIVEAWAY.winnersPerDraw })}
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       {/* Straight after the prize (2026-10-30): below the points cards the form
@@ -126,7 +141,10 @@ export default async function GiveawayPage() {
             </li>
           ))}
         </ul>
-        <p className="text-sm text-muted">{t('Every point is a ticket in the draw: someone with 10 points is 10 times as likely to win as someone with 1.')}</p>
+        <p className="text-sm text-muted">
+          {t('Every point is a ticket in the draw: someone with 10 points is 10 times as likely to win as someone with 1.')}{' '}
+          {t('Enter once and you are in every draw until you win.')}
+        </p>
       </section>
 
       {follow(t('Follow so you see it the moment it is out, and claim your follow points on your entry page above.'))}
@@ -147,13 +165,13 @@ export default async function GiveawayPage() {
           <p className="rounded-2xl bg-surface p-5 text-sm text-muted">{t('Nobody yet. Enter now and you are first.')}</p>
         )}
         <p className="text-sm text-muted">
-          {t('More points, more chances. The winner is drawn at random when it ends, with a public random number nobody can know in advance, so nobody can rig it, us included.')}{' '}
+          {t('More points, more chances. Winners are drawn at random every week, with a public random number nobody can know in advance, so nobody can rig it, us included.')}{' '}
           <Link href={lp('/giveaway/rules')} className="font-semibold text-brand hover:underline">{t('Read the full rules')}</Link>
         </p>
       </section>
 
       <p className="text-xs leading-relaxed text-muted">
-        {t('Run by BrawlZone, an unofficial fan project. Not sponsored, endorsed or run by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.')}
+        {t('Run by BrawlZone, an unofficial fan project. The skins come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.')}
       </p>
     </div>
   );

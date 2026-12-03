@@ -79,8 +79,9 @@ export async function enter(input: {
   // A referral counts only from an existing entry, and never from your own.
   let referredBy: string | null = null;
   if (isCode(input.ref)) {
-    const referrer = await prisma.giveawayEntry.findUnique({ where: { code: input.ref }, select: { code: true, ipHash: true } });
-    if (referrer && referrer.ipHash !== hash) referredBy = referrer.code;
+    // An old giveaway's link counts for nobody: its entry is not in this one.
+    const referrer = await prisma.giveawayEntry.findUnique({ where: { code: input.ref }, select: { code: true, ipHash: true, giveaway: true } });
+    if (referrer && referrer.giveaway === GIVEAWAY.id && referrer.ipHash !== hash) referredBy = referrer.code;
   }
 
   for (let attempt = 0; attempt < 3; attempt++) {

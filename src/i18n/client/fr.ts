@@ -668,4 +668,8 @@ export const CLIENT_FR: Record<string, string> = {
     "Taux de ban",
   "{k} kills, {d} deaths":
     "{k} éliminations, {d} morts",
+  "Free Brawl Stars giveaway: win the Whale Watch Nita skin. Enter here:":
+    "Concours Brawl Stars gratuit : gagne le skin Whale Watch Nita. Participe ici :",
+  "Win the Whale Watch Nita skin: {n} to give away, free to enter.":
+    "Gagne le skin Whale Watch Nita : {n} à gagner, participation gratuite.",
 };

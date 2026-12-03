@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 import { useLp } from '@/components/i18n/use-lp';
 import { useT } from '@/components/i18n/use-t';
-import { GIVEAWAY_PUBLIC, hasClosed } from '@/lib/giveaway';
+import { GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_COUNT, hasClosed } from '@/lib/giveaway';
 import { INTL_LOCALES } from '@/lib/i18n';
 
 /**
@@ -19,8 +19,8 @@ import { INTL_LOCALES } from '@/lib/i18n';
  * (the Play listing promises a clean panel, like AdsenseLoader's AD_FREE),
  * nor on the giveaway's own pages. Gone once the giveaway closes.
  */
-/** The X hides it on this browser for a week (owner, 2026-10-28). */
-const DISMISS_KEY = 'bz-giveaway-strip';
+/** The X hides it on this browser for a week (owner, 2026-10-28), per giveaway so the next one still shows. */
+const DISMISS_KEY = `bz-giveaway-strip-${GIVEAWAY.id}`;
 const WEEK = 7 * 86_400_000;
 
 // Also not where the page has its own giveaway banner (2026-10-30): on the
@@ -67,7 +67,7 @@ export function GiveawayStrip() {
         data-umami-event-from="strip"
         className="block py-2 pl-4 pr-11 text-center text-sm font-semibold hover:brightness-110"
       >
-        🎁 {t('Win the Brawl Pass: free giveaway, more points = more chances.')}{' '}
+        🎁 {t('Win the Whale Watch Nita skin: {n} to give away, free to enter.', { n: PRIZE_COUNT })}{' '}
         <span className="font-bold text-brand underline">{t('Enter now')}</span>
       </Link>
       <button

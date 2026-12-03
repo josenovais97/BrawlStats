@@ -5694,4 +5694,44 @@ export const FR: Record<string, string> = {
     "Les kudos donnés sur le profil d'un Soutien sont comptés de la même façon : seulement les nombres, jamais qui les a donnés.",
   "Friend challenges you send or receive in the app, and the daily challenge puzzles you finish there, are sent with your player tag so your friends' apps can show them. Challenges are deleted after 30 days and puzzle results after 14.":
     "Les défis entre amis que tu envoies ou reçois dans l'app, et les énigmes du défi du jour que tu y termines, sont envoyés avec ton tag de joueur pour que les apps de tes amis puissent les afficher. Les défis sont supprimés après 30 jours et les résultats des énigmes après 14.",
+  "Brawl Stars giveaway: win the Whale Watch Nita skin":
+    "Concours Brawl Stars : gagne le skin Whale Watch Nita",
+  "BrawlZone (brawlzone.net), an unofficial Brawl Stars fan project. Contact: {email}. The skins come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "BrawlZone (brawlzone.net), un projet de fan Brawl Stars non officiel. Contact : {email}. Les skins viennent du programme Supercell Creators ; le concours lui-même n'est ni organisé ni approuvé par Supercell, Google, Apple, YouTube, TikTok, Instagram ou Discord.",
+  "Enter once and you are in every draw until you win.":
+    "Participe une fois et tu es dans chaque tirage jusqu'à ce que tu gagnes.",
+  "Every winner is revealed in a video":
+    "Chaque gagnant est révélé dans une vidéo",
+  "Fake tags, fake email addresses, other people's tags or several entries for one person are removed, along with any points they brought. At most {n} entries a day are accepted from one network. Winners are checked before being announced.":
+    "Les faux tags, les fausses adresses e-mail, les tags d'autres personnes ou plusieurs participations pour une seule personne sont supprimés, avec tous les points qu'ils ont rapportés. Au maximum {n} participations par jour sont acceptées depuis un même réseau. Les gagnants sont vérifiés avant d'être annoncés.",
+  "Giveaway: win the Whale Watch Nita skin":
+    "Concours : gagne le skin Whale Watch Nita",
+  "More points, more chances. Winners are drawn at random every week, with a public random number nobody can know in advance, so nobody can rig it, us included.":
+    "Plus de points, plus de chances. Les gagnants sont tirés au sort chaque semaine, avec un nombre aléatoire public que personne ne peut connaître à l'avance, donc personne ne peut truquer le tirage, pas même nous.",
+  "Next draw in":
+    "Prochain tirage dans",
+  "Run by BrawlZone, an unofficial fan project. The skins come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "Organisé par BrawlZone, un projet de fan non officiel. Les skins viennent du programme Supercell Creators ; le concours lui-même n'est ni organisé ni approuvé par Supercell, Google, Apple, YouTube, TikTok, Instagram ou Discord.",
+  "The draws":
+    "Les tirages",
+  "We email each winner their link from {email}. If the skin is not claimed within 14 days, or the winner breaks these rules, a new winner is drawn the same way.":
+    "Nous envoyons à chaque gagnant son lien depuis {email}. Si le skin n'est pas récupéré sous 14 jours, ou si le gagnant enfreint ce règlement, un nouveau gagnant est tiré de la même façon.",
+  "Win the Whale Watch Nita skin":
+    "Gagne le skin Whale Watch Nita",
+  "{k} winners are drawn on each of these dates: {dates}, at 20:00 UTC. Each draw uses every entry made before it, weighted by points (each point is one ticket), and the first drand public randomness round after the draw time (drand.love). A winner leaves the later draws; everyone else stays in. After each draw the entry list (tags and points, no emails) and the round used are published so anyone can check it. Winners are announced in a video and on brawlzone.net.":
+    "{k} gagnants sont tirés au sort à chacune de ces dates : {dates}, à 20:00 UTC. Chaque tirage utilise toutes les participations faites avant lui, pondérées par les points (chaque point est un ticket), et le premier tirage public d'aléa drand après l'heure du tirage (drand.love). Un gagnant ne participe plus aux tirages suivants ; tous les autres restent dedans. Après chaque tirage, la liste des participants (tags et points, sans e-mails) et le tirage utilisé sont publiés pour que tout le monde puisse vérifier. Les gagnants sont annoncés dans une vidéo et sur brawlzone.net.",
+  "{n} Whale Watch Nita skins for Brawl Stars, one per winner. Each winner gets a personal link by email that adds the skin in the game; it works until {date}. The prize cannot be swapped for cash.":
+    "{n} skins Whale Watch Nita pour Brawl Stars, un par gagnant. Chaque gagnant reçoit par e-mail un lien personnel qui ajoute le skin dans le jeu ; il fonctionne jusqu'au {date}. Le prix ne peut pas être échangé contre de l'argent.",
+  "{n} Whale Watch Nita skins, 2 drawn every week until New Year. Free to enter with your player tag. More points, more chances.":
+    "{n} skins Whale Watch Nita, 2 tirés au sort chaque semaine jusqu'au Nouvel An. Participation gratuite avec ton tag de joueur. Plus de points, plus de chances.",
+  "{n} skins":
+    "{n} skins",
+  "{n} skins to give away: 2 winners every week until New Year. Free to enter. Next draw: {date}.":
+    "{n} skins à gagner : 2 gagnants chaque semaine jusqu'au Nouvel An. Participation gratuite. Prochain tirage : {date}.",
+  "{n} skins, 2 winners every week until New Year. Free to enter.":
+    "{n} skins, 2 gagnants chaque semaine jusqu'au Nouvel An. Participation gratuite.",
+  "Free Brawl Stars giveaway: win the Whale Watch Nita skin. Enter here:":
+    "Concours Brawl Stars gratuit : gagne le skin Whale Watch Nita. Participe ici :",
+  "Win the Whale Watch Nita skin: {n} to give away, free to enter.":
+    "Gagne le skin Whale Watch Nita : {n} à gagner, participation gratuite.",
 };
