@@ -135,9 +135,10 @@ android {
       // The real AdMob app and its one banner (1.46).
       manifestPlaceholders["admobAppId"] = "ca-app-pub-9381565116085110~9819416082"
       buildConfigField("String", "BANNER_UNIT", "\"ca-app-pub-9381565116085110/8599889090\"")
-      // The real rewarded unit (1.47). Empty turns the video off in the
-      // release, so it ships dark until the owner creates the unit in AdMob.
-      buildConfigField("String", "REWARDED_UNIT", "\"\"")
+      // The real rewarded unit (1.47, "Pass x2 XP", made by the owner
+      // 2026-12-03). One unit for every reward (2x XP, the Prism ring, a
+      // friend place); the app's own app_rewarded counts say which.
+      buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-9381565116085110/6470944422\"")
     }
     /*
      * "Bubble Test" (1.40): a release build under its own package and name,

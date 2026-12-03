@@ -142,11 +142,24 @@ object BubbleLook {
         prefs(context).edit().putBoolean(KEY_FX, on).apply()
     }
 
-    /** The ring the bubble wears (1.43): only one the player owns. */
-    fun ring(context: Context): String? =
-        prefs(context).getString(KEY_RING, null)?.takeIf {
-            it in Pass.owned(context) || (it == Rings.SUPPORTER.id && Supporter.active(context))
-        }
+    /**
+     * The ring the bubble wears (1.43): only one the player owns. The Prism
+     * ring (VideoRing) while its 24 hours last, then the ring worn before it.
+     */
+    fun ring(context: Context): String? {
+        val id = prefs(context).getString(KEY_RING, null) ?: return null
+        if (canWear(context, id)) return id
+        if (id == Rings.PRISM.id) return VideoRing.before(context)?.takeIf { canWear(context, it) }
+        return null
+    }
+
+    /** The ring chosen, worn or not (VideoRing keeps it to go back to). */
+    fun chosenRing(context: Context): String? = prefs(context).getString(KEY_RING, null)
+
+    private fun canWear(context: Context, id: String): Boolean =
+        id in Pass.owned(context) ||
+            (id == Rings.SUPPORTER.id && Supporter.active(context)) ||
+            (id == Rings.PRISM.id && VideoRing.active(context))
 
     fun setRing(context: Context, id: String?) {
         prefs(context).edit().apply { if (id == null) remove(KEY_RING) else putString(KEY_RING, id) }.apply()

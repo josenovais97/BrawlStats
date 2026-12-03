@@ -168,7 +168,7 @@ object Ads {
     /** Consent allows ads: the banner, and a rewarded video waiting (1.47). */
     private fun adsAllowed(activity: Activity) {
         showBanner(activity)
-        loadRewarded(activity) { changed?.invoke() }
+        loadRewarded(activity, onReady = { changed?.invoke() })
     }
 
     /** The EU consent message asks for a way back to it; Settings shows one when it applies. */
@@ -240,6 +240,14 @@ object Ads {
     private var rewarded: RewardedAd? = null
     private var rewardedLoading = false
     private val rewardedListeners = mutableListOf<() -> Unit>()
+    private val rewardedFailures = mutableListOf<() -> Unit>()
+
+    private fun rewardedFailed() {
+        rewardedListeners.clear()
+        val waiting = rewardedFailures.toList()
+        rewardedFailures.clear()
+        waiting.forEach { it() }
+    }
 
     /** This build has a rewarded video to offer at all. */
     val REWARDED: Boolean get() = BuildConfig.REWARDED_UNIT.isNotEmpty()
@@ -247,19 +255,31 @@ object Ads {
     /** A video is loaded and the player may watch it. */
     fun rewardedReady(context: Context): Boolean = REWARDED && rewarded != null && !removed(context)
 
-    /** Fetches a video if none is waiting; [onReady] runs once one is. */
-    fun loadRewarded(activity: Activity, onReady: (() -> Unit)? = null) {
-        if (!REWARDED || removed(activity) || activity.isFinishing || activity.isDestroyed) return
+    /**
+     * Fetches a video if none is waiting; [onReady] runs once one is, and
+     * [onFailed] (2026-12-03) when none can come: no unit, Supporter, no
+     * consent yet, or Google had none to give.
+     */
+    fun loadRewarded(activity: Activity, onReady: (() -> Unit)? = null, onFailed: (() -> Unit)? = null) {
+        if (!REWARDED || removed(activity) || activity.isFinishing || activity.isDestroyed) {
+            onFailed?.invoke()
+            return
+        }
         if (rewarded != null) { onReady?.invoke(); return }
         if (onReady != null) rewardedListeners += onReady
+        if (onFailed != null) rewardedFailures += onFailed
         if (rewardedLoading) return
-        if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
+        if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) {
+            rewardedFailed()
+            return
+        }
         initAds(activity)
         rewardedLoading = true
         RewardedAd.load(activity, BuildConfig.REWARDED_UNIT, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
             override fun onAdLoaded(ad: RewardedAd) {
                 rewardedLoading = false
                 rewarded = ad
+                rewardedFailures.clear()
                 val waitingNow = rewardedListeners.toList()
                 rewardedListeners.clear()
                 waitingNow.forEach { it() }
@@ -267,7 +287,7 @@ object Ads {
 
             override fun onAdFailedToLoad(error: LoadAdError) {
                 rewardedLoading = false
-                rewardedListeners.clear()
+                rewardedFailed()
             }
         })
     }

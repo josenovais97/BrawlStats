@@ -256,11 +256,7 @@ private fun MainActivity.raceRow(r: Challenges.Race, myName: String, friend: Boo
             addView(
                 Ui.text(this@raceRow, getString(R.string.challenge_add, r.otherName), 13f, Ui.GOLD, bold = true).apply {
                     setOnClickListener {
-                        val app = applicationContext
-                        Thread {
-                            Friends.add(app, r.other)
-                            runOnUiThread { if (!isFinishing && !isDestroyed) paintSquad() }
-                        }.start()
+                        addChallenger(r.other)
                     }
                 },
             )
@@ -316,4 +312,16 @@ private fun MainActivity.pickChallenge() {
         }
         .setNegativeButton(android.R.string.cancel, null)
         .show()
+}
+
+/** "Add {name}" on a challenge from someone not yet a friend; a full list offers a place (friendsFull). */
+private fun MainActivity.addChallenger(tag: String) {
+    val app = applicationContext
+    Thread {
+        val result = Friends.add(app, tag)
+        runOnUiThread {
+            if (isFinishing || isDestroyed) return@runOnUiThread
+            if (result == Friends.AddResult.FULL) friendsFull { addChallenger(tag) } else paintSquad()
+        }
+    }.start()
 }

@@ -728,4 +728,17 @@
     <string name="daily_zoom">줌</string>
     <string name="daily_nudge_title">%d일 연속 기록을 이어가세요</string>
     <string name="daily_nudge_text">오늘의 브롤러 3명이 기다려요.</string>
+    <string name="ring_prism">프리즘</string>
+    <string name="ring_video_watch">▶ 24시간</string>
+    <string name="ring_video_left">%d시간 남음</string>
+    <string name="ring_video_button">▶ 영상 보기: 프리즘 링 24시간</string>
+    <string name="ring_video_started">프리즘 링 24시간 착용.</string>
+    <string name="rewarded_loading">영상 불러오는 중…</string>
+    <string name="rewarded_none">지금은 영상이 없어요. 잠시 후 다시 시도하세요.</string>
+    <string name="friend_place_title">친구 한 명 더</string>
+    <string name="friend_place_body">첫 친구는 무료예요. 그다음부터는 한 명마다 짧은 영상을 하나씩, 최대 %1$d명까지. 서포터는 %2$d자리, 영상 없음.</string>
+    <string name="friend_place_watch">영상 보기</string>
+    <string name="friend_place_supporter">서포터 되기</string>
+    <string name="friend_place_done">자리가 열렸어요. 친구를 추가하세요.</string>
+    <string name="friend_place_free">지금은 영상이 없어서 이번엔 무료예요.</string>
 </resources>

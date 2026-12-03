@@ -38,6 +38,8 @@ object Rings {
         val supporter: Boolean = false,
         /** 1.47: the Rookie ring, only from the first days' checklist (Start). */
         val starter: Boolean = false,
+        /** 2026-12-03: the Prism ring, worn for 24 hours after a rewarded video (VideoRing). */
+        val video: Boolean = false,
     )
 
     /**
@@ -81,7 +83,21 @@ object Rings {
         starter = true,
     )
 
-    val ALL = listOf(SUPPORTER) + COMMON + LEGENDARY + ROOKIE
+    /**
+     * The Prism ring (2026-12-03, owner: "add another one for a cool ring"):
+     * a pastel hologram with four sparks, 24 hours per rewarded video
+     * (VideoRing). Supporters wear it whenever they like.
+     */
+    val PRISM = Ring(
+        "prism",
+        R.string.ring_prism,
+        intArrayOf(0xFFFFFFFF.toInt(), 0xFFFF9AE8.toInt(), 0xFF9AF0FF.toInt(), 0xFFFFFFFF.toInt(), 0xFFFFF39A.toInt(), 0xFFB79AFF.toInt(), 0xFFFFFFFF.toInt()),
+        legendary = true,
+        sparks = 4,
+        video = true,
+    )
+
+    val ALL = listOf(SUPPORTER, PRISM) + COMMON + LEGENDARY + ROOKIE
 
     /** The tier each common ring comes from. */
     val COMMON_TIER = mapOf("spark" to 2, "ember" to 4, "frost" to 6, "toxic" to 8)

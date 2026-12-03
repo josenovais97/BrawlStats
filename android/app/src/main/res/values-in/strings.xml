@@ -728,4 +728,17 @@
     <string name="daily_zoom">Zoom</string>
     <string name="daily_nudge_title">Jaga runtunan %d harimu</string>
     <string name="daily_nudge_text">Tiga brawler hari ini menunggumu.</string>
+    <string name="ring_prism">Prisma</string>
+    <string name="ring_video_watch">▶ 24 jam</string>
+    <string name="ring_video_left">sisa %d jam</string>
+    <string name="ring_video_button">▶ Tonton video: cincin Prisma selama 24 jam</string>
+    <string name="ring_video_started">Cincin Prisma aktif selama 24 jam.</string>
+    <string name="rewarded_loading">Memuat video…</string>
+    <string name="rewarded_none">Belum ada video. Coba lagi sebentar lagi.</string>
+    <string name="friend_place_title">Satu teman lagi</string>
+    <string name="friend_place_body">Teman pertamamu gratis. Tonton video singkat untuk setiap teman berikutnya, sampai %1$d. Pendukung dapat %2$d tempat tanpa video.</string>
+    <string name="friend_place_watch">Tonton video</string>
+    <string name="friend_place_supporter">Jadi Pendukung</string>
+    <string name="friend_place_done">Tempat terbuka. Tambahkan temanmu.</string>
+    <string name="friend_place_free">Belum ada video, jadi yang ini gratis.</string>
 </resources>

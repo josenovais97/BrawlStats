@@ -249,16 +249,18 @@ class PassActivity : AppCompatActivity() {
         box.removeAllViews()
         val owned = Pass.owned(this)
         val equipped = BubbleLook.ring(this)
-        val cells = listOf<Rings.Ring?>(null) + Rings.ALL
+        // The Prism ring (VideoRing) only where a video can earn it, or for Supporters.
+        val cells = listOf<Rings.Ring?>(null) + Rings.ALL.filter { !it.video || Ads.REWARDED || Supporter.active(this) }
         for (chunk in cells.chunked(4)) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_HORIZONTAL
             }
             for (ring in chunk) {
-                val have = ring == null || ring.id in owned || (ring.supporter && Supporter.active(this))
-                // 1.46: the Supporter ring shows itself turning even before it is bought.
-                val showOff = ring?.supporter == true && !have && Ads.SOLD
+                val have = ring == null || ring.id in owned || (ring.supporter && Supporter.active(this)) ||
+                    (ring.video && VideoRing.active(this))
+                // 1.46: the Supporter ring shows itself turning even before it is bought; the Prism ring too.
+                val showOff = !have && ((ring?.supporter == true && Ads.SOLD) || (ring?.video == true && Ads.REWARDED))
                 val on = ring?.id == equipped
                 val cell = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
@@ -279,9 +281,12 @@ class PassActivity : AppCompatActivity() {
                 })
                 cell.addView(TextView(this).apply {
                     text = when {
+                        on && ring?.video == true && VideoRing.hoursLeft(this@PassActivity) > 0 ->
+                            getString(R.string.ring_video_left, VideoRing.hoursLeft(this@PassActivity))
                         on -> getString(R.string.ring_equipped)
                         have -> getString(R.string.ring_equip)
-                        ring!!.supporter -> getString(R.string.ring_supporters_only)
+                        ring!!.video -> getString(R.string.ring_video_watch)
+                        ring.supporter -> getString(R.string.ring_supporters_only)
                         ring.starter -> getString(R.string.ring_from_start)
                         ring.legendary -> getString(R.string.ring_legendary)
                         else -> getString(R.string.pass_tier, Rings.COMMON_TIER[ring?.id ?: ""] ?: 0)
@@ -297,7 +302,11 @@ class PassActivity : AppCompatActivity() {
                     textSize = 11f
                     gravity = Gravity.CENTER
                 })
-                if (showOff) cell.setOnClickListener { Ads.buy(this) }
+                if (showOff && ring?.video == true) {
+                    cell.setOnClickListener { VideoRing.watch(this, "pass") { paintRings() } }
+                } else if (showOff) {
+                    cell.setOnClickListener { Ads.buy(this) }
+                }
                 if (have && !on) {
                     cell.setOnClickListener {
                         BubbleLook.setRing(this, ring?.id)

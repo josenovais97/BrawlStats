@@ -728,4 +728,17 @@
     <string name="daily_zoom">تكبير</string>
     <string name="daily_nudge_title">حافظ على سلسلة %d أيام</string>
     <string name="daily_nudge_text">مقاتلو اليوم الثلاثة بانتظارك.</string>
+    <string name="ring_prism">منشور</string>
+    <string name="ring_video_watch">▶ 24 س</string>
+    <string name="ring_video_left">متبقٍ %d س</string>
+    <string name="ring_video_button">▶ شاهد فيديو: حلقة المنشور لمدة 24 ساعة</string>
+    <string name="ring_video_started">حلقة المنشور مفعّلة لمدة 24 ساعة.</string>
+    <string name="rewarded_loading">جارٍ تحميل فيديو…</string>
+    <string name="rewarded_none">لا يوجد فيديو الآن. حاول بعد قليل.</string>
+    <string name="friend_place_title">صديق إضافي</string>
+    <string name="friend_place_body">صديقك الأول مجاني. شاهد فيديو قصيرًا لكل صديق بعده، حتى %1$d. الداعمون يحصلون على %2$d أماكن بلا فيديوهات.</string>
+    <string name="friend_place_watch">شاهد الفيديو</string>
+    <string name="friend_place_supporter">كن داعمًا</string>
+    <string name="friend_place_done">المكان متاح. أضف صديقك.</string>
+    <string name="friend_place_free">لا يوجد فيديو الآن، لذا هذا مجاني.</string>
 </resources>

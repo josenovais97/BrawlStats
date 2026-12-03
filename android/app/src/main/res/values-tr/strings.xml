@@ -728,4 +728,17 @@
     <string name="daily_zoom">Yakın plan</string>
     <string name="daily_nudge_title">%d günlük serini koru</string>
     <string name="daily_nudge_text">Bugünün üç savaşçısı seni bekliyor.</string>
+    <string name="ring_prism">Prizma</string>
+    <string name="ring_video_watch">▶ 24 sa</string>
+    <string name="ring_video_left">%d sa kaldı</string>
+    <string name="ring_video_button">▶ Video izle: 24 saat Prizma halkası</string>
+    <string name="ring_video_started">Prizma halkası 24 saat açık.</string>
+    <string name="rewarded_loading">Video yükleniyor…</string>
+    <string name="rewarded_none">Şu an video yok. Biraz sonra tekrar dene.</string>
+    <string name="friend_place_title">Bir arkadaş daha</string>
+    <string name="friend_place_body">İlk arkadaşın ücretsiz. Sonraki her biri için kısa bir video izle, en fazla %1$d. Destekçilerin %2$d yeri var ve video yok.</string>
+    <string name="friend_place_watch">Video izle</string>
+    <string name="friend_place_supporter">Destekçi ol</string>
+    <string name="friend_place_done">Yer açıldı. Arkadaşını ekle.</string>
+    <string name="friend_place_free">Şu an video yok, bu seferlik ücretsiz.</string>
 </resources>

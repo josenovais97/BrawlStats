@@ -728,4 +728,17 @@
     <string name="daily_zoom">ズーム</string>
     <string name="daily_nudge_title">%d日連続を続けよう</string>
     <string name="daily_nudge_text">今日の3キャラが待っています。</string>
+    <string name="ring_prism">プリズム</string>
+    <string name="ring_video_watch">▶ 24時間</string>
+    <string name="ring_video_left">残り%d時間</string>
+    <string name="ring_video_button">▶ 動画を見る：プリズムリング24時間</string>
+    <string name="ring_video_started">プリズムリングを24時間装備しました。</string>
+    <string name="rewarded_loading">動画を読み込み中…</string>
+    <string name="rewarded_none">今は動画がありません。少ししてからもう一度お試しください。</string>
+    <string name="friend_place_title">フレンドをもう1人</string>
+    <string name="friend_place_body">最初のフレンドは無料。2人目からは1人ごとに短い動画を1本、最大%1$d人まで。サポーターは%2$d人まで動画なし。</string>
+    <string name="friend_place_watch">動画を見る</string>
+    <string name="friend_place_supporter">サポーターになる</string>
+    <string name="friend_place_done">枠が空きました。フレンドを追加してください。</string>
+    <string name="friend_place_free">今は動画がないので、今回は無料です。</string>
 </resources>

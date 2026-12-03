@@ -808,6 +808,11 @@ class HomeActivity : AppCompatActivity() {
         online.setOnCheckedChangeListener { _, on -> Online.setAlerts(this, on) }
         val invite = findViewById<TextView>(R.id.friends_invite)
         invite.setOnClickListener {
+            // 2026-12-03: an invite needs a free place for the friend who takes it.
+            if (Friends.tags(this).size >= Friends.max(this)) {
+                friendsFull { invite.performClick() }
+                return@setOnClickListener
+            }
             Invite.share(this) { busy ->
                 invite.isEnabled = !busy
                 invite.setText(if (busy) R.string.invite_making else R.string.invite_button)
@@ -819,7 +824,7 @@ class HomeActivity : AppCompatActivity() {
         val go = findViewById<TextView>(R.id.friends_go)
         add.setOnClickListener {
             if (Friends.tags(this).size >= Friends.max(this)) {
-                friendsFull()
+                friendsFull { add.performClick() }
                 return@setOnClickListener
             }
             editor.visibility = View.VISIBLE
@@ -848,7 +853,7 @@ class HomeActivity : AppCompatActivity() {
                         Friends.AddResult.ADDED -> null
                         Friends.AddResult.NOT_FOUND -> getString(R.string.friends_not_found)
                         Friends.AddResult.FULL -> {
-                            friendsFull()
+                            friendsFull { submit() }
                             return@runOnUiThread
                         }
                         Friends.AddResult.ALREADY -> getString(R.string.friends_already)
@@ -927,8 +932,23 @@ class HomeActivity : AppCompatActivity() {
                                     Friends.AddResult.FULL -> null
                                     else -> getString(R.string.friends_failed)
                                 }
-                                if (message == null) friendsFull()
-                                else android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
+                                if (message == null) {
+                                    // 2026-12-03: once a video opens a place, the inviter is added.
+                                    friendsFull {
+                                        Thread {
+                                            val again = Friends.add(app, from.tag)
+                                            runOnUiThread {
+                                                if (isFinishing || isDestroyed) return@runOnUiThread
+                                                if (again == Friends.AddResult.ADDED || again == Friends.AddResult.ALREADY) {
+                                                    android.widget.Toast.makeText(this, getString(R.string.invite_added, name), android.widget.Toast.LENGTH_LONG).show()
+                                                }
+                                                paintFriends()
+                                            }
+                                        }.start()
+                                    }
+                                } else {
+                                    android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show()
+                                }
                                 paintFriends()
                                 Thread { Widgets.updateAll(app) }.start()
                             }
@@ -1049,13 +1069,14 @@ class HomeActivity : AppCompatActivity() {
         caption.visibility = if (hasFriends) View.VISIBLE else View.GONE
         if (!hasFriends) findViewById<TextView>(R.id.friends_body).setText(R.string.squad_body)
         findViewById<View>(R.id.friends_remove_hint).visibility = if (hasFriends) View.VISIBLE else View.GONE
+        // 2026-12-03: still offered when full if a video would open one more place.
         findViewById<View>(R.id.friends_add).visibility =
-            if (Friends.tags(this).size >= Friends.max(this)) View.GONE
+            if (!Friends.canAddMore(this)) View.GONE
             else if (findViewById<View>(R.id.friends_editor).visibility == View.VISIBLE) View.GONE
             else View.VISIBLE
         // 1.42: invite while there is room; the weekly duel once there are friends.
         findViewById<View>(R.id.friends_invite).visibility =
-            if (Friends.tags(this).size >= Friends.max(this)) View.GONE else View.VISIBLE
+            if (!Friends.canAddMore(this)) View.GONE else View.VISIBLE
         val duel = findViewById<TextView>(R.id.friends_duel)
         val week = if (hasFriends) Duel.thisWeek(this) else emptyList()
         duel.visibility = if (hasFriends) View.VISIBLE else View.GONE

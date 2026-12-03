@@ -708,6 +708,21 @@
                     android:textStyle="bold"
                     android:visibility="gone" />
 
+                <!-- 2026-12-03: "Watch a video: Prism ring for 24 hours" (Play build, VideoRing). -->
+                <TextView
+                    android:id="@+id/pass_card_ring_video"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/card_surface"
+                    android:gravity="center"
+                    android:paddingTop="11dp"
+                    android:paddingBottom="11dp"
+                    android:textColor="@color/brand"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
                 <!-- 1.45: this week's next quests, under the pass card. -->
                 <LinearLayout
                     android:id="@+id/pass_card_quests"

@@ -728,4 +728,17 @@
     <string name="daily_zoom">Phóng to</string>
     <string name="daily_nudge_title">Giữ chuỗi %d ngày</string>
     <string name="daily_nudge_text">Ba đấu sĩ hôm nay đang chờ bạn.</string>
+    <string name="ring_prism">Lăng kính</string>
+    <string name="ring_video_watch">▶ 24 giờ</string>
+    <string name="ring_video_left">còn %d giờ</string>
+    <string name="ring_video_button">▶ Xem video: vòng Lăng kính trong 24 giờ</string>
+    <string name="ring_video_started">Đã bật vòng Lăng kính trong 24 giờ.</string>
+    <string name="rewarded_loading">Đang tải video…</string>
+    <string name="rewarded_none">Hiện chưa có video. Thử lại sau chút nữa.</string>
+    <string name="friend_place_title">Thêm một bạn</string>
+    <string name="friend_place_body">Người bạn đầu tiên miễn phí. Mỗi người tiếp theo cần xem một video ngắn, tối đa %1$d. Người ủng hộ có %2$d chỗ và không cần video.</string>
+    <string name="friend_place_watch">Xem video</string>
+    <string name="friend_place_supporter">Trở thành người ủng hộ</string>
+    <string name="friend_place_done">Đã mở chỗ. Thêm bạn của bạn.</string>
+    <string name="friend_place_free">Hiện chưa có video, lần này miễn phí.</string>
 </resources>

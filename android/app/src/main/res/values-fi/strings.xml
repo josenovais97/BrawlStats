@@ -728,4 +728,17 @@
     <string name="daily_zoom">Zoom</string>
     <string name="daily_nudge_title">Pidä %d päivän putkesi</string>
     <string name="daily_nudge_text">Päivän kolme brawleria odottavat.</string>
+    <string name="ring_prism">Prisma</string>
+    <string name="ring_video_watch">▶ 24 h</string>
+    <string name="ring_video_left">%d h jäljellä</string>
+    <string name="ring_video_button">▶ Katso video: Prisma-rengas 24 tunniksi</string>
+    <string name="ring_video_started">Prisma-rengas päällä 24 tuntia.</string>
+    <string name="rewarded_loading">Ladataan videota…</string>
+    <string name="rewarded_none">Videota ei nyt ole. Yritä hetken päästä.</string>
+    <string name="friend_place_title">Yksi kaveri lisää</string>
+    <string name="friend_place_body">Ensimmäinen kaveri on ilmainen. Katso lyhyt video jokaisesta seuraavasta, enintään %1$d. Tukijoilla on %2$d paikkaa eikä videoita.</string>
+    <string name="friend_place_watch">Katso video</string>
+    <string name="friend_place_supporter">Ryhdy tukijaksi</string>
+    <string name="friend_place_done">Paikka auki. Lisää kaverisi.</string>
+    <string name="friend_place_free">Videota ei nyt ole, joten tämä on ilmainen.</string>
 </resources>

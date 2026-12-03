@@ -728,4 +728,17 @@
     <string name="daily_zoom">Зум</string>
     <string name="daily_nudge_title">Сохрани серию в %d дн.</string>
     <string name="daily_nudge_text">Три бойца дня ждут тебя.</string>
+    <string name="ring_prism">Призма</string>
+    <string name="ring_video_watch">▶ 24 ч</string>
+    <string name="ring_video_left">осталось %d ч</string>
+    <string name="ring_video_button">▶ Посмотри видео: кольцо «Призма» на 24 часа</string>
+    <string name="ring_video_started">Кольцо «Призма» включено на 24 часа.</string>
+    <string name="rewarded_loading">Загружаем видео…</string>
+    <string name="rewarded_none">Сейчас нет видео. Попробуй чуть позже.</string>
+    <string name="friend_place_title">Ещё один друг</string>
+    <string name="friend_place_body">Первый друг бесплатно. За каждого следующего посмотри короткое видео, до %1$d. У спонсоров %2$d мест и никаких видео.</string>
+    <string name="friend_place_watch">Смотреть видео</string>
+    <string name="friend_place_supporter">Стать спонсором</string>
+    <string name="friend_place_done">Место открыто. Добавь друга.</string>
+    <string name="friend_place_free">Сейчас нет видео, так что этот бесплатно.</string>
 </resources>

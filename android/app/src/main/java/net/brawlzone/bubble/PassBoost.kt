@@ -31,7 +31,7 @@ internal object PassBoost {
             }
             else -> {
                 view.visibility = View.GONE
-                Ads.loadRewarded(activity) { if (!activity.isFinishing && !activity.isDestroyed) repaint() }
+                Ads.loadRewarded(activity, onReady = { if (!activity.isFinishing && !activity.isDestroyed) repaint() })
             }
         }
     }

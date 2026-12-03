@@ -728,4 +728,17 @@
     <string name="daily_zoom">Zoom</string>
     <string name="daily_nudge_title">Halte deine Serie von %d Tagen</string>
     <string name="daily_nudge_text">Die drei Brawler von heute warten.</string>
+    <string name="ring_prism">Prisma</string>
+    <string name="ring_video_watch">▶ 24 Std.</string>
+    <string name="ring_video_left">noch %d Std.</string>
+    <string name="ring_video_button">▶ Video ansehen: Prisma-Ring für 24 Stunden</string>
+    <string name="ring_video_started">Prisma-Ring für 24 Stunden an.</string>
+    <string name="rewarded_loading">Video wird geladen…</string>
+    <string name="rewarded_none">Gerade kein Video da. Versuch es gleich noch mal.</string>
+    <string name="friend_place_title">Noch ein Freund</string>
+    <string name="friend_place_body">Dein erster Freund ist gratis. Für jeden weiteren schaust du ein kurzes Video, bis %1$d. Unterstützer haben %2$d Plätze und keine Videos.</string>
+    <string name="friend_place_watch">Video ansehen</string>
+    <string name="friend_place_supporter">Unterstützer werden</string>
+    <string name="friend_place_done">Platz frei. Füg deinen Freund hinzu.</string>
+    <string name="friend_place_free">Gerade kein Video da, dieser ist gratis.</string>
 </resources>

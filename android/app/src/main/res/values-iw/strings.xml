@@ -728,4 +728,17 @@
     <string name="daily_zoom">זום</string>
     <string name="daily_nudge_title">שמרו על רצף של %d ימים</string>
     <string name="daily_nudge_text">שלושת הבראולרים של היום מחכים.</string>
+    <string name="ring_prism">פריזמה</string>
+    <string name="ring_video_watch">▶ 24 שע׳</string>
+    <string name="ring_video_left">נותרו %d שע׳</string>
+    <string name="ring_video_button">▶ צפו בסרטון: טבעת פריזמה ל-24 שעות</string>
+    <string name="ring_video_started">טבעת פריזמה פעילה ל-24 שעות.</string>
+    <string name="rewarded_loading">טוען סרטון…</string>
+    <string name="rewarded_none">אין סרטון כרגע. נסו שוב עוד מעט.</string>
+    <string name="friend_place_title">עוד חבר אחד</string>
+    <string name="friend_place_body">החבר הראשון בחינם. על כל חבר נוסף צופים בסרטון קצר, עד %1$d. לתומכים יש %2$d מקומות ובלי סרטונים.</string>
+    <string name="friend_place_watch">צפו בסרטון</string>
+    <string name="friend_place_supporter">הצטרפו לתומכים</string>
+    <string name="friend_place_done">המקום פנוי. הוסיפו את החבר.</string>
+    <string name="friend_place_free">אין סרטון כרגע, אז הפעם זה בחינם.</string>
 </resources>

@@ -728,4 +728,17 @@
     <string name="daily_zoom">Zoom</string>
     <string name="daily_nudge_title">Houd je reeks van %d dagen vast</string>
     <string name="daily_nudge_text">De drie brawlers van vandaag wachten.</string>
+    <string name="ring_prism">Prisma</string>
+    <string name="ring_video_watch">▶ 24 u</string>
+    <string name="ring_video_left">nog %d u</string>
+    <string name="ring_video_button">▶ Bekijk een video: Prisma-ring voor 24 uur</string>
+    <string name="ring_video_started">Prisma-ring 24 uur aan.</string>
+    <string name="rewarded_loading">Video laden…</string>
+    <string name="rewarded_none">Nu geen video. Probeer het zo nog eens.</string>
+    <string name="friend_place_title">Nog een vriend</string>
+    <string name="friend_place_body">Je eerste vriend is gratis. Bekijk een korte video voor elke volgende, tot %1$d. Supporters hebben %2$d plekken en geen video\'s.</string>
+    <string name="friend_place_watch">Video bekijken</string>
+    <string name="friend_place_supporter">Word Supporter</string>
+    <string name="friend_place_done">Plek vrij. Voeg je vriend toe.</string>
+    <string name="friend_place_free">Nu geen video, dus deze is gratis.</string>
 </resources>

@@ -728,4 +728,17 @@
     <string name="daily_zoom">Zoom</string>
     <string name="daily_nudge_title">Mantenha sua sequência de %d dias</string>
     <string name="daily_nudge_text">Os três brawlers de hoje estão esperando.</string>
+    <string name="ring_prism">Prisma</string>
+    <string name="ring_video_watch">▶ 24 h</string>
+    <string name="ring_video_left">faltam %d h</string>
+    <string name="ring_video_button">▶ Assista a um vídeo: anel Prisma por 24 horas</string>
+    <string name="ring_video_started">Anel Prisma ativo por 24 horas.</string>
+    <string name="rewarded_loading">Carregando um vídeo…</string>
+    <string name="rewarded_none">Sem vídeo agora. Tente daqui a pouco.</string>
+    <string name="friend_place_title">Mais um amigo</string>
+    <string name="friend_place_body">Seu primeiro amigo é grátis. Assista a um vídeo curto para cada um a mais, até %1$d. Apoiadores têm %2$d vagas e nenhum vídeo.</string>
+    <string name="friend_place_watch">Ver vídeo</string>
+    <string name="friend_place_supporter">Virar Apoiador</string>
+    <string name="friend_place_done">Vaga aberta. Adicione seu amigo.</string>
+    <string name="friend_place_free">Sem vídeo agora, então esse é grátis.</string>
 </resources>

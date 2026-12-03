@@ -19,7 +19,39 @@ object Friends {
     /** Bubble Supporter (1.46): room for the whole club. */
     const val MAX_SUPPORTER = 15
 
-    fun max(context: Context): Int = if (Supporter.active(context)) MAX_SUPPORTER else MAX
+    /**
+     * 2026-12-03 (owner): "first one is free, if you want one more you need
+     * to watch a video". Each place after the first, up to [MAX], takes one
+     * rewarded video and stays open for good. Friends already on the list
+     * keep their places. Without a rewarded video in the build (the site
+     * build) all [MAX] places are free, as before.
+     */
+    const val FREE = 1
+    private const val KEY_SLOTS = "video_slots"
+
+    /** Places opened by videos (the first [FREE] are not counted). */
+    fun slots(context: Context): Int {
+        val p = prefs(context)
+        if (!p.contains(KEY_SLOTS)) p.edit().putInt(KEY_SLOTS, (tags(context).size - FREE).coerceAtLeast(0)).apply()
+        return p.getInt(KEY_SLOTS, 0)
+    }
+
+    fun addSlot(context: Context) {
+        prefs(context).edit().putInt(KEY_SLOTS, (slots(context) + 1).coerceAtMost(MAX - FREE)).apply()
+    }
+
+    fun max(context: Context): Int = when {
+        Supporter.active(context) -> MAX_SUPPORTER
+        !Ads.REWARDED -> MAX
+        else -> (FREE + slots(context)).coerceAtMost(MAX)
+    }
+
+    /** The list is full, but a video would open one more place. */
+    fun canUnlock(context: Context): Boolean =
+        !Supporter.active(context) && Ads.REWARDED && tags(context).size >= max(context) && max(context) < MAX
+
+    /** Room now, or a video away: whether to offer adding at all. */
+    fun canAddMore(context: Context): Boolean = tags(context).size < max(context) || canUnlock(context)
 
     data class Row(val data: Me.Data, val you: Boolean, val weekWins: Int, val weekLosses: Int)
 

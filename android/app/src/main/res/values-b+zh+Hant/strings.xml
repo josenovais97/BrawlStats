@@ -728,4 +728,17 @@
     <string name="daily_zoom">放大</string>
     <string name="daily_nudge_title">保持 %d 天連勝</string>
     <string name="daily_nudge_text">今天的三個英雄在等你。</string>
+    <string name="ring_prism">稜鏡</string>
+    <string name="ring_video_watch">▶ 24 小時</string>
+    <string name="ring_video_left">剩 %d 小時</string>
+    <string name="ring_video_button">▶ 看一段影片：稜鏡光環 24 小時</string>
+    <string name="ring_video_started">稜鏡光環已開啟 24 小時。</string>
+    <string name="rewarded_loading">正在載入影片…</string>
+    <string name="rewarded_none">暫時沒有影片，請稍後再試。</string>
+    <string name="friend_place_title">再加一位好友</string>
+    <string name="friend_place_body">第一位好友免費。之後每加一位看一段短片，最多 %1$d 位。支持者有 %2$d 個位置，不用看影片。</string>
+    <string name="friend_place_watch">看影片</string>
+    <string name="friend_place_supporter">成為支持者</string>
+    <string name="friend_place_done">位置已開放，加入你的好友吧。</string>
+    <string name="friend_place_free">暫時沒有影片，這次免費。</string>
 </resources>

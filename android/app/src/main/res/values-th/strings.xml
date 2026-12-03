@@ -728,4 +728,17 @@
     <string name="daily_zoom">ซูม</string>
     <string name="daily_nudge_title">รักษาสถิติ %d วันติดไว้</string>
     <string name="daily_nudge_text">บรอว์เลอร์สามตัวของวันนี้รออยู่</string>
+    <string name="ring_prism">ปริซึม</string>
+    <string name="ring_video_watch">▶ 24 ชม.</string>
+    <string name="ring_video_left">เหลือ %d ชม.</string>
+    <string name="ring_video_button">▶ ดูวิดีโอ: วงแหวนปริซึม 24 ชั่วโมง</string>
+    <string name="ring_video_started">ใส่วงแหวนปริซึมแล้ว 24 ชั่วโมง</string>
+    <string name="rewarded_loading">กำลังโหลดวิดีโอ…</string>
+    <string name="rewarded_none">ตอนนี้ยังไม่มีวิดีโอ ลองใหม่อีกสักครู่</string>
+    <string name="friend_place_title">เพิ่มเพื่อนอีกคน</string>
+    <string name="friend_place_body">เพื่อนคนแรกฟรี คนต่อไปดูวิดีโอสั้นคนละหนึ่งคลิป ได้สูงสุด %1$d คน ผู้สนับสนุนได้ %2$d ที่และไม่ต้องดูวิดีโอ</string>
+    <string name="friend_place_watch">ดูวิดีโอ</string>
+    <string name="friend_place_supporter">เป็นผู้สนับสนุน</string>
+    <string name="friend_place_done">เปิดที่แล้ว เพิ่มเพื่อนได้เลย</string>
+    <string name="friend_place_free">ตอนนี้ยังไม่มีวิดีโอ ครั้งนี้ฟรี</string>
 </resources>

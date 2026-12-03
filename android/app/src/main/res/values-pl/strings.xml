@@ -728,4 +728,17 @@
     <string name="daily_zoom">Zoom</string>
     <string name="daily_nudge_title">Utrzymaj serię %d dni</string>
     <string name="daily_nudge_text">Trzech dzisiejszych zadymiarzy czeka.</string>
+    <string name="ring_prism">Pryzmat</string>
+    <string name="ring_video_watch">▶ 24 godz.</string>
+    <string name="ring_video_left">zostało %d godz.</string>
+    <string name="ring_video_button">▶ Obejrzyj wideo: pierścień Pryzmat na 24 godziny</string>
+    <string name="ring_video_started">Pierścień Pryzmat włączony na 24 godziny.</string>
+    <string name="rewarded_loading">Ładowanie wideo…</string>
+    <string name="rewarded_none">Teraz nie ma wideo. Spróbuj za chwilę.</string>
+    <string name="friend_place_title">Jeszcze jeden znajomy</string>
+    <string name="friend_place_body">Pierwszy znajomy jest za darmo. Za każdego kolejnego obejrzyj krótkie wideo, do %1$d. Wspierający mają %2$d miejsc i zero wideo.</string>
+    <string name="friend_place_watch">Obejrzyj wideo</string>
+    <string name="friend_place_supporter">Zostań Wspierającym</string>
+    <string name="friend_place_done">Miejsce wolne. Dodaj znajomego.</string>
+    <string name="friend_place_free">Teraz nie ma wideo, więc ten jest za darmo.</string>
 </resources>

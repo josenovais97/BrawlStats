@@ -50,7 +50,9 @@ object Ads {
     fun rewardedReady(context: Context): Boolean = false
 
     @Suppress("UNUSED_PARAMETER")
-    fun loadRewarded(activity: Activity, onReady: (() -> Unit)? = null) = Unit
+    fun loadRewarded(activity: Activity, onReady: (() -> Unit)? = null, onFailed: (() -> Unit)? = null) {
+        onFailed?.invoke()
+    }
 
     @Suppress("UNUSED_PARAMETER")
     fun showRewarded(activity: Activity, onReward: () -> Unit, onClosed: () -> Unit = {}): Boolean = false

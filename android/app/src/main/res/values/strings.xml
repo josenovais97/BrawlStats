@@ -735,4 +735,17 @@
     <string name="daily_zoom">Zoom</string>
     <string name="daily_nudge_title">Keep your %d-day streak</string>
     <string name="daily_nudge_text">Today\'s three brawlers are waiting.</string>
+    <string name="ring_prism">Prism</string>
+    <string name="ring_video_watch">▶ 24 h</string>
+    <string name="ring_video_left">%d h left</string>
+    <string name="ring_video_button">▶ Watch a video: Prism ring for 24 hours</string>
+    <string name="ring_video_started">Prism ring on for 24 hours.</string>
+    <string name="rewarded_loading">Loading a video…</string>
+    <string name="rewarded_none">No video right now. Try again in a bit.</string>
+    <string name="friend_place_title">One more friend</string>
+    <string name="friend_place_body">Your first friend is free. Watch a short video for each one after that, up to %1$d. Supporters get %2$d places and no videos.</string>
+    <string name="friend_place_watch">Watch video</string>
+    <string name="friend_place_supporter">Get Supporter</string>
+    <string name="friend_place_done">Place open. Add your friend.</string>
+    <string name="friend_place_free">No video right now, so this one\'s free.</string>
 </resources>

@@ -147,10 +147,12 @@ private fun MainActivity.paintPassCard() {
         card.visibility = View.GONE
         findViewById<View>(R.id.pass_card_quests).visibility = View.GONE
         findViewById<View>(R.id.pass_card_boost).visibility = View.GONE
+        findViewById<View>(R.id.pass_card_ring_video).visibility = View.GONE
         return
     }
     card.visibility = View.VISIBLE
     PassBoost.paint(this, findViewById(R.id.pass_card_boost), "home") { paintHome() }
+    VideoRing.paintButton(this, findViewById(R.id.pass_card_ring_video), "home") { paintHome() }
     val holder = findViewById<android.widget.FrameLayout>(R.id.pass_card_ring)
     if (holder.tag != week.legendary.id) {
         holder.removeAllViews()
@@ -519,7 +521,7 @@ internal fun MainActivity.paintSquad() {
     paintChallenges()
     paintSquadTable()
     paintMates()
-    if (tag.isNotEmpty() && Teammates.isStale(this) && Friends.tags(this).size < Friends.max(this)) {
+    if (tag.isNotEmpty() && Teammates.isStale(this) && Friends.canAddMore(this)) {
         val app = applicationContext
         Thread {
             Teammates.fetch(app)
@@ -531,7 +533,7 @@ internal fun MainActivity.paintSquad() {
 private fun MainActivity.paintMates() {
     val caption = findViewById<View>(R.id.mates_caption)
     val card = findViewById<View>(R.id.mates_card)
-    val mates = if (Account.tag(this).isEmpty() || Friends.tags(this).size >= Friends.max(this)) emptyList() else Teammates.last(this)
+    val mates = if (Account.tag(this).isEmpty() || !Friends.canAddMore(this)) emptyList() else Teammates.last(this)
     if (mates.isEmpty()) {
         caption.visibility = View.GONE
         card.visibility = View.GONE
@@ -591,9 +593,9 @@ private fun MainActivity.paintMates() {
                         Friends.AddResult.ADDED -> null
                         Friends.AddResult.NOT_FOUND -> getString(R.string.friends_not_found)
                         Friends.AddResult.FULL -> {
-                            friendsFull()
                             add.isEnabled = true
                             add.text = getString(R.string.mates_add)
+                            friendsFull { add.performClick() }
                             return@runOnUiThread
                         }
                         Friends.AddResult.ALREADY -> getString(R.string.friends_already)
@@ -789,12 +791,52 @@ private fun MainActivity.widgetLookRow(px: (Int) -> Int): View {
  * want they just had: an offer with the price and a buy button, where it was
  * a toast saying no. Supporters, and the site build, still get the toast.
  */
-internal fun MainActivity.friendsFull() {
+internal fun MainActivity.friendsFull(retry: (() -> Unit)? = null) {
+    if (Friends.canUnlock(this)) {
+        friendPlaceOffer(retry)
+        return
+    }
     if (!Ads.SOLD || Supporter.active(this)) {
         Toast.makeText(this, getString(R.string.friends_full, Friends.max(this)), Toast.LENGTH_SHORT).show()
         return
     }
     supporterOffer("friends_full", R.string.friends_full_title, getString(R.string.friends_full_offer, Friends.MAX, Friends.MAX_SUPPORTER))
+}
+
+/**
+ * One more friend place for a video (2026-12-03, owner: "first one is free
+ * if you want one more you need to watch a video"). [retry] is the add that
+ * was refused, run again once the place is open. When no video comes (no
+ * fill, no network), the place opens anyway: the squad, its feed and the
+ * challenges are what bring players back, so a missing ad never blocks them.
+ */
+private fun MainActivity.friendPlaceOffer(retry: (() -> Unit)?) {
+    Stats.event(this, "app_offer", mapOf("from" to "friend_place"))
+    val app = applicationContext
+    val opened = { free: Boolean ->
+        Friends.addSlot(app)
+        if (!isFinishing && !isDestroyed) {
+            Toast.makeText(this, if (free) R.string.friend_place_free else R.string.friend_place_done, Toast.LENGTH_SHORT).show()
+            paintFriends()
+            retry?.invoke()
+        }
+    }
+    androidx.appcompat.app.AlertDialog.Builder(this)
+        .setTitle(R.string.friend_place_title)
+        .setMessage(getString(R.string.friend_place_body, Friends.MAX, Friends.MAX_SUPPORTER))
+        .setPositiveButton(R.string.friend_place_watch) { _, _ ->
+            Rewarded.watch(this, "friend_place", onReward = { opened(false) }, onUnavailable = { opened(true) })
+        }
+        .setNegativeButton(R.string.pin_later, null)
+        .apply {
+            if (Ads.SOLD) {
+                setNeutralButton(R.string.friend_place_supporter) { _, _ ->
+                    Stats.event(this@friendPlaceOffer, "app_offer_buy", mapOf("from" to "friend_place"))
+                    Ads.buy(this@friendPlaceOffer)
+                }
+            }
+        }
+        .show()
 }
 
 /**
