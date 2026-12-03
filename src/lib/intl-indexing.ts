@@ -9,11 +9,15 @@
  * follow` (next.config.ts), no page names its translations in hreflang, and
  * the translations sitemap is left out of the sitemap index. The pages stay
  * live and linked for visitors (es/pt/ru/tr/de/fr had ~1,000 people a week
- * through the language switcher). Turn back on after AdSense approves, and
- * re-add the section to Search Console.
+ * through the language switcher).
+ *
+ * On again since 2026-12-03 (owner: "turn translations back"): AdSense
+ * rejected the site a third time on 2026-12-02 with the translations hidden,
+ * so hiding them bought nothing, and it cost most of their search and
+ * ChatGPT visits (es/pt/ru/tr ~178 a week -> 2).
  *
  * No `@/` imports here: next.config.ts reads this file too.
  */
-export const INTL_INDEXED = false;
+export const INTL_INDEXED = true;
 
 export const INTL_PREFIXES = ['es', 'pt', 'tr', 'de', 'ru', 'fr'] as const;
