@@ -1049,7 +1049,7 @@ class HomeActivity : AppCompatActivity() {
             if (fresh > 0) "${getString(R.string.tab_feed)} · $fresh" else getString(R.string.tab_feed)
     }
 
-    private fun paintFriends() {
+    internal fun paintFriends() {
         paintSquad()
         val caption = findViewById<View>(R.id.friends_caption)
         val card = findViewById<View>(R.id.friends_card)
