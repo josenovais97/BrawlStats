@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { Countdown } from '@/components/giveaway/countdown';
-import { GiveawayEnded } from '@/components/giveaway/giveaway-ended';
 import { GiveawayPanel } from '@/components/giveaway/giveaway-panel';
+import { GiveawayWinners } from '@/components/giveaway/giveaway-winners';
 import { DISCORD_BONUS, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_ART, PRIZE_COUNT, hasClosed, isOpen, nextDraw, notOpenYet } from '@/lib/giveaway';
 import { leaderboard } from '@/lib/giveaway-data';
-import { getGiveawayResult } from '@/lib/giveaway-result';
+import { getGiveawayDraws } from '@/lib/giveaway-result';
 import { localePath } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
 import { TIKTOK_PROFILE_URL } from '@/lib/site';
@@ -29,8 +29,8 @@ export function generateMetadata(): Metadata {
   if (hasClosed()) {
     return {
       alternates: { canonical: '/giveaway' },
-      title: t('Brawl Stars giveaway: the winner'),
-      description: t('Who won the Brawl Pass, the replay of the draw and the full list of tickets.'),
+      title: t('Brawl Stars giveaway: win the Whale Watch Nita skin'),
+      description: t('{n} Whale Watch Nita skins, 2 drawn every week until New Year. Free to enter with your player tag. More points, more chances.', { n: PRIZE_COUNT }),
       ...(GIVEAWAY_PUBLIC ? {} : { robots: { index: false, follow: false } }),
     };
   }
@@ -69,11 +69,37 @@ export default async function GiveawayPage() {
       </div>
     </section>
   );
+  const draws = await getGiveawayDraws();
+  const prizeArt = (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */}
+      <img
+        src={PRIZE_ART}
+        alt={GIVEAWAY.prize}
+        width={198}
+        height={300}
+        className="reward-float mx-auto block h-44 w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] sm:h-64"
+      />
+    </>
+  );
+  // After the last draw (2026-12-31): the skin and every winner.
   if (hasClosed()) {
-    return <GiveawayEnded result={await getGiveawayResult()} follow={follow(t('Follow so you see it the moment it is out.'))} />;
+    return (
+      <div className="space-y-12">
+        <section className="reward-stage px-5 pb-10 pt-6 text-center sm:px-10 sm:pb-12">
+          <div aria-hidden className="reward-rays" />
+          <div className="relative mx-auto mt-2 w-fit">{prizeArt}</div>
+          <h1 className="display text-game-stroke mx-auto mt-4 max-w-2xl text-4xl leading-tight text-white sm:text-6xl">
+            {t('The giveaway has ended')}
+          </h1>
+        </section>
+        <GiveawayWinners draws={draws} />
+        {follow(t('Follow so you see it the moment it is out.'))}
+      </div>
+    );
   }
 
-  const top = await leaderboard(10);
+  const top = await leaderboard(10, new Set(draws.flatMap((d) => d.winners.map((w) => w.tag ?? ''))));
   const ways = [
     { amount: '+1', title: t('Enter'), body: t('Your player tag and an email to reach you if you win.') },
     { amount: `+${DISCORD_BONUS}`, title: t('Join our Discord'), body: t('Type /giveaway with your code in the BrawlZone server.') },
@@ -90,14 +116,7 @@ export default async function GiveawayPage() {
           {t('Next draw in')} <Countdown to={next} />
         </p>
         <div className="relative mx-auto mt-6 w-fit">
-          {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */}
-          <img
-            src={PRIZE_ART}
-            alt={GIVEAWAY.prize}
-            width={198}
-            height={300}
-            className="reward-float mx-auto block h-44 w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] sm:h-64"
-          />
+          {prizeArt}
           <span className="display absolute -right-8 top-2 rotate-12 rounded-2xl border-[3px] border-[#10142a] bg-brand px-3 py-1 text-3xl text-brand-ink shadow-[0_4px_0_#10142a]">
             ×{PRIZE_COUNT}
           </span>
@@ -129,6 +148,8 @@ export default async function GiveawayPage() {
           closedNote={notOpenYet() ? t('Entries open at {time}.', { time: opens }) : undefined}
         />
       </section>
+
+      <GiveawayWinners draws={draws} />
 
       <section className="space-y-4">
         <h2 className="display text-2xl">{t('How to get points')}</h2>

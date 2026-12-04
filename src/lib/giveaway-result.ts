@@ -66,3 +66,49 @@ export async function getGiveawayResult(): Promise<GiveawayResult | null> {
     return null;
   }
 }
+
+/**
+ * The skins giveaway's draws so far (2026-12-04): deploy/bin/brawlzone-giveaway-draw
+ * adds each one to /social/giveaway/<id>.json as soon as its winners are
+ * emailed. A winner without a name is a privacy-excluded player.
+ */
+export interface GiveawayDraw {
+  draw: number;
+  drawAt: string;
+  round: number;
+  winners: { name: string; tag: string | null }[];
+  entrants: number;
+  video: string | null;
+}
+
+export function parseGiveawayDraws(raw: unknown, id = GIVEAWAY.id): GiveawayDraw[] {
+  const r = raw as { giveaway?: unknown; draws?: unknown } | null;
+  if (!r || r.giveaway !== id || !Array.isArray(r.draws)) return [];
+  const out: GiveawayDraw[] = [];
+  for (const d of r.draws as Record<string, unknown>[]) {
+    if (!d || !Number.isInteger(d.draw) || typeof d.drawAt !== 'string' || Number.isNaN(Date.parse(d.drawAt))) continue;
+    if (!Number.isInteger(d.round) || !Array.isArray(d.winners) || !Array.isArray(d.list)) continue;
+    const winners = (d.winners as { name?: unknown; tag?: unknown }[])
+      .map((w) => ({
+        name: typeof w?.name === 'string' ? w.name.replace(/<\/?c[0-9a-f]*>/gi, '').trim().slice(0, 40) : '',
+        tag: typeof w?.tag === 'string' && /^#[0-9A-Z]{3,12}$/.test(w.tag) ? w.tag : null,
+      }));
+    const video = typeof d.video === 'string' && /^https:\/\/[^\s"<>]+$/.test(d.video) ? d.video : null;
+    out.push({ draw: d.draw as number, drawAt: d.drawAt, round: d.round as number, winners, entrants: d.list.length, video });
+  }
+  return out.sort((a, b) => a.draw - b.draw);
+}
+
+/** The skins giveaway's draws so far, oldest first; empty until the first. */
+export async function getGiveawayDraws(): Promise<GiveawayDraw[]> {
+  try {
+    const res = await fetch(`${SITE_URL}/social/giveaway/${GIVEAWAY.id}.json`, {
+      headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+      signal: AbortSignal.timeout(10_000),
+      next: { revalidate: 300 },
+    });
+    return res.ok ? parseGiveawayDraws(await res.json()) : [];
+  } catch {
+    return [];
+  }
+}

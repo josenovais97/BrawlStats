@@ -3,8 +3,8 @@ import { createHash, createHmac } from 'node:crypto';
 import { test } from 'node:test';
 
 import { GIVEAWAY, PRIZE_ART, PRIZE_COUNT, entriesFor, isCode, isOpen, newCode, nextDraw, normaliseEmail, rank } from '@/lib/giveaway';
-import { drawWinner } from '@/lib/giveaway-draw';
-import { parseGiveawayResult } from '@/lib/giveaway-result';
+import { drawWinner, drawWinners, ticketsFor } from '@/lib/giveaway-draw';
+import { parseGiveawayDraws, parseGiveawayResult } from '@/lib/giveaway-result';
 
 test('points: 1 to enter, +2 for Discord, +1 per friend with no cap', () => {
   assert.deepEqual(entriesFor(false, 0), { base: 1, discord: 0, follows: 0, referrals: 0, total: 1 });
@@ -104,4 +104,54 @@ test('eight skins, two a week; the next draw moves on as each one passes', () =>
   assert.equal(nextDraw(Date.parse('2026-12-10T20:00:00Z')), '2026-12-17T20:00:00Z');
   assert.equal(nextDraw(Date.parse('2026-12-31T20:00:00Z')), null);
   assert.equal(PRIZE_ART.startsWith('/fankit/skin/'), true);
+});
+
+test('two winners a draw: the second is drawn over the list without the first', () => {
+  const tickets = [
+    { code: 'A', playerTag: '#AAA', entries: 3 },
+    { code: 'B', playerTag: '#BBB', entries: 1 },
+    { code: 'C', playerTag: '#CCC', entries: 5 },
+  ];
+  const r = 'ab'.repeat(32);
+  const picks = drawWinners(tickets, r, 2);
+  assert.equal(picks.length, 2);
+  assert.notEqual(picks[0].winner.code, picks[1].winner.code);
+  assert.deepEqual(picks[0], drawWinner(tickets, r));
+  assert.deepEqual(picks[1], drawWinner(tickets.filter((t) => t.code !== picks[0].winner.code), r));
+  // Fewer players than prizes: everyone wins, nobody twice.
+  assert.equal(drawWinners(tickets.slice(0, 1), r, 2).length, 1);
+});
+
+test('earlier winners leave the draw, but the friends they brought still count', () => {
+  const row = (code: string, playerTag: string, referredBy: string | null = null) => ({
+    code, playerTag, referredBy, discordUserId: null, followedInstagram: false, followedTiktok: false, followedYoutube: false,
+  });
+  const rows = [row('A', '#AAA'), row('B', '#BBB', 'A'), row('C', '#CCC', 'B'), row('D', '#DDD', 'A')];
+  const total = (d: boolean, r: number, f: number) => entriesFor(d, r, f).total;
+  // B won last week: out, but A keeps the point for bringing B.
+  const t1 = ticketsFor(rows, new Set(), new Set(['#BBB']), total);
+  assert.deepEqual(t1.map((t) => [t.code, t.entries]), [['A', 3], ['C', 1], ['D', 1]]);
+  // D broke the rules: out, and so is the point D brought A.
+  const t2 = ticketsFor(rows, new Set(['#DDD']), new Set(), total);
+  assert.deepEqual(t2.map((t) => [t.code, t.entries]), [['A', 2], ['B', 2], ['C', 1]]);
+});
+
+test('the winners file: bad rows are dropped, colour codes and odd tags never reach the page', () => {
+  const ok = {
+    giveaway: 'gw2',
+    draws: [
+      { draw: 2, drawAt: '2026-12-17T20:00:00Z', round: 9, winners: [{ name: '<c3>Zed</c>', tag: '#ZZZ9' }, { name: '', tag: null }], list: [['#ZZZ9', 1], ['hidden', 2]], video: 'javascript:alert(1)' },
+      { draw: 1, drawAt: '2026-12-10T20:00:00Z', round: 7, winners: [{ name: 'Amy', tag: 'not a tag' }], list: [['#AAA', 1]], video: 'https://brawlzone.net/social/viral/x/video.mp4' },
+      { draw: 'x', drawAt: 'soon', winners: [] },
+    ],
+  };
+  const d = parseGiveawayDraws(ok, 'gw2');
+  assert.deepEqual(d.map((x) => x.draw), [1, 2]);
+  assert.deepEqual(d[0].winners, [{ name: 'Amy', tag: null }]);
+  assert.equal(d[0].video, 'https://brawlzone.net/social/viral/x/video.mp4');
+  assert.deepEqual(d[1].winners, [{ name: 'Zed', tag: '#ZZZ9' }, { name: '', tag: null }]);
+  assert.equal(d[1].video, null);
+  assert.equal(d[1].entrants, 2);
+  assert.deepEqual(parseGiveawayDraws(ok, 'gw3'), []);
+  assert.deepEqual(parseGiveawayDraws(null, 'gw2'), []);
 });

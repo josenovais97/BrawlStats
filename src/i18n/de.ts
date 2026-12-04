@@ -5734,4 +5734,6 @@ export const DE: Record<string, string> = {
     "Kostenloses Brawl-Stars-Gewinnspiel: gewinne den Skin Whale Watch Nita. Hier teilnehmen:",
   "Win the Whale Watch Nita skin: {n} to give away, free to enter.":
     "Gewinne den Skin Whale Watch Nita: {n} zu gewinnen, Teilnahme kostenlos.",
+  "Winners so far":
+    "Bisherige Gewinner",
 };

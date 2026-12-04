@@ -1,105 +1,151 @@
 /**
- * Draw the giveaway winner (see lib/giveaway, lib/giveaway-draw).
+ * One draw of the skins giveaway (see lib/giveaway, lib/giveaway-draw).
  *
- *   docker compose run --rm -T sampler node --import tsx --conditions=react-server scripts/giveaway-draw.ts [skip-tag ...]
+ *   docker compose run --rm -T sampler node --import tsx --conditions=react-server scripts/giveaway-draw.ts \
+ *     --draw N [--won TAG ...] [--rehearsal] [removed-tag ...]
  *
- *   … scripts/giveaway-draw.ts --rehearsal [skip-tag ...]
+ * Draw N (1-based, GIVEAWAY.draws) uses every entry made before its time and
+ * the first drand round published at or after it, so the randomness did not
+ * exist while anyone could still enter. It picks GIVEAWAY.winnersPerDraw
+ * winners, each over the list without the ones before (drawWinners).
  *
- * The rehearsal (2026-11-24) runs the whole thing before the close, on the
- * newest randomness already published, and says only that it worked: never
- * who it would have picked.
+ * --won: earlier winners, out of this draw (the friends they brought still
+ * count). Positional tags: players removed for breaking the rules, with the
+ * points they brought. deploy/bin/brawlzone-giveaway-draw passes both, runs
+ * this, keeps the recording and does everything after.
  *
- * Only after entries close. Uses the first drand round published at or after
- * the close, so the randomness did not exist while anyone could still enter.
- * Prints the winner (tag, name, email: for the owner only), a VIDEO line for
- * the replay (deploy/viral/make.py gwdraw: names and tickets in the order the
- * draw used, no emails and no codes) and the public proof -- every tag with
- * its entries, the list digest, the round and its randomness, no emails -- as
- * one JSON line prefixed PROOF. deploy/bin/brawlzone-giveaway-draw runs it and
- * keeps the recording.
+ * Prints, one JSON line each:
+ *   WINNERS  tag, name, email and tickets of each winner: private, for the emails
+ *   VIDEO    the replay's data (make.py gwdraw): names and tickets in draw order, no emails, no codes
+ *   PROOF    everything needed to redo the draw, tags included: private
+ *   PUBLIC   what goes on brawlzone.net: the list as tags and points, the round, each pick
+ * Privacy-excluded players (lib/opted-out) are drawn like anyone else but never named.
  *
- * A winner who does not reply in 14 days, or breaks the rules, is passed as
- * skip-tag and the draw is run again: same round, same list minus them.
+ * --rehearsal runs it all on the newest randomness already out, before the
+ * draw time, and names nobody. --test does the same but prints everything,
+ * for the wrapper's dress rehearsal (emails to the owner, video not posted).
  */
 import { GIVEAWAY, entriesFor } from '@/lib/giveaway';
-import { drawWinner, type Ticket } from '@/lib/giveaway-draw';
+import { drawWinners, ticketsFor } from '@/lib/giveaway-draw';
 import { isOptedOut } from '@/lib/opted-out';
 import { getPrisma } from '@/lib/prisma';
 
 const DRAND = 'https://api.drand.sh';
 
+function args() {
+  const a = process.argv.slice(2);
+  let draw = 0;
+  let rehearsal = false;
+  let test = false;
+  const won = new Set<string>();
+  const removed = new Set<string>();
+  const tag = (t: string) => `#${t.replace(/^#/, '').toUpperCase()}`;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === '--draw') draw = Number(a[++i]);
+    else if (a[i] === '--won') won.add(tag(a[++i] ?? ''));
+    else if (a[i] === '--rehearsal') rehearsal = true;
+    else if (a[i] === '--test') test = true;
+    else removed.add(tag(a[i]));
+  }
+  if (!Number.isInteger(draw) || draw < 1 || draw > GIVEAWAY.draws.length) throw new Error(`--draw 1..${GIVEAWAY.draws.length}`);
+  return { draw, rehearsal, test, won, removed };
+}
+
+/** "THU DEC 17", for the replay's last scene. */
+function label(iso: string): string {
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', '').toUpperCase();
+}
+
 async function main(): Promise<void> {
-  const close = Date.parse(GIVEAWAY.closesAt);
-  const rehearsal = process.argv.includes('--rehearsal');
-  if (!rehearsal && Date.now() < close) throw new Error(`entries are open until ${GIVEAWAY.closesAt}`);
-  const skip = new Set(process.argv.slice(2).filter((t) => t !== '--rehearsal').map((t) => `#${t.replace(/^#/, '').toUpperCase()}`));
+  const { draw, rehearsal, test, won, removed } = args();
+  const early = rehearsal || test;
+  const drawAt = GIVEAWAY.draws[draw - 1];
+  const at = Date.parse(drawAt);
+  if (!early && Date.now() < at) throw new Error(`draw ${draw} is at ${drawAt}`);
 
   const prisma = getPrisma();
   if (!prisma) throw new Error('no DATABASE_URL');
-  const rows = await prisma.giveawayEntry.findMany({
-    where: { giveaway: GIVEAWAY.id, createdAt: { lt: new Date(close) } },
-  });
-  const valid = rows.filter((r) => !skip.has(r.playerTag));
-  const validCodes = new Set(valid.map((r) => r.code));
-  // A referral counts only if the friend's own entry is still in the draw.
-  const referrals = new Map<string, number>();
-  for (const r of rows) {
-    if (r.referredBy && validCodes.has(r.code)) referrals.set(r.referredBy, (referrals.get(r.referredBy) ?? 0) + 1);
-  }
-  const tickets: Ticket[] = valid.map((r) => ({
-    code: r.code,
-    playerTag: r.playerTag,
-    entries: entriesFor(
-      Boolean(r.discordUserId),
-      referrals.get(r.code) ?? 0,
-      Number(r.followedInstagram) + Number(r.followedTiktok) + Number(r.followedYoutube),
-    ).total,
-  }));
+  const cutoff = early ? Math.min(at, Date.now()) : at;
+  const rows = await prisma.giveawayEntry.findMany({ where: { giveaway: GIVEAWAY.id, createdAt: { lt: new Date(cutoff) } } });
+  const tickets = ticketsFor(rows, removed, won, (d, r, f) => entriesFor(d, r, f).total);
 
   const info = (await (await fetch(`${DRAND}/info`)).json()) as { period: number; genesis_time: number };
-  const at = rehearsal ? Date.now() - 120_000 : close;
-  const round = Math.ceil((at / 1000 - info.genesis_time) / info.period) + 1;
+  const from = early ? Math.min(at, Date.now() - 120_000) : at;
+  const round = Math.ceil((from / 1000 - info.genesis_time) / info.period) + 1;
   const beacon = (await (await fetch(`${DRAND}/public/${round}`)).json()) as { round: number; randomness: string };
   if (beacon.round !== round || !/^[0-9a-f]{64}$/.test(beacon.randomness)) throw new Error('bad beacon reply');
 
-  const result = drawWinner(tickets, beacon.randomness);
-  const winner = valid.find((r) => r.code === result.winner.code)!;
-  // The replay's data: every ticket in the order the draw used.
-  const nameOf = new Map(valid.map((r) => [r.code, isOptedOut(r.playerTag) ? '' : r.playerName]));
-  const video = {
-    entrants: tickets.length,
-    tickets: result.total,
-    ticket: result.point + 1,
-    round,
-    winner: { name: winner.playerName, tag: winner.playerTag, tickets: result.winner.entries },
-    line: [...tickets]
-      .sort((a, b) => a.code.localeCompare(b.code))
-      .map((t) => ({ n: nameOf.get(t.code) ?? '', k: t.entries, ...(t.code === result.winner.code ? { winner: true } : {}) })),
-  };
-  let reached = 0;
-  const holder = video.line.find((t) => (reached += t.k) > result.point);
-  if (!holder?.winner || video.line.reduce((n, t) => n + t.k, 0) !== result.total) throw new Error('the replay does not match the draw');
-
-  if (rehearsal) {
-    const finalRound = Math.ceil((close / 1000 - info.genesis_time) / info.period) + 1;
-    console.log(`REHEARSAL ok: entrants ${tickets.length}, tickets ${result.total}, a ticket was drawn on round ${round} and the replay's line matches it. The real round is ${finalRound}, published at ${new Date((info.genesis_time + (finalRound - 1) * info.period) * 1000).toISOString()}.`);
+  if (!tickets.length) {
+    console.log(`NOENTRIES draw ${draw}: nobody to draw from`);
     return;
   }
-  console.log(`entrants ${tickets.length}, entries ${result.total}, drand round ${round}`);
-  console.log(`WINNER ${winner.playerTag} (${winner.playerName}) with ${result.winner.entries} entries: ${winner.email}`);
+  const picks = drawWinners(tickets, beacon.randomness, GIVEAWAY.winnersPerDraw);
+  const byCode = new Map(rows.map((r) => [r.code, r]));
+  const hidden = (t: string) => isOptedOut(t);
+
+  // The replay: every ticket in the order the first pick used; each later pick runs over the line without the winners before it.
+  const order = [...tickets].sort((a, b) => a.code.localeCompare(b.code));
+  const index = new Map(order.map((t, i) => [t.code, i]));
+  const shown = (code: string) => {
+    const r = byCode.get(code)!;
+    return hidden(r.playerTag) ? { name: '', tag: null } : { name: r.playerName, tag: r.playerTag };
+  };
+  const next = GIVEAWAY.draws[draw];
+  const video = {
+    draw,
+    draws: GIVEAWAY.draws.length,
+    next: next ? label(next) : null,
+    entrants: order.length,
+    line: order.map((t) => ({ n: shown(t.code).name, k: t.entries })),
+    picks: picks.map((p) => ({ ticket: p.point + 1, tickets: p.total, idx: index.get(p.winner.code)!, winner: { ...shown(p.winner.code), tickets: p.winner.entries } })),
+  };
+  // The replay must land where the draw did.
+  const out = new Set<number>();
+  for (const p of video.picks) {
+    const line = video.line.flatMap((e, i) => (out.has(i) ? [] : Array<number>(e.k).fill(i)));
+    if (line.length !== p.tickets || line[p.ticket - 1] !== p.idx) throw new Error('the replay does not match the draw');
+    out.add(p.idx);
+  }
+
+  if (rehearsal) {
+    console.log(`REHEARSAL ok: draw ${draw}, entrants ${tickets.length}, tickets ${picks[0].total}, ${picks.length} picked on round ${round} and the replay matches.`);
+    return;
+  }
+  console.log(`entrants ${tickets.length}, tickets ${picks[0].total}, drand round ${round}`);
+  console.log(
+    'WINNERS ' +
+      JSON.stringify(
+        picks.map((p) => {
+          const r = byCode.get(p.winner.code)!;
+          return { tag: r.playerTag, name: r.playerName, email: r.email, tickets: p.winner.entries, hidden: hidden(r.playerTag) };
+        }),
+      ),
+  );
   console.log('VIDEO ' + JSON.stringify(video));
+  const list = order.map((t) => [t.playerTag, t.entries] as const);
   console.log(
     'PROOF ' +
       JSON.stringify({
         giveaway: GIVEAWAY.id,
-        closesAt: GIVEAWAY.closesAt,
+        draw,
+        drawAt,
         drand: { chain: `${DRAND}/info`, round, randomness: beacon.randomness },
-        skipped: [...skip],
-        digest: result.digest,
-        point: result.point,
-        total: result.total,
-        winner: winner.playerTag,
-        tickets: [...tickets].sort((a, b) => a.code.localeCompare(b.code)),
+        removed: [...removed],
+        won: [...won],
+        picks: picks.map((p) => ({ digest: p.digest, point: p.point, total: p.total, winner: p.winner.playerTag })),
+        list,
+      }),
+  );
+  console.log(
+    'PUBLIC ' +
+      JSON.stringify({
+        draw,
+        drawAt,
+        round,
+        randomness: beacon.randomness,
+        winners: picks.map((p) => ({ ...shown(p.winner.code), ticket: p.point + 1, tickets: p.total, digest: p.digest })),
+        list: list.map(([t, k]) => [hidden(t) ? 'hidden' : t, k]),
       }),
   );
 }

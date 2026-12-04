@@ -4,6 +4,8 @@
 // what it did: every ticket on one line, in the order the draw used, running
 // past until the one the random number pointed at. It says it is a replay.
 // make.py gwdraw decides where the line stands on every frame (plan.pos).
+// The second giveaway (2026-12-04) draws two at a time: plan.rounds, one reel
+// each (seg.pick), the second over the line without the first winner.
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {Arrow, Backdrop, BrandBug, Burst, Chip, Confetti, Crown, Flare, FollowButton, Halo, Label, SearchBar, SpeedLines, Title} from './fx';
@@ -58,7 +60,7 @@ const Intro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
     <BrandBug />
     {plan.sample && <Note plan={plan} />}
     <Title text="WHO WON THE" size={140} maxWidth={860} frame={frame} y={430} glow="#ff3c8a" />
-    <Title text="BRAWL PASS?" size={190} gold frame={frame} at={spb * 0.8} maxWidth={900} y={630} glow="#ff3c8a" />
+    <Title text={plan.skin ? 'NITA SKINS?' : 'BRAWL PASS?'} size={190} gold frame={frame} at={spb * 0.8} maxWidth={900} y={630} glow="#ff3c8a" />
     <Halo x={W / 2} y={1080} r={500} color="#ffd23f" a={0.75} />
     {plan.prize && frame > spb * 1.4 && <div style={{position: 'absolute', left: W / 2, top: 1080 + 14 * Math.sin(t * 3),
       transform: `translate(-50%,-50%) scale(${pop(frame, spb * 1.4, 12, 1.8)}) rotate(${-4 + 3 * Math.sin(t * 2)}deg)`}}>
@@ -66,10 +68,15 @@ const Intro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
     <Burst f={frame - spb * 1.4} x={W / 2} y={1080} />
     {frame > spb * 2.4 && <Chip text={`${plan.entrants} PLAYERS`} color="#ff3c64" size={72} x={W / 2} y={1430} rot={-3} scale={pop(frame, spb * 2.4, 9, 2)} />}
     {frame > spb * 2.9 && <Chip text={`${plan.tickets} TICKETS`} color="#3cc878" size={72} x={W / 2} y={1580} rot={2} scale={pop(frame, spb * 2.9, 9, 2)} />}
+    {plan.draw && frame > spb * 3.3 && <div style={{position: 'absolute', left: W / 2, top: 1730, transform: `translate(-50%,-50%) scale(${pop(frame, spb * 3.3)})`}}>
+      <Label text={`DRAW ${plan.draw} OF ${plan.draws} · ${(plan.rounds || []).length} WINNERS`} size={50} stroke={7} /></div>}
   </AbsoluteFill>
 );
 
-const Reel: React.FC<SceneProps> = ({plan, frame, t}) => {
+const Reel: React.FC<SceneProps> = ({seg, plan: whole, frame, t}) => {
+  const pick: number = (seg as {pick?: number}).pick ?? 0;
+  const plan = whole.rounds ? whole.rounds[pick] : whole;
+  const two = (whole.rounds || []).length > 1;
   const pos: number[] = plan.pos || [0];
   const landed = frame - plan.land;
   const raw = pos[Math.min(frame, pos.length - 1)];
@@ -79,7 +86,7 @@ const Reel: React.FC<SceneProps> = ({plan, frame, t}) => {
   const speed = Math.max(0, raw - before); // tickets a frame
   const total: number = plan.tickets;
   const line: number[] = plan.line; // whose ticket each one is
-  const names: string[] = plan.names;
+  const names: string[] = whole.names;
   const at = Math.floor(p);
   const near = clamp(1 - speed / 0.5); // 0 running, 1 almost still
   const blur = clamp((speed - 0.6) / 3);
@@ -123,8 +130,9 @@ const Reel: React.FC<SceneProps> = ({plan, frame, t}) => {
       <div style={{position: 'absolute', left: 0, top: 1500, width: W, height: 420, zIndex: 40, background: `linear-gradient(0deg, ${alpha(DEEP, 0.85)} 55%, transparent)`}} />
       <AbsoluteFill style={{zIndex: 41}}>
         <BrandBug />
-        <Note plan={plan} />
-        <Title text={landed >= 0 ? 'WE HAVE A WINNER!' : near > 0.6 ? 'ALMOST...' : 'GOOD LUCK!'} size={104} maxWidth={920} gold={landed >= 0} frame={999} y={395} glow="#ff3c8a" />
+        <Note plan={whole} />
+        <Title text={landed >= 0 ? (two ? `WINNER ${pick + 1}!` : 'WE HAVE A WINNER!') : near > 0.6 ? 'ALMOST...' : two ? `WINNER ${pick + 1} OF ${whole.rounds.length}` : 'GOOD LUCK!'}
+          size={104} maxWidth={920} gold={landed >= 0} frame={999} y={395} glow="#ff3c8a" />
         <div style={{position: 'absolute', left: W / 2, top: 1610, transform: `translate(-50%,-50%) scale(${1 + 0.06 * kick})`}}>
           <Label text={`TICKET ${(((at % total) + total) % total) + 1} OF ${total}`} size={74} color={landed >= 0 ? '#ffe45a' : '#ffffff'} />
         </div>
@@ -146,7 +154,43 @@ const BigName: React.FC<{text: string; size: number}> = ({text, size}) => {
   );
 };
 
-const Win: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
+/** Two winners (the skins giveaway): both names, one under the other. */
+const WinTwo: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
+  const ws: {name: string; tag: string | null}[] = plan.rounds.map((r: {winner: {name: string; tag: string | null}}) => r.winner);
+  return (
+    <AbsoluteFill>
+      <Backdrop color={PURPLE} t={t} rays={1} cy={860} />
+      <Confetti t={frame / 30} />
+      <BrandBug />
+      {plan.sample && <Note plan={plan} />}
+      <Title text="THE WINNERS ARE" size={120} maxWidth={940} frame={frame} y={400} glow="#ff3c8a" />
+      <Halo x={W / 2} y={820} r={560} color="#ffb21e" a={0.6} />
+      {ws.map((w, i) => {
+        const at = spb * (0.7 + i * 0.9);
+        const y = 640 + i * 300;
+        const size = fitName(w.name, 150, 940);
+        return (
+          <React.Fragment key={i}>
+            <div style={{position: 'absolute', left: W / 2, top: y, transform: `translate(-50%,-50%) scale(${pop(frame, at, 12, 2.2) * (1 + 0.015 * Math.sin(t * 6 + i))})`}}>
+              <BigName text={w.name} size={size} />
+            </div>
+            <Burst f={frame - at} x={W / 2} y={y} />
+            {w.tag && frame > at + spb * 0.6 && <Chip text={w.tag} color="#283069" size={50} x={W / 2} y={y + 125} scale={pop(frame, at + spb * 0.6)} />}
+          </React.Fragment>
+        );
+      })}
+      {plan.prize && frame > spb * 2.6 && <div style={{position: 'absolute', left: W / 2, top: 1360 + 10 * Math.sin(t * 3), transform: `translate(-50%,-50%) scale(${pop(frame, spb * 2.6, 11, 1.8)}) rotate(${3 * Math.sin(t * 2)}deg)`}}>
+        <Img src={staticFile(plan.prize)} style={{maxWidth: 330, maxHeight: 330}} /></div>}
+      {frame > spb * 3.0 && <Chip text="WIN WHALE WATCH NITA!" color="#ff3c64" size={70} x={W / 2} y={1600} rot={-2} scale={pop(frame, spb * 3.0, 9, 2)} />}
+      {frame > spb * 3.6 && <div style={{position: 'absolute', left: W / 2, top: 1730, transform: 'translate(-50%,-50%)'}}>
+        <Label text="PICKED AT RANDOM, CHECK IT ON BRAWLZONE.NET" size={38} stroke={7} /></div>}
+    </AbsoluteFill>
+  );
+};
+
+const Win: React.FC<SceneProps> = (props) => {
+  const {plan, frame, t, spb} = props;
+  if ((plan.rounds || []).length > 1) return <WinTwo {...props} />;
   const w = plan.winner;
   const size = fitName(w.name, 190, 960);
   const drop = outBack(clamp((frame - spb * 1.1) / 12), 1.4);
@@ -166,7 +210,7 @@ const Win: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
       {w.tag && frame > spb * 1.7 && <Chip text={w.tag} color="#283069" size={58} x={W / 2} y={1010} scale={pop(frame, spb * 1.7)} />}
       {plan.prize && frame > spb * 2.1 && <div style={{position: 'absolute', left: W / 2, top: 1255 + 10 * Math.sin(t * 3), transform: `translate(-50%,-50%) scale(${pop(frame, spb * 2.1, 11, 1.8)}) rotate(${3 * Math.sin(t * 2)}deg)`}}>
         <Img src={staticFile(plan.prize)} style={{maxWidth: 430, maxHeight: 430}} /></div>}
-      {frame > spb * 2.6 && <Chip text="WINS THE BRAWL PASS!" color="#ff3c64" size={74} x={W / 2} y={1500} rot={-2} scale={pop(frame, spb * 2.6, 9, 2)} />}
+      {frame > spb * 2.6 && <Chip text={plan.skin ? 'WINS WHALE WATCH NITA!' : 'WINS THE BRAWL PASS!'} color="#ff3c64" size={74} x={W / 2} y={1500} rot={-2} scale={pop(frame, spb * 2.6, 9, 2)} />}
       {frame > spb * 3.4 && <div style={{position: 'absolute', left: W / 2, top: 1625, transform: 'translate(-50%,-50%)'}}>
         <Label text={`TICKET ${plan.ticket} OF ${plan.tickets}, PICKED AT RANDOM`} size={42} stroke={7} /></div>}
     </AbsoluteFill>
@@ -180,10 +224,10 @@ const Outro: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
       <Backdrop color={PURPLE} t={t} rays={0.7} cy={900} />
       {plan.sample && <Note plan={plan} />}
       <Title text="NOT YOU?" size={190} maxWidth={880} frame={frame} y={450 - bounce} glow="#ff3c8a" />
-      <Title text="FREE REWARDS" size={140} maxWidth={900} gold frame={frame} at={spb * 0.8} stagger={0.8} y={690} glow="#ff3c8a" />
-      <Title text="EVERY DAY" size={170} maxWidth={860} gold frame={frame} at={spb * 1.4} stagger={0.8} y={870} glow="#ff3c8a" />
+      <Title text={plan.next ? 'NEXT DRAW' : 'FREE REWARDS'} size={140} maxWidth={900} gold frame={frame} at={spb * 0.8} stagger={0.8} y={690} glow="#ff3c8a" />
+      <Title text={plan.next || 'EVERY DAY'} size={170} maxWidth={900} gold frame={frame} at={spb * 1.4} stagger={0.8} y={870} glow="#ff3c8a" />
       {frame > spb * 1.8 && <Arrow x={W / 2} y={1060 + Math.abs(Math.sin(t * 6)) * 30} size={130} />}
-      <SearchBar frame={frame} at={spb * 1.8} y={1230} text="brawlzone.net/rewards" height={130} />
+      <SearchBar frame={frame} at={spb * 1.8} y={1230} text={plan.next ? 'brawlzone.net/giveaway' : 'brawlzone.net/rewards'} height={130} />
       <FollowButton frame={frame} at={spb * 2.6} y={1450} />
     </AbsoluteFill>
   );

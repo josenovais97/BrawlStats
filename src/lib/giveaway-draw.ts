@@ -40,3 +40,51 @@ export function drawWinner(tickets: Ticket[], randomnessHex: string): { winner: 
   }
   throw new Error('unreachable');
 }
+
+/**
+ * Several winners from one beacon (the skins giveaway, 2026-12-04: two a
+ * draw). Each pick is `drawWinner` over the list without the winners before
+ * it, so each has its own digest and point and anyone can redo them in turn.
+ */
+export function drawWinners(tickets: Ticket[], randomnessHex: string, count: number): ReturnType<typeof drawWinner>[] {
+  const picks: ReturnType<typeof drawWinner>[] = [];
+  let left = tickets;
+  while (picks.length < count && left.length) {
+    const pick = drawWinner(left, randomnessHex);
+    picks.push(pick);
+    left = left.filter((t) => t.code !== pick.winner.code);
+  }
+  return picks;
+}
+
+export interface EntryRow {
+  code: string;
+  playerTag: string;
+  referredBy: string | null;
+  discordUserId: string | null;
+  followedInstagram: boolean;
+  followedTiktok: boolean;
+  followedYoutube: boolean;
+}
+
+/**
+ * The tickets for one draw, from the entries made before it. Players who
+ * broke the rules (`removed`) are out and so are the friends' points they
+ * brought; earlier winners (`won`) are out too, but the friends they brought
+ * still count for whoever brought them.
+ */
+export function ticketsFor(rows: EntryRow[], removed: Set<string>, won: Set<string>, entries: (discord: boolean, referrals: number, follows: number) => number): Ticket[] {
+  const kept = rows.filter((r) => !removed.has(r.playerTag));
+  const keptCodes = new Set(kept.map((r) => r.code));
+  const referrals = new Map<string, number>();
+  for (const r of kept) {
+    if (r.referredBy && keptCodes.has(r.code)) referrals.set(r.referredBy, (referrals.get(r.referredBy) ?? 0) + 1);
+  }
+  return kept
+    .filter((r) => !won.has(r.playerTag))
+    .map((r) => ({
+      code: r.code,
+      playerTag: r.playerTag,
+      entries: entries(Boolean(r.discordUserId), referrals.get(r.code) ?? 0, Number(r.followedInstagram) + Number(r.followedTiktok) + Number(r.followedYoutube)),
+    }));
+}

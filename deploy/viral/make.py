@@ -1779,36 +1779,70 @@ if KIND == 'gwdraw':
     def gw_name(n):  # the game's colour codes are not part of the name
         return re.sub(r'</?c[0-9a-fA-F]*>', '', n or '').strip() or '???'
     GD_NAMES = [gw_name(e['n']) for e in data['line']]
-    GD_LINE = [i for i, e in enumerate(data['line']) for _ in range(e['k'])]
-    GD_TOTAL, GD_AT = len(GD_LINE), int(data['ticket']) - 1
-    if GD_TOTAL != data['tickets'] or len(GD_NAMES) != data['entrants'] or not 0 <= GD_AT < GD_TOTAL:
+    # The second giveaway (2026-12-04) draws two a time: "picks", each over the
+    # line without the winners before it. The first drew one, with its pick at
+    # the top level.
+    _picks = data.get('picks') or [{'ticket': data['ticket'], 'tickets': data['tickets'], 'winner': data['winner'],
+                                    'idx': next((i for i, e in enumerate(data['line']) if e.get('winner')), -1)}]
+    GD_ROUNDS, _out = [], set()
+    for _p in _picks:
+        _line = [i for i, e in enumerate(data['line']) if i not in _out for _ in range(e['k'])]
+        _at = int(_p['ticket']) - 1
+        if len(_line) != _p['tickets'] or not 0 <= _at < len(_line):
+            sys.exit('gwdraw: the line does not add up to the draw')
+        if _line[_at] != _p['idx']:
+            sys.exit('gwdraw: the winning ticket is not the winner\'s')
+        GD_ROUNDS.append({'line': _line, 'tickets': len(_line), 'ticket': _at + 1,
+                          'winner': {'name': gw_name(_p['winner']['name']), 'tag': _p['winner'].get('tag') or None,
+                                     'tickets': _p['winner']['tickets']}})
+        _out.add(_p['idx'])
+    if len(GD_NAMES) != data['entrants'] or not GD_ROUNDS:
         sys.exit('gwdraw: the line does not add up to the draw')
-    GD_WIN = {'name': gw_name(data['winner']['name']), 'tag': data['winner'].get('tag') or None, 'tickets': data['winner']['tickets']}
-    if GD_LINE[GD_AT] != next((i for i, e in enumerate(data['line']) if e.get('winner')), GD_LINE[GD_AT]):
-        sys.exit('gwdraw: the winning ticket is not the winner\'s')
+    GD_SKIN = bool(data.get('picks'))
+    GD_N = len(GD_ROUNDS)
     tl.add(4, 'gd_intro')
-    tl.add(11, 'gd_reel')
+    for _r in range(GD_N):
+        tl.add(11 if GD_N == 1 else 8, 'gd_reel', pick=_r)
     tl.add(6, 'gd_win')
     tl.add(5, 'gd_outro')
-    META = {
-        'title': 'Who won the FREE Brawl Pass? 🎁 Giveaway draw #Shorts',
-        'titles': {'pt-BR': 'Quem ganhou o Brawl Pass GRÁTIS? 🎁 Sorteio #Shorts',
-                   'es-419': '¿Quién ganó el Brawl Pass GRATIS? 🎁 Sorteo #Shorts',
-                   **more_titles(id='Siapa yang menang Brawl Pass GRATIS? 🎁 Undian #Shorts',
-                                 de='Wer hat den GRATIS Brawl Pass gewonnen? 🎁 Auslosung #Shorts',
-                                 tr='ÜCRETSİZ Brawl Pass\'ı kim kazandı? 🎁 Çekiliş #Shorts',
-                                 pl='Kto wygrał DARMOWY Brawl Pass? 🎁 Losowanie #Shorts')},
-        'description': f"{data['entrants']} players, {data['tickets']} tickets, one winner. This is a replay of the draw, which used public "
-                       'randomness anyone can check.\n\n'
-                       f'Free rewards every day: https://brawlzone.net/rewards{FOOTER}\n'
-                       '#brawlstars #brawlpass #giveaway #brawlstarsgiveaway #brawlzone',
-    }
+    if GD_SKIN:
+        _who = ', '.join(r['winner']['name'] for r in GD_ROUNDS)
+        _next = data.get('next')
+        META = {
+            'title': 'Who won the Whale Watch Nita skins? 🎁 Giveaway draw #Shorts',
+            'titles': {'pt-BR': 'Quem ganhou os visuais Whale Watch Nita? 🎁 Sorteio #Shorts',
+                       'es-419': '¿Quién ganó los aspectos Whale Watch Nita? 🎁 Sorteo #Shorts',
+                       **more_titles(id='Siapa yang menang skin Whale Watch Nita? 🎁 Undian #Shorts',
+                                     de='Wer hat die Whale Watch Nita Skins gewonnen? 🎁 Auslosung #Shorts',
+                                     tr='Whale Watch Nita kostümlerini kim kazandı? 🎁 Çekiliş #Shorts',
+                                     pl='Kto wygrał skiny Whale Watch Nita? 🎁 Losowanie #Shorts')},
+            'description': f"Draw {data['draw']} of {data['draws']}: {data['entrants']} players, {GD_ROUNDS[0]['tickets']} tickets, "
+                           f"{GD_N} winner{'s' if GD_N > 1 else ''} of the Whale Watch Nita skin: {_who}. This is a replay of the draw, "
+                           'which used public randomness anyone can check.\n\n'
+                           + (f"Next draw: {_next}, 20:00 UTC. Enter free: https://brawlzone.net/giveaway{FOOTER}\n" if _next
+                              else f'Free rewards every day: https://brawlzone.net/rewards{FOOTER}\n')
+                           + '#brawlstars #nita #giveaway #brawlstarsgiveaway #brawlzone',
+        }
+    else:
+        META = {
+            'title': 'Who won the FREE Brawl Pass? 🎁 Giveaway draw #Shorts',
+            'titles': {'pt-BR': 'Quem ganhou o Brawl Pass GRÁTIS? 🎁 Sorteio #Shorts',
+                       'es-419': '¿Quién ganó el Brawl Pass GRATIS? 🎁 Sorteo #Shorts',
+                       **more_titles(id='Siapa yang menang Brawl Pass GRATIS? 🎁 Undian #Shorts',
+                                     de='Wer hat den GRATIS Brawl Pass gewonnen? 🎁 Auslosung #Shorts',
+                                     tr='ÜCRETSİZ Brawl Pass\'ı kim kazandı? 🎁 Çekiliş #Shorts',
+                                     pl='Kto wygrał DARMOWY Brawl Pass? 🎁 Losowanie #Shorts')},
+            'description': f"{data['entrants']} players, {data['tickets']} tickets, one winner. This is a replay of the draw, which used public "
+                           'randomness anyone can check.\n\n'
+                           f'Free rewards every day: https://brawlzone.net/rewards{FOOTER}\n'
+                           '#brawlstars #brawlpass #giveaway #brawlstarsgiveaway #brawlzone',
+        }
 
 
-def gd_positions(frames, land):
+def gd_positions(frames, land, total, at):
     """Where the line stands on each frame: once past every ticket, then on to
     the winning one, easing to a stop a little off its centre at `land`."""
-    end = GD_TOTAL + GD_AT + 0.62
+    end = total + at + 0.62
     return [round(end * (1 - (1 - min(1, f / land)) ** 3.4), 4) for f in range(frames)]
 
 
@@ -3206,26 +3240,34 @@ def export_plan(out):
     if KIND == 'gwdraw':
         import sfx
         pa = prize_art(700)
-        reel = next(g for g in tl.segments if g['kind'] == 'gd_reel')
-        n = round(reel['len'] * tl.step * FPS)
-        land = n - round(1.5 * FPS)  # then a second and a half on the winning ticket
-        pos = gd_positions(n, land)
+        segs = {g['kind']: g for g in tl.segments}
+        rounds, cues = [], []
+        for g in tl.segments:
+            if g['kind'] != 'gd_reel': continue
+            r = GD_ROUNDS[g['pick']]
+            t0 = g['start'] * tl.step
+            n = round(g['len'] * tl.step * FPS)
+            land = n - round(1.5 * FPS)  # then a second and a half on the winning ticket
+            pos = gd_positions(n, land, r['tickets'], r['ticket'] - 1)
+            rounds.append({**r, 'pos': pos, 'land': land})
+            cues += [(t0 - 0.16, 'whoosh', 0.8), (t0 + land / FPS - 1.0, 'riser', 0.8),
+                     (t0 + land / FPS, 'impact', 0.9), (t0 + land / FPS + 0.08, 'chime', 0.7)]
+            # A tick as each ticket passes, once they are slow enough to hear apart.
+            last = -9.0
+            for f in range(1, n):
+                if int(pos[f]) != int(pos[f - 1]) and f / FPS - last >= 0.05:
+                    last = f / FPS
+                    cues.append((t0 + last, 'tap', 0.35 + 0.45 * min(1, f / land) ** 3))
+        r0 = rounds[0]
         plan.update(prize=save(pa, 'c/prize.png') if pa is not None else None, sample=bool(data.get('sample')),
-                    entrants=data['entrants'], tickets=data['tickets'], ticket=data['ticket'], winner=GD_WIN,
-                    names=GD_NAMES, line=GD_LINE, pos=pos, land=land)
-        at = {g['kind']: g['start'] * tl.step for g in tl.segments}
-        cues = [(at['gd_intro'] + 2.4 * tl.step, 'pop', 0.7), (at['gd_intro'] + 2.9 * tl.step, 'pop', 0.7),
-                (at['gd_reel'] - 0.16, 'whoosh', 0.8), (at['gd_reel'] + land / FPS - 1.0, 'riser', 0.8),
-                (at['gd_reel'] + land / FPS, 'impact', 0.9), (at['gd_reel'] + land / FPS + 0.08, 'chime', 0.7),
-                (at['gd_win'] - 0.16, 'whoosh', 0.6), (at['gd_win'] + 0.7 * tl.step, 'impact', 0.9),
-                (at['gd_win'] + 1.1 * tl.step, 'ding', 0.6), (at['gd_win'] + 2.6 * tl.step, 'pop', 0.7),
-                (at['gd_outro'] - 0.16, 'whoosh', 0.6), (at['gd_outro'] + 2.6 * tl.step, 'pop', 0.7)]
-        # A tick as each ticket passes, once they are slow enough to hear apart.
-        last = -9.0
-        for f in range(1, n):
-            if int(pos[f]) != int(pos[f - 1]) and f / FPS - last >= 0.05:
-                last = f / FPS
-                cues.append((at['gd_reel'] + last, 'tap', 0.35 + 0.45 * min(1, f / land) ** 3))
+                    entrants=data['entrants'], tickets=r0['tickets'], ticket=r0['ticket'], winner=r0['winner'],
+                    names=GD_NAMES, line=r0['line'], pos=r0['pos'], land=r0['land'], rounds=rounds,
+                    skin=GD_SKIN, draw=data.get('draw'), draws=data.get('draws'), next=data.get('next'))
+        at = {k: g['start'] * tl.step for k, g in segs.items()}
+        cues += [(at['gd_intro'] + 2.4 * tl.step, 'pop', 0.7), (at['gd_intro'] + 2.9 * tl.step, 'pop', 0.7),
+                 (at['gd_win'] - 0.16, 'whoosh', 0.6), (at['gd_win'] + 0.7 * tl.step, 'impact', 0.9),
+                 (at['gd_win'] + 1.1 * tl.step, 'ding', 0.6), (at['gd_win'] + 2.6 * tl.step, 'pop', 0.7),
+                 (at['gd_outro'] - 0.16, 'whoosh', 0.6), (at['gd_outro'] + 2.6 * tl.step, 'pop', 0.7)]
         sfx.track(cues, tl.dur, f'{out}/sfx.wav')
     if KIND == 'giveaway':
         pa = prize_art(700)

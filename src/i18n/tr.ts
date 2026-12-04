@@ -5733,4 +5733,6 @@ export const TR: Record<string, string> = {
     "Ücretsiz Brawl Stars çekilişi: Whale Watch Nita kostümünü kazan. Buradan katıl:",
   "Win the Whale Watch Nita skin: {n} to give away, free to enter.":
     "Whale Watch Nita kostümünü kazan: {n} tane dağıtılıyor, katılım ücretsiz.",
+  "Winners so far":
+    "Şimdiye kadarki kazananlar",
 };

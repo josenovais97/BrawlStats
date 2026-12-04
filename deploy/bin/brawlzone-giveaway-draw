@@ -1,55 +1,359 @@
-#!/usr/bin/env bash
-# The giveaway draw, recorded (2026-11-25, owner: "shouldnt you record the
-# drafting?"). Runs scripts/giveaway-draw.ts once entries have closed and
-# keeps everything it said, with the time, the commit and the checksums of the
-# code that drew, in a private folder. Nothing is published and nobody but the
-# owner is told: the winner goes out by mail, and the replay's data waits in
-# /var/lib/brawlzone/viral/gwdraw.json for `brawlzone-viral gwdraw`.
-#
-#   brawlzone-giveaway-draw [skip-tag ...]   the draw
-#   brawlzone-giveaway-draw --rehearsal ...  proves it works, names nobody
-#
-# Safe to run again: the same round over the same list picks the same winner.
-set -uo pipefail
-umask 077
-REPO=/home/ubuntu/brawlstats
-DIR=/var/lib/brawlzone/giveaway
-VIDEO=/var/lib/brawlzone/viral/gwdraw.json
-mkdir -p "$DIR" && chmod 700 "$DIR" || { echo "::error::cannot create $DIR" >&2; exit 1; }
-cd "$REPO" || exit 1
-rehearsal=0
-for a in "$@"; do [ "$a" = --rehearsal ] && rehearsal=1; done
-LOG="$DIR/$([ "$rehearsal" = 1 ] && echo rehearsal || echo draw)-$(date -u +%Y%m%dT%H%M%SZ).log"
+#!/usr/bin/env python3
+"""The skins giveaway's draws, start to finish (2026-12-04, owner: "please
+make all that automatized!"). For draw N of lib/giveaway's GIVEAWAY.draws:
 
-{
-  echo "started    $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "commit     $(git rev-parse HEAD)"
-  sha256sum scripts/giveaway-draw.ts src/lib/giveaway-draw.ts src/lib/giveaway.ts
-  echo "arguments  $*"
-  echo "----"
-} > "$LOG"
-# The drand round is out a few seconds after the close; a first try can be early.
-rc=1
-for try in 1 2 3 4 5; do
-  out=$(docker compose run --rm -T sampler node --import tsx --conditions=react-server scripts/giveaway-draw.ts "$@" 2>&1); rc=$?
-  printf 'try %s, exit %s\n%s\n' "$try" "$rc" "$out" >> "$LOG"
-  [ "$rc" = 0 ] && break
-  sleep 60
-done
-echo "finished   $(date -u +%Y-%m-%dT%H:%M:%SZ) exit $rc" >> "$LOG"
-if [ "$rc" != 0 ]; then
-  { echo "The giveaway draw failed. Nothing was published. The log is $LOG on the server."; echo; printf '%s\n' "$out" | tail -c 800; } \
-    | /usr/local/bin/brawlzone-alert "[brawlzone] The giveaway draw failed" || true
-  echo "::error::the draw failed, see $LOG" >&2; exit 1
-fi
-if [ "$rehearsal" = 1 ]; then printf '%s\n' "$out" | grep '^REHEARSAL'; exit 0; fi
+  1. scripts/giveaway-draw.ts picks the winners (drand, every entry made
+     before the draw time, earlier winners out); everything it says is kept
+     with the commit and checksums in a private folder, and the picks are
+     redone here independently from the proof before anything goes out;
+  2. each winner gets one of the owner's voucher links (~/.brawlzone-vouchers.json,
+     `givenTo` marks it) by email, sent through the Gmail relay msmtp uses;
+  3. the owner gets a summary (brawlzone-alert);
+  4. the replay video is rendered and posted (brawlzone-viral gwdraw);
+  5. the draw goes on brawlzone.net/giveaway: winners, the list (tags and
+     points), the round, the video (/social/giveaway/<id>.json).
 
-printf '%s\n' "$out" | sed -n 's/^VIDEO //p' | tail -n 1 > "$VIDEO.new" && [ -s "$VIDEO.new" ] && mv "$VIDEO.new" "$VIDEO"
-printf '%s\n' "$out" | sed -n 's/^PROOF //p' | tail -n 1 > "${LOG%.log}.proof.json"
-{
-  printf '%s\n' "$out" | grep -E '^(entrants|WINNER) '
-  echo
-  echo "Nothing has been published. Email the winner from contact@brawlzone.net; they have until December 14."
-  echo "The recording is $LOG on the server."
-} | /usr/local/bin/brawlzone-alert "[brawlzone] Giveaway: the winner has been drawn" || true
-echo "drawn, recorded in $LOG"
+  brawlzone-giveaway-draw --due             the oldest draw whose time has passed and is not finished (the timer)
+  brawlzone-giveaway-draw --draw N          that draw; finishes whatever step is left, never repeats one
+  brawlzone-giveaway-draw --draw N --test   a dress rehearsal: newest randomness, emails to the owner with a
+                                            dummy link, video not posted, nothing published, no voucher used
+  extra arguments: player tags removed for breaking the rules (also read from skip.txt in the private folder)
+
+Each step is recorded in <id>-d<N>.json in the private folder, so a run that
+stops halfway is finished by the next one (the timer is Persistent) and
+nobody gets two emails. Voucher links never reach a log, a page or a video.
+"""
+import datetime as dt
+import hashlib
+import hmac
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from email.message import EmailMessage
+from email.utils import formataddr, make_msgid
+
+REPO = '/home/ubuntu/brawlstats'
+DIR = '/var/lib/brawlzone/giveaway'
+PUB = '/var/lib/brawlzone/social/giveaway'
+VIRAL = '/var/lib/brawlzone/viral'
+VOUCHERS = os.path.expanduser('~/.brawlzone-vouchers.json')
+MSMTPRC = os.path.expanduser('~/.msmtprc')
+SITE = 'https://brawlzone.net'
+SENDER = 'brawlzone.net@gmail.com'
+REPLY_TO = 'contact@brawlzone.net'
+OWNER = 'brawlzone.net@gmail.com'
+
+
+def die(msg):
+    print(f'::error::{msg}', file=sys.stderr)
+    alert(f'[brawlzone] Giveaway draw: something went wrong', f'{msg}\n\nNothing after this step was done. Logs: {DIR} on the server.')
+    sys.exit(1)
+
+
+def alert(subject, body):
+    try:
+        subprocess.run(['/usr/local/bin/brawlzone-alert', subject], input=body.encode(), timeout=120)
+    except Exception as e:  # an alert must never stop the job
+        print(f'alert failed: {e}', file=sys.stderr)
+
+
+def config():
+    """The giveaway's id, draw times and winners per draw, from the code that took the entries."""
+    src = open(f'{REPO}/src/lib/giveaway.ts').read()
+    block = src[src.index('export const GIVEAWAY: Giveaway = {'):]
+    block = block[:block.index('};')]
+    gid = re.search(r"\bid: '([^']+)'", block).group(1)
+    draws = re.findall(r"'(\d{4}-\d\d-\d\dT[\d:]+Z)'", re.search(r'draws: \[([^\]]*)\]', block).group(1))
+    per = int(re.search(r'winnersPerDraw: (\d+)', block).group(1))
+    prize = re.search(r"prize: '([^']+)'", block).group(1)
+    return gid, draws, per, prize
+
+
+def write_json(path, data, mode=0o600):
+    tmp = path + '.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.chmod(tmp, mode)
+    os.replace(tmp, path)
+
+
+def when(iso):
+    return dt.datetime.fromisoformat(iso.replace('Z', '+00:00'))
+
+
+def nice(iso):
+    d = when(iso)
+    return f"{d.strftime('%A, %B')} {d.day}"
+
+
+# ------------------------------------------------------------ the draw
+def run_draw(n, test, removed, won, log):
+    cmd = ['docker', 'compose', 'run', '--rm', '-T', 'sampler', 'node', '--import', 'tsx', '--conditions=react-server',
+           'scripts/giveaway-draw.ts', '--draw', str(n)]
+    cmd += [x for t in won for x in ('--won', t)] + sorted(removed)
+    if test:
+        cmd.append('--test')
+    with open(log, 'a') as f:
+        f.write(f"started    {dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}\n")
+        f.write('commit     ' + subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPO, capture_output=True, text=True).stdout)
+        f.write(subprocess.run(['sha256sum', 'scripts/giveaway-draw.ts', 'src/lib/giveaway-draw.ts', 'src/lib/giveaway.ts'],
+                               cwd=REPO, capture_output=True, text=True).stdout)
+        f.write(f"arguments  {' '.join(cmd[11:])}\n----\n")
+    # The drand round is out a few seconds after the draw time; a first try can be early.
+    for attempt in range(1, 6):
+        p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
+        with open(log, 'a') as f:
+            f.write(f'try {attempt}, exit {p.returncode}\n{p.stdout}{p.stderr}\n')
+        if p.returncode == 0:
+            return p.stdout
+        time.sleep(60)
+    die(f'the draw script failed 5 times (draw {n}); the last error:\n{p.stderr[-800:]}')
+
+
+def line(out, key):
+    rows = [l[len(key) + 1:] for l in out.splitlines() if l.startswith(key + ' ')]
+    return json.loads(rows[-1]) if rows else None
+
+
+def verify(proof):
+    """Redo every pick from the proof alone, the way anyone can from the published list."""
+    rnd = bytes.fromhex(proof['drand']['randomness'])
+    gone = set()
+    for p in proof['picks']:
+        rows = [(t, k) for t, k in proof['list'] if t not in gone]
+        digest = hashlib.sha256('\n'.join(f'{t}:{k}' for t, k in rows).encode()).hexdigest()
+        total = sum(k for _, k in rows)
+        point = int.from_bytes(hmac.new(rnd, digest.encode(), hashlib.sha256).digest()[:6], 'big') % total
+        at, winner = 0, None
+        for t, k in rows:
+            at += k
+            if point < at:
+                winner = t
+                break
+        if (digest, point, total, winner) != (p['digest'], p['point'], p['total'], p['winner']):
+            return False
+        gone.add(winner)
+    return True
+
+
+# ------------------------------------------------------------ the emails
+TRANSLATIONS = [
+    ('ES', '¡Felicidades! Ganaste el aspecto {prize} en el sorteo de BrawlZone. Abre el enlace de arriba en el teléfono donde juegas a Brawl Stars y reclámalo en 14 días como máximo.'),
+    ('PT', 'Parabéns! Você ganhou o visual {prize} no sorteio do BrawlZone. Abra o link acima no celular onde você joga Brawl Stars e resgate em até 14 dias.'),
+    ('FR', 'Félicitations ! Tu as gagné le skin {prize} au tirage de BrawlZone. Ouvre le lien ci-dessus sur le téléphone où tu joues à Brawl Stars et récupère-le sous 14 jours.'),
+    ('DE', 'Glückwunsch! Du hast den {prize} Skin bei der BrawlZone-Verlosung gewonnen. Öffne den Link oben auf dem Handy, auf dem du Brawl Stars spielst, und löse ihn innerhalb von 14 Tagen ein.'),
+    ('TR', 'Tebrikler! BrawlZone çekilişinde {prize} kostümünü kazandın. Yukarıdaki bağlantıyı Brawl Stars oynadığın telefonda aç ve 14 gün içinde al.'),
+    ('RU', 'Поздравляем с победой в розыгрыше BrawlZone! Скин {prize} твой. Открой ссылку выше на телефоне, где играешь в Brawl Stars, и забери его в течение 14 дней.'),
+]
+
+
+def winner_mail(to, name, prize, draw_at, url, valid_until, test=False):
+    m = EmailMessage()
+    m['From'] = formataddr(('BrawlZone', SENDER))
+    m['To'] = to
+    m['Reply-To'] = REPLY_TO
+    m['Subject'] = ('[TEST] ' if test else '') + f'🎉 You won the {prize} skin!'
+    m['Message-ID'] = make_msgid(domain='brawlzone.net')
+    name = re.sub(r'</?c[0-9a-fA-F]*>', '', name or '').strip() or 'there'
+    body = (
+        f'Hi {name},\n\n'
+        f'Congratulations! Your entry was picked in the BrawlZone giveaway draw on {nice(draw_at)}: '
+        f'you won the {prize} skin for Brawl Stars.\n\n'
+        f'Your personal link (it works once):\n{url}\n\n'
+        'Open it on the phone where you play Brawl Stars. Please claim it within 14 days; after that, '
+        f'the skin goes to a new winner. The link stops working on {nice(valid_until)}.\n\n'
+        'Questions? Just reply to this email.\n\n'
+        f'BrawlZone\n{SITE}\n\n'
+        '---\n'
+        + '\n\n'.join(f'{k}: {v.format(prize=prize)}' for k, v in TRANSLATIONS)
+        + '\n'
+    )
+    m.set_content(body)
+    return m
+
+
+def send(msg, to):
+    p = subprocess.run(['msmtp', f'--file={MSMTPRC}', '--', to], input=msg.as_bytes(), capture_output=True, timeout=120)
+    if p.returncode != 0:
+        raise RuntimeError(p.stderr.decode(errors='replace')[-300:])
+
+
+def give_and_mail(gid, n, draw_at, winners, state, save, test):
+    v = json.load(open(VOUCHERS))
+    links = v['links']
+    for w in winners:
+        if w['tag'] in state.setdefault('mailed', []):
+            continue
+        if test:
+            url, number = 'https://link.brawlstars.com/... (each winner gets their own link here)', 0
+            to = OWNER
+        else:
+            mine = [i for i, l in enumerate(links) if (l.get('givenTo') or {}).get('tag') == w['tag'] and (l.get('givenTo') or {}).get('giveaway') == gid]
+            if mine:
+                number = mine[0]
+            else:
+                free = [i for i, l in enumerate(links) if not l.get('givenTo')]
+                if not free:
+                    die(f"no voucher left for {w['tag']} (draw {n})")
+                number = free[0]
+                links[number]['givenTo'] = {'giveaway': gid, 'draw': n, 'tag': w['tag'], 'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+                write_json(VOUCHERS, v)
+            url, to = links[number]['url'], w['email']
+        try:
+            send(winner_mail(to, w['name'], v['prize'], draw_at, url, v['validUntil'], test), to)
+        except Exception as e:
+            die(f"the email to {w['tag']}'s address failed: {e}")
+        w['voucher'] = number + 1
+        state['mailed'].append(w['tag'])
+        save()
+
+
+# ------------------------------------------------------------ video and page
+def post_video(gid, n, video, test):
+    name = f'gwdraw-{gid}-d{n}{"-test" if test else ""}.json'
+    write_json(f'{VIRAL}/{name}', video, 0o644)
+    cmd = ['/usr/local/bin/brawlzone-viral'] + (['--no-post'] if test else []) + ['gwdraw']
+    p = subprocess.run(cmd, env={**os.environ, 'GWDRAW': name}, capture_output=True, text=True, timeout=3600)
+    url = re.search(r'^video: (https://\S+\.mp4)', p.stdout, re.M)
+    if p.returncode != 0 or not url:
+        alert(f'[brawlzone] Giveaway draw {n}: the video failed',
+              f'The winners were emailed; the replay video did not render or post.\n\n{(p.stdout + p.stderr)[-1500:]}')
+        return None
+    return url.group(1)
+
+
+HOW = ('Each pick: digest = sha256 of the lines "tag:points" of the list (without earlier picks of the same draw), joined '
+       'with newlines. ticket = 1 + (the first 6 bytes of HMAC-SHA256(key = randomness as bytes, message = digest as text), '
+       'big endian) modulo tickets. Count that many tickets down the list. randomness is https://api.drand.sh/public/<round>, '
+       'the first round published at or after the draw time.')
+
+
+def publish(gid, record):
+    os.makedirs(PUB, exist_ok=True)
+    os.chmod(PUB, 0o755)
+    path = f'{PUB}/{gid}.json'
+    try:
+        data = json.load(open(path))
+    except (OSError, ValueError):
+        data = {'giveaway': gid, 'howToCheck': HOW, 'draws': []}
+    data['draws'] = sorted([d for d in data['draws'] if d['draw'] != record['draw']] + [record], key=lambda d: d['draw'])
+    write_json(path, data, 0o644)
+    try:  # the pages re-read it within five minutes; this makes it now
+        secret = re.search(r'^CRON_SECRET=(.*)$', open(f'{REPO}/.env.production').read(), re.M).group(1).strip().strip('"')
+        subprocess.run(['curl', '-s', '-o', '/dev/null', '--max-time', '30', '-X', 'POST', '-H', f'Authorization: Bearer {secret}',
+                        f'{SITE}/api/cron/revalidate-rewards'], timeout=40)
+    except Exception:
+        pass
+
+
+# ------------------------------------------------------------ main
+def main():
+    args = sys.argv[1:]
+    test = '--test' in args
+    due = '--due' in args
+    n = int(args[args.index('--draw') + 1]) if '--draw' in args else 0
+    removed = {('#' + a.lstrip('#')).upper() for a in args if not a.startswith('--') and not (n and a == str(n))}
+    gid, draws, per, prize = config()
+    os.makedirs(DIR, exist_ok=True)
+    os.chmod(DIR, 0o700)
+    os.umask(0o077)
+    try:
+        removed |= {('#' + l.strip().lstrip('#')).upper() for l in open(f'{DIR}/skip.txt') if l.strip() and not l.startswith('//')}
+    except OSError:
+        pass
+
+    def state_path(i):
+        return f'{DIR}/{gid}-d{i}.json'
+
+    def load(i):
+        try:
+            return json.load(open(state_path(i)))
+        except (OSError, ValueError):
+            return {}
+
+    now = dt.datetime.now(dt.timezone.utc)
+    if due:
+        pending = [i for i, d in enumerate(draws, 1) if when(d) + dt.timedelta(minutes=2) <= now and not load(i).get('done')]
+        if not pending:
+            print('no draw due')
+            return
+        n = pending[0]
+    if not 1 <= n <= len(draws):
+        sys.exit(f'usage: brawlzone-giveaway-draw --due | --draw 1..{len(draws)} [--test] [removed-tag ...]')
+    draw_at = draws[n - 1]
+    if not test and now < when(draw_at):
+        sys.exit(f'draw {n} is at {draw_at}')
+
+    spath = state_path(n) + ('.test' if test else '')
+    state = {} if test else load(n)
+
+    def save():
+        if not test:
+            write_json(spath, state)
+
+    # 1. the draw (once: a finished draw is never redrawn by a rerun)
+    if not state.get('proof'):
+        won = sorted({w['tag'] for i in range(1, n) for w in load(i).get('winners', [])})
+        stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+        log = f"{DIR}/{gid}-d{n}-{'test' if test else 'draw'}-{stamp}.log"
+        out = run_draw(n, test, removed, won, log)
+        if out.strip().startswith('NOENTRIES') or 'NOENTRIES' in out:
+            state.update(done=True, empty=True)
+            save()
+            alert(f'[brawlzone] Giveaway draw {n}: nobody to draw from', f'Draw {n} ({draw_at}) had no entries left. Nothing was sent.')
+            return
+        winners, video, proof, record = line(out, 'WINNERS'), line(out, 'VIDEO'), line(out, 'PROOF'), line(out, 'PUBLIC')
+        if not (winners and video and proof and record):
+            die(f'the draw script did not print everything (draw {n}); see {log}')
+        if not verify(proof):
+            die(f'the picks could not be redone from the proof (draw {n}): nothing was sent; see {log}')
+        write_json(log[:-4] + '.proof.json', proof)
+        state.update(draw=n, drawAt=draw_at, log=log, proof=log[:-4] + '.proof.json', winners=winners, video=video,
+                     record=record, entrants=video['entrants'], tickets=proof['picks'][0]['total'], round=proof['drand']['round'])
+        save()
+
+    # 2. the vouchers, by email
+    give_and_mail(gid, n, draw_at, state['winners'], state, save, test)
+
+    # 3. the owner
+    if not state.get('told'):
+        lines = '\n'.join(
+            f"- {w['name']} ({w['tag']}), {w['tickets']} ticket{'s' if w['tickets'] != 1 else ''}: {w['email']}"
+            + ('' if test else f" (voucher {w.get('voucher')} of {len(json.load(open(VOUCHERS))['links'])})")
+            + (' [privacy-excluded: not named in the video or on the page]' if w.get('hidden') else '')
+            for w in state['winners'])
+        check = (when(draw_at) + dt.timedelta(days=14)).strftime('%b %d')
+        body = (f"Draw {n} of {len(draws)} ({nice(draw_at)}): {state['entrants']} players, {state['tickets']} tickets, drand round {state['round']}.\n\n"
+                f"Winners:\n{lines}\n\n"
+                + ('TEST: the emails above went to you, with a dummy link. No voucher was used, the video is not posted and nothing is on the site.\n'
+                   if test else
+                   f'Each winner was emailed their link from {SENDER} (see Sent; replies go to {REPLY_TO}).\n'
+                   'The replay video is being posted, and the winners go up on https://brawlzone.net/giveaway.\n\n'
+                   f'On {check}, check on the Supercell Creators page that these vouchers are no longer claimable. '
+                   'If one still is, tell Claude and it will draw a new winner.\n'))
+        alert(f"[brawlzone] {'TEST: ' if test else ''}Giveaway draw {n}: " + ', '.join(w['name'] for w in state['winners']), body)
+        state['told'] = True
+        save()
+
+    # 4. the replay
+    if not state.get('videoUrl'):
+        url = post_video(gid, n, state['video'], test)
+        if url:
+            state['videoUrl'] = url
+            save()
+            if test:
+                alert(f'[brawlzone] TEST: giveaway draw {n} video', f'Not posted. Preview: {url}')
+
+    # 5. the page
+    if not test:
+        publish(gid, {**state['record'], 'video': state.get('videoUrl')})
+        state['done'] = True  # a failed video was alerted; `--draw N` tries it again
+        save()
+    print(f"draw {n}: " + ', '.join(f"{w['name']} {w['tag']}" for w in state['winners']) + (' (test)' if test else ''))
+
+
+if __name__ == '__main__':
+    main()

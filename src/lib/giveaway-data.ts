@@ -177,7 +177,8 @@ export interface LeaderRow {
  * The public top recruiters: in-game names and points only, never tags or
  * emails. Read by the static page, so at most every few minutes.
  */
-export async function leaderboard(limit = 10): Promise<LeaderRow[]> {
+/** `exclude`: tags already drawn (the skins giveaway), who are out of the later draws. */
+export async function leaderboard(limit = 10, exclude: ReadonlySet<string> = new Set()): Promise<LeaderRow[]> {
   const prisma = getPrisma();
   if (!prisma) return [];
   const rows = await prisma.giveawayEntry
@@ -185,6 +186,7 @@ export async function leaderboard(limit = 10): Promise<LeaderRow[]> {
       where: { giveaway: GIVEAWAY.id },
       select: {
         code: true,
+        playerTag: true,
         playerName: true,
         discordUserId: true,
         referredBy: true,
@@ -198,7 +200,7 @@ export async function leaderboard(limit = 10): Promise<LeaderRow[]> {
   const referrals = new Map<string, number>();
   for (const r of rows) if (r.referredBy) referrals.set(r.referredBy, (referrals.get(r.referredBy) ?? 0) + 1);
   return rank(
-    rows.map((r) => ({
+    rows.filter((r) => !exclude.has(r.playerTag)).map((r) => ({
       code: r.code,
       playerName: r.playerName,
       points: entriesFor(Boolean(r.discordUserId), referrals.get(r.code) ?? 0, followCount(r)).total,

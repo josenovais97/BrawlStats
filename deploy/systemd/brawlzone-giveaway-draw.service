@@ -1,0 +1,11 @@
+[Unit]
+Description=BrawlZone: the skins giveaway's draw, emails, video and page
+After=docker.service network-online.target
+OnFailure=brawlzone-alert@%n.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+# The draw takes seconds; the replay video's render and upload most of this.
+TimeoutStartSec=4200
+ExecStart=/usr/local/bin/brawlzone-run giveaway-draw /usr/local/bin/brawlzone-giveaway-draw --due
