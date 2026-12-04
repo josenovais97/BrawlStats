@@ -189,15 +189,17 @@ const Give: React.FC<P> = ({plan, frame, t}) => (
   <AbsoluteFill>
     <Backdrop color="#9a5aff" t={t} rays={1} cy={860} />
     <Confetti t={t * 0.7} />
-    <Title text="FREE" size={190} gold frame={frame} y={360} glow="#ff3c8a" />
-    <Title text="BRAWL PASS" size={170} maxWidth={920} frame={frame} at={10} y={540} glow="#ff3c8a" />
+    <Title text={plan.skin ? `WIN ${plan.skins || ''} SKINS` : 'FREE'} size={plan.skin ? 150 : 190} maxWidth={920} gold frame={frame} y={360} glow="#ff3c8a" />
+    <Title text={plan.skin ? 'WHALE WATCH NITA' : 'BRAWL PASS'} size={plan.skin ? 120 : 170} maxWidth={920} frame={frame} at={10} y={530} glow="#ff3c8a" />
     <Halo x={W / 2} y={850} r={470} color="#ffd23f" a={0.75} />
     <div style={{position: 'absolute', left: W / 2, top: 850 + 14 * Math.sin(t * 3), transform: `translate(-50%,-50%) scale(${pop(frame, 20, 12, 1.8)}) rotate(${-4 + 3 * Math.sin(t * 2)}deg)`}}>
-      <Img src={staticFile(plan.prize)} style={{width: 560}} />
+      <Img src={staticFile(plan.prize)} style={{maxWidth: 560, maxHeight: 460}} />
     </div>
     <Burst f={frame - 20} x={W / 2} y={850} />
-    <Title text={plan.days === 0 ? 'ENDS TODAY' : plan.days === 1 ? '1 DAY LEFT' : `${plan.days} DAYS LEFT`} size={150} maxWidth={880} gold frame={frame} at={40} y={1140} glow="#7a0016" />
-    {frame > 62 && <Chip text={`${plan.entrants}+ PLAYERS ARE IN`} color="#3cc878" size={56} x={W / 2} y={1275} scale={pop(frame, 62)} />}
+    <Title text={plan.skin
+      ? (plan.days === 0 ? 'DRAW TONIGHT' : plan.days === 1 ? 'DRAW TOMORROW' : `NEXT DRAW IN ${plan.days} DAYS`)
+      : (plan.days === 0 ? 'ENDS TODAY' : plan.days === 1 ? '1 DAY LEFT' : `${plan.days} DAYS LEFT`)} size={130} maxWidth={900} gold frame={frame} at={40} y={1140} glow="#7a0016" />
+    {frame > 62 && plan.entrants >= 10 && <Chip text={`${plan.entrants}+ PLAYERS ARE IN`} color="#3cc878" size={56} x={W / 2} y={1275} scale={pop(frame, 62)} />}
     <Ask frame={frame} at={80} url="brawlzone.net/giveaway" chip="ENTER FREE: LINK IN BIO" />
   </AbsoluteFill>
 );

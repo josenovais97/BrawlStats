@@ -210,9 +210,13 @@ if KIND == 'guess':
 
 if KIND == 'giveaway':
     if data['days'] < 0: nothing('the giveaway has closed')
-    prize = next((p for p in (f'{ASSETS}/brawl-pass.png', f'{ASSETS}/box-rainbow.png') if os.path.exists(p)), None)
+    # Whale Watch Nita for the skins giveaway (2026-12-04; brawlzone-viral keeps it in the cache).
+    prize = next((p for p in (f'{ASSETS}/whale-watch-nita.png', f'{ASSETS}/brawl-pass.png', f'{ASSETS}/box-rainbow.png') if os.path.exists(p)), None)
     if not prize: nothing('no prize art')
-    plan.update(days=data['days'], entrants=data['entrants'] // 10 * 10, prize=save(Image.open(prize), 'c/prize.png'))
+    art = Image.open(prize)
+    art.thumbnail((640, 640))
+    plan.update(days=data['days'], entrants=data['entrants'] // 10 * 10, prize=save(art, 'c/prize.png'),
+                skins=data.get('skins'), skin='whale-watch' in prize)
     frames = 230
     cues = [(0.0, 'impact', .7), (0.33, 'impact', .7), (0.67, 'chime', .8), (1.33, 'impact', .9), (2.07, 'pop', .7), (2.67, 'whoosh', .6)]
 

@@ -1,9 +1,10 @@
 [Unit]
-Description=Instagram Story: the giveaway's last days
+Description=Instagram Story: the skins giveaway, daily to its last draw
 
 [Timer]
-# Over with the giveaway.
-OnCalendar=2026-11-25..30 16:40:00
+# The skins giveaway (2026-12-04, launched by hand that day): daily to the last
+# draw on 2026-12-31. The first giveaway ran 2026-11-25..30.
+OnCalendar=2026-12-05..31 16:40:00
 Persistent=false
 Unit=brawlzone-ig-story@giveaway.service
 

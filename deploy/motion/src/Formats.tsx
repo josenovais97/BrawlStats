@@ -304,25 +304,29 @@ const GwIntro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
     <Halo x={W / 2} y={1150} r={520} color="#ffd23f" a={0.75} />
     {plan.prize && frame > spb * 1.6 && <div style={{position: 'absolute', left: W / 2, top: 1150 + 14 * Math.sin(t * 3),
       transform: `translate(-50%,-50%) scale(${pop(frame, spb * 1.6, 12, 1.8)}) rotate(${-4 + 3 * Math.sin(t * 2)}deg)`}}>
-      <Img src={staticFile(plan.prize)} style={{width: 700}} /></div>}
+      <Img src={staticFile(plan.prize)} style={{maxWidth: 700, maxHeight: 700}} /></div>}
     <Burst f={frame - spb * 1.6} x={W / 2} y={1150} />
-    {frame > spb * 2.6 && <Chip text="WIN THE BRAWL PASS" color="#ff3c64" size={72} x={W / 2} y={1560} rot={-3} scale={pop(frame, spb * 2.6, 9, 2)} />}
+    {frame > spb * 2.6 && <Chip text={plan.chip || 'WIN THE BRAWL PASS'} color="#ff3c64" size={72} x={W / 2} y={1560} rot={-3} scale={pop(frame, spb * 2.6, 9, 2)} />}
   </AbsoluteFill>
 );
 
+// The big number: days left in the first giveaway; skins to win in the second
+// (plan.big, with its label and chips from make.py's GW_TEXT).
 const GwDays: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
   const days = plan.days || 0;
+  const big = plan.big ?? days;
   return (
     <AbsoluteFill>
       <Backdrop color="#ff3c64" t={t} rays={1} cy={830} />
       <BrandBug />
-      {days <= 3 && <Title text="LAST CHANCE" size={140} frame={frame} y={420} color="#ffd0d6" glow="#7a0016" />}
+      {plan.big == null && days <= 3 && <Title text="LAST CHANCE" size={140} frame={frame} y={420} color="#ffd0d6" glow="#7a0016" />}
       <Halo x={W / 2} y={830} r={520} color="#ffd23f" a={0.7} />
       <div style={{position: 'absolute', left: W / 2, top: 830, transform: `translate(-50%,-50%) scale(${1 + 0.9 * (1 - outBack(frame / 12, 1.4)) + 0.04 * Math.sin(t * 8)})`}}>
-        <Title text={String(days)} size={520} gold frame={999} x={0} y={0} glow="#7a0016" />
+        <Title text={String(big)} size={520} gold frame={999} x={0} y={0} glow="#7a0016" />
       </div>
-      <Title text={days === 1 ? 'DAY LEFT' : 'DAYS LEFT'} size={170} frame={frame} at={spb * 0.8} y={1180} />
-      {frame > spb * 1.6 && <Chip text="ENDS NOV 30" color="#283069" size={68} x={W / 2} y={1420} scale={pop(frame, spb * 1.6)} />}
+      <Title text={plan.big_label || (days === 1 ? 'DAY LEFT' : 'DAYS LEFT')} size={plan.big_label ? 140 : 170} frame={frame} at={spb * 0.8} y={1180} />
+      {frame > spb * 1.6 && <Chip text={plan.days_chip || 'ENDS NOV 30'} color="#283069" size={68} x={W / 2} y={1420} scale={pop(frame, spb * 1.6)} />}
+      {plan.days_chip2 && frame > spb * 2 && <Chip text={plan.days_chip2} color="#ff3c8a" size={62} x={W / 2} y={1580} rot={-2} scale={pop(frame, spb * 2)} />}
     </AbsoluteFill>
   );
 };
@@ -375,9 +379,9 @@ const GwOutro: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
       <SearchBar frame={frame} at={spb * 0.6} y={650} text="brawlzone.net/giveaway" height={130} />
       {frame > spb * 1.1 && <Arrow x={W / 2} y={840 + Math.abs(Math.sin(t * 6)) * 30} size={130} />}
       {plan.prize && frame > spb * 1.4 && <div style={{position: 'absolute', left: W / 2, top: 1120, transform: `translate(-50%,-50%) scale(${pop(frame, spb * 1.4)}) rotate(${4 * Math.sin(t * 2)}deg)`}}>
-        <Img src={staticFile(plan.prize)} style={{width: 420}} /></div>}
+        <Img src={staticFile(plan.prize)} style={{maxWidth: 420, maxHeight: 400}} /></div>}
       <FollowButton frame={frame} at={spb * 2.4} y={1450} />
-      {frame > spb * 2.8 && <div style={{position: 'absolute', left: W / 2, top: 1590, transform: 'translate(-50%,-50%)'}}><Label text="FOR THE WINNER ON NOV 30" size={54} color="#ffe45a" /></div>}
+      {frame > spb * 2.8 && <div style={{position: 'absolute', left: W / 2, top: 1590, transform: 'translate(-50%,-50%)'}}><Label text={plan.outro_note || 'FOR THE WINNER ON NOV 30'} size={54} color="#ffe45a" /></div>}
     </AbsoluteFill>
   );
 };

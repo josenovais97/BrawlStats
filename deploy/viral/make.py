@@ -1506,40 +1506,54 @@ def stop_scene(s, t, bt, lt):
 
 
 # ================================================================ giveaway
-GW_END = (2026, 11, 30)  # draw at 20:00 UTC, lib/giveaway
+# The second giveaway (2026-12-03, lib/giveaway gw2): eight Whale Watch Nita
+# skins from the owner's Supercell Creators vouchers, two drawn every Thursday
+# at 20:00 UTC until New Year. Launched with this Short on 2026-12-04, then a
+# reminder on Fridays (brawlzone-viral). The first giveaway (a Brawl Pass
+# gift card) closed 2026-11-30.
+GW_DRAWS = [(2026, 12, 10), (2026, 12, 17), (2026, 12, 24), (2026, 12, 31)]
+GW_PER_DRAW = 2
 
 if KIND == 'giveaway':
     import datetime
-    DAYS = (datetime.date(*GW_END) - datetime.date.today()).days
-    if DAYS < 1:
+    _today = datetime.date.today()
+    _next = [d for d in (datetime.date(*x) for x in GW_DRAWS) if d >= _today]
+    if not _next:
         print('the giveaway has closed'); sys.exit(3)
+    NEXT = _next[0]
+    DAYS = (NEXT - _today).days
+    LEFT = GW_PER_DRAW * len(_next)
+    FIRST = len(_next) == len(GW_DRAWS)
+    NEXT_EN = f"{NEXT.strftime('%b')} {NEXT.day}"
+    GW_TEXT = {
+        'chip': 'WIN WHALE WATCH NITA',
+        'big': LEFT,
+        'big_label': 'SKINS TO WIN' if FIRST else 'SKINS LEFT',
+        'days_chip': f'{GW_PER_DRAW} WINNERS EVERY WEEK',
+        'days_chip2': 'DEC ' + ' · '.join(str(d.day) for d in _next),
+        'outro_note': 'DRAW TONIGHT, 20:00 UTC' if DAYS == 0 else f'NEXT DRAW: THU {NEXT_EN.upper()}',
+    }
     tl.add(4, 'g_intro')
     tl.add(3, 'g_days')
     tl.add(7, 'g_how')
     tl.add(4, 'g_more')
     tl.add(5, 'g_outro')
-    last = DAYS <= 3
+    _pl = 'skiny' if LEFT % 10 in (2, 3, 4) and LEFT % 100 not in (12, 13, 14) else 'skinów'
     META = {
-        'title': (f'LAST CHANCE: free Brawl Pass giveaway ends in {DAYS} days 🎁 #Shorts' if last
-                  else f'FREE Brawl Pass giveaway 🎁 {DAYS} days left! #Shorts'),
-        'titles': {'pt-BR': (f'ÚLTIMA CHANCE: sorteio grátis do Brawl Pass acaba em {DAYS} dias 🎁 #Shorts' if last
-                             else f'Sorteio GRÁTIS do Brawl Pass 🎁 Faltam {DAYS} dias! #Shorts'),
-                   'es-419': (f'ÚLTIMA OPORTUNIDAD: el sorteo gratis del Brawl Pass termina en {DAYS} días 🎁 #Shorts' if last
-                              else f'Sorteo GRATIS del Brawl Pass 🎁 ¡Quedan {DAYS} días! #Shorts'),
-                   **more_titles(id=(f'KESEMPATAN TERAKHIR: giveaway Brawl Pass gratis berakhir {DAYS} hari lagi 🎁 #Shorts' if last
-                                     else f'GIVEAWAY Brawl Pass GRATIS 🎁 Sisa {DAYS} hari! #Shorts'),
-                                 de=(f'LETZTE CHANCE: Gratis-Brawl-Pass-Gewinnspiel endet in {DAYS} Tagen 🎁 #Shorts' if last
-                                     else f'GRATIS Brawl Pass Gewinnspiel 🎁 Noch {DAYS} Tage! #Shorts'),
-                                 tr=(f'SON ŞANS: Ücretsiz Brawl Pass çekilişi {DAYS} gün sonra bitiyor 🎁 #Shorts' if last
-                                     else f'ÜCRETSİZ Brawl Pass çekilişi 🎁 {DAYS} gün kaldı! #Shorts'),
-                                 pl=(f'OSTATNIA SZANSA: darmowy konkurs o Brawl Pass kończy się za {DAYS} dni 🎁 #Shorts' if last
-                                     else f'DARMOWY Brawl Pass do wygrania 🎁 Zostało {DAYS} dni! #Shorts'))},
-        'description': 'Win a €10 Google Play or App Store gift card, enough for the Brawl Pass. Free to enter, '
-                       'no login: just your player tag. More points = more chances: +2 for joining our Discord, '
-                       '+1 for every friend who enters with your link. Drawn on Nov 30 at 20:00 UTC with public '
+        'title': f'FREE Whale Watch Nita skin giveaway 🎁 {LEFT} skins to win! #Shorts',
+        'titles': {'pt-BR': f'Sorteio GRÁTIS do visual Whale Watch Nita 🎁 {LEFT} visuais para ganhar! #Shorts',
+                   'es-419': f'Sorteo GRATIS del aspecto Whale Watch Nita 🎁 ¡{LEFT} aspectos para ganar! #Shorts',
+                   **more_titles(id=f'GIVEAWAY GRATIS skin Whale Watch Nita 🎁 {LEFT} skin untuk dimenangkan! #Shorts',
+                                 de=f'GRATIS Gewinnspiel: Whale Watch Nita Skin 🎁 {LEFT} Skins zu gewinnen! #Shorts',
+                                 tr=f'ÜCRETSİZ Whale Watch Nita kostüm çekilişi 🎁 {LEFT} kostüm kazanılacak! #Shorts',
+                                 pl=f'DARMOWY konkurs: skin Whale Watch Nita 🎁 {LEFT} {_pl} do wygrania! #Shorts')},
+        'description': f'Win the Whale Watch Nita skin! {LEFT} skins to give away, 2 winners drawn every Thursday '
+                       f'until New Year (next draw: {NEXT_EN} at 20:00 UTC). The skins come from the Supercell '
+                       'Creators program. Free to enter, no login: just your player tag. More points = more chances: '
+                       '+2 for joining our Discord, +1 for every friend who enters with your link. Drawn with public '
                        'randomness anyone can check.\n\n'
                        f'Enter: https://brawlzone.net/giveaway\nRules: https://brawlzone.net/giveaway/rules{FOOTER}\n'
-                       '#brawlstars #brawlpass #giveaway #brawlstarsgiveaway #brawlzone',
+                       '#brawlstars #nita #giveaway #brawlstarsgiveaway #brawlzone',
     }
 
 
@@ -1800,15 +1814,18 @@ def gd_positions(frames, land):
 
 _prize = []
 def prize_art(w):
-    """The Brawl Pass ticket the owner supplied (in the cache), else a box."""
+    """The prize, fitted inside a w x w box: Whale Watch Nita (the second
+    giveaway, from the Fan Kit, fetched into the cache by brawlzone-viral),
+    else the Brawl Pass ticket the owner supplied for the first, else a box."""
     if not _prize:
-        for name in ('brawl-pass.png', 'box-rainbow.png'):
+        for name in ('whale-watch-nita.png', 'brawl-pass.png', 'box-rainbow.png'):
             path = f"{os.environ.get('ASSETS', '.')}/{name}"
             if os.path.exists(path):
                 _prize.append(Image.open(path).convert('RGBA')); break
     if not _prize: return None
     im = _prize[0]
-    return im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    k = min(w / im.width, w / im.height)
+    return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
 
 
 GW_PURPLE = (150, 90, 255)
@@ -1834,17 +1851,17 @@ def giveaway_scene(s, t, bt, lt):
         if a is not None and bt > 1.6:
             put(canvas, a, W / 2, 1150 + 14 * math.sin(t * 3), scale=out_back((bt - 1.6) / 0.5, 1.8), rot=-4)
         if bt > 2.6:
-            put(canvas, pill('WIN THE BRAWL PASS', (255, 60, 100), size=74), W / 2, 1560, scale=out_back((bt - 2.6) / 0.4, 2.0), rot=-3)
+            put(canvas, pill(GW_TEXT['chip'], (255, 60, 100), size=74), W / 2, 1560, scale=out_back((bt - 2.6) / 0.4, 2.0), rot=-3)
         shake, flash = hits(bt, (0, 1, 1.6, 2.6), 1.2, 0.45)
     elif k == 'g_days':
         put_rays(canvas, (255, 60, 100), t, W / 2, 820, speed=30, alpha=0.8)
-        last = DAYS <= 3
-        if last: slam(canvas, 'LAST CHANCE', 150, (255, 90, 110), W / 2, 420, bt)
-        n = text_sprite(str(DAYS), 520, gold=True, stroke=16)
+        n = text_sprite(str(GW_TEXT['big']), 520, gold=True, stroke=16)
         put(canvas, n, W / 2, 830, scale=1 + 0.9 * (1 - out_back(bt / 0.45, 1.4)) + 0.04 * math.sin(t * 8))
-        slam(canvas, 'DAYS LEFT' if DAYS != 1 else 'DAY LEFT', 170, WHITE, W / 2, 1180, bt - 0.8)
+        slam(canvas, GW_TEXT['big_label'], 150, WHITE, W / 2, 1180, bt - 0.8)
         if bt > 1.6:
-            put(canvas, pill('ENDS NOV 30', (40, 50, 110), size=70), W / 2, 1420, scale=out_back((bt - 1.6) / 0.4))
+            put(canvas, pill(GW_TEXT['days_chip'], (40, 50, 110), size=70), W / 2, 1420, scale=out_back((bt - 1.6) / 0.4))
+        if bt > 2.0:
+            put(canvas, pill(GW_TEXT['days_chip2'], (255, 60, 100), size=64), W / 2, 1590, scale=out_back((bt - 2.0) / 0.4))
         shake, flash = hits(bt, (0, 0.8), 1.4, 0.5)
     elif k == 'g_how':
         slam(canvas, 'HOW TO ENTER', 150, None, W / 2, 380, bt, gold=True)
@@ -1873,7 +1890,7 @@ def giveaway_scene(s, t, bt, lt):
         if bt > 1.1: arrow(canvas, W / 2, 880 + abs(math.sin(t * 6)) * 40)
         a = prize_art(420)
         if a is not None and bt > 1.4: put(canvas, a, W / 2, 1150, scale=out_back((bt - 1.4) / 0.4), rot=4 * math.sin(t * 2))
-        follow_cta(canvas, bt - 2.4, 1500, 'FOR THE WINNER ON NOV 30')
+        follow_cta(canvas, bt - 2.4, 1500, GW_TEXT['outro_note'])
         shake, flash = hits(bt, (0, 0.6), 0.8, 0.3)
     return finish(canvas, shake, flash, mark)
 
@@ -3212,7 +3229,7 @@ def export_plan(out):
         sfx.track(cues, tl.dur, f'{out}/sfx.wav')
     if KIND == 'giveaway':
         pa = prize_art(700)
-        plan.update(days=DAYS, prize=save(pa, 'c/prize.png') if pa is not None else None)
+        plan.update(days=DAYS, prize=save(pa, 'c/prize.png') if pa is not None else None, **GW_TEXT)
     if KIND == 'drops':
         rars = [o['rarity'] for o in ODDS]
         plan.update(name=NAME, n=DROP_N, chaos=DROP_KEY == 'chaos-drops',

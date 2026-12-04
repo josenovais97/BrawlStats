@@ -62,7 +62,7 @@ const Intro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
     <Halo x={W / 2} y={1080} r={500} color="#ffd23f" a={0.75} />
     {plan.prize && frame > spb * 1.4 && <div style={{position: 'absolute', left: W / 2, top: 1080 + 14 * Math.sin(t * 3),
       transform: `translate(-50%,-50%) scale(${pop(frame, spb * 1.4, 12, 1.8)}) rotate(${-4 + 3 * Math.sin(t * 2)}deg)`}}>
-      <Img src={staticFile(plan.prize)} style={{width: 620}} /></div>}
+      <Img src={staticFile(plan.prize)} style={{maxWidth: 620, maxHeight: 620}} /></div>}
     <Burst f={frame - spb * 1.4} x={W / 2} y={1080} />
     {frame > spb * 2.4 && <Chip text={`${plan.entrants} PLAYERS`} color="#ff3c64" size={72} x={W / 2} y={1430} rot={-3} scale={pop(frame, spb * 2.4, 9, 2)} />}
     {frame > spb * 2.9 && <Chip text={`${plan.tickets} TICKETS`} color="#3cc878" size={72} x={W / 2} y={1580} rot={2} scale={pop(frame, spb * 2.9, 9, 2)} />}
@@ -165,7 +165,7 @@ const Win: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
       <Burst f={frame - spb * 0.7} x={W / 2} y={840} />
       {w.tag && frame > spb * 1.7 && <Chip text={w.tag} color="#283069" size={58} x={W / 2} y={1010} scale={pop(frame, spb * 1.7)} />}
       {plan.prize && frame > spb * 2.1 && <div style={{position: 'absolute', left: W / 2, top: 1255 + 10 * Math.sin(t * 3), transform: `translate(-50%,-50%) scale(${pop(frame, spb * 2.1, 11, 1.8)}) rotate(${3 * Math.sin(t * 2)}deg)`}}>
-        <Img src={staticFile(plan.prize)} style={{width: 430}} /></div>}
+        <Img src={staticFile(plan.prize)} style={{maxWidth: 430, maxHeight: 430}} /></div>}
       {frame > spb * 2.6 && <Chip text="WINS THE BRAWL PASS!" color="#ff3c64" size={74} x={W / 2} y={1500} rot={-2} scale={pop(frame, spb * 2.6, 9, 2)} />}
       {frame > spb * 3.4 && <div style={{position: 'absolute', left: W / 2, top: 1625, transform: 'translate(-50%,-50%)'}}>
         <Label text={`TICKET ${plan.ticket} OF ${plan.tickets}, PICKED AT RANDOM`} size={42} stroke={7} /></div>}
