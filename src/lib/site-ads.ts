@@ -3,10 +3,10 @@
  * owner's OK): Infolinks and Adsterra side by side. Neither asks for
  * exclusivity. AdSense's own loader stays as it was.
  *
- * Only plain formats. Never the ones that cover the page or leave it: Adsterra
- * Popunder, Social Bar and Smartlink, and Infolinks InScreen (switched off in
- * its dashboard). The audience is young, and pop-ups are what gets a site
- * flagged for abusive ads.
+ * Plain formats, plus one Adsterra Popunder on a week's test (owner,
+ * 2026-12-04, after the first day's banners earned $0.01): at most one per
+ * visitor a day, under the same consent and app-page rules as the rest. Still
+ * never Social Bar or Smartlink, nor Infolinks InScreen (off in its dashboard).
  */
 
 /** From the Infolinks dashboard ("Integration"). Not a secret: it is in every page. */
@@ -29,6 +29,8 @@ export const ADSTERRA = {
   rail: { key: '99e99fccf9b0eda90bb3ef2630b695b7', src: 'https://bauval.org/22/99e99fccf9b0eda90bb3ef2630b695b7', width: 160, height: 600 },
   /** Native banner above the footer: its script address and the id of the div it fills. */
   native: { src: 'https://bauval.org/21/3b16a61156d00f444e378bb3a99375c6', container: 'container-3b16a61156d00f444e378bb3a99375c6' },
+  /** Popunder (placement 32656244): their script opens a tab behind the page on the visitor's next tap. */
+  popunder: { src: 'https://abscloud.org/1/ac564050f826d7cbe3c8508b8ff9de4e' },
 };
 
 export type BannerUnit = 'top' | 'rectangle' | 'leaderboard' | 'rail';
@@ -55,6 +57,21 @@ export function bannerReady(unit: { key: string; src: string }): boolean {
 
 export function nativeReady(unit: { src: string; container: string }): boolean {
   return /^https:\/\//.test(unit.src) && /^container-[0-9a-z]+$/i.test(unit.container);
+}
+
+/** When the visitor last tapped with the popunder armed, in localStorage (ms since 1970). */
+export const POPUNDER_KEY = 'bz-pop-at';
+
+/** At most one popunder per visitor in this long. */
+export const POPUNDER_GAP_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Whether to arm the popunder on this page load. A time in the future (a
+ * clock put back) counts as never, or it would block the unit for good.
+ */
+export function popunderDue(lastAt: number | null, now: number, gap = POPUNDER_GAP_MS): boolean {
+  if (lastAt === null || !Number.isFinite(lastAt) || lastAt > now) return true;
+  return now - lastAt >= gap;
 }
 
 /**

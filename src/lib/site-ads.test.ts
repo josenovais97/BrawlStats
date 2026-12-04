@@ -14,6 +14,8 @@ import {
   isAppPage,
   nativeReady,
   needsConsent,
+  popunderDue,
+  POPUNDER_GAP_MS,
   showMessage,
   traceCountry,
 } from '@/lib/site-ads';
@@ -84,4 +86,17 @@ test("a banner's frame holds only its own options and script", () => {
   const doc = bannerDoc({ key: 'abc', src: 'https://x/abc/invoke.js', width: 320, height: 50 });
   assert.match(doc, /atOptions=\{"key":"abc","format":"iframe","height":50,"width":320,"params":\{\}\};/);
   assert.match(doc, /<script data-cfasync="false" src="https:\/\/x\/abc\/invoke\.js" onerror="window\.__bzBlocked=true"><\/script>/);
+});
+
+test('the popunder is armed at most once a day per visitor', () => {
+  const now = Date.parse('2026-12-04T13:00:00Z');
+  const h = 60 * 60 * 1000;
+  assert.equal(POPUNDER_GAP_MS, 24 * h);
+  assert.equal(popunderDue(null, now), true);
+  assert.equal(popunderDue(now - 23 * h, now), false);
+  assert.equal(popunderDue(now - 24 * h, now), true);
+  // A clock put back, or junk in storage, must not block it for good.
+  assert.equal(popunderDue(now + 48 * h, now), true);
+  assert.equal(popunderDue(Number('x'), now), true);
+  assert.match(ADSTERRA.popunder.src, /^https:\/\//);
 });

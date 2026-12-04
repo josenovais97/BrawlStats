@@ -11,6 +11,7 @@ import {
   ADSTERRA,
   INFOLINKS,
   INFOLINKS_SRC,
+  POPUNDER_KEY,
   RAIL_QUERY,
   WIDE_TOP_QUERY,
   adsAllowed,
@@ -20,6 +21,7 @@ import {
   isAppPage,
   nativeReady,
   needsConsent,
+  popunderDue,
   showMessage,
   traceCountry,
   type AdChoice,
@@ -132,6 +134,40 @@ function loadInfolinks() {
   }, FILL_CHECK_MS + 4000);
 }
 
+let popunderArmed = false;
+
+/**
+ * Adsterra's popunder: their script waits for the visitor's next tap and
+ * opens its tab behind the page then. Loaded once per page load, and only if
+ * the visitor has not tapped with it armed in the last 24 hours; that tap is
+ * what gets stored. `filled` in `ad_fill` means armed, not that a tab opened.
+ */
+function armPopunder() {
+  if (popunderArmed) return;
+  let last: number | null = null;
+  try {
+    const v = localStorage.getItem(POPUNDER_KEY);
+    last = v === null ? null : Number(v);
+  } catch {}
+  if (!popunderDue(last, Date.now())) return;
+  popunderArmed = true;
+  const s = document.createElement('script');
+  s.async = true;
+  s.dataset.cfasync = 'false';
+  s.src = ADSTERRA.popunder.src;
+  s.onerror = () => reportFill('popunder', 'blocked');
+  s.onload = () => {
+    reportFill('popunder', 'filled');
+    const stamp = () => {
+      try {
+        localStorage.setItem(POPUNDER_KEY, String(Date.now()));
+      } catch {}
+    };
+    document.addEventListener('click', stamp, { capture: true, once: true });
+  };
+  document.body.append(s);
+}
+
 /** A banner frame, judged once per page: anything visible beside their two scripts is an ad. */
 function checkBanner(frame: HTMLIFrameElement, unit: string) {
   window.setTimeout(() => {
@@ -154,7 +190,7 @@ export function chooseAds(choice: AdChoice) {
   try {
     localStorage.setItem(AD_CHOICE_KEY, choice);
   } catch {}
-  if (choice === 'no' && infolinksLoaded) {
+  if (choice === 'no' && (infolinksLoaded || popunderArmed)) {
     window.location.reload();
     return;
   }
@@ -220,8 +256,8 @@ const COPY: Record<Locale, { ask: string; notice: string; yes: string; no: strin
 
 /**
  * In the root layout: asks first in Europe (nothing loads before "Accept"),
- * shows a one-time notice elsewhere, and loads Infolinks where allowed. Never
- * on the pages the Android app shows inside itself.
+ * shows a one-time notice elsewhere, and loads Infolinks and the popunder
+ * where allowed. Never on the pages the Android app shows inside itself.
  */
 export function SiteAds() {
   const path = usePathname() ?? '/';
@@ -234,7 +270,9 @@ export function SiteAds() {
   }, []);
 
   useEffect(() => {
-    if (on) loadInfolinks();
+    if (!on) return;
+    loadInfolinks();
+    if (/^https:\/\//.test(ADSTERRA.popunder.src)) armPopunder();
   }, [on]);
 
   if (!PROD || !s.ready || isAppPage(path) || !showMessage(s.ask, s.choice)) return null;
