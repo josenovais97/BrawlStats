@@ -3,7 +3,7 @@ import { Geist_Mono, Lilita_One, Nunito } from 'next/font/google';
 import Script from 'next/script';
 
 import { AdsenseLoader } from '@/components/ads/adsense-loader';
-import { AdsterraBanner, AdsterraNative, AdsterraRail, AdsterraTop, SiteAds } from '@/components/ads/site-ads';
+import { AdsterraNative, SiteAds } from '@/components/ads/site-ads';
 import { ScrollFx } from '@/components/scroll-fx';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { InstallPrompt } from '@/components/install-prompt';
@@ -128,12 +128,10 @@ export default function RootLayout({
           <GiveawayStrip />
           <LanguageSuggest />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-            {/* Site ads (2026-12-03), every page but the app's: a banner on top
-                (320x50, 728x90 on wider screens), a 300x250 and a native block
-                at the end, and a 160x600 on the right on wide screens. */}
-            <AdsterraTop className="-mt-4 mb-4" />
+            {/* Site ads, every page but the app's: native blocks at the top and
+                the end (banners dropped 2026-12-08, see lib/site-ads). */}
+            <AdsterraNative unit="nativeTop" className="-mt-4 mb-4" />
             {children}
-            <AdsterraBanner unit="rectangle" className="mt-10" />
             <AdsterraNative className="mt-10" />
           </main>
           <SiteFooter />
@@ -146,7 +144,6 @@ export default function RootLayout({
         <AdsenseLoader />
         {/* Infolinks + Adsterra and the ad message, never on the app's pages (see the component). */}
         <SiteAds />
-        <AdsterraRail />
         {/* Google Analytics, for ad networks that read traffic from it (see the component). */}
         <GoogleAnalytics />
 

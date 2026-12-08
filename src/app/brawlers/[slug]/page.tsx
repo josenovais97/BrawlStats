@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AdsterraBanner } from '@/components/ads/site-ads';
+import { AdsterraNative } from '@/components/ads/site-ads';
 import { ShareImageButton } from '@/components/share-image-button';
 import { Suspense, type CSSProperties } from 'react';
 
@@ -1170,7 +1170,7 @@ export default async function BrawlerDetailPage({ params }: PageProps) {
       <BubbleAppStrip from="brawler" />
 
       {/* Site ad (2026-12-03): mid-page, between the build and the numbers. */}
-      <AdsterraBanner unit="rectangle" />
+      <AdsterraNative unit="nativeMid" />
 
       <section>
         <SectionHeading title={t('Performance')} />

@@ -4,12 +4,7 @@ import { test } from 'node:test';
 import {
   ADSTERRA,
   INFOLINKS,
-  RAIL_MIN_WIDTH_PX,
-  RAIL_QUERY,
-  WIDE_TOP_PX,
   adsAllowed,
-  bannerDoc,
-  bannerReady,
   isAdFree,
   isAppPage,
   nativeReady,
@@ -63,29 +58,16 @@ test('nothing loads in Europe without a yes; elsewhere the notice shows once', (
 
 test('ad units: empty ones stay off, filled ones are well formed', () => {
   assert.equal(INFOLINKS.pid > 0, true);
-  assert.equal(bannerReady({ key: '', src: '' }), false);
-  assert.equal(bannerReady({ key: '0123456789abcdef0123456789abcdef', src: '//x/invoke.js' }), false);
-  assert.equal(bannerReady({ key: '0123456789abcdef0123456789abcdef', src: 'https://x/invoke.js' }), true);
+  assert.equal(nativeReady({ src: '', container: '' }), false);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'container-abc123' }), true);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'abc' }), false);
-  for (const unit of [ADSTERRA.top, ADSTERRA.rectangle, ADSTERRA.leaderboard, ADSTERRA.rail]) {
-    assert.equal(bannerReady(unit), true, unit.key);
-  }
+  assert.equal(nativeReady({ src: '//x/invoke.js', container: 'container-abc123' }), false);
   assert.equal(nativeReady(ADSTERRA.native), true);
 });
 
-test('the wide banners only show where they fit', () => {
-  // main: 72rem column, 24px side padding from 640px up.
-  assert.equal(ADSTERRA.leaderboard.width + 2 * 24 <= WIDE_TOP_PX, true);
-  assert.equal(ADSTERRA.top.width + 2 * 16 <= WIDE_TOP_PX, true);
-  assert.equal(1152 + 2 * (ADSTERRA.rail.width + 16) <= RAIL_MIN_WIDTH_PX, true);
-  assert.equal(RAIL_QUERY.includes(`${RAIL_MIN_WIDTH_PX}px`), true);
-});
-
-test("a banner's frame holds only its own options and script", () => {
-  const doc = bannerDoc({ key: 'abc', src: 'https://x/abc/invoke.js', width: 320, height: 50 });
-  assert.match(doc, /atOptions=\{"key":"abc","format":"iframe","height":50,"width":320,"params":\{\}\};/);
-  assert.match(doc, /<script data-cfasync="false" src="https:\/\/x\/abc\/invoke\.js" onerror="window\.__bzBlocked=true"><\/script>/);
+test('each native slot has its own div, or two on a page would fight over it', () => {
+  const ids = [ADSTERRA.native, ADSTERRA.nativeTop, ADSTERRA.nativeMid].filter(nativeReady).map((u) => u.container);
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test('the popunder is armed at most once a day per visitor', () => {
