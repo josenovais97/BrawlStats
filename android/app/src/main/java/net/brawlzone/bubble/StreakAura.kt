@@ -93,6 +93,8 @@ class StreakAura(
     private var params: WindowManager.LayoutParams? = null
     private var side = 0
     private var radius = 0f
+    /** How far the flames reach out of the rim, from the bubble's size (not the window's). */
+    private var reach = 0f
     private var frames: List<ImageView> = emptyList()
     private var glint: View? = null
     private var shown = 0
@@ -142,7 +144,8 @@ class StreakAura(
         removeNow()
         mood = m
         radius = badge / 2f
-        side = (size * 1.9f).toInt()
+        reach = (size * 0.95f - radius) * 0.94f * if (m == Mood.WARM) 0.6f else 1f
+        side = sideFor(m, radius, reach)
         val view = FrameLayout(context).apply {
             clipChildren = false
             clipToPadding = false
@@ -202,6 +205,7 @@ class StreakAura(
         val view = root ?: return
         val was = mood
         stopMotion()
+        val flames = frames
         root = null
         params = null
         mood = null
@@ -220,15 +224,20 @@ class StreakAura(
         when (how) {
             End.EXTINGUISH -> {
                 // The flames sink into the rim, and a puff of smoke rises off it.
-                view.pivotY = side / 2f + radius
-                view.animate().scaleY(0.25f).scaleX(0.85f).alpha(0f).setDuration(420)
-                    .setInterpolator(AccelerateInterpolator()).start()
+                // The flames move, not the window, so the smoke keeps its own shape.
+                view.scaleY = 1f
+                for (f in flames) {
+                    f.pivotX = side / 2f
+                    f.pivotY = side / 2f + radius
+                    f.animate().scaleY(0.25f).scaleX(0.85f).alpha(0f).setDuration(420)
+                        .setInterpolator(AccelerateInterpolator()).start()
+                }
                 smoke(view)
                 main.postDelayed({ gone() }, 1100)
             }
             End.SHATTER -> {
                 // The ice bursts: a quick swell and fade, and shards fly off.
-                view.animate().scaleX(1.18f).scaleY(1.18f).alpha(0f).setDuration(320)
+                view.animate().scaleX(1.1f).scaleY(1.1f).alpha(0f).setDuration(320)
                     .setInterpolator(DecelerateInterpolator()).start()
                 shards(view)
                 main.postDelayed({ gone() }, 800)
@@ -252,6 +261,25 @@ class StreakAura(
         root = null
         params = null
         mood = null
+    }
+
+    /**
+     * The window's side: twice the farthest anything is drawn from the
+     * centre, plus room for the fire's breath (5% taller) and the flare-up's
+     * overshoot, and a few dp spare. Owner, 2026-12-09: the look was "cut
+     * out ... like a square". The tallest flames, the embers and the smoke
+     * reached past the 1.9x window it had, and a window cuts what it draws
+     * along its square edge.
+     */
+    private fun sideFor(m: Mood, r: Float, reach: Float): Int {
+        val extent = if (m.fire) {
+            // A flame's tip: from 0.92r on the rim, at most 1.15 reach long, plus its sway.
+            maxOf(r * 0.92f + reach * 1.25f, r + reach * 0.85f)
+        } else {
+            // The shards flying off when the ice breaks (the frozen look's own reach 1.66r).
+            r * 2.05f
+        }
+        return (2 * (extent * 1.08f + dp(4))).toInt()
     }
 
     // ------------------------------------------------------------ following the bubble
@@ -374,7 +402,7 @@ class StreakAura(
             leftMargin = (sx - size / 2f).toInt()
             topMargin = (sy - size / 2f).toInt()
         })
-        val rise = (side / 2f - radius) * (0.75f + random.nextFloat() * 0.4f)
+        val rise = reach * (0.55f + random.nextFloat() * 0.3f)
         dot.animate()
             .translationY(-rise)
             .translationX((random.nextFloat() - 0.5f) * dp(14))
@@ -422,7 +450,7 @@ class StreakAura(
     private fun smoke(view: FrameLayout) {
         val c = side / 2f
         repeat(3) { i ->
-            val size = (radius * (0.9f + i * 0.25f)).toInt()
+            val size = (radius * (0.6f + i * 0.2f)).toInt()
             val puff = View(context).apply {
                 background = android.graphics.drawable.GradientDrawable().apply {
                     shape = android.graphics.drawable.GradientDrawable.OVAL
@@ -441,9 +469,9 @@ class StreakAura(
             })
             // The view above is shrinking into the rim; the puffs keep their own size.
             puff.animate()
-                .translationY(-radius * (0.9f + i * 0.3f))
-                .scaleX(1.5f)
-                .scaleY(1.5f)
+                .translationY(-radius * (0.4f + i * 0.2f))
+                .scaleX(1.4f)
+                .scaleY(1.4f)
                 .alpha(0f)
                 .setStartDelay(i * 90L)
                 .setDuration(900)
@@ -464,7 +492,7 @@ class StreakAura(
                 leftMargin = (c + sin(a).toFloat() * radius - len / 2f).toInt()
                 topMargin = (c - cos(a).toFloat() * radius - len / 2f).toInt()
             })
-            val fly = radius * (0.7f + random.nextFloat() * 0.5f)
+            val fly = radius * (0.4f + random.nextFloat() * 0.2f)
             shard.rotation = Math.toDegrees(a).toFloat()
             // Counter the parent's swell so the shards travel their own way.
             shard.animate()
@@ -498,7 +526,6 @@ class StreakAura(
         val canvas = Canvas(bmp)
         val c = s / 2f
         val (outer, mid, core) = palette(m).let { Triple(it[0], it[1], it[2]) }
-        val reach = (c - r) * 0.94f * if (m == Mood.WARM) 0.6f else 1f
         val rnd = Random(seed)
 
         val glowR = r + reach * 0.85f
