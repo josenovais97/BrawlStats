@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">연속 기록 효과</string>
     <string name="streak_fx_body">랭크 3연승이면 버블이 불타오르고, 2연패면 얼어붙어요.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d연승</string>
+    <string name="streak_losses">%1$d연패</string>
+    <string name="streak_share_body">끝나기 전에 공유하세요</string>
+    <string name="streak_share">공유</string>
+    <string name="friend_profile">프로필 보기</string>
+    <string name="friend_compare">비교</string>
+    <string name="friend_roast">디스하기</string>
+    <string name="friend_cheer_win">응원하기</string>
+    <string name="friend_cheer_loss">힘내라고 보내기</string>
+    <string name="friend_sent">%2$s에게 %1$s 보냄</string>
+    <string name="feed_react_streak">당신의 연승에</string>
+    <string name="feed_react_tilt">힘내요</string>
+    <string name="ring_sunrise">선라이즈</string>
+    <string name="ring_from_calendar">7일 선물</string>
+    <string name="gift_day">%2$d일 중 %1$d일째</string>
+    <string name="gift_done">오늘은 끝. 내일은 %1$d일째</string>
+    <string name="gift_week_done">7일 연속! 내일 만나요</string>
+    <string name="gift_week_ring">7일 연속! 선라이즈 링은 이제 영원히 당신 거예요.</string>
+    <string name="gift_week_boost">7일 연속! 24시간 동안 패스 XP 2배</string>
 </resources>

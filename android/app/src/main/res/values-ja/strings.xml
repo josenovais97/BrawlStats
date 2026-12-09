@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">連勝・連敗エフェクト</string>
     <string name="streak_fx_body">ランクで3連勝するとバブルが燃え上がり、2連敗すると凍りつきます。</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d連勝</string>
+    <string name="streak_losses">%1$d連敗</string>
+    <string name="streak_share_body">終わる前にシェアしよう</string>
+    <string name="streak_share">シェア</string>
+    <string name="friend_profile">プロフィールを見る</string>
+    <string name="friend_compare">比べる</string>
+    <string name="friend_roast">イジる</string>
+    <string name="friend_cheer_win">応援する</string>
+    <string name="friend_cheer_loss">励ます</string>
+    <string name="friend_sent">%2$sに%1$sを送りました</string>
+    <string name="feed_react_streak">あなたの連勝に</string>
+    <string name="feed_react_tilt">ドンマイ</string>
+    <string name="ring_sunrise">サンライズ</string>
+    <string name="ring_from_calendar">7日間ギフト</string>
+    <string name="gift_day">%2$d日中%1$d日目</string>
+    <string name="gift_done">今日はおしまい。明日は%1$d日目</string>
+    <string name="gift_week_done">7日連続！また明日</string>
+    <string name="gift_week_ring">7日連続！サンライズリングはずっとあなたのもの。</string>
+    <string name="gift_week_boost">7日連続！パスXP2倍 24時間</string>
 </resources>

@@ -75,6 +75,19 @@ object Share {
     }
 
     /** Both cards for the current tag, drawn ahead of a tap. Off the main thread. */
+    /** 1.48: the win streak running now (Home's streak card): its length and the brawlers it was won with. */
+    fun streak(activity: Activity, run: Review.Streak, onBusy: (Boolean) -> Unit = {}) {
+        val tag = Account.tag(activity).ifEmpty { return }
+        val url = Uri.parse("${Http.SITE}/api/bubble/card").buildUpon()
+            .appendQueryParameter("kind", "streak")
+            .appendQueryParameter("tag", tag)
+            .appendQueryParameter("lang", AppLang.current(activity))
+            .appendQueryParameter("n", run.count.toString())
+            .appendQueryParameter("b", run.bids.takeLast(12).joinToString(","))
+            .build().toString()
+        card(activity, url, "win-streak", R.string.streak_share, onBusy)
+    }
+
     fun prefetch(context: Context) {
         val tag = Account.tag(context)
         if (tag.isEmpty() || !Account.isValid(tag)) return

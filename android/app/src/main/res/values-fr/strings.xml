@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Effets de série</string>
     <string name="streak_fx_body">Ta bulle prend feu après 3 victoires d\'affilée en Classé et gèle après 2 défaites.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d victoires d\'affilée</string>
+    <string name="streak_losses">%1$d défaites d\'affilée</string>
+    <string name="streak_share_body">Partage-la avant qu\'elle s\'arrête</string>
+    <string name="streak_share">Partager</string>
+    <string name="friend_profile">Voir le profil</string>
+    <string name="friend_compare">Comparer</string>
+    <string name="friend_roast">Clasher</string>
+    <string name="friend_cheer_win">Envoie des encouragements</string>
+    <string name="friend_cheer_loss">Envoie du soutien</string>
+    <string name="friend_sent">%1$s envoyé à %2$s</string>
+    <string name="feed_react_streak">Pour ta série de victoires</string>
+    <string name="feed_react_tilt">Courage, ça va revenir</string>
+    <string name="ring_sunrise">Aube</string>
+    <string name="ring_from_calendar">Cadeaux 7 jours</string>
+    <string name="gift_day">Jour %1$d sur %2$d</string>
+    <string name="gift_done">Fini pour aujourd\'hui. Jour %1$d demain</string>
+    <string name="gift_week_done">7 jours d\'affilée ! À demain</string>
+    <string name="gift_week_ring">7 jours d\'affilée ! L\'anneau Aube est à toi pour de bon.</string>
+    <string name="gift_week_boost">7 jours d\'affilée ! 2× XP de Pass pendant 24 heures</string>
 </resources>

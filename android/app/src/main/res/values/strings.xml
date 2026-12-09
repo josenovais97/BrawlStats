@@ -766,4 +766,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Streak effects</string>
     <string name="streak_fx_body">Your bubble catches fire after 3 Ranked wins in a row and freezes after 2 losses.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d wins in a row</string>
+    <string name="streak_losses">%1$d losses in a row</string>
+    <string name="streak_share_body">Share it before it ends</string>
+    <string name="streak_share">Share</string>
+    <string name="friend_profile">View profile</string>
+    <string name="friend_compare">Compare</string>
+    <string name="friend_roast">Roast</string>
+    <string name="friend_cheer_win">Cheer them on</string>
+    <string name="friend_cheer_loss">Send some support</string>
+    <string name="friend_sent">%1$s sent to %2$s</string>
+    <string name="feed_react_streak">On your win streak</string>
+    <string name="feed_react_tilt">Keep your head up</string>
+    <string name="ring_sunrise">Sunrise</string>
+    <string name="ring_from_calendar">7-day gifts</string>
+    <string name="gift_day">Day %1$d of %2$d</string>
+    <string name="gift_done">Done for today. Day %1$d tomorrow</string>
+    <string name="gift_week_done">7 days in a row! Back tomorrow</string>
+    <string name="gift_week_ring">7 days in a row! The Sunrise ring is yours to keep.</string>
+    <string name="gift_week_boost">7 days in a row! 2× Pass XP for 24 hours</string>
 </resources>

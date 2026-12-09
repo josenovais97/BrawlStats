@@ -37,6 +37,13 @@ import kotlin.random.Random
  * and lets the player say no, so the offer is a dialog with the gift, a
  * five-second countdown and "No thanks".
  *
+ * The calendar (1.48, owner: "claim a daily gift 7 days in a row and keep
+ * a special ring for good"): a day with at least one gift claimed counts,
+ * seven in a row give the Sunrise ring for good (after that, 2x XP for 24
+ * hours each time round), and a day missed starts it again. The card shows
+ * the seven days, and stays up when the day's gifts are done, so the
+ * calendar is always in view.
+ *
  * Nothing for Supporters (no ads in their app) or in the site build. Never
  * in the bubble or over the game: only on the app's own screens, as Play's
  * ads policy wants.
@@ -57,6 +64,10 @@ internal object Gifts {
     private const val KEY_THEME = "theme"
     private const val KEY_THEME_UNTIL = "theme_until"
     private const val KEY_THEME_BEFORE = "theme_before"
+    private const val KEY_CAL_DAY = "cal_day"
+    private const val KEY_CAL_COUNT = "cal_count"
+    /** Days in a row for the calendar's prize. */
+    const val CAL_DAYS = 7
     private const val HOURS = 24
     private const val COUNTDOWN_S = 5
     /** Time on the app's screens before the automatic offer may come up. */
@@ -73,6 +84,48 @@ internal object Gifts {
     private fun now() = System.currentTimeMillis()
 
     private fun today() = LocalDate.now().toString()
+
+    private fun yesterday() = LocalDate.now().minusDays(1).toString()
+
+    // ------------------------------------------------------------ the calendar
+
+    /** What the seventh day gave. */
+    enum class Prize { RING, BOOST }
+
+    /**
+     * Days of the current run, 0 to [CAL_DAYS]: a run is alive while its last
+     * day is today or yesterday; a finished one shows full on its last day
+     * and starts again the next.
+     */
+    fun calendarDays(context: Context): Int {
+        val p = prefs(context)
+        val last = p.getString(KEY_CAL_DAY, null)
+        val count = p.getInt(KEY_CAL_COUNT, 0)
+        return when {
+            last == today() -> count
+            last == yesterday() && count < CAL_DAYS -> count
+            else -> 0
+        }
+    }
+
+    /** Whether today already counts. */
+    private fun countedToday(context: Context) = prefs(context).getString(KEY_CAL_DAY, null) == today()
+
+    /** Today's first gift moves the calendar on a day; the seventh day gives the prize. */
+    private fun stepCalendar(context: Context): Prize? {
+        if (countedToday(context)) return null
+        val days = calendarDays(context) + 1
+        prefs(context).edit().putString(KEY_CAL_DAY, today()).putInt(KEY_CAL_COUNT, days).apply()
+        if (days < CAL_DAYS) return null
+        return if (Rings.SUNRISE.id !in Pass.owned(context)) {
+            Pass.grant(context, Rings.SUNRISE.id)
+            BubbleLook.setRing(context, Rings.SUNRISE.id)
+            Prize.RING
+        } else {
+            Pass.startBoost(context)
+            Prize.BOOST
+        }
+    }
 
     // ------------------------------------------------------------ 24-hour looks
 
@@ -177,7 +230,7 @@ internal object Gifts {
         Kind.PRISM -> context.getString(R.string.gift_ring, context.getString(Rings.PRISM.name))
     }
 
-    private fun grant(context: Context, gift: Gift) {
+    private fun grant(context: Context, gift: Gift): Prize? {
         when (gift.kind) {
             Kind.RING -> startRing(context, gift.ring!!)
             Kind.THEME -> startTheme(context, gift.theme!!)
@@ -194,6 +247,7 @@ internal object Gifts {
         val taken = HashSet(claimed(context))
         taken += gift.kind.id
         p.edit().putString(KEY_DAY, today()).putStringSet(KEY_CLAIMED, taken).apply()
+        return stepCalendar(context)
     }
 
     // ------------------------------------------------------------ the video
@@ -210,11 +264,13 @@ internal object Gifts {
         Stats.event(activity, "app_gift", data)
         val alive = { !activity.isFinishing && !activity.isDestroyed }
         val reward = {
-            grant(app, gift)
-            Stats.event(app, "app_gift_done", data)
+            val prize = grant(app, gift)
+            Stats.event(app, "app_gift_done", data + ("day" to calendarDays(app)))
+            if (prize != null) Stats.event(app, "app_gift_calendar", mapOf("prize" to prize.name.lowercase()))
             if (alive()) {
                 Toast.makeText(activity, activity.getString(R.string.gift_got, label(activity, gift)), Toast.LENGTH_LONG).show()
                 repaint()
+                if (prize != null) celebrate(activity, prize)
             }
         }
         val closed = { if (alive()) repaint() }
@@ -242,9 +298,35 @@ internal object Gifts {
      * never waits on nothing), hidden when the day's gifts are done.
      */
     fun paintCard(activity: Activity, card: View, repaint: () -> Unit) {
-        val gift = if (offered(activity)) next(activity) else null
-        if (gift == null) {
+        if (!offered(activity)) {
             card.visibility = View.GONE
+            return
+        }
+        val gift = next(activity)
+        val days = card.findViewById<LinearLayout>(R.id.gift_card_days)
+        if (gift == null) {
+            // The day's gifts are done: the card stays, with the calendar and "back tomorrow".
+            if (!countedToday(activity)) {
+                card.visibility = View.GONE
+                return
+            }
+            card.visibility = View.VISIBLE
+            val holder = card.findViewById<FrameLayout>(R.id.gift_card_art)
+            if (holder.tag != "done") {
+                holder.removeAllViews()
+                holder.addView(Rings.preview(activity, Rings.SUNRISE, (40 * activity.resources.displayMetrics.density).toInt(), spin = true))
+                holder.tag = "done"
+            }
+            val count = calendarDays(activity)
+            card.findViewById<TextView>(R.id.gift_card_caption).text =
+                activity.getString(R.string.gift_caption, claimedToday(activity), PER_DAY)
+            card.findViewById<TextView>(R.id.gift_card_title).text =
+                if (count >= CAL_DAYS) activity.getString(R.string.gift_week_done)
+                else activity.getString(R.string.gift_done, count + 1)
+            card.findViewById<TextView>(R.id.gift_card_watch).text = ""
+            paintDays(activity, days, count, today = true)
+            card.setOnClickListener(null)
+            card.isClickable = false
             return
         }
         val ready = Ads.giftReady(activity) || Ads.rewardedReady(activity)
@@ -267,7 +349,88 @@ internal object Gifts {
             activity.getString(R.string.gift_caption, claimedToday(activity) + 1, PER_DAY)
         card.findViewById<TextView>(R.id.gift_card_title).text = label(activity, gift)
         card.findViewById<TextView>(R.id.gift_card_watch).text = activity.getString(R.string.gift_watch)
+        paintDays(activity, days, calendarDays(activity), today = countedToday(activity))
         card.setOnClickListener { play(activity, gift, auto = false, repaint = repaint) }
+    }
+
+    /**
+     * The calendar under the gift: seven dots, gold for each day done, the
+     * next one outlined in gold, and the Sunrise ring (or 2x, once owned) on
+     * the seventh.
+     */
+    private fun paintDays(activity: Activity, row: LinearLayout, count: Int, today: Boolean) {
+        row.removeAllViews()
+        row.visibility = View.VISIBLE
+        val density = activity.resources.displayMetrics.density
+        fun px(v: Float) = (v * density).toInt()
+        val owned = Rings.SUNRISE.id in Pass.owned(activity)
+        val dot = px(15f)
+        for (day in 1..CAL_DAYS) {
+            val done = day <= count
+            val next = !done && day == count + 1 && !today
+            val lp = LinearLayout.LayoutParams(dot, dot).apply { marginEnd = px(5f) }
+            if (day == CAL_DAYS && !done) {
+                val prize: View = if (!owned) Rings.view(activity, Rings.SUNRISE, 3f * density)
+                else TextView(activity).apply {
+                    text = "2×"
+                    textSize = 8.5f
+                    gravity = Gravity.CENTER
+                    setTextColor(0xFFFFC53D.toInt())
+                    setTypeface(typeface, Typeface.BOLD)
+                    includeFontPadding = false
+                }
+                row.addView(prize, LinearLayout.LayoutParams(px(18f), px(18f)).apply { gravity = Gravity.CENTER_VERTICAL })
+                continue
+            }
+            row.addView(
+                View(activity).apply {
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        when {
+                            done -> setColor(0xFFFFC53D.toInt())
+                            next -> {
+                                setColor(0x22FFC53D)
+                                setStroke(px(2f), 0xFFFFC53D.toInt())
+                            }
+                            else -> {
+                                setColor(0x00000000)
+                                setStroke(px(1.5f), 0x66C3CDF0)
+                            }
+                        }
+                    }
+                },
+                lp,
+            )
+        }
+        row.contentDescription = activity.getString(R.string.gift_day, count, CAL_DAYS)
+    }
+
+    /** The seventh day: the Sunrise ring turning, "yours to keep" (or a toast for 2x XP). */
+    private fun celebrate(activity: Activity, prize: Prize) {
+        if (prize == Prize.BOOST) {
+            Toast.makeText(activity, R.string.gift_week_boost, Toast.LENGTH_LONG).show()
+            return
+        }
+        val density = activity.resources.displayMetrics.density
+        fun px(v: Int) = (v * density).toInt()
+        val body = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(px(24), px(22), px(24), px(6))
+            addView(Rings.preview(activity, Rings.SUNRISE, px(84), spin = true))
+            addView(TextView(activity).apply {
+                text = activity.getString(R.string.gift_week_ring)
+                setTextColor(activity.getColor(R.color.foreground))
+                textSize = 17f
+                setTypeface(typeface, Typeface.BOLD)
+                gravity = Gravity.CENTER
+                setPadding(0, px(16), 0, 0)
+            })
+        }
+        androidx.appcompat.app.AlertDialog.Builder(activity)
+            .setView(body)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     // ------------------------------------------------------------ the daily offer

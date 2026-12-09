@@ -5735,4 +5735,12 @@ export const TR: Record<string, string> = {
     "Whale Watch Nita kostümünü kazan: {n} tane dağıtılıyor, katılım ücretsiz.",
   "Winners so far":
     "Şimdiye kadarki kazananlar",
+  "UNSTOPPABLE":
+    "DURDURULAMAZ",
+  "ON FIRE":
+    "ALEV ALEV",
+  "HEATING UP":
+    "ISINIYOR",
+  "WINS IN A ROW":
+    "ÜST ÜSTE GALİBİYET",
 };

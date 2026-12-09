@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Putkiefektit</string>
     <string name="streak_fx_body">Kuplasi syttyy tuleen 3 peräkkäisen Ranked-voiton jälkeen ja jäätyy 2 tappion jälkeen.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d voittoa putkeen</string>
+    <string name="streak_losses">%1$d tappiota putkeen</string>
+    <string name="streak_share_body">Jaa se ennen kuin se loppuu</string>
+    <string name="streak_share">Jaa</string>
+    <string name="friend_profile">Näytä profiili</string>
+    <string name="friend_compare">Vertaa</string>
+    <string name="friend_roast">Roastaa</string>
+    <string name="friend_cheer_win">Kannusta</string>
+    <string name="friend_cheer_loss">Lähetä tukea</string>
+    <string name="friend_sent">%1$s lähetetty: %2$s</string>
+    <string name="feed_react_streak">Voittoputkellesi</string>
+    <string name="feed_react_tilt">Pää pystyyn</string>
+    <string name="ring_sunrise">Aamurusko</string>
+    <string name="ring_from_calendar">7 päivän lahjat</string>
+    <string name="gift_day">Päivä %1$d/%2$d</string>
+    <string name="gift_done">Valmista tältä päivältä. Huomenna päivä %1$d</string>
+    <string name="gift_week_done">7 päivää putkeen! Huomiseen</string>
+    <string name="gift_week_ring">7 päivää putkeen! Aamurusko-rengas on nyt pysyvästi sinun.</string>
+    <string name="gift_week_boost">7 päivää putkeen! 2× Pass-XP 24 tunniksi</string>
 </resources>

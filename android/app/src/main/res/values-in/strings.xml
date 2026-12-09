@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Efek beruntun</string>
     <string name="streak_fx_body">Gelembungmu terbakar setelah 3 kemenangan Ranked beruntun dan membeku setelah 2 kekalahan.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d kemenangan beruntun</string>
+    <string name="streak_losses">%1$d kekalahan beruntun</string>
+    <string name="streak_share_body">Bagikan sebelum berakhir</string>
+    <string name="streak_share">Bagikan</string>
+    <string name="friend_profile">Lihat profil</string>
+    <string name="friend_compare">Bandingkan</string>
+    <string name="friend_roast">Roasting</string>
+    <string name="friend_cheer_win">Beri semangat</string>
+    <string name="friend_cheer_loss">Kirim dukungan</string>
+    <string name="friend_sent">%1$s dikirim ke %2$s</string>
+    <string name="feed_react_streak">Untuk kemenangan beruntunmu</string>
+    <string name="feed_react_tilt">Tetap semangat</string>
+    <string name="ring_sunrise">Fajar</string>
+    <string name="ring_from_calendar">Hadiah 7 hari</string>
+    <string name="gift_day">Hari %1$d dari %2$d</string>
+    <string name="gift_done">Selesai untuk hari ini. Besok hari ke-%1$d</string>
+    <string name="gift_week_done">7 hari berturut-turut! Sampai besok</string>
+    <string name="gift_week_ring">7 hari berturut-turut! Cincin Fajar jadi milikmu selamanya.</string>
+    <string name="gift_week_boost">7 hari berturut-turut! 2× XP Pass selama 24 jam</string>
 </resources>

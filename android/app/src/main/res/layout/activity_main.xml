@@ -594,6 +594,15 @@
                     </LinearLayout>
                 </LinearLayout>
 
+                <!-- 1.48: a win streak of three or more, with its share card (StreakShare). -->
+                <LinearLayout
+                    android:id="@+id/home_streak"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <!-- 1.45: today's kills and deaths, then the last five games. -->
                 <LinearLayout
                     android:id="@+id/home_fight"
@@ -769,6 +778,16 @@
                             android:textColor="@color/foreground"
                             android:textSize="15sp"
                             android:textStyle="bold" />
+
+                        <!-- 1.48: the seven days of the gift calendar (Gifts.paintDays). -->
+                        <LinearLayout
+                            android:id="@+id/gift_card_days"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone" />
                     </LinearLayout>
 
                     <TextView

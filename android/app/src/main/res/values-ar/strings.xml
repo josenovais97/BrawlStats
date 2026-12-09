@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">تأثيرات السلسلة</string>
     <string name="streak_fx_body">تشتعل فقاعتك بعد 3 انتصارات متتالية في المصنّف وتتجمّد بعد هزيمتين.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">سلسلة انتصارات: %1$d</string>
+    <string name="streak_losses">سلسلة خسارات: %1$d</string>
+    <string name="streak_share_body">شاركها قبل أن تنتهي</string>
+    <string name="streak_share">مشاركة</string>
+    <string name="friend_profile">عرض الملف</string>
+    <string name="friend_compare">مقارنة</string>
+    <string name="friend_roast">سخرية</string>
+    <string name="friend_cheer_win">شجّعه</string>
+    <string name="friend_cheer_loss">أرسل دعمًا</string>
+    <string name="friend_sent">أُرسل %1$s إلى %2$s</string>
+    <string name="feed_react_streak">على سلسلة انتصاراتك</string>
+    <string name="feed_react_tilt">ارفع رأسك</string>
+    <string name="ring_sunrise">شروق</string>
+    <string name="ring_from_calendar">هدايا 7 أيام</string>
+    <string name="gift_day">اليوم %1$d من %2$d</string>
+    <string name="gift_done">انتهيت لليوم. غدًا اليوم %1$d</string>
+    <string name="gift_week_done">7 أيام متتالية! نراك غدًا</string>
+    <string name="gift_week_ring">7 أيام متتالية! حلقة شروق أصبحت لك إلى الأبد.</string>
+    <string name="gift_week_boost">7 أيام متتالية! ‎2× XP للتذكرة لمدة 24 ساعة</string>
 </resources>

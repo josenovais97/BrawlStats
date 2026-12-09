@@ -501,7 +501,13 @@ object Feed {
             local.getString(R.string.feed_react_many, rows.size)
         }
         val text = if (rows.size == 1) {
-            known?.let { text(context, it).first } ?: local.getString(R.string.feed_title)
+            // 1.48: a friend's reaction from the squad's 🔥 / 🧊, on a run too short for a feed post.
+            val kind = first.optString("post").substringBefore('.')
+            known?.let { text(context, it).first } ?: when (kind) {
+                "streak" -> local.getString(R.string.feed_react_streak)
+                "tilt" -> local.getString(R.string.feed_react_tilt)
+                else -> local.getString(R.string.feed_title)
+            }
         } else {
             rows.take(4).joinToString(" · ") { r ->
                 r.optString("name") + " " + glyph(r.optString("r"))

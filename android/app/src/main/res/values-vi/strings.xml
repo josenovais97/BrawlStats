@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Hiệu ứng chuỗi</string>
     <string name="streak_fx_body">Bong bóng bốc cháy sau 3 trận thắng Xếp hạng liên tiếp và đóng băng sau 2 trận thua.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">Thắng %1$d trận liên tiếp</string>
+    <string name="streak_losses">Thua %1$d trận liên tiếp</string>
+    <string name="streak_share_body">Chia sẻ trước khi chuỗi kết thúc</string>
+    <string name="streak_share">Chia sẻ</string>
+    <string name="friend_profile">Xem hồ sơ</string>
+    <string name="friend_compare">So sánh</string>
+    <string name="friend_roast">Roast</string>
+    <string name="friend_cheer_win">Cổ vũ</string>
+    <string name="friend_cheer_loss">Gửi lời động viên</string>
+    <string name="friend_sent">Đã gửi %1$s cho %2$s</string>
+    <string name="feed_react_streak">Cho chuỗi thắng của bạn</string>
+    <string name="feed_react_tilt">Đừng nản nhé</string>
+    <string name="ring_sunrise">Bình minh</string>
+    <string name="ring_from_calendar">Quà 7 ngày</string>
+    <string name="gift_day">Ngày %1$d/%2$d</string>
+    <string name="gift_done">Xong hôm nay. Mai là ngày %1$d</string>
+    <string name="gift_week_done">7 ngày liên tiếp! Hẹn mai nhé</string>
+    <string name="gift_week_ring">7 ngày liên tiếp! Vòng Bình minh là của bạn mãi mãi.</string>
+    <string name="gift_week_boost">7 ngày liên tiếp! 2× XP Pass trong 24 giờ</string>
 </resources>

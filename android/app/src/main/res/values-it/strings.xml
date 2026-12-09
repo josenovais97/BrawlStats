@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Effetti serie</string>
     <string name="streak_fx_body">La tua bolla prende fuoco dopo 3 vittorie di fila in Classificata e si congela dopo 2 sconfitte.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d vittorie di fila</string>
+    <string name="streak_losses">%1$d sconfitte di fila</string>
+    <string name="streak_share_body">Condividila prima che finisca</string>
+    <string name="streak_share">Condividi</string>
+    <string name="friend_profile">Vedi profilo</string>
+    <string name="friend_compare">Confronta</string>
+    <string name="friend_roast">Insulta</string>
+    <string name="friend_cheer_win">Fai il tifo</string>
+    <string name="friend_cheer_loss">Manda supporto</string>
+    <string name="friend_sent">%1$s inviato a %2$s</string>
+    <string name="feed_react_streak">Per la tua serie di vittorie</string>
+    <string name="feed_react_tilt">Testa alta</string>
+    <string name="ring_sunrise">Alba</string>
+    <string name="ring_from_calendar">Regali di 7 giorni</string>
+    <string name="gift_day">Giorno %1$d di %2$d</string>
+    <string name="gift_done">Fatto per oggi. Domani giorno %1$d</string>
+    <string name="gift_week_done">7 giorni di fila! A domani</string>
+    <string name="gift_week_ring">7 giorni di fila! L\'anello Alba è tuo per sempre.</string>
+    <string name="gift_week_boost">7 giorni di fila! 2× XP del Pass per 24 ore</string>
 </resources>

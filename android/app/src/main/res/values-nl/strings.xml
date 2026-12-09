@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Reekseffecten</string>
     <string name="streak_fx_body">Je bubbel vliegt in brand na 3 Ranked-overwinningen op rij en bevriest na 2 nederlagen.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d overwinningen op rij</string>
+    <string name="streak_losses">%1$d nederlagen op rij</string>
+    <string name="streak_share_body">Deel hem voordat hij eindigt</string>
+    <string name="streak_share">Delen</string>
+    <string name="friend_profile">Profiel bekijken</string>
+    <string name="friend_compare">Vergelijken</string>
+    <string name="friend_roast">Roasten</string>
+    <string name="friend_cheer_win">Moedig aan</string>
+    <string name="friend_cheer_loss">Stuur steun</string>
+    <string name="friend_sent">%1$s gestuurd naar %2$s</string>
+    <string name="feed_react_streak">Voor je winstreeks</string>
+    <string name="feed_react_tilt">Kop op</string>
+    <string name="ring_sunrise">Zonsopgang</string>
+    <string name="ring_from_calendar">7-dagencadeaus</string>
+    <string name="gift_day">Dag %1$d van %2$d</string>
+    <string name="gift_done">Klaar voor vandaag. Morgen dag %1$d</string>
+    <string name="gift_week_done">7 dagen op rij! Tot morgen</string>
+    <string name="gift_week_ring">7 dagen op rij! De Zonsopgang-ring is voorgoed van jou.</string>
+    <string name="gift_week_boost">7 dagen op rij! 2× Pass-XP voor 24 uur</string>
 </resources>

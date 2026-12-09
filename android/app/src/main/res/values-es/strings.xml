@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Efectos de racha</string>
     <string name="streak_fx_body">Tu burbuja arde tras 3 victorias seguidas en Competitivo y se congela tras 2 derrotas.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d victorias seguidas</string>
+    <string name="streak_losses">%1$d derrotas seguidas</string>
+    <string name="streak_share_body">Compártela antes de que se acabe</string>
+    <string name="streak_share">Compartir</string>
+    <string name="friend_profile">Ver perfil</string>
+    <string name="friend_compare">Comparar</string>
+    <string name="friend_roast">Humillar</string>
+    <string name="friend_cheer_win">Dale ánimos</string>
+    <string name="friend_cheer_loss">Mándale apoyo</string>
+    <string name="friend_sent">%1$s enviado a %2$s</string>
+    <string name="feed_react_streak">Por tu racha de victorias</string>
+    <string name="feed_react_tilt">Ánimo, sigue</string>
+    <string name="ring_sunrise">Amanecer</string>
+    <string name="ring_from_calendar">Regalos de 7 días</string>
+    <string name="gift_day">Día %1$d de %2$d</string>
+    <string name="gift_done">Listo por hoy. Mañana, día %1$d</string>
+    <string name="gift_week_done">¡7 días seguidos! Vuelve mañana</string>
+    <string name="gift_week_ring">¡7 días seguidos! El anillo Amanecer es tuyo para siempre.</string>
+    <string name="gift_week_boost">¡7 días seguidos! 2× XP del Pass durante 24 horas</string>
 </resources>

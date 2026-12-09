@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Seri efektleri</string>
     <string name="streak_fx_body">Baloncuğun Aşamalı\'da üst üste 3 galibiyetten sonra alev alır, 2 yenilgiden sonra donar.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">Üst üste %1$d galibiyet</string>
+    <string name="streak_losses">Üst üste %1$d mağlubiyet</string>
+    <string name="streak_share_body">Bitmeden paylaş</string>
+    <string name="streak_share">Paylaş</string>
+    <string name="friend_profile">Profili gör</string>
+    <string name="friend_compare">Karşılaştır</string>
+    <string name="friend_roast">Kızart</string>
+    <string name="friend_cheer_win">Gaz ver</string>
+    <string name="friend_cheer_loss">Destek gönder</string>
+    <string name="friend_sent">%1$s, %2$s adlı oyuncuya gönderildi</string>
+    <string name="feed_react_streak">Galibiyet serin için</string>
+    <string name="feed_react_tilt">Moralini bozma</string>
+    <string name="ring_sunrise">Gün Doğumu</string>
+    <string name="ring_from_calendar">7 günlük hediyeler</string>
+    <string name="gift_day">Gün %1$d / %2$d</string>
+    <string name="gift_done">Bugünlük bitti. Yarın %1$d. gün</string>
+    <string name="gift_week_done">Üst üste 7 gün! Yarın görüşürüz</string>
+    <string name="gift_week_ring">Üst üste 7 gün! Gün Doğumu halkası artık hep senin.</string>
+    <string name="gift_week_boost">Üst üste 7 gün! 24 saat 2× Pass XP</string>
 </resources>

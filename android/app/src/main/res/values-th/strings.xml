@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">เอฟเฟกต์ต่อเนื่อง</string>
     <string name="streak_fx_body">บับเบิลจะลุกเป็นไฟเมื่อชนะแรงก์ติดกัน 3 ครั้ง และแข็งเป็นน้ำแข็งเมื่อแพ้ 2 ครั้ง</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">ชนะติดกัน %1$d ตา</string>
+    <string name="streak_losses">แพ้ติดกัน %1$d ตา</string>
+    <string name="streak_share_body">แชร์ก่อนสตรีคจะจบ</string>
+    <string name="streak_share">แชร์</string>
+    <string name="friend_profile">ดูโปรไฟล์</string>
+    <string name="friend_compare">เปรียบเทียบ</string>
+    <string name="friend_roast">แซว</string>
+    <string name="friend_cheer_win">เชียร์เลย</string>
+    <string name="friend_cheer_loss">ส่งกำลังใจ</string>
+    <string name="friend_sent">ส่ง %1$s ให้ %2$s แล้ว</string>
+    <string name="feed_react_streak">ให้สตรีคชนะของคุณ</string>
+    <string name="feed_react_tilt">สู้ต่อนะ</string>
+    <string name="ring_sunrise">รุ่งอรุณ</string>
+    <string name="ring_from_calendar">ของขวัญ 7 วัน</string>
+    <string name="gift_day">วันที่ %1$d จาก %2$d</string>
+    <string name="gift_done">วันนี้ครบแล้ว พรุ่งนี้วันที่ %1$d</string>
+    <string name="gift_week_done">ครบ 7 วันติด! เจอกันพรุ่งนี้</string>
+    <string name="gift_week_ring">ครบ 7 วันติด! วงแหวนรุ่งอรุณเป็นของคุณตลอดไป</string>
+    <string name="gift_week_boost">ครบ 7 วันติด! XP พาส 2 เท่า 24 ชั่วโมง</string>
 </resources>

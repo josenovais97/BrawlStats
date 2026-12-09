@@ -123,6 +123,7 @@ internal fun MainActivity.paintHome() {
     paintStart()
     paintDaily()
     paintToday(tag)
+    paintHomeStreak()
     paintHomeFight()
     paintPassCard()
     paintLastGame(me, tag)

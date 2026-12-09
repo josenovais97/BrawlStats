@@ -250,7 +250,11 @@ class PassActivity : AppCompatActivity() {
         val owned = Pass.owned(this)
         val equipped = BubbleLook.ring(this)
         // The Prism ring (VideoRing) only where a video can earn it, or for Supporters.
-        val cells = listOf<Rings.Ring?>(null) + Rings.ALL.filter { !it.video || Ads.REWARDED || Supporter.active(this) }
+        val cells = listOf<Rings.Ring?>(null) + Rings.ALL.filter {
+            (!it.video || Ads.REWARDED || Supporter.active(this)) &&
+                // 1.48: the Sunrise ring where daily gifts can earn it, once owned, or for Supporters.
+                (!it.calendar || Gifts.offered(this) || it.id in owned || Supporter.active(this))
+        }
         for (chunk in cells.chunked(4)) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -258,7 +262,7 @@ class PassActivity : AppCompatActivity() {
             }
             for (ring in chunk) {
                 val have = ring == null || ring.id in owned || (ring.supporter && Supporter.active(this)) ||
-                    (ring.video && VideoRing.active(this)) || Gifts.wearsRing(this, ring.id)
+                    (ring.video && VideoRing.active(this)) || (ring.calendar && Supporter.active(this)) || Gifts.wearsRing(this, ring.id)
                 // 1.46: the Supporter ring shows itself turning even before it is bought; the Prism ring too.
                 val showOff = !have && ((ring?.supporter == true && Ads.SOLD) || (ring?.video == true && Ads.REWARDED))
                 val on = ring?.id == equipped
@@ -291,6 +295,7 @@ class PassActivity : AppCompatActivity() {
                         ring!!.video -> getString(R.string.ring_video_watch)
                         ring.supporter -> getString(R.string.ring_supporters_only)
                         ring.starter -> getString(R.string.ring_from_start)
+                        ring.calendar -> getString(R.string.ring_from_calendar)
                         ring.legendary -> getString(R.string.ring_legendary)
                         else -> getString(R.string.pass_tier, Rings.COMMON_TIER[ring?.id ?: ""] ?: 0)
                     }

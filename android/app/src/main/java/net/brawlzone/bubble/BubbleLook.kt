@@ -198,6 +198,7 @@ object BubbleLook {
         id in Pass.owned(context) ||
             (id == Rings.SUPPORTER.id && Supporter.active(context)) ||
             (id == Rings.PRISM.id && VideoRing.active(context)) ||
+            (id == Rings.SUNRISE.id && Supporter.active(context)) ||
             Gifts.wearsRing(context, id)
 
     fun setRing(context: Context, id: String?) {

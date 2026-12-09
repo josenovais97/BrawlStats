@@ -28,6 +28,11 @@ import type { BABrawler } from '@/types/brawlapi';
  *   ?kind=rank&tag=…&lang=…     "My rank": badge, elo, progress, recent record
  *   ?kind=season&tag=…&lang=…   "Season N Wrapped": peak, games, win rate,
  *                                best brawler, elo gained, longest streak
+ *   ?kind=streak&tag=…&lang=…&n=5&b=16000000,16000001
+ *                               "5 wins in a row" (1.48): the number on a
+ *                               flame (blue-white from eight, as the bubble's
+ *                               fire), the rank, and the brawlers the app saw
+ *                               the run won with (b, oldest first, at most 12)
  *   ?kind=versus&tag=…&lang=…   "Season N vs Season N-1" (1.42): peak, games,
  *                                win rate and best brawler side by side, from
  *                                what the app merged (/api/bubble/seasons plus
@@ -52,6 +57,27 @@ const H = 1920;
 const RANKED = new Set(['soloRanked', 'teamRanked']);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/**
+ * The streak card's flame, as an SVG for Satori: a glow, the outer flame and
+ * a lighter core. Orange, or blue-white for a run of eight or more.
+ */
+function flameSvg(blue: boolean): string {
+  const [top, mid, bottom, coreTop, coreBottom, glow] = blue
+    ? ['#F2FDFF', '#7FDBFF', '#3A6BFF', '#FFFFFF', '#C8F3FF', '#59C8FF']
+    : ['#FFE07A', '#FF7A2B', '#FF2E3A', '#FFF8D6', '#FFC53D', '#FF6A2B'];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -10 280 260">
+<defs>
+<radialGradient id="g" cx="0.5" cy="0.62" r="0.5"><stop offset="0" stop-color="${glow}" stop-opacity="0.55"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="0.45" stop-color="${mid}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${coreTop}"/><stop offset="1" stop-color="${coreBottom}"/></linearGradient>
+</defs>
+<ellipse cx="100" cy="150" rx="140" ry="120" fill="url(#g)"/>
+<path fill="url(#o)" d="M100 4C112 40 150 62 166 104C184 150 176 200 140 224C124 235 110 238 100 238C90 238 76 235 60 224C24 200 16 150 34 108C42 90 54 80 62 62C66 84 74 96 84 100C80 66 88 30 100 4Z"/>
+<path fill="url(#c)" d="M100 70C108 98 140 120 142 160C144 196 124 222 100 222C76 222 56 196 58 162C60 136 76 124 82 104C86 122 92 128 98 130C94 110 94 90 100 70Z"/>
+</svg>`;
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+}
+
 function int(v: string | null): number | null {
   if (v === null || v === '') return null;
   const n = Number(v);
@@ -66,7 +92,8 @@ export async function GET(request: NextRequest) {
   const base = lang.split('-')[0];
   const locale: Locale = isIntlLocale(base) ? base : 'en';
   const t = (text: string, vars?: Record<string, string | number>) => translate(locale, text, vars);
-  const kind = q.get('kind') === 'season' ? 'season' : q.get('kind') === 'versus' ? 'versus' : 'rank';
+  const asked = q.get('kind');
+  const kind = asked === 'season' || asked === 'versus' || asked === 'streak' ? asked : 'rank';
 
   const [fonts, player, name, rates, pair, logo, supporter] = await Promise.all([
     slideFonts(),
@@ -161,6 +188,68 @@ export async function GET(request: NextRequest) {
         {games.length > 0 ? (
           <div style={{ display: 'flex', fontSize: 42, color: DIM }}>
             {t('Last {n}: {w}–{l}', { n: games.length, w: wins, l: games.length - wins })}
+          </div>
+        ) : null}
+      </div>
+    );
+  } else if (kind === 'streak') {
+    const n = Math.min(99, Math.max(1, int(q.get('n')) ?? 1));
+    const art = await getBrawlerArtMap().catch(() => new Map<number, BABrawler>());
+    const ids = (q.get('b') ?? '')
+      .split(',')
+      .map((v) => int(v))
+      .filter((v): v is number => v !== null && art.has(v))
+      .slice(-12);
+    const size = ids.length <= 6 ? 116 : ids.length <= 9 ? 84 : 64;
+    const [faces, badge] = await Promise.all([
+      Promise.all(ids.map((id) => loadIcon(art.get(id)?.imageUrl ?? brawlerIconUrl(id), size))),
+      rankIndex >= 0 ? loadIcon(rankedTierIconUrl(rankIndex + 1) ?? '', 110) : Promise.resolve(null),
+    ]);
+    const blue = n >= 8;
+    const accent = blue ? '#9BE8FF' : '#FF9A3D';
+    body = (
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, marginTop: 34, width: '100%' }}>
+        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 92, color: accent, letterSpacing: 2, lineHeight: 1 }}>
+          {n >= 8 ? t('UNSTOPPABLE') : n >= 5 ? t('ON FIRE') : t('HEATING UP')}
+        </div>
+        <div style={{ display: 'flex', position: 'relative', width: 560, height: 560, alignItems: 'flex-end', justifyContent: 'center' }}>
+          <img alt="" src={flameSvg(blue)} width={560} height={520} style={{ position: 'absolute', top: 0, left: 0 }} />
+          <div
+            style={{
+              display: 'flex',
+              fontFamily: DISPLAY,
+              fontSize: n >= 10 ? 210 : 250,
+              color: '#FFFFFF',
+              lineHeight: 1,
+              marginBottom: 70,
+              textShadow: '0 10px 36px rgba(60,10,0,0.55)',
+            }}
+          >
+            {String(n)}
+          </div>
+        </div>
+        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 80, color: FG, lineHeight: 1, textAlign: 'center' }}>{t('WINS IN A ROW')}</div>
+        {seasonNo ? <div style={{ display: 'flex', fontSize: 38, color: DIM }}>{t('Ranked · Season {n}', { n: seasonNo })}</div> : null}
+        <div style={{ display: 'flex', marginTop: 12 }}>{who}</div>
+        {progress ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            {badge ? <img alt="" src={badge} width={96} height={96} /> : null}
+            <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 56, color: FG }}>{localRank(progress.rank, name) ?? ''}</div>
+            {player.rankedElo ? (
+              <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 48, color: BRAND }}>{`${player.rankedElo.toLocaleString(locale)} elo`}</div>
+            ) : null}
+          </div>
+        ) : null}
+        {faces.some(Boolean) ? (
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, width: 920, marginTop: 8 }}>
+            {faces.map((face, i) =>
+              face ? (
+                <div key={`${ids[i]}-${i}`} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                  <img alt="" src={face} width={size} height={size} style={{ borderRadius: Math.round(size / 5), border: '4px solid #35D07F' }} />
+                  <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: Math.round(size / 3.4), color: '#35D07F', lineHeight: 1 }}>W</div>
+                </div>
+              ) : null,
+            )}
           </div>
         ) : null}
       </div>

@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Efeitos de sequência</string>
     <string name="streak_fx_body">Sua bolha pega fogo depois de 3 vitórias seguidas no Ranqueado e congela depois de 2 derrotas.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d vitórias seguidas</string>
+    <string name="streak_losses">%1$d derrotas seguidas</string>
+    <string name="streak_share_body">Compartilhe antes que acabe</string>
+    <string name="streak_share">Compartilhar</string>
+    <string name="friend_profile">Ver perfil</string>
+    <string name="friend_compare">Comparar</string>
+    <string name="friend_roast">Zoar</string>
+    <string name="friend_cheer_win">Mande uma força</string>
+    <string name="friend_cheer_loss">Mande apoio</string>
+    <string name="friend_sent">%1$s enviado para %2$s</string>
+    <string name="feed_react_streak">Pela sua sequência de vitórias</string>
+    <string name="feed_react_tilt">Cabeça erguida</string>
+    <string name="ring_sunrise">Alvorada</string>
+    <string name="ring_from_calendar">Presentes de 7 dias</string>
+    <string name="gift_day">Dia %1$d de %2$d</string>
+    <string name="gift_done">Pronto por hoje. Amanhã é o dia %1$d</string>
+    <string name="gift_week_done">7 dias seguidos! Volte amanhã</string>
+    <string name="gift_week_ring">7 dias seguidos! O anel Alvorada é seu para sempre.</string>
+    <string name="gift_week_boost">7 dias seguidos! 2× XP do Pass por 24 horas</string>
 </resources>

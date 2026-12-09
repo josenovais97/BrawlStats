@@ -132,19 +132,31 @@ object Review {
         return if (streak == 0) null else streak to games.first().at
     }
 
-    /** The run the newest Ranked games make (1.48, the bubble's streak look): all wins or all losses. */
-    data class Streak(val win: Boolean, val count: Int, val at: Long)
+    /**
+     * The run the newest Ranked games make (1.48, the bubble's streak look):
+     * all wins or all losses. [since] is the run's first game (the squad
+     * feed's post id for it), [bids] the brawlers it was played with, oldest
+     * first (the streak share card).
+     */
+    data class Streak(val win: Boolean, val count: Int, val at: Long, val since: Long = at, val bids: List<Int> = emptyList())
 
     /** A streak cools off this long after its last game. */
     private const val STREAK_FRESH_MS = 90 * 60 * 1000L
 
-    /** Null with no game in the last [STREAK_FRESH_MS]. Reads only what the polls stored. */
-    fun streak(context: Context): Streak? {
-        val tag = Account.tag(context).ifEmpty { return null }
+    /**
+     * A friend's streak (the squad's 🔥 and 🧊) stays up longer: their games
+     * reach the phone with the hourly check, not as they finish.
+     */
+    const val FRIEND_FRESH_MS = 3 * 60 * 60 * 1000L
+
+    /** Null with no game in the last [fresh] ms. Reads only what the polls stored. */
+    fun streak(context: Context, tag: String = Account.tag(context), fresh: Long = STREAK_FRESH_MS): Streak? {
+        if (tag.isEmpty()) return null
         val games = Tally.battles(context, tag).sortedByDescending { it.at }
         val first = games.firstOrNull() ?: return null
-        if (System.currentTimeMillis() - first.at > STREAK_FRESH_MS) return null
-        return Streak(first.win, games.takeWhile { it.win == first.win }.size, first.at)
+        if (System.currentTimeMillis() - first.at > fresh) return null
+        val run = games.takeWhile { it.win == first.win }
+        return Streak(first.win, run.size, first.at, run.last().at, run.reversed().map { it.bid }.filter { it > 0 })
     }
 
     /** Today's Ranked record on this phone and the elo moved since the day began (1.41). */

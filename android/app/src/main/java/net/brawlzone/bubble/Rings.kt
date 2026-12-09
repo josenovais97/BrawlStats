@@ -40,6 +40,8 @@ object Rings {
         val starter: Boolean = false,
         /** 2026-12-03: the Prism ring, worn for 24 hours after a rewarded video (VideoRing). */
         val video: Boolean = false,
+        /** 1.48: the Sunrise ring, kept for good after daily gifts seven days in a row (Gifts). */
+        val calendar: Boolean = false,
     )
 
     /**
@@ -97,7 +99,22 @@ object Rings {
         video = true,
     )
 
-    val ALL = listOf(SUPPORTER, PRISM) + COMMON + LEGENDARY + ROOKIE
+    /**
+     * The Sunrise ring (1.48, owner: "claim a daily gift 7 days in a row and
+     * keep a special ring for good"): coral, gold and pink, like the sky at
+     * dawn, with four sparks. Only from the gift calendar; Supporters wear it
+     * whenever they like.
+     */
+    val SUNRISE = Ring(
+        "sunrise",
+        R.string.ring_sunrise,
+        intArrayOf(0xFFFF6B5C.toInt(), 0xFFFFC53D.toInt(), 0xFFFFF1C2.toInt(), 0xFFFF8AC8.toInt(), 0xFF8A7CFF.toInt(), 0xFFFF6B5C.toInt()),
+        legendary = true,
+        sparks = 4,
+        calendar = true,
+    )
+
+    val ALL = listOf(SUPPORTER, PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE
 
     /** The tier each common ring comes from. */
     val COMMON_TIER = mapOf("spark" to 2, "ember" to 4, "frost" to 6, "toxic" to 8)

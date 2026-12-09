@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">连胜特效</string>
     <string name="streak_fx_body">排位连胜 3 场悬浮球会燃起火焰，连败 2 场会结冰。</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d 连胜</string>
+    <string name="streak_losses">%1$d 连败</string>
+    <string name="streak_share_body">趁还没断，快分享</string>
+    <string name="streak_share">分享</string>
+    <string name="friend_profile">查看资料</string>
+    <string name="friend_compare">对比</string>
+    <string name="friend_roast">吐槽</string>
+    <string name="friend_cheer_win">为他加油</string>
+    <string name="friend_cheer_loss">送上鼓励</string>
+    <string name="friend_sent">已向 %2$s 发送 %1$s</string>
+    <string name="feed_react_streak">为你的连胜</string>
+    <string name="feed_react_tilt">别灰心</string>
+    <string name="ring_sunrise">日出</string>
+    <string name="ring_from_calendar">7 日礼物</string>
+    <string name="gift_day">第 %1$d / %2$d 天</string>
+    <string name="gift_done">今天完成了。明天是第 %1$d 天</string>
+    <string name="gift_week_done">连续 7 天！明天见</string>
+    <string name="gift_week_ring">连续 7 天！日出光环永久归你。</string>
+    <string name="gift_week_boost">连续 7 天！24 小时双倍 Pass XP</string>
 </resources>

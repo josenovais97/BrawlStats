@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Эффекты серии</string>
     <string name="streak_fx_body">Пузырь загорается после 3 побед подряд в рейтинге и замерзает после 2 поражений.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">Победная серия: %1$d</string>
+    <string name="streak_losses">Серия поражений: %1$d</string>
+    <string name="streak_share_body">Поделись, пока она не прервалась</string>
+    <string name="streak_share">Поделиться</string>
+    <string name="friend_profile">Открыть профиль</string>
+    <string name="friend_compare">Сравнить</string>
+    <string name="friend_roast">Прожарить</string>
+    <string name="friend_cheer_win">Поддержи серию</string>
+    <string name="friend_cheer_loss">Поддержи друга</string>
+    <string name="friend_sent">%1$s отправлено: %2$s</string>
+    <string name="feed_react_streak">За твою победную серию</string>
+    <string name="feed_react_tilt">Не вешай нос</string>
+    <string name="ring_sunrise">Рассвет</string>
+    <string name="ring_from_calendar">Подарки 7 дней</string>
+    <string name="gift_day">День %1$d из %2$d</string>
+    <string name="gift_done">На сегодня всё. Завтра день %1$d</string>
+    <string name="gift_week_done">7 дней подряд! До завтра</string>
+    <string name="gift_week_ring">7 дней подряд! Кольцо «Рассвет» теперь твоё навсегда.</string>
+    <string name="gift_week_boost">7 дней подряд! 2× XP пропуска на 24 часа</string>
 </resources>

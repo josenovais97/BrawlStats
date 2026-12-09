@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Efekty serii</string>
     <string name="streak_fx_body">Twoja bańka zapala się po 3 wygranych z rzędu w rankingowych i zamarza po 2 porażkach.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">Seria zwycięstw: %1$d</string>
+    <string name="streak_losses">Seria porażek: %1$d</string>
+    <string name="streak_share_body">Udostępnij, zanim się skończy</string>
+    <string name="streak_share">Udostępnij</string>
+    <string name="friend_profile">Zobacz profil</string>
+    <string name="friend_compare">Porównaj</string>
+    <string name="friend_roast">Zroastuj</string>
+    <string name="friend_cheer_win">Dopinguj</string>
+    <string name="friend_cheer_loss">Wyślij wsparcie</string>
+    <string name="friend_sent">%1$s wysłano do: %2$s</string>
+    <string name="feed_react_streak">Za twoją serię zwycięstw</string>
+    <string name="feed_react_tilt">Głowa do góry</string>
+    <string name="ring_sunrise">Świt</string>
+    <string name="ring_from_calendar">Prezenty 7 dni</string>
+    <string name="gift_day">Dzień %1$d z %2$d</string>
+    <string name="gift_done">Na dziś koniec. Jutro dzień %1$d</string>
+    <string name="gift_week_done">7 dni z rzędu! Do jutra</string>
+    <string name="gift_week_ring">7 dni z rzędu! Pierścień Świt jest twój na zawsze.</string>
+    <string name="gift_week_boost">7 dni z rzędu! 2× XP z Passa na 24 godziny</string>
 </resources>

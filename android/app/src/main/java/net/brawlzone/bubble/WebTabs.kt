@@ -115,9 +115,45 @@ internal class WebTabs(private val activity: MainActivity) {
         }
     }
 
-    /** The open tab's button tapped again: back to the top of the page. */
+    /**
+     * The open tab's button tapped again: back to the top of the page. On a
+     * friend's profile (1.48), back to the player's own.
+     */
     fun toTop(index: Int) {
-        pages[index]?.web?.evaluateJavascript("window.scrollTo({top: 0, behavior: 'smooth'});", null)
+        val page = pages[index] ?: return
+        val web = page.web ?: return
+        val own = page.url
+        if (index == Tabs.PROFILE && own != null && web.url?.substringBefore('#') != own) {
+            page.spinner.visibility = View.VISIBLE
+            web.loadUrl(own)
+            return
+        }
+        web.evaluateJavascript("window.scrollTo({top: 0, behavior: 'smooth'});", null)
+    }
+
+    /**
+     * A friend's profile in the Profile tab (1.48, the friend's card in
+     * Squad). Loaded over the player's own, so Back returns to it; when the
+     * own profile has not loaded yet, it goes first.
+     */
+    fun openProfile(tag: String) {
+        val page = pages.getValue(Tabs.PROFILE)
+        val friend = profileUrl(sitePrefix(), tag)
+        val ready = page.web != null && page.url != null && !page.failed
+        if (!ready) {
+            page.onLoaded = {
+                val web = page.web
+                if (web != null && !page.failed) {
+                    page.spinner.visibility = View.VISIBLE
+                    web.loadUrl(friend)
+                }
+            }
+        }
+        activity.selectTab(Tabs.PROFILE)
+        if (ready) {
+            page.spinner.visibility = View.VISIBLE
+            page.web?.loadUrl(friend)
+        }
     }
 
     /**

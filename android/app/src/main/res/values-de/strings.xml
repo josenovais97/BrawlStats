@@ -759,4 +759,24 @@
     <!-- 1.48: the streak look (StreakAura). -->
     <string name="streak_fx_title">Serien-Effekte</string>
     <string name="streak_fx_body">Deine Bubble fängt nach 3 Ranglisten-Siegen in Folge Feuer und friert nach 2 Niederlagen ein.</string>
+    <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
+    <string name="streak_wins">%1$d Siege in Folge</string>
+    <string name="streak_losses">%1$d Niederlagen in Folge</string>
+    <string name="streak_share_body">Teile sie, bevor sie endet</string>
+    <string name="streak_share">Teilen</string>
+    <string name="friend_profile">Profil ansehen</string>
+    <string name="friend_compare">Vergleichen</string>
+    <string name="friend_roast">Roasten</string>
+    <string name="friend_cheer_win">Feuere an</string>
+    <string name="friend_cheer_loss">Schick Rückhalt</string>
+    <string name="friend_sent">%1$s an %2$s gesendet</string>
+    <string name="feed_react_streak">Zu deiner Siegesserie</string>
+    <string name="feed_react_tilt">Kopf hoch</string>
+    <string name="ring_sunrise">Sonnenaufgang</string>
+    <string name="ring_from_calendar">7-Tage-Geschenke</string>
+    <string name="gift_day">Tag %1$d von %2$d</string>
+    <string name="gift_done">Fertig für heute. Morgen Tag %1$d</string>
+    <string name="gift_week_done">7 Tage in Folge! Bis morgen</string>
+    <string name="gift_week_ring">7 Tage in Folge! Der Sonnenaufgang-Ring gehört dir für immer.</string>
+    <string name="gift_week_boost">7 Tage in Folge! 2× Pass-XP für 24 Stunden</string>
 </resources>

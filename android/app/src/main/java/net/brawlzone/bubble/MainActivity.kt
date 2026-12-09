@@ -419,6 +419,10 @@ class HomeActivity : AppCompatActivity() {
                 // 1.44: the session recap, from the newest games on the phone.
                 Thread { SessionRecap.test(applicationContext) }.start()
                 // With the bubble up: the newest Ranked game as a post-game review (pulse, badge, panel).
+                // 1.48: Home's streak card and the squad's 🔥 / 🧊 for ten minutes, from made-up runs.
+                StreakDemo.start()
+                paintHome()
+                paintFriends()
                 if (BubbleService.running) {
                     runCatching { startService(Intent(this, BubbleService::class.java).setAction(BubbleService.ACTION_TEST_REVIEW)) }
                     // 1.48: every streak look in turn (fire, blue fire, smoke, frost, frozen, shatter).
@@ -1097,8 +1101,11 @@ class HomeActivity : AppCompatActivity() {
             val view = layoutInflater.inflate(R.layout.row_friend, rows, false)
             view.findViewById<TextView>(R.id.friend_pos).text = (index + 1).toString()
             val name = view.findViewById<TextView>(R.id.friend_name)
+            // 1.48: 🔥5 on a win streak of three or more, 🧊3 on two losses or more (FriendMarks).
+            val mark = FriendMarks.mark(this, row.data.tag)
             name.text = (if (row.data.tag == crown) "\uD83D\uDC51 " else "") +
-                if (row.you) getString(R.string.friends_you, row.data.name) else row.data.name
+                (if (row.you) getString(R.string.friends_you, row.data.name) else row.data.name) +
+                (if (mark.isEmpty()) "" else "  $mark")
             if (row.you) name.setTextColor(getColor(R.color.brand))
             // 1.47: a Bubble Supporter's name in gold and the Supporter ring round the badge.
             val gold = if (row.you) Supporter.badgeShown(this) else row.data.supporter
@@ -1136,17 +1143,10 @@ class HomeActivity : AppCompatActivity() {
                 roast.visibility = View.VISIBLE
                 roast.contentDescription = getString(R.string.roast_friend, row.data.name)
                 roast.setOnClickListener { Roast.show(this, row.data.tag) }
-                view.setOnClickListener { Roast.show(this, row.data.tag) }
+                // 1.48: a tap opens the friend's card (profile, compare, roast, a reaction on their streak).
+                view.setOnClickListener { friendSheet(row) }
                 view.setOnLongClickListener {
-                    androidx.appcompat.app.AlertDialog.Builder(this)
-                        .setMessage(getString(R.string.friends_remove_confirm, row.data.name))
-                        .setPositiveButton(R.string.friends_remove) { _, _ ->
-                            Friends.remove(this, row.data.tag)
-                            paintFriends()
-                            Thread { Widgets.updateAll(app) }.start()
-                        }
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .show()
+                    confirmRemoveFriend(row.data)
                     true
                 }
             }

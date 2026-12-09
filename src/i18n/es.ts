@@ -5735,4 +5735,12 @@ export const ES: Record<string, string> = {
     "Gana el aspecto Whale Watch Nita: {n} para regalar, participar es gratis.",
   "Winners so far":
     "Ganadores hasta ahora",
+  "UNSTOPPABLE":
+    "IMPARABLE",
+  "ON FIRE":
+    "EN LLAMAS",
+  "HEATING UP":
+    "ENTRANDO EN CALOR",
+  "WINS IN A ROW":
+    "VICTORIAS SEGUIDAS",
 };

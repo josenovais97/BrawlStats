@@ -98,7 +98,16 @@ internal fun MainActivity.paintSquadTable() {
                         addView(icon)
                         Ui.load(this@paintSquadTable, icon, r.data.iconUrl)
                         addView(
-                            Ui.text(this@paintSquadTable, if (r.you) getString(R.string.you) else r.data.name, 15f, if (r.you) Ui.GOLD else 0xFFEEF1FA.toInt(), bold = true, lines = 1).apply {
+                            Ui.text(
+                                this@paintSquadTable,
+                                // 1.48: the squad's 🔥 and 🧊 (FriendMarks).
+                                (if (r.you) getString(R.string.you) else r.data.name) +
+                                    FriendMarks.mark(this@paintSquadTable, r.data.tag).let { if (it.isEmpty()) "" else " $it" },
+                                15f,
+                                if (r.you) Ui.GOLD else 0xFFEEF1FA.toInt(),
+                                bold = true,
+                                lines = 1,
+                            ).apply {
                                 // 1.47: a Bubble Supporter friend's name in gold.
                                 if (!r.you && r.data.supporter) setTextColor(Supporter.GOLD)
                             }.grow(),

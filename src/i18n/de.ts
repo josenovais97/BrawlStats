@@ -5736,4 +5736,12 @@ export const DE: Record<string, string> = {
     "Gewinne den Skin Whale Watch Nita: {n} zu gewinnen, Teilnahme kostenlos.",
   "Winners so far":
     "Bisherige Gewinner",
+  "UNSTOPPABLE":
+    "UNAUFHALTSAM",
+  "ON FIRE":
+    "IN FLAMMEN",
+  "HEATING UP":
+    "LÄUFT WARM",
+  "WINS IN A ROW":
+    "SIEGE IN FOLGE",
 };
