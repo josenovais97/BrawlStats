@@ -62,7 +62,7 @@ test('ad units: empty ones stay off, filled ones are well formed', () => {
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'container-abc123' }), true);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'abc' }), false);
   assert.equal(nativeReady({ src: '//x/invoke.js', container: 'container-abc123' }), false);
-  assert.equal(nativeReady(ADSTERRA.native), true);
+  assert.equal(nativeReady(ADSTERRA.nativeTop), true);
 });
 
 test('each native slot has its own div, or two on a page would fight over it', () => {

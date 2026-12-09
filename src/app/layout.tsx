@@ -129,7 +129,8 @@ export default function RootLayout({
           <LanguageSuggest />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
             {/* Site ads, every page but the app's: native blocks at the top and
-                the end (banners dropped 2026-12-08, see lib/site-ads). */}
+                the end, each on only when it has a unit (banners dropped
+                2026-12-08; the one unit moved to the top 2026-12-09, see lib/site-ads). */}
             <AdsterraNative unit="nativeTop" className="-mt-4 mb-4" />
             {children}
             <AdsterraNative className="mt-10" />

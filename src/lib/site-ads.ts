@@ -21,10 +21,11 @@ export const INFOLINKS_SRC = 'https://resources.infolinks.com/js/infolinks_main.
  * script address and the id of the div it fills; one left empty is not shown.
  */
 export const ADSTERRA = {
-  /** Native banner at the end of every page, above the footer. */
-  native: { src: 'https://bauval.org/21/3b16a61156d00f444e378bb3a99375c6', container: 'container-3b16a61156d00f444e378bb3a99375c6' },
-  /** Native banner at the top of every page. */
-  nativeTop: { src: '', container: '' },
+  /** Native banner at the end of every page, above the footer. Off: Adsterra
+      allows one Native Banner unit per site, and it gets more views at the top. */
+  native: { src: '', container: '' },
+  /** Native banner at the top of every page (NativeBanner_1, placement 32632826; moved here 2026-12-09). */
+  nativeTop: { src: 'https://bauval.org/21/3b16a61156d00f444e378bb3a99375c6', container: 'container-3b16a61156d00f444e378bb3a99375c6' },
   /** Native banner mid-page on /rewards and brawler pages. */
   nativeMid: { src: '', container: '' },
   /** Popunder (placement 32656244): their script opens a tab behind the page on the visitor's next tap. */
