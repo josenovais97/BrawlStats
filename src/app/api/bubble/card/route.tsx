@@ -59,13 +59,14 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * The streak card's flame, as an SVG for Satori: a glow, the outer flame and
- * a lighter core. Orange, or blue-white for a run of eight or more.
+ * a lighter core. Orange, or blue-white for a run of eight or more. The
+ * view box holds the whole glow (it reaches y 270), so nothing is cut flat.
  */
 function flameSvg(blue: boolean): string {
   const [top, mid, bottom, coreTop, coreBottom, glow] = blue
     ? ['#F2FDFF', '#7FDBFF', '#3A6BFF', '#FFFFFF', '#C8F3FF', '#59C8FF']
     : ['#FFE07A', '#FF7A2B', '#FF2E3A', '#FFF8D6', '#FFC53D', '#FF6A2B'];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -10 280 260">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -10 280 290">
 <defs>
 <radialGradient id="g" cx="0.5" cy="0.62" r="0.5"><stop offset="0" stop-color="${glow}" stop-opacity="0.55"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
 <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="0.45" stop-color="${mid}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>
@@ -212,8 +213,8 @@ export async function GET(request: NextRequest) {
         <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 92, color: accent, letterSpacing: 2, lineHeight: 1 }}>
           {n >= 8 ? t('UNSTOPPABLE') : n >= 5 ? t('ON FIRE') : t('HEATING UP')}
         </div>
-        <div style={{ display: 'flex', position: 'relative', width: 560, height: 560, alignItems: 'flex-end', justifyContent: 'center' }}>
-          <img alt="" src={flameSvg(blue)} width={560} height={520} style={{ position: 'absolute', top: 0, left: 0 }} />
+        <div style={{ display: 'flex', position: 'relative', width: 560, height: 580, alignItems: 'flex-end', justifyContent: 'center' }}>
+          <img alt="" src={flameSvg(blue)} width={560} height={580} style={{ position: 'absolute', top: 0, left: 0 }} />
           <div
             style={{
               display: 'flex',
@@ -221,7 +222,7 @@ export async function GET(request: NextRequest) {
               fontSize: n >= 10 ? 210 : 250,
               color: '#FFFFFF',
               lineHeight: 1,
-              marginBottom: 70,
+              marginBottom: 90,
               textShadow: '0 10px 36px rgba(60,10,0,0.55)',
             }}
           >
