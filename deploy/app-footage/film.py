@@ -15,6 +15,8 @@ APP = 'net.brawlzone.bubble'
 ACT = f'{PKG}/{APP}.MainActivity'
 SVC = f'{PKG}/{APP}.BubbleService'
 OUT = 'out'
+# Which parts run: screens, bubble, rings (2026-12-09: the third run only re-shot the rings).
+ONLY = {'rings'}
 HERE = 'deploy/app-footage'
 
 
@@ -291,7 +293,8 @@ def gift():
 
 
 for name, f in (('home', home), ('squad', squad), ('feed', feed), ('season', season), ('pass', pass_screen), ('settings', settings), ('gift', gift)):
-    step(name, f)
+    if 'screens' in ONLY:
+        step(name, f)
 
 
 # ------------------------------------------------------------------ the bubble, landscape, over a game
@@ -314,15 +317,25 @@ def bubble():
     record('c60_bubble_fire', 24, lambda: (bubble_on(), time.sleep(14)))
     shot('b60_bubble_fire')
     record('c61_bubble_looks', 45, lambda: (sh(f'am startservice -n {SVC} -a {APP}.TEST_STREAK'), time.sleep(40)))
-    for ring in ('sunrise', 'prism', 'galaxy'):
-        bubble_off()
-        prefs('brawlzone-bubble-look', f'<string name="ring">{ring}</string>\n<string name="size">large</string>\n<boolean name="streak_fx" value="false" />')
-        record(f'c62_ring_{ring}', 10, lambda: (bubble_on(), time.sleep(4)))
-        shot(f'b62_ring_{ring}')
     bubble_off()
 
 
-step('bubble', bubble)
+def rings():
+    # The app's process (the backdrop is in it) keeps its settings in memory:
+    # stop it before each ring is written, or the change never arrives.
+    for ring in ('sunrise', 'prism', 'galaxy', 'supporter'):
+        stop()
+        prefs('brawlzone-bubble-look', f'<string name="ring">{ring}</string>\n<string name="size">large</string>\n<boolean name="streak_fx" value="false" />')
+        backdrop()
+        record(f'c62_ring_{ring}', 12, lambda: (bubble_on(), time.sleep(5)))
+        shot(f'b62_ring_{ring}')
+    stop()
+
+
+if 'bubble' in ONLY:
+    step('bubble', bubble)
+if 'rings' in ONLY:
+    step('rings', rings)
 sh('input keyevent 3')
 
 crash = sh('logcat -b crash -d')
