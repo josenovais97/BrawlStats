@@ -68,7 +68,7 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-test/bubble-test.apk"
           mkdir -p out
-          python3 -u deploy/app-footage/smoke.py 2>&1 | tee out/log.txt
+          python3 -u deploy/app-footage/film.py 2>&1 | tee out/log.txt
 
       - name: Publish
         if: always()
@@ -81,7 +81,7 @@ jobs:
           for try in 1 2 3; do
             gh release delete app-footage --cleanup-tag --yes || true
             sleep 4
-            gh release create app-footage footage.zip --target main --prerelease --title "App footage" --notes "Crash check of the Bubble test build: screens and logs." && exit 0
+            gh release create app-footage footage.zip --target main --prerelease --title "App footage" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
             sleep 15
           done
           exit 1

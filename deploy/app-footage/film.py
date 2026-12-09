@@ -1,0 +1,288 @@
+"""Films the Bubble test build on an emulator with made-up players (film mode).
+
+No real player anywhere: film_data.py invents Nova and her squad, the app
+reads them from files/film.json instead of the site (Film.kt), and posts go
+nowhere. Shoots the app's screens (stills + clips) in portrait, then the
+bubble over a game scene in landscape (FilmBackdropActivity, test build
+only): the live streak look, every look in turn, and a few rings.
+Everything lands in out/ for the app film.
+"""
+import html, json, re, subprocess, time
+from xml.etree import ElementTree as ET
+
+PKG = 'net.brawlzone.bubble.test'
+APP = 'net.brawlzone.bubble'
+ACT = f'{PKG}/{APP}.MainActivity'
+SVC = f'{PKG}/{APP}.BubbleService'
+OUT = 'out'
+HERE = 'deploy/app-footage'
+
+
+def adb(*a, raw=False, t=60):
+    r = subprocess.run(['adb', *a], capture_output=True, timeout=t)
+    return r.stdout if raw else r.stdout.decode('utf-8', 'replace')
+
+
+def sh(cmd, t=60):
+    return adb('shell', cmd, t=t)
+
+
+def say(*a):
+    print(time.strftime('%H:%M:%S'), *a, flush=True)
+
+
+def shot(name):
+    png = adb('exec-out', 'screencap', '-p', raw=True)
+    open(f'{OUT}/{name}.png', 'wb').write(png)
+    say('shot', name, len(png))
+
+
+def nodes(tries=3):
+    for _ in range(tries):
+        sh('uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1', t=25)
+        x = adb('exec-out', 'cat', '/sdcard/u.xml')
+        try:
+            return list(ET.fromstring(x[x.index('<?xml'):] if '<?xml' in x else x).iter('node'))
+        except Exception:
+            time.sleep(1)
+    return []
+
+
+def find(id=None, has=None):
+    for n in nodes():
+        if id and (n.get('resource-id') or '').endswith('/' + id):
+            return n
+        if has and has.lower() in ((n.get('text') or '') + ' ' + (n.get('content-desc') or '')).lower():
+            return n
+    return None
+
+
+def tap_xy(x, y, wait=1.5):
+    sh(f'input tap {x} {y}')
+    time.sleep(wait)
+
+
+def tap(id=None, has=None, wait=1.8, xy=None):
+    n = find(id, has)
+    if n is None:
+        say('not found', id or has, '-> fallback' if xy else '')
+        if xy:
+            tap_xy(*xy, wait=wait)
+            return True
+        return False
+    a, b, c, d = map(int, re.findall(r'-?\d+', n.get('bounds')))
+    tap_xy((a + c) // 2, (b + d) // 2, wait=wait)
+    return True
+
+
+def swipe(y1, y2, ms=500, x=540):
+    sh(f'input swipe {x} {y1} {x} {y2} {ms}')
+    time.sleep(1.2)
+
+
+def record(name, seconds, act):
+    p = subprocess.Popen(['adb', 'shell', f'screenrecord --bit-rate 12000000 --time-limit {seconds} /sdcard/{name}.mp4'])
+    time.sleep(1.2)
+    try:
+        act()
+    except Exception as e:
+        say('record act failed', name, repr(e)[:200])
+    finally:
+        p.wait(timeout=seconds + 40)
+    time.sleep(1)
+    adb('pull', f'/sdcard/{name}.mp4', f'{OUT}/{name}.mp4', t=120)
+    say('recorded', name)
+
+
+def step(name, f):
+    say('---', name)
+    try:
+        f()
+    except Exception as e:
+        say('FAILED', name, repr(e)[:300])
+
+
+def prefs(name, body):
+    xml = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n" + body + '\n</map>\n'
+    open('p.xml', 'w').write(xml)
+    adb('push', 'p.xml', '/data/local/tmp/p.xml')
+    d = f'/data/data/{PKG}/shared_prefs'
+    sh(f"u=$(stat -c %u /data/data/{PKG}); mkdir -p {d}; cp /data/local/tmp/p.xml {d}/{name}.xml; "
+       f"chown -R $u:$u {d}; chmod 771 {d}; chmod 660 {d}/*.xml; restorecon -R {d}")
+
+
+def private_file(local, name):
+    adb('push', local, f'/data/local/tmp/{name}')
+    d = f'/data/data/{PKG}/files'
+    sh(f"u=$(stat -c %u /data/data/{PKG}); mkdir -p {d}; cp /data/local/tmp/{name} {d}/{name}; "
+       f"chown -R $u:$u {d}; chmod 771 {d}; chmod 660 {d}/{name}; restorecon -R {d}")
+
+
+def stop():
+    sh(f'am force-stop {PKG}')
+    time.sleep(1)
+
+
+def demo_bar():
+    sh('settings put global sysui_demo_allowed 1')
+    for c in ('enter', 'clock -e hhmm 2003', 'battery -e level 87 -e plugged false', 'network -e wifi show -e level 4',
+              'network -e mobile show -e datatype 5g -e level 4', 'notifications -e visible false'):
+        sh('am broadcast -a com.android.systemui.demo -e command ' + c + ' >/dev/null')
+
+
+# ------------------------------------------------------------------ setup
+adb('root'); time.sleep(3); adb('wait-for-device')
+say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
+sh('settings put system firebase.test.lab true')  # no usage counts from here
+sh(f'appops set {PKG} SYSTEM_ALERT_WINDOW allow')
+sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
+sh('settings put system accelerometer_rotation 0; settings put system user_rotation 0')
+sh('settings put global stay_on_while_plugged_in 3; input keyevent 82; svc power stayon true')
+sh('cmd uimode night yes')
+demo_bar()
+
+sh(f'am start -n {ACT}'); time.sleep(6)  # creates the app's folders
+stop()
+
+made = subprocess.run(['python3', f'{HERE}/film_data.py', f'{HERE}/film_meta.json', 'film.json'], capture_output=True, text=True)
+say(made.stdout.strip(), made.stderr.strip()[-500:])
+tags = re.search(r'TAGS (.+)', made.stdout).group(1).split()
+own, friends = tags[0], tags[1:]
+private_file('film.json', 'film.json')
+private_file(f'{HERE}/film_backdrop.png', 'backdrop.png')
+
+yesterday = time.strftime('%Y-%m-%d', time.localtime(time.time() - 86400))
+prefs('brawlzone-account', f'<string name="tag">{own}</string>')
+prefs('brawlzone-friends', '<string name="tags">' + html.escape(json.dumps(friends)) + '</string>')
+prefs('brawlzone-ads', f'<boolean name="removed" value="true" />\n<string name="token">qa-test-{own}</string>')
+prefs('brawlzone-bubble-look', '<string name="ring">supporter</string>\n<string name="size">large</string>')
+prefs('brawlzone-gifts', f'<string name="cal_day">{yesterday}</string>\n<int name="cal_count" value="5" />')
+prefs('brawlzone-start', '<boolean name="hidden" value="true" />\n<boolean name="done" value="true" />')
+prefs('brawlzone-onboarding', '<boolean name="done" value="true" />')
+prefs('brawlzone-lang', '<string name="lang">en</string>')
+prefs('brawlzone-welcome', '<boolean name="bubble_used" value="true" />')
+prefs('brawlzone-pass', '<set name="owned">\n<string>prism</string>\n<string>sunrise</string>\n<string>galaxy</string>\n'
+      '<string>lava</string>\n<string>spark</string>\n<string>ember</string>\n</set>')
+sh('logcat -c; logcat -b crash -c')
+
+
+# ------------------------------------------------------------------ the app, portrait
+NAV_Y = 2252
+NAV = {'home': 88, 'season': 268, 'builds': 448, 'feed': 628, 'squad': 808, 'profile': 988}
+
+
+def nav(name, wait=3.5):
+    tap(f'nav_{name}', wait=wait, xy=(NAV[name], NAV_Y))
+
+
+def home():
+    sh(f'am start -n {ACT}'); time.sleep(14)
+    nav('home'); time.sleep(4)
+    shot('a01_home')
+    record('c01_home_scroll', 16, lambda: (time.sleep(2), swipe(1800, 900, 900), time.sleep(2.5), swipe(1800, 900, 900),
+                                           time.sleep(2.5), swipe(1800, 900, 900), time.sleep(2.5), swipe(700, 2000, 900)))
+    shot('a02_home_after')
+    for i in range(4):
+        swipe(1800, 800, 600)
+        shot(f'a03_home_down{i}')
+    swipe(600, 2100, 300); swipe(600, 2100, 300); swipe(600, 2100, 300)
+
+
+def squad():
+    nav('squad', wait=6)
+    shot('a10_squad')
+    swipe(1700, 900, 600); shot('a11_squad_down'); swipe(900, 1700, 600)
+
+    def sheet():
+        time.sleep(1.5)
+        tap(has='Mika', wait=2.5, xy=(540, 900))
+        time.sleep(2)
+        shot('a12_friend_card')
+        time.sleep(1)
+        # The reaction bar: the first emoji row of the sheet.
+        tap(has='🔥', wait=2)
+        time.sleep(2.5)
+        sh('input keyevent 4'); time.sleep(1.5)
+    record('c10_friend_card', 16, sheet)
+    shot('a13_squad_after')
+
+
+def feed():
+    nav('feed', wait=6)
+    shot('a20_feed')
+    record('c20_feed_scroll', 12, lambda: (time.sleep(1.5), swipe(1800, 900, 900), time.sleep(2.5), swipe(1800, 900, 900), time.sleep(2)))
+    shot('a21_feed_down')
+
+
+def season():
+    nav('season', wait=7)
+    shot('a30_season')
+    record('c30_season_scroll', 14, lambda: (time.sleep(1.5), swipe(1800, 800, 900), time.sleep(2.5), swipe(1800, 800, 900), time.sleep(2.5), swipe(1800, 800, 900)))
+    shot('a31_season_down')
+    for label in ('Stats', 'Brawlers'):
+        if tap(has=label, wait=3):
+            shot('a32_season_' + label.lower())
+
+
+def pass_screen():
+    sh(f'am start -n {PKG}/{APP}.PassActivity'); time.sleep(7)
+    shot('a40_pass')
+    record('c40_pass_scroll', 14, lambda: (time.sleep(1.5), swipe(1800, 800, 900), time.sleep(2.5), swipe(1800, 800, 900), time.sleep(2.5), swipe(1800, 800, 900)))
+    shot('a41_pass_down')
+    sh('input keyevent 4'); time.sleep(2)
+
+
+def settings():
+    sh(f'am start -n {ACT}'); time.sleep(3)
+    nav('home'); time.sleep(2)
+    if tap('home_settings', wait=4, xy=(1000, 180)):
+        shot('a50_settings')
+        for i in range(5):
+            swipe(1800, 700, 600)
+            shot(f'a51_settings_{i}')
+    sh('input keyevent 4'); time.sleep(1.5)
+
+
+for name, f in (('home', home), ('squad', squad), ('feed', feed), ('season', season), ('pass', pass_screen), ('settings', settings)):
+    step(name, f)
+
+
+# ------------------------------------------------------------------ the bubble, landscape, over a game
+def backdrop():
+    sh(f'am start -n {PKG}/{APP}.FilmBackdropActivity'); time.sleep(4)
+
+
+def bubble_on():
+    sh(f'am start-foreground-service -n {SVC}'); time.sleep(5)
+    backdrop()
+
+
+def bubble_off():
+    sh(f'am stopservice {SVC}'); time.sleep(2)
+
+
+def bubble():
+    stop()
+    backdrop()
+    record('c60_bubble_fire', 24, lambda: (bubble_on(), time.sleep(14)))
+    shot('b60_bubble_fire')
+    record('c61_bubble_looks', 45, lambda: (sh(f'am startservice -n {SVC} -a {APP}.TEST_STREAK'), time.sleep(40)))
+    for ring in ('sunrise', 'prism', 'galaxy'):
+        bubble_off()
+        prefs('brawlzone-bubble-look', f'<string name="ring">{ring}</string>\n<string name="size">large</string>')
+        record(f'c62_ring_{ring}', 10, lambda: (bubble_on(), time.sleep(4)))
+        shot(f'b62_ring_{ring}')
+    bubble_off()
+
+
+step('bubble', bubble)
+sh('input keyevent 3')
+
+crash = sh('logcat -b crash -d')
+open(f'{OUT}/crash.txt', 'w').write(crash)
+log = sh('logcat -d -v brief', t=120)
+open(f'{OUT}/errors.txt', 'w').write('\n'.join(l for l in log.splitlines() if re.search(
+    r'AndroidRuntime|ClassNotFound|NoSuchMethod|FATAL|BubbleService|Film', l))[-200000:])
+ours = len(re.findall(r'Process: ' + re.escape(PKG) + r'\b', crash))
+open(f'{OUT}/result.txt', 'w').write(f'crashes of ours: {ours}\n')
+say('crashes of ours:', ours)
