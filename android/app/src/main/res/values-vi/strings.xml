@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Trở thành người ủng hộ</string>
     <string name="friend_place_done">Đã mở chỗ. Thêm bạn của bạn.</string>
     <string name="friend_place_free">Hiện chưa có video, lần này miễn phí.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Thông báo báo cáo sẵn sàng</string>
+    <string name="report_note_body">Thông báo cạnh bong bóng khi báo cáo trận đấu đã sẵn sàng. Nó có thể hiện lên trên trận tiếp theo của bạn.</string>
+    <string name="gift_title">Quà hằng ngày</string>
+    <string name="gift_caption">QUÀ HẰNG NGÀY · %1$d/%2$d</string>
+    <string name="gift_intro">Xem một video ngắn và quà là của bạn.</string>
+    <string name="gift_countdown">Video bắt đầu sau %1$d…</string>
+    <string name="gift_skip">Không, cảm ơn</string>
+    <string name="gift_watch">▶ Xem</string>
+    <string name="gift_ring">Vòng %1$s trong 24 giờ</string>
+    <string name="gift_theme">Bong bóng %1$s trong 24 giờ</string>
+    <string name="gift_xp">+%1$d XP Pass: trọn một bậc</string>
+    <string name="gift_shield">Khiên chuỗi: tuần này không thể làm đứt chuỗi của bạn</string>
+    <string name="gift_boost">2× XP Pass trong 24 giờ</string>
+    <string name="gift_got">Của bạn: %1$s</string>
 </resources>

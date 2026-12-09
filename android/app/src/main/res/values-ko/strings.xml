@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">서포터 되기</string>
     <string name="friend_place_done">자리가 열렸어요. 친구를 추가하세요.</string>
     <string name="friend_place_free">지금은 영상이 없어서 이번엔 무료예요.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">‘경기 리포트 준비 완료’ 알림</string>
+    <string name="report_note_body">경기 리포트가 준비되면 버블 옆에 알림이 떠요. 다음 경기 위에 뜰 수 있어요.</string>
+    <string name="gift_title">일일 선물</string>
+    <string name="gift_caption">일일 선물 · %1$d/%2$d</string>
+    <string name="gift_intro">짧은 영상을 보면 선물을 받아요.</string>
+    <string name="gift_countdown">%1$d초 후 영상 시작…</string>
+    <string name="gift_skip">괜찮아요</string>
+    <string name="gift_watch">▶ 보기</string>
+    <string name="gift_ring">%1$s 링 24시간</string>
+    <string name="gift_theme">%1$s 버블 24시간</string>
+    <string name="gift_xp">패스 XP +%1$d: 한 티어 전부</string>
+    <string name="gift_shield">연속 기록 보호막: 이번 주는 연속 기록이 끊기지 않아요</string>
+    <string name="gift_boost">24시간 동안 패스 XP 2배</string>
+    <string name="gift_got">획득: %1$s</string>
 </resources>

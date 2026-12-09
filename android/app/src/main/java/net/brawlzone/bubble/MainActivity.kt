@@ -443,6 +443,8 @@ class HomeActivity : AppCompatActivity() {
         }
         Store.maybeAskForReview(this)
         Ads.resume()
+        // 1.48: the daily gift's video fetched ahead, and the clock before its offer may come up.
+        Gifts.resumed(this)
         refreshStanding()
         askInvite()
         val granted = paintStatus()
@@ -532,7 +534,8 @@ class HomeActivity : AppCompatActivity() {
     /** Shows a tab; counted (anonymously) when a person taps it. */
     internal fun selectTab(index: Int, track: Boolean = true) {
         val next = index.coerceIn(0, Tabs.PAGES.size - 1)
-        if (track && next != tab) Stats.event(this, "app_tab", mapOf("tab" to Tabs.NAMES[next]))
+        val changed = next != tab
+        if (track && changed) Stats.event(this, "app_tab", mapOf("tab" to Tabs.NAMES[next]))
         // Settings and the daily challenge have no bar button: back returns to the tab they were opened from.
         val aside = setOf(Tabs.SETTINGS, Tabs.DAILY)
         if (next in aside && tab !in aside) tabBeforeSettings = tab
@@ -547,6 +550,8 @@ class HomeActivity : AppCompatActivity() {
         // 1.45: leaving Settings closes the open group, so it starts at its menu again.
         if (next == Tabs.SETTINGS) paintSettingsPages() else if (SettingsPages.open >= 0) SettingsPages.open = -1
         if (next == Tabs.SEASON) refreshSeasonData()
+        // 1.48: a tab the player switched to is a pause: the daily gift may offer itself (once a day).
+        if (track && changed) Gifts.maybeOffer(this) { paintHome() }
     }
 
     /** The tab holding a view, shown and scrolled to it (Welcome's tips, the tag field). */
@@ -1751,7 +1756,7 @@ class HomeActivity : AppCompatActivity() {
             for (theme in BubbleLook.THEMES) {
                 // Not sold in this build (site): its supporter themes stay out of the row.
                 if (theme.supporter && !Ads.SOLD) continue
-                val locked = theme.supporter && !Supporter.active(this)
+                val locked = !BubbleLook.canUse(this, theme)
                 val on = theme.id == chosen.id
                 val ring = android.graphics.drawable.GradientDrawable().apply {
                     shape = android.graphics.drawable.GradientDrawable.OVAL
@@ -1887,11 +1892,15 @@ class HomeActivity : AppCompatActivity() {
             paintPreview()
         }
 
-        // The break card after three losses in a row (1.42): off here, or by
-        // "Don't show again" on the card itself; this is the way back on.
+        // The break card after three losses in a row (1.42): off by default
+        // since 1.48, and "Don't show again" on the card turns it off too.
         val tilt = findViewById<Switch>(R.id.look_tilt)
         tilt.isChecked = BubbleLook.tilt(this)
         tilt.setOnCheckedChangeListener { _, on -> BubbleLook.setTilt(this, on) }
+        // 1.48: the "Game report ready" note over the game, off by default.
+        val note = findViewById<Switch>(R.id.look_note)
+        note.isChecked = BubbleLook.reportNote(this)
+        note.setOnCheckedChangeListener { _, on -> BubbleLook.setReportNote(this, on) }
 
         idleFrame.post { paintPreview() }
         gameType(sizeRow)

@@ -30,6 +30,8 @@ import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
+import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAdLoadCallback
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
@@ -310,6 +312,70 @@ object Ads {
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
                 onClosed()
                 loadRewarded(activity)
+            }
+        }
+        ad.show(activity) { _ -> main.post(onReward) }
+        return true
+    }
+
+    /*
+     * The daily gift (1.48, Gifts): a rewarded interstitial, the format AdMob
+     * makes for a video the app offers by itself at a pause. Gifts always puts
+     * its own screen first (what the gift is, a countdown, "No thanks"), as
+     * AdMob asks for this format. Fetched ahead like the rewarded video; a
+     * loaded one is only good for an hour, so an older one is dropped.
+     */
+    private var gift: RewardedInterstitialAd? = null
+    private var giftAt = 0L
+    private var giftLoading = false
+    private const val GIFT_KEEP_MS = 55 * 60 * 1000L
+
+    /** This build has a gift unit (the release has none until the owner makes it). */
+    val GIFT: Boolean get() = BuildConfig.GIFT_UNIT.isNotEmpty()
+
+    fun giftReady(context: Context): Boolean =
+        GIFT && gift != null && !removed(context) && android.os.SystemClock.elapsedRealtime() - giftAt < GIFT_KEEP_MS
+
+    /** Fetches a gift video if none is waiting; [onReady] runs once one is (never on failure). */
+    fun loadGift(activity: Activity, onReady: (() -> Unit)? = null) {
+        if (!GIFT || removed(activity) || activity.isFinishing || activity.isDestroyed) return
+        if (giftReady(activity)) {
+            onReady?.invoke()
+            return
+        }
+        gift = null
+        if (giftLoading) return
+        if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
+        initAds(activity)
+        giftLoading = true
+        RewardedInterstitialAd.load(activity, BuildConfig.GIFT_UNIT, AdRequest.Builder().build(), object : RewardedInterstitialAdLoadCallback() {
+            override fun onAdLoaded(ad: RewardedInterstitialAd) {
+                giftLoading = false
+                gift = ad
+                giftAt = android.os.SystemClock.elapsedRealtime()
+                onReady?.invoke()
+            }
+
+            override fun onAdFailedToLoad(error: LoadAdError) {
+                giftLoading = false
+            }
+        })
+    }
+
+    /** Plays the waiting gift video; [onReward] only if it was watched to the end. False when none. */
+    fun showGift(activity: Activity, onReward: () -> Unit, onClosed: () -> Unit = {}): Boolean {
+        if (!giftReady(activity)) return false
+        val ad = gift ?: return false
+        gift = null
+        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+            override fun onAdDismissedFullScreenContent() {
+                onClosed()
+                loadGift(activity)
+            }
+
+            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                onClosed()
+                loadGift(activity)
             }
         }
         ad.show(activity) { _ -> main.post(onReward) }

@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Destekçi ol</string>
     <string name="friend_place_done">Yer açıldı. Arkadaşını ekle.</string>
     <string name="friend_place_free">Şu an video yok, bu seferlik ücretsiz.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Rapor hazır bildirimi</string>
+    <string name="report_note_body">Bir maçın raporu hazır olduğunda baloncuğun yanında bir not. Sonraki maçının üstünde çıkabilir.</string>
+    <string name="gift_title">Günlük hediye</string>
+    <string name="gift_caption">GÜNLÜK HEDİYE · %1$d/%2$d</string>
+    <string name="gift_intro">Kısa bir video izle, senin olsun.</string>
+    <string name="gift_countdown">Video %1$d saniye içinde başlıyor…</string>
+    <string name="gift_skip">Hayır, teşekkürler</string>
+    <string name="gift_watch">▶ İzle</string>
+    <string name="gift_ring">24 saat %1$s halkası</string>
+    <string name="gift_theme">24 saat %1$s baloncuk</string>
+    <string name="gift_xp">+%1$d Pass XP: koca bir kademe</string>
+    <string name="gift_shield">Seri kalkanı: bu hafta serini bozamaz</string>
+    <string name="gift_boost">24 saat 2× Pass XP</string>
+    <string name="gift_got">Senin: %1$s</string>
 </resources>

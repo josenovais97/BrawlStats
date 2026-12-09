@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Ryhdy tukijaksi</string>
     <string name="friend_place_done">Paikka auki. Lisää kaverisi.</string>
     <string name="friend_place_free">Videota ei nyt ole, joten tämä on ilmainen.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Ilmoitus ”Raportti valmis”</string>
+    <string name="report_note_body">Ilmoitus kuplan vieressä, kun ottelun raportti on valmis. Se voi ponnahtaa seuraavan ottelusi päälle.</string>
+    <string name="gift_title">Päivän lahja</string>
+    <string name="gift_caption">PÄIVÄN LAHJA · %1$d/%2$d</string>
+    <string name="gift_intro">Katso lyhyt video, niin se on sinun.</string>
+    <string name="gift_countdown">Video alkaa %1$d s kuluttua…</string>
+    <string name="gift_skip">Ei kiitos</string>
+    <string name="gift_watch">▶ Katso</string>
+    <string name="gift_ring">%1$s-rengas 24 tunniksi</string>
+    <string name="gift_theme">%1$s-kupla 24 tunniksi</string>
+    <string name="gift_xp">+%1$d Pass-XP: kokonainen taso</string>
+    <string name="gift_shield">Putkikilpi: tämä viikko ei katkaise putkeasi</string>
+    <string name="gift_boost">2× Pass-XP 24 tunniksi</string>
+    <string name="gift_got">Sinun: %1$s</string>
 </resources>

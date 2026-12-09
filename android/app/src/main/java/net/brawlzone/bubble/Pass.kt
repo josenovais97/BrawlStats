@@ -47,6 +47,12 @@ object Pass {
     private const val KEY_BOOST_UNTIL = "boost_until"
     private const val KEY_BOOSTED = "boosted"
     private const val KEY_BOOSTED_WEEK = "boosted_week"
+    private const val KEY_BONUS_WEEK = "bonus_week"
+    private const val KEY_BONUS_XP = "bonus_xp"
+    private const val KEY_SHIELD_WEEK = "shield_week"
+
+    /** XP from daily gifts (1.48, Gifts) a week can hold at most, so the quests still carry the pass. */
+    const val BONUS_CAP = 300
 
     /** How long one rewarded video doubles quest XP (1.47). */
     const val BOOST_MS = 24 * 60 * 60 * 1000L
@@ -205,6 +211,24 @@ object Pass {
         prefs(context).edit().putLong(KEY_BOOST_UNTIL, System.currentTimeMillis() + BOOST_MS).apply()
     }
 
+    /** This week's XP from daily gifts (1.48), on top of the quests'. */
+    fun bonusXp(context: Context): Int {
+        val p = prefs(context)
+        return if (p.getString(KEY_BONUS_WEEK, null) == weekId(weekStart())) p.getInt(KEY_BONUS_XP, 0) else 0
+    }
+
+    fun addBonusXp(context: Context, xp: Int) {
+        val total = (bonusXp(context) + xp).coerceAtMost(BONUS_CAP)
+        prefs(context).edit().putString(KEY_BONUS_WEEK, weekId(weekStart())).putInt(KEY_BONUS_XP, total).apply()
+    }
+
+    /** A daily gift's streak shield (1.48): this week ending short of tier 10 keeps the streak (it does not grow). */
+    fun shielded(context: Context): Boolean = prefs(context).getString(KEY_SHIELD_WEEK, null) == weekId(weekStart())
+
+    fun shieldWeek(context: Context) {
+        prefs(context).edit().putString(KEY_SHIELD_WEEK, weekId(weekStart())).apply()
+    }
+
     /**
      * The week as it stands. Null without a tag. Its one side effect (1.47):
      * a quest seen finished during a 2x boost is recorded as boosted.
@@ -235,7 +259,7 @@ object Pass {
             Quest(kind, progress, mode, (Math.round(kind.xp * factor / 25.0) * 25).toInt() * if (double) 2 else 1)
         }
         if (grew) p.edit().putString(KEY_BOOSTED_WEEK, id).putStringSet(KEY_BOOSTED, boosted).apply()
-        val xp = quests.filter { it.done }.sumOf { it.xp }
+        val xp = quests.filter { it.done }.sumOf { it.xp } + bonusXp(context)
         val tier = (xp / XP_PER_TIER).coerceAtMost(TIERS)
         return Week(start, quests, xp, tier, Rings.legendaryFor(start.toLocalDate().toEpochDay()), prefs(context).getInt(KEY_STREAK, 0))
     }
@@ -284,7 +308,12 @@ object Pass {
         if (last != null && last != id) {
             val lastTier = p.getInt(KEY_WEEK_TIER, 0)
             val wasPrevious = runCatching { LocalDate.parse(last).plusDays(7) == week.start.toLocalDate() }.getOrDefault(false)
-            val streak = if (lastTier >= TIERS && wasPrevious) p.getInt(KEY_STREAK, 0) + 1 else 0
+            val shielded = p.getString(KEY_SHIELD_WEEK, null) == last
+            val streak = when {
+                lastTier >= TIERS && wasPrevious -> p.getInt(KEY_STREAK, 0) + 1
+                shielded && wasPrevious -> p.getInt(KEY_STREAK, 0)
+                else -> 0
+            }
             edit.putInt(KEY_STREAK, streak)
             lastQuests = p.getStringSet(KEY_DONE, null)?.size ?: 0
             edit.putInt(KEY_LAST_WEEK_QUESTS, lastQuests)

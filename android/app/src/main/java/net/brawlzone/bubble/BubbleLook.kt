@@ -26,8 +26,14 @@ object BubbleLook {
     const val KEY_SIZE = "size"
     const val KEY_IDLE = "idle"
     const val KEY_TUCK = "tuck"
-    /** The break card after a losing streak (1.42: "never show it again"); on by default. */
-    const val KEY_TILT = "tilt"
+    /**
+     * The break card after a losing streak (1.42). Off by default since 1.48
+     * (owner: it bothers players mid-game), so it moved to a new key: the
+     * old "tilt" was on for everyone who never touched it.
+     */
+    const val KEY_TILT = "tilt_148"
+    /** 1.48: the "Game report ready" note by the bubble (BubbleFx); off unless turned on. */
+    const val KEY_NOTE = "report_note"
     /** Bubble Supporter's win effects (1.47, BubbleFx): on unless turned off. */
     const val KEY_FX = "win_fx"
     /** The bubble's colours (1.42), which the panel's accent follows. */
@@ -102,12 +108,28 @@ object BubbleLook {
 
     fun tuck(context: Context): Boolean = prefs(context).getBoolean(KEY_TUCK, false)
 
-    fun tilt(context: Context): Boolean = prefs(context).getBoolean(KEY_TILT, true)
+    fun tilt(context: Context): Boolean = prefs(context).getBoolean(KEY_TILT, false)
+
+    fun reportNote(context: Context): Boolean = prefs(context).getBoolean(KEY_NOTE, false)
+
+    fun setReportNote(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean(KEY_NOTE, on).apply()
+    }
+
+    /** A theme the player may wear: free ones, Supporter ones while bought, a daily gift's for its 24 hours (1.48). */
+    fun canUse(context: Context, theme: Theme): Boolean =
+        !theme.supporter || Supporter.active(context) || Gifts.wearsTheme(context, theme.id)
 
     fun theme(context: Context): Theme {
         val id = prefs(context).getString(KEY_THEME, null)
+        THEMES.firstOrNull { it.id == id && canUse(context, it) }?.let { return it }
+        // A gift's theme whose day is over: back to the one worn before it.
+        if (id != null && id == Gifts.giftTheme(context)) {
+            val before = Gifts.themeBefore(context)
+            THEMES.firstOrNull { it.id == before && canUse(context, it) }?.let { return it }
+        }
         // A supporter theme only while the purchase stands (a refund puts gold back).
-        return THEMES.firstOrNull { it.id == id && (!it.supporter || Supporter.active(context)) } ?: THEMES[0]
+        return THEMES[0]
     }
 
     /** The ring behind the bubble's face, in the chosen theme (was drawable/bubble_badge). */
@@ -147,9 +169,17 @@ object BubbleLook {
      * ring (VideoRing) while its 24 hours last, then the ring worn before it.
      */
     fun ring(context: Context): String? {
-        val id = prefs(context).getString(KEY_RING, null) ?: return null
-        if (canWear(context, id)) return id
-        if (id == Rings.PRISM.id) return VideoRing.before(context)?.takeIf { canWear(context, it) }
+        var id = prefs(context).getString(KEY_RING, null) ?: return null
+        // A ring worn for 24 hours (the Prism ring, a daily gift's) hands back
+        // to the ring worn before it; that one may have been a 24-hour ring too.
+        repeat(3) {
+            if (canWear(context, id)) return id
+            id = when (id) {
+                Rings.PRISM.id -> VideoRing.before(context)
+                Gifts.giftRing(context) -> Gifts.ringBefore(context)
+                else -> null
+            } ?: return null
+        }
         return null
     }
 
@@ -159,7 +189,8 @@ object BubbleLook {
     private fun canWear(context: Context, id: String): Boolean =
         id in Pass.owned(context) ||
             (id == Rings.SUPPORTER.id && Supporter.active(context)) ||
-            (id == Rings.PRISM.id && VideoRing.active(context))
+            (id == Rings.PRISM.id && VideoRing.active(context)) ||
+            Gifts.wearsRing(context, id)
 
     fun setRing(context: Context, id: String?) {
         prefs(context).edit().apply { if (id == null) remove(KEY_RING) else putString(KEY_RING, id) }.apply()

@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Unterstützer werden</string>
     <string name="friend_place_done">Platz frei. Füg deinen Freund hinzu.</string>
     <string name="friend_place_free">Gerade kein Video da, dieser ist gratis.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Hinweis „Spielbericht fertig“</string>
+    <string name="report_note_body">Ein Hinweis an der Bubble, wenn der Bericht eines Spiels fertig ist. Er kann über deinem nächsten Spiel auftauchen.</string>
+    <string name="gift_title">Tägliches Geschenk</string>
+    <string name="gift_caption">TÄGLICHES GESCHENK · %1$d/%2$d</string>
+    <string name="gift_intro">Sieh dir ein kurzes Video an und es gehört dir.</string>
+    <string name="gift_countdown">Video startet in %1$d…</string>
+    <string name="gift_skip">Nein danke</string>
+    <string name="gift_watch">▶ Ansehen</string>
+    <string name="gift_ring">%1$s-Ring für 24 Stunden</string>
+    <string name="gift_theme">%1$s-Bubble für 24 Stunden</string>
+    <string name="gift_xp">+%1$d Pass-XP: eine ganze Stufe</string>
+    <string name="gift_shield">Serienschutz: Diese Woche kann deine Serie nicht beenden</string>
+    <string name="gift_boost">2× Pass-XP für 24 Stunden</string>
+    <string name="gift_got">Gehört dir: %1$s</string>
 </resources>

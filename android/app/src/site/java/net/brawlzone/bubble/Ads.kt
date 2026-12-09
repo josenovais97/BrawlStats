@@ -56,4 +56,16 @@ object Ads {
 
     @Suppress("UNUSED_PARAMETER")
     fun showRewarded(activity: Activity, onReward: () -> Unit, onClosed: () -> Unit = {}): Boolean = false
+
+    /** No daily gift video either (1.48). */
+    val GIFT: Boolean get() = false
+
+    @Suppress("UNUSED_PARAMETER")
+    fun giftReady(context: Context): Boolean = false
+
+    @Suppress("UNUSED_PARAMETER")
+    fun loadGift(activity: Activity, onReady: (() -> Unit)? = null) = Unit
+
+    @Suppress("UNUSED_PARAMETER")
+    fun showGift(activity: Activity, onReward: () -> Unit, onClosed: () -> Unit = {}): Boolean = false
 }

@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Стать спонсором</string>
     <string name="friend_place_done">Место открыто. Добавь друга.</string>
     <string name="friend_place_free">Сейчас нет видео, так что этот бесплатно.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Уведомление «Отчёт готов»</string>
+    <string name="report_note_body">Уведомление у пузыря, когда отчёт о матче готов. Может всплыть поверх следующего матча.</string>
+    <string name="gift_title">Ежедневный подарок</string>
+    <string name="gift_caption">ЕЖЕДНЕВНЫЙ ПОДАРОК · %1$d/%2$d</string>
+    <string name="gift_intro">Посмотри короткое видео — и он твой.</string>
+    <string name="gift_countdown">Видео начнётся через %1$d…</string>
+    <string name="gift_skip">Нет, спасибо</string>
+    <string name="gift_watch">▶ Смотреть</string>
+    <string name="gift_ring">Кольцо «%1$s» на 24 часа</string>
+    <string name="gift_theme">Пузырь «%1$s» на 24 часа</string>
+    <string name="gift_xp">+%1$d XP пропуска: целый уровень</string>
+    <string name="gift_shield">Щит серии: эта неделя не прервёт твою серию</string>
+    <string name="gift_boost">2× XP пропуска на 24 часа</string>
+    <string name="gift_got">Твоё: %1$s</string>
 </resources>

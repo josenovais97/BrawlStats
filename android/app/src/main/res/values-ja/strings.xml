@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">サポーターになる</string>
     <string name="friend_place_done">枠が空きました。フレンドを追加してください。</string>
     <string name="friend_place_free">今は動画がないので、今回は無料です。</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">「試合レポートができました」の通知</string>
+    <string name="report_note_body">試合のレポートができるとバブルの横に通知が出ます。次の試合中に表示されることがあります。</string>
+    <string name="gift_title">デイリーギフト</string>
+    <string name="gift_caption">デイリーギフト · %1$d/%2$d</string>
+    <string name="gift_intro">短い動画を見るともらえます。</string>
+    <string name="gift_countdown">%1$d秒後に動画が始まります…</string>
+    <string name="gift_skip">いらない</string>
+    <string name="gift_watch">▶ 見る</string>
+    <string name="gift_ring">%1$sリング 24時間</string>
+    <string name="gift_theme">%1$sバブル 24時間</string>
+    <string name="gift_xp">パスXP +%1$d：1ティア分</string>
+    <string name="gift_shield">連続記録シールド：今週は連続記録が途切れません</string>
+    <string name="gift_boost">パスXP2倍 24時間</string>
+    <string name="gift_got">ゲット：%1$s</string>
 </resources>

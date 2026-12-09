@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Zostań Wspierającym</string>
     <string name="friend_place_done">Miejsce wolne. Dodaj znajomego.</string>
     <string name="friend_place_free">Teraz nie ma wideo, więc ten jest za darmo.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Powiadomienie „Raport gotowy”</string>
+    <string name="report_note_body">Powiadomienie przy bańce, gdy raport z meczu jest gotowy. Może pojawić się nad twoim następnym meczem.</string>
+    <string name="gift_title">Codzienny prezent</string>
+    <string name="gift_caption">CODZIENNY PREZENT · %1$d/%2$d</string>
+    <string name="gift_intro">Obejrzyj krótkie wideo, a będzie twój.</string>
+    <string name="gift_countdown">Wideo za %1$d…</string>
+    <string name="gift_skip">Nie, dzięki</string>
+    <string name="gift_watch">▶ Oglądaj</string>
+    <string name="gift_ring">Pierścień %1$s na 24 godziny</string>
+    <string name="gift_theme">Bańka %1$s na 24 godziny</string>
+    <string name="gift_xp">+%1$d XP z Passa: cały poziom</string>
+    <string name="gift_shield">Tarcza serii: ten tydzień nie przerwie twojej serii</string>
+    <string name="gift_boost">2× XP z Passa na 24 godziny</string>
+    <string name="gift_got">Twoje: %1$s</string>
 </resources>

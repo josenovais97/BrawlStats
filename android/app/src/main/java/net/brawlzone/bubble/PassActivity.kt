@@ -107,7 +107,7 @@ class PassActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.pass_resets).text = getString(R.string.pass_resets, Pass.resetsOn(this, week))
         val streak = findViewById<TextView>(R.id.pass_streak)
         streak.visibility = if (week.streak > 0) View.VISIBLE else View.GONE
-        streak.text = "🔥 " + getString(R.string.pass_streak, week.streak)
+        streak.text = "🔥 " + getString(R.string.pass_streak, week.streak) + if (Pass.shielded(this)) "  🛡️" else ""
         findViewById<TextView>(R.id.pass_legend).text =
             getString(R.string.pass_legend, getString(week.legendary.name))
     }
@@ -258,7 +258,7 @@ class PassActivity : AppCompatActivity() {
             }
             for (ring in chunk) {
                 val have = ring == null || ring.id in owned || (ring.supporter && Supporter.active(this)) ||
-                    (ring.video && VideoRing.active(this))
+                    (ring.video && VideoRing.active(this)) || Gifts.wearsRing(this, ring.id)
                 // 1.46: the Supporter ring shows itself turning even before it is bought; the Prism ring too.
                 val showOff = !have && ((ring?.supporter == true && Ads.SOLD) || (ring?.video == true && Ads.REWARDED))
                 val on = ring?.id == equipped
@@ -283,6 +283,9 @@ class PassActivity : AppCompatActivity() {
                     text = when {
                         on && ring?.video == true && VideoRing.hoursLeft(this@PassActivity) > 0 ->
                             getString(R.string.ring_video_left, VideoRing.hoursLeft(this@PassActivity))
+                        // 1.48: a daily gift's legendary ring, for its 24 hours.
+                        ring != null && ring.id !in owned && Gifts.wearsRing(this@PassActivity, ring.id) ->
+                            getString(R.string.ring_video_left, Gifts.ringHoursLeft(this@PassActivity))
                         on -> getString(R.string.ring_equipped)
                         have -> getString(R.string.ring_equip)
                         ring!!.video -> getString(R.string.ring_video_watch)

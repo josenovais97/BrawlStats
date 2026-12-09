@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Diventa Sostenitore</string>
     <string name="friend_place_done">Posto libero. Aggiungi il tuo amico.</string>
     <string name="friend_place_free">Nessun video al momento, questo è gratis.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Avviso «Report pronto»</string>
+    <string name="report_note_body">Un avviso vicino alla bolla quando il report di una partita è pronto. Può comparire sopra la tua partita successiva.</string>
+    <string name="gift_title">Regalo del giorno</string>
+    <string name="gift_caption">REGALO DEL GIORNO · %1$d/%2$d</string>
+    <string name="gift_intro">Guarda un breve video ed è tuo.</string>
+    <string name="gift_countdown">Il video parte tra %1$d…</string>
+    <string name="gift_skip">No, grazie</string>
+    <string name="gift_watch">▶ Guarda</string>
+    <string name="gift_ring">Anello %1$s per 24 ore</string>
+    <string name="gift_theme">Bolla %1$s per 24 ore</string>
+    <string name="gift_xp">+%1$d XP del Pass: un livello intero</string>
+    <string name="gift_shield">Scudo serie: questa settimana non può interrompere la tua serie</string>
+    <string name="gift_boost">2× XP del Pass per 24 ore</string>
+    <string name="gift_got">È tuo: %1$s</string>
 </resources>

@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">كن داعمًا</string>
     <string name="friend_place_done">المكان متاح. أضف صديقك.</string>
     <string name="friend_place_free">لا يوجد فيديو الآن، لذا هذا مجاني.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">تنبيه «تقرير المباراة جاهز»</string>
+    <string name="report_note_body">تنبيه بجانب الفقاعة عندما يجهز تقرير المباراة. قد يظهر فوق مباراتك التالية.</string>
+    <string name="gift_title">هدية يومية</string>
+    <string name="gift_caption">هدية يومية · %1$d/%2$d</string>
+    <string name="gift_intro">شاهد فيديو قصيرًا وتصبح لك.</string>
+    <string name="gift_countdown">يبدأ الفيديو خلال %1$d…</string>
+    <string name="gift_skip">لا، شكرًا</string>
+    <string name="gift_watch">▶ شاهد</string>
+    <string name="gift_ring">حلقة %1$s لمدة 24 ساعة</string>
+    <string name="gift_theme">فقاعة %1$s لمدة 24 ساعة</string>
+    <string name="gift_xp">‎+%1$d XP للتذكرة: مستوى كامل</string>
+    <string name="gift_shield">درع السلسلة: هذا الأسبوع لن يكسر سلسلتك</string>
+    <string name="gift_boost">‎2× XP للتذكرة لمدة 24 ساعة</string>
+    <string name="gift_got">أصبحت لك: %1$s</string>
 </resources>

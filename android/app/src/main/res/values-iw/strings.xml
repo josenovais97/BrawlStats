@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">הצטרפו לתומכים</string>
     <string name="friend_place_done">המקום פנוי. הוסיפו את החבר.</string>
     <string name="friend_place_free">אין סרטון כרגע, אז הפעם זה בחינם.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">התראת „דוח המשחק מוכן”</string>
+    <string name="report_note_body">התראה ליד הבועה כשדוח המשחק מוכן. היא עלולה לקפוץ מעל המשחק הבא שלכם.</string>
+    <string name="gift_title">מתנה יומית</string>
+    <string name="gift_caption">מתנה יומית · %1$d/%2$d</string>
+    <string name="gift_intro">צפו בסרטון קצר והיא שלכם.</string>
+    <string name="gift_countdown">הסרטון מתחיל בעוד %1$d…</string>
+    <string name="gift_skip">לא, תודה</string>
+    <string name="gift_watch">▶ צפייה</string>
+    <string name="gift_ring">טבעת %1$s ל-24 שעות</string>
+    <string name="gift_theme">בועת %1$s ל-24 שעות</string>
+    <string name="gift_xp">‎+%1$d XP לפאס: דרגה שלמה</string>
+    <string name="gift_shield">מגן רצף: השבוע הזה לא ישבור את הרצף שלכם</string>
+    <string name="gift_boost">‎2× XP לפאס ל-24 שעות</string>
+    <string name="gift_got">שלכם: %1$s</string>
 </resources>

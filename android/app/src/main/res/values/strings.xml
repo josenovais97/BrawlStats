@@ -748,4 +748,19 @@
     <string name="friend_place_supporter">Get Supporter</string>
     <string name="friend_place_done">Place open. Add your friend.</string>
     <string name="friend_place_free">No video right now, so this one\'s free.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Game report note</string>
+    <string name="report_note_body">A note by the bubble when a game\'s report is ready. It can pop up over your next game.</string>
+    <string name="gift_title">Daily gift</string>
+    <string name="gift_caption">DAILY GIFT · %1$d/%2$d</string>
+    <string name="gift_intro">Watch a short video and it\'s yours.</string>
+    <string name="gift_countdown">Video starts in %1$d…</string>
+    <string name="gift_skip">No thanks</string>
+    <string name="gift_watch">▶ Watch</string>
+    <string name="gift_ring">%1$s ring for 24 hours</string>
+    <string name="gift_theme">%1$s bubble for 24 hours</string>
+    <string name="gift_xp">+%1$d Pass XP: a whole tier</string>
+    <string name="gift_shield">Streak shield: this week can\'t break your streak</string>
+    <string name="gift_boost">2× Pass XP for 24 hours</string>
+    <string name="gift_got">Yours: %1$s</string>
 </resources>

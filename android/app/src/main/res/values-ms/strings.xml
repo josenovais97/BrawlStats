@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Jadi Penyokong</string>
     <string name="friend_place_done">Tempat dibuka. Tambah rakan anda.</string>
     <string name="friend_place_free">Tiada video sekarang, jadi yang ini percuma.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Nota laporan sedia</string>
+    <string name="report_note_body">Nota di sebelah gelembung apabila laporan perlawanan sedia. Ia boleh muncul di atas perlawanan seterusnya.</string>
+    <string name="gift_title">Hadiah harian</string>
+    <string name="gift_caption">HADIAH HARIAN · %1$d/%2$d</string>
+    <string name="gift_intro">Tonton video pendek dan ia milik anda.</string>
+    <string name="gift_countdown">Video bermula dalam %1$d…</string>
+    <string name="gift_skip">Tidak, terima kasih</string>
+    <string name="gift_watch">▶ Tonton</string>
+    <string name="gift_ring">Cincin %1$s selama 24 jam</string>
+    <string name="gift_theme">Gelembung %1$s selama 24 jam</string>
+    <string name="gift_xp">+%1$d XP Pass: satu peringkat penuh</string>
+    <string name="gift_shield">Perisai rentetan: minggu ini tidak boleh memutuskan rentetan anda</string>
+    <string name="gift_boost">2× XP Pass selama 24 jam</string>
+    <string name="gift_got">Milik anda: %1$s</string>
 </resources>

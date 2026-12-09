@@ -148,11 +148,14 @@ private fun MainActivity.paintPassCard() {
         findViewById<View>(R.id.pass_card_quests).visibility = View.GONE
         findViewById<View>(R.id.pass_card_boost).visibility = View.GONE
         findViewById<View>(R.id.pass_card_ring_video).visibility = View.GONE
+        findViewById<View>(R.id.gift_card).visibility = View.GONE
         return
     }
     card.visibility = View.VISIBLE
     PassBoost.paint(this, findViewById(R.id.pass_card_boost), "home") { paintHome() }
     VideoRing.paintButton(this, findViewById(R.id.pass_card_ring_video), "home") { paintHome() }
+    // 1.48: the daily gift.
+    Gifts.paintCard(this, findViewById(R.id.gift_card)) { paintHome() }
     val holder = findViewById<android.widget.FrameLayout>(R.id.pass_card_ring)
     if (holder.tag != week.legendary.id) {
         holder.removeAllViews()

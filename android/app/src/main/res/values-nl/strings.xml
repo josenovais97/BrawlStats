@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Word Supporter</string>
     <string name="friend_place_done">Plek vrij. Voeg je vriend toe.</string>
     <string name="friend_place_free">Nu geen video, dus deze is gratis.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Melding ‘Verslag klaar’</string>
+    <string name="report_note_body">Een melding bij de bubbel als het verslag van een wedstrijd klaar is. Die kan over je volgende wedstrijd verschijnen.</string>
+    <string name="gift_title">Dagelijks cadeau</string>
+    <string name="gift_caption">DAGELIJKS CADEAU · %1$d/%2$d</string>
+    <string name="gift_intro">Bekijk een korte video en het is van jou.</string>
+    <string name="gift_countdown">Video start over %1$d…</string>
+    <string name="gift_skip">Nee, bedankt</string>
+    <string name="gift_watch">▶ Bekijken</string>
+    <string name="gift_ring">%1$s-ring voor 24 uur</string>
+    <string name="gift_theme">%1$s-bubbel voor 24 uur</string>
+    <string name="gift_xp">+%1$d Pass-XP: een hele tier</string>
+    <string name="gift_shield">Reeksschild: deze week kan je reeks niet breken</string>
+    <string name="gift_boost">2× Pass-XP voor 24 uur</string>
+    <string name="gift_got">Van jou: %1$s</string>
 </resources>

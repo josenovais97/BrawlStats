@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Virar Apoiador</string>
     <string name="friend_place_done">Vaga aberta. Adicione seu amigo.</string>
     <string name="friend_place_free">Sem vídeo agora, então esse é grátis.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Aviso de relatório pronto</string>
+    <string name="report_note_body">Um aviso ao lado da bolha quando o relatório de uma partida fica pronto. Pode aparecer por cima da sua próxima partida.</string>
+    <string name="gift_title">Presente diário</string>
+    <string name="gift_caption">PRESENTE DIÁRIO · %1$d/%2$d</string>
+    <string name="gift_intro">Assista a um vídeo curto e é seu.</string>
+    <string name="gift_countdown">O vídeo começa em %1$d…</string>
+    <string name="gift_skip">Não, obrigado</string>
+    <string name="gift_watch">▶ Assistir</string>
+    <string name="gift_ring">Anel %1$s por 24 horas</string>
+    <string name="gift_theme">Bolha %1$s por 24 horas</string>
+    <string name="gift_xp">+%1$d XP do Pass: um nível inteiro</string>
+    <string name="gift_shield">Escudo de sequência: esta semana não quebra sua sequência</string>
+    <string name="gift_boost">2× XP do Pass por 24 horas</string>
+    <string name="gift_got">É seu: %1$s</string>
 </resources>

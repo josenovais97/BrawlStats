@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">เป็นผู้สนับสนุน</string>
     <string name="friend_place_done">เปิดที่แล้ว เพิ่มเพื่อนได้เลย</string>
     <string name="friend_place_free">ตอนนี้ยังไม่มีวิดีโอ ครั้งนี้ฟรี</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">แจ้งเตือนรายงานพร้อม</string>
+    <string name="report_note_body">ข้อความข้างบับเบิลเมื่อรายงานแมตช์พร้อมแล้ว อาจเด้งขึ้นทับแมตช์ถัดไปของคุณ</string>
+    <string name="gift_title">ของขวัญประจำวัน</string>
+    <string name="gift_caption">ของขวัญประจำวัน · %1$d/%2$d</string>
+    <string name="gift_intro">ดูวิดีโอสั้นๆ แล้วรับไปเลย</string>
+    <string name="gift_countdown">วิดีโอจะเริ่มใน %1$d…</string>
+    <string name="gift_skip">ไม่ล่ะ ขอบคุณ</string>
+    <string name="gift_watch">▶ ดู</string>
+    <string name="gift_ring">วงแหวน%1$s 24 ชั่วโมง</string>
+    <string name="gift_theme">บับเบิล%1$s 24 ชั่วโมง</string>
+    <string name="gift_xp">+%1$d XP พาส: เต็มหนึ่งระดับ</string>
+    <string name="gift_shield">โล่ต่อเนื่อง: สัปดาห์นี้การต่อเนื่องของคุณจะไม่ขาด</string>
+    <string name="gift_boost">XP พาส 2 เท่า 24 ชั่วโมง</string>
+    <string name="gift_got">ได้รับแล้ว: %1$s</string>
 </resources>

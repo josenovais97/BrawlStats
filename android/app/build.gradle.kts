@@ -36,8 +36,8 @@ android {
      * to edge (see MainActivity.fitSystemBars).
      */
     targetSdk = 36
-    versionCode = 60
-    versionName = "1.47"
+    versionCode = 61
+    versionName = "1.48"
 
     // The launcher name. The test build (qa, below) overrides it so it can sit
     // next to the real app on the same phone without looking identical.
@@ -63,6 +63,8 @@ android {
     buildConfigField("String", "BANNER_UNIT", "\"ca-app-pub-3940256099942544/9214589741\"")
     // The rewarded video (1.47): Google's sample unit outside a release.
     buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-3940256099942544/5224354917\"")
+    // The daily gift's rewarded interstitial (1.48, Gifts): Google's sample unit outside a release.
+    buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-3940256099942544/5354046379\"")
   }
 
   /*
@@ -139,6 +141,10 @@ android {
       // 2026-12-03). One unit for every reward (2x XP, the Prism ring, a
       // friend place); the app's own app_rewarded counts say which.
       buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-9381565116085110/6470944422\"")
+      // The daily gift (1.48): a rewarded interstitial unit of its own, the
+      // owner makes it in AdMob. Empty = the automatic offer stays off and the
+      // Home gift card plays the rewarded unit above instead.
+      buildConfigField("String", "GIFT_UNIT", "\"\"")
     }
     /*
      * "Bubble Test" (1.40): a release build under its own package and name,
@@ -158,6 +164,7 @@ android {
       manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
       buildConfigField("String", "BANNER_UNIT", "\"ca-app-pub-3940256099942544/9214589741\"")
       buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-3940256099942544/5224354917\"")
+      buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-3940256099942544/5354046379\"")
     }
   }
   /*

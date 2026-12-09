@@ -315,12 +315,13 @@ class BubbleService : Service() {
      * 1.47: the report's moment. The game ended a minute or more ago (the
      * battle log is that slow), so the bubble says the report is ready rather
      * than pretending the game just ended; a supporter's win effects go off
-     * with it.
+     * with it. 1.48: the note only for those who turn it on (owner: it pops
+     * up over the next game); the bubble's own badge and pulse still say it.
      */
     private fun celebrate(found: Review.Found) {
         val params = bubbleParams ?: return
         val spot = BubbleFx.Spot(params.x, params.y, params.width, screenW, screenH)
-        runCatching { fx.showNote(spot, found.win, str(R.string.report_ready)) }
+        if (BubbleLook.reportNote(this)) runCatching { fx.showNote(spot, found.win, str(R.string.report_ready)) }
         if (!BubbleLook.winFx(this)) return
         val kinds = buildSet {
             if (found.win) add(BubbleFx.Kind.WIN)

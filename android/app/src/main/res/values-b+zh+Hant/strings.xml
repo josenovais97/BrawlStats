@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">成為支持者</string>
     <string name="friend_place_done">位置已開放，加入你的好友吧。</string>
     <string name="friend_place_free">暫時沒有影片，這次免費。</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">「對戰報告已就緒」提示</string>
+    <string name="report_note_body">對戰報告就緒時，懸浮球旁會出現提示。它可能會在你下一場對戰中跳出。</string>
+    <string name="gift_title">每日禮物</string>
+    <string name="gift_caption">每日禮物 · %1$d/%2$d</string>
+    <string name="gift_intro">看一段短片，禮物就是你的。</string>
+    <string name="gift_countdown">影片將在 %1$d 秒後開始…</string>
+    <string name="gift_skip">不用了</string>
+    <string name="gift_watch">▶ 觀看</string>
+    <string name="gift_ring">%1$s光環 24 小時</string>
+    <string name="gift_theme">%1$s懸浮球 24 小時</string>
+    <string name="gift_xp">Pass XP +%1$d：整整一級</string>
+    <string name="gift_shield">連續護盾：本週不會中斷你的連續週數</string>
+    <string name="gift_boost">24 小時雙倍 Pass XP</string>
+    <string name="gift_got">已獲得：%1$s</string>
 </resources>

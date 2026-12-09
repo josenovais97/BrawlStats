@@ -741,4 +741,19 @@
     <string name="friend_place_supporter">Hazte colaborador</string>
     <string name="friend_place_done">Plaza libre. Añade a tu amigo.</string>
     <string name="friend_place_free">Ahora no hay vídeo, así que este es gratis.</string>
+    <!-- 1.48: in-game pop-ups off by default (report note), daily gift (Gifts). -->
+    <string name="report_note_title">Aviso de informe listo</string>
+    <string name="report_note_body">Un aviso junto a la burbuja cuando el informe de una partida está listo. Puede aparecer encima de tu siguiente partida.</string>
+    <string name="gift_title">Regalo diario</string>
+    <string name="gift_caption">REGALO DIARIO · %1$d/%2$d</string>
+    <string name="gift_intro">Mira un vídeo corto y es tuyo.</string>
+    <string name="gift_countdown">El vídeo empieza en %1$d…</string>
+    <string name="gift_skip">No, gracias</string>
+    <string name="gift_watch">▶ Ver</string>
+    <string name="gift_ring">Anillo %1$s durante 24 horas</string>
+    <string name="gift_theme">Burbuja %1$s durante 24 horas</string>
+    <string name="gift_xp">+%1$d XP del Pass: un nivel entero</string>
+    <string name="gift_shield">Escudo de racha: esta semana no puede romper tu racha</string>
+    <string name="gift_boost">2× XP del Pass durante 24 horas</string>
+    <string name="gift_got">Es tuyo: %1$s</string>
 </resources>
