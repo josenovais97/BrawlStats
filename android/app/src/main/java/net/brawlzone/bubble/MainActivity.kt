@@ -85,6 +85,7 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Film.init(this)
         // 1.42: an invite link, or an install that came from one, waits for
         // the app screen (after the setup, on a first run) to ask about it.
         Invite.fromIntent(intent)?.let { Invite.receive(this, it) }

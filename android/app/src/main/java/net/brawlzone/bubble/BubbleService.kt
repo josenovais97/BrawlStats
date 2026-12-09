@@ -221,6 +221,7 @@ class BubbleService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        Film.init(this)
         windows = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         enterForeground()
 

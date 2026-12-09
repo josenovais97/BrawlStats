@@ -19,12 +19,15 @@ object Http {
 
     const val SITE = "https://brawlzone.net"
 
-    fun open(url: String, readTimeoutMs: Int = 10_000): InputStream =
-        (URL(url).openConnection() as HttpURLConnection).apply {
+    fun open(url: String, readTimeoutMs: Int = 10_000): InputStream {
+        // Test build, film mode only (Film.kt): made-up players, no network.
+        Film.answer(url)?.let { return it.inputStream() }
+        return (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = readTimeoutMs
             setRequestProperty("User-Agent", "BrawlZoneBubble")
         }.inputStream
+    }
 
     fun text(url: String): String = open(url).use { it.readBytes().decodeToString() }
 
@@ -37,6 +40,7 @@ object Http {
      * needs the difference: only a real 404 means the tag does not exist.
      */
     fun get(url: String): Reply = runCatching {
+        Film.answer(url)?.let { return@runCatching Reply(200, it.decodeToString()) }
         val c = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = 10_000
@@ -49,6 +53,8 @@ object Http {
 
     /** POST a JSON body (1.42, friend invites); the same status rules as get(). */
     fun postJson(url: String, json: String): Reply = runCatching {
+        // Film mode: nothing made up reaches the site.
+        if (Film.on) return@runCatching Reply(200, Film.answer(url)?.decodeToString() ?: "{}")
         val c = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = 10_000
