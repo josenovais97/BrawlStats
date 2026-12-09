@@ -79,9 +79,9 @@ internal fun MainActivity.paintSquadTable() {
     }
     box.visibility = View.VISIBLE
     val season = SquadTable.period == SquadTable.SEASON
-    if (season && SquadSeason.stale(this)) {
+    val tags = rows.map { it.data.tag }
+    if (season && SquadSeason.stale(this, tags)) {
         val app = applicationContext
-        val tags = rows.map { it.data.tag }
         Thread {
             if (runCatching { SquadSeason.fetch(app, tags) }.getOrDefault(false)) runOnUiThread {
                 if (!isFinishing && !isDestroyed) paintSquadTable()

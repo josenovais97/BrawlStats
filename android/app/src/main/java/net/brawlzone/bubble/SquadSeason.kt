@@ -22,7 +22,14 @@ object SquadSeason {
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun stale(context: Context): Boolean = System.currentTimeMillis() - prefs(context).getLong(KEY_AT, 0L) > STALE_MS
+    private const val KEY_TAGS = "tags"
+
+    /** Twenty minutes old, or asked for another squad (a friend added or removed). */
+    fun stale(context: Context, tags: List<String>): Boolean {
+        val p = prefs(context)
+        return p.getString(KEY_TAGS, "") != tags.sorted().joinToString(",") ||
+            System.currentTimeMillis() - p.getLong(KEY_AT, 0L) > STALE_MS
+    }
 
     fun last(context: Context): Map<String, Row> {
         val players = runCatching { JSONObject(prefs(context).getString(KEY, null) ?: return emptyMap()).optJSONObject("players") }.getOrNull() ?: return emptyMap()
@@ -37,7 +44,7 @@ object SquadSeason {
         if (tags.isEmpty()) return false
         val p = prefs(context)
         // Stamped first, so a failing site is asked again in twenty minutes, not on every paint.
-        p.edit().putLong(KEY_AT, System.currentTimeMillis()).apply()
+        p.edit().putLong(KEY_AT, System.currentTimeMillis()).putString(KEY_TAGS, tags.sorted().joinToString(",")).apply()
         val reply = Http.get("${Http.SITE}/api/bubble/squad?tags=${tags.joinToString(",")}")
         val body = reply.body ?: return false
         if (reply.code != 200 || runCatching { JSONObject(body) }.isFailure) return false
