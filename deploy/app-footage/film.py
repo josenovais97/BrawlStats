@@ -139,6 +139,7 @@ sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
 sh('settings put system accelerometer_rotation 0; settings put system user_rotation 0')
 sh('settings put global stay_on_while_plugged_in 3; input keyevent 82; svc power stayon true')
 sh('cmd uimode night yes')
+sh('settings put secure immersive_mode_confirmations confirmed')
 demo_bar()
 
 sh(f'am start -n {ACT}'); time.sleep(6)  # creates the app's folders
@@ -150,6 +151,7 @@ tags = re.search(r'TAGS (.+)', made.stdout).group(1).split()
 own, friends = tags[0], tags[1:]
 private_file('film.json', 'film.json')
 private_file(f'{HERE}/film_backdrop.png', 'backdrop.png')
+private_file(f'{HERE}/film_icon.png', 'player_icon.png')
 
 yesterday = time.strftime('%Y-%m-%d', time.localtime(time.time() - 86400))
 prefs('brawlzone-account', f'<string name="tag">{own}</string>')
@@ -188,26 +190,57 @@ def home():
     swipe(600, 2100, 300); swipe(600, 2100, 300); swipe(600, 2100, 300)
 
 
+def front():
+    sh(f'am start -n {ACT}'); time.sleep(3)
+
+
+def last(has):
+    """The lowest node on screen whose text holds `has`."""
+    best = None
+    for n in nodes():
+        if has.lower() in ((n.get('text') or '') + ' ' + (n.get('content-desc') or '')).lower():
+            b = list(map(int, re.findall(r'-?\d+', n.get('bounds'))))
+            if best is None or b[1] > best[1]:
+                best = b
+    return best
+
+
+def sheet_open():
+    return any((n.get('resource-id') or '').endswith('/design_bottom_sheet') or 'View profile' in (n.get('text') or '') for n in nodes())
+
+
 def squad():
+    front()
     nav('squad', wait=6)
     shot('a10_squad')
     swipe(1700, 900, 600); shot('a11_squad_down'); swipe(900, 1700, 600)
 
+    # The friends list is under the week table and the duel: Mika's row there opens the card.
+    swipe(1900, 700, 700); swipe(1900, 900, 700)
+    shot('a11b_friends')
+
     def sheet():
         time.sleep(1.5)
-        tap(has='Mika', wait=2.5, xy=(540, 900))
+        b = last('Mika')
+        if b:
+            tap_xy((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, wait=2.5)
         time.sleep(2)
         shot('a12_friend_card')
-        time.sleep(1)
-        # The reaction bar: the first emoji row of the sheet.
-        tap(has='🔥', wait=2)
-        time.sleep(2.5)
-        sh('input keyevent 4'); time.sleep(1.5)
+        if sheet_open():
+            b = last('🔥')
+            if b:
+                tap_xy((b[0] + b[2]) // 2, (b[1] + b[3]) // 2, wait=2)
+            time.sleep(2.5)
+            shot('a12b_friend_card_cheered')
+            sh('input keyevent 4'); time.sleep(1.5)
+        else:
+            say('friend card did not open')
     record('c10_friend_card', 16, sheet)
     shot('a13_squad_after')
 
 
 def feed():
+    front()
     nav('feed', wait=6)
     shot('a20_feed')
     record('c20_feed_scroll', 12, lambda: (time.sleep(1.5), swipe(1800, 900, 900), time.sleep(2.5), swipe(1800, 900, 900), time.sleep(2)))
@@ -215,6 +248,7 @@ def feed():
 
 
 def season():
+    front()
     nav('season', wait=7)
     shot('a30_season')
     record('c30_season_scroll', 14, lambda: (time.sleep(1.5), swipe(1800, 800, 900), time.sleep(2.5), swipe(1800, 800, 900), time.sleep(2.5), swipe(1800, 800, 900)))
@@ -243,7 +277,20 @@ def settings():
     sh('input keyevent 4'); time.sleep(1.5)
 
 
-for name, f in (('home', home), ('squad', squad), ('feed', feed), ('season', season), ('pass', pass_screen), ('settings', settings)):
+def gift():
+    stop()
+    prefs('brawlzone-ads', '<boolean name="removed" value="false" />')
+    sh(f'am start -n {ACT}'); time.sleep(30)  # the gift video loads first (test ad unit)
+    nav('home'); time.sleep(3)
+    shot('a60_gift_home')
+    for i in range(3):
+        swipe(1800, 1000, 600)
+        shot(f'a61_gift_down{i}')
+    stop()
+    prefs('brawlzone-ads', f'<boolean name="removed" value="true" />\n<string name="token">qa-test-{own}</string>')
+
+
+for name, f in (('home', home), ('squad', squad), ('feed', feed), ('season', season), ('pass', pass_screen), ('settings', settings), ('gift', gift)):
     step(name, f)
 
 
@@ -269,7 +316,7 @@ def bubble():
     record('c61_bubble_looks', 45, lambda: (sh(f'am startservice -n {SVC} -a {APP}.TEST_STREAK'), time.sleep(40)))
     for ring in ('sunrise', 'prism', 'galaxy'):
         bubble_off()
-        prefs('brawlzone-bubble-look', f'<string name="ring">{ring}</string>\n<string name="size">large</string>')
+        prefs('brawlzone-bubble-look', f'<string name="ring">{ring}</string>\n<string name="size">large</string>\n<boolean name="streak_fx" value="false" />')
         record(f'c62_ring_{ring}', 10, lambda: (bubble_on(), time.sleep(4)))
         shot(f'b62_ring_{ring}')
     bubble_off()

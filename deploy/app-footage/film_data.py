@@ -164,7 +164,7 @@ supporters = {'count': 5, 'supporters': [
     {'tag': 'RQ2G8PLY0', 'name': 'Taz', 'icon': f'{SITE}/fankit/player/28000046.webp', 'since': iso(-5.5 * 86400)},
     {'tag': 'L8QY2GP0V', 'name': 'Ivy', 'icon': f'{SITE}/fankit/player/28000112.webp', 'since': iso(-6 * 86400)}]}
 
-challenge = {'challenges': [{'id': 'film-1', 'from': KIRO, 'to': OWN, 'fromName': 'Kiro', 'toName': 'Nova', 'target': 6,
+challenge = {'challenges': [{'id': 'film-1', 'from': KIRO, 'to': OWN, 'fromName': 'Kiro', 'toName': 'Nova', 'target': 5,
                              'startsAt': iso(-3 * 3600), 'endsAt': iso(21 * 3600), 'declined': False}]}
 
 
