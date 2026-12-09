@@ -37,9 +37,14 @@ export default async function AppProfilePage(props: PageProps) {
     <>
       {/* The site chrome, hidden for this route only (as on /bubble/panel):
           header, footer, and the strips between them (giveaway, language). */}
+      {/* The profile's tab strip sticks under the site header (top-16); with
+          no header here it stuck 64px down, the page scrolling above it in
+          the middle of the app's screen (owner, 2026-12-09). Flush with the
+          top instead, and its bleed matched to this page's 12px padding. */}
       <style>{`
         body > div > header, body > div > footer, body > div:has(> main) > div { display: none !important; }
         body > div > main { padding: 12px 12px 28px !important; }
+        .profile-tabs { top: 0 !important; margin-left: -12px !important; margin-right: -12px !important; padding-left: 12px !important; padding-right: 12px !important; }
       `}</style>
       {await PlayerPage(props)}
     </>
