@@ -23,14 +23,14 @@ import { INTL_LOCALES } from '@/lib/i18n';
 const DISMISS_KEY = `bz-giveaway-strip-${GIVEAWAY.id}`;
 const WEEK = 7 * 86_400_000;
 
-// Also not where the page has its own giveaway banner (2026-10-30): on the
-// home page and /rewards the strip stacked on top of a better one, which got
-// 51 and 126 clicks in three days against the strip's 37 and 36 closes.
+// Also not on /rewards, where the page has its own giveaway banner
+// (2026-10-30: it stacked on top of a better one, 126 clicks in three days
+// against the strip's 36 closes). Back on the home page since 2026-12-09:
+// its giveaway is a lobby tile now, off screen to the right on a phone.
 const L = INTL_LOCALES.join('|');
 const HIDDEN = [
   new RegExp(`^/(?:(?:${L})/)?bubble/(?:panel|test)`),
   new RegExp(`^/(?:(?:${L})/)?giveaway`),
-  new RegExp(`^/(?:${L})?/?$`),
   new RegExp(`^/(?:(?:${L})/)?rewards/?$`),
 ];
 

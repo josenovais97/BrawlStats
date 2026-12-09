@@ -10,8 +10,10 @@ import { BrandMark } from '@/components/brand-mark';
 import { LanguageMenu } from '@/components/i18n/language-menu';
 import { useLocale } from '@/components/i18n/use-locale';
 import { localePath, stripLocale, type Locale } from '@/lib/i18n';
+import { GIVEAWAY_PUBLIC, hasClosed } from '@/lib/giveaway';
 import { SITE_NAME } from '@/lib/site';
 import { CoinIcon,
+  GiveawayIcon,
   RewardsIcon,
   Battle3v3Icon,
   BubbleAppIcon,
@@ -127,6 +129,12 @@ const MORE: NavItem[] = [
 /** The mobile panel has room for the lot, so it never hides anything. */
 const ALL_NAV: NavItem[] = [...NAV, ...MORE];
 
+/**
+ * The giveaway, first in "More" and first in the phone menu while one runs
+ * (2026-12-09, owner: the only way in was the rewards page). Gone with it.
+ */
+const GIVEAWAY_ITEM: NavItem = { href: '/giveaway', label: 'Giveaway', icon: GiveawayIcon };
+
 /** The menu in each language, by English label. */
 const LABELS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
   es: {
@@ -150,6 +158,7 @@ const LABELS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
     'Tier List Maker': 'Crear tier list',
     'Account Value': 'Valor de la cuenta',
     'Free Rewards': 'Recompensas gratis',
+    Giveaway: 'Sorteo',
     'Starr Drops': 'Starr Drops',
     Cosmetics: 'Cosméticos',
     News: 'Noticias',
@@ -184,6 +193,7 @@ const LABELS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
     'Tier List Maker': 'Criar tier list',
     'Account Value': 'Valor da conta',
     'Free Rewards': 'Recompensas grátis',
+    Giveaway: 'Sorteio',
     'Starr Drops': 'Starr Drops',
     Cosmetics: 'Cosméticos',
     News: 'Notícias',
@@ -218,6 +228,7 @@ const LABELS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
     'Tier List Maker': 'Tier listesi yap',
     'Account Value': 'Hesap değeri',
     'Free Rewards': 'Ücretsiz ödüller',
+    Giveaway: 'Çekiliş',
     'Starr Drops': 'Starr Hediyeleri',
     Cosmetics: 'Kozmetikler',
     News: 'Haberler',
@@ -252,6 +263,7 @@ const LABELS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
     'Tier List Maker': 'Tierlist erstellen',
     'Account Value': 'Account-Wert',
     'Free Rewards': 'Gratis-Belohnungen',
+    Giveaway: 'Gewinnspiel',
     'Starr Drops': 'Starr-Drops',
     Cosmetics: 'Kosmetik',
     News: 'News',
@@ -286,6 +298,7 @@ const LABELS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
     'Tier List Maker': 'Создать тир-лист',
     'Account Value': 'Стоимость аккаунта',
     'Free Rewards': 'Бесплатные награды',
+    Giveaway: 'Розыгрыш',
     'Starr Drops': 'Призы Старр',
     Cosmetics: 'Косметика',
     News: 'Новости',
@@ -320,6 +333,7 @@ const LABELS: Record<Exclude<Locale, 'en'>, Record<string, string>> = {
     'Tier List Maker': 'Créateur de tier list',
     'Account Value': 'Valeur du compte',
     'Free Rewards': 'Récompenses gratuites',
+    Giveaway: 'Concours',
     'Starr Drops': 'Prix Starr',
     Cosmetics: 'Cosmétiques',
     News: 'Actus',
@@ -374,7 +388,10 @@ export function SiteHeader() {
     setMoreOpen(false);
   }
 
-  const moreActive = MORE.some((item) => isActive(pathname, item.href, item.match));
+  const giveaway = GIVEAWAY_PUBLIC && !hasClosed();
+  const more = giveaway ? [GIVEAWAY_ITEM, ...MORE] : MORE;
+  const all = giveaway ? [GIVEAWAY_ITEM, ...ALL_NAV] : ALL_NAV;
+  const moreActive = more.some((item) => isActive(pathname, item.href, item.match));
 
   return (
     <header className="sticky top-0 z-40">
@@ -451,7 +468,7 @@ export function SiteHeader() {
                   className="fixed inset-0 z-0 cursor-default"
                 />
                 <ul className="card absolute right-0 z-10 mt-2 grid w-56 gap-2 p-2">
-                  {MORE.map(({ href: path, match, label, icon: Icon }) => {
+                  {more.map(({ href: path, match, label, icon: Icon }) => {
                     const active = isActive(pathname, path, match);
                     return (
                       <li key={path}>
@@ -525,7 +542,7 @@ export function SiteHeader() {
             <ShareButton title={SITE_NAME} text={t('shareText')} />
           </div>
           <ul className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-2 px-4 py-4 min-[380px]:grid-cols-2 sm:px-6">
-            {ALL_NAV.map(({ href: path, match, label, icon: Icon }) => {
+            {all.map(({ href: path, match, label, icon: Icon }) => {
               const active = isActive(pathname, path, match);
               return (
                 <li key={path}>

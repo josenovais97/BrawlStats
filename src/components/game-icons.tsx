@@ -1,4 +1,4 @@
-import { Gift } from 'lucide-react';
+import { Gift, Ticket } from 'lucide-react';
 import Image from 'next/image';
 
 import { prestigeTier } from '@/lib/prestige';
@@ -378,4 +378,9 @@ export function PrestigeIcon({
  */
 export function RewardsIcon({ className }: IconProps) {
   return <Gift aria-hidden className={`${className} text-brand`} strokeWidth={2.4} />;
+}
+
+/** The giveaway (2026-12-09): a ticket in the giveaway's purple, apart from the rewards gift. */
+export function GiveawayIcon({ className }: IconProps) {
+  return <Ticket aria-hidden className={`${className} text-[#b48cff]`} strokeWidth={2.4} />;
 }

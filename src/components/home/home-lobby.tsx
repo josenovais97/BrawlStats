@@ -41,8 +41,26 @@ export async function HomeLobby() {
     <section aria-labelledby="today" className="min-w-0">
       <h2 id="today" className="display text-game-stroke text-3xl sm:text-4xl">{t('Today in Brawl Stars')}</h2>
       <ul className="-mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+        {/* First while a giveaway runs (2026-12-09): on a phone only the first tile is on screen. */}
+        {giveaway ? (
+          <LobbyTile
+            index={0}
+            href={lp('/giveaway')}
+            tone="linear-gradient(180deg, #a06bff 0%, #5a2fd1 100%)"
+            label={t('Giveaway')}
+            badge={<Countdown to={nextDraw() ?? GIVEAWAY.closesAt} />}
+            title={t('Win the Whale Watch Nita skin')}
+            cta={t('Enter for free')}
+            ctaClass="bg-brand text-brand-ink"
+            umami="giveaway_banner"
+            art={
+              /* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */
+              <img src={PRIZE_ART} alt={GIVEAWAY.prize} width={198} height={300} className="reward-float block h-36 w-auto sm:h-40" />
+            }
+          />
+        ) : null}
         <LobbyTile
-          index={0}
+          index={giveaway ? 1 : 0}
           href={lp('/daily-challenge')}
           tone="linear-gradient(180deg, #3cc8ff 0%, #1668de 100%)"
           label={t('Daily challenge')}
@@ -56,7 +74,7 @@ export async function HomeLobby() {
           }
         />
         <LobbyTile
-          index={1}
+          index={giveaway ? 2 : 1}
           href={lp('/rewards')}
           tone="linear-gradient(180deg, #ffbf3a 0%, #f2860f 100%)"
           label={t('Free rewards')}
@@ -78,23 +96,6 @@ export async function HomeLobby() {
             )
           }
         />
-        {giveaway ? (
-          <LobbyTile
-            index={2}
-            href={lp('/giveaway')}
-            tone="linear-gradient(180deg, #a06bff 0%, #5a2fd1 100%)"
-            label={t('Giveaway')}
-            badge={<Countdown to={nextDraw() ?? GIVEAWAY.closesAt} />}
-            title={t('Win the Whale Watch Nita skin')}
-            cta={t('Enter for free')}
-            ctaClass="bg-brand text-brand-ink"
-            umami="giveaway_banner"
-            art={
-              /* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */
-              <img src={PRIZE_ART} alt={GIVEAWAY.prize} width={198} height={300} className="reward-float block h-36 w-auto sm:h-40" />
-            }
-          />
-        ) : null}
       </ul>
     </section>
   );
