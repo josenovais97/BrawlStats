@@ -756,4 +756,7 @@
     <string name="gift_shield">Reeksschild: deze week kan je reeks niet breken</string>
     <string name="gift_boost">2× Pass-XP voor 24 uur</string>
     <string name="gift_got">Van jou: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Reekseffecten</string>
+    <string name="streak_fx_body">Je bubbel vliegt in brand na 3 Ranked-overwinningen op rij en bevriest na 2 nederlagen.</string>
 </resources>

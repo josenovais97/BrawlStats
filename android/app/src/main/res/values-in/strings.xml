@@ -756,4 +756,7 @@
     <string name="gift_shield">Perisai beruntun: minggu ini tidak bisa memutus beruntunmu</string>
     <string name="gift_boost">2× XP Pass selama 24 jam</string>
     <string name="gift_got">Milikmu: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Efek beruntun</string>
+    <string name="streak_fx_body">Gelembungmu terbakar setelah 3 kemenangan Ranked beruntun dan membeku setelah 2 kekalahan.</string>
 </resources>

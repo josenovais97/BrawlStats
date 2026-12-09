@@ -132,6 +132,21 @@ object Review {
         return if (streak == 0) null else streak to games.first().at
     }
 
+    /** The run the newest Ranked games make (1.48, the bubble's streak look): all wins or all losses. */
+    data class Streak(val win: Boolean, val count: Int, val at: Long)
+
+    /** A streak cools off this long after its last game. */
+    private const val STREAK_FRESH_MS = 90 * 60 * 1000L
+
+    /** Null with no game in the last [STREAK_FRESH_MS]. Reads only what the polls stored. */
+    fun streak(context: Context): Streak? {
+        val tag = Account.tag(context).ifEmpty { return null }
+        val games = Tally.battles(context, tag).sortedByDescending { it.at }
+        val first = games.firstOrNull() ?: return null
+        if (System.currentTimeMillis() - first.at > STREAK_FRESH_MS) return null
+        return Streak(first.win, games.takeWhile { it.win == first.win }.size, first.at)
+    }
+
     /** Today's Ranked record on this phone and the elo moved since the day began (1.41). */
     data class Session(val wins: Int, val losses: Int, val elo: Int?)
 

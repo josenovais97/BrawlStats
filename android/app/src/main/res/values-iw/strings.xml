@@ -756,4 +756,7 @@
     <string name="gift_shield">מגן רצף: השבוע הזה לא ישבור את הרצף שלכם</string>
     <string name="gift_boost">‎2× XP לפאס ל-24 שעות</string>
     <string name="gift_got">שלכם: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">אפקטים של רצף</string>
+    <string name="streak_fx_body">הבועה שלכם עולה באש אחרי 3 ניצחונות דירוג ברצף וקופאת אחרי 2 הפסדים.</string>
 </resources>

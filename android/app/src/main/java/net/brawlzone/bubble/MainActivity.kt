@@ -421,6 +421,8 @@ class HomeActivity : AppCompatActivity() {
                 // With the bubble up: the newest Ranked game as a post-game review (pulse, badge, panel).
                 if (BubbleService.running) {
                     runCatching { startService(Intent(this, BubbleService::class.java).setAction(BubbleService.ACTION_TEST_REVIEW)) }
+                    // 1.48: every streak look in turn (fire, blue fire, smoke, frost, frozen, shatter).
+                    runCatching { startService(Intent(this, BubbleService::class.java).setAction(BubbleService.ACTION_TEST_STREAK)) }
                 }
                 android.widget.Toast.makeText(
                     this,
@@ -1891,6 +1893,11 @@ class HomeActivity : AppCompatActivity() {
             BubbleLook.setTuck(this, on)
             paintPreview()
         }
+
+        // 1.48: on fire after 3 wins in a row, frozen after 2 losses (StreakAura); on by default.
+        val streakFx = findViewById<Switch>(R.id.look_streak)
+        streakFx.isChecked = BubbleLook.streakFx(this)
+        streakFx.setOnCheckedChangeListener { _, on -> BubbleLook.setStreakFx(this, on) }
 
         // The break card after three losses in a row (1.42): off by default
         // since 1.48, and "Don't show again" on the card turns it off too.

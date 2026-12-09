@@ -756,4 +756,7 @@
     <string name="gift_shield">Seri kalkanı: bu hafta serini bozamaz</string>
     <string name="gift_boost">24 saat 2× Pass XP</string>
     <string name="gift_got">Senin: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Seri efektleri</string>
+    <string name="streak_fx_body">Baloncuğun Aşamalı\'da üst üste 3 galibiyetten sonra alev alır, 2 yenilgiden sonra donar.</string>
 </resources>

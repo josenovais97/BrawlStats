@@ -756,4 +756,7 @@
     <string name="gift_shield">연속 기록 보호막: 이번 주는 연속 기록이 끊기지 않아요</string>
     <string name="gift_boost">24시간 동안 패스 XP 2배</string>
     <string name="gift_got">획득: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">연속 기록 효과</string>
+    <string name="streak_fx_body">랭크 3연승이면 버블이 불타오르고, 2연패면 얼어붙어요.</string>
 </resources>

@@ -110,6 +110,7 @@ class BubbleService : Service() {
                         wakeBubble(animate = false)
                         scheduleRest()
                     }
+                    BubbleLook.KEY_STREAK -> applyStreak(runCatching { Review.streak(this) }.getOrNull())
                 }
             }
         }
@@ -277,6 +278,8 @@ class BubbleService : Service() {
 
     /** 1.47: the "Game report ready" note and a supporter's win effects (BubbleFx). */
     private val fx by lazy { BubbleFx(this, windows, overlayType()) }
+    /** 1.48: on fire after 3 wins in a row, frozen after 2 losses (StreakAura). */
+    private val aura by lazy { StreakAura(this, windows, overlayType()) }
 
     /** Skipped with the screen off or no tag: nobody is about to look. */
     private fun pollReview() {
@@ -292,9 +295,11 @@ class BubbleService : Service() {
             }
             val session = runCatching { Review.session(app) }.getOrNull()
             val losses = runCatching { Review.lossStreak(app) }.getOrNull()
+            val streak = runCatching { Review.streak(app) }.getOrNull()
             handler.post {
                 paintSessionBadge(session)
                 maybeTilt(losses)
+                applyStreak(streak)
             }
             if (found != null) handler.post { onNewReview(found) }
         }.start()
@@ -334,6 +339,42 @@ class BubbleService : Service() {
     }
 
     private fun resultColor(win: Boolean) = if (win) 0xFF35D07F.toInt() else 0xFFFF5C72.toInt()
+
+    /**
+     * 1.48: the streak look for the run the newest games make. A fire a loss
+     * ends goes out in smoke, ice a win breaks shatters, a streak that went
+     * cold fades. Never put up while the panel is open (its window would sit
+     * above the panel): the next look, after it closes, puts it up. [force]:
+     * the bubble was just rebuilt, so the look goes back on above it.
+     */
+    private fun applyStreak(streak: Review.Streak?, force: Boolean = false) {
+        val params = bubbleParams
+        val on = BubbleLook.streakFx(this)
+        val want = if (params != null && on && streak != null) StreakAura.moodFor(streak.win, streak.count) else null
+        val had = aura.mood
+        if (want == null) {
+            if (had != null) {
+                aura.clear(
+                    when {
+                        params == null -> StreakAura.End.NOW
+                        !on -> StreakAura.End.FADE
+                        had.fire && streak?.win == false -> StreakAura.End.EXTINGUISH
+                        !had.fire && streak?.win == true -> StreakAura.End.SHATTER
+                        else -> StreakAura.End.FADE
+                    },
+                )
+            }
+            return
+        }
+        // The same look as before: left as it is (a poll must not set it flickering mid-game).
+        if (params == null || (want == had && !force)) return
+        if (panel != null) return
+        // From fire straight to frost (or back), several games in one look: the old one leaves its way.
+        if (had != null && had.fire != want.fire) aura.clear(if (had.fire) StreakAura.End.EXTINGUISH else StreakAura.End.SHATTER)
+        val badge = dp(BubbleLook.badgeDp(BubbleLook.size(this)))
+        val strength = if (resting) bubbleArt?.alpha ?: 1f else 1f
+        aura.show(want, params.x, params.y, params.width, badge, strength, force)
+    }
 
     /** A small ✓ or ✗ on the bubble's corner until the review has been seen. */
     private fun paintReviewBadge() {
@@ -530,6 +571,16 @@ class BubbleService : Service() {
                     if (panelLoaded) applyPendingReview()
                 }
             }
+            // 1.48, test build: every streak look in turn, 3.5 s each, then back to the real one.
+            ACTION_TEST_STREAK -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
+                val demo = listOf(
+                    Review.Streak(true, 3, 0L), Review.Streak(true, 5, 0L), Review.Streak(true, 8, 0L),
+                    Review.Streak(false, 1, 0L), Review.Streak(false, 2, 0L), Review.Streak(false, 3, 0L),
+                    Review.Streak(true, 1, 0L),
+                )
+                demo.forEachIndexed { i, s -> handler.postDelayed({ if (bubble != null) applyStreak(s) }, i * 3500L) }
+                handler.postDelayed({ if (bubble != null) applyStreak(runCatching { Review.streak(this) }.getOrNull()) }, demo.size * 3500L)
+            }
             ACTION_TEST_REVIEW -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
                 val app = applicationContext
                 Thread {
@@ -548,6 +599,7 @@ class BubbleService : Service() {
         hideQuickMenu()
         hideTiltCard()
         runCatching { fx.clear() }
+        runCatching { aura.clearAll() }
         BubbleLook.prefs(this).unregisterOnSharedPreferenceChangeListener(lookListener)
         AppLang.prefs(this).unregisterOnSharedPreferenceChangeListener(langListener)
         slide?.cancel()
@@ -715,6 +767,7 @@ class BubbleService : Service() {
                         params.y = (startY + dy).roundToInt()
                             .coerceIn(0, screenH - params.height)
                         runCatching { windows.updateViewLayout(host, params) }
+                        aura.follow(params)
                         setCloseTargetActive(overCloseTarget(params))
                     }
                     true
@@ -760,6 +813,8 @@ class BubbleService : Service() {
                 scheduleRest()
                 paintReviewBadge()
                 paintSessionBadge(runCatching { Review.session(this) }.getOrNull())
+                // 1.48: the streak look, back on above the (re)built bubble.
+                applyStreak(runCatching { Review.streak(this) }.getOrNull(), force = true)
             }
             .onFailure {
                 bubble = null
@@ -801,6 +856,7 @@ class BubbleService : Service() {
         if (params.x < 0 || params.x > screenW - params.width) {
             params.x = edgeX(params)
             bubble?.let { runCatching { windows.updateViewLayout(it, params) } }
+            aura.follow(params)
         }
     }
 
@@ -822,6 +878,7 @@ class BubbleService : Service() {
         if (panel != null || touching || closeTarget != null) return
         resting = true
         art.animate().alpha(BubbleLook.idle(this) / 100f).setDuration(400).start()
+        aura.rest(BubbleLook.idle(this) / 100f)
         // Not tucked while a review waits: the badge would be off the screen.
         if (BubbleLook.tuck(this) && reviewPending == null) slideTo(params, tuckedX(params), 260)
     }
@@ -834,6 +891,7 @@ class BubbleService : Service() {
         resting = false
         art.animate().cancel()
         if (animate) art.animate().alpha(1f).setDuration(120).start() else art.alpha = 1f
+        aura.wake()
         val target = edgeX(params)
         val outside = params.x < 0 || params.x > screenW - params.width
         if (!outside) return
@@ -843,6 +901,7 @@ class BubbleService : Service() {
             slide?.cancel()
             params.x = target
             bubble?.let { runCatching { windows.updateViewLayout(it, params) } }
+            aura.follow(params)
         }
     }
 
@@ -856,6 +915,7 @@ class BubbleService : Service() {
             addUpdateListener {
                 params.x = it.animatedValue as Int
                 runCatching { windows.updateViewLayout(view, params) }
+                aura.follow(params)
             }
             start()
         }
@@ -870,6 +930,7 @@ class BubbleService : Service() {
             addUpdateListener {
                 params.x = it.animatedValue as Int
                 runCatching { windows.updateViewLayout(view, params) }
+                aura.follow(params)
             }
         }.start()
     }
@@ -1288,6 +1349,7 @@ class BubbleService : Service() {
             slide?.cancel()
             params.x = if (params.x + params.width / 2 < screenW / 2) 0 else screenW - params.width
             bubble?.let { runCatching { windows.updateViewLayout(it, params) } }
+            aura.follow(params)
             // Untucked by the snap above; it rests again in a moment.
             bubbleArt?.alpha = 1f
             resting = false
@@ -2321,6 +2383,7 @@ class BubbleService : Service() {
 
         /** The test build's button: replay the newest Ranked game as a post-game review. */
         const val ACTION_TEST_REVIEW = "net.brawlzone.bubble.TEST_REVIEW"
+        const val ACTION_TEST_STREAK = "net.brawlzone.bubble.TEST_STREAK"
         const val ACTION_SHOW_REVIEW = "net.brawlzone.bubble.SHOW_REVIEW"
         const val ACTION_ASK_HEARD = "net.brawlzone.bubble.ASK_HEARD"
         const val EXTRA_TEXT = "text"

@@ -756,4 +756,7 @@
     <string name="gift_shield">Perisai rentetan: minggu ini tidak boleh memutuskan rentetan anda</string>
     <string name="gift_boost">2× XP Pass selama 24 jam</string>
     <string name="gift_got">Milik anda: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Kesan rentetan</string>
+    <string name="streak_fx_body">Gelembung anda terbakar selepas 3 kemenangan Ranked berturut-turut dan membeku selepas 2 kekalahan.</string>
 </resources>

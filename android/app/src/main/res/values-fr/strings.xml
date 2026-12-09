@@ -756,4 +756,7 @@
     <string name="gift_shield">Bouclier de série : cette semaine ne peut pas casser ta série</string>
     <string name="gift_boost">2× XP de Pass pendant 24 heures</string>
     <string name="gift_got">À toi : %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Effets de série</string>
+    <string name="streak_fx_body">Ta bulle prend feu après 3 victoires d\'affilée en Classé et gèle après 2 défaites.</string>
 </resources>

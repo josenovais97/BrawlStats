@@ -756,4 +756,7 @@
     <string name="gift_shield">Tarcza serii: ten tydzień nie przerwie twojej serii</string>
     <string name="gift_boost">2× XP z Passa na 24 godziny</string>
     <string name="gift_got">Twoje: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Efekty serii</string>
+    <string name="streak_fx_body">Twoja bańka zapala się po 3 wygranych z rzędu w rankingowych i zamarza po 2 porażkach.</string>
 </resources>

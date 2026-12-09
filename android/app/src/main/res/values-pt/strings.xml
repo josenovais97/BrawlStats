@@ -756,4 +756,7 @@
     <string name="gift_shield">Escudo de sequência: esta semana não quebra sua sequência</string>
     <string name="gift_boost">2× XP do Pass por 24 horas</string>
     <string name="gift_got">É seu: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Efeitos de sequência</string>
+    <string name="streak_fx_body">Sua bolha pega fogo depois de 3 vitórias seguidas no Ranqueado e congela depois de 2 derrotas.</string>
 </resources>

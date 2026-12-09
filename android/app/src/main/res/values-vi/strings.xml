@@ -756,4 +756,7 @@
     <string name="gift_shield">Khiên chuỗi: tuần này không thể làm đứt chuỗi của bạn</string>
     <string name="gift_boost">2× XP Pass trong 24 giờ</string>
     <string name="gift_got">Của bạn: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Hiệu ứng chuỗi</string>
+    <string name="streak_fx_body">Bong bóng bốc cháy sau 3 trận thắng Xếp hạng liên tiếp và đóng băng sau 2 trận thua.</string>
 </resources>

@@ -756,4 +756,7 @@
     <string name="gift_shield">Serienschutz: Diese Woche kann deine Serie nicht beenden</string>
     <string name="gift_boost">2× Pass-XP für 24 Stunden</string>
     <string name="gift_got">Gehört dir: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Serien-Effekte</string>
+    <string name="streak_fx_body">Deine Bubble fängt nach 3 Ranglisten-Siegen in Folge Feuer und friert nach 2 Niederlagen ein.</string>
 </resources>

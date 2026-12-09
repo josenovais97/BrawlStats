@@ -3572,6 +3572,43 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
 
+                    <!-- 1.48: the streak look (StreakAura): on fire after 3 wins in a row, frozen after 2 losses. -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingTop="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/streak_fx_title"
+                                android:textColor="@color/foreground"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:text="@string/streak_fx_body"
+                                android:textColor="@color/muted"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            android:id="@+id/look_streak"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
                     <!-- 1.47: Bubble Supporter win effects (BubbleFx); a locked switch opens the purchase. -->
                     <LinearLayout
                         android:id="@+id/look_fx_row"

@@ -756,4 +756,7 @@
     <string name="gift_shield">درع السلسلة: هذا الأسبوع لن يكسر سلسلتك</string>
     <string name="gift_boost">‎2× XP للتذكرة لمدة 24 ساعة</string>
     <string name="gift_got">أصبحت لك: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">تأثيرات السلسلة</string>
+    <string name="streak_fx_body">تشتعل فقاعتك بعد 3 انتصارات متتالية في المصنّف وتتجمّد بعد هزيمتين.</string>
 </resources>

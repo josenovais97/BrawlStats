@@ -756,4 +756,7 @@
     <string name="gift_shield">连续护盾：本周不会中断你的连续周数</string>
     <string name="gift_boost">24 小时双倍 Pass XP</string>
     <string name="gift_got">已获得：%1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">连胜特效</string>
+    <string name="streak_fx_body">排位连胜 3 场悬浮球会燃起火焰，连败 2 场会结冰。</string>
 </resources>

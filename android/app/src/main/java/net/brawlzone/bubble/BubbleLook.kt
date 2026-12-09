@@ -34,6 +34,8 @@ object BubbleLook {
     const val KEY_TILT = "tilt_148"
     /** 1.48: the "Game report ready" note by the bubble (BubbleFx); off unless turned on. */
     const val KEY_NOTE = "report_note"
+    /** 1.48: the bubble on fire after 3 wins in a row, frozen after 2 losses (StreakAura); on unless turned off. */
+    const val KEY_STREAK = "streak_fx"
     /** Bubble Supporter's win effects (1.47, BubbleFx): on unless turned off. */
     const val KEY_FX = "win_fx"
     /** The bubble's colours (1.42), which the panel's accent follows. */
@@ -111,6 +113,12 @@ object BubbleLook {
     fun tilt(context: Context): Boolean = prefs(context).getBoolean(KEY_TILT, false)
 
     fun reportNote(context: Context): Boolean = prefs(context).getBoolean(KEY_NOTE, false)
+
+    fun streakFx(context: Context): Boolean = prefs(context).getBoolean(KEY_STREAK, true)
+
+    fun setStreakFx(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean(KEY_STREAK, on).apply()
+    }
 
     fun setReportNote(context: Context, on: Boolean) {
         prefs(context).edit().putBoolean(KEY_NOTE, on).apply()

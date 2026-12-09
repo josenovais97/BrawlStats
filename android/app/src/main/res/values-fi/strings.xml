@@ -756,4 +756,7 @@
     <string name="gift_shield">Putkikilpi: tämä viikko ei katkaise putkeasi</string>
     <string name="gift_boost">2× Pass-XP 24 tunniksi</string>
     <string name="gift_got">Sinun: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Putkiefektit</string>
+    <string name="streak_fx_body">Kuplasi syttyy tuleen 3 peräkkäisen Ranked-voiton jälkeen ja jäätyy 2 tappion jälkeen.</string>
 </resources>

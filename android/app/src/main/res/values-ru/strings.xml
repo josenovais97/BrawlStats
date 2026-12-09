@@ -756,4 +756,7 @@
     <string name="gift_shield">Щит серии: эта неделя не прервёт твою серию</string>
     <string name="gift_boost">2× XP пропуска на 24 часа</string>
     <string name="gift_got">Твоё: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Эффекты серии</string>
+    <string name="streak_fx_body">Пузырь загорается после 3 побед подряд в рейтинге и замерзает после 2 поражений.</string>
 </resources>

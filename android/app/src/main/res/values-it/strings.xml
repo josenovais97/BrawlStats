@@ -756,4 +756,7 @@
     <string name="gift_shield">Scudo serie: questa settimana non può interrompere la tua serie</string>
     <string name="gift_boost">2× XP del Pass per 24 ore</string>
     <string name="gift_got">È tuo: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Effetti serie</string>
+    <string name="streak_fx_body">La tua bolla prende fuoco dopo 3 vittorie di fila in Classificata e si congela dopo 2 sconfitte.</string>
 </resources>

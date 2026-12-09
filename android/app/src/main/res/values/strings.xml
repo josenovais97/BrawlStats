@@ -763,4 +763,7 @@
     <string name="gift_shield">Streak shield: this week can\'t break your streak</string>
     <string name="gift_boost">2× Pass XP for 24 hours</string>
     <string name="gift_got">Yours: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Streak effects</string>
+    <string name="streak_fx_body">Your bubble catches fire after 3 Ranked wins in a row and freezes after 2 losses.</string>
 </resources>

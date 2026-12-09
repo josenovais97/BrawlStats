@@ -756,4 +756,7 @@
     <string name="gift_shield">Escudo de racha: esta semana no puede romper tu racha</string>
     <string name="gift_boost">2× XP del Pass durante 24 horas</string>
     <string name="gift_got">Es tuyo: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">Efectos de racha</string>
+    <string name="streak_fx_body">Tu burbuja arde tras 3 victorias seguidas en Competitivo y se congela tras 2 derrotas.</string>
 </resources>

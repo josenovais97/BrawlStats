@@ -756,4 +756,7 @@
     <string name="gift_shield">連続記録シールド：今週は連続記録が途切れません</string>
     <string name="gift_boost">パスXP2倍 24時間</string>
     <string name="gift_got">ゲット：%1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">連勝・連敗エフェクト</string>
+    <string name="streak_fx_body">ランクで3連勝するとバブルが燃え上がり、2連敗すると凍りつきます。</string>
 </resources>

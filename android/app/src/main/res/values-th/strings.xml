@@ -756,4 +756,7 @@
     <string name="gift_shield">โล่ต่อเนื่อง: สัปดาห์นี้การต่อเนื่องของคุณจะไม่ขาด</string>
     <string name="gift_boost">XP พาส 2 เท่า 24 ชั่วโมง</string>
     <string name="gift_got">ได้รับแล้ว: %1$s</string>
+    <!-- 1.48: the streak look (StreakAura). -->
+    <string name="streak_fx_title">เอฟเฟกต์ต่อเนื่อง</string>
+    <string name="streak_fx_body">บับเบิลจะลุกเป็นไฟเมื่อชนะแรงก์ติดกัน 3 ครั้ง และแข็งเป็นน้ำแข็งเมื่อแพ้ 2 ครั้ง</string>
 </resources>
