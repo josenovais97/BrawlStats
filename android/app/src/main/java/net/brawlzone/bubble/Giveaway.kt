@@ -126,9 +126,19 @@ internal fun MainActivity.paintGiveaway() {
             )
         },
     )
-    val winners = g.winners.ifEmpty { g.past.firstOrNull { it.second.isNotEmpty() }?.second.orEmpty() }
-    if (winners.isNotEmpty()) {
-        card.addView(Ui.text(this, "🏆 " + getString(R.string.giveaway_winners, winners.take(4).joinToString(", ")), 13f, 0xFFEEF1FA.toInt(), lines = 2))
+    /*
+     * While one runs: only its own winners so far (an earlier giveaway's name
+     * here would read as this one's). When none runs: the last giveaway's
+     * prize and winners (owner: "just show last giveaway and previous winners").
+     */
+    val last = when {
+        g.winners.isNotEmpty() -> g.prize to g.winners
+        g.live -> null
+        else -> g.past.firstOrNull { it.second.isNotEmpty() }
+    }
+    if (last != null) {
+        val line = getString(R.string.giveaway_winners, last.second.take(4).joinToString(", "))
+        card.addView(Ui.text(this, "🏆 " + (if (g.live) line else "${last.first} · $line"), 13f, 0xFFEEF1FA.toInt(), lines = 2))
     }
     card.addView(Ui.button(this, getString(if (g.live) R.string.giveaway_enter else R.string.giveaway_see)) {
         Stats.event(this, "app_giveaway_open", mapOf("live" to g.live))

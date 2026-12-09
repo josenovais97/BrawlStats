@@ -112,7 +112,8 @@ internal fun MainActivity.paintSquadTable() {
                 Ui.row(this@paintSquadTable).apply {
                     minimumHeight = Ui.px(this@paintSquadTable, 40)
                     setPaddingRelative(0, 0, Ui.px(this@paintSquadTable, 9), 0)
-                    addView(Ui.text(this@paintSquadTable, getString(if (season) R.string.squad_season else R.string.squad_week), 17f, bold = true).grow())
+                    // The chips above already say which; the space keeps the columns where they were.
+                    addView(View(this@paintSquadTable).grow())
                     for ((i, label) in listOf(R.string.squad_wins, R.string.kd, if (season) R.string.squad_rate else R.string.squad_kills).withIndex()) {
                         addView(
                             Ui.text(this@paintSquadTable, getString(label), 12.5f, if (SquadTable.sort == i) Ui.GOLD else Ui.MUTED, bold = SquadTable.sort == i, lines = 1).apply {
