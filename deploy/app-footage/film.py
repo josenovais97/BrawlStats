@@ -16,7 +16,7 @@ ACT = f'{PKG}/{APP}.MainActivity'
 SVC = f'{PKG}/{APP}.BubbleService'
 OUT = 'out'
 # Which parts run: screens, bubble, rings (2026-12-09: the third run only re-shot the rings).
-ONLY = {'rings'}
+ONLY = {'screens'}  # 2026-12-09 evening: 1.49 check (Games, Squad season, sets/maps)
 HERE = 'deploy/app-footage'
 
 
@@ -215,6 +215,9 @@ def squad():
     front()
     nav('squad', wait=6)
     shot('a10_squad')
+    if tap(has='This week', wait=3):
+        shot('a10b_squad_week')
+        tap(has='Season', wait=3)
     swipe(1700, 900, 600); shot('a11_squad_down'); swipe(900, 1700, 600)
 
     # The friends list is under the week table and the duel: Mika's row there opens the card.
@@ -247,6 +250,10 @@ def feed():
     shot('a20_feed')
     record('c20_feed_scroll', 12, lambda: (time.sleep(1.5), swipe(1800, 900, 900), time.sleep(2.5), swipe(1800, 900, 900), time.sleep(2)))
     shot('a21_feed_down')
+    swipe(700, 2000, 300); swipe(700, 2000, 300)
+    for label in ('Friends', 'Me', 'Everyone'):
+        if tap(has=label, wait=3):
+            shot('a22_games_' + label.lower())
 
 
 def season():
@@ -258,6 +265,11 @@ def season():
     for label in ('Stats', 'Brawlers'):
         if tap(has=label, wait=3):
             shot('a32_season_' + label.lower())
+            if label == 'Stats':
+                for i in range(4):
+                    swipe(1800, 800, 600)
+                    shot(f'a33_stats_down{i}')
+                swipe(600, 2100, 300); swipe(600, 2100, 300); swipe(600, 2100, 300); swipe(600, 2100, 300)
 
 
 def pass_screen():
@@ -292,7 +304,7 @@ def gift():
     prefs('brawlzone-ads', f'<boolean name="removed" value="true" />\n<string name="token">qa-test-{own}</string>')
 
 
-for name, f in (('home', home), ('squad', squad), ('feed', feed), ('season', season), ('pass', pass_screen), ('settings', settings), ('gift', gift)):
+for name, f in (('home', home), ('squad', squad), ('feed', feed), ('season', season)):
     if 'screens' in ONLY:
         step(name, f)
 
