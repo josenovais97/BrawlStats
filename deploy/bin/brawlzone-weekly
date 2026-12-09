@@ -53,7 +53,7 @@ PY
 # The Remotion look (2026-11-18, owner: "improve all videos"): weekly.py
 # --plan, then deploy/motion's Weekly composition. Any failure falls back to
 # the Pillow frames below and says so by mail, as the Shorts do.
-rm -rf "$OUT/frames" "$OUT/public" "$OUT/plan.json" "$OUT/silent.mp4"
+rm -rf "$OUT/frames" "$OUT/public" "$OUT/plan.json" "$OUT/silent.mp4" "$CACHE/render-gh.log"
 motion=0
 if [ -e "$ROOT/motion-on" ] && [ -x "$MOTION_APP/node_modules/.bin/remotion" ]; then
   docker run --rm --cpus=1.8 --user "$(id -u):$(id -g)" -e ASSETS=/cache \
@@ -62,10 +62,14 @@ if [ -e "$ROOT/motion-on" ] && [ -x "$MOTION_APP/node_modules/.bin/remotion" ]; 
   && mkdir -p "$OUT/public/fonts" \
   && { cp "$CACHE/fonts/Nougat-ExtraBlack-tight.ttf" "$OUT/public/fonts/head.ttf" 2>/dev/null; true; } \
   && cp "$CACHE/LilitaOne-Regular.ttf" "$OUT/public/fonts/lilita.ttf" && cp "$CACHE/app-icon.png" "$OUT/public/app-icon.png" \
-  && timeout 6000 docker run --rm --cpus=2 -e MOTION_CONCURRENCY=2 --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  && { { [ -s "$HOME/.brawlzone-render-key" ] && [ ! -e "$ROOT/render-gh-off" ] && command -v brawlzone-render-gh > /dev/null \
+         && RENDER_GH_WAIT=3000 brawlzone-render-gh "$OUT" "$OUT/silent.mp4" "$REPO/deploy/motion" > "$CACHE/render-gh.log" 2>&1 \
+         && [ -s "$OUT/silent.mp4" ] && echo "motion: rendered on GitHub: $(grep -h 'rendered in' "$CACHE/render-gh.log" | tail -1)"; } \
+  || { rm -f "$OUT/silent.mp4"; [ -s "$CACHE/render-gh.log" ] && echo "motion: GitHub render failed, rendering here: $(tail -n 1 "$CACHE/render-gh.log")"
+       timeout 6000 docker run --rm --cpus=2 -e MOTION_CONCURRENCY=2 --user "$(id -u):$(id -g)" -e HOME=/tmp \
     -v "$MOTION_APP/node_modules:/m/node_modules" -v "$REPO/deploy/motion/src:/m/src:ro" \
     -v "$REPO/deploy/motion/render.mjs:/m/render.mjs:ro" -v "$REPO/deploy/motion/package.json:/m/package.json:ro" \
-    -v "$OUT:/out" -w /m "$PLAYWRIGHT_IMAGE" node render.mjs video /out /out/silent.mp4 > "$CACHE/weekly-motion.log" 2>&1 \
+    -v "$OUT:/out" -w /m "$PLAYWRIGHT_IMAGE" node render.mjs video /out /out/silent.mp4 > "$CACHE/weekly-motion.log" 2>&1; }; } \
   && [ -s "$OUT/silent.mp4" ] && motion=1
   if [ "$motion" = 0 ]; then
     echo "motion: render failed: $(tail -c 400 "$CACHE/weekly-plan.log") $(tail -c 400 "$CACHE/weekly-motion.log")"

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# brawlzone-render-gh <render folder> <out .mp4> [motion dir]
+#
+# Renders a Remotion video on GitHub's free runner instead of the box
+# (2026-12-09; see deploy/render/render.yml). The render folder is what
+# render.mjs reads (plan.json + public/, fonts included); the motion code
+# comes from [motion dir] (default: the repo's deploy/motion), so a render
+# uses exactly the code next to its plan.
+#
+# Both directions are encrypted with ~/.brawlzone-render-key (the RENDER_KEY
+# secret on GitHub): the Fan Kit font and any player data never sit readable
+# in the public repo. Pushes one commit to the branch render-<id> with the
+# github-push key and waits for the release render-<id> (RENDER_GH_WAIT
+# seconds, default 2400): the video, or <id>.fail when the run failed.
+# Exit 0 with <out> written; anything else, the caller renders on the box
+# as before.
+set -uo pipefail
+DIR=${1:?render folder}; OUT=${2:?out mp4}
+REPO_DIR=$(cd "$(dirname "$(readlink -f "$0")")/../.." 2>/dev/null && pwd)
+[ -d "$REPO_DIR/deploy/motion" ] || REPO_DIR=/home/ubuntu/brawlstats
+MOTION=${3:-$REPO_DIR/deploy/motion}
+KEY=$HOME/.brawlzone-render-key
+REMOTE=git@github-push:josenovais97/BrawlStats.git
+SLUG=josenovais97/BrawlStats
+WAIT=${RENDER_GH_WAIT:-2400}
+
+[ -s "$KEY" ] || { echo "render-gh: no key"; exit 2; }
+[ -s "$DIR/plan.json" ] || { echo "render-gh: no plan in $DIR"; exit 2; }
+ID=$(date -u +%Y%m%d%H%M%S)-$$
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+
+# The bundle: w/plan (plan.json + public/) and w/motion (code, no node_modules).
+mkdir -p "$T/w/plan" "$T/w/motion" "$T/git/job" "$T/git/.github/workflows"
+cp "$DIR/plan.json" "$T/w/plan/" && cp -r "$DIR/public" "$T/w/plan/" || { echo "render-gh: cannot copy $DIR"; exit 2; }
+cp -r "$MOTION/src" "$MOTION/render.mjs" "$MOTION/package.json" "$MOTION/package-lock.json" "$MOTION/tsconfig.json" "$T/w/motion/" 2>/dev/null
+tar -czf - -C "$T/w" plan motion | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass "file:$KEY" > "$T/bundle.enc" || { echo "render-gh: encrypt failed"; exit 2; }
+split -b 90m -d "$T/bundle.enc" "$T/git/job/bundle.part"
+echo "$ID" > "$T/git/job/id"
+cp "$REPO_DIR/deploy/render/render.yml" "$T/git/.github/workflows/render.yml"
+AUTHOR=$(git -C /home/ubuntu/brawlstats log -1 --format='%an <%ae>' 2>/dev/null || echo 'BrawlZone <noreply@brawlzone.net>')
+(
+  cd "$T/git" && git init -q && git checkout -q -b render && git add -A \
+    && git -c user.name="${AUTHOR% <*}" -c user.email="$(echo "$AUTHOR" | sed 's/.*<\(.*\)>/\1/')" commit -q -m "render $ID" \
+    && timeout 300 git push -q "$REMOTE" "HEAD:refs/heads/render-$ID" 2> "$T/push.log"
+) || { tail -3 "$T/push.log"; echo "render-gh: push failed"; exit 3; }
+echo "render-gh: $ID sent ($(du -h "$T/bundle.enc" | cut -f1)), waiting"
+
+URL="https://github.com/$SLUG/releases/download/render-$ID"
+end=$(( $(date +%s) + WAIT ))
+until curl -fsSL -o "$T/out.enc" "$URL/$ID.mp4.enc" 2>/dev/null; do
+  curl -fsSL -o /dev/null "$URL/$ID.fail" 2>/dev/null && { echo "render-gh: the GitHub run failed (Actions log, branch render-$ID)"; exit 4; }
+  [ "$(date +%s)" -lt "$end" ] || { echo "render-gh: no video after ${WAIT}s"; exit 4; }
+  sleep 20
+done
+curl -fsSL -o "$T/log.enc" "$URL/$ID.log.enc" 2>/dev/null \
+  && openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass "file:$KEY" -in "$T/log.enc" 2>/dev/null | tail -n 1
+openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass "file:$KEY" -in "$T/out.enc" -out "$OUT.part" && [ -s "$OUT.part" ] \
+  && mv "$OUT.part" "$OUT" || { rm -f "$OUT.part"; echo "render-gh: decrypt failed"; exit 5; }
+echo "render-gh: $ID done -> $OUT"

@@ -484,6 +484,18 @@ motion_draw () { # kind: 0 drawn into $OUT/silent.mp4, 3 nothing to say today, e
   mkdir -p "$OUT/public/fonts"
   cp "$CACHE/fonts/Nougat-ExtraBlack-tight.ttf" "$OUT/public/fonts/head.ttf" 2>/dev/null
   cp "$CACHE/LilitaOne-Regular.ttf" "$OUT/public/fonts/lilita.ttf" && cp "$CACHE/app-icon.png" "$OUT/public/app-icon.png" || return 1
+  # GitHub's free runner first (2026-12-09, owner: "why don't we do it with
+  # github?"): 4 cores, and the box stays on the site. Encrypted both ways,
+  # see brawlzone-render-gh. A run that fails or takes over 20 minutes falls
+  # back to the box below. touch $ROOT/render-gh-off to render here only.
+  if [ -s "$HOME/.brawlzone-render-key" ] && [ ! -e "$ROOT/render-gh-off" ] && command -v brawlzone-render-gh > /dev/null; then
+    if RENDER_GH_WAIT=1200 brawlzone-render-gh "$OUT" "$OUT/silent.mp4" "$REPO/deploy/motion" > "$CACHE/render-gh.log" 2>&1 && [ -s "$OUT/silent.mp4" ]; then
+      echo "motion: rendered on GitHub: $(grep -h 'rendered in' "$CACHE/render-gh.log" | tail -1)"
+      return 0
+    fi
+    echo "motion: GitHub render failed, rendering here: $(tail -n 1 "$CACHE/render-gh.log")"
+    rm -f "$OUT/silent.mp4"
+  fi
   # Both cores, concurrency 2. Not --cpus=1.9 or a lower --cpu-shares: Node
   # then reports one core and Remotion refuses concurrency 2 (every render
   # failed that way 2026-11-14..16). The site rides out the half hour on
