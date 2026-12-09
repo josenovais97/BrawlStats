@@ -2689,7 +2689,12 @@ if KIND in ('bubblepromo', 'appfilm', 'appnew'):
         # bubble app, from this version and the previous ones... really nice
         # and pro"): 1.46 to 1.48, filmed on the emulator in film mode (made-up
         # players, deploy/app-footage/film.py), the bubble over a game scene.
+        # v2 (owner: "no new in the bubble app!... show the bubble during a
+        # game in the beginning, and champ select"): a title over the draft,
+        # a tap that opens the panel, then the game with brawlers in it.
         SCRIPT = [
+            ('n_intro', 0, 'New in Brawl Zone Bubble!', 'NEW IN *BRAWLZONE BUBBLE!*', 8,
+             [(0, 'impact'), (1.3, 'pop'), (1.9, 'pop'), (2.5, 'pop'), (3.1, 'pop'), (4.4, 'tap'), (4.8, 'whoosh'), (7.2, 'whoosh')]),
             ('n_hook', 0, 'Win three in a row, and your bubble catches fire.', 'WIN *3 IN A ROW,* AND YOUR BUBBLE *CATCHES FIRE*', 9,
              [(0, 'riser'), (0.9, 'pop'), (1.5, 'pop'), (2.1, 'pop'), (2.8, 'impact'), (6.4, 'whoosh')]),
             ('n_frost', 0, 'Lose two, and it freezes.', 'LOSE TWO, AND IT *FREEZES*', 6,
@@ -3410,7 +3415,11 @@ def export_plan(out):
         plan.update(film={**SH, 'dir': 'c/n/'},
                     leagues={k: save(Image.open(f'{RKA}/league-{k}.png').convert('RGBA'), f'c/league-{k}.png')
                              for k in ('mythic', 'legendary', 'masters') if os.path.exists(f'{RKA}/league-{k}.png')},
-                    top=[bz(b, full=True) for b in BP_TOP[:6]])
+                    top=[bz(b, full=True) for b in BP_TOP[:6]],
+                    # the drawn draft and match (Fan Kit art only): three a side, and the pool to pick from
+                    blue=[bz(b, full=True) for b in (BP_ME, BP_TOP[1], BP_TOP[2])], red=[bz(b, full=True) for b in (BP_TOP[0], BP_TOP[3], BP_TOP[4])],
+                    pool=[bz(b) for b in BP_TOP[5:13]],
+                    map=save(Image.open(f'{BP}/map-15000026.png').convert('RGBA'), 'c/map.png'))
     if KIND == 'bubblepromo':
         BPA = f"{os.environ.get('ASSETS', '.')}/bubble-promo"
         # The panel as the app shows it, captured headless (v3/: every state

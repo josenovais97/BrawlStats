@@ -70,6 +70,112 @@ const Chip: React.FC<{x: number; y: number; k: number; text: string; color: stri
     fontFamily: HEAD, fontSize: 64, color: '#fff', WebkitTextStroke: `8px ${INK}`, paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>{text}</div>
 );
 
+// ------------------------------------------------------------- the match, drawn
+/** Six brawlers in a match, over the filmed game scene (Fan Kit art; screen pixels of the phone on its side). */
+const SPOT = [[200, 150], [300, 300], [150, 360], [600, 120], [700, 260], [560, 360]];
+const Match: React.FC<{plan: any; t: number; on?: number}> = ({plan, t, on = 1}) => {
+  if (on <= 0) return null;
+  const all = [...plan.blue, ...plan.red];
+  const at = (i: number) => [SPOT[i][0] + 46 * Math.sin(t * 1.1 + i * 1.9), SPOT[i][1] + 26 * Math.cos(t * 0.9 + i * 1.3)];
+  return (
+    <AbsoluteFill style={{opacity: on}}>
+      {[0, 1, 2, 3].map((n) => {
+        const from = (n * 2 + Math.floor(t * 0.9 + n * 0.37)) % 6, to = (from + 3) % 6, ph = (t * 0.9 + n * 0.37) % 1;
+        const [x0, y0] = at(from), [x1, y1] = at(to);
+        const a = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
+        return <div key={n} style={{position: 'absolute', left: x0 + (x1 - x0) * ph - 22, top: y0 - 34 + (y1 - y0) * ph, width: 44, height: 8, borderRadius: 4, transform: `rotate(${a}deg)`,
+          background: `linear-gradient(90deg, rgba(0,0,0,0), ${from < 3 ? '#9fd4ff' : '#ffb08a'})`}} />;
+      })}
+      {all.map((b: any, i: number) => {
+        const [x, y] = at(i);
+        return (
+          <div key={i} style={{position: 'absolute', left: x, top: y, transform: 'translate(-50%,-100%)'}}>
+            <div style={{position: 'absolute', left: '50%', bottom: -6, width: 54, height: 20, transform: 'translateX(-50%)', borderRadius: '50%', border: `4px solid ${i < 3 ? '#3c8cff' : '#ff4a4a'}`, background: 'rgba(0,0,0,0.25)'}} />
+            <div style={{position: 'absolute', left: '50%', top: -12, width: 46, height: 7, transform: 'translateX(-50%)', borderRadius: 4, background: '#111', boxShadow: '0 0 0 2px #111'}}>
+              <div style={{width: `${60 + 40 * Math.abs(Math.sin(t * 0.7 + i))}%`, height: '100%', borderRadius: 4, background: i < 3 ? '#5bd36b' : '#ff5a5a'}} />
+            </div>
+            <Img src={staticFile(b.art)} style={{height: 70, transform: i < 3 ? 'none' : 'scaleX(-1)'}} />
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** The draft, drawn: three a side locking in, the pool below, the bubble at the edge. */
+const PNW = 503;
+const Draft: React.FC<{plan: any; seg: any; frame: number; t: number; spb: number}> = ({plan, seg, frame, t, spb}) => {
+  // blue's first is in already; then red, red, blue, blue on the beat; red's last still to come
+  const order: [number, number][] = [[1, 0], [1, 1], [0, 1], [0, 2]];
+  const lockAt = (side: number, i: number) => {
+    if (side === 0 && i === 0) return -99;
+    const n = order.findIndex(([s, k]) => s === side && k === i);
+    return n < 0 ? 1e9 : hit(seg, n + 1, spb);
+  };
+  const slot = (side: number, i: number) => {
+    const b = side ? plan.red[i] : plan.blue[i];
+    const k = sp(frame - lockAt(side, i), 10, 0.55);
+    const x = side ? LW - 70 - 118 : 70, y = 64 + i * 122;
+    const col = side ? '#ff4a5e' : '#3c8cff';
+    return (
+      <div key={`${side}${i}`} style={{position: 'absolute', left: x, top: y, width: 108, height: 108, borderRadius: 18, overflow: 'hidden',
+        background: k > 0.02 ? col : 'rgba(255,255,255,0.06)', boxShadow: `0 0 0 4px ${INK}, 0 0 0 ${k > 0.02 ? 7 : 5}px ${k > 0.02 ? col : 'rgba(255,255,255,0.18)'}, 0 0 ${30 * k}px ${alpha(col, 0.7 * k)}`}}>
+        {k > 0.02 ? <Img src={staticFile(b.face)} style={{width: 108, height: 108, transform: `scale(${1.6 - 0.6 * Math.min(1, k)})`, opacity: clamp(k * 2)}} />
+          : <div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: HEAD, fontSize: 52, color: 'rgba(255,255,255,0.35)', transform: `scale(${1 + 0.06 * Math.sin(t * 6)})`}}>?</div>}
+      </div>
+    );
+  };
+  const hover = Math.floor(t * 2.2) % plan.pool.length;
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, #16245c, #0a1233)', overflow: 'hidden'}}>
+      <Img src={staticFile(plan.map)} style={{position: 'absolute', left: LW / 2 - 140, top: 40, width: 280, opacity: 0.55, borderRadius: 18, transform: 'perspective(600px) rotateX(28deg)'}} />
+      <div style={{position: 'absolute', left: 0, width: LW, top: 18, textAlign: 'center', fontFamily: HEAD, fontSize: 30, color: '#fff', letterSpacing: 2, WebkitTextStroke: `5px ${INK}`, paintOrder: 'stroke fill'}}>PICK YOUR BRAWLER</div>
+      <div style={{position: 'absolute', left: LW / 2 - 36, top: 150, width: 72, height: 72, borderRadius: '50%', background: INK, boxShadow: `0 0 0 5px ${GOLD}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: HEAD, fontSize: 38, color: '#fff'}}>{Math.max(1, 15 - Math.floor(frame / 30))}</div>
+      {[0, 1, 2].map((i) => slot(0, i))}
+      {[0, 1, 2].map((i) => slot(1, i))}
+      <div style={{position: 'absolute', left: LW / 2 - 4.5 * 62, top: 352, display: 'flex', gap: 10}}>
+        {plan.pool.map((b: any, i: number) => (
+          <Img key={i} src={staticFile(b.face)} style={{width: 52, height: 52, borderRadius: 10, boxShadow: `0 0 0 3px ${INK}, 0 0 0 ${i === hover ? 6 : 4}px ${i === hover ? GOLD : 'rgba(255,255,255,0.2)'}`, transform: `translateY(${i === hover ? -6 : 0}px)`}} />
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** The opening: NEW, the draft, a tap on the bubble and the panel slides in. */
+const Intro: React.FC<P> = ({plan, seg, frame, t, spb}) => {
+  const slam = hit(seg, 0, spb), tap = hit(seg, 5, spb), open = hit(seg, 6, spb), out = hit(seg, 7, spb);
+  const drop = sp(frame + 4, 16, 0.55);
+  const k = sp(frame - open, 15, 0.6);
+  const push = inOut((frame - open - 4) / 24);
+  const go = inOut((frame - out) / 14);
+  const y0 = 1180;
+  const bx = LW - 34, by = 206;
+  const stamp = sp(frame - slam - 6, 12, 0.5);
+  return (
+    <AbsoluteFill>
+      <Studio color={mix(GOLD, '#3D7BFF', clamp(k))} t={t} cy={y0} floor={1560} />
+      <AbsoluteFill style={{transform: `translate(${knock(frame - slam - 2) * 10}px, ${knock(frame - slam - 3) * 16}px)`}}>
+        <Device w={LW} h={LH} y={y0 - 600 * (1 - Math.min(1, drop))} s={(0.9 + 0.1 * Math.min(1.05, drop)) * (1 + 0.32 * push) * (1 + 0.5 * go)} rx={lerp(30, 6, clamp(drop)) * (1 - push)} ry={lerp(-26, -6, clamp(drop)) * (1 - push) + 6 * go} rz={(1 - clamp(drop)) * -10} light={0.85}
+          above={<Touch x={bx} y={by} f={frame - tap} r={30} />}>
+          <Draft plan={plan} seg={seg} frame={frame} t={t} spb={spb} />
+          <Orb src={plan.film.dir + plan.film.faces.nova} x={bx} y={by} d={66} ring="supporter" t={t} glow={0.4} press={frame >= tap - 2 && frame <= tap + 4 ? 1 : 0} />
+          <div style={{position: 'absolute', left: LW - PNW * clamp(k, 0, 1.02), top: 0, width: PNW, height: LH, background: APP.bg, overflow: 'hidden', boxShadow: '-16px 0 34px rgba(0,0,0,0.55)'}}>
+            <Img src={file(plan, 'classic_bans.jpg')} style={{width: PNW}} />
+          </div>
+        </Device>
+      </AbsoluteFill>
+      {/* NEW */}
+      <div style={{position: 'absolute', left: CX - 330, top: 790, transform: `translate(-50%,-50%) rotate(${-12 + 3 * Math.sin(t * 2)}deg) scale(${(stamp > 0 ? 2.2 - 1.2 * Math.min(1, stamp) : 0) * (1 - 0.6 * go)})`, opacity: clamp(stamp * 4) * (1 - go), zIndex: 30,
+        padding: '18px 44px 24px', borderRadius: 30, background: `linear-gradient(180deg, #ffe37a, ${GOLD} 55%, #e59a00)`, boxShadow: `0 0 0 8px ${INK}, 0 0 0 14px rgba(255,255,255,0.3), 0 26px 60px rgba(0,0,0,0.6), 0 0 90px rgba(255,197,61,0.6)`,
+        fontFamily: HEAD, fontSize: 104, color: '#fff', WebkitTextStroke: `11px ${INK}`, paintOrder: 'stroke fill', lineHeight: 1}}>NEW</div>
+      <Sparks x={CX - 330} y={790} f={frame - slam - 8} n={26} color={GOLD} r={420} />
+      <Flash f={frame - slam} a={0.6} />
+      <Say seg={seg} frame={frame} />
+    </AbsoluteFill>
+  );
+};
+
 // ===================================================================== scenes
 /** Three wins land as chips, then the bubble over the game catches fire and the camera dives at it. */
 const Hook: React.FC<P> = ({plan, seg, frame, t, spb}) => {
@@ -88,6 +194,7 @@ const Hook: React.FC<P> = ({plan, seg, frame, t, spb}) => {
       <AbsoluteFill style={{transform: `translate(${knock(frame - ig) * 10}px, ${knock(frame - ig - 1) * 16}px) scale(${zoom})`, transformOrigin: `${ox}px ${oy}px`}}>
         <Device w={LW} h={LH} y={y0} s={0.86 + 0.14 * arrive} rx={lerp(38, 8, clamp(arrive)) * (1 - push)} ry={lerp(-34, -6, clamp(arrive)) * (1 - push)} rz={-4 * (1 - push)} light={0.8}>
           <Clip plan={plan} name="fire" w={LW} from={Math.max(0, clip.at - ig / 30)} />
+          <Match plan={plan} t={t} />
           <AbsoluteFill style={{background: `rgba(4,6,18,${0.45 * (1 - lit)})`}} />
         </Device>
         <Glow x={ox} y={oy} r={160 + 60 * Math.sin(t * 9)} color={FIRE} a={0.55 * lit} />
@@ -120,6 +227,7 @@ const Frost: React.FC<P> = ({plan, seg, frame, t, spb}) => {
       <AbsoluteFill style={{transform: `translate(${knock(frame - hitAt) * 8}px, ${knock(frame - hitAt - 1) * 12}px) scale(${1 + push})`, transformOrigin: `${ox}px ${oy}px`}}>
         <Device w={LW} h={LH} y={y0} rx={10} ry={12 - 8 * ice} rz={3} light={0.8}>
           <Clip plan={plan} name="looks" w={LW} from={Math.max(0, clip.marks.chill - hitAt / 30)} />
+          <Match plan={plan} t={t} />
         </Device>
         <Glow x={ox} y={oy} r={170} color={ICE} a={0.5 * ice} />
         <Drift x={ox} y={oy - 160} t={t} on={ice} color="#e8fbff" up={false} spread={160} n={30} />
@@ -465,11 +573,11 @@ const Outro: React.FC<P> = ({plan, seg, frame, t, spb}) => {
 };
 
 const SCENES: Record<string, React.FC<P>> = {
-  n_hook: Hook, n_frost: Frost, n_share: Share, n_squad: Squad, n_friend: Friend, n_feed: Feed, n_race: Race, n_home: Home,
+  n_intro: Intro, n_hook: Hook, n_frost: Frost, n_share: Share, n_squad: Squad, n_friend: Friend, n_feed: Feed, n_race: Race, n_home: Home,
   n_gift: Gift, n_rings: Rings, n_classic: Classic, n_outro: Outro,
 };
 const CUTS: Record<string, string> = {
-  n_frost: 'left', n_share: 'zoom', n_squad: 'cube', n_friend: 'zoom', n_feed: 'left', n_race: 'cube', n_home: 'up',
+  n_hook: 'zoom', n_frost: 'left', n_share: 'zoom', n_squad: 'cube', n_friend: 'zoom', n_feed: 'left', n_race: 'cube', n_home: 'up',
   n_gift: 'zoom', n_rings: 'left', n_classic: 'cube', n_outro: 'zoom',
 };
 const CUT = 11;
