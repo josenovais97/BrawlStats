@@ -90,7 +90,7 @@ by_id = {b['id']: b for b in data.get('all', [])}
 # holds where you read.
 PACING = {'quiz': {'pace': 2}, 'shadowquiz': {'pace': 2}, 'zoomquiz': {'pace': 2}, 'skinquiz': {'pace': 2}, 'iconquiz': {'pace': 2},
           'daily': {'pace': 2}, 'everyrank': {'hold': 1.2}, 'seasonclimb': {'hold': 1.2}, 'newseason': {'hold': 1.2},
-          'bubblepromo': {'pace': 2}, 'appfilm': {'hold': 1.0}, 'higherlower': {'pace': 2}, 'pickrow': {'pace': 2}, 'wrrace': {'hold': 1.0},
+          'bubblepromo': {'pace': 2}, 'appfilm': {'hold': 1.0}, 'appnew': {'hold': 1.0}, 'higherlower': {'pace': 2}, 'pickrow': {'pace': 2}, 'wrrace': {'hold': 1.0},
           'gwdraw': {'pace': 2}, 'worlds': {'pace': 2}, 'numbers': {'pace': 2}}
 tl = Timeline(**PACING.get(KIND, {'hold': 1.5}))
 FOOTER = '\nUnofficial fan project, not affiliated with Supercell.'
@@ -2492,13 +2492,16 @@ def rr_scene(s, t, bt, lt):
 # (src/AppFilm.tsx), one Ranked game from the draft to the recap. Its footage
 # and numbers are the site's own answers, saved in $ASSETS/app-film by
 # app-film-capture.js and film.json; a one-off too.
-if KIND in ('bubblepromo', 'appfilm'):
+if KIND in ('bubblepromo', 'appfilm', 'appnew'):
     BP = f"{os.environ.get('ASSETS', '.')}/bubble-promo"
     if not all(os.path.exists(f'{BP}/{f}') for f in ('v3/meta.jpg', 'v3/review.jpg', 'nunito.woff2', 'map-15000026.png')):
         print('no panel captures in', BP); sys.exit(5)
     AFD = f"{os.environ.get('ASSETS', '.')}/app-film"
     if KIND == 'appfilm' and not os.path.exists(f'{AFD}/film.json'):
         print('no film data in', AFD); sys.exit(5)
+    AND_ = f"{os.environ.get('ASSETS', '.')}/app-new"
+    if KIND == 'appnew' and not os.path.exists(f'{AND_}/shots.json'):
+        print('no app footage in', AND_); sys.exit(5)
     _top = sorted((b for b in data['all'] if b.get('tier')), key=lambda b: -(b['score'] or 0))
     BP_ME = by_id.get(16000000) or _top[8]  # Shelly: the brawler everyone has
     BP_TOP = [b for b in _top if b['id'] != BP_ME['id']]
@@ -2681,6 +2684,37 @@ if KIND in ('bubblepromo', 'appfilm'):
             ('a2_outro', 0, 'Brawl Zone Bubble, on Google Play.', '*BRAWLZONE BUBBLE,* ON GOOGLE PLAY', 8,
              [(0.2, 'impact'), (1.4, 'pop'), (2.6, 'ding')]),
         ]
+    if KIND == 'appnew':
+        # appnew (2026-12-09, owner: "a video on the new features for the
+        # bubble app, from this version and the previous ones... really nice
+        # and pro"): 1.46 to 1.48, filmed on the emulator in film mode (made-up
+        # players, deploy/app-footage/film.py), the bubble over a game scene.
+        SCRIPT = [
+            ('n_hook', 0, 'Win three in a row, and your bubble catches fire.', 'WIN *3 IN A ROW,* AND YOUR BUBBLE *CATCHES FIRE*', 9,
+             [(0, 'riser'), (0.9, 'pop'), (1.5, 'pop'), (2.1, 'pop'), (2.8, 'impact'), (6.4, 'whoosh')]),
+            ('n_frost', 0, 'Lose two, and it freezes.', 'LOSE TWO, AND IT *FREEZES*', 6,
+             [(0.2, 'whoosh'), (1.6, 'impact')]),
+            ('n_share', 0, 'Then show off your streak.', 'THEN *SHOW OFF* YOUR STREAK', 6,
+             [(0.4, 'whoosh'), (1.4, 'pop'), (3.0, 'tap')]),
+            ('n_squad', 0, 'See which friends are on fire, right now.', 'SEE WHICH *FRIENDS* ARE *ON FIRE,* RIGHT NOW', 7,
+             [(0.3, 'whoosh'), (1.6, 'pop'), (2.2, 'pop'), (2.8, 'pop')]),
+            ('n_friend', 0, 'Tap one to cheer them on.', 'TAP ONE TO *CHEER THEM ON*', 6,
+             [(0.6, 'tap'), (1.2, 'whoosh'), (3.0, 'pop')]),
+            ('n_feed', 0, "Your squad's games, in one feed.", "YOUR *SQUAD'S GAMES,* IN ONE *FEED*", 6,
+             [(0.2, 'whoosh'), (2.4, 'pop')]),
+            ('n_race', 0, 'Race a friend to five wins.', '*RACE* A FRIEND TO *5 WINS*', 6,
+             [(0.3, 'impact'), (1.8, 'pop'), (3.0, 'ding')]),
+            ('n_home', 0, 'Meet your nemesis, and solve a daily puzzle.', 'MEET YOUR *NEMESIS,* AND SOLVE A *DAILY PUZZLE*', 7,
+             [(0.2, 'whoosh'), (1.0, 'impact'), (2.6, 'pop')]),
+            ('n_gift', 0, 'A free gift every day. Seven in a row, a new ring.', 'A *FREE GIFT* EVERY DAY. *7 IN A ROW,* A NEW RING', 9,
+             [(0.3, 'pop'), (1.0, 'ding'), (3.2, 'pop'), (3.5, 'pop'), (3.8, 'pop'), (4.1, 'pop'), (4.4, 'pop'), (4.7, 'pop'), (5.0, 'impact')]),
+            ('n_rings', 0, 'Pick the ring it wears over your game.', 'PICK THE *RING* IT WEARS OVER YOUR GAME', 8,
+             [(0.2, 'whoosh'), (2.2, 'whoosh'), (4.2, 'whoosh'), (6.2, 'pop')]),
+            ('n_classic', 0, 'And in every draft: picks, bans and counters.', 'AND IN EVERY DRAFT: *PICKS,* *BANS* AND *COUNTERS*', 8,
+             [(0.2, 'whoosh'), (2.2, 'whoosh'), (3.4, 'whoosh'), (4.6, 'whoosh')]),
+            ('n_outro', 0, 'Brawl Zone Bubble. Free on Google Play.', '*BRAWLZONE BUBBLE.* FREE ON GOOGLE PLAY', 8,
+             [(0.2, 'impact'), (1.4, 'pop'), (2.6, 'ding')]),
+        ]
     spoken = [f"{NUMS[num] + '.' if num else ''} {said}".strip() for _, num, said, *_ in SCRIPT]
     synth(spoken)
     for (kind, num, said, caption, least, cues), line in zip(SCRIPT, spoken):
@@ -2720,6 +2754,23 @@ if KIND in ('bubblepromo', 'appfilm'):
                        f'https://play.google.com/store/apps/details?id=net.brawlzone.bubble{FOOTER}\n'
                        '#brawlstars #brawlstarsranked #brawlstarstips #brawlzone #app',
     }
+    if KIND == 'appnew':
+        META = {
+            'title': 'Your bubble catches fire when you win 🔥 (free app) #Shorts',
+            'titles': {'pt-BR': 'Sua bolha pega fogo quando você ganha 🔥 (app grátis) #Shorts',
+                       'es-419': 'Tu burbuja se prende fuego cuando ganas 🔥 (app gratis) #Shorts',
+                       **more_titles(id='Gelembungmu terbakar saat kamu menang 🔥 (gratis) #Shorts',
+                                     de='Deine Bubble fängt Feuer, wenn du gewinnst 🔥 (kostenlos) #Shorts',
+                                     tr='Kazandığında balonun alev alıyor 🔥 (ücretsiz) #Shorts',
+                                     pl='Twoja bańka płonie, gdy wygrywasz 🔥 (za darmo) #Shorts')},
+            'description': "What's new in BrawlZone Bubble: win three Ranked games in a row and the bubble over your game catches "
+                           'fire, lose two and it freezes. Share your streak, see which friends are on fire, cheer them on, follow '
+                           "your squad's games in the feed, race a friend to five wins, meet your nemesis, solve the daily puzzle, "
+                           'and open a free gift every day (seven days in a row unlocks a new ring). Picks, bans and counters in '
+                           'every draft, as always. Free on Google Play \U0001f447\n\n'
+                           f'https://play.google.com/store/apps/details?id=net.brawlzone.bubble{FOOTER}\n'
+                           '#brawlstars #brawlstarsranked #brawlstarstips #brawlzone #app',
+        }
 
 
 # ================================================================ roastmains
@@ -3037,7 +3088,7 @@ if KIND == 'pickrow':
 # render paths can never disagree on content.
 PLAN_KINDS = ('quiz', 'shadowquiz', 'zoomquiz', 'skinquiz', 'iconquiz', 'everyrank', 'classrank', 'seasonclimb',
               'modes', 'ranks', 'stop', 'giveaway', 'drops', 'wrapped', 'roastmains',
-              'daily', 'broken', 'newbrawler', 'whatsnew', 'newseason', 'bubblepromo', 'appfilm',
+              'daily', 'broken', 'newbrawler', 'whatsnew', 'newseason', 'bubblepromo', 'appfilm', 'appnew',
               'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow', 'gwdraw', 'worlds', 'numbers')
 
 
@@ -3172,7 +3223,7 @@ def export_plan(out):
                 return v
             o.update({kk: wconv(v, k == 'wf_hero') for kk, v in s.items() if kk not in ('kind', 'start', 'len', 'modeKey')})
             if s.get('modeKey'): o['icon'] = mode_icon(s['modeKey'], A)
-        elif KIND in ('bubblepromo', 'appfilm'):
+        elif KIND in ('bubblepromo', 'appfilm', 'appnew'):
             o.update(vo={kk: v for kk, v in s['vo'].items() if kk != 'path'}, hits=s.get('hits', []), num=s.get('num', 0))
         elif k not in ('q_intro', 'q', 'q_outro', 'c_intro', 'c_outro'):
             o.update({kk: conv(v) for kk, v in s.items() if kk not in ('kind', 'start', 'len')})
@@ -3295,7 +3346,7 @@ def export_plan(out):
         plan.update(nb={'name': NAME, 'plain': R['name'], 'tier': R['tier'], 'rank': R['rank'], 'of': R['of'], 'battles': R['battles'],
                         'tags': [x.upper() for x in (R.get('rarity'), R.get('class')) if x], 'verdict': word, 'vcol': hexc(vcol)},
                     hero=save(HERO, 'c/hero.png'), mystery=save(MYSTERY, 'c/mystery.png'))
-    if KIND in ('bubblepromo', 'appfilm'):
+    if KIND in ('bubblepromo', 'appfilm', 'appnew'):
         # The voice and the sound effects as two WAVs next to the plan; the
         # job lays them with the music (the music ducks under the voice).
         import numpy as np, sfx
@@ -3311,7 +3362,7 @@ def export_plan(out):
             if sg['start'] > 0: cues.append((max(0, t0 - 0.16), 'whoosh', 0.6))
             for h, name in zip(sg['hits'], sg['sounds']):
                 cues.append((t0 + h * tl.step, name, 0.55 if name in ('tap', 'whoosh') else 0.85))
-            if sg['kind'] in ('bp_outro', 'a2_outro'): cues.append((max(0, t0 - 1.0), 'riser', 0.7))
+            if sg['kind'] in ('bp_outro', 'a2_outro', 'n_outro'): cues.append((max(0, t0 - 1.0), 'riser', 0.7))
         with wave.open(f'{out}/voice.wav', 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(VR); w.writeframes(vo[:int(tl.dur * VR)].tobytes())
         sfx.track(cues, tl.dur, f'{out}/sfx.wav')
@@ -3345,6 +3396,21 @@ def export_plan(out):
                 'season': AF['season'], 'reward': AF['reward'], 'rival': one(AF['rival']), 'top': one(AF['top']),
                 'orbit': [one(i)['face'] for i in AF['orbit']],
             })
+    if KIND == 'appnew':
+        # The footage as it came off the emulator (made-up players), cut and
+        # listed by hand in $ASSETS/app-new/shots.json: stills, clips and the
+        # boxes of the cards the film lifts off the screen. Copied as they are.
+        import shutil
+        os.makedirs(f'{A}/c/n', exist_ok=True)
+        SH = json.load(open(f'{AND_}/shots.json'))
+        for f in sorted(os.listdir(AND_)):
+            if f.endswith(('.jpg', '.png', '.mp4', '.webp')):
+                shutil.copy(f'{AND_}/{f}', f'{A}/c/n/{f}')
+        RKA = f"{os.environ.get('ASSETS', '.')}/ranked"
+        plan.update(film={**SH, 'dir': 'c/n/'},
+                    leagues={k: save(Image.open(f'{RKA}/league-{k}.png').convert('RGBA'), f'c/league-{k}.png')
+                             for k in ('mythic', 'legendary', 'masters') if os.path.exists(f'{RKA}/league-{k}.png')},
+                    top=[bz(b, full=True) for b in BP_TOP[:6]])
     if KIND == 'bubblepromo':
         BPA = f"{os.environ.get('ASSETS', '.')}/bubble-promo"
         # The panel as the app shows it, captured headless (v3/: every state
@@ -3433,7 +3499,7 @@ SCENE = {'quiz': quiz_scene, 'shadowquiz': quiz_scene, 'zoomquiz': quiz_scene, '
          'broken': broken_scene, 'ranks': ranks_scene, 'modes': modes_scene,
          'newbrawler': nb_scene, 'daily': daily_scene, 'everyrank': count_scene, 'classrank': count_scene, 'seasonclimb': count_scene,
          'stop': stop_scene, 'giveaway': giveaway_scene, 'drops': drops_scene, 'whatsnew': wn_scene,
-         'rankedrefresh': rr_scene, 'gwdraw': None, 'worlds': None, 'numbers': None, 'wrapped': None, 'roastmains': None, 'newseason': None, 'bubblepromo': None, 'appfilm': None,
+         'rankedrefresh': rr_scene, 'gwdraw': None, 'worlds': None, 'numbers': None, 'wrapped': None, 'roastmains': None, 'newseason': None, 'bubblepromo': None, 'appfilm': None, 'appnew': None,
          **{k: None for k in NEW_KINDS}}[KIND]
 
 

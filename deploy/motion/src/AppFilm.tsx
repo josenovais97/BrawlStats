@@ -691,7 +691,7 @@ const Streaks: React.FC<{u: number; kind: string}> = ({u, kind}) => {
   );
 };
 
-const Shot: React.FC<{seg: Segment; plan: any; spb: number; dur: number; Scene: React.FC<P>; into?: string; next?: string}> = ({seg, plan, spb, dur, Scene, into, next}) => {
+export const Shot: React.FC<{seg: Segment; plan: any; spb: number; dur: number; Scene: React.FC<P>; into?: string; next?: string}> = ({seg, plan, spb, dur, Scene, into, next}) => {
   const frame = useCurrentFrame() * 30 / plan.fps;
   const t = (seg.start * spb + frame) / 30;
   const inn = into ? swing(frame / CUT) : 1;
