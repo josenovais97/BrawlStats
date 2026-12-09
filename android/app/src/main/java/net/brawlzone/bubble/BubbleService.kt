@@ -662,6 +662,11 @@ class BubbleService : Service() {
 
         val host = FrameLayout(this).apply {
             setPadding(pad, pad, pad, pad)
+            // 1.48: the ring and the badge's shadow live in this padding. A
+            // FrameLayout clips to its padding by default, which cut the ring
+            // to a square until a result badge or a pulse switched it off.
+            clipToPadding = false
+            clipChildren = false
             addView(art, FrameLayout.LayoutParams(badge, badge))
         }
         /*
