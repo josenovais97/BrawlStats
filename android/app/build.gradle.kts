@@ -36,7 +36,7 @@ android {
      * to edge (see MainActivity.fitSystemBars).
      */
     targetSdk = 36
-    versionCode = 61
+    versionCode = 62
     versionName = "1.48"
 
     // The launcher name. The test build (qa, below) overrides it so it can sit
@@ -126,13 +126,16 @@ android {
   buildTypes {
     release {
       /*
-       * Shrinking left off deliberately. It would save under a megabyte on a
-       * three-megabyte app, and the things R8 breaks — reflection into the
-       * WebView, the manifest's service property — fail at runtime rather than
-       * at build time, which is the worst place to discover them for a build
-       * that ships to a phone by sideload with no crash reporting behind it.
+       * R8 on since 1.48 (62): Google Play flagged 0% obfuscation, fix by
+       * Feb 2027. It was off while the app was also a sideloaded APK with no
+       * crash reports, where an R8 break would surface only on phones. The
+       * app is Play-only now, and the bundle carries R8's mapping, so Play's
+       * crash reports show real names. The web pages' bridges keep their
+       * method names (proguard-rules.pro). qa inherits this through
+       * initWith, so the test APK runs exactly what ships.
        */
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       if (hasSigning) signingConfig = signingConfigs.getByName("release")
       // The real AdMob app and its one banner (1.46).
       manifestPlaceholders["admobAppId"] = "ca-app-pub-9381565116085110~9819416082"
