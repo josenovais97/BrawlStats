@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 dagen op rij! Tot morgen</string>
     <string name="gift_week_ring">7 dagen op rij! De Zonsopgang-ring is voorgoed van jou.</string>
     <string name="gift_week_boost">7 dagen op rij! 2× Pass-XP voor 24 uur</string>
+    <string name="tab_games">Potjes</string>
+    <string name="games_intro">Jouw ranked potjes en die van je vrienden, match voor match. Tik op de sessie van een vriend om hem aan te moedigen.</string>
+    <string name="games_empty">Deze week nog niets. Je ranked potjes verschijnen hier zodra je speelt, die van je vrienden ook.</string>
+    <string name="games_no_tag">Voeg je spelerstag toe om je ranked potjes hier match voor match te zien.</string>
+    <string name="games_sets">sets %1$d–%2$d</string>
+    <string name="games_more">+%1$d meer</string>
+    <string name="feed_all">Iedereen</string>
+    <string name="feed_me">Ik</string>
+    <string name="feed_friends">Vrienden</string>
+    <string name="day_today">Vandaag</string>
+    <string name="day_yesterday">Gisteren</string>
+    <string name="squad_season">Seizoen</string>
+    <string name="squad_rate" formatted="false">Winst %</string>
+    <string name="sets_title">Best-of-three-sets</string>
+    <string name="sets_won_rate">%1$s van de sets gewonnen</string>
+    <string name="sets_games">Potjes %1$d–%2$d</string>
+    <string name="sets_sweeps">2–0-winst</string>
+    <string name="sets_comebacks">Comebacks na 0–1</string>
+    <string name="sets_game3">Derde potjes</string>
+    <string name="sets_closed">Sets gewonnen na 1–0</string>
+    <string name="sets_note">Vanaf Mythisch is elke ranked match een best-of-three. Geteld uit de potjes die deze telefoon bewaarde.</string>
+    <string name="maps_title">Jouw maps dit seizoen</string>
+    <string name="maps_note">Maps met 3 potjes of meer, de beste eerst.</string>
+    <string name="giveaway_title">Giveaway</string>
+    <string name="giveaway_prize">Win %2$s · %1$d prijzen</string>
+    <string name="giveaway_next">Volgende trekking over %1$s</string>
+    <string name="giveaway_days_hours">%1$d d %2$d u</string>
+    <string name="giveaway_hours_minutes">%1$d u %2$d min</string>
+    <string name="giveaway_minutes">%1$d min</string>
+    <string name="giveaway_over">Nu geen giveaway</string>
+    <string name="giveaway_winners">Winnaars: %1$s</string>
+    <string name="giveaway_enter">Gratis meedoen</string>
+    <string name="giveaway_see">Alle winnaars bekijken</string>
 </resources>

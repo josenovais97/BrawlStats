@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 dias seguidos! Volte amanhã</string>
     <string name="gift_week_ring">7 dias seguidos! O anel Alvorada é seu para sempre.</string>
     <string name="gift_week_boost">7 dias seguidos! 2× XP do Pass por 24 horas</string>
+    <string name="tab_games">Partidas</string>
+    <string name="games_intro">Suas partidas de Ranqueado e as dos seus amigos, jogo a jogo. Toque na sessão de um amigo para dar uma força.</string>
+    <string name="games_empty">Nada esta semana ainda. Suas partidas de Ranqueado aparecem aqui depois que você joga, e as dos seus amigos também.</string>
+    <string name="games_no_tag">Adicione sua tag de jogador para ver suas partidas de Ranqueado aqui, jogo a jogo.</string>
+    <string name="games_sets">séries %1$d–%2$d</string>
+    <string name="games_more">+%1$d</string>
+    <string name="feed_all">Todos</string>
+    <string name="feed_me">Eu</string>
+    <string name="feed_friends">Amigos</string>
+    <string name="day_today">Hoje</string>
+    <string name="day_yesterday">Ontem</string>
+    <string name="squad_season">Temporada</string>
+    <string name="squad_rate" formatted="false">Vitórias %</string>
+    <string name="sets_title">Séries melhor de três</string>
+    <string name="sets_won_rate">%1$s das séries vencidas</string>
+    <string name="sets_games">Partidas %1$d–%2$d</string>
+    <string name="sets_sweeps">Vitórias 2–0</string>
+    <string name="sets_comebacks">Viradas após 0–1</string>
+    <string name="sets_game3">Jogos 3</string>
+    <string name="sets_closed">Séries vencidas após 1–0</string>
+    <string name="sets_note">Do Mítico para cima, cada partida de Ranqueado é melhor de três. Contado com as partidas que este celular guardou.</string>
+    <string name="maps_title">Seus mapas nesta temporada</string>
+    <string name="maps_note">Mapas com 3 partidas ou mais, os melhores primeiro.</string>
+    <string name="giveaway_title">Sorteio</string>
+    <string name="giveaway_prize">Ganhe %2$s · %1$d prêmios</string>
+    <string name="giveaway_next">Próximo sorteio em %1$s</string>
+    <string name="giveaway_days_hours">%1$d d %2$d h</string>
+    <string name="giveaway_hours_minutes">%1$d h %2$d min</string>
+    <string name="giveaway_minutes">%1$d min</string>
+    <string name="giveaway_over">Nenhum sorteio agora</string>
+    <string name="giveaway_winners">Vencedores: %1$s</string>
+    <string name="giveaway_enter">Participe grátis</string>
+    <string name="giveaway_see">Ver todos os vencedores</string>
 </resources>

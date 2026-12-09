@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 dni z rzędu! Do jutra</string>
     <string name="gift_week_ring">7 dni z rzędu! Pierścień Świt jest twój na zawsze.</string>
     <string name="gift_week_boost">7 dni z rzędu! 2× XP z Passa na 24 godziny</string>
+    <string name="tab_games">Gry</string>
+    <string name="games_intro">Twoje gry rankingowe i twoich znajomych, mecz po meczu. Dotknij sesji znajomego, żeby mu kibicować.</string>
+    <string name="games_empty">W tym tygodniu jeszcze nic. Twoje gry rankingowe pojawią się tu, gdy zagrasz, i gry znajomych też.</string>
+    <string name="games_no_tag">Dodaj swój tag gracza, żeby widzieć tu swoje gry rankingowe, mecz po meczu.</string>
+    <string name="games_sets">sety %1$d–%2$d</string>
+    <string name="games_more">+%1$d więcej</string>
+    <string name="feed_all">Wszyscy</string>
+    <string name="feed_me">Ja</string>
+    <string name="feed_friends">Znajomi</string>
+    <string name="day_today">Dzisiaj</string>
+    <string name="day_yesterday">Wczoraj</string>
+    <string name="squad_season">Sezon</string>
+    <string name="squad_rate" formatted="false">% wygranych</string>
+    <string name="sets_title">Sety do dwóch wygranych</string>
+    <string name="sets_won_rate">%1$s wygranych setów</string>
+    <string name="sets_games">Gry %1$d–%2$d</string>
+    <string name="sets_sweeps">Wygrane 2–0</string>
+    <string name="sets_comebacks">Powroty z 0–1</string>
+    <string name="sets_game3">Trzecie gry</string>
+    <string name="sets_closed">Sety wygrane po 1–0</string>
+    <string name="sets_note">Od Mitycznej rangi każdy mecz rankingowy to set do dwóch wygranych. Liczone z gier zapisanych na tym telefonie.</string>
+    <string name="maps_title">Twoje mapy w tym sezonie</string>
+    <string name="maps_note">Mapy z 3 grami lub więcej, najlepsze najpierw.</string>
+    <string name="giveaway_title">Konkurs</string>
+    <string name="giveaway_prize">Wygraj %2$s · %1$d nagród</string>
+    <string name="giveaway_next">Następne losowanie za %1$s</string>
+    <string name="giveaway_days_hours">%1$d d %2$d h</string>
+    <string name="giveaway_hours_minutes">%1$d h %2$d min</string>
+    <string name="giveaway_minutes">%1$d min</string>
+    <string name="giveaway_over">Teraz nie ma konkursu</string>
+    <string name="giveaway_winners">Zwycięzcy: %1$s</string>
+    <string name="giveaway_enter">Weź udział za darmo</string>
+    <string name="giveaway_see">Zobacz wszystkich zwycięzców</string>
 </resources>

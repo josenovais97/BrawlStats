@@ -49,11 +49,13 @@ internal object Tabs {
     const val FEED = 6
     // 2026-12-02: the daily challenge, a web page opened from its Home card (no bar button).
     const val DAILY = 7
+    // 1.49: the giveaway, a web page opened from its Home card (no bar button).
+    const val GIVEAWAY = 8
     val PAGES = intArrayOf(
         R.id.scroll, R.id.scroll_season, R.id.page_profile, R.id.page_builds, R.id.scroll_squad, R.id.scroll_settings, R.id.scroll_feed,
-        R.id.page_daily,
+        R.id.page_daily, R.id.page_giveaway,
     )
-    val NAMES = arrayOf("home", "season", "profile", "builds", "squad", "settings", "feed", "daily")
+    val NAMES = arrayOf("home", "season", "profile", "builds", "squad", "settings", "feed", "daily", "giveaway")
 
     /** A bottom bar button: the page it opens, the button, its icon and its label. */
     class Bar(val page: Int, val button: Int, val icon: Int, val label: Int)
@@ -122,6 +124,7 @@ internal fun MainActivity.paintHome() {
     findViewById<View>(R.id.first_run).visibility = if (Welcome.wasBubbleUsed(this)) View.GONE else View.VISIBLE
     paintStart()
     paintDaily()
+    paintGiveaway()
     paintToday(tag)
     paintHomeStreak()
     paintHomeFight()

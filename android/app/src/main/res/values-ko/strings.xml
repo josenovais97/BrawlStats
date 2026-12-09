@@ -779,4 +779,37 @@
     <string name="gift_week_done">7일 연속! 내일 만나요</string>
     <string name="gift_week_ring">7일 연속! 선라이즈 링은 이제 영원히 당신 거예요.</string>
     <string name="gift_week_boost">7일 연속! 24시간 동안 패스 XP 2배</string>
+    <string name="tab_games">경기</string>
+    <string name="games_intro">나와 친구들의 경쟁전 경기를 한 판씩. 친구의 세션을 눌러 응원하세요.</string>
+    <string name="games_empty">이번 주엔 아직 없어요. 경쟁전을 하면 여기 나타나요. 친구들 경기도요.</string>
+    <string name="games_no_tag">플레이어 태그를 추가하면 여기서 경쟁전 경기를 한 판씩 볼 수 있어요.</string>
+    <string name="games_sets">세트 %1$d–%2$d</string>
+    <string name="games_more">+%1$d개 더</string>
+    <string name="feed_all">모두</string>
+    <string name="feed_me">나</string>
+    <string name="feed_friends">친구</string>
+    <string name="day_today">오늘</string>
+    <string name="day_yesterday">어제</string>
+    <string name="squad_season">시즌</string>
+    <string name="squad_rate" formatted="false">승률</string>
+    <string name="sets_title">3판 2선승 세트</string>
+    <string name="sets_won_rate">세트 승률 %1$s</string>
+    <string name="sets_games">경기 %1$d–%2$d</string>
+    <string name="sets_sweeps">2–0 승리</string>
+    <string name="sets_comebacks">0–1 역전승</string>
+    <string name="sets_game3">3세트</string>
+    <string name="sets_closed">1–0 후 이긴 세트</string>
+    <string name="sets_note">미식 이상에서는 경쟁전 매치가 3판 2선승이에요. 이 폰이 저장한 경기로 계산했어요.</string>
+    <string name="maps_title">이번 시즌 내 맵</string>
+    <string name="maps_note">3경기 이상 한 맵, 좋은 순.</string>
+    <string name="giveaway_title">이벤트</string>
+    <string name="giveaway_prize">%2$s 받기 · %1$d명</string>
+    <string name="giveaway_next">다음 추첨까지 %1$s</string>
+    <string name="giveaway_days_hours">%1$d일 %2$d시간</string>
+    <string name="giveaway_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="giveaway_minutes">%1$d분</string>
+    <string name="giveaway_over">지금은 이벤트가 없어요</string>
+    <string name="giveaway_winners">당첨자: %1$s</string>
+    <string name="giveaway_enter">무료로 참여</string>
+    <string name="giveaway_see">당첨자 모두 보기</string>
 </resources>

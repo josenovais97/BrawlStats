@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 дней подряд! До завтра</string>
     <string name="gift_week_ring">7 дней подряд! Кольцо «Рассвет» теперь твоё навсегда.</string>
     <string name="gift_week_boost">7 дней подряд! 2× XP пропуска на 24 часа</string>
+    <string name="tab_games">Игры</string>
+    <string name="games_intro">Твои рейтинговые игры и игры друзей, матч за матчем. Нажми на сессию друга, чтобы поддержать его.</string>
+    <string name="games_empty">На этой неделе пока пусто. Твои рейтинговые игры появятся здесь, когда сыграешь, и игры друзей тоже.</string>
+    <string name="games_no_tag">Добавь свой тег игрока, чтобы видеть здесь свои рейтинговые игры, матч за матчем.</string>
+    <string name="games_sets">сеты %1$d–%2$d</string>
+    <string name="games_more">ещё %1$d</string>
+    <string name="feed_all">Все</string>
+    <string name="feed_me">Я</string>
+    <string name="feed_friends">Друзья</string>
+    <string name="day_today">Сегодня</string>
+    <string name="day_yesterday">Вчера</string>
+    <string name="squad_season">Сезон</string>
+    <string name="squad_rate" formatted="false">% побед</string>
+    <string name="sets_title">Сеты до двух побед</string>
+    <string name="sets_won_rate">%1$s сетов выиграно</string>
+    <string name="sets_games">Игры %1$d–%2$d</string>
+    <string name="sets_sweeps">Победы 2:0</string>
+    <string name="sets_comebacks">Камбэки после 0:1</string>
+    <string name="sets_game3">Третьи игры</string>
+    <string name="sets_closed">Сеты, выигранные после 1:0</string>
+    <string name="sets_note">С Мифического ранга каждый рейтинговый матч идёт до двух побед. Посчитано по играм, сохранённым на этом телефоне.</string>
+    <string name="maps_title">Твои карты в этом сезоне</string>
+    <string name="maps_note">Карты с 3 играми и больше, лучшие сверху.</string>
+    <string name="giveaway_title">Розыгрыш</string>
+    <string name="giveaway_prize">Выиграй %2$s · призов: %1$d</string>
+    <string name="giveaway_next">Следующий розыгрыш через %1$s</string>
+    <string name="giveaway_days_hours">%1$d д %2$d ч</string>
+    <string name="giveaway_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="giveaway_minutes">%1$d мин</string>
+    <string name="giveaway_over">Сейчас розыгрыша нет</string>
+    <string name="giveaway_winners">Победители: %1$s</string>
+    <string name="giveaway_enter">Участвовать бесплатно</string>
+    <string name="giveaway_see">Все победители</string>
 </resources>

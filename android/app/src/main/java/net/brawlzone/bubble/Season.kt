@@ -51,6 +51,10 @@ object Season {
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    /** 1.49: the running season's first day as kept here (Tally keeps the whole season), or null before the first check. */
+    fun startMillis(context: Context): Long? =
+        prefs(context).getString(KEY_NOW, null)?.let { runCatching { JSONObject(it).optString("from") }.getOrNull() }?.let { startMs(it) }
+
     private fun startMs(day: String): Long? =
         runCatching { LocalDate.parse(day).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() }.getOrNull()
 

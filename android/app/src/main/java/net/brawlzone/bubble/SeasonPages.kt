@@ -307,6 +307,9 @@ private fun MainActivity.paintStats(box: LinearLayout, data: SeasonData.Data?) {
         }
     }
 
+    // 1.49: best-of-three sets and the player's maps, from the games the phone kept.
+    paintSetsAndMaps(box, data)
+
     val lines = coachLines(data)
     if (lines.isNotEmpty()) {
         box.addView(
@@ -549,4 +552,104 @@ internal fun MainActivity.openSiteSeason() {
     val lang = AppLang.current(this).lowercase().substringBefore('-')
     val prefix = if (lang in setOf("es", "pt", "tr", "de", "ru", "fr")) "/$lang" else ""
     runCatching { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("${Http.SITE}$prefix/player/$tag#ranked"))) }
+}
+
+/**
+ * 1.49 (owner 2026-12-09: "season page is quite nice, include more stats ...
+ * keep in mind that mythic + the games are best of 3"): the season's sets
+ * (Sets) and the player's maps, both from the games this phone kept (Tally
+ * keeps the whole season since 1.49). Each card only once it has something
+ * to say: three decided sets, maps with three games or more.
+ */
+private fun MainActivity.paintSetsAndMaps(box: LinearLayout, data: SeasonData.Data) {
+    val tag = Account.tag(this)
+    if (tag.isEmpty()) return
+    fun day(d: String?) = d?.let { runCatching { java.time.LocalDate.parse(it).atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli() }.getOrNull() }
+    val from = day(data.from) ?: return
+    val to = day(data.to) ?: Long.MAX_VALUE
+    val games = Tally.battles(this, tag).filter { it.at in from until to }
+    if (games.isEmpty()) return
+    val sets = Sets.group(games)
+    val sum = Sets.summary(sets)
+    if (sum.sets >= 3) {
+        box.addView(
+            Ui.card(this, 12).apply {
+                below(12)
+                addView(Ui.text(this@paintSetsAndMaps, getString(R.string.sets_title), 17f, bold = true))
+                addView(
+                    Ui.row(this@paintSetsAndMaps, 14).apply {
+                        gravity = Gravity.CENTER_VERTICAL
+                        addView(Ui.text(this@paintSetsAndMaps, "${sum.won}–${sum.sets - sum.won}", 40f, if (sum.won * 2 >= sum.sets) Ui.VICTORY else Ui.LOSS, bold = true).apply { includeFontPadding = false })
+                        addView(
+                            Ui.column(this@paintSetsAndMaps, 2).apply {
+                                addView(Ui.text(this@paintSetsAndMaps, getString(R.string.sets_won_rate, percent(sum.won.toDouble() / sum.sets)), 15f, bold = true))
+                                addView(Ui.text(this@paintSetsAndMaps, getString(R.string.sets_games, games.count { it.win }, games.count { !it.win }), 12.5f, Ui.MUTED))
+                            }.grow(),
+                        )
+                    },
+                )
+                addView(Ui.winBar(this@paintSetsAndMaps, sum.won, sum.sets, 10))
+                fun tile(value: String, label: Int, color: Int = 0xFFEEF1FA.toInt()) =
+                    Ui.tile(this@paintSetsAndMaps, value, getString(label), color).grow()
+                addView(
+                    Ui.row(this@paintSetsAndMaps, 8).apply {
+                        addView(tile(whole(sum.sweeps), R.string.sets_sweeps, Ui.VICTORY))
+                        addView(tile(whole(sum.comebacks), R.string.sets_comebacks, Ui.GOLD))
+                    },
+                )
+                addView(
+                    Ui.row(this@paintSetsAndMaps, 8).apply {
+                        addView(tile(if (sum.deciders > 0) "${sum.decidersWon}–${sum.deciders - sum.decidersWon}" else "–", R.string.sets_game3, if (sum.deciders == 0) Ui.MUTED else if (sum.decidersWon * 2 >= sum.deciders) Ui.VICTORY else Ui.LOSS))
+                        addView(tile(if (sum.firstWon > 0) percent(sum.firstWonThenSet.toDouble() / sum.firstWon) else "–", R.string.sets_closed))
+                    },
+                )
+                addView(Ui.caption(this@paintSetsAndMaps, getString(R.string.sets_note)))
+            },
+        )
+    }
+
+    data class MapRow(val name: String, val mode: String?, val wins: Int, val games: Int)
+    val maps = games.filter { (it.map ?: it.mapKey) != null }
+        .groupBy { it.mapKey ?: it.map!! }
+        .map { (_, list) -> MapRow(list.last().map ?: list.last().mapKey!!, list.last().mode, list.count { it.win }, list.size) }
+        .filter { it.games >= 3 }
+        .sortedWith(compareByDescending<MapRow> { it.wins.toDouble() / it.games }.thenByDescending { it.games })
+    if (maps.size >= 2) {
+        val shown = if (maps.size <= 7) maps else maps.take(4) + maps.takeLast(3)
+        val icons = Me.last(this)?.modeIcons.orEmpty()
+        box.addView(
+            Ui.card(this, 0).apply {
+                below(12)
+                setPadding(Ui.px(this@paintSetsAndMaps, 14), Ui.px(this@paintSetsAndMaps, 12), Ui.px(this@paintSetsAndMaps, 14), Ui.px(this@paintSetsAndMaps, 8))
+                addView(Ui.text(this@paintSetsAndMaps, getString(R.string.maps_title), 17f, bold = true).apply { setPadding(0, 0, 0, Ui.px(this@paintSetsAndMaps, 6)) })
+                for ((i, m) in shown.withIndex()) {
+                    if (i > 0) addView(View(this@paintSetsAndMaps).apply {
+                        setBackgroundColor(getColor(R.color.surface_3))
+                        layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this@paintSetsAndMaps, 1))
+                    })
+                    addView(
+                        Ui.row(this@paintSetsAndMaps, 10).apply {
+                            minimumHeight = Ui.px(this@paintSetsAndMaps, 44)
+                            gravity = Gravity.CENTER_VERTICAL
+                            val icon = Ui.image(this@paintSetsAndMaps, 24, 6)
+                            icon.background = null
+                            addView(icon)
+                            Ui.load(this@paintSetsAndMaps, icon, m.mode?.let { icons[it] })
+                            addView(Ui.text(this@paintSetsAndMaps, m.name, 14.5f, bold = true, lines = 1).grow())
+                            addView(Ui.text(this@paintSetsAndMaps, "${m.wins}–${m.games - m.wins}", 13.5f, Ui.MUTED, lines = 1).apply {
+                                layoutParams = LinearLayout.LayoutParams(Ui.px(this@paintSetsAndMaps, 52), LinearLayout.LayoutParams.WRAP_CONTENT)
+                                gravity = Gravity.END
+                            })
+                            val rate = m.wins.toDouble() / m.games
+                            addView(Ui.text(this@paintSetsAndMaps, percent(rate), 15f, if (rate >= 0.5) Ui.VICTORY else Ui.LOSS, bold = true, lines = 1).apply {
+                                layoutParams = LinearLayout.LayoutParams(Ui.px(this@paintSetsAndMaps, 56), LinearLayout.LayoutParams.WRAP_CONTENT)
+                                gravity = Gravity.END
+                            })
+                        },
+                    )
+                }
+                addView(Ui.caption(this@paintSetsAndMaps, getString(R.string.maps_note)).apply { setPadding(0, Ui.px(this@paintSetsAndMaps, 6), 0, 0) })
+            },
+        )
+    }
 }

@@ -786,4 +786,37 @@
     <string name="gift_week_done">7 days in a row! Back tomorrow</string>
     <string name="gift_week_ring">7 days in a row! The Sunrise ring is yours to keep.</string>
     <string name="gift_week_boost">7 days in a row! 2× Pass XP for 24 hours</string>
+    <string name="tab_games">Games</string>
+    <string name="games_intro">Your Ranked games and your friends\', match by match. Tap a friend\'s session to cheer them on.</string>
+    <string name="games_empty">Nothing this week yet. Your Ranked games show up here after you play, and your friends\' too.</string>
+    <string name="games_no_tag">Add your player tag to see your Ranked games here, match by match.</string>
+    <string name="games_sets">sets %1$d–%2$d</string>
+    <string name="games_more">+%1$d more</string>
+    <string name="feed_all">Everyone</string>
+    <string name="feed_me">Me</string>
+    <string name="feed_friends">Friends</string>
+    <string name="day_today">Today</string>
+    <string name="day_yesterday">Yesterday</string>
+    <string name="squad_season">Season</string>
+    <string name="squad_rate" formatted="false">Win rate</string>
+    <string name="sets_title">Best-of-three sets</string>
+    <string name="sets_won_rate">%1$s of sets won</string>
+    <string name="sets_games">Games %1$d–%2$d</string>
+    <string name="sets_sweeps">2–0 wins</string>
+    <string name="sets_comebacks">Comebacks from 0–1</string>
+    <string name="sets_game3">Game 3s</string>
+    <string name="sets_closed">Sets won after 1–0</string>
+    <string name="sets_note">From Mythic up a Ranked match is a best of three. Counted from the games this phone kept.</string>
+    <string name="maps_title">Your maps this season</string>
+    <string name="maps_note">Maps with 3 games or more, best first.</string>
+    <string name="giveaway_title">Giveaway</string>
+    <string name="giveaway_prize">Win %2$s · %1$d prizes</string>
+    <string name="giveaway_next">Next draw in %1$s</string>
+    <string name="giveaway_days_hours">%1$d d %2$d h</string>
+    <string name="giveaway_hours_minutes">%1$d h %2$d min</string>
+    <string name="giveaway_minutes">%1$d min</string>
+    <string name="giveaway_over">No giveaway right now</string>
+    <string name="giveaway_winners">Winners: %1$s</string>
+    <string name="giveaway_enter">Enter for free</string>
+    <string name="giveaway_see">See all winners</string>
 </resources>

@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 jours d\'affilée ! À demain</string>
     <string name="gift_week_ring">7 jours d\'affilée ! L\'anneau Aube est à toi pour de bon.</string>
     <string name="gift_week_boost">7 jours d\'affilée ! 2× XP de Pass pendant 24 heures</string>
+    <string name="tab_games">Parties</string>
+    <string name="games_intro">Tes parties classées et celles de tes amis, match par match. Touche la session d\'un ami pour l\'encourager.</string>
+    <string name="games_empty">Rien cette semaine pour l\'instant. Tes parties classées s\'affichent ici après avoir joué, celles de tes amis aussi.</string>
+    <string name="games_no_tag">Ajoute ton tag de joueur pour voir tes parties classées ici, match par match.</string>
+    <string name="games_sets">sets %1$d–%2$d</string>
+    <string name="games_more">+%1$d</string>
+    <string name="feed_all">Tous</string>
+    <string name="feed_me">Moi</string>
+    <string name="feed_friends">Amis</string>
+    <string name="day_today">Aujourd\'hui</string>
+    <string name="day_yesterday">Hier</string>
+    <string name="squad_season">Saison</string>
+    <string name="squad_rate" formatted="false">% victoires</string>
+    <string name="sets_title">Sets au meilleur des trois</string>
+    <string name="sets_won_rate">%1$s des sets gagnés</string>
+    <string name="sets_games">Parties %1$d–%2$d</string>
+    <string name="sets_sweeps">Victoires 2–0</string>
+    <string name="sets_comebacks">Remontées depuis 0–1</string>
+    <string name="sets_game3">Manches 3</string>
+    <string name="sets_closed">Sets gagnés après 1–0</string>
+    <string name="sets_note">À partir de Mythique, chaque match classé se joue au meilleur des trois. Compté sur les parties gardées par ce téléphone.</string>
+    <string name="maps_title">Tes cartes cette saison</string>
+    <string name="maps_note">Cartes avec 3 parties ou plus, les meilleures d\'abord.</string>
+    <string name="giveaway_title">Concours</string>
+    <string name="giveaway_prize">Gagne %2$s · %1$d lots</string>
+    <string name="giveaway_next">Prochain tirage dans %1$s</string>
+    <string name="giveaway_days_hours">%1$d j %2$d h</string>
+    <string name="giveaway_hours_minutes">%1$d h %2$d min</string>
+    <string name="giveaway_minutes">%1$d min</string>
+    <string name="giveaway_over">Pas de concours en ce moment</string>
+    <string name="giveaway_winners">Gagnants : %1$s</string>
+    <string name="giveaway_enter">Participer gratuitement</string>
+    <string name="giveaway_see">Voir tous les gagnants</string>
 </resources>

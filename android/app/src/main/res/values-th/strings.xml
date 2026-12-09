@@ -779,4 +779,37 @@
     <string name="gift_week_done">ครบ 7 วันติด! เจอกันพรุ่งนี้</string>
     <string name="gift_week_ring">ครบ 7 วันติด! วงแหวนรุ่งอรุณเป็นของคุณตลอดไป</string>
     <string name="gift_week_boost">ครบ 7 วันติด! XP พาส 2 เท่า 24 ชั่วโมง</string>
+    <string name="tab_games">เกม</string>
+    <string name="games_intro">เกมแรงค์ของคุณและเพื่อน ทีละแมตช์ แตะเซสชันของเพื่อนเพื่อเชียร์</string>
+    <string name="games_empty">สัปดาห์นี้ยังไม่มีอะไร เกมแรงค์ของคุณจะขึ้นที่นี่หลังเล่น ของเพื่อนก็เช่นกัน</string>
+    <string name="games_no_tag">เพิ่มแท็กผู้เล่นเพื่อดูเกมแรงค์ของคุณที่นี่ ทีละแมตช์</string>
+    <string name="games_sets">เซ็ต %1$d–%2$d</string>
+    <string name="games_more">+อีก %1$d</string>
+    <string name="feed_all">ทั้งหมด</string>
+    <string name="feed_me">ฉัน</string>
+    <string name="feed_friends">เพื่อน</string>
+    <string name="day_today">วันนี้</string>
+    <string name="day_yesterday">เมื่อวาน</string>
+    <string name="squad_season">ซีซัน</string>
+    <string name="squad_rate" formatted="false">% ชนะ</string>
+    <string name="sets_title">เซ็ตแบบ 2 ใน 3</string>
+    <string name="sets_won_rate">ชนะ %1$s ของเซ็ต</string>
+    <string name="sets_games">เกม %1$d–%2$d</string>
+    <string name="sets_sweeps">ชนะ 2–0</string>
+    <string name="sets_comebacks">พลิกกลับจาก 0–1</string>
+    <string name="sets_game3">เกมที่ 3</string>
+    <string name="sets_closed">ชนะเซ็ตหลังนำ 1–0</string>
+    <string name="sets_note">ตั้งแต่ระดับมิธิกขึ้นไป ทุกแมตช์แรงค์เป็นแบบ 2 ใน 3 นับจากเกมที่โทรศัพท์เครื่องนี้เก็บไว้</string>
+    <string name="maps_title">แผนที่ของคุณซีซันนี้</string>
+    <string name="maps_note">แผนที่ที่เล่น 3 เกมขึ้นไป ดีที่สุดก่อน</string>
+    <string name="giveaway_title">แจกของรางวัล</string>
+    <string name="giveaway_prize">ลุ้น %2$s · %1$d รางวัล</string>
+    <string name="giveaway_next">จับรางวัลครั้งถัดไปในอีก %1$s</string>
+    <string name="giveaway_days_hours">%1$d วัน %2$d ชม.</string>
+    <string name="giveaway_hours_minutes">%1$d ชม. %2$d นาที</string>
+    <string name="giveaway_minutes">%1$d นาที</string>
+    <string name="giveaway_over">ตอนนี้ไม่มีกิจกรรมแจก</string>
+    <string name="giveaway_winners">ผู้ชนะ: %1$s</string>
+    <string name="giveaway_enter">ร่วมสนุกฟรี</string>
+    <string name="giveaway_see">ดูผู้ชนะทั้งหมด</string>
 </resources>

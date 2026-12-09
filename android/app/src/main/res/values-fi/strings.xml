@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 päivää putkeen! Huomiseen</string>
     <string name="gift_week_ring">7 päivää putkeen! Aamurusko-rengas on nyt pysyvästi sinun.</string>
     <string name="gift_week_boost">7 päivää putkeen! 2× Pass-XP 24 tunniksi</string>
+    <string name="tab_games">Pelit</string>
+    <string name="games_intro">Sinun ja kavereidesi rankatut pelit ottelu kerrallaan. Napauta kaverin sessiota kannustaaksesi.</string>
+    <string name="games_empty">Tällä viikolla ei vielä mitään. Rankatut pelisi näkyvät täällä pelattuasi, kavereidesi myös.</string>
+    <string name="games_no_tag">Lisää pelaajatagisi nähdäksesi rankatut pelisi täällä ottelu kerrallaan.</string>
+    <string name="games_sets">erät %1$d–%2$d</string>
+    <string name="games_more">+%1$d lisää</string>
+    <string name="feed_all">Kaikki</string>
+    <string name="feed_me">Minä</string>
+    <string name="feed_friends">Kaverit</string>
+    <string name="day_today">Tänään</string>
+    <string name="day_yesterday">Eilen</string>
+    <string name="squad_season">Kausi</string>
+    <string name="squad_rate" formatted="false">Voitto-%</string>
+    <string name="sets_title">Paras kolmesta -erät</string>
+    <string name="sets_won_rate">%1$s eristä voitettu</string>
+    <string name="sets_games">Pelit %1$d–%2$d</string>
+    <string name="sets_sweeps">2–0-voitot</string>
+    <string name="sets_comebacks">Nousut 0–1:stä</string>
+    <string name="sets_game3">Kolmannet pelit</string>
+    <string name="sets_closed">Voitetut erät 1–0:n jälkeen</string>
+    <string name="sets_note">Myyttisestä ylöspäin jokainen rankattu ottelu on paras kolmesta. Laskettu tämän puhelimen tallentamista peleistä.</string>
+    <string name="maps_title">Karttasi tällä kaudella</string>
+    <string name="maps_note">Kartat, joilla 3 peliä tai enemmän, parhaat ensin.</string>
+    <string name="giveaway_title">Arvonta</string>
+    <string name="giveaway_prize">Voita %2$s · %1$d palkintoa</string>
+    <string name="giveaway_next">Seuraava arvonta %1$s päästä</string>
+    <string name="giveaway_days_hours">%1$d pv %2$d t</string>
+    <string name="giveaway_hours_minutes">%1$d t %2$d min</string>
+    <string name="giveaway_minutes">%1$d min</string>
+    <string name="giveaway_over">Ei arvontaa juuri nyt</string>
+    <string name="giveaway_winners">Voittajat: %1$s</string>
+    <string name="giveaway_enter">Osallistu ilmaiseksi</string>
+    <string name="giveaway_see">Näytä kaikki voittajat</string>
 </resources>

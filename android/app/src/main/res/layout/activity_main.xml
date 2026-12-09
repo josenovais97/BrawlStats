@@ -983,6 +983,15 @@
                     android:orientation="vertical"
                     android:visibility="gone" />
 
+                <!-- 1.49: the giveaway (Giveaway): the prize and the next draw, or the last winners. -->
+                <LinearLayout
+                    android:id="@+id/home_giveaway"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <!-- 1.47: last week in Ranked (WeekRecap), shown all week until hidden. -->
                 <LinearLayout
                     android:id="@+id/home_week"
@@ -2367,7 +2376,7 @@
                     android:id="@+id/feed_page_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/tab_feed"
+                    android:text="@string/tab_games"
                     android:textColor="@color/foreground"
                     android:textSize="26sp"
                     android:textStyle="bold" />
@@ -2377,11 +2386,17 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:lineSpacingMultiplier="1.2"
-                    android:text="@string/feed_intro"
+                    android:text="@string/games_intro"
                     android:textColor="@color/muted"
                     android:textSize="13sp" />
 
-                <!-- No friends yet: what the feed is, and the way to Squad. -->
+                <LinearLayout
+                    android:id="@+id/feed_page_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical" />
+                <!-- 1.49: under the games: no tag yet, or no friends yet (their games show here too). -->
                 <LinearLayout
                     android:id="@+id/feed_page_none"
                     android:layout_width="match_parent"
@@ -2416,12 +2431,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/feed_page_list"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="vertical" />
             </LinearLayout>
         </ScrollView>
 
@@ -4120,6 +4129,34 @@
                 android:visibility="gone" />
         </FrameLayout>
 
+        <!-- 1.49: the giveaway, brawlzone.net/giveaway/app (WebTabs, Giveaway). -->
+        <FrameLayout
+            android:id="@+id/page_giveaway"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/background"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@+id/giveaway_spinner"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/brand"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/giveaway_retry"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:padding="32dp"
+                android:text="@string/panel_retry"
+                android:textColor="@color/muted"
+                android:textSize="15sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
     </FrameLayout>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
@@ -4286,7 +4323,7 @@
                 android:maxLines="1"
                 android:paddingStart="2dp"
                 android:paddingEnd="2dp"
-                android:text="@string/tab_feed"
+                android:text="@string/tab_games"
                 android:textColor="@color/muted"
                 android:textSize="11sp"
                 android:textStyle="bold" />

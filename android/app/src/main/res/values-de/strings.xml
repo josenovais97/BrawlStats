@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 Tage in Folge! Bis morgen</string>
     <string name="gift_week_ring">7 Tage in Folge! Der Sonnenaufgang-Ring gehört dir für immer.</string>
     <string name="gift_week_boost">7 Tage in Folge! 2× Pass-XP für 24 Stunden</string>
+    <string name="tab_games">Spiele</string>
+    <string name="games_intro">Deine Ranglistenspiele und die deiner Freunde, Match für Match. Tippe auf die Session eines Freundes, um ihn anzufeuern.</string>
+    <string name="games_empty">Diese Woche noch nichts. Deine Ranglistenspiele erscheinen hier, sobald du spielst, die deiner Freunde auch.</string>
+    <string name="games_no_tag">Füge deinen Spieler-Tag hinzu, um deine Ranglistenspiele hier Match für Match zu sehen.</string>
+    <string name="games_sets">Sätze %1$d–%2$d</string>
+    <string name="games_more">+%1$d weitere</string>
+    <string name="feed_all">Alle</string>
+    <string name="feed_me">Ich</string>
+    <string name="feed_friends">Freunde</string>
+    <string name="day_today">Heute</string>
+    <string name="day_yesterday">Gestern</string>
+    <string name="squad_season">Saison</string>
+    <string name="squad_rate" formatted="false">Siegquote</string>
+    <string name="sets_title">Best-of-three-Sätze</string>
+    <string name="sets_won_rate">%1$s der Sätze gewonnen</string>
+    <string name="sets_games">Spiele %1$d–%2$d</string>
+    <string name="sets_sweeps">2:0-Siege</string>
+    <string name="sets_comebacks">Comebacks nach 0:1</string>
+    <string name="sets_game3">Dritte Spiele</string>
+    <string name="sets_closed">Sätze gewonnen nach 1:0</string>
+    <string name="sets_note">Ab Mythisch ist jedes Ranglistenmatch ein Best-of-three. Gezählt aus den Spielen, die dieses Handy gespeichert hat.</string>
+    <string name="maps_title">Deine Maps in dieser Saison</string>
+    <string name="maps_note">Maps mit 3 Spielen oder mehr, die besten zuerst.</string>
+    <string name="giveaway_title">Gewinnspiel</string>
+    <string name="giveaway_prize">Gewinne %2$s · %1$d Preise</string>
+    <string name="giveaway_next">Nächste Ziehung in %1$s</string>
+    <string name="giveaway_days_hours">%1$d T %2$d Std</string>
+    <string name="giveaway_hours_minutes">%1$d Std %2$d Min</string>
+    <string name="giveaway_minutes">%1$d Min</string>
+    <string name="giveaway_over">Gerade kein Gewinnspiel</string>
+    <string name="giveaway_winners">Gewinner: %1$s</string>
+    <string name="giveaway_enter">Kostenlos teilnehmen</string>
+    <string name="giveaway_see">Alle Gewinner ansehen</string>
 </resources>

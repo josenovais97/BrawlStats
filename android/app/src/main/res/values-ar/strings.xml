@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 أيام متتالية! نراك غدًا</string>
     <string name="gift_week_ring">7 أيام متتالية! حلقة شروق أصبحت لك إلى الأبد.</string>
     <string name="gift_week_boost">7 أيام متتالية! ‎2× XP للتذكرة لمدة 24 ساعة</string>
+    <string name="tab_games">المباريات</string>
+    <string name="games_intro">مبارياتك المصنّفة ومباريات أصدقائك، مباراة بمباراة. اضغط على جلسة صديق لتشجّعه.</string>
+    <string name="games_empty">لا شيء هذا الأسبوع بعد. تظهر مبارياتك المصنّفة هنا بعد أن تلعب، ومباريات أصدقائك أيضًا.</string>
+    <string name="games_no_tag">أضف وسم اللاعب لترى مبارياتك المصنّفة هنا، مباراة بمباراة.</string>
+    <string name="games_sets">الجولات %1$d–%2$d</string>
+    <string name="games_more">+%1$d أخرى</string>
+    <string name="feed_all">الكل</string>
+    <string name="feed_me">أنا</string>
+    <string name="feed_friends">الأصدقاء</string>
+    <string name="day_today">اليوم</string>
+    <string name="day_yesterday">أمس</string>
+    <string name="squad_season">الموسم</string>
+    <string name="squad_rate" formatted="false">نسبة الفوز</string>
+    <string name="sets_title">جولات من ثلاث</string>
+    <string name="sets_won_rate">فزت بـ%1$s من الجولات</string>
+    <string name="sets_games">المباريات %1$d–%2$d</string>
+    <string name="sets_sweeps">فوز 2–0</string>
+    <string name="sets_comebacks">عودة من 0–1</string>
+    <string name="sets_game3">المباريات الثالثة</string>
+    <string name="sets_closed">جولات فزت بها بعد 1–0</string>
+    <string name="sets_note">من الخرافي فما فوق، كل مباراة مصنّفة من ثلاث. محسوبة من المباريات التي حفظها هذا الهاتف.</string>
+    <string name="maps_title">خرائطك هذا الموسم</string>
+    <string name="maps_note">خرائط لعبت فيها 3 مباريات أو أكثر، الأفضل أولًا.</string>
+    <string name="giveaway_title">السحب</string>
+    <string name="giveaway_prize">اربح %2$s · %1$d جوائز</string>
+    <string name="giveaway_next">السحب التالي بعد %1$s</string>
+    <string name="giveaway_days_hours">%1$d ي %2$d س</string>
+    <string name="giveaway_hours_minutes">%1$d س %2$d د</string>
+    <string name="giveaway_minutes">%1$d د</string>
+    <string name="giveaway_over">لا يوجد سحب الآن</string>
+    <string name="giveaway_winners">الفائزون: %1$s</string>
+    <string name="giveaway_enter">شارك مجانًا</string>
+    <string name="giveaway_see">عرض كل الفائزين</string>
 </resources>

@@ -18,6 +18,12 @@ import java.time.format.DateTimeFormatter
  * week" and the Season tab's insights. A game older than that is never
  * treated as new, so a player who stops for a while does not have the same
  * 25 games counted again on every check.
+ *
+ * 1.49 (2026-12-09, owner: "on squad, i want to see whole season not just
+ * this week"): the whole running Ranked season is kept when it began more
+ * than thirty days ago (never more than [MAX_KEEP_MS]), and each game keeps
+ * the player's rank tier then, which tells a best-of-three set (Mythic and
+ * up, Sets) from a single game.
  */
 object Tally {
 
@@ -37,13 +43,15 @@ object Tally {
         /** 2026-12-02: the other team's brawler ids, and the map's English name (Rivals, the bubble panel). */
         val foes: List<Int> = emptyList(),
         val mapKey: String? = null,
+        /** 1.49: the player's rank tier at the time (1-22; 0 when unknown, as in older rows). */
+        val rk: Int = 0,
     ) {
         /** Whether the game carries its numbers (the battle log does since November 2026). */
         val fought get() = kills >= 0 && deaths >= 0
     }
 
     private fun of(at: Long, g: Me.Game) =
-        Battle(at, g.win, g.brawler, g.mode, g.star, g.kills, g.deaths, g.damage, g.bid, g.map, g.foes, g.mapKey)
+        Battle(at, g.win, g.brawler, g.mode, g.star, g.kills, g.deaths, g.damage, g.bid, g.map, g.foes, g.mapKey, g.rk)
 
     /** A game of the battle log as Tally keeps it, or null when its time cannot be read. */
     fun of(g: Me.Game): Battle? = time(g.time)?.let { of(it, g) }
@@ -51,6 +59,17 @@ object Tally {
     private const val PREFS = "brawlzone-tally"
     private const val DAY_MS = 24L * 60 * 60 * 1000
     private const val KEEP_MS = 30 * DAY_MS
+    private const val MAX_KEEP_MS = 100 * DAY_MS
+
+    /** The oldest game kept: thirty days back, or the season's first day when that is earlier. */
+    private fun keepFrom(context: Context): Long {
+        val now = System.currentTimeMillis()
+        val season = Season.startMillis(context) ?: Long.MAX_VALUE
+        return maxOf(now - MAX_KEEP_MS, minOf(now - KEEP_MS, season))
+    }
+
+    /** Parsed rows by tag, as long as the stored text is the same one (screens read them many times a paint). */
+    private val parsed = HashMap<String, Pair<String, List<Battle>>>()
     private val BATTLE_TIME = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss.SSS'Z'")
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -63,6 +82,13 @@ object Tally {
 
     fun battles(context: Context, tag: String): List<Battle> {
         val raw = prefs(context).getString("b_$tag", null) ?: return emptyList()
+        synchronized(parsed) { parsed[tag]?.let { (text, list) -> if (text === raw || text == raw) return list } }
+        val list = parse(raw)
+        synchronized(parsed) { parsed[tag] = raw to list }
+        return list
+    }
+
+    private fun parse(raw: String): List<Battle> {
         val a = runCatching { JSONArray(raw) }.getOrNull() ?: return emptyList()
         return (0 until a.length()).mapNotNull { i ->
             val row = a.optJSONArray(i) ?: return@mapNotNull null
@@ -79,6 +105,7 @@ object Tally {
                 row.optString(9).takeIf { it.isNotEmpty() },
                 row.optString(10).split(',').mapNotNull { it.toIntOrNull() },
                 row.optString(11).takeIf { it.isNotEmpty() },
+                row.optInt(12, 0),
             )
         }
     }
@@ -90,7 +117,7 @@ object Tally {
     fun merge(context: Context, tag: String, games: List<Me.Game>): List<Battle> {
         val known = battles(context, tag)
         val seen = known.mapTo(HashSet()) { it.at }
-        val cutoff = System.currentTimeMillis() - KEEP_MS
+        val cutoff = keepFrom(context)
         val fresh = games
             .mapNotNull { g -> of(g) }
             .filter { it.at >= cutoff && it.at !in seen }
@@ -110,6 +137,7 @@ object Tally {
                 map = b.map ?: g.map,
                 foes = b.foes.ifEmpty { g.foes },
                 mapKey = b.mapKey ?: g.mapKey,
+                rk = if (b.rk != 0) b.rk else g.rk,
             )
         }
         val all = (filled + fresh).filter { it.at >= cutoff }.sortedBy { it.at }
@@ -118,7 +146,7 @@ object Tally {
             out.put(
                 JSONArray().put(b.at).put(if (b.win) 1 else 0).put(b.brawler ?: "").put(b.mode ?: "").put(if (b.star) 1 else 0)
                     .put(b.kills).put(b.deaths).put(b.damage).put(b.bid).put(b.map ?: "")
-                    .put(b.foes.joinToString(",")).put(b.mapKey ?: ""),
+                    .put(b.foes.joinToString(",")).put(b.mapKey ?: "").put(b.rk),
             )
         }
         prefs(context).edit().putString("b_$tag", out.toString()).apply()

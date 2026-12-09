@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 ngày liên tiếp! Hẹn mai nhé</string>
     <string name="gift_week_ring">7 ngày liên tiếp! Vòng Bình minh là của bạn mãi mãi.</string>
     <string name="gift_week_boost">7 ngày liên tiếp! 2× XP Pass trong 24 giờ</string>
+    <string name="tab_games">Trận đấu</string>
+    <string name="games_intro">Các trận Xếp hạng của bạn và bạn bè, từng trận một. Chạm vào phiên của bạn bè để cổ vũ.</string>
+    <string name="games_empty">Tuần này chưa có gì. Trận Xếp hạng của bạn sẽ hiện ở đây sau khi chơi, của bạn bè cũng vậy.</string>
+    <string name="games_no_tag">Thêm tag người chơi để xem các trận Xếp hạng của bạn ở đây, từng trận một.</string>
+    <string name="games_sets">set %1$d–%2$d</string>
+    <string name="games_more">+%1$d nữa</string>
+    <string name="feed_all">Tất cả</string>
+    <string name="feed_me">Tôi</string>
+    <string name="feed_friends">Bạn bè</string>
+    <string name="day_today">Hôm nay</string>
+    <string name="day_yesterday">Hôm qua</string>
+    <string name="squad_season">Mùa</string>
+    <string name="squad_rate" formatted="false">% thắng</string>
+    <string name="sets_title">Set chạm 2</string>
+    <string name="sets_won_rate">Thắng %1$s số set</string>
+    <string name="sets_games">Trận %1$d–%2$d</string>
+    <string name="sets_sweeps">Thắng 2–0</string>
+    <string name="sets_comebacks">Lội ngược dòng từ 0–1</string>
+    <string name="sets_game3">Ván 3</string>
+    <string name="sets_closed">Set thắng sau khi dẫn 1–0</string>
+    <string name="sets_note">Từ Thần thoại trở lên, mỗi trận Xếp hạng là set chạm 2. Tính từ các trận điện thoại này đã lưu.</string>
+    <string name="maps_title">Bản đồ của bạn mùa này</string>
+    <string name="maps_note">Bản đồ có từ 3 trận, tốt nhất trước.</string>
+    <string name="giveaway_title">Quà tặng</string>
+    <string name="giveaway_prize">Thắng %2$s · %1$d phần quà</string>
+    <string name="giveaway_next">Lần quay tiếp theo sau %1$s</string>
+    <string name="giveaway_days_hours">%1$d ngày %2$d giờ</string>
+    <string name="giveaway_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="giveaway_minutes">%1$d phút</string>
+    <string name="giveaway_over">Hiện không có giveaway</string>
+    <string name="giveaway_winners">Người thắng: %1$s</string>
+    <string name="giveaway_enter">Tham gia miễn phí</string>
+    <string name="giveaway_see">Xem tất cả người thắng</string>
 </resources>

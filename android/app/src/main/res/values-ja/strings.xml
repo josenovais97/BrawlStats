@@ -779,4 +779,37 @@
     <string name="gift_week_done">7日連続！また明日</string>
     <string name="gift_week_ring">7日連続！サンライズリングはずっとあなたのもの。</string>
     <string name="gift_week_boost">7日連続！パスXP2倍 24時間</string>
+    <string name="tab_games">試合</string>
+    <string name="games_intro">あなたとフレンドのガチバトル、1試合ずつ。フレンドのセッションをタップして応援しよう。</string>
+    <string name="games_empty">今週はまだ何もありません。ガチバトルをプレイするとここに表示されます。フレンドの試合も。</string>
+    <string name="games_no_tag">プレイヤータグを追加すると、ここでガチバトルを1試合ずつ見られます。</string>
+    <string name="games_sets">セット %1$d–%2$d</string>
+    <string name="games_more">ほか%1$d件</string>
+    <string name="feed_all">全員</string>
+    <string name="feed_me">自分</string>
+    <string name="feed_friends">フレンド</string>
+    <string name="day_today">今日</string>
+    <string name="day_yesterday">昨日</string>
+    <string name="squad_season">シーズン</string>
+    <string name="squad_rate" formatted="false">勝率</string>
+    <string name="sets_title">2本先取のセット</string>
+    <string name="sets_won_rate">セット勝率 %1$s</string>
+    <string name="sets_games">試合 %1$d–%2$d</string>
+    <string name="sets_sweeps">2–0の勝ち</string>
+    <string name="sets_comebacks">0–1からの逆転</string>
+    <string name="sets_game3">第3試合</string>
+    <string name="sets_closed">1–0から勝ったセット</string>
+    <string name="sets_note">ミシック以上ではガチバトルの各マッチは2本先取です。このスマホが保存した試合から集計しています。</string>
+    <string name="maps_title">今シーズンのマップ</string>
+    <string name="maps_note">3試合以上のマップ、良い順。</string>
+    <string name="giveaway_title">プレゼント企画</string>
+    <string name="giveaway_prize">%2$sを当てよう · %1$d名</string>
+    <string name="giveaway_next">次の抽選まで%1$s</string>
+    <string name="giveaway_days_hours">%1$d日%2$d時間</string>
+    <string name="giveaway_hours_minutes">%1$d時間%2$d分</string>
+    <string name="giveaway_minutes">%1$d分</string>
+    <string name="giveaway_over">現在プレゼント企画はありません</string>
+    <string name="giveaway_winners">当選者: %1$s</string>
+    <string name="giveaway_enter">無料で参加</string>
+    <string name="giveaway_see">当選者をすべて見る</string>
 </resources>

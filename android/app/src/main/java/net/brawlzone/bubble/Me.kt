@@ -27,6 +27,8 @@ object Me {
         val foes: List<Int> = emptyList(),
         /** 2026-12-02: the map's English name, as the bubble panel keys maps. */
         val mapKey: String? = null,
+        /** 1.49: the player's rank tier then (1-22, 0 unknown): Mythic I (13) and up plays best-of-three sets. */
+        val rk: Int = 0,
     )
 
     data class Data(
@@ -103,6 +105,7 @@ object Me {
         map = g.optString("map").takeIf { it.isNotEmpty() && it != "null" },
         foes = g.optJSONArray("foes")?.let { a -> (0 until a.length()).map { a.optInt(it) }.filter { it > 0 } }.orEmpty(),
         mapKey = g.optString("mk").takeIf { it.isNotEmpty() && it != "null" },
+        rk = if (g.isNull("rk")) 0 else g.optInt("rk", 0),
     )
 
     fun parse(body: String): Data {

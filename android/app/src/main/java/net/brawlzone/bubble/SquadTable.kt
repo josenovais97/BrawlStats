@@ -23,20 +23,44 @@ internal object SquadTable {
     var sort = WINS
     var against: String? = null
 
-    data class Row(val data: Me.Data, val you: Boolean, val wins: Int, val games: Int, val fight: Combat.Sum)
+    /*
+     * 1.49 (owner 2026-12-09: "on squad, i want to see whole season not just
+     * this week"): the table reads either this week or the whole Ranked
+     * season. The season is the larger of what the phone kept (Tally keeps
+     * the season since 1.49, but only from the day a friend was added) and
+     * what the site counted for players its sampler follows (SquadSeason).
+     * In the season the third column is the win rate, not kills.
+     */
+    const val WEEK = 0
+    const val SEASON = 1
+    var period = SEASON
+
+    data class Row(val data: Me.Data, val you: Boolean, val wins: Int, val games: Int, val fight: Combat.Sum) {
+        val rate get() = if (games > 0) wins.toDouble() / games else -1.0
+    }
 
     fun rows(activity: MainActivity): List<Row> {
-        val from = Duel.weekStart().toInstant().toEpochMilli()
+        val season = period == SEASON
+        val from = if (season) Season.startMillis(activity) ?: Duel.weekStart().toInstant().toEpochMilli() else Duel.weekStart().toInstant().toEpochMilli()
+        val site = if (season) SquadSeason.last(activity) else emptyMap()
         fun row(d: Me.Data, you: Boolean): Row {
             val games = Tally.battles(activity, d.tag).filter { it.at >= from }
-            return Row(d, you, games.count { it.win }, games.size, Combat.of(games))
+            val mine = Row(d, you, games.count { it.win }, games.size, Combat.of(games))
+            val far = site[d.tag] ?: return mine
+            return Row(
+                d, you,
+                if (far.games > mine.games) far.wins else mine.wins,
+                maxOf(far.games, mine.games),
+                if (far.fought > mine.fight.games) Combat.Sum(far.fought, far.kills, far.deaths, 0L) else mine.fight,
+            )
         }
         val list = mutableListOf<Row>()
         Me.last(activity)?.let { list += row(it, true) }
         for (tag in Friends.tags(activity)) Friends.last(activity, tag)?.let { list += row(it, false) }
         return when (sort) {
             KD -> list.sortedWith(compareByDescending<Row> { if (it.fight.games >= Combat.MIN_GAMES) it.fight.kd else -1.0 }.thenByDescending { it.wins })
-            KILLS -> list.sortedWith(compareByDescending<Row> { it.fight.kills }.thenByDescending { it.wins })
+            KILLS -> if (season) list.sortedWith(compareByDescending<Row> { if (it.games >= Combat.MIN_GAMES) it.rate else -1.0 }.thenByDescending { it.wins })
+            else list.sortedWith(compareByDescending<Row> { it.fight.kills }.thenByDescending { it.wins })
             else -> list.sortedWith(compareByDescending<Row> { it.wins }.thenBy { it.games })
         }
     }
@@ -54,16 +78,42 @@ internal fun MainActivity.paintSquadTable() {
         return
     }
     box.visibility = View.VISIBLE
+    val season = SquadTable.period == SquadTable.SEASON
+    if (season && SquadSeason.stale(this)) {
+        val app = applicationContext
+        val tags = rows.map { it.data.tag }
+        Thread {
+            if (runCatching { SquadSeason.fetch(app, tags) }.getOrDefault(false)) runOnUiThread {
+                if (!isFinishing && !isDestroyed) paintSquadTable()
+            }
+        }.start()
+    }
     val kills = NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this)))
+    val percent = NumberFormat.getPercentInstance(AppLang.locale(AppLang.current(this)))
     box.addView(
         Ui.card(this, 0).apply {
             setPadding(Ui.px(this@paintSquadTable, 14), Ui.px(this@paintSquadTable, 10), Ui.px(this@paintSquadTable, 14), Ui.px(this@paintSquadTable, 6))
+            // 1.49: this week or the whole season.
+            addView(
+                Ui.row(this@paintSquadTable, 8).apply {
+                    setPadding(0, 0, 0, Ui.px(this@paintSquadTable, 4))
+                    for ((p, label) in listOf(SquadTable.SEASON to R.string.squad_season, SquadTable.WEEK to R.string.squad_week)) {
+                        addView(Ui.chip(this@paintSquadTable, getString(label), SquadTable.period == p) {
+                            if (SquadTable.period != p) {
+                                SquadTable.period = p
+                                Stats.event(this@paintSquadTable, "app_squad_period", mapOf("period" to if (p == SquadTable.SEASON) "season" else "week"))
+                                paintSquadTable()
+                            }
+                        })
+                    }
+                },
+            )
             addView(
                 Ui.row(this@paintSquadTable).apply {
                     minimumHeight = Ui.px(this@paintSquadTable, 40)
                     setPaddingRelative(0, 0, Ui.px(this@paintSquadTable, 9), 0)
-                    addView(Ui.text(this@paintSquadTable, getString(R.string.squad_week), 17f, bold = true).grow())
-                    for ((i, label) in listOf(R.string.squad_wins, R.string.kd, R.string.squad_kills).withIndex()) {
+                    addView(Ui.text(this@paintSquadTable, getString(if (season) R.string.squad_season else R.string.squad_week), 17f, bold = true).grow())
+                    for ((i, label) in listOf(R.string.squad_wins, R.string.kd, if (season) R.string.squad_rate else R.string.squad_kills).withIndex()) {
                         addView(
                             Ui.text(this@paintSquadTable, getString(label), 12.5f, if (SquadTable.sort == i) Ui.GOLD else Ui.MUTED, bold = SquadTable.sort == i, lines = 1).apply {
                                 gravity = Gravity.END or Gravity.CENTER_VERTICAL
@@ -121,7 +171,8 @@ internal fun MainActivity.paintSquadTable() {
                         cell(r.wins.toString(), SquadTable.sort == SquadTable.WINS)
                         val known = r.fight.games >= Combat.MIN_GAMES
                         cell(if (known) Combat.ratio(r.fight.kd) else "–", SquadTable.sort == SquadTable.KD, if (!known) Ui.MUTED else if (r.fight.kd >= 1) Ui.VICTORY else Ui.LOSS)
-                        cell(if (r.fight.games > 0) kills.format(r.fight.kills) else "–", SquadTable.sort == SquadTable.KILLS)
+                        if (season) cell(if (r.games >= Combat.MIN_GAMES) percent.format(r.rate) else "–", SquadTable.sort == SquadTable.KILLS, if (r.games < Combat.MIN_GAMES) Ui.MUTED else if (r.rate >= 0.5) Ui.VICTORY else Ui.LOSS)
+                        else cell(if (r.fight.games > 0) kills.format(r.fight.kills) else "–", SquadTable.sort == SquadTable.KILLS)
                         if (!r.you) {
                             isClickable = true
                             isFocusable = true

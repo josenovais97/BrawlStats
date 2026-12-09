@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 hari berturut-turut! Jumpa esok</string>
     <string name="gift_week_ring">7 hari berturut-turut! Cincin Fajar milik anda selamanya.</string>
     <string name="gift_week_boost">7 hari berturut-turut! 2× XP Pass selama 24 jam</string>
+    <string name="tab_games">Permainan</string>
+    <string name="games_intro">Permainan Ranked anda dan rakan-rakan, satu demi satu. Ketik sesi rakan untuk memberi semangat.</string>
+    <string name="games_empty">Belum ada apa-apa minggu ini. Permainan Ranked anda muncul di sini selepas anda bermain, begitu juga rakan anda.</string>
+    <string name="games_no_tag">Tambah tag pemain anda untuk melihat permainan Ranked anda di sini, satu demi satu.</string>
+    <string name="games_sets">set %1$d–%2$d</string>
+    <string name="games_more">+%1$d lagi</string>
+    <string name="feed_all">Semua</string>
+    <string name="feed_me">Saya</string>
+    <string name="feed_friends">Rakan</string>
+    <string name="day_today">Hari ini</string>
+    <string name="day_yesterday">Semalam</string>
+    <string name="squad_season">Musim</string>
+    <string name="squad_rate" formatted="false">% menang</string>
+    <string name="sets_title">Set terbaik tiga</string>
+    <string name="sets_won_rate">%1$s set dimenangi</string>
+    <string name="sets_games">Permainan %1$d–%2$d</string>
+    <string name="sets_sweeps">Menang 2–0</string>
+    <string name="sets_comebacks">Bangkit dari 0–1</string>
+    <string name="sets_game3">Permainan ke-3</string>
+    <string name="sets_closed">Set dimenangi selepas 1–0</string>
+    <string name="sets_note">Dari Mythic ke atas, setiap perlawanan Ranked ialah terbaik tiga. Dikira daripada permainan yang disimpan telefon ini.</string>
+    <string name="maps_title">Peta anda musim ini</string>
+    <string name="maps_note">Peta dengan 3 permainan atau lebih, terbaik dahulu.</string>
+    <string name="giveaway_title">Cabutan bertuah</string>
+    <string name="giveaway_prize">Menangi %2$s · %1$d hadiah</string>
+    <string name="giveaway_next">Cabutan seterusnya dalam %1$s</string>
+    <string name="giveaway_days_hours">%1$d h %2$d j</string>
+    <string name="giveaway_hours_minutes">%1$d j %2$d min</string>
+    <string name="giveaway_minutes">%1$d min</string>
+    <string name="giveaway_over">Tiada cabutan sekarang</string>
+    <string name="giveaway_winners">Pemenang: %1$s</string>
+    <string name="giveaway_enter">Sertai percuma</string>
+    <string name="giveaway_see">Lihat semua pemenang</string>
 </resources>

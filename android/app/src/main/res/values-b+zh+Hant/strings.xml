@@ -779,4 +779,37 @@
     <string name="gift_week_done">連續 7 天！明天見</string>
     <string name="gift_week_ring">連續 7 天！日出光環永久歸你。</string>
     <string name="gift_week_boost">連續 7 天！24 小時雙倍 Pass XP</string>
+    <string name="tab_games">對局</string>
+    <string name="games_intro">你和好友的排位賽對局，一場一場看。點好友的場次幫他加油。</string>
+    <string name="games_empty">本週還沒有對局。你打完排位賽後會顯示在這裡，好友的也會。</string>
+    <string name="games_no_tag">新增你的玩家標籤，就能在這裡一場一場看你的排位賽。</string>
+    <string name="games_sets">小局 %1$d–%2$d</string>
+    <string name="games_more">還有 %1$d 場</string>
+    <string name="feed_all">全部</string>
+    <string name="feed_me">我</string>
+    <string name="feed_friends">好友</string>
+    <string name="day_today">今天</string>
+    <string name="day_yesterday">昨天</string>
+    <string name="squad_season">賽季</string>
+    <string name="squad_rate" formatted="false">勝率</string>
+    <string name="sets_title">三戰兩勝</string>
+    <string name="sets_won_rate">贏下 %1$s 的系列賽</string>
+    <string name="sets_games">對局 %1$d–%2$d</string>
+    <string name="sets_sweeps">2–0 勝</string>
+    <string name="sets_comebacks">0–1 逆轉</string>
+    <string name="sets_game3">第三局</string>
+    <string name="sets_closed">1–0 後贏下的系列賽</string>
+    <string name="sets_note">神話以上，每場排位賽都是三戰兩勝。根據這支手機保存的對局統計。</string>
+    <string name="maps_title">本賽季你的地圖</string>
+    <string name="maps_note">打過 3 局以上的地圖，最好的在前。</string>
+    <string name="giveaway_title">抽獎</string>
+    <string name="giveaway_prize">贏取 %2$s · 共 %1$d 份</string>
+    <string name="giveaway_next">距下次開獎 %1$s</string>
+    <string name="giveaway_days_hours">%1$d 天 %2$d 小時</string>
+    <string name="giveaway_hours_minutes">%1$d 小時 %2$d 分</string>
+    <string name="giveaway_minutes">%1$d 分鐘</string>
+    <string name="giveaway_over">目前沒有抽獎</string>
+    <string name="giveaway_winners">得獎者：%1$s</string>
+    <string name="giveaway_enter">免費參加</string>
+    <string name="giveaway_see">查看所有得獎者</string>
 </resources>

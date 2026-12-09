@@ -779,4 +779,37 @@
     <string name="gift_week_done">Üst üste 7 gün! Yarın görüşürüz</string>
     <string name="gift_week_ring">Üst üste 7 gün! Gün Doğumu halkası artık hep senin.</string>
     <string name="gift_week_boost">Üst üste 7 gün! 24 saat 2× Pass XP</string>
+    <string name="tab_games">Maçlar</string>
+    <string name="games_intro">Senin ve arkadaşlarının dereceli maçları, tek tek. Bir arkadaşının oturumuna dokunup ona gaz ver.</string>
+    <string name="games_empty">Bu hafta henüz bir şey yok. Dereceli maçların oynadıktan sonra burada görünür, arkadaşlarınınki de.</string>
+    <string name="games_no_tag">Dereceli maçlarını burada tek tek görmek için oyuncu etiketini ekle.</string>
+    <string name="games_sets">setler %1$d–%2$d</string>
+    <string name="games_more">+%1$d daha</string>
+    <string name="feed_all">Herkes</string>
+    <string name="feed_me">Ben</string>
+    <string name="feed_friends">Arkadaşlar</string>
+    <string name="day_today">Bugün</string>
+    <string name="day_yesterday">Dün</string>
+    <string name="squad_season">Sezon</string>
+    <string name="squad_rate" formatted="false">Kazanma %</string>
+    <string name="sets_title">Üç maçlık setler</string>
+    <string name="sets_won_rate">Setlerin %1$s kadarı kazanıldı</string>
+    <string name="sets_games">Maçlar %1$d–%2$d</string>
+    <string name="sets_sweeps">2–0 galibiyetler</string>
+    <string name="sets_comebacks">0–1\'den geri dönüşler</string>
+    <string name="sets_game3">3. maçlar</string>
+    <string name="sets_closed">1–0\'dan sonra kazanılan setler</string>
+    <string name="sets_note">Mitik\'ten itibaren her dereceli maç üç maçlık bir settir. Bu telefonun sakladığı maçlardan sayıldı.</string>
+    <string name="maps_title">Bu sezonki haritaların</string>
+    <string name="maps_note">3 veya daha fazla maçlık haritalar, en iyisi önce.</string>
+    <string name="giveaway_title">Çekiliş</string>
+    <string name="giveaway_prize">%2$s kazan · %1$d ödül</string>
+    <string name="giveaway_next">Sonraki çekiliş %1$s sonra</string>
+    <string name="giveaway_days_hours">%1$d g %2$d sa</string>
+    <string name="giveaway_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="giveaway_minutes">%1$d dk</string>
+    <string name="giveaway_over">Şu an çekiliş yok</string>
+    <string name="giveaway_winners">Kazananlar: %1$s</string>
+    <string name="giveaway_enter">Ücretsiz katıl</string>
+    <string name="giveaway_see">Tüm kazananları gör</string>
 </resources>

@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 hari berturut-turut! Sampai besok</string>
     <string name="gift_week_ring">7 hari berturut-turut! Cincin Fajar jadi milikmu selamanya.</string>
     <string name="gift_week_boost">7 hari berturut-turut! 2× XP Pass selama 24 jam</string>
+    <string name="tab_games">Game</string>
+    <string name="games_intro">Game Ranked kamu dan teman-temanmu, satu per satu. Ketuk sesi teman untuk menyemangatinya.</string>
+    <string name="games_empty">Belum ada apa-apa minggu ini. Game Ranked-mu muncul di sini setelah kamu bermain, begitu juga milik temanmu.</string>
+    <string name="games_no_tag">Tambahkan tag pemainmu untuk melihat game Ranked-mu di sini, satu per satu.</string>
+    <string name="games_sets">set %1$d–%2$d</string>
+    <string name="games_more">+%1$d lagi</string>
+    <string name="feed_all">Semua</string>
+    <string name="feed_me">Aku</string>
+    <string name="feed_friends">Teman</string>
+    <string name="day_today">Hari ini</string>
+    <string name="day_yesterday">Kemarin</string>
+    <string name="squad_season">Musim</string>
+    <string name="squad_rate" formatted="false">% menang</string>
+    <string name="sets_title">Set best of three</string>
+    <string name="sets_won_rate">%1$s set dimenangkan</string>
+    <string name="sets_games">Game %1$d–%2$d</string>
+    <string name="sets_sweeps">Menang 2–0</string>
+    <string name="sets_comebacks">Comeback dari 0–1</string>
+    <string name="sets_game3">Game ke-3</string>
+    <string name="sets_closed">Set menang setelah 1–0</string>
+    <string name="sets_note">Mulai Mythic, setiap match Ranked adalah best of three. Dihitung dari game yang disimpan HP ini.</string>
+    <string name="maps_title">Map-mu musim ini</string>
+    <string name="maps_note">Map dengan 3 game atau lebih, terbaik di atas.</string>
+    <string name="giveaway_title">Giveaway</string>
+    <string name="giveaway_prize">Menangkan %2$s · %1$d hadiah</string>
+    <string name="giveaway_next">Undian berikutnya dalam %1$s</string>
+    <string name="giveaway_days_hours">%1$d h %2$d j</string>
+    <string name="giveaway_hours_minutes">%1$d j %2$d mnt</string>
+    <string name="giveaway_minutes">%1$d mnt</string>
+    <string name="giveaway_over">Tidak ada giveaway saat ini</string>
+    <string name="giveaway_winners">Pemenang: %1$s</string>
+    <string name="giveaway_enter">Ikut gratis</string>
+    <string name="giveaway_see">Lihat semua pemenang</string>
 </resources>

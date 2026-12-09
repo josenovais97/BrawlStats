@@ -779,4 +779,37 @@
     <string name="gift_week_done">7 ימים ברצף! נתראה מחר</string>
     <string name="gift_week_ring">7 ימים ברצף! טבעת הזריחה שלכם לתמיד.</string>
     <string name="gift_week_boost">7 ימים ברצף! ‎2× XP לפאס ל-24 שעות</string>
+    <string name="tab_games">משחקים</string>
+    <string name="games_intro">המשחקים המדורגים שלכם ושל החברים, משחק אחר משחק. הקישו על סשן של חבר כדי לעודד אותו.</string>
+    <string name="games_empty">עדיין אין כלום השבוע. המשחקים המדורגים שלכם יופיעו כאן אחרי שתשחקו, וגם של החברים.</string>
+    <string name="games_no_tag">הוסיפו את תג השחקן כדי לראות כאן את המשחקים המדורגים שלכם, משחק אחר משחק.</string>
+    <string name="games_sets">סטים %1$d–%2$d</string>
+    <string name="games_more">+%1$d נוספים</string>
+    <string name="feed_all">כולם</string>
+    <string name="feed_me">אני</string>
+    <string name="feed_friends">חברים</string>
+    <string name="day_today">היום</string>
+    <string name="day_yesterday">אתמול</string>
+    <string name="squad_season">עונה</string>
+    <string name="squad_rate" formatted="false">אחוז ניצחונות</string>
+    <string name="sets_title">סטים של הטוב משלושה</string>
+    <string name="sets_won_rate">ניצחתם ב-%1$s מהסטים</string>
+    <string name="sets_games">משחקים %1$d–%2$d</string>
+    <string name="sets_sweeps">ניצחונות 2–0</string>
+    <string name="sets_comebacks">קאמבקים מ-0–1</string>
+    <string name="sets_game3">משחקי הכרעה</string>
+    <string name="sets_closed">סטים שניצחתם אחרי 1–0</string>
+    <string name="sets_note">ממיתי ומעלה כל משחק מדורג הוא הטוב משלושה. נספר מהמשחקים שהטלפון הזה שמר.</string>
+    <string name="maps_title">המפות שלכם העונה</string>
+    <string name="maps_note">מפות עם 3 משחקים או יותר, הטובות קודם.</string>
+    <string name="giveaway_title">הגרלה</string>
+    <string name="giveaway_prize">זכו ב-%2$s · %1$d פרסים</string>
+    <string name="giveaway_next">ההגרלה הבאה בעוד %1$s</string>
+    <string name="giveaway_days_hours">%1$d י %2$d ש</string>
+    <string name="giveaway_hours_minutes">%1$d ש %2$d ד</string>
+    <string name="giveaway_minutes">%1$d ד</string>
+    <string name="giveaway_over">אין הגרלה כרגע</string>
+    <string name="giveaway_winners">הזוכים: %1$s</string>
+    <string name="giveaway_enter">השתתפו בחינם</string>
+    <string name="giveaway_see">לכל הזוכים</string>
 </resources>

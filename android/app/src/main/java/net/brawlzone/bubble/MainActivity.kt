@@ -129,7 +129,7 @@ class HomeActivity : AppCompatActivity() {
             this,
             object : androidx.activity.OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    if ((tab == Tabs.SETTINGS && SettingsPages.open < 0) || tab == Tabs.DAILY) {
+                    if ((tab == Tabs.SETTINGS && SettingsPages.open < 0) || tab == Tabs.DAILY || tab == Tabs.GIVEAWAY) {
                         selectTab(tabBeforeSettings)
                         return
                     }
@@ -544,7 +544,7 @@ class HomeActivity : AppCompatActivity() {
         val changed = next != tab
         if (track && changed) Stats.event(this, "app_tab", mapOf("tab" to Tabs.NAMES[next]))
         // Settings and the daily challenge have no bar button: back returns to the tab they were opened from.
-        val aside = setOf(Tabs.SETTINGS, Tabs.DAILY)
+        val aside = setOf(Tabs.SETTINGS, Tabs.DAILY, Tabs.GIVEAWAY)
         if (next in aside && tab !in aside) tabBeforeSettings = tab
         tab = next
         paintTabs(next)
@@ -1048,17 +1048,17 @@ class HomeActivity : AppCompatActivity() {
      * counts new posts while the tab is closed.
      */
     private fun paintFeed() {
+        // 1.49: the Games tab (GamesFeed): sessions and matches, the player's own too, then posts.
         val list = findViewById<LinearLayout>(R.id.feed_page_list)
-        val noFriends = Account.tag(this).isEmpty() || Friends.tags(this).isEmpty()
-        val posts = if (noFriends) emptyList() else Feed.posts(this)
-        list.removeAllViews()
-        for (post in posts) list.addView(FeedView.inflate(this, list, post))
-        findViewById<View>(R.id.feed_page_none).visibility = if (noFriends || posts.isEmpty()) View.VISIBLE else View.GONE
-        findViewById<TextView>(R.id.feed_page_none_text).setText(if (noFriends) R.string.feed_no_friends else R.string.feed_empty)
-        findViewById<View>(R.id.feed_page_cta).visibility = if (noFriends) View.VISIBLE else View.GONE
+        val noTag = Account.tag(this).isEmpty()
+        val noFriends = Friends.tags(this).isEmpty()
+        paintGames(list)
+        findViewById<View>(R.id.feed_page_none).visibility = if (noTag || noFriends) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.feed_page_none_text).setText(if (noTag) R.string.games_no_tag else R.string.feed_no_friends)
+        findViewById<View>(R.id.feed_page_cta).visibility = View.VISIBLE
         val fresh = if (tab == Tabs.FEED) 0 else Feed.unseen(this)
         findViewById<TextView>(R.id.nav_feed_label).text =
-            if (fresh > 0) "${getString(R.string.tab_feed)} · $fresh" else getString(R.string.tab_feed)
+            if (fresh > 0) "${getString(R.string.tab_games)} · $fresh" else getString(R.string.tab_games)
     }
 
     internal fun paintFriends() {

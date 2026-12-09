@@ -779,4 +779,37 @@
     <string name="gift_week_done">¡7 días seguidos! Vuelve mañana</string>
     <string name="gift_week_ring">¡7 días seguidos! El anillo Amanecer es tuyo para siempre.</string>
     <string name="gift_week_boost">¡7 días seguidos! 2× XP del Pass durante 24 horas</string>
+    <string name="tab_games">Partidas</string>
+    <string name="games_intro">Tus partidas de Clasificatoria y las de tus amigos, una a una. Toca la sesión de un amigo para darle ánimos.</string>
+    <string name="games_empty">Nada esta semana todavía. Tus partidas de Clasificatoria aparecen aquí cuando juegas, y las de tus amigos también.</string>
+    <string name="games_no_tag">Añade tu tag de jugador para ver aquí tus partidas de Clasificatoria, una a una.</string>
+    <string name="games_sets">series %1$d–%2$d</string>
+    <string name="games_more">+%1$d más</string>
+    <string name="feed_all">Todos</string>
+    <string name="feed_me">Yo</string>
+    <string name="feed_friends">Amigos</string>
+    <string name="day_today">Hoy</string>
+    <string name="day_yesterday">Ayer</string>
+    <string name="squad_season">Temporada</string>
+    <string name="squad_rate" formatted="false">% victorias</string>
+    <string name="sets_title">Series al mejor de tres</string>
+    <string name="sets_won_rate">%1$s de series ganadas</string>
+    <string name="sets_games">Partidas %1$d–%2$d</string>
+    <string name="sets_sweeps">Victorias 2–0</string>
+    <string name="sets_comebacks">Remontadas desde 0–1</string>
+    <string name="sets_game3">Terceras partidas</string>
+    <string name="sets_closed">Series ganadas tras 1–0</string>
+    <string name="sets_note">Desde Mítico, cada partida de Clasificatoria es al mejor de tres. Contado con las partidas que guardó este móvil.</string>
+    <string name="maps_title">Tus mapas esta temporada</string>
+    <string name="maps_note">Mapas con 3 partidas o más, los mejores primero.</string>
+    <string name="giveaway_title">Sorteo</string>
+    <string name="giveaway_prize">Gana %2$s · %1$d premios</string>
+    <string name="giveaway_next">Próximo sorteo en %1$s</string>
+    <string name="giveaway_days_hours">%1$d d %2$d h</string>
+    <string name="giveaway_hours_minutes">%1$d h %2$d min</string>
+    <string name="giveaway_minutes">%1$d min</string>
+    <string name="giveaway_over">Ahora no hay sorteo</string>
+    <string name="giveaway_winners">Ganadores: %1$s</string>
+    <string name="giveaway_enter">Participa gratis</string>
+    <string name="giveaway_see">Ver todos los ganadores</string>
 </resources>

@@ -76,6 +76,13 @@ internal class WebTabs(private val activity: MainActivity) {
             activity.findViewById(R.id.daily_spinner),
             activity.findViewById(R.id.daily_retry),
         ),
+        // 1.49: the giveaway (Giveaway), opened from its Home card.
+        Tabs.GIVEAWAY to Page(
+            Tabs.GIVEAWAY,
+            activity.findViewById(R.id.page_giveaway),
+            activity.findViewById(R.id.giveaway_spinner),
+            activity.findViewById(R.id.giveaway_retry),
+        ),
     )
 
     init {
@@ -197,6 +204,7 @@ internal class WebTabs(private val activity: MainActivity) {
             if (tag.isEmpty()) null else profileUrl(sitePrefix(), tag)
         }
         Tabs.DAILY -> BuildConfig.PANEL_ORIGIN + sitePrefix() + "/daily-challenge/app?app=bubble"
+        Tabs.GIVEAWAY -> BuildConfig.PANEL_ORIGIN + sitePrefix() + "/giveaway/app?app=bubble"
         else -> BuildConfig.PANEL_ORIGIN + "/bubble/panel/builds?app=bubble#th=" + BubbleLook.theme(activity).id
     }
 
@@ -223,7 +231,11 @@ internal class WebTabs(private val activity: MainActivity) {
         }
         val bare = url.substringBefore('#')
         val web = page.web ?: create(page)
-        val stale = System.currentTimeMillis() - page.loadedAt > STALE_MS
+        // 2026-12-09 (owner: "daily challenge is kinda buggy"): a puzzle page
+        // loaded before midnight UTC is yesterday's, however fresh it is.
+        val newDay = page.index == Tabs.DAILY && page.loadedAt > 0 &&
+            java.time.Instant.ofEpochMilli(page.loadedAt).atZone(java.time.ZoneOffset.UTC).toLocalDate() != java.time.LocalDate.now(java.time.ZoneOffset.UTC)
+        val stale = System.currentTimeMillis() - page.loadedAt > STALE_MS || newDay
         if (!force && bare == page.url && !page.failed && !stale) return
         val first = page.url != bare
         page.url = bare
@@ -336,7 +348,7 @@ internal class WebTabs(private val activity: MainActivity) {
         val SITE_LANGS = setOf("es", "pt", "tr", "de", "ru", "fr")
 
         /** The app's own pages: the profile's app view and the panel's pages. */
-        val APP_PATH = Regex("^(/(es|pt|tr|de|ru|fr))?/(player/[^/]+/app|bubble/panel|daily-challenge/app)(/.*)?$")
+        val APP_PATH = Regex("^(/(es|pt|tr|de|ru|fr))?/(player/[^/]+/app|bubble/panel|daily-challenge/app|giveaway/app)(/.*)?$")
 
         /** A site profile, which opens as the app's profile instead. */
         val PROFILE_PATH = Regex("^((?:/(?:es|pt|tr|de|ru|fr))?)/player/([^/]+)/?$")
