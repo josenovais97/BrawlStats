@@ -56,8 +56,8 @@ export function popunderDue(lastAt: number | null, now: number, gap = POPUNDER_G
 /**
  * The only pages without ads (owner, 2026-12-03: "only panel no ads, the
  * rest ads in everything"): the pages the Android app shows inside itself,
- * that is the Bubble panel (Builds tab) and the app's own profile and daily
- * puzzle. The app's Play listing and Data safety form cover AdMob only, and
+ * that is the Bubble panel (Builds tab) and the app's own profile, daily
+ * puzzle and giveaway. The app's Play listing and Data safety form cover AdMob only, and
  * Play's ad rules apply to anything shown inside the app. No ad message there
  * either.
  */
@@ -65,6 +65,8 @@ const APP_PAGES = [
   /^(?:\/(?:es|pt|tr|de|ru|fr))?\/bubble\/panel(?:\/|$)/,
   /^(?:\/(?:es|pt|tr|de|ru|fr))?\/player\/[^/]+\/app(?:\/|$)/,
   /^(?:\/(?:es|pt|tr|de|ru|fr))?\/daily-challenge\/app(?:\/|$)/,
+  // 2026-12-09: the giveaway in the app.
+  /^(?:\/(?:es|pt|tr|de|ru|fr))?\/giveaway\/app(?:\/|$)/,
 ];
 
 export function isAppPage(path: string): boolean {

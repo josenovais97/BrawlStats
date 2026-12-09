@@ -55,6 +55,7 @@ export default async function BubbleBuildsPage() {
     brawlerId: b.id,
     brawlerName: titleCase(b.name),
     imageUrl: b.imageUrl ?? brawlerIconUrl(b.id),
+    cls: b.class?.name || undefined,
   }));
 
   return (

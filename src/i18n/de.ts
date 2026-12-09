@@ -5744,4 +5744,6 @@ export const DE: Record<string, string> = {
     "LÄUFT WARM",
   "WINS IN A ROW":
     "SIEGE IN FOLGE",
+  "Earlier giveaways":
+    "Frühere Gewinnspiele",
 };

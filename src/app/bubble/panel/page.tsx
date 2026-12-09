@@ -202,6 +202,7 @@ export default async function BubblePanelPage() {
       brawlerId: b.id,
       brawlerName: titleCase(b.name),
       imageUrl: b.imageUrl ?? brawlerIconUrl(b.id),
+      cls: b.class?.name || undefined,
     }))
     .sort((a, b) => a.brawlerName.localeCompare(b.brawlerName));
 

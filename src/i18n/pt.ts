@@ -5743,4 +5743,6 @@ export const PT: Record<string, string> = {
     "ESQUENTANDO",
   "WINS IN A ROW":
     "VITÓRIAS SEGUIDAS",
+  "Earlier giveaways":
+    "Sorteios anteriores",
 };

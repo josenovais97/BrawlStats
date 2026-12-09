@@ -5882,6 +5882,62 @@ export async function getPlayerEloSeries(tag: string, from: string, to: string):
   }
 }
 
+export interface SquadSeasonRow {
+  /** Ranked games decided this season, and the wins among them. */
+  games: number;
+  wins: number;
+  /** Games that carry kills and deaths (the log has them since November), and their sums. */
+  fought: number;
+  kills: number;
+  deaths: number;
+}
+
+/**
+ * Each friend's Ranked season for the Bubble app's Squad tab (2026-12-09,
+ * owner: "on squad, i want to see whole season not just this week"): games,
+ * wins, kills and deaths since the season began, for the players the sampler
+ * follows. The app adds what it kept itself and shows the larger.
+ *
+ * A list of days, not a range: both primary keys lead with the day, and
+ * `day = ANY(...) AND player_tag = ANY(...)` is a set of index lookups
+ * (~0.25 s for six players, measured 2026-12-09) where `day >= x` walked every
+ * player's rows for those days (8 s).
+ */
+export async function getSquadSeason(tags: string[], from: string, to: string): Promise<Map<string, SquadSeasonRow>> {
+  const out = new Map<string, SquadSeasonRow>();
+  const prisma = getPrisma();
+  const wanted = tags.filter((t) => !isOptedOut(t));
+  if (!prisma || wanted.length === 0) return out;
+  try {
+    const days = seasonDays(from, to);
+    if (days.length === 0) return out;
+    const [games, combat] = await Promise.all([
+      prisma.$queryRaw<{ player_tag: string; games: bigint; wins: bigint }[]>`
+        SELECT player_tag, SUM(competitive_decided) AS games, SUM(competitive_wins) AS wins
+        FROM player_battle_daily
+        WHERE day = ANY(${days}::date[]) AND player_tag = ANY(${wanted})
+        GROUP BY player_tag
+      `,
+      prisma.$queryRaw<{ player_tag: string; games: bigint; kills: bigint; deaths: bigint }[]>`
+        SELECT player_tag, SUM(games) AS games, SUM(kills) AS kills, SUM(deaths) AS deaths
+        FROM player_ranked_combat_daily
+        WHERE day = ANY(${days}::date[]) AND player_tag = ANY(${wanted})
+        GROUP BY player_tag
+      `,
+    ]);
+    for (const r of games) {
+      if (Number(r.games) > 0) out.set(r.player_tag, { games: Number(r.games), wins: Number(r.wins), fought: 0, kills: 0, deaths: 0 });
+    }
+    for (const r of combat) {
+      const row = out.get(r.player_tag);
+      if (row) Object.assign(row, { fought: Number(r.games), kills: Number(r.kills), deaths: Number(r.deaths) });
+    }
+  } catch (error) {
+    swallow('getSquadSeason', error);
+  }
+  return out;
+}
+
 /** Days from `from` up to today or the exclusive `to`, whichever is first. */
 function seasonDays(from: string, to: string): string[] {
   const today = new Date().toISOString().slice(0, 10);

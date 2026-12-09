@@ -42,6 +42,8 @@ export interface DraftBrawler {
   brawlerId: number;
   brawlerName: string;
   imageUrl: string;
+  /** The game's class in English (BrawlAPI), for the Builds filter (2026-12-09). */
+  cls?: string;
 }
 
 /** A roster entry with its name in the panel's language. */

@@ -100,6 +100,10 @@ export async function GET(request: NextRequest) {
         // 2026-12-02: the map's English name, as the bubble panel keys maps.
         mk: e.event?.map ?? null,
         foes,
+        // 2026-12-09: the player's rank tier then (1-22, as the battle log puts
+        // it in a Ranked brawler's trophies). From Mythic I (13) a Ranked match
+        // is a best of three, so the app groups those games into sets.
+        rk: typeof mine?.brawler?.trophies === 'number' && mine.brawler.trophies >= 1 && mine.brawler.trophies <= 22 ? mine.brawler.trophies : null,
         ...gameNumbers(e, tag),
       };
     });

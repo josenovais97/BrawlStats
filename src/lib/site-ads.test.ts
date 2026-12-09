@@ -16,7 +16,7 @@ import {
 } from '@/lib/site-ads';
 
 test('only the pages the app shows inside itself go without ads, in any language', () => {
-  for (const p of ['/bubble/panel', '/de/bubble/panel/builds', '/player/2PP/app', '/pt/player/2PP/app', '/daily-challenge/app', '/ru/daily-challenge/app']) {
+  for (const p of ['/bubble/panel', '/de/bubble/panel/builds', '/player/2PP/app', '/pt/player/2PP/app', '/daily-challenge/app', '/ru/daily-challenge/app', '/giveaway/app', '/fr/giveaway/app']) {
     assert.equal(isAppPage(p), true, p);
     assert.equal(isAdFree(p), true, p);
   }

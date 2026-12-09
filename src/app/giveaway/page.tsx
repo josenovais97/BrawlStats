@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import { Countdown } from '@/components/giveaway/countdown';
 import { GiveawayPanel } from '@/components/giveaway/giveaway-panel';
-import { GiveawayWinners } from '@/components/giveaway/giveaway-winners';
+import { GiveawayWinners, PastGiveaways } from '@/components/giveaway/giveaway-winners';
 import { DISCORD_BONUS, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_ART, PRIZE_COUNT, hasClosed, isOpen, nextDraw, notOpenYet } from '@/lib/giveaway';
 import { leaderboard } from '@/lib/giveaway-data';
 import { getGiveawayDraws } from '@/lib/giveaway-result';
@@ -94,6 +94,7 @@ export default async function GiveawayPage() {
           </h1>
         </section>
         <GiveawayWinners draws={draws} />
+        <PastGiveaways />
         {follow(t('Follow so you see it the moment it is out.'))}
       </div>
     );
@@ -150,6 +151,7 @@ export default async function GiveawayPage() {
       </section>
 
       <GiveawayWinners draws={draws} />
+        <PastGiveaways />
 
       <section className="space-y-4">
         <h2 className="display text-2xl">{t('How to get points')}</h2>

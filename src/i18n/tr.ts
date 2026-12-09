@@ -5743,4 +5743,6 @@ export const TR: Record<string, string> = {
     "ISINIYOR",
   "WINS IN A ROW":
     "ÜST ÜSTE GALİBİYET",
+  "Earlier giveaways":
+    "Önceki çekilişler",
 };

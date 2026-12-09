@@ -89,8 +89,19 @@ function pictureStatus(saved: PictureSaved | null): Status {
   return { done: saved.solved || misses >= TRIES, solved: saved.solved, guesses: saved.guesses.length };
 }
 
-export function DailyHub({ date, picker }: { date: string; picker: PickerEntry[] }) {
+export function DailyHub({ date: renderedDate, picker }: { date: string; picker: PickerEntry[] }) {
   const t = useT();
+  /*
+   * Today's date as the server sees it (2026-12-09, owner: "daily challenge is
+   * kinda buggy"). The page is cached for an hour, so after midnight UTC it
+   * could still carry yesterday's date while /api/brawldle/guess already
+   * checked against today's answer: today's guesses went into yesterday's
+   * saved board, a finished day showed no new puzzle, and the app was told
+   * about the wrong day. The tally API answers with the server's date; it is
+   * read on load, whenever the page comes back into view (the app keeps it
+   * open for half an hour) and when the clock passes midnight UTC.
+   */
+  const [date, setDate] = useState(renderedDate);
   const [mode, setMode] = useState<Mode>('classic');
   const [status, setStatus] = useState<Record<Mode, Status> | null>(null);
   const [burst, setBurst] = useState(0);
@@ -117,11 +128,30 @@ export function DailyHub({ date, picker }: { date: string; picker: PickerEntry[]
     fetch('/api/brawldle/tally', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { date: string; tally: DayTally } | null) => {
-        if (d?.date === date) setTally(d.tally);
+        if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return;
+        if (d.date !== date) {
+          setTally(null);
+          setDate(d.date);
+        } else setTally(d.tally);
       })
       .catch(() => {});
   }, [date]);
   useEffect(loadTally, [loadTally]);
+  const syncDay = useRef(loadTally);
+  useEffect(() => {
+    syncDay.current = loadTally;
+  }, [loadTally]);
+  useEffect(() => {
+    const back = () => {
+      if (document.visibilityState === 'visible') syncDay.current();
+    };
+    document.addEventListener('visibilitychange', back);
+    window.addEventListener('focus', back);
+    return () => {
+      document.removeEventListener('visibilitychange', back);
+      window.removeEventListener('focus', back);
+    };
+  }, []);
 
   useEffect(() => {
     const read = {
@@ -140,7 +170,16 @@ export function DailyHub({ date, picker }: { date: string; picker: PickerEntry[]
   }, [date]);
 
   useEffect(() => {
-    const tick = () => setCountdown(formatCountdown(msUntilReset(new Date())));
+    let day = new Date().toISOString().slice(0, 10);
+    const tick = () => {
+      setCountdown(formatCountdown(msUntilReset(new Date())));
+      // Past midnight UTC with the page open: tomorrow's puzzles, a few seconds in.
+      const now = new Date().toISOString().slice(0, 10);
+      if (now !== day) {
+        day = now;
+        setTimeout(() => syncDay.current(), 5000);
+      }
+    };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);

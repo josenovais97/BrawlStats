@@ -66,6 +66,22 @@ export function nextDraw(now = Date.now(), g = GIVEAWAY): string | null {
 export const BRAWL_PASS_ART = 'https://media.ffycdn.net/eu/supercell/SV13DysQgucrc6QejnYd.png?width=600';
 export const PRIZE_FALLBACK_ART = '/rewards/box-rainbow.png';
 
+/**
+ * Giveaways that are over, newest first, for "Earlier giveaways" on the page
+ * and in the app (2026-12-09, owner: "show last giveaway and previous
+ * winners"). Names only, as the draw replay already showed them; never a tag
+ * (this repo is public).
+ */
+export const PAST_GIVEAWAYS: { id: string; prize: string; endedAt: string; winners: string[]; video: string | null }[] = [
+  {
+    id: 'gw1',
+    prize: 'Brawl Pass',
+    endedAt: '2026-11-30T20:00:00Z',
+    winners: ['なずな'],
+    video: 'https://brawlzone.net/social/viral/gwdraw-bdcd98299cc1db4a/video.mp4',
+  },
+];
+
 /** Whether the page and the form are public (launched 2026-10-27). */
 export const GIVEAWAY_PUBLIC = true;
 

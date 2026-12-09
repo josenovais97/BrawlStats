@@ -5744,4 +5744,6 @@ export const RU: Record<string, string> = {
     "РАЗОГРЕВ",
   "WINS IN A ROW":
     "ПОБЕДНАЯ СЕРИЯ",
+  "Earlier giveaways":
+    "Прошлые розыгрыши",
 };

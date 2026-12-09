@@ -5744,4 +5744,6 @@ export const FR: Record<string, string> = {
     "ÇA CHAUFFE",
   "WINS IN A ROW":
     "VICTOIRES D'AFFILÉE",
+  "Earlier giveaways":
+    "Concours précédents",
 };
