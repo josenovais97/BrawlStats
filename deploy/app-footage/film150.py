@@ -249,7 +249,7 @@ def feed():
         shot('b21_trophies')
         tap(has='All', wait=3)
     swipe(1700, 1200, 600)
-    n = find(has='Victory') or find(has='Defeat')
+    n = next((x for x in (find(has='Victory'), find(has='Defeat')) if x is not None), None)
     if n is not None:
         a, b, c, d = map(int, re.findall(r'-?\d+', n.get('bounds')))
         tap_xy((a + c) // 2, (b + d) // 2, wait=6)
@@ -265,6 +265,7 @@ def feed():
 def season():
     front(); nav('season', wait=7)
     shot('c00_rank')
+    swipe(1800, 1300, 700)
     n = find(has='Highest elo')
     if n is not None:
         b = list(map(int, re.findall(r'-?\d+', n.get('bounds'))))
@@ -342,16 +343,16 @@ def language(code):
     match_page(own, a_set(own), f'h_{code}_6_set', 2)
 
 
-def narrow():
-    """A 320 dp wide phone with large text."""
+def narrow(density=540, scale=1.15, k='i'):
+    """A 320 dp wide phone with large text, or a common 360 dp one."""
     stop(); prefs('brawlzone-lang', '<string name="lang">en</string>')
-    sh('wm density 540; settings put system font_scale 1.15'); time.sleep(3)
+    sh(f'wm density {density}; settings put system font_scale {scale}'); time.sleep(3)
     front(12)
     for i, name in enumerate(('home', 'season', 'feed', 'squad')):
-        tap(f'nav_{name}', wait=5); shot(f'i_{i}_{name}')
-        swipe(1800, 700, 700); shot(f'i_{i}_{name}_down')
-    tap('home_settings', wait=3); shot('i_5_settings')
-    match_page(own, a_set(own), 'i_6_set', 3)
+        tap(f'nav_{name}', wait=5); shot(f'{k}_{i}_{name}')
+        swipe(1800, 700, 700); shot(f'{k}_{i}_{name}_down')
+    tap('home_settings', wait=3); shot(f'{k}_5_settings')
+    match_page(own, a_set(own), f'{k}_6_set', 3)
     sh('wm density reset; settings put system font_scale 1.0'); time.sleep(2)
 
 
@@ -372,7 +373,7 @@ def nobody():
 
 
 for name, f in (('home', home), ('feed', feed), ('season', season), ('squad', squad), ('settings', settings), ('daily', daily), ('others', others),
-                ('ar', lambda: language('ar')), ('de', lambda: language('de')), ('ja', lambda: language('ja')), ('narrow', narrow), ('nobody', nobody)):
+                ('ar', lambda: language('ar')), ('de', lambda: language('de')), ('ja', lambda: language('ja')), ('narrow', narrow), ('common', lambda: narrow(480, 1.0, 'k')), ('nobody', nobody)):
     if ONLY is None or name in ONLY:
         step(name, f)
 sh('input keyevent 3')
