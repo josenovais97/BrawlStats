@@ -322,6 +322,33 @@ cheers = {f'streak.{MIKA}.{run_start(players[MIKA]["games"])}': [
           f'streak.{OWN}.{run_start(nova_games)}': [
               {'tag': MIKA, 'name': 'Mika', 'r': 'goat', 's': True}, {'tag': KIRO, 'name': 'Kiro', 'r': 'fire'}]}
 
+# 1.51: the rings friends see, and what the coach said about each Ranked match (kept by the app per match).
+players[OWN]['ring'] = 'phoenix'
+players[MIKA]['ring'] = 'diamond'
+players[ZED].update(supporter=True, ring='eclipse')
+cr = random.Random(51)
+
+
+def advice(g):
+    y = next(q for q in g['mine'] if q.get('you'))['b']
+    foes_ = [q['b'] for q in g['foes']]
+    mates_ = [q['b'] for q in g['mine'] if not q.get('you')]
+    rest = [b for b in ALL_B if b not in foes_ + mates_ + [y]]
+    chance = round(cr.uniform(47, 64) if g['win'] else cr.uniform(36, 57), 1)
+    n = cr.choice([0, 0, 1]) if g['win'] else cr.choice([0, 1, 2, 3, 3])
+    better = []
+    for i, b in enumerate(cr.sample([BID[m] for m in ('Byron', 'Gene', 'Crow', 'Max', 'Leon') if BID.get(m) in rest] or rest, min(n, 3))):
+        better.append({'id': b, 'chance': round(chance + 11 - 3 * i, 1), 'map': round(cr.uniform(51, 60), 1),
+                       'beats': [{'id': f, 'edge': round(cr.uniform(2, 7), 1)} for f in foes_[:cr.choice([1, 2, 3])]],
+                       'with': {'id': mates_[0], 'edge': 2.4} if cr.random() < .5 else None})
+    return {'chance': chance, 'pick': {'id': y, 'chance': chance, 'map': round(cr.uniform(44, 55), 1), 'beats': [], 'with': None},
+            'hard': {'id': foes_[0], 'edge': round(cr.uniform(-8, -3), 1)}, 'better': better,
+            'ban': {'id': cr.choice(foes_[:2]), 'edge': 5.2} if cr.random() < .8 else None}
+
+
+for tag_ in (OWN, KIRO):
+    json.dump({g['t']: advice(g) for g in BATTLES[tag_]}, open(f'coach-{tag_}.json', 'w'))
+
 routes = []
 for tag, body in players.items():
     routes.append({'path': '/api/bubble/me', 'q': {'tag': tag}, 'body': body})
