@@ -264,9 +264,7 @@ private fun MainActivity.friendTile(row: Friends.Row): View = Ui.column(this, 3)
     isClickable = true
     isFocusable = true
     setOnClickListener { friendSheet(row) }
-    val face = Ui.image(this@friendTile, 46, 13)
-    addView(face)
-    Ui.load(this@friendTile, face, d.iconUrl)
+    addView(Rings.portrait(this@friendTile, d.iconUrl, Rings.shown(d.supporter, d.ring), 46, 13))
     addView(Ui.text(this@friendTile, d.name, 12.5f, if (d.supporter) Supporter.GOLD else BattleUi.INK, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
     val mark = FriendMarks.mark(this@friendTile, d.tag)
     val line = when {

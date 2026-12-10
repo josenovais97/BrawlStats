@@ -37,7 +37,7 @@ internal fun MainActivity.paintSeasonArchive() {
         card.addView(Ui.text(this, getString(R.string.archive_locked_body), 13.5f, Ui.MUTED))
         card.addView(
             Ui.button(this, "⭐ " + getString(R.string.archive_unlock)) {
-                supporterOffer("season_archive", R.string.archive_caption, getString(R.string.archive_locked_body))
+                supporterOffer("season_archive", getString(R.string.archive_locked_body))
             },
         )
     } else if (seasons.isEmpty()) {

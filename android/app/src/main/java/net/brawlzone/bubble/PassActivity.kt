@@ -262,8 +262,7 @@ class PassActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER_HORIZONTAL
             }
             for (ring in chunk) {
-                val have = ring == null || ring.id in owned || (ring.supporter && Supporter.active(this)) ||
-                    (ring.video && VideoRing.active(this)) || (ring.calendar && Supporter.active(this)) || Gifts.wearsRing(this, ring.id)
+                val have = ring == null || BubbleLook.canWear(this, ring.id)
                 // 1.46: the Supporter ring shows itself turning even before it is bought; the Prism ring too.
                 val showOff = !have && ((ring?.supporter == true && Ads.SOLD) || (ring?.video == true && Ads.REWARDED))
                 val on = ring?.id == equipped
@@ -314,7 +313,7 @@ class PassActivity : AppCompatActivity() {
                 if (showOff && ring?.video == true) {
                     cell.setOnClickListener { VideoRing.watch(this, "pass") { paintRings() } }
                 } else if (showOff) {
-                    cell.setOnClickListener { Ads.buy(this) }
+                    cell.setOnClickListener { SupporterActivity.open(this, "pass_ring", ring = ring?.id) }
                 }
                 if (have && !on) {
                     cell.setOnClickListener {

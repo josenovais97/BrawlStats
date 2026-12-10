@@ -80,7 +80,7 @@ internal fun MainActivity.openSupporterWall() {
                 Ads.SOLD && !Supporter.active(this) -> list.addView(
                     Ui.button(this, "⭐ " + getString(R.string.wall_join)) {
                         dialog.dismiss()
-                        supporterOffer("supporter_wall", R.string.wall_title, getString(R.string.wall_join_lead))
+                        supporterOffer("supporter_wall", getString(R.string.wall_join_lead))
                     },
                 )
                 Supporter.active(this) && !Supporter.showBadge(this) ->

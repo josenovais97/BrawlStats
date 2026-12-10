@@ -139,7 +139,7 @@ object FeedView {
             chip.setOnClickListener {
                 // Not a supporter: a gold reaction opens the purchase instead.
                 if (locked) {
-                    Ads.buy(activity)
+                    SupporterActivity.open(activity, "reaction")
                     return@setOnClickListener
                 }
                 val next = if (mine == key) null else key

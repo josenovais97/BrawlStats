@@ -17,18 +17,16 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import net.brawlzone.bubble.Ui.below
 import net.brawlzone.bubble.Ui.grow
-import org.json.JSONObject
 import java.io.File
 
 /**
  * One match of Battle History (1.50): the result, the scoreboard of both
- * teams, who banned what, what the player did in it, the draft, and how they
- * do with that brawler and on that map. A best-of-three shows its games one
- * by one and added up.
+ * teams, who banned what, what the player did in it, what the coach would have
+ * picked (Coach), and how they do with that brawler and on that map. A
+ * best-of-three shows its games one by one and added up.
  *
- * All from the phone's own store (Battles), so it opens at once; only the
- * draft's reading is asked of the site, and only while the game is still in
- * the game's log.
+ * All from the phone's own store (Battles), so it opens at once; only a match
+ * the coach has not read yet is asked of the site.
  */
 class BattleActivity : AppCompatActivity() {
 
@@ -45,8 +43,6 @@ class BattleActivity : AppCompatActivity() {
     private var match: Battles.Match? = null
     private var meta = Battles.Meta()
     private var open = ALL
-    /** The draft's reading by game, kept while the page is open. */
-    private val drafts = HashMap<String, JSONObject?>()
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLang.wrap(newBase))
@@ -123,16 +119,18 @@ class BattleActivity : AppCompatActivity() {
         content.addView(hero(m))
         if (m.games.size > 1) content.addView(gamePicker(m, sums).below(12))
         val games = if (open == ALL) m.games else listOf(m.games[open])
+        val coach = coach(m, sums)
+        if (m.win == false && coach != null) content.addView(coach)
         if (games.all { it.thin }) {
             content.addView(Ui.card(this).apply { addView(Ui.text(this@BattleActivity, getString(R.string.battle_thin), 14f, Ui.MUTED)) }.below(12))
             teamsOnly(games)
         } else {
             board(games)
             bans(m.first)
+            if (m.win != false && coach != null) content.addView(coach)
             duels(games)
             yours(games)
         }
-        draft(games)
         record(m, sums)
         FeedView.gameType(this, content)
     }
@@ -414,72 +412,38 @@ class BattleActivity : AppCompatActivity() {
         )
     }
 
-    // ------------------------------------------------------------------- the draft
+    // ------------------------------------------------------------------- the coach
 
     /**
-     * What the draft was worth, from the site's post-game review. Only games
-     * that still carry the players' names can be in the log it reads, so
-     * nothing is asked about the rest.
+     * What could have been picked instead and why (1.51, Coach): at the top of
+     * a lost match, under the bans of a won one. Read once and kept, so an old
+     * match opens with it; asked for now when the phone has not got it yet.
      */
-    private fun draft(games: List<Battles.Game>) {
-        val g = games.last()
-        if (!g.ranked || g.thin || g.mine.none { it.tag != null }) return
+    private fun coach(m: Battles.Match, sums: BattleSums.Sum): View? {
+        if (!Coach.can(m.first)) return null
         val holder = Ui.column(this)
-        content.addView(holder)
-        if (drafts.containsKey(g.t)) {
-            drafts[g.t]?.let { paintDraft(holder, it) }
-            return
+        fun paint(read: Coach.Read?) {
+            if (read == null) return
+            holder.addView(CoachUi.card(this, meta, m.games, m.win, read, sums, tag == Account.tag(this)).below(12))
         }
         val app = applicationContext
+        val known = Coach.of(app, tag)
+        if (m.first.t in known) {
+            paint(known[m.first.t])
+            return holder
+        }
         Thread {
-            val review = runCatching {
-                JSONObject(Http.text("${Http.SITE}/api/bubble/review?tag=$tag&lang=${AppLang.current(app)}&game=${g.t}")).optJSONObject("game")
-            }.getOrNull()
+            val got = runCatching { Coach.ask(app, tag, listOf(m)) }.getOrDefault(false)
+            val names = if (got) Battles.meta(app) else null
             runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                drafts[g.t] = review
-                if (review != null && holder.parent != null) {
-                    paintDraft(holder, review)
-                    FeedView.gameType(this, holder)
-                }
+                if (isFinishing || isDestroyed || names == null) return@runOnUiThread
+                meta = names
+                if (holder.parent == null || holder.childCount > 0) return@runOnUiThread
+                paint(Coach.of(app, tag)[m.first.t])
+                FeedView.gameType(this, holder)
             }
         }.start()
-    }
-
-    private fun paintDraft(holder: LinearLayout, r: JSONObject) {
-        val chance = if (r.isNull("winChance")) null else r.optDouble("winChance")
-        if (chance == null || chance.isNaN()) return
-        holder.removeAllViews()
-        holder.addView(
-            Ui.card(this, 11).apply {
-                addView(Ui.heading(this@BattleActivity, R.drawable.fk_draft, getString(R.string.battle_draft)))
-                val share = Math.round(chance * 100).toInt()
-                addView(BattleUi.duel(this@BattleActivity, getString(R.string.battle_chance), share, 100 - share) { "$it%" })
-                val verdict = when (r.optString("verdict")) {
-                    "draftWon" -> R.string.last_v_draftWon
-                    "upset" -> R.string.last_v_upset
-                    "even" -> R.string.last_v_even
-                    "draftLost" -> R.string.last_v_draftLost
-                    "playLost" -> R.string.last_v_playLost
-                    else -> null
-                }
-                // The verdict is written to the player ("your draft"), so a friend's game goes without.
-                if (verdict != null && this@BattleActivity.tag == Account.tag(this@BattleActivity)) addView(Ui.text(this@BattleActivity, getString(verdict), 14f))
-                r.optJSONObject("worst")?.let { w -> addView(pair(w.optInt("brawlerId"), w.optInt("againstId"), getString(R.string.battle_hard_match), null, BattleUi.LOSE)) }
-                r.optJSONObject("better")?.let { b ->
-                    val gain = b.optDouble("gain", 0.0)
-                    if (gain > 0) addView(pair(b.optInt("outId"), b.optInt("inId"), getString(R.string.battle_better), "+" + Combat.one(gain) + "%", BattleUi.WIN))
-                }
-            }.below(12),
-        )
-    }
-
-    private fun pair(a: Int, b: Int, label: String, value: String?, color: Int): View = Ui.row(this, 9).apply {
-        addView(BattleUi.face(this@BattleActivity, meta, a, 36))
-        addView(Ui.icon(this@BattleActivity, R.drawable.ic_next, 16))
-        addView(BattleUi.face(this@BattleActivity, meta, b, 36, rim = color))
-        addView(Ui.text(this@BattleActivity, label, 13.5f, Ui.MUTED, lines = 2).grow())
-        if (value != null) addView(Ui.text(this@BattleActivity, value, 15f, color, bold = true, lines = 1))
+        return holder
     }
 
     // ------------------------------------------------------- with that brawler, on that map

@@ -38,6 +38,8 @@ object BubbleLook {
     const val KEY_STREAK = "streak_fx"
     /** Bubble Supporter's win effects (1.47, BubbleFx): on unless turned off. */
     const val KEY_FX = "win_fx"
+    /** Which win effect (1.51, BubbleFx.STYLES); confetti unless picked. */
+    const val KEY_FX_STYLE = "win_fx_style"
     /** The bubble's colours (1.42), which the panel's accent follows. */
     const val KEY_THEME = "theme"
     /** A brawler portrait as the bubble's face (1.42, Face): its URL, or unset for the player's icon. */
@@ -77,6 +79,13 @@ object BubbleLook {
         Theme(
             "holo", 0xFFFFB3E6.toInt(), 0xFFB8FFD9.toInt(), 0xFF4B3A78.toInt(), R.string.theme_holo,
             stops = intArrayOf(0xFFFFB3E6.toInt(), 0xFFC7A8FF.toInt(), 0xFF8FE3FF.toInt(), 0xFFB8FFD9.toInt()),
+            supporter = true,
+        ),
+        // 1.51.
+        Theme("ruby", 0xFFFF9AAE.toInt(), 0xFFC4123A.toInt(), 0xFF4A0012.toInt(), R.string.theme_ruby, supporter = true),
+        Theme(
+            "galaxy", 0xFFFF9AE8.toInt(), 0xFF1E0B6B.toInt(), 0xFF0E0533.toInt(), R.string.theme_galaxy,
+            stops = intArrayOf(0xFFFF9AE8.toInt(), 0xFF9A5CFF.toInt(), 0xFF4330C9.toInt(), 0xFF1E0B6B.toInt()),
             supporter = true,
         ),
     )
@@ -166,6 +175,13 @@ object BubbleLook {
     /** Win effects (1.47): a supporter's, with the switch on. */
     fun winFx(context: Context): Boolean = Supporter.active(context) && prefs(context).getBoolean(KEY_FX, true)
 
+    fun fxStyle(context: Context): String =
+        prefs(context).getString(KEY_FX_STYLE, null)?.takeIf { id -> BubbleFx.STYLES.any { it.first == id } } ?: BubbleFx.STYLES[0].first
+
+    fun setFxStyle(context: Context, id: String) {
+        prefs(context).edit().putString(KEY_FX_STYLE, id).apply()
+    }
+
     fun winFxSwitch(context: Context): Boolean = prefs(context).getBoolean(KEY_FX, true)
 
     fun setWinFx(context: Context, on: Boolean) {
@@ -177,32 +193,39 @@ object BubbleLook {
      * ring (VideoRing) while its 24 hours last, then the ring worn before it.
      */
     fun ring(context: Context): String? {
-        var id = prefs(context).getString(KEY_RING, null) ?: return null
+        var id: String? = prefs(context).getString(KEY_RING, null) ?: return null
         // A ring worn for 24 hours (the Prism ring, a daily gift's) hands back
         // to the ring worn before it; that one may have been a 24-hour ring too.
-        repeat(3) {
-            if (canWear(context, id)) return id
-            id = when (id) {
+        for (step in 0 until 3) {
+            val now = id ?: break
+            if (canWear(context, now)) return now
+            id = when (now) {
                 Rings.PRISM.id -> VideoRing.before(context)
                 Gifts.giftRing(context) -> Gifts.ringBefore(context)
                 else -> null
-            } ?: return null
+            }
         }
-        return null
+        // A Supporter's ring of the week that is over (1.51): their gold one, not none.
+        return Rings.SUPPORTER.id.takeIf { Supporter.active(context) }
     }
 
     /** The ring chosen, worn or not (VideoRing keeps it to go back to). */
     fun chosenRing(context: Context): String? = prefs(context).getString(KEY_RING, null)
 
-    private fun canWear(context: Context, id: String): Boolean =
+    /** Owned, or lent for now: a video's 24 hours, a gift's, or what Bubble Supporter comes with. */
+    fun canWear(context: Context, id: String): Boolean =
         id in Pass.owned(context) ||
-            (id == Rings.SUPPORTER.id && Supporter.active(context)) ||
+            (Supporter.active(context) && supporters(id)) ||
             (id == Rings.PRISM.id && VideoRing.active(context)) ||
-            (id == Rings.SUNRISE.id && Supporter.active(context)) ||
             Gifts.wearsRing(context, id)
+
+    /** A Supporter's rings: their own four, Prism, Sunrise, and the week's legendary from Monday (1.51). */
+    private fun supporters(id: String): Boolean =
+        Rings.SUPPORTERS.any { it.id == id } || id == Rings.PRISM.id || id == Rings.SUNRISE.id || id == Pass.weekRing().id
 
     fun setRing(context: Context, id: String?) {
         prefs(context).edit().apply { if (id == null) remove(KEY_RING) else putString(KEY_RING, id) }.apply()
+        Supporter.changed(context)
     }
 
     fun setTheme(context: Context, id: String) {

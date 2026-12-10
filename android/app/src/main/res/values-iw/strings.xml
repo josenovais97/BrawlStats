@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">הצטרפו לתומכי Bubble</string>
-    <string name="ads_remove_price">%1$s פעם אחת · בלי פרסומות, אפקטים של ניצחון, שם בזהב, 3 סמלים, טבעת תומכים, 2 ערכות נושא, ‏XP כפול בפס, 15 חברים</string>
-    <string name="ads_remove_once">תשלום חד־פעמי · בלי פרסומות, אפקטים של ניצחון, שם בזהב, 3 סמלים, טבעת תומכים, 2 ערכות נושא, ‏XP כפול בפס, 15 חברים</string>
+    <string name="ads_remove_price">%1$s פעם אחת · בלי פרסומות, 4 טבעות, 4 ערכות נושא, אפקטים של ניצחון, שם בזהב, ‏XP כפול בפס, 15 חברים</string>
+    <string name="ads_remove_once">משלמים פעם אחת · בלי פרסומות, 4 טבעות, 4 ערכות נושא, אפקטים של ניצחון, שם בזהב, ‏XP כפול בפס, 15 חברים</string>
     <string name="ads_removed_title">אתם תומכי Bubble</string>
     <string name="ads_removed_sub">תודה שאתם תומכים ב-BrawlZone!</string>
     <string name="ads_restore">שחזור רכישה</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">לתומכים</string>
     <string name="theme_obsidian">אובסידיאן</string>
     <string name="theme_holo">הולו</string>
-    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, פרופיל וכרטיסי שיתוף בזהב, תמונת נושא וסטטוס לפרופיל, צפיות בפרופיל, מקום על קיר התומכים, תגובות תומכים, 3 סמלי אפליקציה, עיצובים לווידג׳טים, כל העונות הקודמות, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
-    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות לתמיד, אפקטים של ניצחון, שם בזהב שהחברים רואים, פרופיל וכרטיסי שיתוף בזהב, תמונת נושא וסטטוס לפרופיל, צפיות בפרופיל, מקום על קיר התומכים, תגובות תומכים, 3 סמלי אפליקציה, עיצובים לווידג׳טים, כל העונות הקודמות, טבעת התומכים, 2 ערכות נושא בלעדיות, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות, 4 טבעות ו־4 ערכות נושא רק לתומכים, אפקטים של ניצחון, שם בזהב וטבעת שהחברים רואים, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות, 4 טבעות ו־4 ערכות נושא רק לתומכים, אפקטים של ניצחון, שם בזהב וטבעת שהחברים רואים, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
     <string name="ads_offer_buy">קבלו</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">דוח המשחק מוכן</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">קלאסי</string>
     <string name="icon_changed">הסמל הוחלף. זה יכול לקחת כמה שניות, ובחלק מהטלפונים צריך להוסיף שוב את הסמל למסך הבית.</string>
     <string name="fx_title">אפקטים של ניצחון</string>
-    <string name="fx_body">קונפטי בניצחון, כתר לשחקן הכוכב, זיקוקים בעלייה בדרגה</string>
+    <string name="fx_body">בכל ניצחון. שחקן הכוכב מקבל כתר, עלייה בדרגה מקבלת זיקוקים.</string>
     <string name="badge_title">הצגת תג התומכים שלי</string>
     <string name="badge_body">החברים רואים את השם שלך בזהב, והפרופיל שלך ב־brawlzone.net וכרטיסי השיתוף הופכים לזהב. תגובות התומכים דורשות שזה יהיה פועל.</string>
     <string name="tab_profile">פרופיל</string>
     <string name="tab_builds">בניות</string>
     <string name="profile_no_tag">הוסיפו את תג השחקן כדי לראות כאן את הפרופיל המלא: ברולרים, קרבות, Ranked וגביעים.</string>
-    <string name="friends_full_title">רשימת החברים מלאה</string>
     <string name="friends_full_offer">אפשר להוסיף %1$d חברים. עם תומכי Bubble זה %2$d.</string>
     <string name="pass_boost_watch">▶ צפו בסרטון: ‎2× XP ל-24 שעות</string>
     <string name="pass_boost_on">⚡ ‎2× XP · נשארו %1$d שע׳</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">פסילות</string>
     <string name="battle_duel">קבוצה מול קבוצה</string>
     <string name="battle_your_game">המשחק שלכם</string>
-    <string name="battle_draft">הדראפט</string>
     <string name="battle_chance">סיכוי לנצח לפי הבחירות</string>
     <string name="battle_hard_match">ההתמודדות הכי קשה שלכם</string>
     <string name="battle_better">בחירה טובה יותר</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">דרגות שהשגתם</string>
     <string name="rank_graph_soon">קו ה-Elo שלכם יתחיל אחרי המשחקים המדורגים הבאים.</string>
     <string name="stat_healing_game">ריפוי למשחק</string>
+    <string name="coach_could">אפשר היה לבחור</string>
+    <string name="coach_best_lost">הבחירה הייתה טובה כמו כל אחת אחרת שיש לכם. המשחק הזה הוכרע בקרב.</string>
+    <string name="coach_best_won">לא הייתה כאן בחירה טובה יותר.</string>
+    <string name="coach_map">מנצח %1$s במפה הזאת. %2$s מנצח %3$s.</string>
+    <string name="coach_map_only">מנצח %1$s במפה הזאת.</string>
+    <string name="coach_beats">חזק מול %1$s</string>
+    <string name="coach_with">משתלב טוב עם %1$s</string>
+    <string name="coach_ban">לפסול בפעם הבאה</string>
+    <string name="coach_went_down">נפלתם %1$d פעמים, הכי הרבה במשחק.</string>
+    <string name="coach_damage">הנזק שלכם היה הנמוך בקבוצה.</string>
+    <string name="coach_reading">קוראים את המשחקים שלכם…</string>
+    <string name="coach_empty">שחקו כמה משחקי 3 על 3 ולמאמן יהיה מה להגיד.</string>
+    <string name="coach_drafts">הדראפטים שלכם</string>
+    <string name="coach_matches">%1$d המשחקים האחרונים</string>
+    <string name="coach_ahead">כשהדראפט שלכם היה טוב יותר</string>
+    <string name="coach_behind">כשהדראפט שלהם היה טוב יותר</string>
+    <string name="coach_right">בחרתם את הטוב ביותר שיש לכם</string>
+    <string name="coach_draft_problem">רוב ההפסדים מתחילים בבחירות.</string>
+    <string name="coach_play_problem">הבחירות בסדר. ההפסדים קורים בקרב.</string>
+    <string name="coach_pick_more">לבחור אותם יותר</string>
+    <string name="coach_pick_times">בחירה טובה יותר ב־%1$d מההפסדים</string>
+    <string name="coach_bans">לפסול אותם</string>
+    <string name="coach_ban_times">הקשה עליכם ב־%1$d הפסדים</string>
+    <string name="coach_drop">לתת להם מנוחה</string>
+    <string name="coach_try">נסו את %1$s</string>
+    <string name="coach_alive">כשנשארים בחיים מנצחים</string>
+    <string name="coach_worst">איפה בחירה אחרת הייתה עוזרת הכי הרבה</string>
+    <string name="fx_confetti">קונפטי</string>
+    <string name="fx_hearts">לבבות</string>
+    <string name="ring_phoenix">עוף החול</string>
+    <string name="ring_eclipse">ליקוי חמה</string>
+    <string name="sup_try">הקישו על משהו למטה כדי לנסות</string>
+    <string name="sup_rings">טבעות</string>
+    <string name="sup_rings_body">ארבע רק לתומכים, וגם האגדית של השבוע (%1$s) כבר מיום שני.</string>
+    <string name="sup_themes">ערכות נושא לבועה</string>
+    <string name="sup_more">וגם כל זה</string>
+    <string name="sup_no_ads">בלי פרסומות לתמיד</string>
+    <string name="sup_friends_see">חברים רואים את השם בזהב ואת הטבעת. מקום ל־%1$d חברים.</string>
+    <string name="sup_profile">פרופיל בזהב עם תמונת נושא, סטטוס וקישור קצר משלכם</string>
+    <string name="sup_views">ראו כמה אנשים פותחים את הפרופיל</string>
+    <string name="sup_xp">XP כפול ב־Bubble Pass</string>
+    <string name="sup_seasons">כל העונות הקודמות נשמרות</string>
+    <string name="sup_icons">3 סמלי אפליקציה ועוד עיצובים לווידג׳טים</string>
+    <string name="sup_reactions">תגובות תומכים ומקום על קיר התומכים</string>
+    <string name="sup_buy">קבלו ב־%1$s</string>
+    <string name="sup_once">משלמים פעם אחת. בלי מנוי.</string>
+    <string name="sup_open">הטבעות, ערכות הנושא ואפקטי הניצחון שלכם</string>
 </resources>

@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Bubble Destekçisi ol</string>
-    <string name="ads_remove_price">%1$s tek sefer · Reklamsız, galibiyet efektleri, altın isim, 3 simge, Destekçi halkası, 2 tema, 2× Pass XP’si, 15 arkadaş</string>
-    <string name="ads_remove_once">Tek ödeme · Reklamsız, galibiyet efektleri, altın isim, 3 simge, Destekçi halkası, 2 tema, 2× Pass XP’si, 15 arkadaş</string>
+    <string name="ads_remove_price">%1$s tek sefer · Reklamsız, 4 halka, 4 tema, galibiyet efektleri, altın isim, 2× Pass XP’si, 15 arkadaş</string>
+    <string name="ads_remove_once">Bir kez ödenir · Reklamsız, 4 halka, 4 tema, galibiyet efektleri, altın isim, 2× Pass XP’si, 15 arkadaş</string>
     <string name="ads_removed_title">Bubble Destekçisisin</string>
     <string name="ads_removed_sub">BrawlZone’u desteklediğin için teşekkürler!</string>
     <string name="ads_restore">Satın alımı geri yükle</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Destekçilere</string>
     <string name="theme_obsidian">Obsidyen</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">%1$s bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, altın profil ve paylaşım kartları, profil kapağı ve durumu, profil görüntülenmeleri, Destekçi duvarında yer, Destekçi tepkileri, 3 uygulama simgesi, widget görünümleri, tüm geçmiş sezonlar, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
-    <string name="ads_offer_body_noprice">Bir kez öde: sonsuza dek reklamsız, galibiyet efektleri, arkadaşlarının gördüğü altın isim, altın profil ve paylaşım kartları, profil kapağı ve durumu, profil görüntülenmeleri, Destekçi duvarında yer, Destekçi tepkileri, 3 uygulama simgesi, widget görünümleri, tüm geçmiş sezonlar, Destekçi halkası, 2 özel tema, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body">Bir kez %1$s öde: reklamsız, sadece Destekçilere özel 4 halka ve 4 tema, galibiyet efektleri, arkadaşlarının gördüğü altın isim ve halka, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body_noprice">Bir kez öde: reklamsız, sadece Destekçilere özel 4 halka ve 4 tema, galibiyet efektleri, arkadaşlarının gördüğü altın isim ve halka, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
     <string name="ads_offer_buy">Al</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Maç raporu hazır</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Klasik</string>
     <string name="icon_changed">Simge değişti. Birkaç saniye sürebilir ve bazı telefonlarda ana ekrandaki simgeyi yeniden eklemen gerekir.</string>
     <string name="fx_title">Galibiyet efektleri</string>
-    <string name="fx_body">Galibiyette konfeti, Yıldız oyuncuya taç, rütbe atlayınca havai fişek</string>
+    <string name="fx_body">Her galibiyette. Yıldız oyuncuya taç, rütbe atlayınca havai fişek.</string>
     <string name="badge_title">Destekçi rozetimi göster</string>
     <string name="badge_body">Arkadaşların adını altın renginde görür; brawlzone.net profilin ve paylaşım kartların da altın olur. Destekçi tepkileri için açık olmalı.</string>
     <string name="tab_profile">Profil</string>
     <string name="tab_builds">Dizilimler</string>
     <string name="profile_no_tag">Tam profilini burada görmek için oyuncu etiketini ekle: savaşçılar, maçlar, Dereceli ve kupalar.</string>
-    <string name="friends_full_title">Arkadaş listen dolu</string>
     <string name="friends_full_offer">%1$d arkadaş ekleyebilirsin. Bubble Destekçisi olursan %2$d.</string>
     <string name="pass_boost_watch">▶ Video izle: 24 saat 2× XP</string>
     <string name="pass_boost_on">⚡ 2× XP · %1$d sa kaldı</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Yasaklar</string>
     <string name="battle_duel">Takıma karşı takım</string>
     <string name="battle_your_game">Senin oyunun</string>
-    <string name="battle_draft">Draft</string>
     <string name="battle_chance">Seçimlere göre kazanma şansı</string>
     <string name="battle_hard_match">En zor eşleşmen</string>
     <string name="battle_better">Daha iyi bir seçim</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Ulaşılan rütbeler</string>
     <string name="rank_graph_soon">Elo çizgin sonraki aşamalı maçlarından sonra başlar.</string>
     <string name="stat_healing_game">Maç başına iyileştirme</string>
+    <string name="coach_could">Bunu seçebilirdin</string>
+    <string name="coach_best_lost">Seçimin elindekilerin en iyileri kadar iyiydi. Bu maç savaşta kaybedildi.</string>
+    <string name="coach_best_won">Burada daha iyi bir seçimin yoktu.</string>
+    <string name="coach_map">Bu haritada kazanma: %1$s. %2$s: %3$s.</string>
+    <string name="coach_map_only">Bu haritada kazanma: %1$s.</string>
+    <string name="coach_beats">Şunlara karşı güçlü: %1$s</string>
+    <string name="coach_with">Birlikte iyi oynar: %1$s</string>
+    <string name="coach_ban">Bir dahaki sefere yasakla</string>
+    <string name="coach_went_down">%1$d kez düştün, maçın en fazlası.</string>
+    <string name="coach_damage">Takımında en az hasarı sen verdin.</string>
+    <string name="coach_reading">Maçların okunuyor…</string>
+    <string name="coach_empty">Birkaç 3v3 maç oyna, koçunun söyleyecekleri olsun.</string>
+    <string name="coach_drafts">Draftların</string>
+    <string name="coach_matches">Son %1$d maç</string>
+    <string name="coach_ahead">Senin draftın daha iyiyken</string>
+    <string name="coach_behind">Onların draftı daha iyiyken</string>
+    <string name="coach_right">Elindeki en iyi seçimi yaptın</string>
+    <string name="coach_draft_problem">Yenilgilerinin çoğu seçimlerde başlıyor.</string>
+    <string name="coach_play_problem">Seçimlerin iyi. Yenilgiler savaşta geliyor.</string>
+    <string name="coach_pick_more">Bunları daha çok seç</string>
+    <string name="coach_pick_times">%1$d yenilginde daha iyi seçimdi</string>
+    <string name="coach_bans">Bunları yasakla</string>
+    <string name="coach_ban_times">%1$d yenilgide canını yaktı</string>
+    <string name="coach_drop">Bunları biraz dinlendir</string>
+    <string name="coach_try">%1$s dene</string>
+    <string name="coach_alive">Hayatta kalmak sana maç kazandırıyor</string>
+    <string name="coach_worst">Başka bir seçimin en çok yarayacağı maçlar</string>
+    <string name="fx_confetti">Konfeti</string>
+    <string name="fx_hearts">Kalpler</string>
+    <string name="ring_phoenix">Anka</string>
+    <string name="ring_eclipse">Tutulma</string>
+    <string name="sup_try">Denemek için aşağıdan birine dokun</string>
+    <string name="sup_rings">Halkalar</string>
+    <string name="sup_rings_body">Destekçilere özel dört halka, ayrıca haftanın efsanevisi (%1$s) pazartesiden itibaren.</string>
+    <string name="sup_themes">Baloncuk temaları</string>
+    <string name="sup_more">Ve hepsi bu da</string>
+    <string name="sup_no_ads">Asla reklam yok</string>
+    <string name="sup_friends_see">Arkadaşların altın ismini ve halkanı görür. %1$d arkadaşa yer var.</string>
+    <string name="sup_profile">Kendi kapağın, durumun ve kısa bağlantınla altın profil</string>
+    <string name="sup_views">Profilini kaç kişinin açtığını gör</string>
+    <string name="sup_xp">Bubble Pass’te çift XP</string>
+    <string name="sup_seasons">Tüm geçmiş sezonların saklanır</string>
+    <string name="sup_icons">3 uygulama simgesi ve daha çok widget görünümü</string>
+    <string name="sup_reactions">Destekçi tepkileri ve Destekçi duvarında yer</string>
+    <string name="sup_buy">%1$s karşılığında al</string>
+    <string name="sup_once">Bir kez ödenir. Abonelik yok.</string>
+    <string name="sup_open">Halkaların, temaların ve galibiyet efektlerin</string>
 </resources>

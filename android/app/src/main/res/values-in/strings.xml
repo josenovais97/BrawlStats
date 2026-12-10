@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Jadi Pendukung Bubble</string>
-    <string name="ads_remove_price">%1$s sekali · Tanpa iklan, efek kemenangan, nama emas, 3 ikon, cincin Pendukung, 2 tema, XP Pass 2×, 15 teman</string>
-    <string name="ads_remove_once">Sekali bayar · Tanpa iklan, efek kemenangan, nama emas, 3 ikon, cincin Pendukung, 2 tema, XP Pass 2×, 15 teman</string>
+    <string name="ads_remove_price">%1$s sekali · Tanpa iklan, 4 cincin, 4 tema, efek kemenangan, nama emas, XP Pass 2×, 15 teman</string>
+    <string name="ads_remove_once">Bayar sekali · Tanpa iklan, 4 cincin, 4 tema, efek kemenangan, nama emas, XP Pass 2×, 15 teman</string>
     <string name="ads_removed_title">Kamu Pendukung Bubble</string>
     <string name="ads_removed_sub">Terima kasih sudah mendukung BrawlZone!</string>
     <string name="ads_restore">Pulihkan pembelian</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Pendukung</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Bayar %1$s sekali: tanpa iklan selamanya, efek kemenangan, nama emas yang dilihat temanmu, profil dan kartu berbagi emas, sampul dan status profil, kunjungan profil, tempat di dinding Pendukung, reaksi Pendukung, 3 ikon aplikasi, tampilan widget, semua musim lalumu, cincin Pendukung, 2 tema eksklusif, XP Bubble Pass 2×, dan tempat untuk 15 teman. Bukan langganan.</string>
-    <string name="ads_offer_body_noprice">Bayar sekali: tanpa iklan selamanya, efek kemenangan, nama emas yang dilihat temanmu, profil dan kartu berbagi emas, sampul dan status profil, kunjungan profil, tempat di dinding Pendukung, reaksi Pendukung, 3 ikon aplikasi, tampilan widget, semua musim lalumu, cincin Pendukung, 2 tema eksklusif, XP Bubble Pass 2×, dan tempat untuk 15 teman. Bukan langganan.</string>
+    <string name="ads_offer_body">Bayar %1$s sekali: tanpa iklan, 4 cincin dan 4 tema khusus Pendukung, efek kemenangan, nama emas dan cincin yang dilihat temanmu, XP Bubble Pass 2×, dan tempat untuk 15 teman. Bukan langganan.</string>
+    <string name="ads_offer_body_noprice">Bayar sekali: tanpa iklan, 4 cincin dan 4 tema khusus Pendukung, efek kemenangan, nama emas dan cincin yang dilihat temanmu, XP Bubble Pass 2×, dan tempat untuk 15 teman. Bukan langganan.</string>
     <string name="ads_offer_buy">Dapatkan</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Laporan pertandingan siap</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Klasik</string>
     <string name="icon_changed">Ikon diganti. Bisa butuh beberapa detik, dan di beberapa HP ikon di layar utama harus ditambahkan lagi.</string>
     <string name="fx_title">Efek kemenangan</string>
-    <string name="fx_body">Konfeti saat menang, mahkota untuk Pemain bintang, kembang api saat naik rank</string>
+    <string name="fx_body">Setiap kali menang. Pemain bintang dapat mahkota, naik rank dapat kembang api.</string>
     <string name="badge_title">Tampilkan lencana Pendukungku</string>
     <string name="badge_body">Teman melihat namamu berwarna emas, dan profil brawlzone.net serta kartu berbagimu jadi emas. Reaksi Pendukung butuh ini aktif.</string>
     <string name="tab_profile">Profil</string>
     <string name="tab_builds">Build</string>
     <string name="profile_no_tag">Tambahkan tag pemainmu untuk melihat profil lengkapmu di sini: brawler, pertempuran, Ranked, dan trofi.</string>
-    <string name="friends_full_title">Daftar temanmu penuh</string>
     <string name="friends_full_offer">Kamu bisa menambah %1$d teman. Dengan Pendukung Bubble jadi %2$d.</string>
     <string name="pass_boost_watch">▶ Tonton video: 2× XP selama 24 jam</string>
     <string name="pass_boost_on">⚡ 2× XP · sisa %1$d jam</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Blokir</string>
     <string name="battle_duel">Tim lawan tim</string>
     <string name="battle_your_game">Permainanmu</string>
-    <string name="battle_draft">Draft</string>
     <string name="battle_chance">Peluang menang dari pilihan brawler</string>
     <string name="battle_hard_match">Lawan tersulitmu</string>
     <string name="battle_better">Pilihan yang lebih baik</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Peringkat yang diraih</string>
     <string name="rank_graph_soon">Garis elo-mu mulai setelah game Berperingkat berikutnya.</string>
     <string name="stat_healing_game">Pemulihan per laga</string>
+    <string name="coach_could">Kamu bisa memilih</string>
+    <string name="coach_best_lost">Pilihanmu sama bagusnya dengan yang lain. Yang ini kalah saat bertarung.</string>
+    <string name="coach_best_won">Tidak ada pilihan yang lebih baik di sini.</string>
+    <string name="coach_map">Menang %1$s di peta ini. %2$s menang %3$s.</string>
+    <string name="coach_map_only">Menang %1$s di peta ini.</string>
+    <string name="coach_beats">Kuat melawan %1$s</string>
+    <string name="coach_with">Cocok dengan %1$s</string>
+    <string name="coach_ban">Blokir lain kali</string>
+    <string name="coach_went_down">Kamu tumbang %1$d kali, terbanyak di pertandingan.</string>
+    <string name="coach_damage">Damage-mu paling kecil di tim.</string>
+    <string name="coach_reading">Membaca pertandinganmu…</string>
+    <string name="coach_empty">Mainkan beberapa pertandingan 3v3 dan pelatihmu punya saran.</string>
+    <string name="coach_drafts">Draft kamu</string>
+    <string name="coach_matches">%1$d pertandingan terakhir</string>
+    <string name="coach_ahead">Saat draft kamu lebih baik</string>
+    <string name="coach_behind">Saat draft mereka lebih baik</string>
+    <string name="coach_right">Kamu memilih yang terbaik</string>
+    <string name="coach_draft_problem">Sebagian besar kekalahanmu berawal dari pilihan.</string>
+    <string name="coach_play_problem">Pilihanmu sudah bagus. Kekalahan terjadi saat bertarung.</string>
+    <string name="coach_pick_more">Lebih sering pilih ini</string>
+    <string name="coach_pick_times">Pilihan lebih baik di %1$d kekalahanmu</string>
+    <string name="coach_bans">Blokir ini</string>
+    <string name="coach_ban_times">Menyulitkanmu di %1$d kekalahan</string>
+    <string name="coach_drop">Istirahatkan dulu</string>
+    <string name="coach_try">Coba %1$s</string>
+    <string name="coach_alive">Bertahan hidup membuatmu menang</string>
+    <string name="coach_worst">Di mana pilihan lain paling membantu</string>
+    <string name="fx_confetti">Konfeti</string>
+    <string name="fx_hearts">Hati</string>
+    <string name="ring_phoenix">Phoenix</string>
+    <string name="ring_eclipse">Gerhana</string>
+    <string name="sup_try">Ketuk salah satu di bawah untuk mencobanya</string>
+    <string name="sup_rings">Cincin</string>
+    <string name="sup_rings_body">Empat khusus Pendukung, plus cincin legendaris minggu ini (%1$s) sejak Senin.</string>
+    <string name="sup_themes">Tema gelembung</string>
+    <string name="sup_more">Dan semua ini</string>
+    <string name="sup_no_ads">Tanpa iklan selamanya</string>
+    <string name="sup_friends_see">Teman melihat nama emas dan cincinmu. Ada tempat untuk %1$d teman.</string>
+    <string name="sup_profile">Profil emas dengan sampul, status, dan tautan pendekmu</string>
+    <string name="sup_views">Lihat berapa orang yang membuka profilmu</string>
+    <string name="sup_xp">XP Bubble Pass 2×</string>
+    <string name="sup_seasons">Semua musim lalumu tersimpan</string>
+    <string name="sup_icons">3 ikon aplikasi dan lebih banyak tampilan widget</string>
+    <string name="sup_reactions">Reaksi Pendukung dan tempat di dinding Pendukung</string>
+    <string name="sup_buy">Dapatkan seharga %1$s</string>
+    <string name="sup_once">Bayar sekali. Bukan langganan.</string>
+    <string name="sup_open">Cincin, tema, dan efek kemenanganmu</string>
 </resources>

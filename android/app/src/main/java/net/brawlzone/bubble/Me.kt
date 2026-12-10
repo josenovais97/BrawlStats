@@ -55,6 +55,8 @@ object Me {
         val modeIcons: Map<String, String> = emptyMap(),
         /** 1.47: the player shows a Bubble Supporter badge (friends' apps draw a gold name). */
         val supporter: Boolean = false,
+        /** 1.51: the ring that Supporter wears (Rings), or null. */
+        val ring: String? = null,
         /** 1.47 (2026-12-02): brawlzone.net profile views, this week and the week before. */
         val views: Views? = null,
         /** 2026-12-02: a Supporter's short profile link, brawlzone.net/u/name. */
@@ -145,6 +147,7 @@ object Me {
                 o.keys().asSequence().associateWith { o.optString(it) }.filterValues { it.startsWith("https://") }
             }.orEmpty(),
             supporter = j.optBoolean("supporter"),
+            ring = if (j.isNull("ring")) null else j.optString("ring").takeIf { it.isNotEmpty() },
             views = j.optJSONObject("views")?.let { Views(it.optInt("week"), it.optInt("previous")) },
             link = j.optString("link").takeIf { it.startsWith("https://") },
             kudos = j.optJSONObject("kudos")?.let { Kudos(it.optInt("week"), it.optInt("total")) },

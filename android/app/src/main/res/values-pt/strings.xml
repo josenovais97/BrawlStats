@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Seja Apoiador do Bubble</string>
-    <string name="ads_remove_price">%1$s uma vez · Sem anúncios, efeitos de vitória, nome dourado, 3 ícones, anel de Apoiador, 2 temas, 2× XP no Pass, 15 amigos</string>
-    <string name="ads_remove_once">Pagamento único · Sem anúncios, efeitos de vitória, nome dourado, 3 ícones, anel de Apoiador, 2 temas, 2× XP no Pass, 15 amigos</string>
+    <string name="ads_remove_price">%1$s uma vez · Sem anúncios, 4 anéis, 4 temas, efeitos de vitória, nome dourado, 2× XP no Pass, 15 amigos</string>
+    <string name="ads_remove_once">Pague uma vez · Sem anúncios, 4 anéis, 4 temas, efeitos de vitória, nome dourado, 2× XP no Pass, 15 amigos</string>
     <string name="ads_removed_title">Você é Apoiador do Bubble</string>
     <string name="ads_removed_sub">Obrigado por apoiar o BrawlZone!</string>
     <string name="ads_restore">Restaurar compra</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Apoiadores</string>
     <string name="theme_obsidian">Obsidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Pague %1$s uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, perfil e cards de compartilhar dourados, capa e status no perfil, visitas ao perfil, um lugar no mural de Apoiadores, reações de Apoiador, 3 ícones do app, visuais de widget, todas as temporadas passadas, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
-    <string name="ads_offer_body_noprice">Pague uma vez: sem anúncios para sempre, efeitos de vitória, nome dourado que seus amigos veem, perfil e cards de compartilhar dourados, capa e status no perfil, visitas ao perfil, um lugar no mural de Apoiadores, reações de Apoiador, 3 ícones do app, visuais de widget, todas as temporadas passadas, o anel de Apoiador, 2 temas exclusivos, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
+    <string name="ads_offer_body">Pague %1$s uma vez: sem anúncios, 4 anéis e 4 temas só de Apoiadores, efeitos de vitória, um nome dourado e um anel que seus amigos veem, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
+    <string name="ads_offer_body_noprice">Pague uma vez: sem anúncios, 4 anéis e 4 temas só de Apoiadores, efeitos de vitória, um nome dourado e um anel que seus amigos veem, XP em dobro no Bubble Pass e espaço para 15 amigos. Sem assinatura.</string>
     <string name="ads_offer_buy">Quero</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Relatório da partida pronto</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Clássico</string>
     <string name="icon_changed">Ícone trocado. Pode levar alguns segundos, e em alguns celulares é preciso adicionar o ícone na tela inicial de novo.</string>
     <string name="fx_title">Efeitos de vitória</string>
-    <string name="fx_body">Confete na vitória, coroa para o Craque da partida, fogos ao subir de rank</string>
+    <string name="fx_body">Em cada vitória. Craque da partida ganha coroa, subir de rank ganha fogos.</string>
     <string name="badge_title">Mostrar meu selo de Apoiador</string>
     <string name="badge_body">Seus amigos veem seu nome em dourado, e seu perfil no brawlzone.net e seus cards de compartilhar ficam dourados. As reações de Apoiador precisam disso ligado.</string>
     <string name="tab_profile">Perfil</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Adicione sua tag de jogador para ver seu perfil completo aqui: brawlers, batalhas, Ranqueado e troféus.</string>
-    <string name="friends_full_title">Sua lista de amigos está cheia</string>
     <string name="friends_full_offer">Você pode adicionar %1$d amigos. Com Apoiador do Bubble, são %2$d.</string>
     <string name="pass_boost_watch">▶ Assista a um vídeo: 2× XP por 24 horas</string>
     <string name="pass_boost_on">⚡ 2× XP · faltam %1$d h</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Bans</string>
     <string name="battle_duel">Time contra time</string>
     <string name="battle_your_game">Seu jogo</string>
-    <string name="battle_draft">O draft</string>
     <string name="battle_chance">Chance de vitória pelas escolhas</string>
     <string name="battle_hard_match">Seu confronto mais difícil</string>
     <string name="battle_better">Uma escolha melhor</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Ranks alcançados</string>
     <string name="rank_graph_soon">Sua linha de elo começa depois das próximas partidas de Ranqueado.</string>
     <string name="stat_healing_game">Cura por partida</string>
+    <string name="coach_could">Você podia ter escolhido</string>
+    <string name="coach_best_lost">Sua escolha era tão boa quanto qualquer outra sua. Essa foi perdida na luta.</string>
+    <string name="coach_best_won">Você não tinha escolha melhor aqui.</string>
+    <string name="coach_map">Vence %1$s neste mapa. %2$s vence %3$s.</string>
+    <string name="coach_map_only">Vence %1$s neste mapa.</string>
+    <string name="coach_beats">Forte contra %1$s</string>
+    <string name="coach_with">Joga bem com %1$s</string>
+    <string name="coach_ban">Banir na próxima</string>
+    <string name="coach_went_down">Você caiu %1$d vezes, mais que todos na partida.</string>
+    <string name="coach_damage">Você causou o menor dano do seu time.</string>
+    <string name="coach_reading">Lendo suas partidas…</string>
+    <string name="coach_empty">Jogue algumas partidas 3v3 e seu treinador terá o que dizer.</string>
+    <string name="coach_drafts">Seus drafts</string>
+    <string name="coach_matches">Últimas %1$d partidas</string>
+    <string name="coach_ahead">Quando seu draft era melhor</string>
+    <string name="coach_behind">Quando o deles era melhor</string>
+    <string name="coach_right">Você escolheu o melhor que tinha</string>
+    <string name="coach_draft_problem">A maioria das suas derrotas começa nas escolhas.</string>
+    <string name="coach_play_problem">Suas escolhas estão boas. As derrotas acontecem na luta.</string>
+    <string name="coach_pick_more">Escolha mais estes</string>
+    <string name="coach_pick_times">Melhor escolha em %1$d das suas derrotas</string>
+    <string name="coach_bans">Bana estes</string>
+    <string name="coach_ban_times">Atrapalhou você em %1$d derrotas</string>
+    <string name="coach_drop">Dê um descanso a estes</string>
+    <string name="coach_try">Tente %1$s no lugar</string>
+    <string name="coach_alive">Ficar vivo ganha partidas para você</string>
+    <string name="coach_worst">Onde outra escolha mais teria ajudado</string>
+    <string name="fx_confetti">Confete</string>
+    <string name="fx_hearts">Corações</string>
+    <string name="ring_phoenix">Fênix</string>
+    <string name="ring_eclipse">Eclipse</string>
+    <string name="sup_try">Toque em algo abaixo para experimentar</string>
+    <string name="sup_rings">Anéis</string>
+    <string name="sup_rings_body">Quatro feitos para Apoiadores, mais o lendário da semana (%1$s) desde segunda.</string>
+    <string name="sup_themes">Temas da bolha</string>
+    <string name="sup_more">E tudo isto</string>
+    <string name="sup_no_ads">Sem anúncios, para sempre</string>
+    <string name="sup_friends_see">Amigos veem seu nome dourado e seu anel. Espaço para %1$d deles.</string>
+    <string name="sup_profile">Um perfil dourado com capa, status e link curto seus</string>
+    <string name="sup_views">Veja quantas pessoas abrem seu perfil</string>
+    <string name="sup_xp">XP em dobro no Bubble Pass</string>
+    <string name="sup_seasons">Todas as temporadas passadas, guardadas</string>
+    <string name="sup_icons">3 ícones do app e mais visuais de widget</string>
+    <string name="sup_reactions">Reações de Apoiador e um lugar no mural de Apoiadores</string>
+    <string name="sup_buy">Quero por %1$s</string>
+    <string name="sup_once">Pague uma vez. Sem assinatura.</string>
+    <string name="sup_open">Seus anéis, temas e efeitos de vitória</string>
 </resources>

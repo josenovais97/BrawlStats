@@ -105,6 +105,9 @@ object Pass {
 
     fun weekStart(): ZonedDateTime = Duel.weekStart()
 
+    /** This week's legendary ring. */
+    fun weekRing(): Rings.Ring = Rings.legendaryFor(weekStart().toLocalDate().toEpochDay())
+
     private fun weekId(start: ZonedDateTime) = start.toLocalDate().toString()
 
     /**

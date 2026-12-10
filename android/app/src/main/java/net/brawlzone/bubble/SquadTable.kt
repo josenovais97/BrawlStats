@@ -250,9 +250,7 @@ private fun MainActivity.boardRow(i: Int, r: SquadTable.Row, stat: SquadTable.St
             layoutParams = LinearLayout.LayoutParams(Ui.px(this@boardRow, 24), LinearLayout.LayoutParams.WRAP_CONTENT)
         },
     )
-    val icon = Ui.image(this@boardRow, 40, 12)
-    addView(icon)
-    Ui.load(this@boardRow, icon, r.data.iconUrl)
+    addView(Rings.portrait(this@boardRow, r.data.iconUrl, if (r.you) Rings.own(this@boardRow) else Rings.shown(r.data.supporter, r.data.ring), 40, 12))
     addView(
         Ui.column(this@boardRow, 5).apply {
             // 1.48: the squad's streaks (FriendMarks); 1.47: a Bubble Supporter's name in gold.

@@ -244,7 +244,7 @@ internal object Battles {
     }
 
     /** Names and pictures pile up too: a game from last month still needs its map's name. */
-    private fun keepNames(context: Context, j: JSONObject) {
+    fun keepNames(context: Context, j: JSONObject) {
         val all = runCatching { JSONObject(metaFile(context).readText()) }.getOrDefault(JSONObject())
         for (key in listOf("brawlers", "modes", "maps", "ranks")) {
             val add = j.optJSONObject(key) ?: continue
@@ -258,6 +258,7 @@ internal object Battles {
     fun forget(context: Context, tag: String) {
         file(context, tag).delete()
         games.remove(tag)
+        Coach.forget(context, tag)
     }
 
     // ---------------------------------------------------------------- matches

@@ -166,6 +166,11 @@
             android:name=".PassActivity"
             android:exported="false" />
 
+        <!-- What a Bubble Supporter gets, to try on (1.51). -->
+        <activity
+            android:name=".SupporterActivity"
+            android:exported="false" />
+
         <!-- One match of Battle History (1.50): both teams, the bans, the scoreboard. -->
         <activity
             android:name=".BattleActivity"

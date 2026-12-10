@@ -107,6 +107,13 @@ object Supporter {
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    /** Something friends see changed (1.51, the ring): told to the site, for a Supporter. */
+    fun changed(context: Context) {
+        if (!badgeShown(context)) return
+        val app = context.applicationContext
+        Thread { runCatching { sync(app) } }.start()
+    }
+
     /** The settings switch, on unless turned off. */
     fun showBadge(context: Context): Boolean = prefs(context).getBoolean(KEY_SHOW, true)
 
@@ -142,19 +149,22 @@ object Supporter {
         val status = status(context)
         val cover = cover(context)
         val theme = theme(context)
-        val state = if (want) "$tag:1:$status:$cover:$theme" else "$tag:0"
+        // 1.51: the ring on the bubble, so friends see it round the player's picture.
+        val ring = BubbleLook.ring(context).orEmpty()
+        val state = if (want) "$tag:1:$status:$cover:$theme:$ring" else "$tag:0"
         if (state == p.getString(KEY_SYNCED, null)) return
         // Never put up for this tag: nothing to take down.
         if (!want && p.getString(KEY_SYNCED, null)?.startsWith("$tag:") != true) return
-        if (post(context, tag, token, want, status, cover, theme)) p.edit().putString(KEY_SYNCED, state).apply()
+        if (post(context, tag, token, want, status, cover, theme, ring)) p.edit().putString(KEY_SYNCED, state).apply()
     }
 
-    private fun post(context: Context, tag: String, token: String, on: Boolean, status: String = "", cover: Int = 0, theme: String = ""): Boolean {
+    private fun post(context: Context, tag: String, token: String, on: Boolean, status: String = "", cover: Int = 0, theme: String = "", ring: String = ""): Boolean {
         val json = JSONObject().put("tag", tag).put("token", token).put("on", on)
         if (on) {
             json.put("status", if (status.isEmpty()) JSONObject.NULL else status)
             json.put("cover", if (cover == 0) JSONObject.NULL else cover)
             json.put("theme", if (theme.isEmpty()) JSONObject.NULL else theme)
+            json.put("ring", if (ring.isEmpty()) JSONObject.NULL else ring)
         }
         val body = json.toString()
         val answer = runCatching { Http.postJson("${Http.SITE}/api/bubble/supporter", body) }.getOrNull() ?: return false

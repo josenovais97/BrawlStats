@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Ryhdy Bubble-tukijaksi</string>
-    <string name="ads_remove_price">%1$s kerran · Ei mainoksia, voittoefektit, kultainen nimi, 3 kuvaketta, tukijan rengas, 2 teemaa, 2× Pass-XP, 15 kaveria</string>
-    <string name="ads_remove_once">Kertamaksu · Ei mainoksia, voittoefektit, kultainen nimi, 3 kuvaketta, tukijan rengas, 2 teemaa, 2× Pass-XP, 15 kaveria</string>
+    <string name="ads_remove_price">%1$s kerran · Ei mainoksia, 4 rengasta, 4 teemaa, voittoefektit, kultainen nimi, 2× Pass-XP, 15 kaveria</string>
+    <string name="ads_remove_once">Maksetaan kerran · Ei mainoksia, 4 rengasta, 4 teemaa, voittoefektit, kultainen nimi, 2× Pass-XP, 15 kaveria</string>
     <string name="ads_removed_title">Olet Bubble-tukija</string>
     <string name="ads_removed_sub">Kiitos, että tuet BrawlZonea!</string>
     <string name="ads_restore">Palauta osto</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Tukijoille</string>
     <string name="theme_obsidian">Obsidiaani</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Maksa %1$s kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, kultainen profiili ja jakokortit, profiilin kansikuva ja tila, profiilin katselut, paikka tukijoiden seinällä, tukijan reaktiot, 3 sovelluskuvaketta, widgettien tyylit, kaikki menneet kaudet, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
-    <string name="ads_offer_body_noprice">Maksa kerran: ei mainoksia koskaan, voittoefektit, kavereille näkyvä kultainen nimi, kultainen profiili ja jakokortit, profiilin kansikuva ja tila, profiilin katselut, paikka tukijoiden seinällä, tukijan reaktiot, 3 sovelluskuvaketta, widgettien tyylit, kaikki menneet kaudet, tukijan rengas, 2 eksklusiivista teemaa, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
+    <string name="ads_offer_body">Maksa %1$s kerran: ei mainoksia, 4 rengasta ja 4 teemaa vain tukijoille, voittoefektit, kavereille näkyvä kultainen nimi ja rengas, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
+    <string name="ads_offer_body_noprice">Maksa kerran: ei mainoksia, 4 rengasta ja 4 teemaa vain tukijoille, voittoefektit, kavereille näkyvä kultainen nimi ja rengas, tupla-XP Bubble Passiin ja tilaa 15 kaverille. Ei tilausta.</string>
     <string name="ads_offer_buy">Hanki</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Ottelun raportti on valmis</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Klassinen</string>
     <string name="icon_changed">Kuvake vaihdettu. Siihen voi mennä muutama sekunti, ja joissain puhelimissa kuvake pitää lisätä aloitusnäytölle uudelleen.</string>
     <string name="fx_title">Voittoefektit</string>
-    <string name="fx_body">Konfettia voitosta, kruunu tähtipelaajalle, ilotulitus rankin noustessa</string>
+    <string name="fx_body">Joka voitosta. Tähtipelaaja saa kruunun, rankin nousu ilotulituksen.</string>
     <string name="badge_title">Näytä tukijamerkkini</string>
     <string name="badge_body">Kaverit näkevät nimesi kultaisena, ja brawlzone.net-profiilisi ja jakokorttisi muuttuvat kultaisiksi. Tukijan reaktiot vaativat tämän päälle.</string>
     <string name="tab_profile">Profiili</string>
     <string name="tab_builds">Buildit</string>
     <string name="profile_no_tag">Lisää pelaajatagisi, niin näet koko profiilisi täällä: brawlerit, ottelut, Ranked ja pokaalit.</string>
-    <string name="friends_full_title">Kaverilistasi on täynnä</string>
     <string name="friends_full_offer">Voit lisätä %1$d kaveria. Bubble-tukijana %2$d.</string>
     <string name="pass_boost_watch">▶ Katso video: 2× XP 24 tunniksi</string>
     <string name="pass_boost_on">⚡ 2× XP · %1$d h jäljellä</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Estot</string>
     <string name="battle_duel">Joukkue vastaan joukkue</string>
     <string name="battle_your_game">Sinun pelisi</string>
-    <string name="battle_draft">Draft</string>
     <string name="battle_chance">Voiton todennäköisyys valinnoilla</string>
     <string name="battle_hard_match">Vaikein vastustajasi</string>
     <string name="battle_better">Parempi valinta</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Saavutetut tasot</string>
     <string name="rank_graph_soon">Elo-viivasi alkaa seuraavien rankattujen pelien jälkeen.</string>
     <string name="stat_healing_game">Parannus ottelussa</string>
+    <string name="coach_could">Olisit voinut valita</string>
+    <string name="coach_best_lost">Valintasi oli yhtä hyvä kuin muutkin vaihtoehtosi. Tämä hävittiin taistelussa.</string>
+    <string name="coach_best_won">Parempaa valintaa sinulla ei ollut.</string>
+    <string name="coach_map">Voittaa %1$s tällä kartalla. %2$s voittaa %3$s.</string>
+    <string name="coach_map_only">Voittaa %1$s tällä kartalla.</string>
+    <string name="coach_beats">Vahva näitä vastaan: %1$s</string>
+    <string name="coach_with">Pelaa hyvin yhdessä: %1$s</string>
+    <string name="coach_ban">Estä ensi kerralla</string>
+    <string name="coach_went_down">Kaaduit %1$d kertaa, eniten koko pelissä.</string>
+    <string name="coach_damage">Teit joukkueesi vähiten vahinkoa.</string>
+    <string name="coach_reading">Luetaan pelejäsi…</string>
+    <string name="coach_empty">Pelaa muutama 3v3-peli, niin valmentajalla on sanottavaa.</string>
+    <string name="coach_drafts">Draftisi</string>
+    <string name="coach_matches">Viimeiset %1$d peliä</string>
+    <string name="coach_ahead">Kun sinun draftisi oli parempi</string>
+    <string name="coach_behind">Kun heidän draftinsa oli parempi</string>
+    <string name="coach_right">Valitsit parhaan vaihtoehtosi</string>
+    <string name="coach_draft_problem">Useimmat tappiosi alkavat valinnoista.</string>
+    <string name="coach_play_problem">Valintasi ovat kunnossa. Tappiot syntyvät taistelussa.</string>
+    <string name="coach_pick_more">Valitse näitä useammin</string>
+    <string name="coach_pick_times">Parempi valinta %1$d tappiossasi</string>
+    <string name="coach_bans">Estä nämä</string>
+    <string name="coach_ban_times">Haittasi sinua %1$d tappiossa</string>
+    <string name="coach_drop">Anna näiden levätä</string>
+    <string name="coach_try">Kokeile: %1$s</string>
+    <string name="coach_alive">Hengissä pysyminen tuo sinulle voittoja</string>
+    <string name="coach_worst">Missä toinen valinta olisi auttanut eniten</string>
+    <string name="fx_confetti">Konfetti</string>
+    <string name="fx_hearts">Sydämet</string>
+    <string name="ring_phoenix">Feeniks</string>
+    <string name="ring_eclipse">Pimennys</string>
+    <string name="sup_try">Kokeile napauttamalla jotain alta</string>
+    <string name="sup_rings">Renkaat</string>
+    <string name="sup_rings_body">Neljä vain tukijoille ja viikon legendaarinen (%1$s) jo maanantaista.</string>
+    <string name="sup_themes">Kuplan teemat</string>
+    <string name="sup_more">Ja tämä kaikki</string>
+    <string name="sup_no_ads">Ei mainoksia koskaan</string>
+    <string name="sup_friends_see">Kaverit näkevät kultaisen nimesi ja renkaasi. Tilaa %1$d kaverille.</string>
+    <string name="sup_profile">Kultainen profiili omalla kansikuvalla, tilalla ja lyhytlinkillä</string>
+    <string name="sup_views">Näe, moniko avaa profiilisi</string>
+    <string name="sup_xp">Tupla-XP Bubble Passiin</string>
+    <string name="sup_seasons">Kaikki menneet kaudet tallessa</string>
+    <string name="sup_icons">3 sovelluskuvaketta ja lisää widgettien tyylejä</string>
+    <string name="sup_reactions">Tukijan reaktiot ja paikka tukijoiden seinällä</string>
+    <string name="sup_buy">Hanki hintaan %1$s</string>
+    <string name="sup_once">Maksetaan kerran. Ei tilausta.</string>
+    <string name="sup_open">Renkaasi, teemasi ja voittoefektisi</string>
 </resources>

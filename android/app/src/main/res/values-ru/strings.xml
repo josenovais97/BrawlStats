@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Стань спонсором Bubble</string>
-    <string name="ads_remove_price">%1$s один раз · Без рекламы, эффекты победы, золотое имя, 3 иконки, кольцо спонсора, 2 темы, 2× опыт пропуска, 15 друзей</string>
-    <string name="ads_remove_once">Один платёж · Без рекламы, эффекты победы, золотое имя, 3 иконки, кольцо спонсора, 2 темы, 2× опыт пропуска, 15 друзей</string>
+    <string name="ads_remove_price">%1$s один раз · Без рекламы, 4 кольца, 4 темы, эффекты победы, золотое имя, 2× опыт пропуска, 15 друзей</string>
+    <string name="ads_remove_once">Платишь один раз · Без рекламы, 4 кольца, 4 темы, эффекты победы, золотое имя, 2× опыт пропуска, 15 друзей</string>
     <string name="ads_removed_title">Ты спонсор Bubble</string>
     <string name="ads_removed_sub">Спасибо, что поддерживаешь BrawlZone!</string>
     <string name="ads_restore">Восстановить покупку</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Для спонсоров</string>
     <string name="theme_obsidian">Обсидиан</string>
     <string name="theme_holo">Голо</string>
-    <string name="ads_offer_body">Заплати %1$s один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, золотой профиль и карточки, обложка и статус в профиле, просмотры профиля, место на стене спонсоров, реакции спонсора, 3 иконки приложения, оформление виджетов, все прошлые сезоны, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
-    <string name="ads_offer_body_noprice">Заплати один раз: никакой рекламы навсегда, эффекты победы, золотое имя, которое видят друзья, золотой профиль и карточки, обложка и статус в профиле, просмотры профиля, место на стене спонсоров, реакции спонсора, 3 иконки приложения, оформление виджетов, все прошлые сезоны, кольцо спонсора, 2 эксклюзивные темы, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body">Заплати %1$s один раз: без рекламы, 4 кольца и 4 темы только для спонсоров, эффекты победы, золотое имя и кольцо, которые видят друзья, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body_noprice">Заплати один раз: без рекламы, 4 кольца и 4 темы только для спонсоров, эффекты победы, золотое имя и кольцо, которые видят друзья, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
     <string name="ads_offer_buy">Хочу</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Отчёт о матче готов</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Классическая</string>
     <string name="icon_changed">Иконка изменена. Это может занять несколько секунд, а на некоторых телефонах иконку на главном экране придётся добавить заново.</string>
     <string name="fx_title">Эффекты победы</string>
-    <string name="fx_body">Конфетти за победу, корона за звёздного игрока, фейерверк при повышении ранга</string>
+    <string name="fx_body">За каждую победу. Звёздному игроку — корона, за новый ранг — фейерверк.</string>
     <string name="badge_title">Показывать мой значок спонсора</string>
     <string name="badge_body">Друзья видят твоё имя золотым, а твой профиль на brawlzone.net и карточки для публикации становятся золотыми. Для реакций спонсора это должно быть включено.</string>
     <string name="tab_profile">Профиль</string>
     <string name="tab_builds">Сборки</string>
     <string name="profile_no_tag">Добавь свой тег игрока, чтобы видеть здесь весь профиль: бойцы, бои, рейтинговые и кубки.</string>
-    <string name="friends_full_title">Список друзей заполнен</string>
     <string name="friends_full_offer">Можно добавить %1$d друзей. Со спонсорством Bubble — %2$d.</string>
     <string name="pass_boost_watch">▶ Посмотри видео: 2× XP на 24 часа</string>
     <string name="pass_boost_on">⚡ 2× XP · осталось %1$d ч</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Запреты</string>
     <string name="battle_duel">Команда против команды</string>
     <string name="battle_your_game">Твоя игра</string>
-    <string name="battle_draft">Драфт</string>
     <string name="battle_chance">Шанс на победу по выбору бойцов</string>
     <string name="battle_hard_match">Твой самый трудный матчап</string>
     <string name="battle_better">Выбор получше</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Достигнутые ранги</string>
     <string name="rank_graph_soon">Линия эло начнётся после следующих ранговых боёв.</string>
     <string name="stat_healing_game">Лечение за бой</string>
+    <string name="coach_could">Можно было взять</string>
+    <string name="coach_best_lost">Твой выбор был не хуже любого другого из твоих. Этот матч проигран в бою.</string>
+    <string name="coach_best_won">Выбора лучше здесь не было.</string>
+    <string name="coach_map">Побеждает в %1$s боёв на этой карте. %2$s — в %3$s.</string>
+    <string name="coach_map_only">Побеждает в %1$s боёв на этой карте.</string>
+    <string name="coach_beats">Силён против: %1$s</string>
+    <string name="coach_with">Хорошо играет с: %1$s</string>
+    <string name="coach_ban">Запрети в следующий раз</string>
+    <string name="coach_went_down">Смертей: %1$d, больше всех в матче.</string>
+    <string name="coach_damage">У тебя меньше всего урона в команде.</string>
+    <string name="coach_reading">Читаю твои матчи…</string>
+    <string name="coach_empty">Сыграй несколько матчей 3 на 3, и тренеру будет что сказать.</string>
+    <string name="coach_drafts">Твои драфты</string>
+    <string name="coach_matches">Последних матчей: %1$d</string>
+    <string name="coach_ahead">Когда твой драфт был лучше</string>
+    <string name="coach_behind">Когда их драфт был лучше</string>
+    <string name="coach_right">Ты берёшь лучшего из своих</string>
+    <string name="coach_draft_problem">Большинство поражений начинается с выбора.</string>
+    <string name="coach_play_problem">Выбор у тебя хороший. Поражения случаются в бою.</string>
+    <string name="coach_pick_more">Бери их чаще</string>
+    <string name="coach_pick_times">Выбор лучше в поражениях: %1$d</string>
+    <string name="coach_bans">Запрещай этих</string>
+    <string name="coach_ban_times">Мешал в поражениях: %1$d</string>
+    <string name="coach_drop">Дай им отдохнуть</string>
+    <string name="coach_try">Попробуй: %1$s</string>
+    <string name="coach_alive">Ты побеждаешь, когда остаёшься в живых</string>
+    <string name="coach_worst">Где другой выбор помог бы больше всего</string>
+    <string name="fx_confetti">Конфетти</string>
+    <string name="fx_hearts">Сердца</string>
+    <string name="ring_phoenix">Феникс</string>
+    <string name="ring_eclipse">Затмение</string>
+    <string name="sup_try">Нажми на что-нибудь ниже, чтобы примерить</string>
+    <string name="sup_rings">Кольца</string>
+    <string name="sup_rings_body">Четыре только для спонсоров и легендарное кольцо недели (%1$s) уже с понедельника.</string>
+    <string name="sup_themes">Темы пузыря</string>
+    <string name="sup_more">И всё это</string>
+    <string name="sup_no_ads">Никакой рекламы</string>
+    <string name="sup_friends_see">Друзья видят твоё золотое имя и кольцо. Мест для друзей: %1$d.</string>
+    <string name="sup_profile">Золотой профиль со своей обложкой, статусом и короткой ссылкой</string>
+    <string name="sup_views">Смотри, сколько людей открывает твой профиль</string>
+    <string name="sup_xp">Двойной опыт в Bubble Pass</string>
+    <string name="sup_seasons">Все прошлые сезоны сохранены</string>
+    <string name="sup_icons">3 иконки приложения и больше видов виджетов</string>
+    <string name="sup_reactions">Реакции спонсора и место на стене спонсоров</string>
+    <string name="sup_buy">Взять за %1$s</string>
+    <string name="sup_once">Платишь один раз. Без подписки.</string>
+    <string name="sup_open">Твои кольца, темы и эффекты победы</string>
 </resources>

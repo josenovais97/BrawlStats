@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">มาเป็นผู้สนับสนุน Bubble</string>
-    <string name="ads_remove_price">%1$s ครั้งเดียว · ไม่มีโฆษณา เอฟเฟกต์ชัยชนะ ชื่อสีทอง 3 ไอคอน วงแหวนผู้สนับสนุน 2 ธีม XP พาส 2 เท่า เพื่อน 15 คน</string>
-    <string name="ads_remove_once">จ่ายครั้งเดียว · ไม่มีโฆษณา เอฟเฟกต์ชัยชนะ ชื่อสีทอง 3 ไอคอน วงแหวนผู้สนับสนุน 2 ธีม XP พาส 2 เท่า เพื่อน 15 คน</string>
+    <string name="ads_remove_price">%1$s ครั้งเดียว · ไม่มีโฆษณา 4 วงแหวน 4 ธีม เอฟเฟกต์ชัยชนะ ชื่อสีทอง XP พาส 2 เท่า เพื่อน 15 คน</string>
+    <string name="ads_remove_once">จ่ายครั้งเดียว · ไม่มีโฆษณา 4 วงแหวน 4 ธีม เอฟเฟกต์ชัยชนะ ชื่อสีทอง XP พาส 2 เท่า เพื่อน 15 คน</string>
     <string name="ads_removed_title">คุณคือผู้สนับสนุน Bubble</string>
     <string name="ads_removed_sub">ขอบคุณที่สนับสนุน BrawlZone!</string>
     <string name="ads_restore">กู้คืนการซื้อ</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">สำหรับผู้สนับสนุน</string>
     <string name="theme_obsidian">ออบซิเดียน</string>
     <string name="theme_holo">โฮโล</string>
-    <string name="ads_offer_body">จ่าย %1$s ครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมเอฟเฟกต์ชัยชนะ ชื่อสีทองที่เพื่อนเห็น โปรไฟล์และการ์ดแชร์สีทอง ปกและสถานะโปรไฟล์ ยอดเข้าชมโปรไฟล์ ที่บนกำแพงผู้สนับสนุน รีแอคชันผู้สนับสนุน ไอคอนแอป 3 แบบ หน้าตาวิดเจ็ต ทุกซีซันที่ผ่านมา วงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
-    <string name="ads_offer_body_noprice">จ่ายครั้งเดียว: ไม่มีโฆษณาตลอดไป พร้อมเอฟเฟกต์ชัยชนะ ชื่อสีทองที่เพื่อนเห็น โปรไฟล์และการ์ดแชร์สีทอง ปกและสถานะโปรไฟล์ ยอดเข้าชมโปรไฟล์ ที่บนกำแพงผู้สนับสนุน รีแอคชันผู้สนับสนุน ไอคอนแอป 3 แบบ หน้าตาวิดเจ็ต ทุกซีซันที่ผ่านมา วงแหวนผู้สนับสนุน ธีมพิเศษ 2 แบบ XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
+    <string name="ads_offer_body">จ่าย %1$s ครั้งเดียว: ไม่มีโฆษณา 4 วงแหวนและ 4 ธีมเฉพาะผู้สนับสนุน เอฟเฟกต์ชัยชนะ ชื่อสีทองและวงแหวนที่เพื่อนเห็น XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
+    <string name="ads_offer_body_noprice">จ่ายครั้งเดียว: ไม่มีโฆษณา 4 วงแหวนและ 4 ธีมเฉพาะผู้สนับสนุน เอฟเฟกต์ชัยชนะ ชื่อสีทองและวงแหวนที่เพื่อนเห็น XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
     <string name="ads_offer_buy">รับเลย</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">รายงานแมตช์พร้อมแล้ว</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">คลาสสิก</string>
     <string name="icon_changed">เปลี่ยนไอคอนแล้ว อาจใช้เวลาสักครู่ และในโทรศัพท์บางรุ่นต้องเพิ่มไอคอนบนหน้าจอหลักใหม่</string>
     <string name="fx_title">เอฟเฟกต์ชัยชนะ</string>
-    <string name="fx_body">กระดาษสีเมื่อชนะ มงกุฎเมื่อเป็นผู้เล่นดาวเด่น พลุเมื่อเลื่อนแรงก์</string>
+    <string name="fx_body">ทุกครั้งที่ชนะ ผู้เล่นดาวเด่นได้มงกุฎ เลื่อนแรงก์ได้พลุ</string>
     <string name="badge_title">แสดงตราผู้สนับสนุนของฉัน</string>
     <string name="badge_body">เพื่อนจะเห็นชื่อของคุณเป็นสีทอง และโปรไฟล์ brawlzone.net กับการ์ดแชร์ของคุณจะเป็นสีทอง รีแอคชันผู้สนับสนุนต้องเปิดตัวเลือกนี้</string>
     <string name="tab_profile">โปรไฟล์</string>
     <string name="tab_builds">บิลด์</string>
     <string name="profile_no_tag">เพิ่มแท็กผู้เล่นเพื่อดูโปรไฟล์เต็มที่นี่: บรอว์เลอร์ การต่อสู้ แรงก์ และถ้วยรางวัล</string>
-    <string name="friends_full_title">รายชื่อเพื่อนเต็มแล้ว</string>
     <string name="friends_full_offer">เพิ่มเพื่อนได้ %1$d คน ถ้าเป็นผู้สนับสนุน Bubble ได้ %2$d คน</string>
     <string name="pass_boost_watch">▶ ดูวิดีโอ: XP 2 เท่า 24 ชั่วโมง</string>
     <string name="pass_boost_on">⚡ XP 2 เท่า · เหลือ %1$d ชม.</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">แบน</string>
     <string name="battle_duel">ทีมต่อทีม</string>
     <string name="battle_your_game">เกมของคุณ</string>
-    <string name="battle_draft">ดราฟต์</string>
     <string name="battle_chance">โอกาสชนะจากตัวที่เลือก</string>
     <string name="battle_hard_match">คู่ต่อสู้ที่ยากที่สุดของคุณ</string>
     <string name="battle_better">ตัวเลือกที่ดีกว่า</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">แรงก์ที่ไปถึง</string>
     <string name="rank_graph_soon">เส้น Elo ของคุณจะเริ่มหลังเกมจัดอันดับครั้งถัดไป</string>
     <string name="stat_healing_game">ฮีลต่อเกม</string>
+    <string name="coach_could">คุณน่าจะเลือก</string>
+    <string name="coach_best_lost">ตัวที่คุณเลือกดีพอๆ กับตัวอื่นที่มี เกมนี้แพ้ตอนสู้กัน</string>
+    <string name="coach_best_won">ไม่มีตัวเลือกที่ดีกว่านี้แล้ว</string>
+    <string name="coach_map">ชนะ %1$s ในแผนที่นี้ ส่วน %2$s ชนะ %3$s</string>
+    <string name="coach_map_only">ชนะ %1$s ในแผนที่นี้</string>
+    <string name="coach_beats">ได้เปรียบ %1$s</string>
+    <string name="coach_with">เล่นเข้ากันดีกับ %1$s</string>
+    <string name="coach_ban">แบนในครั้งหน้า</string>
+    <string name="coach_went_down">คุณตาย %1$d ครั้ง มากที่สุดในเกม</string>
+    <string name="coach_damage">คุณทำดาเมจน้อยที่สุดในทีม</string>
+    <string name="coach_reading">กำลังอ่านแมตช์ของคุณ…</string>
+    <string name="coach_empty">เล่น 3v3 สักสองสามแมตช์ แล้วโค้ชจะมีคำแนะนำให้</string>
+    <string name="coach_drafts">ดราฟต์ของคุณ</string>
+    <string name="coach_matches">%1$d แมตช์ล่าสุด</string>
+    <string name="coach_ahead">ตอนที่ดราฟต์ของคุณดีกว่า</string>
+    <string name="coach_behind">ตอนที่ดราฟต์ของเขาดีกว่า</string>
+    <string name="coach_right">คุณเลือกตัวที่ดีที่สุดที่มี</string>
+    <string name="coach_draft_problem">ที่แพ้ส่วนใหญ่เริ่มจากการเลือกตัว</string>
+    <string name="coach_play_problem">คุณเลือกตัวได้ดีแล้ว ที่แพ้เกิดตอนสู้กัน</string>
+    <string name="coach_pick_more">เลือกตัวเหล่านี้ให้บ่อยขึ้น</string>
+    <string name="coach_pick_times">เป็นตัวเลือกที่ดีกว่าใน %1$d เกมที่แพ้</string>
+    <string name="coach_bans">แบนตัวเหล่านี้</string>
+    <string name="coach_ban_times">ทำให้คุณลำบากใน %1$d เกมที่แพ้</string>
+    <string name="coach_drop">พักตัวเหล่านี้ก่อน</string>
+    <string name="coach_try">ลอง %1$s แทน</string>
+    <string name="coach_alive">การเอาตัวรอดทำให้คุณชนะ</string>
+    <string name="coach_worst">แมตช์ที่การเลือกตัวอื่นจะช่วยได้มากที่สุด</string>
+    <string name="fx_confetti">กระดาษสี</string>
+    <string name="fx_hearts">หัวใจ</string>
+    <string name="ring_phoenix">ฟีนิกซ์</string>
+    <string name="ring_eclipse">สุริยุปราคา</string>
+    <string name="sup_try">แตะด้านล่างเพื่อลองใส่</string>
+    <string name="sup_rings">วงแหวน</string>
+    <string name="sup_rings_body">4 วงสำหรับผู้สนับสนุนเท่านั้น พร้อมวงแหวนตำนานประจำสัปดาห์ (%1$s) ตั้งแต่วันจันทร์</string>
+    <string name="sup_themes">ธีมบับเบิล</string>
+    <string name="sup_more">และทั้งหมดนี้</string>
+    <string name="sup_no_ads">ไม่มีโฆษณาตลอดไป</string>
+    <string name="sup_friends_see">เพื่อนเห็นชื่อสีทองและวงแหวนของคุณ มีที่สำหรับเพื่อน %1$d คน</string>
+    <string name="sup_profile">โปรไฟล์สีทองพร้อมปก สถานะ และลิงก์สั้นของคุณเอง</string>
+    <string name="sup_views">ดูว่ามีคนเปิดโปรไฟล์คุณกี่คน</string>
+    <string name="sup_xp">XP Bubble Pass 2 เท่า</string>
+    <string name="sup_seasons">เก็บทุกซีซันที่ผ่านมา</string>
+    <string name="sup_icons">ไอคอนแอป 3 แบบและหน้าตาวิดเจ็ตเพิ่มเติม</string>
+    <string name="sup_reactions">รีแอคชันผู้สนับสนุนและที่บนกำแพงผู้สนับสนุน</string>
+    <string name="sup_buy">รับในราคา %1$s</string>
+    <string name="sup_once">จ่ายครั้งเดียว ไม่ใช่การสมัครสมาชิก</string>
+    <string name="sup_open">วงแหวน ธีม และเอฟเฟกต์ชัยชนะของคุณ</string>
 </resources>

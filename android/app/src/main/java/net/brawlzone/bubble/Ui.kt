@@ -270,7 +270,8 @@ internal object Ui {
     fun heading(context: Context, icon: Int?, title: CharSequence, more: CharSequence? = null, onMore: (() -> Unit)? = null): LinearLayout = row(context, 8).apply {
         minimumHeight = px(context, 36)
         if (icon != null) addView(icon(context, icon, 24))
-        addView(text(context, title, 18f, bold = true, lines = 1).grow())
+        // A long title has the whole row to itself on a small phone, so it may take a second line.
+        addView(text(context, title, 18f, bold = true, lines = if (more == null) 2 else 1).grow())
         if (more != null) {
             addView(
                 text(context, more, 13.5f, GOLD, bold = true, lines = 1).apply {

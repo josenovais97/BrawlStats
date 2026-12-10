@@ -43,8 +43,11 @@ internal fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) 
             addView(Ui.heading(this@paintHomeCoach, R.drawable.pin_brain, getString(R.string.coach_title)))
             for (line in lines) addView(coachRow(line.first, line.second, line.third))
             setOnClickListener {
-                selectTab(Tabs.SEASON)
-                openSeasonPage(SeasonPages.STATS)
+                // 1.51: the whole coach is in Battle History.
+                BattleHistory.view = BattleHistory.COACH
+                BattleHistory.who = null
+                selectTab(Tabs.FEED)
+                refreshTab(Tabs.FEED)
             }
         },
     )

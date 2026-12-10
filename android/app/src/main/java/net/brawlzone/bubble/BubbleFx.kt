@@ -142,7 +142,7 @@ class BubbleFx(
         if (kinds.isEmpty()) return
         hideFx()
         val side = dp(FX_DP)
-        val view = FxView(context, kinds, if (spot.onLeft) 1f else -1f, spot.size / 2f)
+        val view = FxView(context, kinds, if (spot.onLeft) 1f else -1f, spot.size / 2f, BubbleLook.fxStyle(context))
         val lp = params(side, side).apply {
             x = spot.cx - side / 2
             y = spot.cy - side / 2
@@ -169,16 +169,15 @@ class BubbleFx(
      * bubble rests on the left (bursts lean right, onto the screen), -1 on the
      * right. `bubbleR` is the bubble's radius, where everything starts.
      */
-    private class FxView(context: Context, val kinds: Set<Kind>, val toward: Float, val bubbleR: Float) : View(context) {
+    class FxView internal constructor(context: Context, val kinds: Set<Kind>, val toward: Float, val bubbleR: Float, private val style: String = "confetti") : View(context) {
         private val d = context.resources.displayMetrics.density
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val crown = context.getDrawable(R.drawable.fk_crown)?.mutate()
         private var t = 0f // ms since start
         private var animator: ValueAnimator? = null
 
-        private val confettiColors = intArrayOf(
-            0xFFFFC53D.toInt(), 0xFFFFE79A.toInt(), 0xFF35D07F.toInt(), 0xFFFF6FB5.toInt(), 0xFF6FE3FF.toInt(), Color.WHITE,
-        )
+        private val confettiColors = colors(style)
+        private val shape = shape(style)
 
         private class Bit(
             val angle: Float, val speed: Float, val spin: Float, val color: Int,
@@ -194,7 +193,7 @@ class BubbleFx(
                     speed = (0.42f + Random.nextFloat() * 0.38f) * d, // px per ms
                     spin = (Random.nextFloat() - 0.5f) * 1.4f,
                     color = confettiColors[Random.nextInt(confettiColors.size)],
-                    w = (4 + Random.nextFloat() * 4) * d,
+                    w = (if (shape == null) 4 + Random.nextFloat() * 4 else 5 + Random.nextFloat() * 5) * d,
                     h = (6 + Random.nextFloat() * 6) * d,
                     delay = Random.nextFloat() * 90f,
                 )
@@ -258,10 +257,22 @@ class BubbleFx(
                 paint.alpha = (255 * (if (life > 0.65f) (1f - life) / 0.35f else 1f)).toInt().coerceIn(0, 255)
                 canvas.save()
                 canvas.translate(x, y)
-                canvas.rotate(tt * b.spin)
-                // A flake turning over: its height shrinks and grows.
                 val flip = kotlin.math.abs(cos(tt * 0.012f + b.spin * 10))
-                canvas.drawRect(-b.w / 2, -b.h * flip / 2, b.w / 2, b.h * flip / 2, paint)
+                if (shape == null) {
+                    canvas.rotate(tt * b.spin)
+                    // A flake turning over: its height shrinks and grows.
+                    canvas.drawRect(-b.w / 2, -b.h * flip / 2, b.w / 2, b.h * flip / 2, paint)
+                } else {
+                    // Gems and stars turn and glitter; hearts stay upright and sway.
+                    canvas.rotate(if (style == "hearts") 18f * sin(tt * 0.006f + b.spin * 9) else tt * b.spin * 0.5f)
+                    canvas.scale(b.w, b.w)
+                    canvas.drawPath(shape, paint)
+                    paint.color = Color.WHITE
+                    paint.alpha = (if (life > 0.65f) 60 else 150 - (60 * flip).toInt()).coerceIn(0, 255)
+                    canvas.scale(0.42f, 0.42f)
+                    canvas.translate(-0.5f, -0.5f)
+                    canvas.drawPath(shape, paint)
+                }
                 canvas.restore()
             }
         }
@@ -333,6 +344,78 @@ class BubbleFx(
     }
 
     companion object {
+        /** A Supporter's choice of win effect (1.51), by the id kept in BubbleLook. */
+        val STYLES = listOf(
+            "confetti" to R.string.fx_confetti,
+            "gems" to R.string.count_gems,
+            "stars" to R.string.count_stars,
+            "hearts" to R.string.fx_hearts,
+        )
+
+        internal fun colors(style: String): IntArray = when (style) {
+            "gems" -> intArrayOf(0xFFB44DFF.toInt(), 0xFF6FE3FF.toInt(), 0xFF35D07F.toInt(), 0xFFFF5C7A.toInt(), 0xFFFFC53D.toInt())
+            "stars" -> intArrayOf(0xFFFFC53D.toInt(), 0xFFFFE79A.toInt(), 0xFFFFA91F.toInt(), Color.WHITE)
+            "hearts" -> intArrayOf(0xFFFF4F7B.toInt(), 0xFFFF8AC0.toInt(), 0xFFE0234A.toInt(), 0xFFFFB3D1.toInt())
+            else -> intArrayOf(0xFFFFC53D.toInt(), 0xFFFFE79A.toInt(), 0xFF35D07F.toInt(), 0xFFFF6FB5.toInt(), 0xFF6FE3FF.toInt(), Color.WHITE)
+        }
+
+        /** The piece thrown, about two units across; null is confetti's plain flake. */
+        internal fun shape(style: String): android.graphics.Path? = when (style) {
+            "gems" -> android.graphics.Path().apply {
+                moveTo(0f, 1.1f)
+                lineTo(-1f, -0.25f)
+                lineTo(-0.55f, -0.9f)
+                lineTo(0.55f, -0.9f)
+                lineTo(1f, -0.25f)
+                close()
+            }
+            "stars" -> android.graphics.Path().apply {
+                for (i in 0 until 10) {
+                    val r = if (i % 2 == 0) 1.15f else 0.52f
+                    val a = Math.toRadians(36.0 * i - 90)
+                    if (i == 0) moveTo((r * cos(a)).toFloat(), (r * sin(a)).toFloat()) else lineTo((r * cos(a)).toFloat(), (r * sin(a)).toFloat())
+                }
+                close()
+            }
+            "hearts" -> android.graphics.Path().apply {
+                moveTo(0f, 1f)
+                cubicTo(-1.5f, -0.1f, -1.05f, -1.15f, -0.45f, -0.95f)
+                cubicTo(-0.15f, -0.85f, 0f, -0.6f, 0f, -0.45f)
+                cubicTo(0f, -0.6f, 0.15f, -0.85f, 0.45f, -0.95f)
+                cubicTo(1.05f, -1.15f, 1.5f, -0.1f, 0f, 1f)
+                close()
+            }
+            else -> null
+        }
+
+        /** The same burst inside the app, for the Supporter page: straight up from the middle. */
+        fun preview(context: Context, style: String, bubbleR: Float): FxView = FxView(context, setOf(Kind.WIN), 0f, bubbleR, style)
+
+        /** A small still of an effect: three of its pieces. */
+        fun sample(context: Context, style: String): View = object : View(context) {
+            private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+            override fun onDraw(canvas: Canvas) {
+                val colors = colors(style)
+                val piece = shape(style)
+                val s = height * 0.19f
+                for ((i, at) in listOf(Triple(0.26f, 0.62f, -16f), Triple(0.52f, 0.3f, 8f), Triple(0.76f, 0.66f, 20f)).withIndex()) {
+                    paint.color = colors[i % colors.size]
+                    canvas.save()
+                    canvas.translate(width * at.first, height * at.second)
+                    canvas.rotate(at.third)
+                    if (piece == null) canvas.drawRect(-s * 0.55f, -s, s * 0.55f, s, paint)
+                    else {
+                        canvas.scale(s, s)
+                        canvas.drawPath(piece, paint)
+                    }
+                    canvas.restore()
+                }
+            }
+        }.apply {
+            val d = context.resources.displayMetrics.density
+            layoutParams = LinearLayout.LayoutParams((52 * d).toInt(), (44 * d).toInt())
+        }
+
         const val NOTE_MS = 3200L
         /** The effects window, square round the bubble. */
         const val FX_DP = 280

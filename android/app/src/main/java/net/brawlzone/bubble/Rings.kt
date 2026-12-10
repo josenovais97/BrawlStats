@@ -1,21 +1,9 @@
 package net.brawlzone.bubble
 
-import android.animation.ObjectAnimator
-import android.animation.ValueAnimator
 import android.content.Context
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.RadialGradient
-import android.graphics.Shader
-import android.graphics.SweepGradient
 import android.view.View
-import android.view.animation.LinearInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
-import kotlin.math.cos
-import kotlin.math.min
-import kotlin.math.sin
 
 /**
  * Bubble Pass rings (1.43): the cosmetics the pass unlocks, worn around the
@@ -23,9 +11,11 @@ import kotlin.math.sin
  *
  * Four common rings come from tiers 2, 4, 6 and 8 and are kept for good once
  * earned. Tier 10 gives the week's legendary ring, one of eight in turn, so a
- * week missed comes round again eight weeks later. Legendary rings turn
- * slowly, carry a soft halo and orbiting sparks. They turn on a hardware
- * layer (the view rotates, nothing is redrawn), which costs the game nothing.
+ * week missed comes round again eight weeks later. Legendary rings turn, glow
+ * and have parts that move on their own.
+ *
+ * What a ring looks like is in RingArt (1.51): the colours here are only for
+ * what stands in for a ring where there is no room to draw one.
  */
 object Rings {
     data class Ring(
@@ -114,16 +104,24 @@ object Rings {
         calendar = true,
     )
 
-    val ALL = listOf(SUPPORTER, PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE
+    /** Bubble Supporter's other rings (1.51): cut diamonds, wings of fire, a dark sun. */
+    val SUPPORTERS = listOf(
+        SUPPORTER,
+        Ring("phoenix", R.string.ring_phoenix, intArrayOf(0xFFFF6A1F.toInt(), 0xFFFFE27A.toInt(), 0xFFD4211F.toInt(), 0xFFFF6A1F.toInt()), legendary = true, supporter = true),
+        Ring("diamond", R.string.theme_diamond, intArrayOf(0xFFA8F0FF.toInt(), 0xFFFFFFFF.toInt(), 0xFF4FC8F5.toInt(), 0xFFA8F0FF.toInt()), legendary = true, supporter = true),
+        Ring("eclipse", R.string.ring_eclipse, intArrayOf(0xFF2C2150.toInt(), 0xFFFFE6BF.toInt(), 0xFF0C0916.toInt(), 0xFF2C2150.toInt()), legendary = true, supporter = true),
+    )
+
+    val ALL = SUPPORTERS + listOf(PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE
 
     /** The tier each common ring comes from. */
     val COMMON_TIER = mapOf("spark" to 2, "ember" to 4, "frost" to 6, "toxic" to 8)
 
     fun byId(id: String?): Ring? = ALL.firstOrNull { it.id == id }
 
-    /** The view that draws a ring: the Supporter ring has its own (1.46). Both are a [Spinner]. */
+    /** The view that draws a ring, a [Spinner]: the Supporter ring has its own (1.46), the rest are RingArt's. */
     fun view(context: Context, ring: Ring, band: Float): View =
-        if (ring.supporter) SupporterRingView(context, ring, band) else RingView(context, ring, band)
+        RingArt.of(ring.id)?.let { LayeredRingView(context, it, band) } ?: SupporterRingView(context, ring, band)
 
     /** The legendary ring for the week starting on `weekStartEpochDay`. */
     fun legendaryFor(weekStartEpochDay: Long): Ring =
@@ -134,14 +132,14 @@ object Rings {
      * with the player's face (or the mark), the ring around it. `size` is the
      * badge's side in px; the frame is a little larger to hold the ring.
      */
-    fun preview(context: Context, ring: Ring?, size: Int, spin: Boolean = false, locked: Boolean = false): FrameLayout {
+    fun preview(context: Context, ring: Ring?, size: Int, spin: Boolean = false, locked: Boolean = false, theme: BubbleLook.Theme? = null): FrameLayout {
         val density = context.resources.displayMetrics.density
         val band = (size * 0.12f).toInt().coerceAtLeast((3 * density).toInt())
         val frame = FrameLayout(context)
         val outer = size + band * 4
         val face = Face.bitmap(context)
         val art = ImageView(context).apply {
-            background = BubbleLook.badge(context)
+            background = BubbleLook.badge(context, theme ?: BubbleLook.theme(context))
             if (face != null) {
                 setImageDrawable(
                     androidx.core.graphics.drawable.RoundedBitmapDrawableFactory.create(context.resources, face).apply { isCircular = true },
@@ -167,85 +165,46 @@ object Rings {
         frame.minimumHeight = outer
         return frame
     }
+
+    /**
+     * A player's picture in the app wearing their ring (1.51): the player's own
+     * ring on their own picture, and a Supporter's on theirs wherever a friend
+     * sees them. Round and [size] dp across with the ring; without one, the
+     * square picture it always was.
+     */
+    fun portrait(activity: android.app.Activity, url: String?, ring: Ring?, size: Int, radius: Int): View {
+        if (ring == null) return Ui.image(activity, size, radius).also { Ui.load(activity, it, url) }
+        val side = Ui.px(activity, size + 6)
+        val band = side * 0.075f
+        return FrameLayout(activity).apply {
+            clipChildren = false
+            layoutParams = android.widget.LinearLayout.LayoutParams(side, side)
+            val inner = (side - band * 4).toInt()
+            val face = ImageView(activity).apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.OVAL
+                    setColor(activity.getColor(R.color.surface_3))
+                }
+                clipToOutline = true
+            }
+            addView(face, FrameLayout.LayoutParams(inner, inner, android.view.Gravity.CENTER))
+            Ui.load(activity, face, url)
+            val art = view(activity, ring, band)
+            addView(art, FrameLayout.LayoutParams(side, side))
+            (art as Spinner).spin()
+        }
+    }
+
+    /** The ring others see on a player: a Supporter's own pick, or gold when the app they use does not say. */
+    fun shown(supporter: Boolean, id: String?): Ring? = if (!supporter) null else byId(id) ?: SUPPORTER
+
+    /** The ring the player wears, for their own picture. */
+    fun own(context: Context): Ring? = byId(BubbleLook.ring(context))
 }
 
-/**
- * One ring: a gradient band around the badge, a thin dark edge so it reads on
- * any game background, and for legendary rings a halo and sparks.
- */
-/** A ring that can turn: RingView and SupporterRingView. */
+/** A ring that can turn: LayeredRingView and SupporterRingView. */
 interface Spinner {
     fun spin()
     fun stop()
-}
-
-class RingView(context: Context, private val ring: Rings.Ring, private val band: Float) : View(context), Spinner {
-    private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        color = 0xCC050A1F.toInt()
-    }
-    private val halo = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val spark = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
-    private var spinner: ValueAnimator? = null
-
-    init {
-        setLayerType(LAYER_TYPE_HARDWARE, null)
-    }
-
-    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        val cx = w / 2f
-        val cy = h / 2f
-        stroke.shader = SweepGradient(cx, cy, ring.colors, null)
-        stroke.strokeWidth = band
-        edge.strokeWidth = band * 0.22f
-        if (ring.legendary) {
-            val glow = ring.colors[0] and 0x00FFFFFF
-            halo.shader = RadialGradient(
-                cx, cy, min(w, h) / 2f,
-                intArrayOf(glow or 0x00000000, glow or 0x66000000, glow or 0x00000000),
-                floatArrayOf(0.55f, 0.78f, 1f),
-                Shader.TileMode.CLAMP,
-            )
-        }
-    }
-
-    override fun onDraw(canvas: Canvas) {
-        val cx = width / 2f
-        val cy = height / 2f
-        // The band sits just outside the badge: the frame is badge + 4 bands.
-        val r = min(width, height) / 2f - band * 1.5f
-        if (ring.legendary) canvas.drawCircle(cx, cy, min(width, height) / 2f, halo)
-        canvas.drawCircle(cx, cy, r + band / 2f + edge.strokeWidth / 2f, edge)
-        canvas.drawCircle(cx, cy, r, stroke)
-        canvas.drawCircle(cx, cy, r - band / 2f - edge.strokeWidth / 2f, edge)
-        if (ring.sparks > 0) {
-            val dot = band * 0.42f
-            for (i in 0 until ring.sparks) {
-                val a = Math.toRadians(360.0 * i / ring.sparks - 60.0)
-                canvas.drawCircle(cx + (r * cos(a)).toFloat(), cy + (r * sin(a)).toFloat(), dot, spark)
-            }
-        }
-    }
-
-    /** A slow turn, forever, for legendary rings (and the pass's big preview). */
-    override fun spin() {
-        if (spinner != null) return
-        spinner = ObjectAnimator.ofFloat(this, ROTATION, 0f, 360f).apply {
-            duration = if (ring.legendary) 6000L else 9000L
-            repeatCount = ValueAnimator.INFINITE
-            interpolator = LinearInterpolator()
-            start()
-        }
-    }
-
-    override fun stop() {
-        spinner?.cancel()
-        spinner = null
-    }
-
-    override fun onDetachedFromWindow() {
-        stop()
-        super.onDetachedFromWindow()
-    }
 }

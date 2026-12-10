@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">كن داعمًا لـ Bubble</string>
-    <string name="ads_remove_price">%1$s مرة واحدة · بلا إعلانات، مؤثرات الفوز، اسم ذهبي، 3 أيقونات، حلقة الداعم، مظهران، ‏2× XP للـ Pass، ‏15 صديقًا</string>
-    <string name="ads_remove_once">دفعة واحدة · بلا إعلانات، مؤثرات الفوز، اسم ذهبي، 3 أيقونات، حلقة الداعم، مظهران، ‏2× XP للـ Pass، ‏15 صديقًا</string>
+    <string name="ads_remove_price">%1$s مرة واحدة · بلا إعلانات، 4 حلقات، 4 مظاهر، مؤثرات الفوز، اسم ذهبي، ‏2× XP للـ Pass، ‏15 صديقًا</string>
+    <string name="ads_remove_once">تدفع مرة واحدة · بلا إعلانات، 4 حلقات، 4 مظاهر، مؤثرات الفوز، اسم ذهبي، ‏2× XP للـ Pass، ‏15 صديقًا</string>
     <string name="ads_removed_title">أنت داعم لـ Bubble</string>
     <string name="ads_removed_sub">شكرًا لدعمك BrawlZone!</string>
     <string name="ads_restore">استعادة الشراء</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">للداعمين</string>
     <string name="theme_obsidian">سبج</string>
     <string name="theme_holo">هولو</string>
-    <string name="ads_offer_body">ادفع %1$s مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وملف شخصي وبطاقات مشاركة ذهبية، وغلاف وحالة للملف الشخصي، ومشاهدات الملف الشخصي، ومكان على جدار الداعمين، وتفاعلات الداعم، و3 أيقونات للتطبيق، ومظاهر للأدوات، وكل مواسمك السابقة، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
-    <string name="ads_offer_body_noprice">ادفع مرة واحدة: بلا إعلانات للأبد، ومؤثرات الفوز، واسم ذهبي يراه أصدقاؤك، وملف شخصي وبطاقات مشاركة ذهبية، وغلاف وحالة للملف الشخصي، ومشاهدات الملف الشخصي، ومكان على جدار الداعمين، وتفاعلات الداعم، و3 أيقونات للتطبيق، ومظاهر للأدوات، وكل مواسمك السابقة، وحلقة الداعم، ومظهران حصريان، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
+    <string name="ads_offer_body">ادفع %1$s مرة واحدة: بلا إعلانات، و4 حلقات و4 مظاهر للداعمين فقط، ومؤثرات الفوز، واسم ذهبي وحلقة يراهما أصدقاؤك، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
+    <string name="ads_offer_body_noprice">ادفع مرة واحدة: بلا إعلانات، و4 حلقات و4 مظاهر للداعمين فقط، ومؤثرات الفوز، واسم ذهبي وحلقة يراهما أصدقاؤك، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
     <string name="ads_offer_buy">احصل عليه</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">تقرير المباراة جاهز</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">الكلاسيكية</string>
     <string name="icon_changed">تم تغيير الأيقونة. قد يستغرق ذلك بضع ثوانٍ، وفي بعض الهواتف يجب إضافة الأيقونة إلى الشاشة الرئيسية من جديد.</string>
     <string name="fx_title">مؤثرات الفوز</string>
-    <string name="fx_body">قصاصات ملونة عند الفوز، وتاج لنجم المباراة، وألعاب نارية عند الترقية</string>
+    <string name="fx_body">مع كل فوز. تاج لنجم المباراة، وألعاب نارية عند الترقية.</string>
     <string name="badge_title">إظهار شارة الداعم</string>
     <string name="badge_body">يرى أصدقاؤك اسمك بالذهبي، ويصبح ملفك على brawlzone.net وبطاقات المشاركة ذهبية. تفاعلات الداعم تحتاج إلى تشغيله.</string>
     <string name="tab_profile">الملف</string>
     <string name="tab_builds">البناءات</string>
     <string name="profile_no_tag">أضف وسم اللاعب لترى ملفك كاملًا هنا: الأبطال والمعارك والتصنيف والكؤوس.</string>
-    <string name="friends_full_title">قائمة أصدقائك ممتلئة</string>
     <string name="friends_full_offer">يمكنك إضافة %1$d أصدقاء. مع داعم Bubble تصبح %2$d.</string>
     <string name="pass_boost_watch">▶ شاهد فيديو: ‎2× XP لمدة 24 ساعة</string>
     <string name="pass_boost_on">⚡ ‎2× XP · بقي %1$d س</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">الحظر</string>
     <string name="battle_duel">فريق ضد فريق</string>
     <string name="battle_your_game">لعبتك</string>
-    <string name="battle_draft">الاختيارات</string>
     <string name="battle_chance">فرصة الفوز حسب الاختيارات</string>
     <string name="battle_hard_match">أصعب مواجهة لك</string>
     <string name="battle_better">اختيار أفضل</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">الرتب التي وصلت إليها</string>
     <string name="rank_graph_soon">يبدأ خط Elo بعد مبارياتك المصنّفة القادمة.</string>
     <string name="stat_healing_game">العلاج في المباراة</string>
+    <string name="coach_could">كان بإمكانك اختيار</string>
+    <string name="coach_best_lost">اختيارك كان بجودة أي اختيار آخر لديك. خسرت هذه في القتال.</string>
+    <string name="coach_best_won">لم يكن لديك اختيار أفضل هنا.</string>
+    <string name="coach_map">يفوز %1$s على هذه الخريطة. ‏%2$s يفوز %3$s.</string>
+    <string name="coach_map_only">يفوز %1$s على هذه الخريطة.</string>
+    <string name="coach_beats">قوي ضد %1$s</string>
+    <string name="coach_with">يلعب جيدًا مع %1$s</string>
+    <string name="coach_ban">احظره المرة القادمة</string>
+    <string name="coach_went_down">سقطت %1$d مرات، الأكثر في المباراة.</string>
+    <string name="coach_damage">ضررك هو الأقل في فريقك.</string>
+    <string name="coach_reading">نقرأ مبارياتك…</string>
+    <string name="coach_empty">العب بعض مباريات 3 ضد 3 وسيكون لدى مدربك ما يقوله.</string>
+    <string name="coach_drafts">اختياراتك</string>
+    <string name="coach_matches">آخر %1$d مباراة</string>
+    <string name="coach_ahead">عندما كان اختيار فريقك أفضل</string>
+    <string name="coach_behind">عندما كان اختيارهم أفضل</string>
+    <string name="coach_right">اخترت أفضل ما لديك</string>
+    <string name="coach_draft_problem">معظم خسائرك تبدأ من الاختيار.</string>
+    <string name="coach_play_problem">اختياراتك جيدة. الخسائر تحدث في القتال.</string>
+    <string name="coach_pick_more">اختر هؤلاء أكثر</string>
+    <string name="coach_pick_times">اختيار أفضل في %1$d من خسائرك</string>
+    <string name="coach_bans">احظر هؤلاء</string>
+    <string name="coach_ban_times">أضرّ بك في %1$d من خسائرك</string>
+    <string name="coach_drop">أعط هؤلاء استراحة</string>
+    <string name="coach_try">جرّب %1$s بدلًا منه</string>
+    <string name="coach_alive">البقاء حيًا يمنحك الفوز</string>
+    <string name="coach_worst">حيث كان اختيار آخر سيفيدك أكثر</string>
+    <string name="fx_confetti">قصاصات ملونة</string>
+    <string name="fx_hearts">قلوب</string>
+    <string name="ring_phoenix">العنقاء</string>
+    <string name="ring_eclipse">الكسوف</string>
+    <string name="sup_try">اضغط على أي شيء بالأسفل لتجربته</string>
+    <string name="sup_rings">الحلقات</string>
+    <string name="sup_rings_body">أربع حلقات للداعمين فقط، مع حلقة الأسبوع الأسطورية (%1$s) من يوم الاثنين.</string>
+    <string name="sup_themes">مظاهر الفقاعة</string>
+    <string name="sup_more">وكل هذا أيضًا</string>
+    <string name="sup_no_ads">بلا إعلانات للأبد</string>
+    <string name="sup_friends_see">يرى أصدقاؤك اسمك الذهبي وحلقتك. مكان لـ %1$d صديقًا.</string>
+    <string name="sup_profile">ملف ذهبي بغلافك وحالتك ورابطك القصير</string>
+    <string name="sup_views">اعرف كم شخصًا يفتح ملفك</string>
+    <string name="sup_xp">ضعف XP في Bubble Pass</string>
+    <string name="sup_seasons">كل مواسمك السابقة محفوظة</string>
+    <string name="sup_icons">3 أيقونات للتطبيق ومظاهر أكثر للأدوات</string>
+    <string name="sup_reactions">تفاعلات الداعم ومكان على جدار الداعمين</string>
+    <string name="sup_buy">احصل عليه مقابل %1$s</string>
+    <string name="sup_once">تدفع مرة واحدة. بلا اشتراك.</string>
+    <string name="sup_open">حلقاتك ومظاهرك ومؤثرات الفوز</string>
 </resources>

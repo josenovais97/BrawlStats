@@ -133,7 +133,7 @@ internal fun MainActivity.paintWeekRecap(me: Me.Data?, tag: String) {
         } else {
             card.addView(
                 Ui.text(this, getString(R.string.week_social_locked), 13f, Ui.MUTED).apply {
-                    setOnClickListener { supporterOffer("week_recap", R.string.week_title, getString(R.string.views_locked)) }
+                    setOnClickListener { supporterOffer("week_recap", getString(R.string.views_locked)) }
                 },
             )
         }

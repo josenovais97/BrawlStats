@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Werde Bubble-Unterstützer</string>
-    <string name="ads_remove_price">%1$s einmalig · Keine Werbung, Sieg-Effekte, goldener Name, 3 App-Symbole, Unterstützer-Ring, 2 Designs, 2× Pass-XP, 15 Freunde</string>
-    <string name="ads_remove_once">Einmal zahlen · Keine Werbung, Sieg-Effekte, goldener Name, 3 App-Symbole, Unterstützer-Ring, 2 Designs, 2× Pass-XP, 15 Freunde</string>
+    <string name="ads_remove_price">%1$s einmalig · Keine Werbung, 4 Ringe, 4 Designs, Sieg-Effekte, goldener Name, 2× Pass-XP, 15 Freunde</string>
+    <string name="ads_remove_once">Einmal zahlen · Keine Werbung, 4 Ringe, 4 Designs, Sieg-Effekte, goldener Name, 2× Pass-XP, 15 Freunde</string>
     <string name="ads_removed_title">Du bist Bubble-Unterstützer</string>
     <string name="ads_removed_sub">Danke, dass du BrawlZone unterstützt!</string>
     <string name="ads_restore">Kauf wiederherstellen</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Unterstützer</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Zahl einmal %1$s: für immer keine Werbung, dazu Sieg-Effekte, ein goldener Name für deine Freunde, ein goldenes Profil und goldene Teilen-Karten, ein Profil-Cover und ein Status, Profilaufrufe, ein Platz an der Unterstützer-Wand, Unterstützer-Reaktionen, 3 App-Symbole, Widget-Looks, alle vergangenen Saisons, der Unterstützer-Ring, 2 exklusive Designs, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
-    <string name="ads_offer_body_noprice">Einmal zahlen: für immer keine Werbung, dazu Sieg-Effekte, ein goldener Name für deine Freunde, ein goldenes Profil und goldene Teilen-Karten, ein Profil-Cover und ein Status, Profilaufrufe, ein Platz an der Unterstützer-Wand, Unterstützer-Reaktionen, 3 App-Symbole, Widget-Looks, alle vergangenen Saisons, der Unterstützer-Ring, 2 exklusive Designs, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
+    <string name="ads_offer_body">Einmal %1$s zahlen: keine Werbung, 4 Ringe und 4 Designs nur für Unterstützer, Sieg-Effekte, ein goldener Name und ein Ring, den deine Freunde sehen, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
+    <string name="ads_offer_body_noprice">Einmal zahlen: keine Werbung, 4 Ringe und 4 Designs nur für Unterstützer, Sieg-Effekte, ein goldener Name und ein Ring, den deine Freunde sehen, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
     <string name="ads_offer_buy">Holen</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Spielbericht ist fertig</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Klassisch</string>
     <string name="icon_changed">Symbol geändert. Das kann ein paar Sekunden dauern, und auf manchen Handys musst du das Symbol neu auf den Startbildschirm legen.</string>
     <string name="fx_title">Sieg-Effekte</string>
-    <string name="fx_body">Konfetti bei einem Sieg, eine Krone für Star-Spieler, Feuerwerk beim Rangaufstieg</string>
+    <string name="fx_body">Bei jedem Sieg. Star-Spieler bekommt eine Krone, ein Rangaufstieg Feuerwerk.</string>
     <string name="badge_title">Mein Unterstützer-Abzeichen zeigen</string>
     <string name="badge_body">Freunde sehen deinen Namen in Gold, und dein brawlzone.net-Profil und deine Teilen-Karten werden golden. Unterstützer-Reaktionen brauchen das.</string>
     <string name="tab_profile">Profil</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Füge deinen Spieler-Tag hinzu, um hier dein ganzes Profil zu sehen: Brawler, Kämpfe, Ranked und Trophäen.</string>
-    <string name="friends_full_title">Deine Freundesliste ist voll</string>
     <string name="friends_full_offer">Du kannst %1$d Freunde hinzufügen. Als Bubble-Unterstützer sind es %2$d.</string>
     <string name="pass_boost_watch">▶ Video ansehen: 2× XP für 24 Stunden</string>
     <string name="pass_boost_on">⚡ 2× XP · noch %1$d h</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Sperren</string>
     <string name="battle_duel">Team gegen Team</string>
     <string name="battle_your_game">Dein Spiel</string>
-    <string name="battle_draft">Der Draft</string>
     <string name="battle_chance">Siegchance nach den Picks</string>
     <string name="battle_hard_match">Dein schwerstes Duell</string>
     <string name="battle_better">Ein besserer Pick</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Erreichte Ränge</string>
     <string name="rank_graph_soon">Deine Elo-Linie beginnt nach deinen nächsten Ranglistenspielen.</string>
     <string name="stat_healing_game">Heilung pro Match</string>
+    <string name="coach_could">Du hättest nehmen können</string>
+    <string name="coach_best_lost">Dein Pick war so gut wie jeder, den du hast. Das hier ging im Kampf verloren.</string>
+    <string name="coach_best_won">Hier hattest du keinen besseren Pick.</string>
+    <string name="coach_map">Gewinnt %1$s auf dieser Karte. %2$s gewinnt %3$s.</string>
+    <string name="coach_map_only">Gewinnt %1$s auf dieser Karte.</string>
+    <string name="coach_beats">Stark gegen %1$s</string>
+    <string name="coach_with">Spielt gut mit %1$s</string>
+    <string name="coach_ban">Nächstes Mal sperren</string>
+    <string name="coach_went_down">Du bist %1$d-mal gefallen, am häufigsten im Spiel.</string>
+    <string name="coach_damage">Du hast in deinem Team den wenigsten Schaden gemacht.</string>
+    <string name="coach_reading">Deine Matches werden gelesen …</string>
+    <string name="coach_empty">Spiel ein paar 3v3-Matches, dann hat dein Coach etwas zu sagen.</string>
+    <string name="coach_drafts">Deine Drafts</string>
+    <string name="coach_matches">Letzte %1$d Matches</string>
+    <string name="coach_ahead">Wenn dein Draft besser war</string>
+    <string name="coach_behind">Wenn ihrer besser war</string>
+    <string name="coach_right">Dein Pick war dein bester</string>
+    <string name="coach_draft_problem">Die meisten Niederlagen fangen bei den Picks an.</string>
+    <string name="coach_play_problem">Deine Picks passen. Die Niederlagen passieren im Kampf.</string>
+    <string name="coach_pick_more">Nimm die öfter</string>
+    <string name="coach_pick_times">Besserer Pick in %1$d deiner Niederlagen</string>
+    <string name="coach_bans">Sperr die</string>
+    <string name="coach_ban_times">Hat dir in %1$d Niederlagen wehgetan</string>
+    <string name="coach_drop">Gönn denen eine Pause</string>
+    <string name="coach_try">Versuch %1$s</string>
+    <string name="coach_alive">Am Leben bleiben bringt dir Siege</string>
+    <string name="coach_worst">Wo ein anderer Pick am meisten geholfen hätte</string>
+    <string name="fx_confetti">Konfetti</string>
+    <string name="fx_hearts">Herzen</string>
+    <string name="ring_phoenix">Phönix</string>
+    <string name="ring_eclipse">Finsternis</string>
+    <string name="sup_try">Tipp unten etwas an und probier es aus</string>
+    <string name="sup_rings">Ringe</string>
+    <string name="sup_rings_body">Vier nur für Unterstützer, dazu der legendäre Ring der Woche (%1$s) ab Montag.</string>
+    <string name="sup_themes">Bubble-Designs</string>
+    <string name="sup_more">Und das alles</string>
+    <string name="sup_no_ads">Nie wieder Werbung</string>
+    <string name="sup_friends_see">Freunde sehen deinen goldenen Namen und deinen Ring. Platz für %1$d Freunde.</string>
+    <string name="sup_profile">Ein goldenes Profil mit eigenem Cover, Status und Kurzlink</string>
+    <string name="sup_views">Sieh, wie viele dein Profil öffnen</string>
+    <string name="sup_xp">Doppelte Bubble-Pass-XP</string>
+    <string name="sup_seasons">Jede vergangene Saison bleibt da</string>
+    <string name="sup_icons">3 App-Symbole und mehr Widget-Looks</string>
+    <string name="sup_reactions">Unterstützer-Reaktionen und ein Platz an der Unterstützer-Wand</string>
+    <string name="sup_buy">Für %1$s holen</string>
+    <string name="sup_once">Einmal zahlen. Kein Abo.</string>
+    <string name="sup_open">Deine Ringe, Designs und Sieg-Effekte</string>
 </resources>

@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Hazte Colaborador de Bubble</string>
-    <string name="ads_remove_price">%1$s una vez · Sin anuncios, efectos de victoria, nombre dorado, 3 iconos, anillo de Colaborador, 2 temas, 2× XP del Pass, 15 amigos</string>
-    <string name="ads_remove_once">Un solo pago · Sin anuncios, efectos de victoria, nombre dorado, 3 iconos, anillo de Colaborador, 2 temas, 2× XP del Pass, 15 amigos</string>
+    <string name="ads_remove_price">%1$s una vez · Sin anuncios, 4 anillos, 4 temas, efectos de victoria, nombre dorado, 2× XP del Pass, 15 amigos</string>
+    <string name="ads_remove_once">Se paga una vez · Sin anuncios, 4 anillos, 4 temas, efectos de victoria, nombre dorado, 2× XP del Pass, 15 amigos</string>
     <string name="ads_removed_title">Eres Colaborador de Bubble</string>
     <string name="ads_removed_sub">¡Gracias por apoyar BrawlZone!</string>
     <string name="ads_restore">Restaurar compra</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Colaboradores</string>
     <string name="theme_obsidian">Obsidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, un perfil y tarjetas para compartir dorados, portada y estado en tu perfil, visitas a tu perfil, un lugar en el muro de Colaboradores, reacciones de Colaborador, 3 iconos de la app, estilos de widget, todas tus temporadas pasadas, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
-    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios para siempre, efectos de victoria, un nombre dorado que ven tus amigos, un perfil y tarjetas para compartir dorados, portada y estado en tu perfil, visitas a tu perfil, un lugar en el muro de Colaboradores, reacciones de Colaborador, 3 iconos de la app, estilos de widget, todas tus temporadas pasadas, el anillo de Colaborador, 2 temas exclusivos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios, 4 anillos y 4 temas solo para Colaboradores, efectos de victoria, un nombre dorado y un anillo que ven tus amigos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios, 4 anillos y 4 temas solo para Colaboradores, efectos de victoria, un nombre dorado y un anillo que ven tus amigos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
     <string name="ads_offer_buy">Lo quiero</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Informe de la partida listo</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Clásico</string>
     <string name="icon_changed">Icono cambiado. Puede tardar unos segundos y, en algunos teléfonos, hay que volver a añadir el icono a la pantalla de inicio.</string>
     <string name="fx_title">Efectos de victoria</string>
-    <string name="fx_body">Confeti al ganar, una corona al Jugador estelar, fuegos artificiales al subir de rango</string>
+    <string name="fx_body">En cada victoria. El Jugador estelar lleva corona y subir de rango, fuegos artificiales.</string>
     <string name="badge_title">Mostrar mi insignia de Colaborador</string>
     <string name="badge_body">Tus amigos ven tu nombre en dorado, y tu perfil de brawlzone.net y tus tarjetas para compartir se vuelven doradas. Las reacciones de Colaborador lo necesitan activado.</string>
     <string name="tab_profile">Perfil</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Añade tu tag de jugador para ver aquí tu perfil completo: brawlers, batallas, Ranked y trofeos.</string>
-    <string name="friends_full_title">Tu lista de amigos está llena</string>
     <string name="friends_full_offer">Puedes añadir %1$d amigos. Con Colaborador de Bubble son %2$d.</string>
     <string name="pass_boost_watch">▶ Ve un vídeo: 2× XP durante 24 horas</string>
     <string name="pass_boost_on">⚡ 2× XP · quedan %1$d h</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Bloqueos</string>
     <string name="battle_duel">Equipo contra equipo</string>
     <string name="battle_your_game">Tu partida</string>
-    <string name="battle_draft">El draft</string>
     <string name="battle_chance">Probabilidad de ganar por los picks</string>
     <string name="battle_hard_match">Tu enfrentamiento más difícil</string>
     <string name="battle_better">Un pick mejor</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Rangos alcanzados</string>
     <string name="rank_graph_soon">Tu línea de elo empieza tras tus próximas partidas de Competitivo.</string>
     <string name="stat_healing_game">Curación por partida</string>
+    <string name="coach_could">Podías haber elegido</string>
+    <string name="coach_best_lost">Tu pick era tan bueno como cualquiera que tengas. Esta se perdió en la pelea.</string>
+    <string name="coach_best_won">Aquí no tenías un pick mejor.</string>
+    <string name="coach_map">Gana el %1$s en este mapa. %2$s gana el %3$s.</string>
+    <string name="coach_map_only">Gana el %1$s en este mapa.</string>
+    <string name="coach_beats">Fuerte contra %1$s</string>
+    <string name="coach_with">Juega bien con %1$s</string>
+    <string name="coach_ban">Bloquéalo la próxima</string>
+    <string name="coach_went_down">Caíste %1$d veces, más que nadie en la partida.</string>
+    <string name="coach_damage">Hiciste el menor daño de tu equipo.</string>
+    <string name="coach_reading">Leyendo tus partidas…</string>
+    <string name="coach_empty">Juega unas partidas 3v3 y tu entrenador tendrá algo que decir.</string>
+    <string name="coach_drafts">Tus drafts</string>
+    <string name="coach_matches">Últimas %1$d partidas</string>
+    <string name="coach_ahead">Cuando tu draft era mejor</string>
+    <string name="coach_behind">Cuando el suyo era mejor</string>
+    <string name="coach_right">Elegiste lo mejor que tenías</string>
+    <string name="coach_draft_problem">La mayoría de tus derrotas empiezan en los picks.</string>
+    <string name="coach_play_problem">Tus picks están bien. Las derrotas pasan en la pelea.</string>
+    <string name="coach_pick_more">Elige más a estos</string>
+    <string name="coach_pick_times">Mejor pick en %1$d de tus derrotas</string>
+    <string name="coach_bans">Bloquea a estos</string>
+    <string name="coach_ban_times">Te hizo daño en %1$d derrotas</string>
+    <string name="coach_drop">Dales un descanso</string>
+    <string name="coach_try">Prueba con %1$s</string>
+    <string name="coach_alive">Seguir con vida te da victorias</string>
+    <string name="coach_worst">Donde otro pick habría ayudado más</string>
+    <string name="fx_confetti">Confeti</string>
+    <string name="fx_hearts">Corazones</string>
+    <string name="ring_phoenix">Fénix</string>
+    <string name="ring_eclipse">Eclipse</string>
+    <string name="sup_try">Toca algo de abajo para probarlo</string>
+    <string name="sup_rings">Anillos</string>
+    <string name="sup_rings_body">Cuatro hechos para Colaboradores, más el legendario de la semana (%1$s) desde el lunes.</string>
+    <string name="sup_themes">Temas de la burbuja</string>
+    <string name="sup_more">Y todo esto</string>
+    <string name="sup_no_ads">Sin anuncios, nunca</string>
+    <string name="sup_friends_see">Tus amigos ven tu nombre dorado y tu anillo. Espacio para %1$d.</string>
+    <string name="sup_profile">Un perfil dorado con tu portada, tu estado y tu enlace corto</string>
+    <string name="sup_views">Mira cuánta gente abre tu perfil</string>
+    <string name="sup_xp">El doble de XP en el Bubble Pass</string>
+    <string name="sup_seasons">Todas tus temporadas pasadas, guardadas</string>
+    <string name="sup_icons">3 iconos de la app y más estilos de widget</string>
+    <string name="sup_reactions">Reacciones de Colaborador y un lugar en el muro de Colaboradores</string>
+    <string name="sup_buy">Lo quiero por %1$s</string>
+    <string name="sup_once">Se paga una vez. Sin suscripción.</string>
+    <string name="sup_open">Tus anillos, temas y efectos de victoria</string>
 </resources>

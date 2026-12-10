@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Zostań Wspierającym Bubble</string>
-    <string name="ads_remove_price">%1$s jednorazowo · Bez reklam, efekty zwycięstwa, złota nazwa, 3 ikony, pierścień Wspierającego, 2 motywy, 2× XP w Passie, 15 znajomych</string>
-    <string name="ads_remove_once">Jedna płatność · Bez reklam, efekty zwycięstwa, złota nazwa, 3 ikony, pierścień Wspierającego, 2 motywy, 2× XP w Passie, 15 znajomych</string>
+    <string name="ads_remove_price">%1$s jednorazowo · Bez reklam, 4 pierścienie, 4 motywy, efekty zwycięstwa, złota nazwa, 2× XP w Passie, 15 znajomych</string>
+    <string name="ads_remove_once">Płacisz raz · Bez reklam, 4 pierścienie, 4 motywy, efekty zwycięstwa, złota nazwa, 2× XP w Passie, 15 znajomych</string>
     <string name="ads_removed_title">Wspierasz Bubble</string>
     <string name="ads_removed_sub">Dzięki za wspieranie BrawlZone!</string>
     <string name="ads_restore">Przywróć zakup</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Dla wspierających</string>
     <string name="theme_obsidian">Obsydian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Zapłać raz %1$s: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, złoty profil i karty do udostępniania, okładka i status na profilu, wyświetlenia profilu, miejsce na ścianie Wspierających, reakcje Wspierającego, 3 ikony aplikacji, wygląd widżetów, wszystkie minione sezony, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
-    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam na zawsze, efekty zwycięstwa, złota nazwa widoczna dla znajomych, złoty profil i karty do udostępniania, okładka i status na profilu, wyświetlenia profilu, miejsce na ścianie Wspierających, reakcje Wspierającego, 3 ikony aplikacji, wygląd widżetów, wszystkie minione sezony, pierścień Wspierającego, 2 ekskluzywne motywy, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body">Zapłać %1$s raz: bez reklam, 4 pierścienie i 4 motywy tylko dla Wspierających, efekty zwycięstwa, złota nazwa i pierścień widoczne dla znajomych, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam, 4 pierścienie i 4 motywy tylko dla Wspierających, efekty zwycięstwa, złota nazwa i pierścień widoczne dla znajomych, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
     <string name="ads_offer_buy">Biorę</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Raport z meczu gotowy</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Klasyczna</string>
     <string name="icon_changed">Ikona zmieniona. Może to potrwać kilka sekund, a na niektórych telefonach trzeba ponownie dodać ikonę na ekran główny.</string>
     <string name="fx_title">Efekty zwycięstwa</string>
-    <string name="fx_body">Konfetti po wygranej, korona dla Gwiazdy meczu, fajerwerki przy awansie rangi</string>
+    <string name="fx_body">Po każdej wygranej. Gwiazda meczu dostaje koronę, awans rangi fajerwerki.</string>
     <string name="badge_title">Pokazuj moją odznakę Wspierającego</string>
     <string name="badge_body">Znajomi widzą twoją nazwę na złoto, a twój profil na brawlzone.net i karty do udostępniania stają się złote. Reakcje Wspierającego wymagają włączenia.</string>
     <string name="tab_profile">Profil</string>
     <string name="tab_builds">Buildy</string>
     <string name="profile_no_tag">Dodaj swój tag gracza, aby zobaczyć tu cały profil: brawlerów, bitwy, Ranked i trofea.</string>
-    <string name="friends_full_title">Twoja lista znajomych jest pełna</string>
     <string name="friends_full_offer">Możesz dodać %1$d znajomych. Ze Wspierającym Bubble aż %2$d.</string>
     <string name="pass_boost_watch">▶ Obejrzyj wideo: 2× XP na 24 godziny</string>
     <string name="pass_boost_on">⚡ 2× XP · zostało %1$d h</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Blokady</string>
     <string name="battle_duel">Drużyna na drużynę</string>
     <string name="battle_your_game">Twoja gra</string>
-    <string name="battle_draft">Draft</string>
     <string name="battle_chance">Szansa na wygraną według wyborów</string>
     <string name="battle_hard_match">Twój najtrudniejszy pojedynek</string>
     <string name="battle_better">Lepszy wybór</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Zdobyte rangi</string>
     <string name="rank_graph_soon">Twoja linia elo zacznie się po kolejnych grach rankingowych.</string>
     <string name="stat_healing_game">Leczenie na mecz</string>
+    <string name="coach_could">Lepiej było wybrać</string>
+    <string name="coach_best_lost">Twój wybór był tak dobry jak każdy inny, który masz. Ten mecz przegrała walka.</string>
+    <string name="coach_best_won">Nie było tu lepszego wyboru.</string>
+    <string name="coach_map">Wygrywa %1$s na tej mapie. %2$s wygrywa %3$s.</string>
+    <string name="coach_map_only">Wygrywa %1$s na tej mapie.</string>
+    <string name="coach_beats">Mocny przeciw: %1$s</string>
+    <string name="coach_with">Dobrze gra z: %1$s</string>
+    <string name="coach_ban">Zablokuj następnym razem</string>
+    <string name="coach_went_down">Liczba twoich śmierci: %1$d, najwięcej w meczu.</string>
+    <string name="coach_damage">Twoje obrażenia były najniższe w drużynie.</string>
+    <string name="coach_reading">Czytam twoje mecze…</string>
+    <string name="coach_empty">Zagraj kilka meczów 3v3, a trener będzie miał coś do powiedzenia.</string>
+    <string name="coach_drafts">Twoje drafty</string>
+    <string name="coach_matches">Ostatnie mecze: %1$d</string>
+    <string name="coach_ahead">Gdy twój draft był lepszy</string>
+    <string name="coach_behind">Gdy ich draft był lepszy</string>
+    <string name="coach_right">Twój wybór był najlepszy z możliwych</string>
+    <string name="coach_draft_problem">Większość porażek zaczyna się od wyborów.</string>
+    <string name="coach_play_problem">Twoje wybory są dobre. Porażki biorą się z walki.</string>
+    <string name="coach_pick_more">Wybieraj ich częściej</string>
+    <string name="coach_pick_times">Lepszy wybór w twoich porażkach: %1$d</string>
+    <string name="coach_bans">Blokuj tych</string>
+    <string name="coach_ban_times">Zaszkodził ci w porażkach: %1$d</string>
+    <string name="coach_drop">Daj im odpocząć</string>
+    <string name="coach_try">Spróbuj: %1$s</string>
+    <string name="coach_alive">Przeżycie daje ci wygrane</string>
+    <string name="coach_worst">Gdzie inny wybór pomógłby najbardziej</string>
+    <string name="fx_confetti">Konfetti</string>
+    <string name="fx_hearts">Serca</string>
+    <string name="ring_phoenix">Feniks</string>
+    <string name="ring_eclipse">Zaćmienie</string>
+    <string name="sup_try">Dotknij czegoś poniżej, żeby przymierzyć</string>
+    <string name="sup_rings">Pierścienie</string>
+    <string name="sup_rings_body">Cztery tylko dla Wspierających i legendarny tygodnia (%1$s) już od poniedziałku.</string>
+    <string name="sup_themes">Motywy bąbla</string>
+    <string name="sup_more">I to wszystko</string>
+    <string name="sup_no_ads">Bez reklam na zawsze</string>
+    <string name="sup_friends_see">Znajomi widzą twoją złotą nazwę i pierścień. Miejsce na %1$d znajomych.</string>
+    <string name="sup_profile">Złoty profil z własną okładką, statusem i krótkim linkiem</string>
+    <string name="sup_views">Zobacz, ile osób otwiera twój profil</string>
+    <string name="sup_xp">Podwójne XP w Bubble Pass</string>
+    <string name="sup_seasons">Wszystkie minione sezony zachowane</string>
+    <string name="sup_icons">3 ikony aplikacji i więcej wyglądów widżetów</string>
+    <string name="sup_reactions">Reakcje Wspierającego i miejsce na ścianie Wspierających</string>
+    <string name="sup_buy">Kup za %1$s</string>
+    <string name="sup_once">Płacisz raz. Bez subskrypcji.</string>
+    <string name="sup_open">Twoje pierścienie, motywy i efekty zwycięstwa</string>
 </resources>

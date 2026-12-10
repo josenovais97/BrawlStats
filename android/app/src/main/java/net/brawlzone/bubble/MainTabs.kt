@@ -223,7 +223,7 @@ private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
     if (!open) {
         card.addView(Ui.text(this, getString(R.string.views_locked), 12.5f, Ui.MUTED))
         card.isClickable = true
-        card.setOnClickListener { supporterOffer("profile_views", R.string.views_title, getString(R.string.views_locked)) }
+        card.setOnClickListener { supporterOffer("profile_views", getString(R.string.views_locked)) }
     }
     box.addView(card)
 }
@@ -249,7 +249,7 @@ internal fun MainActivity.paintAdsOffer() {
         prefs.edit().putLong(Tabs.KEY_ADS_OFFER_UNTIL, System.currentTimeMillis() + 14L * 24 * 60 * 60 * 1000).apply()
         card.visibility = View.GONE
     }
-    findViewById<View>(R.id.ads_offer_buy).setOnClickListener { Ads.buy(this) }
+    findViewById<View>(R.id.ads_offer_buy).setOnClickListener { SupporterActivity.open(this, "home_card") }
 }
 
 // ------------------------------------------------------------------ Season
@@ -590,7 +590,7 @@ private fun MainActivity.widgetLookRow(px: (Int) -> Int): View {
             }
             setOnClickListener {
                 if (locked) {
-                    supporterOffer("widget_look", R.string.widget_look, getString(R.string.widget_look_locked))
+                    supporterOffer("widget_look", getString(R.string.widget_look_locked))
                     return@setOnClickListener
                 }
                 if (look == drawn) return@setOnClickListener
@@ -621,7 +621,7 @@ internal fun MainActivity.friendsFull(retry: (() -> Unit)? = null) {
         Toast.makeText(this, getString(R.string.friends_full, Friends.max(this)), Toast.LENGTH_SHORT).show()
         return
     }
-    supporterOffer("friends_full", R.string.friends_full_title, getString(R.string.friends_full_offer, Friends.MAX, Friends.MAX_SUPPORTER))
+    supporterOffer("friends_full", getString(R.string.friends_full_offer, Friends.MAX, Friends.MAX_SUPPORTER))
 }
 
 /**
@@ -652,8 +652,7 @@ private fun MainActivity.friendPlaceOffer(retry: (() -> Unit)?) {
         .apply {
             if (Ads.SOLD) {
                 setNeutralButton(R.string.friend_place_supporter) { _, _ ->
-                    Stats.event(this@friendPlaceOffer, "app_offer_buy", mapOf("from" to "friend_place"))
-                    Ads.buy(this@friendPlaceOffer)
+                    SupporterActivity.open(this@friendPlaceOffer, "friend_place", getString(R.string.friends_full_offer, Friends.MAX, Friends.MAX_SUPPORTER))
                 }
             }
         }
@@ -661,22 +660,8 @@ private fun MainActivity.friendPlaceOffer(retry: (() -> Unit)?) {
 }
 
 /**
- * The Supporter pack offered where someone just reached for a Supporter
- * thing (1.47): [lead] says what they reached for, then the pack, its price
- * and a buy button. [from] goes to the anonymous app_offer count.
+ * The Supporter page opened where someone just reached for a Supporter thing
+ * (1.47's dialog, a page since 1.51): [lead] says what they reached for.
+ * [from] goes to the anonymous app_offer count.
  */
-internal fun MainActivity.supporterOffer(from: String, title: Int, lead: String) {
-    Stats.event(this, "app_offer", mapOf("from" to from))
-    val pack = Ads.price()?.let { getString(R.string.ads_offer_body, it) } ?: getString(R.string.ads_offer_body_noprice)
-    androidx.appcompat.app.AlertDialog.Builder(this)
-        .setTitle(title)
-        .setMessage(lead + "\n\n" + pack)
-        .setPositiveButton(R.string.ads_offer_buy) { _, _ ->
-            Stats.event(this, "app_offer_buy", mapOf("from" to from))
-            Ads.buy(this)
-        }
-        .setNegativeButton(R.string.pin_later, null)
-        // 1.47: the players who already bought it (SupporterWall).
-        .apply { if (from != "supporter_wall") setNeutralButton(R.string.wall_title) { _, _ -> openSupporterWall() } }
-        .show()
-}
+internal fun MainActivity.supporterOffer(from: String, lead: String) = SupporterActivity.open(this, from, lead)

@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Bubble サポーターになろう</string>
-    <string name="ads_remove_price">%1$s（買い切り）・広告なし、勝利エフェクト、金色の名前、アイコン3種、サポーターリング、テーマ2種、パスXP2倍、フレンド15人</string>
-    <string name="ads_remove_once">買い切り・広告なし、勝利エフェクト、金色の名前、アイコン3種、サポーターリング、テーマ2種、パスXP2倍、フレンド15人</string>
+    <string name="ads_remove_price">%1$s（買い切り）・広告なし、リング4種、テーマ4種、勝利エフェクト、金色の名前、パスXP2倍、フレンド15人</string>
+    <string name="ads_remove_once">買い切り・広告なし、リング4種、テーマ4種、勝利エフェクト、金色の名前、パスXP2倍、フレンド15人</string>
     <string name="ads_removed_title">あなたは Bubble サポーターです</string>
     <string name="ads_removed_sub">BrawlZone を応援してくれてありがとう！</string>
     <string name="ads_restore">購入を復元</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">サポーター限定</string>
     <string name="theme_obsidian">オブシディアン</string>
     <string name="theme_holo">ホロ</string>
-    <string name="ads_offer_body">%1$s を一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、金色のプロフィールとシェアカード、プロフィールのカバーとステータス、プロフィール閲覧数、サポーターウォールへの掲載、サポーターリアクション、アプリアイコン3種、ウィジェットの見た目、過去の全シーズン、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
-    <string name="ads_offer_body_noprice">一度払うだけ：広告がずっと消え、勝利エフェクト、フレンドに見える金色の名前、金色のプロフィールとシェアカード、プロフィールのカバーとステータス、プロフィール閲覧数、サポーターウォールへの掲載、サポーターリアクション、アプリアイコン3種、ウィジェットの見た目、過去の全シーズン、サポーターリング、限定テーマ2種、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
+    <string name="ads_offer_body">%1$sを一度払うだけ：広告なし、サポーター限定のリング4種とテーマ4種、勝利エフェクト、フレンドに見える金色の名前とリング、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
+    <string name="ads_offer_body_noprice">一度払うだけ：広告なし、サポーター限定のリング4種とテーマ4種、勝利エフェクト、フレンドに見える金色の名前とリング、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
     <string name="ads_offer_buy">手に入れる</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">試合レポートができました</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">クラシック</string>
     <string name="icon_changed">アイコンを変更しました。反映まで数秒かかることがあり、機種によってはホーム画面のアイコンを置き直す必要があります。</string>
     <string name="fx_title">勝利エフェクト</string>
-    <string name="fx_body">勝つと紙吹雪、スタープレイヤーで王冠、ランクアップで花火</string>
+    <string name="fx_body">勝つたびに発動。スタープレイヤーは王冠、ランクアップは花火。</string>
     <string name="badge_title">サポーターバッジを表示</string>
     <string name="badge_body">フレンドにあなたの名前が金色で表示され、brawlzone.net のプロフィールとシェアカードも金色になります。サポーターリアクションにはオンが必要です。</string>
     <string name="tab_profile">プロフィール</string>
     <string name="tab_builds">ビルド</string>
     <string name="profile_no_tag">プレイヤータグを追加すると、ここでプロフィール全体を見られます：キャラ、バトル、ランク戦、トロフィー。</string>
-    <string name="friends_full_title">フレンドリストがいっぱいです</string>
     <string name="friends_full_offer">フレンドは%1$d人まで追加できます。Bubble サポーターなら%2$d人。</string>
     <string name="pass_boost_watch">▶ 動画を見る：24時間XP2倍</string>
     <string name="pass_boost_on">⚡ XP2倍・残り%1$d時間</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">使用禁止</string>
     <string name="battle_duel">チーム対決</string>
     <string name="battle_your_game">自分の成績</string>
-    <string name="battle_draft">ドラフト</string>
     <string name="battle_chance">ピックから見た勝率</string>
     <string name="battle_hard_match">一番きつい相手</string>
     <string name="battle_better">もっといいピック</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">到達したランク</string>
     <string name="rank_graph_soon">次のガチバトルのあとにEloのグラフが始まります。</string>
     <string name="stat_healing_game">1試合の回復</string>
+    <string name="coach_could">選べたピック</string>
+    <string name="coach_best_lost">手持ちの中では十分いいピックでした。この試合は戦いで負けました。</string>
+    <string name="coach_best_won">これ以上いいピックはありませんでした。</string>
+    <string name="coach_map">このマップの勝率は%1$s。%2$sは%3$s。</string>
+    <string name="coach_map_only">このマップの勝率は%1$s。</string>
+    <string name="coach_beats">%1$sに強い</string>
+    <string name="coach_with">%1$sと相性がいい</string>
+    <string name="coach_ban">次は使用禁止に</string>
+    <string name="coach_went_down">%1$d回倒されました。この試合で最多です。</string>
+    <string name="coach_damage">与ダメージがチームで最少でした。</string>
+    <string name="coach_reading">試合を読み込み中…</string>
+    <string name="coach_empty">3対3を何試合かプレイすると、コーチがアドバイスします。</string>
+    <string name="coach_drafts">ドラフト</string>
+    <string name="coach_matches">直近%1$d試合</string>
+    <string name="coach_ahead">自分のドラフトが上だったとき</string>
+    <string name="coach_behind">相手のドラフトが上だったとき</string>
+    <string name="coach_right">手持ちで最善のピックだった</string>
+    <string name="coach_draft_problem">負けの多くはピックから始まっています。</string>
+    <string name="coach_play_problem">ピックは問題なし。負けは戦いの中で起きています。</string>
+    <string name="coach_pick_more">もっと使おう</string>
+    <string name="coach_pick_times">%1$d敗でもっといいピックだった</string>
+    <string name="coach_bans">使用禁止にしよう</string>
+    <string name="coach_ban_times">%1$d敗で苦しめられた</string>
+    <string name="coach_drop">少し休ませよう</string>
+    <string name="coach_try">代わりに%1$s</string>
+    <string name="coach_alive">生き残ると勝てています</string>
+    <string name="coach_worst">ピックで一番変わった試合</string>
+    <string name="fx_confetti">紙吹雪</string>
+    <string name="fx_hearts">ハート</string>
+    <string name="ring_phoenix">フェニックス</string>
+    <string name="ring_eclipse">日食</string>
+    <string name="sup_try">下をタップして試してみよう</string>
+    <string name="sup_rings">リング</string>
+    <string name="sup_rings_body">サポーター限定4種と、今週のレジェンド（%1$s）を月曜から。</string>
+    <string name="sup_themes">バブルのテーマ</string>
+    <string name="sup_more">さらにこれも</string>
+    <string name="sup_no_ads">広告はずっとなし</string>
+    <string name="sup_friends_see">フレンドに金色の名前とリングが見えます。フレンドは%1$d人まで。</string>
+    <string name="sup_profile">カバー、ステータス、短いリンク付きの金色プロフィール</string>
+    <string name="sup_views">プロフィールを見た人数がわかる</string>
+    <string name="sup_xp">Bubble Pass のXP2倍</string>
+    <string name="sup_seasons">過去の全シーズンを保存</string>
+    <string name="sup_icons">アプリアイコン3種とウィジェットの見た目を追加</string>
+    <string name="sup_reactions">サポーターリアクションとサポーターウォールへの掲載</string>
+    <string name="sup_buy">%1$sで手に入れる</string>
+    <string name="sup_once">買い切り。サブスクではありません。</string>
+    <string name="sup_open">リング、テーマ、勝利エフェクト</string>
 </resources>

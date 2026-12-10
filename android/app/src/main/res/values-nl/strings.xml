@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Word Bubble Supporter</string>
-    <string name="ads_remove_price">%1$s eenmalig · Geen advertenties, overwinningseffecten, gouden naam, 3 iconen, Supporter-ring, 2 thema’s, 2× Pass-XP, 15 vrienden</string>
-    <string name="ads_remove_once">Eenmalig betalen · Geen advertenties, overwinningseffecten, gouden naam, 3 iconen, Supporter-ring, 2 thema’s, 2× Pass-XP, 15 vrienden</string>
+    <string name="ads_remove_price">%1$s eenmalig · Geen advertenties, 4 ringen, 4 thema’s, overwinningseffecten, gouden naam, 2× Pass-XP, 15 vrienden</string>
+    <string name="ads_remove_once">Eenmalig betalen · Geen advertenties, 4 ringen, 4 thema’s, overwinningseffecten, gouden naam, 2× Pass-XP, 15 vrienden</string>
     <string name="ads_removed_title">Je bent Bubble Supporter</string>
     <string name="ads_removed_sub">Bedankt dat je BrawlZone steunt!</string>
     <string name="ads_restore">Aankoop herstellen</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Supporters</string>
     <string name="theme_obsidian">Obsidiaan</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Betaal één keer %1$s: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, een gouden profiel en deelkaarten, een profielbanner en status, profielweergaven, een plek op de Supporter-muur, Supporter-reacties, 3 app-iconen, widget-looks, al je vorige seizoenen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
-    <string name="ads_offer_body_noprice">Betaal één keer: nooit meer advertenties, overwinningseffecten, een gouden naam die je vrienden zien, een gouden profiel en deelkaarten, een profielbanner en status, profielweergaven, een plek op de Supporter-muur, Supporter-reacties, 3 app-iconen, widget-looks, al je vorige seizoenen, de Supporter-ring, 2 exclusieve thema’s, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
+    <string name="ads_offer_body">Betaal één keer %1$s: geen advertenties, 4 ringen en 4 thema’s alleen voor Supporters, overwinningseffecten, een gouden naam en een ring die je vrienden zien, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
+    <string name="ads_offer_body_noprice">Betaal één keer: geen advertenties, 4 ringen en 4 thema’s alleen voor Supporters, overwinningseffecten, een gouden naam en een ring die je vrienden zien, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
     <string name="ads_offer_buy">Nemen</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Wedstrijdverslag klaar</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Klassiek</string>
     <string name="icon_changed">Icoon gewijzigd. Dat kan een paar seconden duren, en op sommige telefoons moet je het icoon opnieuw op je startscherm zetten.</string>
     <string name="fx_title">Overwinningseffecten</string>
-    <string name="fx_body">Confetti bij een overwinning, een kroon voor Sterspeler, vuurwerk als je een rang stijgt</string>
+    <string name="fx_body">Bij elke overwinning. Sterspeler krijgt een kroon, een rang omhoog krijgt vuurwerk.</string>
     <string name="badge_title">Mijn Supporter-badge tonen</string>
     <string name="badge_body">Vrienden zien je naam in goud, en je brawlzone.net-profiel en deelkaarten worden goud. Supporter-reacties hebben dit nodig.</string>
     <string name="tab_profile">Profiel</string>
     <string name="tab_builds">Builds</string>
     <string name="profile_no_tag">Voeg je spelerstag toe om hier je volledige profiel te zien: brawlers, gevechten, Ranked en trofeeën.</string>
-    <string name="friends_full_title">Je vriendenlijst is vol</string>
     <string name="friends_full_offer">Je kunt %1$d vrienden toevoegen. Met Bubble Supporter worden het er %2$d.</string>
     <string name="pass_boost_watch">▶ Bekijk een video: 2× XP voor 24 uur</string>
     <string name="pass_boost_on">⚡ 2× XP · nog %1$d u</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Blokkades</string>
     <string name="battle_duel">Team tegen team</string>
     <string name="battle_your_game">Jouw potje</string>
-    <string name="battle_draft">De draft</string>
     <string name="battle_chance">Winkans op basis van de picks</string>
     <string name="battle_hard_match">Je moeilijkste duel</string>
     <string name="battle_better">Een betere pick</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Behaalde rangen</string>
     <string name="rank_graph_soon">Je elo-lijn begint na je volgende ranked potjes.</string>
     <string name="stat_healing_game">Genezing per potje</string>
+    <string name="coach_could">Je had kunnen kiezen</string>
+    <string name="coach_best_lost">Je pick was zo goed als elke andere die je hebt. Deze verloor je in het gevecht.</string>
+    <string name="coach_best_won">Je had hier geen betere pick.</string>
+    <string name="coach_map">Wint %1$s op deze map. %2$s wint %3$s.</string>
+    <string name="coach_map_only">Wint %1$s op deze map.</string>
+    <string name="coach_beats">Sterk tegen %1$s</string>
+    <string name="coach_with">Speelt goed met %1$s</string>
+    <string name="coach_ban">Blokkeer volgende keer</string>
+    <string name="coach_went_down">Je ging %1$d keer neer, het vaakst van iedereen.</string>
+    <string name="coach_damage">Je deed de minste schade van je team.</string>
+    <string name="coach_reading">Je potjes worden gelezen…</string>
+    <string name="coach_empty">Speel een paar 3v3-potjes en je coach heeft iets te zeggen.</string>
+    <string name="coach_drafts">Je drafts</string>
+    <string name="coach_matches">Laatste %1$d potjes</string>
+    <string name="coach_ahead">Als jouw draft beter was</string>
+    <string name="coach_behind">Als die van hen beter was</string>
+    <string name="coach_right">Je pick was de beste die je had</string>
+    <string name="coach_draft_problem">De meeste verliezen beginnen bij de picks.</string>
+    <string name="coach_play_problem">Je picks zijn prima. Je verliest in het gevecht.</string>
+    <string name="coach_pick_more">Kies deze vaker</string>
+    <string name="coach_pick_times">Betere pick in %1$d van je verliezen</string>
+    <string name="coach_bans">Blokkeer deze</string>
+    <string name="coach_ban_times">Deed je pijn in %1$d verliezen</string>
+    <string name="coach_drop">Geef deze even rust</string>
+    <string name="coach_try">Probeer %1$s</string>
+    <string name="coach_alive">In leven blijven wint je potjes</string>
+    <string name="coach_worst">Waar een andere pick het meest had geholpen</string>
+    <string name="fx_confetti">Confetti</string>
+    <string name="fx_hearts">Hartjes</string>
+    <string name="ring_phoenix">Feniks</string>
+    <string name="ring_eclipse">Eclips</string>
+    <string name="sup_try">Tik hieronder iets aan om het te proberen</string>
+    <string name="sup_rings">Ringen</string>
+    <string name="sup_rings_body">Vier speciaal voor Supporters, plus de legendarische van de week (%1$s) vanaf maandag.</string>
+    <string name="sup_themes">Bubble-thema’s</string>
+    <string name="sup_more">En dit allemaal</string>
+    <string name="sup_no_ads">Nooit meer advertenties</string>
+    <string name="sup_friends_see">Vrienden zien je gouden naam en je ring. Plek voor %1$d vrienden.</string>
+    <string name="sup_profile">Een gouden profiel met je eigen banner, status en korte link</string>
+    <string name="sup_views">Zie hoeveel mensen je profiel openen</string>
+    <string name="sup_xp">Dubbele Bubble Pass-XP</string>
+    <string name="sup_seasons">Al je vorige seizoenen bewaard</string>
+    <string name="sup_icons">3 app-iconen en meer widget-looks</string>
+    <string name="sup_reactions">Supporter-reacties en een plek op de Supporter-muur</string>
+    <string name="sup_buy">Neem het voor %1$s</string>
+    <string name="sup_once">Eenmalig betalen. Geen abonnement.</string>
+    <string name="sup_open">Je ringen, thema’s en overwinningseffecten</string>
 </resources>

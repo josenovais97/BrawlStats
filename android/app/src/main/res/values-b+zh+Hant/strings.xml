@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">成為 Bubble 支持者</string>
-    <string name="ads_remove_price">%1$s 一次 · 無廣告、勝利特效、金色名字、3 款圖示、支持者光環、2 款主題、2 倍通行證經驗、15 位好友</string>
-    <string name="ads_remove_once">一次付清 · 無廣告、勝利特效、金色名字、3 款圖示、支持者光環、2 款主題、2 倍通行證經驗、15 位好友</string>
+    <string name="ads_remove_price">%1$s 一次 · 無廣告、4 款光環、4 款主題、勝利特效、金色名字、2 倍通行證經驗、15 位好友</string>
+    <string name="ads_remove_once">付一次 · 無廣告、4 款光環、4 款主題、勝利特效、金色名字、2 倍通行證經驗、15 位好友</string>
     <string name="ads_removed_title">你是 Bubble 支持者</string>
     <string name="ads_removed_sub">感謝支持 BrawlZone！</string>
     <string name="ads_restore">恢復購買</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">支持者專屬</string>
     <string name="theme_obsidian">黑曜石</string>
     <string name="theme_holo">幻彩</string>
-    <string name="ads_offer_body">一次付 %1$s：永久無廣告，外加勝利特效、好友看得到的金色名字、金色個人頁面和分享卡、個人頁面封面和狀態、個人頁面瀏覽次數、支持者牆上的位置、支持者專屬回應、3 款應用程式圖示、小工具外觀、所有過往賽季、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
-    <string name="ads_offer_body_noprice">付一次：永久無廣告，外加勝利特效、好友看得到的金色名字、金色個人頁面和分享卡、個人頁面封面和狀態、個人頁面瀏覽次數、支持者牆上的位置、支持者專屬回應、3 款應用程式圖示、小工具外觀、所有過往賽季、支持者光環、2 款專屬主題、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
+    <string name="ads_offer_body">付一次 %1$s：無廣告、支持者專屬的 4 款光環和 4 款主題、勝利特效、好友看得到的金色名字和光環、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
+    <string name="ads_offer_body_noprice">付一次：無廣告、支持者專屬的 4 款光環和 4 款主題、勝利特效、好友看得到的金色名字和光環、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
     <string name="ads_offer_buy">立即取得</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">對戰報告已就緒</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">經典</string>
     <string name="icon_changed">圖示已更換。可能需要幾秒鐘，部分手機需要重新把圖示加到主畫面。</string>
     <string name="fx_title">勝利特效</string>
-    <string name="fx_body">勝利時灑彩帶，全場最佳戴皇冠，升段時放煙火</string>
+    <string name="fx_body">每次勝利都有。全場最佳戴皇冠，升段放煙火。</string>
     <string name="badge_title">顯示我的支持者徽章</string>
     <string name="badge_body">好友會看到你的金色名字，你在 brawlzone.net 的個人頁面和分享卡也會變成金色。支持者專屬回應需要開啟此項。</string>
     <string name="tab_profile">資料</string>
     <string name="tab_builds">配置</string>
     <string name="profile_no_tag">加入玩家標籤，就能在這裡看到完整資料：英雄、對戰、排位和獎盃。</string>
-    <string name="friends_full_title">好友名單已滿</string>
     <string name="friends_full_offer">你可以加入 %1$d 位好友。成為 Bubble 支持者可達 %2$d 位。</string>
     <string name="pass_boost_watch">▶ 看一段影片：24 小時雙倍 XP</string>
     <string name="pass_boost_on">⚡ 雙倍 XP · 剩餘 %1$d 小時</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">禁用</string>
     <string name="battle_duel">兩隊對比</string>
     <string name="battle_your_game">你的表現</string>
-    <string name="battle_draft">選角</string>
     <string name="battle_chance">按陣容看的勝率</string>
     <string name="battle_hard_match">你最難的對位</string>
     <string name="battle_better">更好的選擇</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">達到過的段位</string>
     <string name="rank_graph_soon">打完接下來的排位賽，你的 Elo 曲線就開始了。</string>
     <string name="stat_healing_game">每場治療</string>
+    <string name="coach_could">你本來可以選</string>
+    <string name="coach_best_lost">你的選擇已經和其他可選的一樣好，這場輸在對戰上。</string>
+    <string name="coach_best_won">這裡沒有更好的選擇。</string>
+    <string name="coach_map">在這張地圖勝率 %1$s，%2$s 為 %3$s。</string>
+    <string name="coach_map_only">在這張地圖勝率 %1$s。</string>
+    <string name="coach_beats">剋制 %1$s</string>
+    <string name="coach_with">和 %1$s 配合好</string>
+    <string name="coach_ban">下次禁用</string>
+    <string name="coach_went_down">你倒下了 %1$d 次，全場最多。</string>
+    <string name="coach_damage">你的傷害是全隊最低。</string>
+    <string name="coach_reading">正在讀取你的對戰…</string>
+    <string name="coach_empty">打幾場 3v3，教練就會給你建議。</string>
+    <string name="coach_drafts">你的選角</string>
+    <string name="coach_matches">最近 %1$d 場</string>
+    <string name="coach_ahead">你的選角更好時</string>
+    <string name="coach_behind">對方的選角更好時</string>
+    <string name="coach_right">你選了手上最好的</string>
+    <string name="coach_draft_problem">你的多數敗場從選角就開始了。</string>
+    <string name="coach_play_problem">你選得不錯，敗在對戰中。</string>
+    <string name="coach_pick_more">多選這些</string>
+    <string name="coach_pick_times">在 %1$d 場敗場中是更好的選擇</string>
+    <string name="coach_bans">禁用這些</string>
+    <string name="coach_ban_times">在 %1$d 場敗場中讓你吃虧</string>
+    <string name="coach_drop">讓這些休息一下</string>
+    <string name="coach_try">換 %1$s 試試</string>
+    <string name="coach_alive">活下來就能贏</string>
+    <string name="coach_worst">換個選擇幫助最大的對戰</string>
+    <string name="fx_confetti">彩帶</string>
+    <string name="fx_hearts">愛心</string>
+    <string name="ring_phoenix">鳳凰</string>
+    <string name="ring_eclipse">日食</string>
+    <string name="sup_try">點下面任一個試戴</string>
+    <string name="sup_rings">光環</string>
+    <string name="sup_rings_body">四款支持者專屬，再加本週傳奇光環（%1$s），週一就能戴。</string>
+    <string name="sup_themes">泡泡主題</string>
+    <string name="sup_more">還有這些</string>
+    <string name="sup_no_ads">永久無廣告</string>
+    <string name="sup_friends_see">好友看得到你的金色名字和光環，可加 %1$d 位好友。</string>
+    <string name="sup_profile">金色個人頁面，自選封面、狀態和短連結</string>
+    <string name="sup_views">看看有多少人打開你的個人頁面</string>
+    <string name="sup_xp">Bubble Pass 雙倍經驗</string>
+    <string name="sup_seasons">保存所有過往賽季</string>
+    <string name="sup_icons">3 款應用程式圖示和更多小工具外觀</string>
+    <string name="sup_reactions">支持者專屬回應和支持者牆上的位置</string>
+    <string name="sup_buy">%1$s 取得</string>
+    <string name="sup_once">付一次，不是訂閱。</string>
+    <string name="sup_open">你的光環、主題和勝利特效</string>
 </resources>

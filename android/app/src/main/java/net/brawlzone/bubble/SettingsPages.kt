@@ -134,7 +134,8 @@ private fun MainActivity.accountCard(link: Boolean = true): View {
     }
     body.addView(
         Ui.row(this, 13).apply {
-            if (me?.iconUrl != null) addView(Ui.image(this@accountCard, 62, 16).also { Ui.load(this@accountCard, it, me.iconUrl) })
+            // 1.51: the player's ring, round their own picture.
+            if (me?.iconUrl != null) addView(Rings.portrait(this@accountCard, me.iconUrl, Rings.own(this@accountCard), 66, 16))
             else addView(Ui.icon(this@accountCard, R.drawable.fk_player, 58))
             addView(
                 Ui.column(this@accountCard, 2).apply {
@@ -159,7 +160,7 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
     (layoutParams as LinearLayout.LayoutParams).topMargin = Ui.px(this@adsCard, 12)
     val rows = mutableListOf<View>()
     if (Ads.removed(this@adsCard)) {
-        rows += plainRow(R.drawable.fk_supporter, getString(R.string.ads_removed_title), getString(R.string.ads_removed_sub), null)
+        rows += plainRow(R.drawable.fk_supporter, getString(R.string.ads_removed_title), getString(R.string.sup_open)) { SupporterActivity.open(this@adsCard, "settings") }
         // 1.47: whether friends see the badge (a gold name) and can get supporter reactions.
         rows += switchRow(
             R.drawable.fk_crown,
@@ -200,7 +201,7 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
             R.drawable.fk_supporter,
             getString(R.string.ads_remove_title),
             if (price != null) getString(R.string.ads_remove_price, price) else getString(R.string.ads_remove_once),
-        ) { Ads.buy(this@adsCard) }
+        ) { SupporterActivity.open(this@adsCard, "settings") }
         rows += plainRow(R.drawable.fk_reload, getString(R.string.ads_restore), "") { Ads.restore(this@adsCard) }
     }
     rows += plainRow(R.drawable.fk_podium, getString(R.string.wall_title), getString(R.string.wall_sub)) { openSupporterWall() }

@@ -1032,7 +1032,7 @@ class HomeActivity : AppCompatActivity() {
             if (gold) {
                 name.text = Supporter.goldName(name.text, true)
                 view.findViewById<android.widget.FrameLayout>(R.id.friend_badge_frame).addView(
-                    Rings.view(this, Rings.SUPPORTER, 3 * resources.displayMetrics.density).apply { outlineProvider = null },
+                    Rings.view(this, (if (row.you) Rings.own(this) else Rings.byId(row.data.ring)) ?: Rings.SUPPORTER, 3 * resources.displayMetrics.density).apply { outlineProvider = null },
                     0,
                     android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT),
                 )
@@ -1708,7 +1708,7 @@ class HomeActivity : AppCompatActivity() {
                     isFocusable = true
                     setOnClickListener {
                         if (locked) {
-                            Ads.buy(this@HomeActivity)
+                            SupporterActivity.open(this@HomeActivity, "theme", theme = theme.id)
                             return@setOnClickListener
                         }
                         BubbleLook.setTheme(this@HomeActivity, theme.id)
@@ -1761,7 +1761,7 @@ class HomeActivity : AppCompatActivity() {
                     isFocusable = true
                     setOnClickListener {
                         if (locked) {
-                            Ads.buy(this@HomeActivity)
+                            SupporterActivity.open(this@HomeActivity, "icon")
                             return@setOnClickListener
                         }
                         if (on) return@setOnClickListener
@@ -1789,13 +1789,15 @@ class HomeActivity : AppCompatActivity() {
             fxSwitch.setOnCheckedChangeListener { _, on ->
                 if (!Supporter.active(this)) {
                     fxSwitch.isChecked = false
-                    Ads.buy(this)
+                    SupporterActivity.open(this, "fx")
                     return@setOnCheckedChangeListener
                 }
                 BubbleLook.setWinFx(this, on)
             }
         }
         paintFx()
+        // 1.51: which effect is picked on the Supporter page, where each can be tried.
+        fxRow.setOnClickListener { SupporterActivity.open(this, "fx") }
         repaintSupporterLook = {
             paintThemes()
             paintIcons()

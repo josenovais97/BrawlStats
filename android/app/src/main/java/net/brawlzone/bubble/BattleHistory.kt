@@ -27,11 +27,18 @@ internal object BattleHistory {
     const val RANKED = 1
     const val TROPHIES = 2
 
-    /** Whose games: a tag, or null for everyone. */
+    /** Whose games: a friend's tag, [EVERYONE], or null for the player, whose page it is (owner, 2026-12-10). */
     var who: String? = null
-    var kind = ANY
+    const val EVERYONE = "*"
+    /** Ranked, trophies or both, once picked; null opens on Ranked, or on everything for someone who has none. */
+    var kind: Int? = null
+    /** One mode of those, or null for all of them. */
     var mode: String? = null
-    var stats = false
+    /** What the page shows: the matches, what they add up to, or the coach (1.51). */
+    var view = LIST
+    const val LIST = 0
+    const val STATS = 1
+    const val COACH = 2
     /** Matches on screen; "Show more" adds to it. */
     var shown = PAGE
     const val PAGE = 25
@@ -39,8 +46,15 @@ internal object BattleHistory {
     /** The site did not answer the last look and there is nothing kept. */
     var failed = false
     var loading = false
+    /** Coach requests on their way. */
+    val reading = java.util.concurrent.atomic.AtomicInteger()
+    /** The newest matches the coach reads. */
+    const val COACHED = 36
 
-    class Person(val tag: String, val name: String, val icon: String?, val you: Boolean, val gold: Boolean)
+    /** Whose coach: the person picked, or the player. */
+    fun coached(context: android.content.Context): String = who?.takeIf { it != EVERYONE } ?: Account.tag(context)
+
+    class Person(val tag: String, val name: String, val icon: String?, val you: Boolean, val gold: Boolean, val ring: Rings.Ring? = null)
 
     class Entry(val who: Person, val match: Battles.Match)
 
@@ -51,18 +65,18 @@ internal object BattleHistory {
         val end get() = matches.first().last.at
     }
 
-    class Model(val people: List<Person>, val modes: List<String>, val sessions: List<Session>, val entries: List<Entry>, val meta: Battles.Meta, val empty: Boolean)
+    class Model(val people: List<Person>, val modes: List<String>, val sessions: List<Session>, val entries: List<Entry>, val meta: Battles.Meta, val empty: Boolean, val reads: Map<String, Map<String, Coach.Read?>>, val kind: Int)
 
     fun people(context: android.content.Context): List<Person> {
         val out = mutableListOf<Person>()
         val mine = Account.tag(context)
         if (mine.isNotEmpty()) {
             val me = Me.last(context)
-            out += Person(mine, me?.name ?: "#$mine", me?.iconUrl, true, Supporter.badgeShown(context))
+            out += Person(mine, me?.name ?: "#$mine", me?.iconUrl, true, Supporter.badgeShown(context), Rings.own(context))
         }
         for (tag in Friends.tags(context)) {
             val d = Friends.last(context, tag) ?: continue
-            out += Person(tag, d.name, d.iconUrl, false, d.supporter)
+            out += Person(tag, d.name, d.iconUrl, false, d.supporter, Rings.shown(d.supporter, d.ring))
         }
         return out
     }
@@ -70,23 +84,20 @@ internal object BattleHistory {
     /** Off the main thread: files are read and a few hundred games sorted. */
     fun model(context: android.content.Context): Model {
         val people = people(context)
-        if (who != null && people.none { it.tag == who }) who = null
+        if (who != null && who != EVERYONE && people.none { it.tag == who }) who = null
         val meta = Battles.meta(context)
-        val picked = people.filter { who == null || it.tag == who }
-        var any = false
+        val picked = people.filter { who == EVERYONE || if (who == null) it.you else it.tag == who }
+        val all = picked.map { it to Battles.of(context, it.tag) }
+        val any = all.any { it.second.isNotEmpty() }
+        val kind = kind ?: if (all.any { (_, games) -> games.any { it.ranked } }) RANKED else ANY
+        val some = all.map { (p, games) -> p to games.filter { kind == ANY || (kind == RANKED) == it.ranked } }
         val seen = HashMap<String, Int>()
-        val entries = mutableListOf<Entry>()
-        for (p in picked) {
-            val all = Battles.of(context, p.tag)
-            if (all.isNotEmpty()) any = true
-            for (g in all) g.mode?.let { seen[it] = (seen[it] ?: 0) + 1 }
-            val games = all.filter { g ->
-                (kind == ANY || (kind == RANKED) == g.ranked) && (mode == null || g.mode == mode)
-            }
-            for (m in Battles.matches(games)) entries += Entry(p, m)
-        }
+        for ((_, games) in some) for (g in games) g.mode?.let { seen[it] = (seen[it] ?: 0) + 1 }
+        // A mode these games do not have would leave an empty page and no chip to take it off.
+        if (mode !in seen) mode = null
+        val entries = some.flatMap { (p, games) -> Battles.matches(games.filter { mode == null || it.mode == mode }).map { Entry(p, it) } }.toMutableList()
         entries.sortByDescending { it.match.last.at }
-        return Model(people, seen.entries.sortedByDescending { it.value }.map { it.key }.take(10), sessions(entries), entries, meta, !any)
+        return Model(people, seen.entries.sortedByDescending { it.value }.map { it.key }.take(10), sessions(entries), entries, meta, !any, picked.associate { it.tag to Coach.of(context, it.tag) }, kind)
     }
 
     private fun sessions(entries: List<Entry>): List<Session> {
@@ -134,6 +145,35 @@ internal fun MainActivity.paintBattles(list: LinearLayout, ask: Boolean = false,
             if (next != null) drawBattles(list, next)
             done()
         }
+        (next ?: m)?.let { readCoach(list, it) }
+    }.start()
+}
+
+/**
+ * The coach's answers for the matches on screen: the newest lost ones in the
+ * list, or everything the Coach view adds up, a dozen at a time on its own
+ * thread. Each answer is kept, so a match is asked about once.
+ */
+private fun MainActivity.readCoach(list: LinearLayout, m: BattleHistory.Model) {
+    if (BattleHistory.view == BattleHistory.STATS) return
+    val app = applicationContext
+    val tag = BattleHistory.coached(app)
+    val all = m.entries.filter { it.who.tag == tag && Coach.can(it.match.first) }.map { it.match }
+    val wanted = if (BattleHistory.view == BattleHistory.COACH) all.take(BattleHistory.COACHED) else all.filter { it.win == false }.take(12)
+    fun unread(reads: Map<String, Coach.Read?>) = wanted.any { it.first.t !in reads }
+    if (!unread(m.reads[tag].orEmpty())) return
+    BattleHistory.reading.incrementAndGet()
+    Thread {
+        var more = true
+        while (more) {
+            val got = runCatching { Coach.ask(app, tag, wanted) }.getOrDefault(false)
+            more = got && unread(Coach.of(app, tag))
+            if (!more) BattleHistory.reading.decrementAndGet()
+            // Nothing came back: only the Coach view has a waiting card to take down.
+            if (!got && BattleHistory.view != BattleHistory.COACH) break
+            val now = runCatching { BattleHistory.model(app) }.getOrNull() ?: continue
+            runOnUiThread { if (!isFinishing && !isDestroyed) drawBattles(list, now) }
+        }
     }.start()
 }
 
@@ -153,26 +193,32 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
         BattleHistory.shown = BattleHistory.PAGE
         paintBattles(list)
     }
-    // Whose: a face each, everyone first.
+    // Whose: a face each, the player first, then everyone together.
     if (m.people.size > 1) list.addView(
         Ui.strip(this, 12, 20) {
-            addView(person(getString(R.string.feed_all), null, BattleHistory.who == null, false) {
-                BattleHistory.who = null
+            fun everyone() = addView(person(getString(R.string.feed_all), null, BattleHistory.who == BattleHistory.EVERYONE, false) {
+                BattleHistory.who = BattleHistory.EVERYONE
                 again()
             })
-            for (p in m.people) addView(person(if (p.you) getString(R.string.you) else p.name, p.icon, BattleHistory.who == p.tag, p.gold) {
-                BattleHistory.who = if (BattleHistory.who == p.tag) null else p.tag
-                Stats.event(this@drawBattles, "app_battles_who", mapOf("you" to p.you))
-                again()
-            })
+            if (m.people.none { it.you }) everyone()
+            for (p in m.people) {
+                addView(person(if (p.you) getString(R.string.you) else p.name, p.icon, if (p.you) BattleHistory.who == null else BattleHistory.who == p.tag, p.gold, p.ring) {
+                    BattleHistory.who = if (p.you) null else p.tag
+                    Stats.event(this@drawBattles, "app_battles_who", mapOf("you" to p.you))
+                    again()
+                })
+                if (p.you) everyone()
+            }
         }.bleed(this),
     )
-    // Which: every battle, Ranked, trophies, then one mode.
+    // Which: all of Ranked, the trophy games or both, then one mode of them.
     list.addView(
         Ui.strip(this, 8, 20) {
-            for ((k, label) in listOf(BattleHistory.ANY to R.string.battles_all, BattleHistory.RANKED to R.string.battles_ranked, BattleHistory.TROPHIES to R.string.menu_trophies)) {
-                addView(Ui.chip(this@drawBattles, getString(label), BattleHistory.kind == k) {
+            for ((k, label) in listOf(BattleHistory.RANKED to R.string.battles_ranked, BattleHistory.TROPHIES to R.string.menu_trophies, BattleHistory.ANY to R.string.battles_all)) {
+                addView(Ui.chip(this@drawBattles, getString(label), m.kind == k) {
                     BattleHistory.kind = k
+                    // All of them: until 1.51 a mode picked before stayed on underneath.
+                    BattleHistory.mode = null
                     Stats.event(this@drawBattles, "app_battles_kind", mapOf("kind" to k))
                     again()
                 })
@@ -186,18 +232,19 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
             background = Ui.rounded(this@drawBattles, Ui.TRACK, 14)
             val p = Ui.px(this@drawBattles, 4)
             setPadding(p, p, p, p)
-            for ((s, label) in listOf(false to R.string.battles_list, true to R.string.season_page_stats)) addView(
-                Ui.text(this@drawBattles, getString(label), 15f, if (BattleHistory.stats == s) getColor(R.color.brand_ink) else BattleUi.INK, bold = true, lines = 1).apply {
+            for ((v, label) in listOf(BattleHistory.LIST to R.string.battles_list, BattleHistory.STATS to R.string.season_page_stats, BattleHistory.COACH to R.string.coach_title)) addView(
+                Ui.text(this@drawBattles, getString(label), 15f, if (BattleHistory.view == v) getColor(R.color.brand_ink) else BattleUi.INK, bold = true, lines = 1).apply {
                     gravity = Gravity.CENTER
                     minHeight = Ui.px(this@drawBattles, 40)
-                    if (BattleHistory.stats == s) background = Ui.rounded(this@drawBattles, Ui.GOLD, 11, 0)
-                    isSelected = BattleHistory.stats == s
+                    if (BattleHistory.view == v) background = Ui.rounded(this@drawBattles, Ui.GOLD, 11, 0)
+                    isSelected = BattleHistory.view == v
                     isClickable = true
                     isFocusable = true
                     setOnClickListener {
-                        if (BattleHistory.stats != s) {
-                            BattleHistory.stats = s
-                            Stats.event(this@drawBattles, "app_battles_view", mapOf("stats" to s))
+                        if (BattleHistory.view != v) {
+                            BattleHistory.view = v
+                            Stats.event(this@drawBattles, "app_battles_view", mapOf("stats" to (v == BattleHistory.STATS), "coach" to (v == BattleHistory.COACH)))
+                            readCoach(list, m)
                             drawBattles(list, m)
                         }
                     }
@@ -222,7 +269,11 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
         gameType(list)
         return
     }
-    if (BattleHistory.stats) battleStats(list, m) else battleList(list, m)
+    when (BattleHistory.view) {
+        BattleHistory.STATS -> battleStats(list, m)
+        BattleHistory.COACH -> CoachUi.view(this, list, BattleHistory.coached(this), m, BattleHistory.reading.get() > 0)
+        else -> battleList(list, m)
+    }
     gameType(list)
 }
 
@@ -234,7 +285,7 @@ private fun View.bleed(activity: MainActivity): View = apply {
     }
 }
 
-private fun MainActivity.person(name: String, icon: String?, on: Boolean, gold: Boolean, onTap: () -> Unit): View = Ui.column(this, 4).apply {
+private fun MainActivity.person(name: String, icon: String?, on: Boolean, gold: Boolean, ring: Rings.Ring? = null, onTap: () -> Unit): View = Ui.column(this, 4).apply {
     layoutParams = LinearLayout.LayoutParams(Ui.px(this@person, 62), LinearLayout.LayoutParams.WRAP_CONTENT)
     gravity = Gravity.CENTER_HORIZONTAL
     isClickable = true
@@ -248,7 +299,12 @@ private fun MainActivity.person(name: String, icon: String?, on: Boolean, gold: 
             layoutParams = LinearLayout.LayoutParams(Ui.px(this@person, 56), Ui.px(this@person, 56))
             val p = Ui.px(this@person, 4)
             setPadding(p, p, p, p)
-            if (icon == null) {
+            if (icon != null && ring != null) {
+                // 1.51: their ring is the frame; a gold plate behind it says who is picked.
+                background = if (on) Ui.rounded(this@person, 0x66FFC53D, 18, 2, Ui.GOLD) else null
+                setPadding(0, 0, 0, 0)
+                addView(Rings.portrait(this@person, icon, ring, 50, 14).apply { layoutParams = FrameLayout.LayoutParams(layoutParams.width, layoutParams.height, Gravity.CENTER) })
+            } else if (icon == null) {
                 background = Ui.rounded(this@person, if (on) Ui.GOLD else getColor(R.color.surface_2), 18, 2)
                 addView(Ui.icon(this@person, R.drawable.fk_club, 34), FrameLayout.LayoutParams(Ui.px(this@person, 34), Ui.px(this@person, 34), Gravity.CENTER))
             } else {
@@ -302,10 +358,11 @@ private fun MainActivity.battleList(list: LinearLayout, m: BattleHistory.Model) 
                 }.below(20),
             )
         }
-        list.addView(sessionHead(s, m.people.size > 1 && BattleHistory.who == null).below(10))
+        list.addView(sessionHead(s, m.people.size > 1 && BattleHistory.who == BattleHistory.EVERYONE).below(10))
         for (match in s.matches) {
             if (left-- <= 0) break
-            list.addView(matchRow(s.who, match, m.meta).below(8))
+            val read = if (match.win == false) m.reads[s.who.tag]?.get(match.first.t) else null
+            list.addView(matchRow(s.who, match, m.meta, read).below(8))
         }
     }
     if (m.entries.size > BattleHistory.shown) list.addView(
@@ -371,7 +428,7 @@ private fun MainActivity.sessionHead(s: BattleHistory.Session, face: Boolean): V
 }
 
 /** One match: the brawler, the map, who it was against, the score and the player's numbers. */
-internal fun MainActivity.matchRow(who: BattleHistory.Person, m: Battles.Match, meta: Battles.Meta): View = FrameLayout(this).apply {
+internal fun MainActivity.matchRow(who: BattleHistory.Person, m: Battles.Match, meta: Battles.Meta, read: Coach.Read? = null): View = FrameLayout(this).apply {
     val color = BattleUi.color(m.win)
     background = BattleUi.lit(this@matchRow, color)
     clipToOutline = true
@@ -380,7 +437,9 @@ internal fun MainActivity.matchRow(who: BattleHistory.Person, m: Battles.Match, 
     isFocusable = true
     setOnClickListener { openBattle(who.tag, m) }
     val g = m.first
-    addView(
+    val column = Ui.column(this@matchRow)
+    addView(column, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT))
+    column.addView(
         Ui.row(this@matchRow, 11).apply {
             setPaddingRelative(Ui.px(this@matchRow, 14), Ui.px(this@matchRow, 11), Ui.px(this@matchRow, 13), Ui.px(this@matchRow, 11))
             clipChildren = false
@@ -430,8 +489,12 @@ internal fun MainActivity.matchRow(who: BattleHistory.Person, m: Battles.Match, 
                 },
             )
         },
-        FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT),
     )
+    // 1.51: what the coach would have picked, under a lost match.
+    read?.let { CoachUi.hint(this@matchRow, meta, it) }?.let { hint ->
+        column.addView(Ui.line(this@matchRow))
+        column.addView(hint.apply { setPaddingRelative(Ui.px(this@matchRow, 16), Ui.px(this@matchRow, 6), Ui.px(this@matchRow, 13), Ui.px(this@matchRow, 7)) })
+    }
     addView(
         View(this@matchRow).apply { setBackgroundColor(color) },
         FrameLayout.LayoutParams(Ui.px(this@matchRow, 5), FrameLayout.LayoutParams.MATCH_PARENT, Gravity.START),

@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Diventa Sostenitore di Bubble</string>
-    <string name="ads_remove_price">%1$s una volta · Niente pubblicità, effetti vittoria, nome in oro, 3 icone, anello Sostenitore, 2 temi, 2× XP del Pass, 15 amici</string>
-    <string name="ads_remove_once">Un solo pagamento · Niente pubblicità, effetti vittoria, nome in oro, 3 icone, anello Sostenitore, 2 temi, 2× XP del Pass, 15 amici</string>
+    <string name="ads_remove_price">%1$s una volta · Niente pubblicità, 4 anelli, 4 temi, effetti vittoria, nome in oro, 2× XP del Pass, 15 amici</string>
+    <string name="ads_remove_once">Si paga una volta · Niente pubblicità, 4 anelli, 4 temi, effetti vittoria, nome in oro, 2× XP del Pass, 15 amici</string>
     <string name="ads_removed_title">Sei un Sostenitore di Bubble</string>
     <string name="ads_removed_sub">Grazie per il tuo supporto a BrawlZone!</string>
     <string name="ads_restore">Ripristina acquisto</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Sostenitori</string>
     <string name="theme_obsidian">Ossidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una volta: niente pubblicità per sempre, effetti vittoria, un nome in oro che vedono i tuoi amici, un profilo e card da condividere in oro, copertina e stato sul profilo, visite al profilo, un posto sul muro dei Sostenitori, reazioni Sostenitore, 3 icone dell’app, stili dei widget, tutte le stagioni passate, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
-    <string name="ads_offer_body_noprice">Paga una volta: niente pubblicità per sempre, effetti vittoria, un nome in oro che vedono i tuoi amici, un profilo e card da condividere in oro, copertina e stato sul profilo, visite al profilo, un posto sul muro dei Sostenitori, reazioni Sostenitore, 3 icone dell’app, stili dei widget, tutte le stagioni passate, l’anello Sostenitore, 2 temi esclusivi, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
+    <string name="ads_offer_body">Paga %1$s una volta: niente pubblicità, 4 anelli e 4 temi solo per i Sostenitori, effetti vittoria, un nome in oro e un anello che vedono i tuoi amici, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
+    <string name="ads_offer_body_noprice">Paga una volta: niente pubblicità, 4 anelli e 4 temi solo per i Sostenitori, effetti vittoria, un nome in oro e un anello che vedono i tuoi amici, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
     <string name="ads_offer_buy">Lo voglio</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Report della partita pronto</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">Classica</string>
     <string name="icon_changed">Icona cambiata. Può volerci qualche secondo, e su alcuni telefoni l’icona va aggiunta di nuovo alla schermata Home.</string>
     <string name="fx_title">Effetti vittoria</string>
-    <string name="fx_body">Coriandoli quando vinci, una corona per il Giocatore stella, fuochi d’artificio quando sali di rango</string>
+    <string name="fx_body">A ogni vittoria. Corona per il Giocatore stella, fuochi d’artificio quando sali di rango.</string>
     <string name="badge_title">Mostra il mio badge Sostenitore</string>
     <string name="badge_body">Gli amici vedono il tuo nome in oro, e il tuo profilo su brawlzone.net e le card da condividere diventano d’oro. Le reazioni Sostenitore richiedono che sia attivo.</string>
     <string name="tab_profile">Profilo</string>
     <string name="tab_builds">Build</string>
     <string name="profile_no_tag">Aggiungi il tuo tag giocatore per vedere qui il profilo completo: brawler, battaglie, Ranked e trofei.</string>
-    <string name="friends_full_title">La tua lista amici è piena</string>
     <string name="friends_full_offer">Puoi aggiungere %1$d amici. Con Sostenitore di Bubble diventano %2$d.</string>
     <string name="pass_boost_watch">▶ Guarda un video: 2× XP per 24 ore</string>
     <string name="pass_boost_on">⚡ 2× XP · ancora %1$d h</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">Ban</string>
     <string name="battle_duel">Squadra contro squadra</string>
     <string name="battle_your_game">La tua partita</string>
-    <string name="battle_draft">Il draft</string>
     <string name="battle_chance">Probabilità di vittoria dalle scelte</string>
     <string name="battle_hard_match">Il tuo scontro più difficile</string>
     <string name="battle_better">Una scelta migliore</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">Gradi raggiunti</string>
     <string name="rank_graph_soon">La tua linea elo parte dopo le prossime partite classificate.</string>
     <string name="stat_healing_game">Cure a partita</string>
+    <string name="coach_could">Potevi scegliere</string>
+    <string name="coach_best_lost">La tua scelta valeva quanto le altre che hai. Questa è stata persa in battaglia.</string>
+    <string name="coach_best_won">Qui non avevi una scelta migliore.</string>
+    <string name="coach_map">Vince il %1$s su questa mappa. %2$s vince il %3$s.</string>
+    <string name="coach_map_only">Vince il %1$s su questa mappa.</string>
+    <string name="coach_beats">Forte contro %1$s</string>
+    <string name="coach_with">Gioca bene con %1$s</string>
+    <string name="coach_ban">Da bannare la prossima volta</string>
+    <string name="coach_went_down">Sei andato giù %1$d volte, più di tutti in partita.</string>
+    <string name="coach_damage">Hai fatto meno danni di tutti nella tua squadra.</string>
+    <string name="coach_reading">Leggo le tue partite…</string>
+    <string name="coach_empty">Gioca qualche partita 3v3 e il tuo coach avrà qualcosa da dire.</string>
+    <string name="coach_drafts">I tuoi draft</string>
+    <string name="coach_matches">Ultime %1$d partite</string>
+    <string name="coach_ahead">Quando il tuo draft era migliore</string>
+    <string name="coach_behind">Quando il loro era migliore</string>
+    <string name="coach_right">Hai scelto il meglio che avevi</string>
+    <string name="coach_draft_problem">Quasi tutte le tue sconfitte iniziano dalle scelte.</string>
+    <string name="coach_play_problem">Le tue scelte vanno bene. Le sconfitte arrivano in battaglia.</string>
+    <string name="coach_pick_more">Scegli di più questi</string>
+    <string name="coach_pick_times">Scelta migliore in %1$d delle tue sconfitte</string>
+    <string name="coach_bans">Banna questi</string>
+    <string name="coach_ban_times">Ti ha fatto male in %1$d sconfitte</string>
+    <string name="coach_drop">Falli riposare</string>
+    <string name="coach_try">Prova %1$s</string>
+    <string name="coach_alive">Restare in vita ti fa vincere</string>
+    <string name="coach_worst">Dove un’altra scelta avrebbe aiutato di più</string>
+    <string name="fx_confetti">Coriandoli</string>
+    <string name="fx_hearts">Cuori</string>
+    <string name="ring_phoenix">Fenice</string>
+    <string name="ring_eclipse">Eclissi</string>
+    <string name="sup_try">Tocca qualcosa qui sotto per provarlo</string>
+    <string name="sup_rings">Anelli</string>
+    <string name="sup_rings_body">Quattro fatti per i Sostenitori, più il leggendario della settimana (%1$s) già da lunedì.</string>
+    <string name="sup_themes">Temi della bolla</string>
+    <string name="sup_more">E tutto questo</string>
+    <string name="sup_no_ads">Niente pubblicità, mai</string>
+    <string name="sup_friends_see">Gli amici vedono il tuo nome in oro e il tuo anello. Posto per %1$d amici.</string>
+    <string name="sup_profile">Un profilo in oro con copertina, stato e link breve tuoi</string>
+    <string name="sup_views">Guarda quante persone aprono il tuo profilo</string>
+    <string name="sup_xp">XP doppi nel Bubble Pass</string>
+    <string name="sup_seasons">Tutte le stagioni passate, salvate</string>
+    <string name="sup_icons">3 icone dell’app e altri stili dei widget</string>
+    <string name="sup_reactions">Reazioni Sostenitore e un posto sul muro dei Sostenitori</string>
+    <string name="sup_buy">Prendilo per %1$s</string>
+    <string name="sup_once">Si paga una volta. Nessun abbonamento.</string>
+    <string name="sup_open">I tuoi anelli, temi ed effetti vittoria</string>
 </resources>

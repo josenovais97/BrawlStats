@@ -572,8 +572,8 @@
 
     <!-- 1.46: Remove ads forever (Play build), see Ads. -->
     <string name="ads_remove_title">Bubble 서포터 되기</string>
-    <string name="ads_remove_price">%1$s 한 번 · 광고 없음, 승리 효과, 금색 이름, 아이콘 3종, 서포터 링, 테마 2종, 패스 XP 2배, 친구 15명</string>
-    <string name="ads_remove_once">한 번 결제 · 광고 없음, 승리 효과, 금색 이름, 아이콘 3종, 서포터 링, 테마 2종, 패스 XP 2배, 친구 15명</string>
+    <string name="ads_remove_price">%1$s 한 번 · 광고 없음, 링 4종, 테마 4종, 승리 효과, 금색 이름, 패스 XP 2배, 친구 15명</string>
+    <string name="ads_remove_once">한 번만 결제 · 광고 없음, 링 4종, 테마 4종, 승리 효과, 금색 이름, 패스 XP 2배, 친구 15명</string>
     <string name="ads_removed_title">Bubble 서포터예요</string>
     <string name="ads_removed_sub">BrawlZone을 응원해 줘서 고마워요!</string>
     <string name="ads_restore">구매 복원</string>
@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">서포터 전용</string>
     <string name="theme_obsidian">흑요석</string>
     <string name="theme_holo">홀로</string>
-    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 금색 프로필과 공유 카드, 프로필 커버와 상태, 프로필 조회수, 서포터 월 등재, 서포터 리액션, 앱 아이콘 3종, 위젯 스타일, 지난 시즌 전체, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
-    <string name="ads_offer_body_noprice">한 번만 결제하면 광고가 영원히 사라지고, 승리 효과, 친구에게 보이는 금색 이름, 금색 프로필과 공유 카드, 프로필 커버와 상태, 프로필 조회수, 서포터 월 등재, 서포터 리액션, 앱 아이콘 3종, 위젯 스타일, 지난 시즌 전체, 서포터 링, 전용 테마 2종, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고 없음, 서포터 전용 링 4종과 테마 4종, 승리 효과, 친구에게 보이는 금색 이름과 링, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body_noprice">한 번만 결제하면 광고 없음, 서포터 전용 링 4종과 테마 4종, 승리 효과, 친구에게 보이는 금색 이름과 링, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
     <string name="ads_offer_buy">받기</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">경기 리포트 준비 완료</string>
@@ -597,13 +597,12 @@
     <string name="icon_classic">클래식</string>
     <string name="icon_changed">아이콘을 바꿨어요. 몇 초 걸릴 수 있고, 일부 폰에서는 홈 화면에 아이콘을 다시 추가해야 해요.</string>
     <string name="fx_title">승리 효과</string>
-    <string name="fx_body">이기면 꽃가루, 스타 플레이어는 왕관, 랭크 업은 불꽃놀이</string>
+    <string name="fx_body">이길 때마다. 스타 플레이어는 왕관, 랭크 업은 불꽃놀이.</string>
     <string name="badge_title">서포터 배지 표시</string>
     <string name="badge_body">친구들에게 내 이름이 금색으로 보이고, brawlzone.net 프로필과 공유 카드도 금색이 돼요. 서포터 리액션을 쓰려면 켜 두어야 해요.</string>
     <string name="tab_profile">프로필</string>
     <string name="tab_builds">빌드</string>
     <string name="profile_no_tag">플레이어 태그를 추가하면 여기서 전체 프로필을 볼 수 있어요: 브롤러, 전투, 랭크, 트로피.</string>
-    <string name="friends_full_title">친구 목록이 가득 찼어요</string>
     <string name="friends_full_offer">친구를 %1$d명까지 추가할 수 있어요. Bubble 서포터는 %2$d명.</string>
     <string name="pass_boost_watch">▶ 영상 보기: 24시간 동안 XP 2배</string>
     <string name="pass_boost_on">⚡ XP 2배 · %1$d시간 남음</string>
@@ -802,7 +801,6 @@
     <string name="battle_bans">금지</string>
     <string name="battle_duel">팀 대 팀</string>
     <string name="battle_your_game">내 플레이</string>
-    <string name="battle_draft">드래프트</string>
     <string name="battle_chance">픽으로 본 승률</string>
     <string name="battle_hard_match">가장 힘든 상성</string>
     <string name="battle_better">더 좋은 픽</string>
@@ -824,4 +822,51 @@
     <string name="rank_reached">도달한 등급</string>
     <string name="rank_graph_soon">다음 경쟁전을 하면 Elo 그래프가 시작돼요.</string>
     <string name="stat_healing_game">판당 회복량</string>
+    <string name="coach_could">이걸 고를 수 있었어요</string>
+    <string name="coach_best_lost">가진 브롤러 중 충분히 좋은 픽이었어요. 이 경기는 싸움에서 졌어요.</string>
+    <string name="coach_best_won">여기선 더 좋은 픽이 없었어요.</string>
+    <string name="coach_map">이 맵 승률 %1$s. %2$s 승률은 %3$s.</string>
+    <string name="coach_map_only">이 맵 승률 %1$s.</string>
+    <string name="coach_beats">%1$s 상대로 강함</string>
+    <string name="coach_with">%1$s와(과) 잘 맞음</string>
+    <string name="coach_ban">다음엔 금지</string>
+    <string name="coach_went_down">%1$d번 쓰러졌어요. 이 경기에서 가장 많아요.</string>
+    <string name="coach_damage">팀에서 피해량이 가장 적었어요.</string>
+    <string name="coach_reading">경기를 읽는 중…</string>
+    <string name="coach_empty">3대3 경기를 몇 판 하면 코치가 조언해 줘요.</string>
+    <string name="coach_drafts">내 드래프트</string>
+    <string name="coach_matches">최근 %1$d경기</string>
+    <string name="coach_ahead">내 드래프트가 더 좋았을 때</string>
+    <string name="coach_behind">상대 드래프트가 더 좋았을 때</string>
+    <string name="coach_right">가진 것 중 최고의 픽이었어요</string>
+    <string name="coach_draft_problem">대부분의 패배는 픽에서 시작돼요.</string>
+    <string name="coach_play_problem">픽은 괜찮아요. 패배는 싸움에서 나와요.</string>
+    <string name="coach_pick_more">더 자주 고르세요</string>
+    <string name="coach_pick_times">패배 %1$d번에서 더 좋은 픽</string>
+    <string name="coach_bans">이 브롤러를 금지하세요</string>
+    <string name="coach_ban_times">패배 %1$d번에서 힘들게 했어요</string>
+    <string name="coach_drop">잠시 쉬게 하세요</string>
+    <string name="coach_try">대신 %1$s</string>
+    <string name="coach_alive">살아남으면 이겨요</string>
+    <string name="coach_worst">다른 픽이 가장 도움 됐을 경기</string>
+    <string name="fx_confetti">꽃가루</string>
+    <string name="fx_hearts">하트</string>
+    <string name="ring_phoenix">피닉스</string>
+    <string name="ring_eclipse">일식</string>
+    <string name="sup_try">아래를 눌러 착용해 보세요</string>
+    <string name="sup_rings">링</string>
+    <string name="sup_rings_body">서포터 전용 4종과 이번 주 전설 링(%1$s)을 월요일부터.</string>
+    <string name="sup_themes">버블 테마</string>
+    <string name="sup_more">그리고 이것도 전부</string>
+    <string name="sup_no_ads">광고는 영원히 없음</string>
+    <string name="sup_friends_see">친구에게 금색 이름과 링이 보여요. 친구 %1$d명까지.</string>
+    <string name="sup_profile">커버, 상태, 짧은 링크가 있는 금색 프로필</string>
+    <string name="sup_views">내 프로필을 본 사람 수 확인</string>
+    <string name="sup_xp">Bubble Pass XP 2배</string>
+    <string name="sup_seasons">지난 시즌 전체 보관</string>
+    <string name="sup_icons">앱 아이콘 3종과 더 많은 위젯 스타일</string>
+    <string name="sup_reactions">서포터 리액션과 서포터 월 등재</string>
+    <string name="sup_buy">%1$s에 받기</string>
+    <string name="sup_once">한 번만 결제. 구독 아님.</string>
+    <string name="sup_open">내 링, 테마, 승리 효과</string>
 </resources>
