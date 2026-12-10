@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """The skins giveaway's draws, start to finish (2026-12-04, owner: "please
-make all that automatized!"). For draw N of lib/giveaway's GIVEAWAY.draws:
+make all that automatized!"). For draw N of lib/giveaway's GIVEAWAY.draws,
+which says what skin it is for (PRIZES: Whale Watch Nita, and Tabby Kit since
+2026-12-10) and how many winners it has:
 
   1. scripts/giveaway-draw.ts picks the winners (drand, every entry made
-     before the draw time, earlier winners out); everything it says is kept
+     before the draw time, earlier winners of that skin out); everything it says is kept
      with the commit and checksums in a private folder, and the picks are
      redone here independently from the proof before anything goes out;
-  2. each winner gets one of the owner's voucher links (~/.brawlzone-vouchers.json,
-     `givenTo` marks it) by email, sent through the Gmail relay msmtp uses;
+  2. each winner gets one of the owner's voucher links for that skin (VOUCHERS
+     below, `givenTo` marks it) by email, sent through the Gmail relay msmtp uses;
   3. the owner gets a summary (brawlzone-alert);
   4. the replay video is rendered and posted (brawlzone-viral gwdraw);
   5. the draw goes on brawlzone.net/giveaway: winners, the list (tags and
@@ -39,7 +41,11 @@ REPO = '/home/ubuntu/brawlstats'
 DIR = '/var/lib/brawlzone/giveaway'
 PUB = '/var/lib/brawlzone/social/giveaway'
 VIRAL = '/var/lib/brawlzone/viral'
-VOUCHERS = os.path.expanduser('~/.brawlzone-vouchers.json')
+# The owner's links, one file a skin, by its key in lib/giveaway's PRIZES.
+VOUCHERS = {
+    'nita': os.path.expanduser('~/.brawlzone-vouchers.json'),
+    'kit': os.path.expanduser('~/.brawlzone-vouchers-tabby-kit.json'),
+}
 MSMTPRC = os.path.expanduser('~/.msmtprc')
 SITE = 'https://brawlzone.net'
 SENDER = 'brawlzone.net@gmail.com'
@@ -61,15 +67,26 @@ def alert(subject, body):
 
 
 def config():
-    """The giveaway's id, draw times and winners per draw, from the code that took the entries."""
+    """The giveaway's id and its draws (time, skin, winners), from the code that took the entries."""
     src = open(f'{REPO}/src/lib/giveaway.ts').read()
+    names = dict(re.findall(r"^  (\w+): \{ name: '([^']+)'", src[src.index('export const PRIZES = {'):], re.M))
     block = src[src.index('export const GIVEAWAY: Giveaway = {'):]
     block = block[:block.index('};')]
     gid = re.search(r"\bid: '([^']+)'", block).group(1)
-    draws = re.findall(r"'(\d{4}-\d\d-\d\dT[\d:]+Z)'", re.search(r'draws: \[([^\]]*)\]', block).group(1))
-    per = int(re.search(r'winnersPerDraw: (\d+)', block).group(1))
-    prize = re.search(r"prize: '([^']+)'", block).group(1)
-    return gid, draws, per, prize
+    draws = [{'at': at, 'key': key, 'prize': names[key], 'winners': int(n)}
+             for at, key, n in re.findall(r"\{ at: '(\d{4}-\d\d-\d\dT[\d:]+Z)', prize: '(\w+)', winners: (\d+) \}", block)]
+    if not draws or len(draws) != block.count('{ at:') or draws != sorted(draws, key=lambda d: d['at']):
+        die('lib/giveaway.ts does not read as a list of draws')
+    return gid, draws
+
+
+def vouchers(draw):
+    """The file with this draw's links, checked to be for this skin: the wrong file would mail the wrong one."""
+    path = VOUCHERS[draw['key']]
+    data = json.load(open(path))
+    if data['prize'] != draw['prize']:
+        die(f"{path} holds {data['prize']} links, and the draw is for {draw['prize']}")
+    return path, data
 
 
 def write_json(path, data, mode=0o600):
@@ -181,8 +198,8 @@ def send(msg, to):
         raise RuntimeError(p.stderr.decode(errors='replace')[-300:])
 
 
-def give_and_mail(gid, n, draw_at, winners, state, save, test):
-    v = json.load(open(VOUCHERS))
+def give_and_mail(gid, n, draw, winners, state, save, test):
+    path, v = vouchers(draw)
     links = v['links']
     for w in winners:
         if w['tag'] in state.setdefault('mailed', []):
@@ -200,10 +217,10 @@ def give_and_mail(gid, n, draw_at, winners, state, save, test):
                     die(f"no voucher left for {w['tag']} (draw {n})")
                 number = free[0]
                 links[number]['givenTo'] = {'giveaway': gid, 'draw': n, 'tag': w['tag'], 'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
-                write_json(VOUCHERS, v)
+                write_json(path, v)
             url, to = links[number]['url'], w['email']
         try:
-            send(winner_mail(to, w['name'], v['prize'], draw_at, url, v['validUntil'], test), to)
+            send(winner_mail(to, w['name'], v['prize'], draw['at'], url, v['validUntil'], test), to)
         except Exception as e:
             die(f"the email to {w['tag']}'s address failed: {e}")
         w['voucher'] = number + 1
@@ -256,7 +273,7 @@ def main():
     due = '--due' in args
     n = int(args[args.index('--draw') + 1]) if '--draw' in args else 0
     removed = {('#' + a.lstrip('#')).upper() for a in args if not a.startswith('--') and not (n and a == str(n))}
-    gid, draws, per, prize = config()
+    gid, draws = config()
     os.makedirs(DIR, exist_ok=True)
     os.chmod(DIR, 0o700)
     os.umask(0o077)
@@ -276,14 +293,17 @@ def main():
 
     now = dt.datetime.now(dt.timezone.utc)
     if due:
-        pending = [i for i, d in enumerate(draws, 1) if when(d) + dt.timedelta(minutes=2) <= now and not load(i).get('done')]
+        pending = [i for i, d in enumerate(draws, 1) if when(d['at']) + dt.timedelta(minutes=2) <= now and not load(i).get('done')]
         if not pending:
             print('no draw due')
             return
         n = pending[0]
     if not 1 <= n <= len(draws):
         sys.exit(f'usage: brawlzone-giveaway-draw --due | --draw 1..{len(draws)} [--test] [removed-tag ...]')
-    draw_at = draws[n - 1]
+    draw = draws[n - 1]
+    draw_at, prize = draw['at'], draw['prize']
+    _, links = vouchers(draw)
+    free = sum(1 for l in links['links'] if not l.get('givenTo'))
     if not test and now < when(draw_at):
         sys.exit(f'draw {n} is at {draw_at}')
 
@@ -296,7 +316,10 @@ def main():
 
     # 1. the draw (once: a finished draw is never redrawn by a rerun)
     if not state.get('proof'):
-        won = sorted({w['tag'] for i in range(1, n) for w in load(i).get('winners', [])})
+        if not test and free < draw['winners']:
+            die(f"draw {n} needs {draw['winners']} {prize} links and {free} are left")
+        # One of each skin per player: a Nita winner is still in for Kit (the rules page).
+        won = sorted({w['tag'] for i in range(1, n) if draws[i - 1]['key'] == draw['key'] for w in load(i).get('winners', [])})
         stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
         log = f"{DIR}/{gid}-d{n}-{'test' if test else 'draw'}-{stamp}.log"
         out = run_draw(n, test, removed, won, log)
@@ -308,6 +331,8 @@ def main():
         winners, video, proof, record = line(out, 'WINNERS'), line(out, 'VIDEO'), line(out, 'PROOF'), line(out, 'PUBLIC')
         if not (winners and video and proof and record):
             die(f'the draw script did not print everything (draw {n}); see {log}')
+        if proof.get('prize') != prize or len(winners) > draw['winners']:
+            die(f'the draw script answered for another draw (draw {n}); see {log}')
         if not verify(proof):
             die(f'the picks could not be redone from the proof (draw {n}): nothing was sent; see {log}')
         write_json(log[:-4] + '.proof.json', proof)
@@ -316,17 +341,17 @@ def main():
         save()
 
     # 2. the vouchers, by email
-    give_and_mail(gid, n, draw_at, state['winners'], state, save, test)
+    give_and_mail(gid, n, draw, state['winners'], state, save, test)
 
     # 3. the owner
     if not state.get('told'):
         lines = '\n'.join(
             f"- {w['name']} ({w['tag']}), {w['tickets']} ticket{'s' if w['tickets'] != 1 else ''}: {w['email']}"
-            + ('' if test else f" (voucher {w.get('voucher')} of {len(json.load(open(VOUCHERS))['links'])})")
+            + ('' if test else f" ({prize} voucher {w.get('voucher')} of {len(links['links'])})")
             + (' [privacy-excluded: not named in the video or on the page]' if w.get('hidden') else '')
             for w in state['winners'])
         check = (when(draw_at) + dt.timedelta(days=14)).strftime('%b %d')
-        body = (f"Draw {n} of {len(draws)} ({nice(draw_at)}): {state['entrants']} players, {state['tickets']} tickets, drand round {state['round']}.\n\n"
+        body = (f"Draw {n} of {len(draws)}, {prize} ({nice(draw_at)}): {state['entrants']} players, {state['tickets']} tickets, drand round {state['round']}.\n\n"
                 f"Winners:\n{lines}\n\n"
                 + ('TEST: the emails above went to you, with a dummy link. No voucher was used, the video is not posted and nothing is on the site.\n'
                    if test else
@@ -334,7 +359,7 @@ def main():
                    'The replay video is being posted, and the winners go up on https://brawlzone.net/giveaway.\n\n'
                    f'On {check}, check on the Supercell Creators page that these vouchers are no longer claimable. '
                    'If one still is, tell Claude and it will draw a new winner.\n'))
-        alert(f"[brawlzone] {'TEST: ' if test else ''}Giveaway draw {n}: " + ', '.join(w['name'] for w in state['winners']), body)
+        alert(f"[brawlzone] {'TEST: ' if test else ''}Giveaway draw {n} ({prize}): " + ', '.join(w['name'] for w in state['winners']), body)
         state['told'] = True
         save()
 

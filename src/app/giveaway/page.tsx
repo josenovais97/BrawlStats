@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Countdown } from '@/components/giveaway/countdown';
 import { GiveawayPanel } from '@/components/giveaway/giveaway-panel';
 import { GiveawayWinners, PastGiveaways } from '@/components/giveaway/giveaway-winners';
-import { DISCORD_BONUS, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_ART, PRIZE_COUNT, hasClosed, isOpen, nextDraw, notOpenYet } from '@/lib/giveaway';
+import { DISCORD_BONUS, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZES, doneWinning, drawsLeft, hasClosed, isOpen, nextDraw, notOpenYet, prizeNames, prizesIn, prizesLeft, skinsIn } from '@/lib/giveaway';
 import { leaderboard } from '@/lib/giveaway-data';
 import { getGiveawayDraws } from '@/lib/giveaway-result';
 import { localePath } from '@/lib/i18n';
@@ -15,8 +15,9 @@ import { DATE_LOCALE } from '@/lib/i18n';
 
 /**
  * The BrawlZone giveaway. Now the second one (2026-12-03): eight Whale Watch
- * Nita skins, two drawn every week until New Year, tickets from entering,
- * Discord, follows and friends. Built to bring visits and followers; see
+ * Nita skins drawn on Thursdays until New Year and, since 2026-12-10, thirteen
+ * Tabby Kit skins drawn on Sundays to January 17, one entry for both. Tickets
+ * from entering, Discord, follows, friends and the daily challenge. Built to bring visits and followers; see
  * lib/giveaway for the rules as code. The leaderboard is the hook: names and
  * points only, refreshed with the page every five minutes.
  */
@@ -26,18 +27,11 @@ const INSTAGRAM_URL = 'https://www.instagram.com/brawlzonenet/';
 
 export function generateMetadata(): Metadata {
   const t = getT(requestLocale());
-  if (hasClosed()) {
-    return {
-      alternates: { canonical: '/giveaway' },
-      title: t('Brawl Stars giveaway: win the Whale Watch Nita skin'),
-      description: t('{n} Whale Watch Nita skins, 2 drawn every week until New Year. Free to enter with your player tag. More points, more chances.', { n: PRIZE_COUNT }),
-      ...(GIVEAWAY_PUBLIC ? {} : { robots: { index: false, follow: false } }),
-    };
-  }
+  const skins = prizeNames(prizesLeft());
   return {
     alternates: { canonical: '/giveaway' },
-    title: t('Brawl Stars giveaway: win the Whale Watch Nita skin'),
-    description: t('{n} Whale Watch Nita skins, 2 drawn every week until New Year. Free to enter with your player tag. More points, more chances.', { n: PRIZE_COUNT }),
+    title: t('Brawl Stars giveaway: win free skins ({skins})', { skins }),
+    description: t('Win a free Brawl Stars skin: {skins}. New winners every week. Free to enter with your player tag. More points, more chances.', { skins }),
     ...(GIVEAWAY_PUBLIC ? {} : { robots: { index: false, follow: false } }),
   };
 }
@@ -52,7 +46,9 @@ export default async function GiveawayPage() {
   const opens = new Date(GIVEAWAY.opensAt).toLocaleString(DATE_LOCALE[locale], {
     day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
   });
-  const next = nextDraw() ?? GIVEAWAY.closesAt;
+  const upcoming = nextDraw();
+  const next = upcoming?.at ?? GIVEAWAY.closesAt;
+  const prizes = prizesLeft();
   const nextLabel = new Date(next).toLocaleString(DATE_LOCALE[locale], {
     weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short',
   });
@@ -70,25 +66,36 @@ export default async function GiveawayPage() {
     </section>
   );
   const draws = await getGiveawayDraws();
+  // Each skin with how many are left to win; all of them, uncounted, once it is over.
   const prizeArt = (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */}
-      <img
-        src={PRIZE_ART}
-        alt={GIVEAWAY.prize}
-        width={198}
-        height={300}
-        className="reward-float mx-auto block h-44 w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] sm:h-64"
-      />
-    </>
+    <ul className="relative mx-auto mt-6 flex w-fit items-end justify-center gap-6 sm:gap-14">
+      {prizes.map((p) => (
+        <li key={p.key} className="relative">
+          {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */}
+          <img
+            src={p.art}
+            alt=""
+            width={p.width}
+            height={p.height}
+            className="reward-float mx-auto block h-36 w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] sm:h-60"
+          />
+          {upcoming ? (
+            <span className="display absolute -right-5 top-0 rotate-12 rounded-2xl border-[3px] border-[#10142a] bg-brand px-2.5 py-0.5 text-2xl text-brand-ink shadow-[0_4px_0_#10142a] sm:-right-8 sm:text-3xl">
+              ×{p.count}
+            </span>
+          ) : null}
+          <p className="display text-game-stroke mt-2 text-center text-lg leading-tight text-white sm:text-2xl">{p.name}</p>
+        </li>
+      ))}
+    </ul>
   );
-  // After the last draw (2026-12-31): the skin and every winner.
+  // After the last draw (2027-01-17): the skins and every winner.
   if (hasClosed()) {
     return (
       <div className="space-y-12">
         <section className="reward-stage px-5 pb-10 pt-6 text-center sm:px-10 sm:pb-12">
           <div aria-hidden className="reward-rays" />
-          <div className="relative mx-auto mt-2 w-fit">{prizeArt}</div>
+          {prizeArt}
           <h1 className="display text-game-stroke mx-auto mt-4 max-w-2xl text-4xl leading-tight text-white sm:text-6xl">
             {t('The giveaway has ended')}
           </h1>
@@ -100,11 +107,12 @@ export default async function GiveawayPage() {
     );
   }
 
-  const top = await leaderboard(10, new Set(draws.flatMap((d) => d.winners.map((w) => w.tag ?? ''))));
+  const top = await leaderboard(10, doneWinning(draws));
   const ways = [
     { amount: '+1', title: t('Enter'), body: t('Your player tag and an email to reach you if you win.') },
     { amount: `+${DISCORD_BONUS}`, title: t('Join our Discord'), body: t('Type /giveaway with your code in the BrawlZone server.') },
-    { amount: '+1', title: t('Each follow'), body: t('Subscribe on YouTube, follow on TikTok and on Instagram: +1 each.') },
+    { amount: '+1', title: t('Each follow'), body: t('YouTube, TikTok, Instagram, Telegram and WhatsApp: +1 each.') },
+    { amount: '+1', title: t('Every day'), body: t('Finish a daily challenge puzzle. One point a day.') },
     { amount: '+1', title: t('Each friend'), body: t('Every friend who enters with your link. No limit.') },
   ];
 
@@ -115,29 +123,33 @@ export default async function GiveawayPage() {
         <p className="inline-flex items-center gap-2 rounded-full bg-black/35 px-3 py-1.5 text-sm font-semibold">
           <span className="live-dot" />
           {t('Next draw in')} <Countdown to={next} />
+          {upcoming ? <span className="hidden text-brand sm:inline">· {PRIZES[upcoming.prize].name}</span> : null}
         </p>
-        <div className="relative mx-auto mt-6 w-fit">
-          {prizeArt}
-          <span className="display absolute -right-8 top-2 rotate-12 rounded-2xl border-[3px] border-[#10142a] bg-brand px-3 py-1 text-3xl text-brand-ink shadow-[0_4px_0_#10142a]">
-            ×{PRIZE_COUNT}
-          </span>
-        </div>
+        {prizeArt}
         <h1 className="display text-game-stroke mx-auto mt-4 max-w-2xl text-4xl leading-tight text-white sm:text-6xl">
-          {t('Win the Whale Watch Nita skin')}
+          {t('Win a free Brawl Stars skin')}
         </h1>
         <p className="mx-auto mt-3 max-w-md text-white/80">
-          {t('{n} skins to give away: 2 winners every week until New Year. Free to enter. Next draw: {date}.', { n: PRIZE_COUNT, date: nextLabel })}
+          {t('{n} skins left to win. Enter once, for free, and you are in every draw. Next draw: {date}.', { n: skinsIn(drawsLeft()), date: nextLabel })}
         </p>
-        <ol className="mx-auto mt-5 flex max-w-md flex-wrap justify-center gap-2 text-sm">
-          {GIVEAWAY.draws.map((d) => {
-            const done = Date.parse(d) < Date.parse(next);
-            return (
-              <li key={d} className={`rounded-full px-3 py-1 font-semibold ${done ? 'bg-black/25 text-white/50 line-through' : d === next ? 'bg-brand text-brand-ink' : 'bg-black/35 text-white'}`}>
-                {day(d)} · {t('{n} skins', { n: GIVEAWAY.winnersPerDraw })}
-              </li>
-            );
-          })}
-        </ol>
+        {/* A line of dates per skin, the next draw lit. */}
+        <dl className="mx-auto mt-5 max-w-2xl space-y-3 text-sm">
+          {prizesIn(GIVEAWAY.draws).map((p) => (
+            <div key={p.key}>
+              <dt className="font-semibold text-white/80">{p.name}</dt>
+              <dd className="mt-1.5 flex flex-wrap justify-center gap-2">
+                {p.draws.map((d) => {
+                  const done = Date.parse(d.at) < Date.parse(next);
+                  return (
+                    <span key={d.at} className={`rounded-full px-3 py-1 font-semibold ${done ? 'bg-black/25 text-white/50 line-through' : d.at === next ? 'bg-brand text-brand-ink' : 'bg-black/35 text-white'}`}>
+                      {day(d.at)} · ×{d.winners}
+                    </span>
+                  );
+                })}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* Straight after the prize (2026-10-30): below the points cards the form
@@ -155,7 +167,7 @@ export default async function GiveawayPage() {
 
       <section className="space-y-4">
         <h2 className="display text-2xl">{t('How to get points')}</h2>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {ways.map((w) => (
             <li key={w.title} className="reward-tile p-5">
               <p className="display text-game-stroke text-5xl leading-none text-brand">{w.amount}</p>
@@ -166,7 +178,7 @@ export default async function GiveawayPage() {
         </ul>
         <p className="text-sm text-muted">
           {t('Every point is a ticket in the draw: someone with 10 points is 10 times as likely to win as someone with 1.')}{' '}
-          {t('Enter once and you are in every draw until you win.')}
+          {t('You can win each skin once: after that you stay in the draws for the other.')}
         </p>
       </section>
 

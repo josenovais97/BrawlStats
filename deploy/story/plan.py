@@ -210,13 +210,18 @@ if KIND == 'guess':
 
 if KIND == 'giveaway':
     if data['days'] < 0: nothing('the giveaway has closed')
-    # Whale Watch Nita for the skins giveaway (2026-12-04; brawlzone-viral keeps it in the cache).
-    prize = next((p for p in (f'{ASSETS}/whale-watch-nita.png', f'{ASSETS}/brawl-pass.png', f'{ASSETS}/box-rainbow.png') if os.path.exists(p)), None)
-    if not prize: nothing('no prize art')
-    art = Image.open(prize)
-    art.thumbnail((640, 640))
-    plan.update(days=data['days'], entrants=data['entrants'] // 10 * 10, prize=save(art, 'c/prize.png'),
-                skins=data.get('skins'), skin='whale-watch' in prize)
+    # The skins still to win, the next draw's first (2026-12-10: two of them;
+    # brawlzone-viral keeps their Fan Kit art in the cache).
+    GW_ART = {'nita': ('WHALE WATCH NITA', 'whale-watch-nita.png'), 'kit': ('TABBY KIT', 'tabby-kit.png')}
+    prizes = []
+    for key in data.get('prizes') or []:
+        name, file = GW_ART[key]
+        if not os.path.exists(f'{ASSETS}/{file}'): continue
+        art = Image.open(f'{ASSETS}/{file}')
+        art.thumbnail((640, 640))
+        prizes.append({'name': name, 'art': save(art, f'c/{file}')})
+    if not prizes: nothing('no prize art')
+    plan.update(days=data['days'], entrants=data['entrants'] // 10 * 10, prizes=prizes, skins=data.get('skins'), skin=True)
     frames = 230
     cues = [(0.0, 'impact', .7), (0.33, 'impact', .7), (0.67, 'chime', .8), (1.33, 'impact', .9), (2.07, 'pop', .7), (2.67, 'whoosh', .6)]
 

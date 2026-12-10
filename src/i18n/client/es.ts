@@ -1144,4 +1144,34 @@ export const CLIENT_ES: Record<string, string> = {
     "Sorteo gratis de Brawl Stars: gana el aspecto Whale Watch Nita. Participa aquí:",
   "Win the Whale Watch Nita skin: {n} to give away, free to enter.":
     "Gana el aspecto Whale Watch Nita: {n} para regalar, participar es gratis.",
+  "Win a free Brawl Stars skin: new winners every week.":
+    "Gana un aspecto de Brawl Stars gratis: nuevos ganadores cada semana.",
+  "Win a free Brawl Stars skin: enter the giveaway, then every day you finish a puzzle is +1 point.":
+    "Gana un aspecto de Brawl Stars gratis: participa en el sorteo y cada día que termines un reto suma +1 punto.",
+  "Daily challenge done today. Come back tomorrow for another point":
+    "Reto diario hecho hoy. Vuelve mañana por otro punto",
+  "Finish a daily challenge puzzle: +1 point every day":
+    "Termina un reto diario: +1 punto cada día",
+  "Finish one puzzle today for +1 giveaway point.":
+    "Termina un reto hoy y gana +1 punto para el sorteo.",
+  "+1 giveaway point for today. Come back tomorrow for another one.":
+    "+1 punto para el sorteo por hoy. Vuelve mañana por otro.",
+  "Free Brawl Stars skins to win: {skins}. Enter here:":
+    "Aspectos de Brawl Stars gratis para ganar: {skins}. Participa aquí:",
+  "Join our Telegram channel":
+    "Únete a nuestro canal de Telegram",
+  "In our Telegram channel":
+    "En nuestro canal de Telegram",
+  "Follow our WhatsApp channel":
+    "Sigue nuestro canal de WhatsApp",
+  "Following on WhatsApp":
+    "Siguiendo en WhatsApp",
+  "Join":
+    "Unirse",
+  "Play":
+    "Jugar",
+  "My points":
+    "Mis puntos",
+  "Enter free":
+    "Participar gratis",
 };

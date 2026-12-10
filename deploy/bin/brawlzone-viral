@@ -41,7 +41,7 @@
 #   once a fortnight from 2026-11-23, else classrank)
 #
 # Fridays until the giveaway closes (2026-11-30) are its reminder instead; the
-# same for the skins giveaway, Fridays 2026-12-11 and 12-25 (12-18 is newseason).
+# same for the skins giveaway, Fridays 2026-12-11, 12-25 and 2027-01-08.
 #
 # everyrank is "Every brawler ranked from worst to best" (the channel's best
 # Short so far, now weekly), classrank the same countdown for one class or
@@ -110,10 +110,10 @@ if [ "$kind" = extra ]; then
     4) if [ "$(date -u +%-d)" -ge 15 ] && [ "$(date -u +%-d)" -le 21 ]; then kind=seasonclimb; else kind=numbers; fi ;;
     # The Friday after a reset (the third Thursday), from December: the new
     # season's top ten so far (newseason, 2026-11-19); else broken.
-    #    Fridays during the skins giveaway (to 2026-12-31) are its reminder,
-    #    after its launch Short on 2026-12-04; a reset Friday stays newseason.
+    #    Every other Friday during the skins giveaway (to 2027-01-17) is its
+    #    reminder, after its launch Short on 2026-12-04; a reset Friday stays newseason.
     5) if [ "$(date -u +%-d)" -ge 16 ] && [ "$(date -u +%-d)" -le 22 ] && [ "$DAY" \> 2026-11-30 ]; then kind=newseason
-       elif [ "$DAY" \> 2026-12-04 ] && [ "$DAY" \< 2026-12-31 ]; then kind=giveaway
+       elif [[ " 2026-12-11 2026-12-25 2027-01-08 " == *" $DAY "* ]]; then kind=giveaway
        else kind=hiddenop; fi ;;
     # Saturday (2026-11-26): the one-rank tier list again, the next rank in
     # its rotation (make.py BRACKET_SHOW), in place of the second numbers.
@@ -207,14 +207,16 @@ MUSIC="$MUSIC_DIR/${TR[0]}" MUSIC_START="${TR[1]}"
 echo "music: $TRACK"
 cp "$REPO/public/fonts/LilitaOne-Regular.ttf" "$REPO/public/fonts/Geist-Regular.ttf" \
    "$REPO/public/bubble/app-icon.png" "$CACHE/" || die "::error::fonts or icon missing from the checkout"
-# The giveaway's prize art (make.py prize_art): Whale Watch Nita for the second
-# giveaway (2026-12-04), from the Fan Kit's CDN at a size that stays sharp on a
-# 1080 frame, kept in the cache; else the owner's Brawl Pass in
-# $CACHE/brawl-pass.png from the first; else this box.
+# The giveaway's prize art (make.py prize_art): the second giveaway's two skins
+# (2026-12-04, Tabby Kit 2026-12-10), from the Fan Kit's CDN at a size that
+# stays sharp on a 1080 frame, kept in the cache; the owner's Brawl Pass in
+# $CACHE/brawl-pass.png for the first; else this box.
 cp "$REPO/public/rewards/box-rainbow.png" "$CACHE/" 2>/dev/null
-[ -s "$CACHE/whale-watch-nita.png" ] || curl -sf --max-time 60 -A 'BrawlZone (https://brawlzone.net)' \
-  -o "$CACHE/whale-watch-nita.png" 'https://media.ffycdn.net/eu/supercell/NiMgYLrXZL8eQQRRjQT2.png?width=900' \
-  || { rm -f "$CACHE/whale-watch-nita.png"; echo "::warning::Whale Watch Nita art not fetched"; }
+for a in whale-watch-nita:NiMgYLrXZL8eQQRRjQT2 tabby-kit:ocvYdLSJA5Tcmu3eJfPH; do
+  [ -s "$CACHE/${a%%:*}.png" ] || curl -sf --max-time 60 -A 'BrawlZone (https://brawlzone.net)' \
+    -o "$CACHE/${a%%:*}.png" "https://media.ffycdn.net/eu/supercell/${a#*:}.png?width=900" \
+    || { rm -f "$CACHE/${a%%:*}.png"; echo "::warning::${a%%:*} art not fetched"; }
+done
 # The drops video's reward icons (2026-10-29). Its Chaos Drop, Star Power and
 # gadget art are not in the repo: they were cached in $CACHE/drops by hand, and
 # make.py exits 3 without the drop.

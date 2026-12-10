@@ -1,5 +1,7 @@
 import { createHash, createHmac } from 'node:crypto';
 
+import { followCount, type FollowColumns } from '@/lib/giveaway';
+
 /**
  * The giveaway draw (see lib/giveaway): kept apart from the rules because it
  * needs Node's crypto, and the rules also run in the browser.
@@ -57,14 +59,12 @@ export function drawWinners(tickets: Ticket[], randomnessHex: string, count: num
   return picks;
 }
 
-export interface EntryRow {
+export interface EntryRow extends FollowColumns {
   code: string;
   playerTag: string;
   referredBy: string | null;
   discordUserId: string | null;
-  followedInstagram: boolean;
-  followedTiktok: boolean;
-  followedYoutube: boolean;
+  dailyDays: number;
 }
 
 /**
@@ -73,7 +73,7 @@ export interface EntryRow {
  * brought; earlier winners (`won`) are out too, but the friends they brought
  * still count for whoever brought them.
  */
-export function ticketsFor(rows: EntryRow[], removed: Set<string>, won: Set<string>, entries: (discord: boolean, referrals: number, follows: number) => number): Ticket[] {
+export function ticketsFor(rows: EntryRow[], removed: Set<string>, won: Set<string>, entries: (discord: boolean, referrals: number, follows: number, daily: number) => number): Ticket[] {
   const kept = rows.filter((r) => !removed.has(r.playerTag));
   const keptCodes = new Set(kept.map((r) => r.code));
   const referrals = new Map<string, number>();
@@ -85,6 +85,6 @@ export function ticketsFor(rows: EntryRow[], removed: Set<string>, won: Set<stri
     .map((r) => ({
       code: r.code,
       playerTag: r.playerTag,
-      entries: entries(Boolean(r.discordUserId), referrals.get(r.code) ?? 0, Number(r.followedInstagram) + Number(r.followedTiktok) + Number(r.followedYoutube)),
+      entries: entries(Boolean(r.discordUserId), referrals.get(r.code) ?? 0, followCount(r), r.dailyDays),
     }));
 }

@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { GIVEAWAY, PRIZE_ART, PRIZE_COUNT, entriesFor, isCode, isOpen, newCode, nextDraw, normaliseEmail, rank } from '@/lib/giveaway';
+import { GIVEAWAY, PRIZES, PRIZE_COUNT, doneWinning, drawsLeft, entriesFor, isCode, isOpen, newCode, nextDraw, normaliseEmail, prizeNames, prizesIn, prizesLeft, rank } from '@/lib/giveaway';
 import { drawWinner, drawWinners, ticketsFor } from '@/lib/giveaway-draw';
 import { parseGiveawayDraws, parseGiveawayResult } from '@/lib/giveaway-result';
 
 test('points: 1 to enter, +2 for Discord, +1 per friend with no cap', () => {
-  assert.deepEqual(entriesFor(false, 0), { base: 1, discord: 0, follows: 0, referrals: 0, total: 1 });
+  assert.deepEqual(entriesFor(false, 0), { base: 1, discord: 0, follows: 0, referrals: 0, daily: 0, total: 1 });
   assert.equal(entriesFor(true, 3).total, 6);
   assert.equal(entriesFor(true, 50).total, 53);
   assert.equal(entriesFor(false, 0, 2).total, 3, '+1 per followed platform');
-  assert.equal(entriesFor(false, 0, 9).follows, 3, 'never more than the three platforms');
+  assert.equal(entriesFor(false, 0, 9).follows, 5, 'never more than the five platforms');
+  assert.equal(entriesFor(true, 1, 5, 12).total, 21, '+1 for each day of the daily challenge');
 });
 
 test('codes are eight readable characters', () => {
@@ -30,7 +32,7 @@ test('emails are trimmed, lowercased and sanity-checked', () => {
 });
 
 test('open between the dates only', () => {
-  const g = { id: 'x', prize: '', opensAt: '2026-01-01T00:00:00Z', closesAt: '2026-02-01T00:00:00Z', draws: ['2026-02-01T00:00:00Z'], winnersPerDraw: 1 };
+  const g = { id: 'x', opensAt: '2026-01-01T00:00:00Z', closesAt: '2026-02-01T00:00:00Z', draws: [{ at: '2026-02-01T00:00:00Z', prize: 'nita' as const, winners: 1 }] };
   assert.equal(isOpen(Date.parse('2025-12-31T23:59:59Z'), g), false);
   assert.equal(isOpen(Date.parse('2026-01-15T00:00:00Z'), g), true);
   assert.equal(isOpen(Date.parse('2026-02-01T00:00:00Z'), g), false);
@@ -96,14 +98,37 @@ test('a result only shows when the list, the ticket and the winner agree', () =>
   assert.equal(parseGiveawayResult(null), null);
 });
 
-test('eight skins, two a week; the next draw moves on as each one passes', () => {
-  assert.equal(PRIZE_COUNT, 8);
-  assert.equal(GIVEAWAY.draws.at(-1), GIVEAWAY.closesAt);
-  for (let i = 1; i < GIVEAWAY.draws.length; i++) assert.equal(Date.parse(GIVEAWAY.draws[i]) > Date.parse(GIVEAWAY.draws[i - 1]), true);
-  assert.equal(nextDraw(Date.parse('2026-12-05T00:00:00Z')), '2026-12-10T20:00:00Z');
-  assert.equal(nextDraw(Date.parse('2026-12-10T20:00:00Z')), '2026-12-17T20:00:00Z');
-  assert.equal(nextDraw(Date.parse('2026-12-31T20:00:00Z')), null);
-  assert.equal(PRIZE_ART.startsWith('/fankit/skin/'), true);
+test('8 Nita and 13 Kit skins, as many as there are vouchers; the next draw moves on as each one passes', () => {
+  assert.deepEqual(prizesIn(GIVEAWAY.draws).map((p) => [p.name, p.count]), [['Whale Watch Nita', 8], ['Tabby Kit', 13]]);
+  assert.equal(PRIZE_COUNT, 21);
+  assert.equal(GIVEAWAY.draws.at(-1)!.at, GIVEAWAY.closesAt);
+  for (let i = 1; i < GIVEAWAY.draws.length; i++) assert.equal(Date.parse(GIVEAWAY.draws[i].at) > Date.parse(GIVEAWAY.draws[i - 1].at), true);
+  assert.deepEqual(nextDraw(Date.parse('2026-12-05T00:00:00Z')), { at: '2026-12-10T20:00:00Z', prize: 'nita', winners: 2 });
+  assert.deepEqual(nextDraw(Date.parse('2026-12-10T20:00:00Z')), { at: '2026-12-13T20:00:00Z', prize: 'kit', winners: 2 });
+  assert.equal(nextDraw(Date.parse('2027-01-17T20:00:00Z')), null);
+  for (const p of Object.values(PRIZES)) assert.equal(p.art.startsWith('/fankit/skin/'), true);
+});
+
+test('every winner has 14 days to claim before that skin\'s vouchers stop working', () => {
+  for (const d of GIVEAWAY.draws) assert.ok(Date.parse(d.at) + 14 * 86_400_000 < Date.parse(PRIZES[d.prize].validUntil), d.at);
+});
+
+test('the skins shown are the ones still to win, the next draw\'s first', () => {
+  const names = (iso: string) => prizeNames(prizesLeft(Date.parse(iso)));
+  assert.equal(names('2026-12-10T12:00:00Z'), 'Whale Watch Nita + Tabby Kit');
+  assert.equal(names('2026-12-11T12:00:00Z'), 'Tabby Kit + Whale Watch Nita');
+  assert.equal(names('2027-01-02T12:00:00Z'), 'Tabby Kit');
+  assert.equal(names('2027-02-01T12:00:00Z'), 'Whale Watch Nita + Tabby Kit', 'all of them once it is over');
+  assert.equal(drawsLeft(Date.parse('2027-01-11T00:00:00Z')).length, 1);
+});
+
+test('one of each skin: a winner is done once they have won everything still to be drawn', () => {
+  const drawn = [
+    { draw: 1, winners: [{ tag: '#NITA' }, { tag: '#BOTH' }, { tag: null }] },
+    { draw: 2, winners: [{ tag: '#KIT' }, { tag: '#BOTH' }] },
+  ];
+  assert.deepEqual([...doneWinning(drawn, Date.parse('2026-12-14T00:00:00Z'))], ['#BOTH']);
+  assert.deepEqual([...doneWinning(drawn, Date.parse('2027-01-01T00:00:00Z'))].sort(), ['#BOTH', '#KIT'], 'no Nita left to draw');
 });
 
 test('two winners a draw: the second is drawn over the list without the first', () => {
@@ -124,7 +149,7 @@ test('two winners a draw: the second is drawn over the list without the first', 
 
 test('earlier winners leave the draw, but the friends they brought still count', () => {
   const row = (code: string, playerTag: string, referredBy: string | null = null) => ({
-    code, playerTag, referredBy, discordUserId: null, followedInstagram: false, followedTiktok: false, followedYoutube: false,
+    code, playerTag, referredBy, discordUserId: null, followedInstagram: false, followedTiktok: false, followedYoutube: false, followedTelegram: false, followedWhatsapp: false, dailyDays: 0,
   });
   const rows = [row('A', '#AAA'), row('B', '#BBB', 'A'), row('C', '#CCC', 'B'), row('D', '#DDD', 'A')];
   const total = (d: boolean, r: number, f: number) => entriesFor(d, r, f).total;
@@ -141,7 +166,7 @@ test('the winners file: bad rows are dropped, colour codes and odd tags never re
     giveaway: 'gw2',
     draws: [
       { draw: 2, drawAt: '2026-12-17T20:00:00Z', round: 9, winners: [{ name: '<c3>Zed</c>', tag: '#ZZZ9' }, { name: '', tag: null }], list: [['#ZZZ9', 1], ['hidden', 2]], video: 'javascript:alert(1)' },
-      { draw: 1, drawAt: '2026-12-10T20:00:00Z', round: 7, winners: [{ name: 'Amy', tag: 'not a tag' }], list: [['#AAA', 1]], video: 'https://brawlzone.net/social/viral/x/video.mp4' },
+      { draw: 1, drawAt: '2026-12-10T20:00:00Z', round: 7, prize: 'Tabby Kit', winners: [{ name: 'Amy', tag: 'not a tag' }], list: [['#AAA', 1]], video: 'https://brawlzone.net/social/viral/x/video.mp4' },
       { draw: 'x', drawAt: 'soon', winners: [] },
     ],
   };
@@ -150,8 +175,20 @@ test('the winners file: bad rows are dropped, colour codes and odd tags never re
   assert.deepEqual(d[0].winners, [{ name: 'Amy', tag: null }]);
   assert.equal(d[0].video, 'https://brawlzone.net/social/viral/x/video.mp4');
   assert.deepEqual(d[1].winners, [{ name: 'Zed', tag: '#ZZZ9' }, { name: '', tag: null }]);
+  assert.equal(d[0].prize, 'Tabby Kit');
+  assert.equal(d[1].prize, null);
   assert.equal(d[1].video, null);
   assert.equal(d[1].entrants, 2);
   assert.deepEqual(parseGiveawayDraws(ok, 'gw3'), []);
   assert.deepEqual(parseGiveawayDraws(null, 'gw2'), []);
+});
+
+test('the videos and Stories follow the same draws as the site', () => {
+  const py = readFileSync('deploy/viral/make.py', 'utf8').split('GW_DRAWS = [')[1].split('\n]')[0];
+  assert.deepEqual(
+    [...py.matchAll(/\('([\d-]+)', '([^']+)', (\d+)\)/g)].map((m) => [m[1], m[2], Number(m[3])]),
+    GIVEAWAY.draws.map((d) => [d.at.slice(0, 10), PRIZES[d.prize].name, d.winners]),
+  );
+  const sh = readFileSync('deploy/bin/brawlzone-ig-story', 'utf8').match(/GIVEAWAY_DRAWS="([^"]+)"/)![1];
+  assert.deepEqual(sh.split(' '), GIVEAWAY.draws.map((d) => `${d.at.slice(0, 10)}:${d.prize}:${d.winners}`));
 });

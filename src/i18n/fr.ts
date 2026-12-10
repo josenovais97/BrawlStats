@@ -5746,4 +5746,56 @@ export const FR: Record<string, string> = {
     "VICTOIRES D'AFFILÉE",
   "Earlier giveaways":
     "Concours précédents",
+  "Brawl Stars giveaway: win free skins ({skins})":
+    "Concours Brawl Stars : gagne des skins gratuits ({skins})",
+  "Win a free Brawl Stars skin: {skins}. New winners every week. Free to enter with your player tag. More points, more chances.":
+    "Gagne un skin Brawl Stars gratuit : {skins}. De nouveaux gagnants chaque semaine. Participation gratuite avec ton tag de joueur. Plus de points, plus de chances.",
+  "Win a free Brawl Stars skin":
+    "Gagne un skin Brawl Stars gratuit",
+  "Win a free Brawl Stars skin: new winners every week.":
+    "Gagne un skin Brawl Stars gratuit : de nouveaux gagnants chaque semaine.",
+  "Win a free Brawl Stars skin: enter the giveaway, then every day you finish a puzzle is +1 point.":
+    "Gagne un skin Brawl Stars gratuit : participe au concours, puis chaque jour où tu finis une énigme rapporte +1 point.",
+  "Giveaway: win a free skin":
+    "Concours : gagne un skin gratuit",
+  "{skins}. New winners every week, free to enter.":
+    "{skins}. De nouveaux gagnants chaque semaine, participation gratuite.",
+  "{n} skins left to win. Enter once, for free, and you are in every draw. Next draw: {date}.":
+    "Encore {n} skins à gagner. Participe une fois, gratuitement, et tu es dans chaque tirage. Prochain tirage : {date}.",
+  "YouTube, TikTok, Instagram, Telegram and WhatsApp: +1 each.":
+    "YouTube, TikTok, Instagram, Telegram et WhatsApp : +1 chacun.",
+  "Finish a daily challenge puzzle. One point a day.":
+    "Finis une énigme du défi du jour. Un point par jour.",
+  "You can win each skin once: after that you stay in the draws for the other.":
+    "Tu peux gagner chaque skin une fois : ensuite, tu restes dans les tirages pour l'autre.",
+  "{n} skins for Brawl Stars, with the last day each can be claimed: {list}. Each winner gets a personal link by email that adds the skin in the game. The prize cannot be swapped for cash.":
+    "{n} skins pour Brawl Stars, avec le dernier jour pour récupérer chacun : {list}. Chaque gagnant reçoit par e-mail un lien personnel qui ajoute le skin dans le jeu. Le prix ne peut pas être échangé contre de l'argent.",
+  "1 point for entering, +{discord} for confirming your entry with /giveaway in the BrawlZone Discord server (one Discord account per entry), +1 each for subscribing on YouTube and following on TikTok, Instagram, Telegram and WhatsApp, +1 for each day you finish a daily challenge puzzle, and +1 for each friend who enters with your link, with no limit. Follow points are taken on your word, and we may check the winner's.":
+    "1 point pour participer, +{discord} pour confirmer ta participation avec /giveaway sur le serveur Discord de BrawlZone (un compte Discord par participation), +1 chacun pour t'abonner sur YouTube et suivre sur TikTok, Instagram, Telegram et WhatsApp, +1 pour chaque jour où tu finis une énigme du défi du jour, et +1 pour chaque ami qui participe avec ton lien, sans limite. Les points d'abonnement sont accordés sur parole, et nous pouvons vérifier ceux du gagnant.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, weighted by points (each point is one ticket), and the first drand public randomness round after the draw time (drand.love). You can win each skin once: a winner leaves the later draws for that skin and stays in for the other. After each draw the entry list (tags and points, no emails) and the round used are published so anyone can check it. Winners are announced in a video and on brawlzone.net.":
+    "Les tirages ont lieu à 20:00 UTC à ces dates, avec le nombre de gagnants : {dates}. Une participation compte pour tous les tirages. Chaque tirage utilise toutes les participations faites avant lui, pondérées par les points (chaque point est un ticket), et le premier tirage public d'aléa drand après l'heure du tirage (drand.love). Tu peux gagner chaque skin une fois : un gagnant ne participe plus aux tirages suivants pour ce skin et reste dans ceux de l'autre. Après chaque tirage, la liste des participants (tags et points, sans e-mails) et le tirage utilisé sont publiés pour que tout le monde puisse vérifier. Les gagnants sont annoncés dans une vidéo et sur brawlzone.net.",
+  "Daily challenge done today. Come back tomorrow for another point":
+    "Défi du jour fait aujourd'hui. Reviens demain pour un autre point",
+  "Finish a daily challenge puzzle: +1 point every day":
+    "Finis une énigme du défi du jour : +1 point chaque jour",
+  "Finish one puzzle today for +1 giveaway point.":
+    "Finis une énigme aujourd'hui pour +1 point au concours.",
+  "+1 giveaway point for today. Come back tomorrow for another one.":
+    "+1 point au concours pour aujourd'hui. Reviens demain pour un autre.",
+  "Free Brawl Stars skins to win: {skins}. Enter here:":
+    "Des skins Brawl Stars gratuits à gagner : {skins}. Participe ici :",
+  "Join our Telegram channel":
+    "Rejoins notre chaîne Telegram",
+  "In our Telegram channel":
+    "Dans notre chaîne Telegram",
+  "Follow our WhatsApp channel":
+    "Suis notre chaîne WhatsApp",
+  "Following on WhatsApp":
+    "Abonné sur WhatsApp",
+  "Join":
+    "Rejoindre",
+  "Play":
+    "Jouer",
+  "My points":
+    "Mes points",
 };

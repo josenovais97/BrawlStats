@@ -6,11 +6,11 @@
  *
  * Draw N (1-based, GIVEAWAY.draws) uses every entry made before its time and
  * the first drand round published at or after it, so the randomness did not
- * exist while anyone could still enter. It picks GIVEAWAY.winnersPerDraw
+ * exist while anyone could still enter. It picks that draw's number of
  * winners, each over the list without the ones before (drawWinners).
  *
- * --won: earlier winners, out of this draw (the friends they brought still
- * count). Positional tags: players removed for breaking the rules, with the
+ * --won: earlier winners of the same skin, out of this draw (the friends they
+ * brought still count). Positional tags: players removed for breaking the rules, with the
  * points they brought. deploy/bin/brawlzone-giveaway-draw passes both, runs
  * this, keeps the recording and does everything after.
  *
@@ -25,7 +25,7 @@
  * draw time, and names nobody. --test does the same but prints everything,
  * for the wrapper's dress rehearsal (emails to the owner, video not posted).
  */
-import { GIVEAWAY, entriesFor } from '@/lib/giveaway';
+import { GIVEAWAY, PRIZES, entriesFor } from '@/lib/giveaway';
 import { drawWinners, ticketsFor } from '@/lib/giveaway-draw';
 import { isOptedOut } from '@/lib/opted-out';
 import { getPrisma } from '@/lib/prisma';
@@ -60,7 +60,8 @@ function label(iso: string): string {
 async function main(): Promise<void> {
   const { draw, rehearsal, test, won, removed } = args();
   const early = rehearsal || test;
-  const drawAt = GIVEAWAY.draws[draw - 1];
+  const { at: drawAt, prize: prizeKey, winners } = GIVEAWAY.draws[draw - 1];
+  const prize = PRIZES[prizeKey].name;
   const at = Date.parse(drawAt);
   if (!early && Date.now() < at) throw new Error(`draw ${draw} is at ${drawAt}`);
 
@@ -68,7 +69,7 @@ async function main(): Promise<void> {
   if (!prisma) throw new Error('no DATABASE_URL');
   const cutoff = early ? Math.min(at, Date.now()) : at;
   const rows = await prisma.giveawayEntry.findMany({ where: { giveaway: GIVEAWAY.id, createdAt: { lt: new Date(cutoff) } } });
-  const tickets = ticketsFor(rows, removed, won, (d, r, f) => entriesFor(d, r, f).total);
+  const tickets = ticketsFor(rows, removed, won, (d, r, f, days) => entriesFor(d, r, f, days).total);
 
   const info = (await (await fetch(`${DRAND}/info`)).json()) as { period: number; genesis_time: number };
   const from = early ? Math.min(at, Date.now() - 120_000) : at;
@@ -80,7 +81,7 @@ async function main(): Promise<void> {
     console.log(`NOENTRIES draw ${draw}: nobody to draw from`);
     return;
   }
-  const picks = drawWinners(tickets, beacon.randomness, GIVEAWAY.winnersPerDraw);
+  const picks = drawWinners(tickets, beacon.randomness, winners);
   const byCode = new Map(rows.map((r) => [r.code, r]));
   const hidden = (t: string) => isOptedOut(t);
 
@@ -95,7 +96,9 @@ async function main(): Promise<void> {
   const video = {
     draw,
     draws: GIVEAWAY.draws.length,
-    next: next ? label(next) : null,
+    prize,
+    next: next ? label(next.at) : null,
+    nextPrize: next ? PRIZES[next.prize].name : null,
     entrants: order.length,
     line: order.map((t) => ({ n: shown(t.code).name, k: t.entries })),
     picks: picks.map((p) => ({ ticket: p.point + 1, tickets: p.total, idx: index.get(p.winner.code)!, winner: { ...shown(p.winner.code), tickets: p.winner.entries } })),
@@ -130,6 +133,7 @@ async function main(): Promise<void> {
         giveaway: GIVEAWAY.id,
         draw,
         drawAt,
+        prize,
         drand: { chain: `${DRAND}/info`, round, randomness: beacon.randomness },
         removed: [...removed],
         won: [...won],
@@ -142,6 +146,7 @@ async function main(): Promise<void> {
       JSON.stringify({
         draw,
         drawAt,
+        prize,
         round,
         randomness: beacon.randomness,
         winners: picks.map((p) => ({ ...shown(p.winner.code), ticket: p.point + 1, tickets: p.total, digest: p.digest })),

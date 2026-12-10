@@ -1,0 +1,218 @@
+{
+  "Brawl Stars giveaway: win free skins ({skins})": {
+    "es": "Sorteo de Brawl Stars: gana aspectos gratis ({skins})",
+    "pt": "Sorteio de Brawl Stars: ganhe visuais grátis ({skins})",
+    "tr": "Brawl Stars çekilişi: ücretsiz kostüm kazan ({skins})",
+    "de": "Brawl-Stars-Gewinnspiel: gewinne Gratis-Skins ({skins})",
+    "ru": "Розыгрыш Brawl Stars: выиграй скины бесплатно ({skins})",
+    "fr": "Concours Brawl Stars : gagne des skins gratuits ({skins})"
+  },
+  "Win a free Brawl Stars skin: {skins}. New winners every week. Free to enter with your player tag. More points, more chances.": {
+    "es": "Gana un aspecto de Brawl Stars gratis: {skins}. Nuevos ganadores cada semana. Participa gratis con tu tag de jugador. Más puntos, más posibilidades.",
+    "pt": "Ganhe um visual de Brawl Stars grátis: {skins}. Novos vencedores toda semana. Participe grátis com a sua tag de jogador. Mais pontos, mais chances.",
+    "tr": "Ücretsiz bir Brawl Stars kostümü kazan: {skins}. Her hafta yeni kazananlar. Oyuncu etiketinle ücretsiz katıl. Daha fazla puan, daha fazla şans.",
+    "de": "Gewinne einen Brawl-Stars-Skin gratis: {skins}. Jede Woche neue Gewinner. Kostenlose Teilnahme mit deinem Spieler-Tag. Mehr Punkte, mehr Chancen.",
+    "ru": "Выиграй скин Brawl Stars бесплатно: {skins}. Новые победители каждую неделю. Участвуй бесплатно со своим тегом игрока. Больше очков — больше шансов.",
+    "fr": "Gagne un skin Brawl Stars gratuit : {skins}. De nouveaux gagnants chaque semaine. Participation gratuite avec ton tag de joueur. Plus de points, plus de chances."
+  },
+  "Win a free Brawl Stars skin": {
+    "es": "Gana un aspecto de Brawl Stars gratis",
+    "pt": "Ganhe um visual de Brawl Stars grátis",
+    "tr": "Ücretsiz bir Brawl Stars kostümü kazan",
+    "de": "Gewinne einen Brawl-Stars-Skin gratis",
+    "ru": "Выиграй скин Brawl Stars бесплатно",
+    "fr": "Gagne un skin Brawl Stars gratuit"
+  },
+  "Win a free Brawl Stars skin: new winners every week.": {
+    "es": "Gana un aspecto de Brawl Stars gratis: nuevos ganadores cada semana.",
+    "pt": "Ganhe um visual de Brawl Stars grátis: novos vencedores toda semana.",
+    "tr": "Ücretsiz bir Brawl Stars kostümü kazan: her hafta yeni kazananlar.",
+    "de": "Gewinne einen Brawl-Stars-Skin gratis: jede Woche neue Gewinner.",
+    "ru": "Выиграй скин Brawl Stars бесплатно: новые победители каждую неделю.",
+    "fr": "Gagne un skin Brawl Stars gratuit : de nouveaux gagnants chaque semaine."
+  },
+  "Win a free Brawl Stars skin: enter the giveaway, then every day you finish a puzzle is +1 point.": {
+    "es": "Gana un aspecto de Brawl Stars gratis: participa en el sorteo y cada día que termines un reto suma +1 punto.",
+    "pt": "Ganhe um visual de Brawl Stars grátis: participe do sorteio e cada dia em que você terminar um desafio vale +1 ponto.",
+    "tr": "Ücretsiz bir Brawl Stars kostümü kazan: çekilişe katıl, sonra bulmaca bitirdiğin her gün +1 puan.",
+    "de": "Gewinne einen Brawl-Stars-Skin gratis: Nimm am Gewinnspiel teil, dann bringt jeder Tag mit einem gelösten Rätsel +1 Punkt.",
+    "ru": "Выиграй скин Brawl Stars бесплатно: участвуй в розыгрыше, и каждый день с пройденной загадкой даёт +1 очко.",
+    "fr": "Gagne un skin Brawl Stars gratuit : participe au concours, puis chaque jour où tu finis une énigme rapporte +1 point."
+  },
+  "Giveaway: win a free skin": {
+    "es": "Sorteo: gana un aspecto gratis",
+    "pt": "Sorteio: ganhe um visual grátis",
+    "tr": "Çekiliş: ücretsiz kostüm kazan",
+    "de": "Gewinnspiel: gewinne einen Gratis-Skin",
+    "ru": "Розыгрыш: выиграй скин бесплатно",
+    "fr": "Concours : gagne un skin gratuit"
+  },
+  "{skins}. New winners every week, free to enter.": {
+    "es": "{skins}. Nuevos ganadores cada semana, participa gratis.",
+    "pt": "{skins}. Novos vencedores toda semana, participe grátis.",
+    "tr": "{skins}. Her hafta yeni kazananlar, katılım ücretsiz.",
+    "de": "{skins}. Jede Woche neue Gewinner, kostenlose Teilnahme.",
+    "ru": "{skins}. Новые победители каждую неделю, участие бесплатное.",
+    "fr": "{skins}. De nouveaux gagnants chaque semaine, participation gratuite."
+  },
+  "{n} skins left to win. Enter once, for free, and you are in every draw. Next draw: {date}.": {
+    "es": "Quedan {n} aspectos por ganar. Participa una vez, gratis, y entras en todos los sorteos. Próximo sorteo: {date}.",
+    "pt": "Ainda faltam {n} visuais para ganhar. Participe uma vez, grátis, e você entra em todos os sorteios. Próximo sorteio: {date}.",
+    "tr": "Kazanılacak {n} kostüm kaldı. Bir kez ücretsiz katıl, her çekilişte yer al. Sonraki çekiliş: {date}.",
+    "de": "Noch {n} Skins zu gewinnen. Einmal kostenlos teilnehmen und du bist bei jeder Ziehung dabei. Nächste Ziehung: {date}.",
+    "ru": "Осталось разыграть: {n} {n|one:скин|few:скина|many:скинов|other:скина}. Участвуй один раз бесплатно — и ты в каждом розыгрыше. Следующий розыгрыш: {date}.",
+    "fr": "Encore {n} skins à gagner. Participe une fois, gratuitement, et tu es dans chaque tirage. Prochain tirage : {date}."
+  },
+  "YouTube, TikTok, Instagram, Telegram and WhatsApp: +1 each.": {
+    "es": "YouTube, TikTok, Instagram, Telegram y WhatsApp: +1 por cada uno.",
+    "pt": "YouTube, TikTok, Instagram, Telegram e WhatsApp: +1 cada.",
+    "tr": "YouTube, TikTok, Instagram, Telegram ve WhatsApp: her biri +1.",
+    "de": "YouTube, TikTok, Instagram, Telegram und WhatsApp: je +1.",
+    "ru": "YouTube, TikTok, Instagram, Telegram и WhatsApp: по +1.",
+    "fr": "YouTube, TikTok, Instagram, Telegram et WhatsApp : +1 chacun."
+  },
+  "Finish a daily challenge puzzle. One point a day.": {
+    "es": "Termina un reto diario. Un punto al día.",
+    "pt": "Termine um desafio diário. Um ponto por dia.",
+    "tr": "Bir günlük bulmacayı bitir. Günde bir puan.",
+    "de": "Löse ein tägliches Rätsel. Ein Punkt pro Tag.",
+    "ru": "Пройди загадку дня. Одно очко в день.",
+    "fr": "Finis une énigme du défi du jour. Un point par jour."
+  },
+  "You can win each skin once: after that you stay in the draws for the other.": {
+    "es": "Puedes ganar cada aspecto una vez: después sigues en los sorteos del otro.",
+    "pt": "Você pode ganhar cada visual uma vez: depois continua nos sorteios do outro.",
+    "tr": "Her kostümü bir kez kazanabilirsin: sonra diğerinin çekilişlerinde kalırsın.",
+    "de": "Du kannst jeden Skin einmal gewinnen: Danach bleibst du bei den Ziehungen für den anderen dabei.",
+    "ru": "Каждый скин можно выиграть один раз: после этого ты остаёшься в розыгрышах второго.",
+    "fr": "Tu peux gagner chaque skin une fois : ensuite, tu restes dans les tirages pour l'autre."
+  },
+  "{n} skins for Brawl Stars, with the last day each can be claimed: {list}. Each winner gets a personal link by email that adds the skin in the game. The prize cannot be swapped for cash.": {
+    "es": "{n} aspectos para Brawl Stars, con el último día para reclamar cada uno: {list}. Cada ganador recibe por email un enlace personal que añade el aspecto en el juego. El premio no se puede cambiar por dinero.",
+    "pt": "{n} visuais para Brawl Stars, com o último dia para resgatar cada um: {list}. Cada vencedor recebe por email um link pessoal que adiciona o visual no jogo. O prêmio não pode ser trocado por dinheiro.",
+    "tr": "Brawl Stars için {n} kostüm, her birinin alınabileceği son günle birlikte: {list}. Her kazanan, kostümü oyuna ekleyen kişisel bir bağlantıyı e-postayla alır. Ödül nakde çevrilemez.",
+    "de": "{n} Skins für Brawl Stars, mit dem letzten Tag zum Einlösen: {list}. Jeder Gewinner bekommt per E-Mail einen persönlichen Link, der den Skin im Spiel hinzufügt. Der Preis kann nicht gegen Geld getauscht werden.",
+    "ru": "{n} {n|one:скин|few:скина|many:скинов|other:скина} для Brawl Stars, в скобках последний день, когда его можно забрать: {list}. Каждый победитель получает по email личную ссылку, которая добавляет скин в игру. Приз нельзя обменять на деньги.",
+    "fr": "{n} skins pour Brawl Stars, avec le dernier jour pour récupérer chacun : {list}. Chaque gagnant reçoit par e-mail un lien personnel qui ajoute le skin dans le jeu. Le prix ne peut pas être échangé contre de l'argent."
+  },
+  "1 point for entering, +{discord} for confirming your entry with /giveaway in the BrawlZone Discord server (one Discord account per entry), +1 each for subscribing on YouTube and following on TikTok, Instagram, Telegram and WhatsApp, +1 for each day you finish a daily challenge puzzle, and +1 for each friend who enters with your link, with no limit. Follow points are taken on your word, and we may check the winner's.": {
+    "es": "1 punto por participar, +{discord} por confirmar tu participación con /giveaway en el servidor de Discord de BrawlZone (una cuenta de Discord por participación), +1 por suscribirte en YouTube y +1 por seguirnos en cada uno de TikTok, Instagram, Telegram y WhatsApp, +1 por cada día que termines un reto diario, y +1 por cada amigo que entre con tu link, sin límite. Los puntos por seguirnos se dan por tu palabra, y podemos comprobar los del ganador.",
+    "pt": "1 ponto por participar, +{discord} por confirmar sua participação com /giveaway no servidor do Discord do BrawlZone (uma conta do Discord por participação), +1 por se inscrever no YouTube e +1 por seguir em cada um: TikTok, Instagram, Telegram e WhatsApp, +1 para cada dia em que você terminar um desafio diário, e +1 para cada amigo que entrar com o seu link, sem limite. Os pontos por seguir valem pela sua palavra, e podemos conferir os do vencedor.",
+    "tr": "Katılmak için 1 puan, BrawlZone Discord sunucusunda /giveaway ile katılımını onaylamak için +{discord} (katılım başına bir Discord hesabı), YouTube'da abone olmak ve TikTok, Instagram, Telegram ve WhatsApp'ta takip etmek için her biri +1, günlük bulmaca bitirdiğin her gün için +1 ve bağlantınla katılan her arkadaş için +1, sınırsız. Takip puanları sözüne güvenilerek verilir ve kazananınkini kontrol edebiliriz.",
+    "de": "1 Punkt für die Teilnahme, +{discord}, wenn du deine Teilnahme mit /giveaway im BrawlZone-Discord-Server bestätigst (ein Discord-Account pro Teilnahme), je +1 für ein YouTube-Abo und fürs Folgen auf TikTok, Instagram, Telegram und WhatsApp, +1 für jeden Tag, an dem du ein tägliches Rätsel löst, und +1 für jeden Freund, der mit deinem Link teilnimmt, ohne Limit. Punkte fürs Folgen gibt es auf dein Wort, und beim Gewinner prüfen wir es eventuell.",
+    "ru": "1 очко за участие, +{discord} за подтверждение участия командой /giveaway на Discord-сервере BrawlZone (один аккаунт Discord на участника), по +1 за подписку на YouTube, TikTok, Instagram, Telegram и WhatsApp, +1 за каждый день, когда ты прошёл загадку дня, и +1 за каждого друга, который участвует по твоей ссылке, без ограничений. Очки за подписки засчитываются на слово, а у победителя мы можем их проверить.",
+    "fr": "1 point pour participer, +{discord} pour confirmer ta participation avec /giveaway sur le serveur Discord de BrawlZone (un compte Discord par participation), +1 chacun pour t'abonner sur YouTube et suivre sur TikTok, Instagram, Telegram et WhatsApp, +1 pour chaque jour où tu finis une énigme du défi du jour, et +1 pour chaque ami qui participe avec ton lien, sans limite. Les points d'abonnement sont accordés sur parole, et nous pouvons vérifier ceux du gagnant."
+  },
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, weighted by points (each point is one ticket), and the first drand public randomness round after the draw time (drand.love). You can win each skin once: a winner leaves the later draws for that skin and stays in for the other. After each draw the entry list (tags and points, no emails) and the round used are published so anyone can check it. Winners are announced in a video and on brawlzone.net.": {
+    "es": "Los sorteos son a las 20:00 UTC en estas fechas, con el número de ganadores: {dates}. Una participación cuenta para todos los sorteos. Cada sorteo usa todas las participaciones hechas antes de él, según los puntos (cada punto es un boleto), y la primera ronda de aleatoriedad pública de drand después de la hora del sorteo (drand.love). Puedes ganar cada aspecto una vez: quien gana sale de los sorteos siguientes de ese aspecto y sigue en los del otro. Después de cada sorteo se publican la lista de participantes (tags y puntos, sin emails) y la ronda usada, para que cualquiera pueda comprobarlo. Los ganadores se anuncian en un video y en brawlzone.net.",
+    "pt": "Os sorteios são às 20:00 UTC nestas datas, com o número de vencedores: {dates}. Uma participação vale para todos os sorteios. Cada sorteio usa todas as participações feitas antes dele, conforme os pontos (cada ponto é um bilhete), e a primeira rodada de aleatoriedade pública do drand depois do horário do sorteio (drand.love). Você pode ganhar cada visual uma vez: quem ganha sai dos sorteios seguintes daquele visual e continua nos do outro. Depois de cada sorteio, a lista de participantes (tags e pontos, sem emails) e a rodada usada são publicadas para qualquer um conferir. Os vencedores são anunciados em um vídeo e no brawlzone.net.",
+    "tr": "Çekilişler şu tarihlerde saat 20:00 UTC'de yapılır, kazanan sayısıyla birlikte: {dates}. Bir katılım tüm çekilişlerde geçerlidir. Her çekiliş, ondan önce yapılan tüm katılımları puanlara göre ağırlıklı olarak (her puan bir bilet) ve çekiliş saatinden sonraki ilk drand herkese açık rastgelelik turunu (drand.love) kullanır. Her kostümü bir kez kazanabilirsin: kazanan, o kostümün sonraki çekilişlerinden çıkar ve diğerinde kalır. Her çekilişten sonra katılım listesi (etiketler ve puanlar, e-posta yok) ve kullanılan tur yayınlanır, böylece herkes kontrol edebilir. Kazananlar bir videoda ve brawlzone.net'te duyurulur.",
+    "de": "Die Ziehungen sind um 20:00 UTC an diesen Terminen, mit der Zahl der Gewinner: {dates}. Eine Teilnahme zählt für jede Ziehung. Jede Ziehung nutzt alle Teilnahmen davor, gewichtet nach Punkten (jeder Punkt ist ein Los), und die erste öffentliche Zufallsrunde von drand nach dem Ziehungszeitpunkt (drand.love). Du kannst jeden Skin einmal gewinnen: Wer gewinnt, ist bei den späteren Ziehungen für diesen Skin nicht mehr dabei, bleibt aber für den anderen drin. Nach jeder Ziehung werden die Teilnehmerliste (Tags und Punkte, keine E-Mails) und die genutzte Runde veröffentlicht, damit jeder es prüfen kann. Die Gewinner werden in einem Video und auf brawlzone.net bekanntgegeben.",
+    "ru": "Розыгрыши проходят в 20:00 UTC в эти даты (в скобках число победителей): {dates}. Одна заявка участвует во всех розыгрышах. Каждый розыгрыш учитывает все заявки, поданные до него, с весом по очкам (каждое очко — один билет), и первый публичный раунд случайности drand после времени розыгрыша (drand.love). Каждый скин можно выиграть один раз: победитель выбывает из следующих розыгрышей этого скина и остаётся в розыгрышах второго. После каждого розыгрыша публикуются список участников (теги и очки, без email) и использованный раунд, чтобы любой мог проверить. Победители объявляются в видео и на brawlzone.net.",
+    "fr": "Les tirages ont lieu à 20:00 UTC à ces dates, avec le nombre de gagnants : {dates}. Une participation compte pour tous les tirages. Chaque tirage utilise toutes les participations faites avant lui, pondérées par les points (chaque point est un ticket), et le premier tirage public d'aléa drand après l'heure du tirage (drand.love). Tu peux gagner chaque skin une fois : un gagnant ne participe plus aux tirages suivants pour ce skin et reste dans ceux de l'autre. Après chaque tirage, la liste des participants (tags et points, sans e-mails) et le tirage utilisé sont publiés pour que tout le monde puisse vérifier. Les gagnants sont annoncés dans une vidéo et sur brawlzone.net."
+  },
+  "Daily challenge done today. Come back tomorrow for another point": {
+    "es": "Reto diario hecho hoy. Vuelve mañana por otro punto",
+    "pt": "Desafio diário feito hoje. Volte amanhã para mais um ponto",
+    "tr": "Bugünün bulmacası tamam. Bir puan daha için yarın gel",
+    "de": "Tägliches Rätsel für heute erledigt. Komm morgen für den nächsten Punkt wieder",
+    "ru": "Загадка дня сегодня пройдена. Приходи завтра за ещё одним очком",
+    "fr": "Défi du jour fait aujourd'hui. Reviens demain pour un autre point"
+  },
+  "Finish a daily challenge puzzle: +1 point every day": {
+    "es": "Termina un reto diario: +1 punto cada día",
+    "pt": "Termine um desafio diário: +1 ponto todo dia",
+    "tr": "Günlük bulmacayı bitir: her gün +1 puan",
+    "de": "Löse ein tägliches Rätsel: jeden Tag +1 Punkt",
+    "ru": "Пройди загадку дня: +1 очко каждый день",
+    "fr": "Finis une énigme du défi du jour : +1 point chaque jour"
+  },
+  "Finish one puzzle today for +1 giveaway point.": {
+    "es": "Termina un reto hoy y gana +1 punto para el sorteo.",
+    "pt": "Termine um desafio hoje e ganhe +1 ponto no sorteio.",
+    "tr": "Bugün bir bulmaca bitir, çekilişte +1 puan kazan.",
+    "de": "Löse heute ein Rätsel für +1 Punkt im Gewinnspiel.",
+    "ru": "Пройди сегодня одну загадку и получи +1 очко в розыгрыше.",
+    "fr": "Finis une énigme aujourd'hui pour +1 point au concours."
+  },
+  "+1 giveaway point for today. Come back tomorrow for another one.": {
+    "es": "+1 punto para el sorteo por hoy. Vuelve mañana por otro.",
+    "pt": "+1 ponto no sorteio por hoje. Volte amanhã para mais um.",
+    "tr": "Bugün için çekilişte +1 puan. Bir tane daha için yarın gel.",
+    "de": "+1 Punkt im Gewinnspiel für heute. Komm morgen für den nächsten wieder.",
+    "ru": "+1 очко в розыгрыше за сегодня. Приходи завтра за ещё одним.",
+    "fr": "+1 point au concours pour aujourd'hui. Reviens demain pour un autre."
+  },
+  "Free Brawl Stars skins to win: {skins}. Enter here:": {
+    "es": "Aspectos de Brawl Stars gratis para ganar: {skins}. Participa aquí:",
+    "pt": "Visuais de Brawl Stars grátis para ganhar: {skins}. Participe aqui:",
+    "tr": "Kazanılacak ücretsiz Brawl Stars kostümleri: {skins}. Buradan katıl:",
+    "de": "Gratis-Skins für Brawl Stars zu gewinnen: {skins}. Hier teilnehmen:",
+    "ru": "Розыгрыш бесплатных скинов Brawl Stars: {skins}. Участвуй здесь:",
+    "fr": "Des skins Brawl Stars gratuits à gagner : {skins}. Participe ici :"
+  },
+  "Join our Telegram channel": {
+    "es": "Únete a nuestro canal de Telegram",
+    "pt": "Entre no nosso canal do Telegram",
+    "tr": "Telegram kanalımıza katıl",
+    "de": "Tritt unserem Telegram-Kanal bei",
+    "ru": "Заходи в наш канал в Telegram",
+    "fr": "Rejoins notre chaîne Telegram"
+  },
+  "In our Telegram channel": {
+    "es": "En nuestro canal de Telegram",
+    "pt": "No nosso canal do Telegram",
+    "tr": "Telegram kanalımızdasın",
+    "de": "In unserem Telegram-Kanal",
+    "ru": "В нашем канале в Telegram",
+    "fr": "Dans notre chaîne Telegram"
+  },
+  "Follow our WhatsApp channel": {
+    "es": "Sigue nuestro canal de WhatsApp",
+    "pt": "Siga o nosso canal no WhatsApp",
+    "tr": "WhatsApp kanalımızı takip et",
+    "de": "Folge unserem WhatsApp-Kanal",
+    "ru": "Подпишись на наш канал в WhatsApp",
+    "fr": "Suis notre chaîne WhatsApp"
+  },
+  "Following on WhatsApp": {
+    "es": "Siguiendo en WhatsApp",
+    "pt": "Seguindo no WhatsApp",
+    "tr": "WhatsApp'ta takip ediliyor",
+    "de": "Folge ich auf WhatsApp",
+    "ru": "Подписан в WhatsApp",
+    "fr": "Abonné sur WhatsApp"
+  },
+  "Join": {
+    "es": "Unirse",
+    "pt": "Entrar",
+    "tr": "Katıl",
+    "de": "Beitreten",
+    "ru": "Войти",
+    "fr": "Rejoindre"
+  },
+  "Play": {
+    "es": "Jugar",
+    "pt": "Jogar",
+    "tr": "Oyna",
+    "de": "Spielen",
+    "ru": "Играть",
+    "fr": "Jouer"
+  },
+  "My points": {
+    "es": "Mis puntos",
+    "pt": "Meus pontos",
+    "tr": "Puanlarım",
+    "de": "Meine Punkte",
+    "ru": "Мои очки",
+    "fr": "Mes points"
+  },
+  "Enter free": {
+    "es": "Participar gratis",
+    "pt": "Participar grátis",
+    "tr": "Ücretsiz katıl",
+    "de": "Kostenlos teilnehmen",
+    "ru": "Участвовать бесплатно",
+    "fr": "Participer gratuitement"
+  }
+}

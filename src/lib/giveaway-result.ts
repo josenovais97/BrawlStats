@@ -79,6 +79,8 @@ export interface GiveawayDraw {
   winners: { name: string; tag: string | null }[];
   entrants: number;
   video: string | null;
+  /** The skin it was for. */
+  prize: string | null;
 }
 
 export function parseGiveawayDraws(raw: unknown, id = GIVEAWAY.id): GiveawayDraw[] {
@@ -94,7 +96,8 @@ export function parseGiveawayDraws(raw: unknown, id = GIVEAWAY.id): GiveawayDraw
         tag: typeof w?.tag === 'string' && /^#[0-9A-Z]{3,12}$/.test(w.tag) ? w.tag : null,
       }));
     const video = typeof d.video === 'string' && /^https:\/\/[^\s"<>]+$/.test(d.video) ? d.video : null;
-    out.push({ draw: d.draw as number, drawAt: d.drawAt, round: d.round as number, winners, entrants: d.list.length, video });
+    const prize = typeof d.prize === 'string' && d.prize.length <= 40 ? d.prize : null;
+    out.push({ prize, draw: d.draw as number, drawAt: d.drawAt, round: d.round as number, winners, entrants: d.list.length, video });
   }
   return out.sort((a, b) => a.draw - b.draw);
 }

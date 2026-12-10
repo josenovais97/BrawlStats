@@ -3,7 +3,8 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import { Countdown } from '@/components/giveaway/countdown';
 import { getDailyGift, getFreeRewards } from '@/lib/free-rewards';
-import { GIVEAWAY, GIVEAWAY_PUBLIC, PRIZE_ART, hasClosed, nextDraw } from '@/lib/giveaway';
+import { PrizeArt } from '@/components/giveaway/prize-art';
+import { GIVEAWAY, GIVEAWAY_PUBLIC, hasClosed, nextDraw, prizesLeft } from '@/lib/giveaway';
 import { localePath } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
 import { getT } from '@/lib/t';
@@ -48,15 +49,12 @@ export async function HomeLobby() {
             href={lp('/giveaway')}
             tone="linear-gradient(180deg, #a06bff 0%, #5a2fd1 100%)"
             label={t('Giveaway')}
-            badge={<Countdown to={nextDraw() ?? GIVEAWAY.closesAt} />}
-            title={t('Win the Whale Watch Nita skin')}
+            badge={<Countdown to={nextDraw()?.at ?? GIVEAWAY.closesAt} />}
+            title={t('Win a free Brawl Stars skin')}
             cta={t('Enter for free')}
             ctaClass="bg-brand text-brand-ink"
             umami="giveaway_banner"
-            art={
-              /* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */
-              <img src={PRIZE_ART} alt={GIVEAWAY.prize} width={198} height={300} className="reward-float block h-36 w-auto sm:h-40" />
-            }
+            art={<PrizeArt prizes={prizesLeft()} className="h-32 sm:h-36" />}
           />
         ) : null}
         <LobbyTile

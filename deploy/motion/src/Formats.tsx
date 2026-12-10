@@ -296,16 +296,37 @@ export const Stop: React.FC<{plan: Plan}> = ({plan}) => (
 // ================================================================ giveaway
 const PURPLE = '#9a5aff';
 
+/** The skins side by side (2026-12-10, two at once), each with its name under it. */
+const GwSkins: React.FC<{plan: any; frame: number; t: number; at: number; step: number; y: number; h: number; names?: boolean}> = ({plan, frame, t, at, step, y, h, names}) => (
+  <>
+    {plan.prizes.map((p: {art: string; name: string}, i: number) => {
+      const x = W / 2 + (i - (plan.prizes.length - 1) / 2) * 470;
+      const from = at + i * step;
+      if (frame <= from) return null;
+      return (
+        <React.Fragment key={p.name}>
+          <div style={{position: 'absolute', left: x, top: y + 12 * Math.sin(t * 3 + i * 2), transform: `translate(-50%,-50%) scale(${pop(frame, from, 12, 1.8)}) rotate(${(i ? 4 : -4) + 3 * Math.sin(t * 2 + i)}deg)`}}>
+            <Img src={staticFile(p.art)} style={{maxWidth: 440, maxHeight: h}} /></div>
+          {names && <div style={{position: 'absolute', left: x, top: y + h / 2 + 60, transform: `translate(-50%,-50%) scale(${pop(frame, from + 4)})`}}><Label text={p.name} size={50} color="#ffe45a" /></div>}
+          <Burst f={frame - from} x={x} y={y} />
+        </React.Fragment>
+      );
+    })}
+  </>
+);
+const twoSkins = (plan: any) => (plan.prizes || []).length > 1;
+
 const GwIntro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
   <AbsoluteFill>
     <Backdrop color={PURPLE} t={t} rays={0.9} cy={1150} />
     <Title text="FREE" size={260} gold frame={frame} y={420} glow="#ff3c8a" />
     <Title text="GIVEAWAY" size={190} frame={frame} at={spb} y={640} glow="#ff3c8a" />
     <Halo x={W / 2} y={1150} r={520} color="#ffd23f" a={0.75} />
-    {plan.prize && frame > spb * 1.6 && <div style={{position: 'absolute', left: W / 2, top: 1150 + 14 * Math.sin(t * 3),
+    {twoSkins(plan) && <GwSkins plan={plan} frame={frame} t={t} at={spb * 1.4} step={spb * 0.5} y={1090} h={560} names />}
+    {!twoSkins(plan) && plan.prize && frame > spb * 1.6 && <div style={{position: 'absolute', left: W / 2, top: 1150 + 14 * Math.sin(t * 3),
       transform: `translate(-50%,-50%) scale(${pop(frame, spb * 1.6, 12, 1.8)}) rotate(${-4 + 3 * Math.sin(t * 2)}deg)`}}>
       <Img src={staticFile(plan.prize)} style={{maxWidth: 700, maxHeight: 700}} /></div>}
-    <Burst f={frame - spb * 1.6} x={W / 2} y={1150} />
+    {!twoSkins(plan) && <Burst f={frame - spb * 1.6} x={W / 2} y={1150} />}
     {frame > spb * 2.6 && <Chip text={plan.chip || 'WIN THE BRAWL PASS'} color="#ff3c64" size={72} x={W / 2} y={1560} rot={-3} scale={pop(frame, spb * 2.6, 9, 2)} />}
   </AbsoluteFill>
 );
@@ -364,8 +385,11 @@ const GwMore: React.FC<SceneProps> = ({frame, t, spb}) => (
     <BrandBug />
     <Title text="MORE POINTS" size={160} frame={frame} y={520} glow="#ff3c8a" />
     <Title text="= MORE CHANCES" size={124} gold frame={frame} at={spb * 0.7} y={720} glow="#ff3c8a" />
-    {frame > spb * 1.4 && <Chip text="+2 JOIN OUR DISCORD" color="#5865f2" size={76} x={W / 2} y={1060} rot={3} scale={pop(frame, spb * 1.4, 9, 2)} />}
-    {frame > spb * 1.9 && <Chip text="+1 PER FRIEND" color="#3cc878" size={76} x={W / 2} y={1260} rot={-3} scale={pop(frame, spb * 1.9, 9, 2)} />}
+    {/* the four biggest ways to get points (2026-12-10: the daily one and Telegram) */}
+    {([['+2 JOIN OUR DISCORD', '#5865f2'], ['+1 EVERY DAY: DAILY PUZZLE', '#ff8c28'], ['+1 PER FRIEND', '#3cc878'], ['+1 JOIN OUR TELEGRAM', '#2aabee']] as const).map(([text, color], i) => {
+      const at = spb * (1.3 + i * 0.5);
+      return frame > at && <Chip key={text} text={text} color={color} size={68} x={W / 2} y={960 + i * 170} rot={i % 2 ? -2 : 2} scale={pop(frame, at, 9, 2)} />;
+    })}
   </AbsoluteFill>
 );
 
@@ -378,7 +402,8 @@ const GwOutro: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
       <Title text="ENTER NOW" size={210} gold frame={frame} y={440 - bounce} glow="#ff3c8a" />
       <SearchBar frame={frame} at={spb * 0.6} y={650} text="brawlzone.net/giveaway" height={130} />
       {frame > spb * 1.1 && <Arrow x={W / 2} y={840 + Math.abs(Math.sin(t * 6)) * 30} size={130} />}
-      {plan.prize && frame > spb * 1.4 && <div style={{position: 'absolute', left: W / 2, top: 1120, transform: `translate(-50%,-50%) scale(${pop(frame, spb * 1.4)}) rotate(${4 * Math.sin(t * 2)}deg)`}}>
+      {twoSkins(plan) && <GwSkins plan={plan} frame={frame} t={t} at={spb * 1.4} step={spb * 0.3} y={1130} h={390} />}
+      {!twoSkins(plan) && plan.prize && frame > spb * 1.4 && <div style={{position: 'absolute', left: W / 2, top: 1120, transform: `translate(-50%,-50%) scale(${pop(frame, spb * 1.4)}) rotate(${4 * Math.sin(t * 2)}deg)`}}>
         <Img src={staticFile(plan.prize)} style={{maxWidth: 420, maxHeight: 400}} /></div>}
       <FollowButton frame={frame} at={spb * 2.4} y={1450} />
       {frame > spb * 2.8 && <div style={{position: 'absolute', left: W / 2, top: 1590, transform: 'translate(-50%,-50%)'}}><Label text={plan.outro_note || 'FOR THE WINNER ON NOV 30'} size={54} color="#ffe45a" /></div>}

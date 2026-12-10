@@ -8,11 +8,12 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLp } from '@/components/i18n/use-lp';
 import { useT } from '@/components/i18n/use-t';
 import { playerIconUrl } from '@/lib/brawlapi';
-import { DISCORD_BONUS, FOLLOW_PLATFORMS, isCode, type FollowPlatform } from '@/lib/giveaway';
+import { CODE_KEY, DISCORD_BONUS, FOLLOW_PLATFORMS, isCode, prizeNames, prizesLeft, type FollowPlatform } from '@/lib/giveaway';
 import type { NameMatch } from '@/lib/player-search';
 import { readRecentSearches, serverRecentSearches, subscribeRecentSearches } from '@/lib/recent-searches';
 import { isValidTag, normalizeTag } from '@/lib/tags';
 import { haptic } from '@/lib/haptics';
+import { TELEGRAM_URL, WHATSAPP_URL } from '@/lib/site';
 
 /**
  * The giveaway's interactive half (2026-10-27): the entry form, then the
@@ -30,10 +31,10 @@ interface Status {
   playerTag: string;
   discord: boolean;
   followed: Record<FollowPlatform, boolean>;
-  entries: { base: 1; discord: number; follows: number; referrals: number; total: number };
+  dailyToday: boolean;
+  entries: { base: 1; discord: number; follows: number; referrals: number; daily: number; total: number };
 }
 
-const KEY = 'bz-giveaway-gw1';
 const DISCORD_URL = 'https://discord.gg/964EMQBBUJ';
 
 /** Where each follow button goes, and its colours (the site's btn-game shape). */
@@ -56,6 +57,18 @@ const FOLLOW: Record<FollowPlatform, { url: string; label: string; done: string;
     done: 'Following on Instagram',
     className: 'bg-[#e1306c] text-white [--btn-shadow:#8f1c45]',
   },
+  telegram: {
+    url: TELEGRAM_URL,
+    label: 'Join our Telegram channel',
+    done: 'In our Telegram channel',
+    className: 'bg-[#2aabee] text-white [--btn-shadow:#17719f]',
+  },
+  whatsapp: {
+    url: WHATSAPP_URL,
+    label: 'Follow our WhatsApp channel',
+    done: 'Following on WhatsApp',
+    className: 'bg-[#25d366] text-[#06260f] [--btn-shadow:#12803c]',
+  },
 };
 
 export function GiveawayPanel({ open, closedNote }: { open: boolean; closedNote?: string }) {
@@ -69,7 +82,7 @@ export function GiveawayPanel({ open, closedNote }: { open: boolean; closedNote?
     if (res?.ok) {
       setStatus(await res.json());
       try {
-        localStorage.setItem(KEY, code);
+        localStorage.setItem(CODE_KEY, code);
       } catch {
         // Private mode: the ?me= link still works.
       }
@@ -84,7 +97,7 @@ export function GiveawayPanel({ open, closedNote }: { open: boolean; closedNote?
     let mine = params.get('me');
     if (!isCode(mine)) {
       try {
-        mine = localStorage.getItem(KEY);
+        mine = localStorage.getItem(CODE_KEY);
       } catch {
         mine = null;
       }
@@ -339,6 +352,7 @@ function EntryForm({ referredBy, onEntered }: { referredBy: string | null; onEnt
 
 function MyEntries({ status, onChange }: { status: Status; onChange: () => Promise<void> }) {
   const t = useT();
+  const lp = useLp();
 
   /* The profile opens in a new tab from the click itself (a popup opened
      after an await is blocked), and the point is claimed alongside it. */
@@ -355,7 +369,7 @@ function MyEntries({ status, onChange }: { status: Status; onChange: () => Promi
   const [copied, setCopied] = useState<string | null>(null);
   const link = `https://brawlzone.net/giveaway?ref=${status.code}`;
   const { entries } = status;
-  const share = encodeURIComponent(t('Free Brawl Stars giveaway: win the Whale Watch Nita skin. Enter here:') + ' ' + link);
+  const share = encodeURIComponent(t('Free Brawl Stars skins to win: {skins}. Enter here:', { skins: prizeNames(prizesLeft()) }) + ' ' + link);
 
   function copy(text: string, what: string) {
     navigator.clipboard?.writeText(text).then(() => setCopied(what)).catch(() => {});
@@ -408,6 +422,23 @@ function MyEntries({ status, onChange }: { status: Status; onChange: () => Promi
             )
           }
         />
+        {/* The daily point (2026-12-10): the one reason to come back every day. */}
+        <Row
+          done={status.dailyToday}
+          label={
+            (status.dailyToday
+              ? t('Daily challenge done today. Come back tomorrow for another point')
+              : t('Finish a daily challenge puzzle: +1 point every day')) + (entries.daily > 0 ? ` (${entries.daily})` : '')
+          }
+          value="+1"
+          action={
+            status.dailyToday ? null : (
+              <Link href={lp(inApp() ? '/daily-challenge/app?app=bubble' : '/daily-challenge')} className="btn-game inline-flex bg-brand px-4 py-2 text-brand-ink">
+                {t('Play')}
+              </Link>
+            )
+          }
+        />
         {FOLLOW_PLATFORMS.map((p) => (
           <Row
             key={p}
@@ -417,7 +448,7 @@ function MyEntries({ status, onChange }: { status: Status; onChange: () => Promi
             action={
               status.followed[p] ? null : (
                 <button type="button" onClick={() => follow(p)} className={`btn-game inline-flex px-4 py-2 ${FOLLOW[p].className}`}>
-                  {t('Follow')}
+                  {p === 'telegram' ? t('Join') : t('Follow')}
                 </button>
               )
             }
@@ -434,6 +465,9 @@ function MyEntries({ status, onChange }: { status: Status; onChange: () => Promi
     </div>
   );
 }
+
+/** Inside the Bubble app, whose pages keep to their own copies (WebTabs). */
+const inApp = () => typeof window !== 'undefined' && 'BrawlZoneTab' in window;
 
 function Row({ done, label, value, action }: { done: boolean; label: string; value: string; action?: React.ReactNode }) {
   return (

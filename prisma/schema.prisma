@@ -784,6 +784,11 @@ model GiveawayEntry {
   followedInstagram Boolean @default(false) @map("followed_instagram")
   followedTiktok    Boolean @default(false) @map("followed_tiktok")
   followedYoutube   Boolean @default(false) @map("followed_youtube")
+  followedTelegram  Boolean @default(false) @map("followed_telegram")
+  followedWhatsapp  Boolean @default(false) @map("followed_whatsapp")
+  /// Days with a finished daily challenge puzzle, and the last one counted.
+  dailyDays     Int       @default(0) @map("daily_days")
+  lastDaily     DateTime? @map("last_daily") @db.Date
   ipHash        String   @map("ip_hash")
   createdAt     DateTime @default(now()) @map("created_at")
 

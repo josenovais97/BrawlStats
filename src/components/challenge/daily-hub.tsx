@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ChallengeBoard } from '@/components/challenge/challenge-board';
+import { GiveawayTicket } from '@/components/challenge/giveaway-ticket';
 import { PictureBoard, type PictureMode, type PictureSaved, TRIES, loadPicture } from '@/components/challenge/picture-board';
 import { useT } from '@/components/i18n/use-t';
 import { Confetti } from '@/components/ui/confetti';
@@ -343,6 +344,8 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
           </button>
         </div>
       ) : null}
+
+      <GiveawayTicket date={date} finished={finished > 0} />
 
       {yesterday && MODES.some((m) => yesterday[m.key]) ? (
         <div className="card flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-xs text-muted">

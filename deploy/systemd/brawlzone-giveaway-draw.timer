@@ -1,11 +1,13 @@
 [Unit]
-Description=The skins giveaway's draws (Thursdays Dec 10-31, 20:00 UTC)
+Description=The skins giveaway's draws (Thursdays Dec 10-31 and Sundays Dec 13-Jan 17, 20:00 UTC)
 
 [Timer]
-# lib/giveaway gw2 (2026-12-04, owner: "please make all that automatized!").
+# lib/giveaway gw2 (2026-12-04, owner: "please make all that automatized!";
+# the Sundays are Tabby Kit's, added 2026-12-10).
 # Three minutes after each draw time, so drand's round is out. Persistent: a
 # draw missed while the box was down runs at boot; --due never repeats a step.
-OnCalendar=2026-12-10,17,24,31 20:03:00
+OnCalendar=2026-12-10,13,17,20,24,27,31 20:03:00
+OnCalendar=2027-01-03,10,17 20:03:00
 Persistent=true
 Unit=brawlzone-giveaway-draw.service
 

@@ -1,4 +1,4 @@
-import { GIVEAWAY, PAST_GIVEAWAYS, PRIZE_ART, PRIZE_COUNT, hasClosed, isOpen, nextDraw } from '@/lib/giveaway';
+import { GIVEAWAY, PAST_GIVEAWAYS, PRIZES, hasClosed, isOpen, nextDraw, prizeNames, prizesLeft, skinsIn } from '@/lib/giveaway';
 import { getGiveawayDraws } from '@/lib/giveaway-result';
 import { okResponse } from '@/lib/route-helpers';
 import { SITE_URL } from '@/lib/site';
@@ -12,6 +12,10 @@ import { SITE_URL } from '@/lib/site';
  * so far. When none runs: `live: false` with the last one's winners, then
  * the earlier ones. Names only, never tags. The page itself is
  * /giveaway/app, which the card opens.
+ *
+ * Two skins since 2026-12-10: the card's one line names both, the picture is
+ * the one drawn next, and once it is over the name is the last draw's skin,
+ * which is whose winners the card shows.
  */
 export const revalidate = 300;
 
@@ -19,14 +23,17 @@ export async function GET() {
   const draws = await getGiveawayDraws().catch(() => []);
   const live = isOpen() && !hasClosed();
   const latest = [...draws].reverse().find((d) => d.winners.length > 0) ?? null;
+  const next = live ? nextDraw() : null;
+  const prizes = prizesLeft();
+  const shown = next ? PRIZES[next.prize] : (prizes.find((p) => p.name === latest?.prize) ?? prizes[0]);
   return okResponse(
     {
       live,
       id: GIVEAWAY.id,
-      prize: GIVEAWAY.prize,
-      count: PRIZE_COUNT,
-      art: `${SITE_URL}${PRIZE_ART}`,
-      next: live ? nextDraw() : null,
+      prize: live ? prizeNames(prizes) : shown.name,
+      count: skinsIn(prizes.flatMap((p) => p.draws)),
+      art: `${SITE_URL}${shown.art}`,
+      next: next?.at ?? null,
       closes: GIVEAWAY.closesAt,
       // The newest draw's winners, then every giveaway before this one.
       winners: latest ? latest.winners.map((w) => w.name).filter(Boolean) : [],

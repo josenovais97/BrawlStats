@@ -4,13 +4,19 @@
  * The first (gw1, 2026-10-27 to 11-30) was one €10 gift card. The second
  * (gw2, 2026-12-03, the owner's idea): eight Whale Watch Nita skins from the
  * owner's Supercell Creators vouchers, two drawn every week until New Year.
- * Entries carry over from draw to draw; a winner leaves the later draws.
+ * Since 2026-12-10 the same entry is also in for thirteen Tabby Kit skins
+ * (owner: "make another giveaway with those as well"; one entry for both),
+ * drawn on Sundays to January 17. Entries carry over from draw to draw. A
+ * winner leaves the later draws of that skin and stays in for the other.
  *
  * A raffle: points for entering (1), for confirming in the
- * Discord server (+2), for following on Instagram and TikTok and
- * subscribing on YouTube (+1 each, on the entrant's word: no platform lets
- * anyone check) and for every friend who enters with your link (+1, no
- * limit). Each point is a ticket: winners are drawn at random, weighted by
+ * Discord server (+2), for following on Instagram, TikTok, Telegram and
+ * WhatsApp and subscribing on YouTube (+1 each, on the entrant's word: no
+ * platform lets anyone check), for every friend who enters with your link
+ * (+1, no limit) and for every day you finish a daily challenge puzzle (+1 a
+ * day). Never for a Google Play review or install (asked 2026-12-10): Play's
+ * "User Ratings, Reviews, and Installs" policy bans rewarding them, and the
+ * price is the app. Each point is a ticket: winners are drawn at random, weighted by
  * points, from a public randomness beacon (drand) at the first round after
  * each draw time, so nobody -- us included -- could know them while entries
  * were open; lib/giveaway-draw and scripts/giveaway-draw.ts. The owner chose a
@@ -22,41 +28,117 @@
  * Creator Code application could suffer for it.
  *
  * The voucher links themselves never touch the repo (it is public, and each
- * link works once): they live in ~/.brawlzone-vouchers.json on the server and
+ * link works once): they live in ~/.brawlzone-vouchers*.json on the server and
  * go to each winner by email.
  *
  * This file has no server imports: the form uses it too.
  */
+export interface Prize {
+  /** The skin's name in the game, shown as is in every language. */
+  name: string;
+  /** From the Supercell Fan Kit. */
+  art: string;
+  width: number;
+  height: number;
+  /** When the owner's voucher links stop working (Supercell Creators page). */
+  validUntil: string;
+}
+
+/*
+ * deploy/bin/brawlzone-giveaway-draw reads PRIZES and GIVEAWAY.draws from this
+ * file's text: one prize and one draw a line, in this shape.
+ */
+export const PRIZES = {
+  nita: { name: 'Whale Watch Nita', art: '/fankit/skin/16000008-whalewatch-7f9c9721.webp', width: 198, height: 300, validUntil: '2027-02-03T16:18:00Z' },
+  kit: { name: 'Tabby Kit', art: '/fankit/skin/16000076-tabby-3100ca17.webp', width: 200, height: 268, validUntil: '2027-02-09T17:14:00Z' },
+} satisfies Record<string, Prize>;
+export type PrizeKey = keyof typeof PRIZES;
+
+export interface DrawPlan {
+  at: string;
+  prize: PrizeKey;
+  winners: number;
+}
+
 export interface Giveaway {
   id: string;
-  /** Shown as is; translations key off it. */
-  prize: string;
   opensAt: string;
   closesAt: string;
-  /** When winners are drawn, in order; the last is the close. */
-  draws: string[];
-  winnersPerDraw: number;
+  /** When winners are drawn, in order; the last is the close. A draw's number is its place here: only ever add after the ones already drawn. */
+  draws: DrawPlan[];
 }
 
 export const GIVEAWAY: Giveaway = {
   id: 'gw2',
-  prize: 'Whale Watch Nita',
-  // Opens with the deploy of 2026-12-03; two skins every Thursday night (UTC) until New Year.
+  // Opens with the deploy of 2026-12-03: Nita on Thursdays until New Year, and
+  // Kit on Sundays from 2026-12-10 (15 vouchers, two given away before).
   opensAt: '2026-12-03T16:00:00Z',
-  closesAt: '2026-12-31T20:00:00Z',
-  draws: ['2026-12-10T20:00:00Z', '2026-12-17T20:00:00Z', '2026-12-24T20:00:00Z', '2026-12-31T20:00:00Z'],
-  winnersPerDraw: 2,
+  closesAt: '2027-01-17T20:00:00Z',
+  draws: [
+    { at: '2026-12-10T20:00:00Z', prize: 'nita', winners: 2 },
+    { at: '2026-12-13T20:00:00Z', prize: 'kit', winners: 2 },
+    { at: '2026-12-17T20:00:00Z', prize: 'nita', winners: 2 },
+    { at: '2026-12-20T20:00:00Z', prize: 'kit', winners: 2 },
+    { at: '2026-12-24T20:00:00Z', prize: 'nita', winners: 2 },
+    { at: '2026-12-27T20:00:00Z', prize: 'kit', winners: 2 },
+    { at: '2026-12-31T20:00:00Z', prize: 'nita', winners: 2 },
+    { at: '2027-01-03T20:00:00Z', prize: 'kit', winners: 2 },
+    { at: '2027-01-10T20:00:00Z', prize: 'kit', winners: 2 },
+    { at: '2027-01-17T20:00:00Z', prize: 'kit', winners: 3 },
+  ],
 };
 
-/** Skins to give away in all. */
-export const PRIZE_COUNT = GIVEAWAY.draws.length * GIVEAWAY.winnersPerDraw;
-
-/** The skin, from the Supercell Fan Kit (198x300). */
-export const PRIZE_ART = '/fankit/skin/16000008-whalewatch-7f9c9721.webp';
+/** The draws still to come. */
+export function drawsLeft(now = Date.now(), g = GIVEAWAY): DrawPlan[] {
+  return g.draws.filter((d) => Date.parse(d.at) > now);
+}
 
 /** The next draw still to come, or null once the last has passed. */
-export function nextDraw(now = Date.now(), g = GIVEAWAY): string | null {
-  return g.draws.find((d) => Date.parse(d) > now) ?? null;
+export function nextDraw(now = Date.now(), g = GIVEAWAY): DrawPlan | null {
+  return drawsLeft(now, g)[0] ?? null;
+}
+
+export const skinsIn = (draws: DrawPlan[]): number => draws.reduce((n, d) => n + d.winners, 0);
+
+/** Skins to give away in all. */
+export const PRIZE_COUNT = skinsIn(GIVEAWAY.draws);
+
+export interface PrizePlan extends Prize {
+  key: PrizeKey;
+  draws: DrawPlan[];
+  count: number;
+}
+
+/** The skins in `draws`, the one drawn first first, each with its own draws. */
+export function prizesIn(draws: DrawPlan[]): PrizePlan[] {
+  return [...new Set(draws.map((d) => d.prize))].map((key) => {
+    const own = draws.filter((d) => d.prize === key);
+    return { key, ...PRIZES[key], draws: own, count: skinsIn(own) };
+  });
+}
+
+/** The skins still to win; after the last draw, all of them. */
+export function prizesLeft(now = Date.now(), g = GIVEAWAY): PrizePlan[] {
+  const left = drawsLeft(now, g);
+  return prizesIn(left.length ? left : g.draws);
+}
+
+/** "Tabby Kit + Whale Watch Nita": names only, so it reads in any language. */
+export const prizeNames = (prizes: { name: string }[]): string => prizes.map((p) => p.name).join(' + ');
+
+/**
+ * Players with nothing left to win, for the points list: they have already
+ * won every skin still to be drawn.
+ */
+export function doneWinning(drawn: { draw: number; winners: { tag: string | null }[] }[], now = Date.now(), g = GIVEAWAY): Set<string> {
+  const left = new Set(drawsLeft(now, g).map((d) => d.prize));
+  const won = new Map<string, Set<PrizeKey>>();
+  for (const d of drawn) {
+    const prize = g.draws[d.draw - 1]?.prize;
+    if (!prize) continue;
+    for (const { tag } of d.winners) if (tag) won.set(tag, (won.get(tag) ?? new Set()).add(prize));
+  }
+  return new Set([...won].filter(([, skins]) => [...left].every((p) => skins.has(p))).map(([tag]) => tag));
 }
 
 /**
@@ -85,6 +167,9 @@ export const PAST_GIVEAWAYS: { id: string; prize: string; endedAt: string; winne
 /** Whether the page and the form are public (launched 2026-10-27). */
 export const GIVEAWAY_PUBLIC = true;
 
+/** Where the browser keeps the entrant's code (the name is the first giveaway's; an old code just finds no entry). */
+export const CODE_KEY = 'bz-giveaway-gw1';
+
 export const DISCORD_BONUS = 2;
 /** Entries from one network in a day, so one phone cannot mint "friends". */
 export const ENTRIES_PER_IP_PER_DAY = 3;
@@ -101,22 +186,38 @@ export function hasClosed(now = Date.now(), g = GIVEAWAY): boolean {
   return now >= Date.parse(g.closesAt);
 }
 
-export const FOLLOW_PLATFORMS = ['youtube', 'tiktok', 'instagram'] as const;
+/** Telegram and WhatsApp since 2026-12-10 (owner: "Joining telegram group?"). */
+export const FOLLOW_PLATFORMS = ['youtube', 'tiktok', 'instagram', 'telegram', 'whatsapp'] as const;
 export type FollowPlatform = (typeof FOLLOW_PLATFORMS)[number];
+
+/** An entry's follow columns, as the table has them. */
+export interface FollowColumns {
+  followedYoutube: boolean;
+  followedTiktok: boolean;
+  followedInstagram: boolean;
+  followedTelegram: boolean;
+  followedWhatsapp: boolean;
+}
+
+export const followCount = (e: FollowColumns): number =>
+  Number(e.followedYoutube) + Number(e.followedTiktok) + Number(e.followedInstagram) + Number(e.followedTelegram) + Number(e.followedWhatsapp);
 
 export interface EntryCounts {
   base: 1;
   discord: number;
   follows: number;
   referrals: number;
+  /** Days with a finished daily challenge puzzle. */
+  daily: number;
   total: number;
 }
 
-export function entriesFor(discordConfirmed: boolean, referralCount: number, follows = 0): EntryCounts {
+export function entriesFor(discordConfirmed: boolean, referralCount: number, follows = 0, dailyDays = 0): EntryCounts {
   const discord = discordConfirmed ? DISCORD_BONUS : 0;
   const referrals = Math.max(0, referralCount);
   const followed = Math.min(FOLLOW_PLATFORMS.length, Math.max(0, follows));
-  return { base: 1, discord, follows: followed, referrals, total: 1 + discord + followed + referrals };
+  const daily = Math.max(0, dailyDays);
+  return { base: 1, discord, follows: followed, referrals, daily, total: 1 + discord + followed + referrals + daily };
 }
 
 export interface Standing {

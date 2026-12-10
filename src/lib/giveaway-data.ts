@@ -8,6 +8,7 @@ import {
   ENTRIES_PER_IP_PER_DAY,
   GIVEAWAY,
   entriesFor,
+  followCount,
   isCode,
   isOpen,
   newCode,
@@ -109,11 +110,13 @@ export interface EntryStatus {
   playerTag: string;
   discord: boolean;
   followed: Record<FollowPlatform, boolean>;
+  /** Whether today's daily challenge point (UTC) is already in. */
+  dailyToday: boolean;
   entries: EntryCounts;
 }
 
-const followCount = (e: { followedInstagram: boolean; followedTiktok: boolean; followedYoutube: boolean }) =>
-  Number(e.followedInstagram) + Number(e.followedTiktok) + Number(e.followedYoutube);
+/** Today (UTC) as a date column holds it; the daily challenge changes then too. */
+const utcToday = (now = new Date()) => new Date(`${now.toISOString().slice(0, 10)}T00:00:00Z`);
 
 /** What the entrant's own page shows. Never the email. */
 export async function status(code: string): Promise<EntryStatus | null> {
@@ -128,8 +131,15 @@ export async function status(code: string): Promise<EntryStatus | null> {
     playerName: entry.playerName,
     playerTag: entry.playerTag,
     discord: Boolean(entry.discordUserId),
-    followed: { youtube: entry.followedYoutube, tiktok: entry.followedTiktok, instagram: entry.followedInstagram },
-    entries: entriesFor(Boolean(entry.discordUserId), referrals, followCount(entry)),
+    followed: {
+      youtube: entry.followedYoutube,
+      tiktok: entry.followedTiktok,
+      instagram: entry.followedInstagram,
+      telegram: entry.followedTelegram,
+      whatsapp: entry.followedWhatsapp,
+    },
+    dailyToday: entry.lastDaily?.getTime() === utcToday().getTime(),
+    entries: entriesFor(Boolean(entry.discordUserId), referrals, followCount(entry), entry.dailyDays),
   };
 }
 
@@ -137,6 +147,8 @@ const FOLLOW_COLUMN = {
   youtube: 'followedYoutube',
   tiktok: 'followedTiktok',
   instagram: 'followedInstagram',
+  telegram: 'followedTelegram',
+  whatsapp: 'followedWhatsapp',
 } as const satisfies Record<FollowPlatform, string>;
 
 /** "I followed": taken on the entrant's word, since no platform can be asked. */
@@ -149,6 +161,26 @@ export async function claimFollow(code: string, platform: FollowPlatform): Promi
     data: { [FOLLOW_COLUMN[platform]]: true },
   });
   return count === 1;
+}
+
+/**
+ * A finished daily challenge puzzle: one point a day (UTC), however many
+ * puzzles (2026-12-10). On the browser's word, like the follows: the boards
+ * live in the player's own storage. The date check is in the update itself,
+ * so two tabs cannot count a day twice.
+ */
+export async function claimDaily(code: string): Promise<'added' | 'already' | 'no'> {
+  if (!isOpen() || !isCode(code)) return 'no';
+  const prisma = getPrisma();
+  if (!prisma) return 'no';
+  const today = utcToday();
+  const { count } = await prisma.giveawayEntry.updateMany({
+    where: { code, giveaway: GIVEAWAY.id, OR: [{ lastDaily: null }, { lastDaily: { lt: today } }] },
+    data: { dailyDays: { increment: 1 }, lastDaily: today },
+  });
+  if (count === 1) return 'added';
+  const entry = await prisma.giveawayEntry.findUnique({ where: { code }, select: { giveaway: true } });
+  return entry?.giveaway === GIVEAWAY.id ? 'already' : 'no';
 }
 
 export type DiscordResult = 'confirmed' | 'already' | 'unknownCode' | 'otherAccount' | 'closed';
@@ -177,7 +209,7 @@ export interface LeaderRow {
  * The public top recruiters: in-game names and points only, never tags or
  * emails. Read by the static page, so at most every few minutes.
  */
-/** `exclude`: tags already drawn (the skins giveaway), who are out of the later draws. */
+/** `exclude`: tags with nothing left to win (lib/giveaway doneWinning), who are out of the later draws. */
 export async function leaderboard(limit = 10, exclude: ReadonlySet<string> = new Set()): Promise<LeaderRow[]> {
   const prisma = getPrisma();
   if (!prisma) return [];
@@ -194,6 +226,9 @@ export async function leaderboard(limit = 10, exclude: ReadonlySet<string> = new
         followedInstagram: true,
         followedTiktok: true,
         followedYoutube: true,
+        followedTelegram: true,
+        followedWhatsapp: true,
+        dailyDays: true,
       },
     })
     .catch(() => []);
@@ -203,7 +238,7 @@ export async function leaderboard(limit = 10, exclude: ReadonlySet<string> = new
     rows.filter((r) => !exclude.has(r.playerTag)).map((r) => ({
       code: r.code,
       playerName: r.playerName,
-      points: entriesFor(Boolean(r.discordUserId), referrals.get(r.code) ?? 0, followCount(r)).total,
+      points: entriesFor(Boolean(r.discordUserId), referrals.get(r.code) ?? 0, followCount(r), r.dailyDays).total,
       enteredAt: r.createdAt.getTime(),
     })),
   )

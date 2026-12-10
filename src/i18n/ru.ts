@@ -5746,4 +5746,56 @@ export const RU: Record<string, string> = {
     "ПОБЕДНАЯ СЕРИЯ",
   "Earlier giveaways":
     "Прошлые розыгрыши",
+  "Brawl Stars giveaway: win free skins ({skins})":
+    "Розыгрыш Brawl Stars: выиграй скины бесплатно ({skins})",
+  "Win a free Brawl Stars skin: {skins}. New winners every week. Free to enter with your player tag. More points, more chances.":
+    "Выиграй скин Brawl Stars бесплатно: {skins}. Новые победители каждую неделю. Участвуй бесплатно со своим тегом игрока. Больше очков — больше шансов.",
+  "Win a free Brawl Stars skin":
+    "Выиграй скин Brawl Stars бесплатно",
+  "Win a free Brawl Stars skin: new winners every week.":
+    "Выиграй скин Brawl Stars бесплатно: новые победители каждую неделю.",
+  "Win a free Brawl Stars skin: enter the giveaway, then every day you finish a puzzle is +1 point.":
+    "Выиграй скин Brawl Stars бесплатно: участвуй в розыгрыше, и каждый день с пройденной загадкой даёт +1 очко.",
+  "Giveaway: win a free skin":
+    "Розыгрыш: выиграй скин бесплатно",
+  "{skins}. New winners every week, free to enter.":
+    "{skins}. Новые победители каждую неделю, участие бесплатное.",
+  "{n} skins left to win. Enter once, for free, and you are in every draw. Next draw: {date}.":
+    "Осталось разыграть: {n} {n|one:скин|few:скина|many:скинов|other:скина}. Участвуй один раз бесплатно — и ты в каждом розыгрыше. Следующий розыгрыш: {date}.",
+  "YouTube, TikTok, Instagram, Telegram and WhatsApp: +1 each.":
+    "YouTube, TikTok, Instagram, Telegram и WhatsApp: по +1.",
+  "Finish a daily challenge puzzle. One point a day.":
+    "Пройди загадку дня. Одно очко в день.",
+  "You can win each skin once: after that you stay in the draws for the other.":
+    "Каждый скин можно выиграть один раз: после этого ты остаёшься в розыгрышах второго.",
+  "{n} skins for Brawl Stars, with the last day each can be claimed: {list}. Each winner gets a personal link by email that adds the skin in the game. The prize cannot be swapped for cash.":
+    "{n} {n|one:скин|few:скина|many:скинов|other:скина} для Brawl Stars, в скобках последний день, когда его можно забрать: {list}. Каждый победитель получает по email личную ссылку, которая добавляет скин в игру. Приз нельзя обменять на деньги.",
+  "1 point for entering, +{discord} for confirming your entry with /giveaway in the BrawlZone Discord server (one Discord account per entry), +1 each for subscribing on YouTube and following on TikTok, Instagram, Telegram and WhatsApp, +1 for each day you finish a daily challenge puzzle, and +1 for each friend who enters with your link, with no limit. Follow points are taken on your word, and we may check the winner's.":
+    "1 очко за участие, +{discord} за подтверждение участия командой /giveaway на Discord-сервере BrawlZone (один аккаунт Discord на участника), по +1 за подписку на YouTube, TikTok, Instagram, Telegram и WhatsApp, +1 за каждый день, когда ты прошёл загадку дня, и +1 за каждого друга, который участвует по твоей ссылке, без ограничений. Очки за подписки засчитываются на слово, а у победителя мы можем их проверить.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, weighted by points (each point is one ticket), and the first drand public randomness round after the draw time (drand.love). You can win each skin once: a winner leaves the later draws for that skin and stays in for the other. After each draw the entry list (tags and points, no emails) and the round used are published so anyone can check it. Winners are announced in a video and on brawlzone.net.":
+    "Розыгрыши проходят в 20:00 UTC в эти даты (в скобках число победителей): {dates}. Одна заявка участвует во всех розыгрышах. Каждый розыгрыш учитывает все заявки, поданные до него, с весом по очкам (каждое очко — один билет), и первый публичный раунд случайности drand после времени розыгрыша (drand.love). Каждый скин можно выиграть один раз: победитель выбывает из следующих розыгрышей этого скина и остаётся в розыгрышах второго. После каждого розыгрыша публикуются список участников (теги и очки, без email) и использованный раунд, чтобы любой мог проверить. Победители объявляются в видео и на brawlzone.net.",
+  "Daily challenge done today. Come back tomorrow for another point":
+    "Загадка дня сегодня пройдена. Приходи завтра за ещё одним очком",
+  "Finish a daily challenge puzzle: +1 point every day":
+    "Пройди загадку дня: +1 очко каждый день",
+  "Finish one puzzle today for +1 giveaway point.":
+    "Пройди сегодня одну загадку и получи +1 очко в розыгрыше.",
+  "+1 giveaway point for today. Come back tomorrow for another one.":
+    "+1 очко в розыгрыше за сегодня. Приходи завтра за ещё одним.",
+  "Free Brawl Stars skins to win: {skins}. Enter here:":
+    "Розыгрыш бесплатных скинов Brawl Stars: {skins}. Участвуй здесь:",
+  "Join our Telegram channel":
+    "Заходи в наш канал в Telegram",
+  "In our Telegram channel":
+    "В нашем канале в Telegram",
+  "Follow our WhatsApp channel":
+    "Подпишись на наш канал в WhatsApp",
+  "Following on WhatsApp":
+    "Подписан в WhatsApp",
+  "Join":
+    "Войти",
+  "Play":
+    "Играть",
+  "My points":
+    "Мои очки",
 };

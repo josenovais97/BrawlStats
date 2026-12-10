@@ -3,8 +3,10 @@ Description=Instagram Story: the skins giveaway, daily to its last draw
 
 [Timer]
 # The skins giveaway (2026-12-04, launched by hand that day): daily to the last
-# draw on 2026-12-31. The first giveaway ran 2026-11-25..30.
+# draw on 2027-01-17 (Tabby Kit joined on 2026-12-10). The first giveaway ran
+# 2026-11-25..30.
 OnCalendar=2026-12-05..31 16:40:00
+OnCalendar=2027-01-01..17 16:40:00
 Persistent=false
 Unit=brawlzone-ig-story@giveaway.service
 

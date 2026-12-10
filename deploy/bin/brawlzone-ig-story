@@ -37,11 +37,11 @@ MUSIC_DIR="$HOME/youtube-music"
 PYTHON_IMAGE="python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1"
 PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.49.1-noble"
 FFMPEG_IMAGE="lscr.io/linuxserver/ffmpeg:9.0-cli-ls84"
-# The skins giveaway (lib/giveaway gw2): two Whale Watch Nita skins drawn each
-# of these Thursdays at 20:00 UTC; the Story counts down to the next one.
+# The skins giveaway (lib/giveaway gw2): day, skin and winners of each draw, at
+# 20:00 UTC; the Story counts down to the next one. The same list as
+# GIVEAWAY.draws (giveaway.test.ts compares them).
 GIVEAWAY_ID=gw2
-GIVEAWAY_DRAWS="2026-12-10 2026-12-17 2026-12-24 2026-12-31"
-GIVEAWAY_PER_DRAW=2
+GIVEAWAY_DRAWS="2026-12-10:nita:2 2026-12-13:kit:2 2026-12-17:nita:2 2026-12-20:kit:2 2026-12-24:nita:2 2026-12-27:kit:2 2026-12-31:nita:2 2027-01-03:kit:2 2027-01-10:kit:2 2027-01-17:kit:3"
 
 die() { echo "$*" >&2; exit 1; }
 
@@ -196,11 +196,13 @@ if [ "$first" = tiers ]; then
 fi
 
 snapshot=$(find /var/lib/brawlzone/viral/history -maxdepth 1 -name '20*.json' -mtime -3 -printf '%f\n' | sort | tail -n 1)
-days=-1 skins=0
-for d in $GIVEAWAY_DRAWS; do
+days=-1 skins=0 prizes=
+for e in $GIVEAWAY_DRAWS; do
+  IFS=: read -r d prize winners <<< "$e"
   [ "$d" \< "$DAY" ] && continue
   [ "$days" = -1 ] && days=$(( ( $(date -u -d "$d" +%s) - $(date -u -d "$DAY" +%s) ) / 86400 ))
-  skins=$((skins + GIVEAWAY_PER_DRAW))
+  skins=$((skins + winners))
+  [[ " $prizes " == *" $prize "* ]] || prizes="${prizes:+$prizes }$prize"
 done
 entrants=0
 [ "$first" = giveaway ] && entrants=$(docker exec brawlstats-db-1 psql -U brawlzone -d brawlzone -Atc "select count(*) from giveaway_entries where giveaway = '$GIVEAWAY_ID'" 2>/dev/null || echo 0)
@@ -209,12 +211,12 @@ if [[ " $kinds " == *" guess "* ]]; then
     curl -sf --max-time 60 -A 'BrawlZone story (https://brawlzone.net)' -o "$WORK/zoom-$i.webp" "$SITE/api/brawldle/picture?mode=zoom&step=$i&d=$DAY" || rm -f "$WORK/zoom-$i.webp"
   done
 fi
-python3 - "$WORK" "$DAY" "$snapshot" "$days" "${entrants:-0}" "$manual" "$fresh" "$skins" <<'PY' || die "::error::could not write the Story's input"
+python3 - "$WORK" "$DAY" "$snapshot" "$days" "${entrants:-0}" "$manual" "$fresh" "$skins" "$prizes" <<'PY' || die "::error::could not write the Story's input"
 import json, os, sys
-work, day, snap, days, entrants, manual, fresh, skins = sys.argv[1:9]
+work, day, snap, days, entrants, manual, fresh, skins, prizes = sys.argv[1:10]
 try: daily = json.load(open('/var/lib/brawlzone/social/rewards/daily.json'))
 except (OSError, ValueError): daily = {}
-json.dump({'day': day, 'worlds': '/viral-data/worlds2026.json', 'new': json.loads(fresh), 'tiers': '/work/tiers.json', 'snapshot': f'/history/{snap}', 'daily': daily, 'days': int(days), 'skins': int(skins or 0), 'entrants': int(entrants or 0), 'manual': manual == 'true',
+json.dump({'day': day, 'worlds': '/viral-data/worlds2026.json', 'new': json.loads(fresh), 'tiers': '/work/tiers.json', 'snapshot': f'/history/{snap}', 'daily': daily, 'days': int(days), 'skins': int(skins or 0), 'prizes': prizes.split(), 'entrants': int(entrants or 0), 'manual': manual == 'true',
            'zooms': [f'/work/zoom-{i}.webp' for i in range(3) if os.path.exists(f'{work}/zoom-{i}.webp')]}, open(f'{work}/in.json', 'w'))
 PY
 

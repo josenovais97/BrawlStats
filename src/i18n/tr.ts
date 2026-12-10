@@ -5745,4 +5745,56 @@ export const TR: Record<string, string> = {
     "ÜST ÜSTE GALİBİYET",
   "Earlier giveaways":
     "Önceki çekilişler",
+  "Brawl Stars giveaway: win free skins ({skins})":
+    "Brawl Stars çekilişi: ücretsiz kostüm kazan ({skins})",
+  "Win a free Brawl Stars skin: {skins}. New winners every week. Free to enter with your player tag. More points, more chances.":
+    "Ücretsiz bir Brawl Stars kostümü kazan: {skins}. Her hafta yeni kazananlar. Oyuncu etiketinle ücretsiz katıl. Daha fazla puan, daha fazla şans.",
+  "Win a free Brawl Stars skin":
+    "Ücretsiz bir Brawl Stars kostümü kazan",
+  "Win a free Brawl Stars skin: new winners every week.":
+    "Ücretsiz bir Brawl Stars kostümü kazan: her hafta yeni kazananlar.",
+  "Win a free Brawl Stars skin: enter the giveaway, then every day you finish a puzzle is +1 point.":
+    "Ücretsiz bir Brawl Stars kostümü kazan: çekilişe katıl, sonra bulmaca bitirdiğin her gün +1 puan.",
+  "Giveaway: win a free skin":
+    "Çekiliş: ücretsiz kostüm kazan",
+  "{skins}. New winners every week, free to enter.":
+    "{skins}. Her hafta yeni kazananlar, katılım ücretsiz.",
+  "{n} skins left to win. Enter once, for free, and you are in every draw. Next draw: {date}.":
+    "Kazanılacak {n} kostüm kaldı. Bir kez ücretsiz katıl, her çekilişte yer al. Sonraki çekiliş: {date}.",
+  "YouTube, TikTok, Instagram, Telegram and WhatsApp: +1 each.":
+    "YouTube, TikTok, Instagram, Telegram ve WhatsApp: her biri +1.",
+  "Finish a daily challenge puzzle. One point a day.":
+    "Bir günlük bulmacayı bitir. Günde bir puan.",
+  "You can win each skin once: after that you stay in the draws for the other.":
+    "Her kostümü bir kez kazanabilirsin: sonra diğerinin çekilişlerinde kalırsın.",
+  "{n} skins for Brawl Stars, with the last day each can be claimed: {list}. Each winner gets a personal link by email that adds the skin in the game. The prize cannot be swapped for cash.":
+    "Brawl Stars için {n} kostüm, her birinin alınabileceği son günle birlikte: {list}. Her kazanan, kostümü oyuna ekleyen kişisel bir bağlantıyı e-postayla alır. Ödül nakde çevrilemez.",
+  "1 point for entering, +{discord} for confirming your entry with /giveaway in the BrawlZone Discord server (one Discord account per entry), +1 each for subscribing on YouTube and following on TikTok, Instagram, Telegram and WhatsApp, +1 for each day you finish a daily challenge puzzle, and +1 for each friend who enters with your link, with no limit. Follow points are taken on your word, and we may check the winner's.":
+    "Katılmak için 1 puan, BrawlZone Discord sunucusunda /giveaway ile katılımını onaylamak için +{discord} (katılım başına bir Discord hesabı), YouTube'da abone olmak ve TikTok, Instagram, Telegram ve WhatsApp'ta takip etmek için her biri +1, günlük bulmaca bitirdiğin her gün için +1 ve bağlantınla katılan her arkadaş için +1, sınırsız. Takip puanları sözüne güvenilerek verilir ve kazananınkini kontrol edebiliriz.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, weighted by points (each point is one ticket), and the first drand public randomness round after the draw time (drand.love). You can win each skin once: a winner leaves the later draws for that skin and stays in for the other. After each draw the entry list (tags and points, no emails) and the round used are published so anyone can check it. Winners are announced in a video and on brawlzone.net.":
+    "Çekilişler şu tarihlerde saat 20:00 UTC'de yapılır, kazanan sayısıyla birlikte: {dates}. Bir katılım tüm çekilişlerde geçerlidir. Her çekiliş, ondan önce yapılan tüm katılımları puanlara göre ağırlıklı olarak (her puan bir bilet) ve çekiliş saatinden sonraki ilk drand herkese açık rastgelelik turunu (drand.love) kullanır. Her kostümü bir kez kazanabilirsin: kazanan, o kostümün sonraki çekilişlerinden çıkar ve diğerinde kalır. Her çekilişten sonra katılım listesi (etiketler ve puanlar, e-posta yok) ve kullanılan tur yayınlanır, böylece herkes kontrol edebilir. Kazananlar bir videoda ve brawlzone.net'te duyurulur.",
+  "Daily challenge done today. Come back tomorrow for another point":
+    "Bugünün bulmacası tamam. Bir puan daha için yarın gel",
+  "Finish a daily challenge puzzle: +1 point every day":
+    "Günlük bulmacayı bitir: her gün +1 puan",
+  "Finish one puzzle today for +1 giveaway point.":
+    "Bugün bir bulmaca bitir, çekilişte +1 puan kazan.",
+  "+1 giveaway point for today. Come back tomorrow for another one.":
+    "Bugün için çekilişte +1 puan. Bir tane daha için yarın gel.",
+  "Free Brawl Stars skins to win: {skins}. Enter here:":
+    "Kazanılacak ücretsiz Brawl Stars kostümleri: {skins}. Buradan katıl:",
+  "Join our Telegram channel":
+    "Telegram kanalımıza katıl",
+  "In our Telegram channel":
+    "Telegram kanalımızdasın",
+  "Follow our WhatsApp channel":
+    "WhatsApp kanalımızı takip et",
+  "Following on WhatsApp":
+    "WhatsApp'ta takip ediliyor",
+  "Join":
+    "Katıl",
+  "Play":
+    "Oyna",
+  "My points":
+    "Puanlarım",
 };

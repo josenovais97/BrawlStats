@@ -22,7 +22,7 @@ export function GiveawayWinners({ draws }: { draws: GiveawayDraw[] }) {
       <ol className="space-y-3">
         {[...draws].reverse().map((d) => (
           <li key={d.draw} className="rounded-2xl bg-surface p-4 sm:p-5">
-            <p className="text-sm font-semibold text-muted">{day(d.drawAt)}</p>
+            <p className="text-sm font-semibold text-muted">{day(d.drawAt)}{d.prize ? ` · ${d.prize}` : ''}</p>
             <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
               {d.winners.map((w, i) => (
                 <li key={i} className="flex min-w-0 items-center gap-2">
