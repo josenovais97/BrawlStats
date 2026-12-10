@@ -68,7 +68,11 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-test/bubble-test.apk"
           mkdir -p out
-          python3 -u deploy/app-footage/film151.py 2>&1 | tee out/log.txt
+          python3 -u deploy/app-footage/film_diag.py 2>&1 | tee out/log.txt
+
+      - name: Machine log
+        if: always()
+        run: sudo dmesg -T | tail -60 > out/dmesg.txt; ls -la /tmp/android-* ~/.android/avd 2>/dev/null | head -40 >> out/dmesg.txt; ls -la /var/crash >> out/dmesg.txt 2>&1 || true
 
       - name: Publish
         if: always()
