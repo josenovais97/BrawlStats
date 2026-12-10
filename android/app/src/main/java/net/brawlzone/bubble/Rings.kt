@@ -208,3 +208,51 @@ interface Spinner {
     fun spin()
     fun stop()
 }
+
+/**
+ * A ring that turns only while it is on screen. Animators know nothing of
+ * views: started before the view was attached, or left going on a page under
+ * another one, they ran on for nobody.
+ */
+abstract class SpinnerView(context: Context) : FrameLayout(context), Spinner {
+    private val running = mutableListOf<android.animation.Animator>()
+    private var wanted = false
+    private var seen = false
+
+    /** New animators for the ring's moving parts, not started. */
+    protected abstract fun motion(): List<android.animation.Animator>
+
+    final override fun spin() {
+        wanted = true
+        sync()
+    }
+
+    final override fun stop() {
+        wanted = false
+        sync()
+    }
+
+    override fun onVisibilityAggregated(isVisible: Boolean) {
+        super.onVisibilityAggregated(isVisible)
+        seen = isVisible
+        sync()
+    }
+
+    override fun onDetachedFromWindow() {
+        seen = false
+        sync()
+        super.onDetachedFromWindow()
+    }
+
+    private fun sync() {
+        if (wanted && seen) {
+            if (running.isEmpty()) {
+                running += motion()
+                running.forEach { it.start() }
+            }
+        } else {
+            running.forEach { it.cancel() }
+            running.clear()
+        }
+    }
+}

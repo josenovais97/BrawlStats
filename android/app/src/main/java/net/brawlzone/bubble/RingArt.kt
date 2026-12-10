@@ -31,9 +31,8 @@ import kotlin.math.sin
  * then only turned, faded or breathed by property animations, so the GPU
  * moves cached pictures and a ring over the game costs the game nothing.
  */
-class LayeredRingView(context: Context, layers: List<RingArt.Layer>, private val band: Float) : FrameLayout(context), Spinner {
+class LayeredRingView(context: Context, layers: List<RingArt.Layer>, private val band: Float) : SpinnerView(context) {
 
-    private val animators = mutableListOf<ValueAnimator>()
     private val moving = mutableListOf<Pair<View, RingArt.Layer>>()
 
     init {
@@ -45,32 +44,20 @@ class LayeredRingView(context: Context, layers: List<RingArt.Layer>, private val
         }
     }
 
-    override fun spin() {
-        if (animators.isNotEmpty()) return
+    override fun motion(): List<android.animation.Animator> = buildList {
         for ((view, layer) in moving) {
-            if (layer.turn != 0L) animators += ObjectAnimator.ofFloat(view, View.ROTATION, 0f, if (layer.turn > 0) 360f else -360f).apply {
+            if (layer.turn != 0L) add(ObjectAnimator.ofFloat(view, View.ROTATION, 0f, if (layer.turn > 0) 360f else -360f).apply {
                 duration = kotlin.math.abs(layer.turn)
                 repeatCount = ValueAnimator.INFINITE
                 interpolator = LinearInterpolator()
-            }
-            if (layer.breathes) animators += ObjectAnimator.ofFloat(view, View.ALPHA, 0.5f, 1f).apply {
+            })
+            if (layer.breathes) add(ObjectAnimator.ofFloat(view, View.ALPHA, 0.5f, 1f).apply {
                 duration = layer.breath
                 repeatCount = ValueAnimator.INFINITE
                 repeatMode = ValueAnimator.REVERSE
                 interpolator = AccelerateDecelerateInterpolator()
-            }
+            })
         }
-        animators.forEach { it.start() }
-    }
-
-    override fun stop() {
-        animators.forEach { it.cancel() }
-        animators.clear()
-    }
-
-    override fun onDetachedFromWindow() {
-        stop()
-        super.onDetachedFromWindow()
     }
 
     private inner class Picture(private val layer: RingArt.Layer) : View(this@LayeredRingView.context) {

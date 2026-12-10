@@ -33,9 +33,7 @@ import kotlin.math.sin
  * the previews.
  */
 class SupporterRingView(context: Context, private val ring: Rings.Ring, private val band: Float) :
-    FrameLayout(context), Spinner {
-
-    private val animators = mutableListOf<ValueAnimator>()
+    SpinnerView(context) {
 
     private val halo = Layer { c, cx, cy, size ->
         val outer = size / 2f
@@ -134,8 +132,7 @@ class SupporterRingView(context: Context, private val ring: Rings.Ring, private 
     /** The band's centre line, as in RingView. */
     private fun radius(size: Float) = size / 2f - band * 1.5f
 
-    override fun spin() {
-        if (animators.isNotEmpty()) return
+    override fun motion(): List<android.animation.Animator> {
         fun turn(view: View, ms: Long, clockwise: Boolean) =
             ObjectAnimator.ofFloat(view, View.ROTATION, 0f, if (clockwise) 360f else -360f).apply {
                 duration = ms
@@ -149,25 +146,16 @@ class SupporterRingView(context: Context, private val ring: Rings.Ring, private 
                 repeatMode = ValueAnimator.REVERSE
                 interpolator = AccelerateDecelerateInterpolator()
             }
-        animators += turn(gold, 9000L, clockwise = true)
-        animators += turn(glint, 2600L, clockwise = true)
-        animators += turn(prism, 6000L, clockwise = false)
-        animators += turn(stars, 4800L, clockwise = false)
-        animators += pulse(halo, View.ALPHA, 0.45f, 1f, 1600L)
-        animators += pulse(halo, View.SCALE_X, 0.94f, 1f, 1600L)
-        animators += pulse(halo, View.SCALE_Y, 0.94f, 1f, 1600L)
-        animators += pulse(stars, View.ALPHA, 0.65f, 1f, 700L)
-        animators.forEach { it.start() }
-    }
-
-    override fun stop() {
-        animators.forEach { it.cancel() }
-        animators.clear()
-    }
-
-    override fun onDetachedFromWindow() {
-        stop()
-        super.onDetachedFromWindow()
+        return listOf(
+            turn(gold, 9000L, clockwise = true),
+            turn(glint, 2600L, clockwise = true),
+            turn(prism, 6000L, clockwise = false),
+            turn(stars, 4800L, clockwise = false),
+            pulse(halo, View.ALPHA, 0.45f, 1f, 1600L),
+            pulse(halo, View.SCALE_X, 0.94f, 1f, 1600L),
+            pulse(halo, View.SCALE_Y, 0.94f, 1f, 1600L),
+            pulse(stars, View.ALPHA, 0.65f, 1f, 700L),
+        )
     }
 
     /** One still picture on its own hardware layer, drawn once per size. */

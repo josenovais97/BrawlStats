@@ -48,6 +48,9 @@ class SupporterActivity : AppCompatActivity() {
     private var theme: BubbleLook.Theme? = null
     private var active = false
     private val handler = Handler(Looper.getMainLooper())
+
+    /** The things to try on, each with whether it is the one worn now, so a tap moves the mark and rebuilds nothing. */
+    private val cells = mutableListOf<Pair<() -> Boolean, (Boolean) -> Unit>>()
     private val from by lazy { intent.getStringExtra(FROM) ?: "" }
 
     override fun attachBaseContext(newBase: Context) {
@@ -130,6 +133,7 @@ class SupporterActivity : AppCompatActivity() {
 
     private fun paint() {
         content.removeAllViews()
+        cells.clear()
         hero()
         intent.getStringExtra(LEAD)?.takeIf { it.isNotEmpty() && !active }?.let { lead ->
             content.addView(
@@ -193,26 +197,29 @@ class SupporterActivity : AppCompatActivity() {
         }.below(12),
     )
 
-    private fun cell(on: Boolean, label: String, art: View, w: Int, onTap: () -> Unit): View = Ui.column(this, 5).apply {
+    private fun cell(worn: () -> Boolean, label: String, art: View, w: Int, onTap: () -> Unit): View = Ui.column(this, 5).apply {
         gravity = Gravity.CENTER_HORIZONTAL
         layoutParams = LinearLayout.LayoutParams(Ui.px(this@SupporterActivity, w), LinearLayout.LayoutParams.WRAP_CONTENT)
-        background = if (on) Ui.rounded(this@SupporterActivity, 0x33FFC53D, 14, 2, Ui.GOLD) else Ui.rounded(this@SupporterActivity, getColor(R.color.surface_2), 14, 2)
         setPadding(Ui.px(this@SupporterActivity, 4), Ui.px(this@SupporterActivity, 8), Ui.px(this@SupporterActivity, 4), Ui.px(this@SupporterActivity, 8))
         isClickable = true
         isFocusable = true
-        isSelected = on
         contentDescription = label
         setOnClickListener { onTap() }
         addView(art)
-        addView(Ui.text(this@SupporterActivity, label, if (Ui.room(this@SupporterActivity) < 340) 10.5f else 12f, if (on) Ui.GOLD else BattleUi.INK, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+        val name = Ui.text(this@SupporterActivity, label, if (Ui.room(this@SupporterActivity) < 340) 10.5f else 12f, BattleUi.INK, bold = true, lines = 1).apply { gravity = Gravity.CENTER }
+        addView(name)
+        val mark = { on: Boolean ->
+            background = if (on) Ui.rounded(this@SupporterActivity, 0x33FFC53D, 14, 2, Ui.GOLD) else Ui.rounded(this@SupporterActivity, getColor(R.color.surface_2), 14, 2)
+            // A new background brings its own padding.
+            setPadding(Ui.px(this@SupporterActivity, 4), Ui.px(this@SupporterActivity, 8), Ui.px(this@SupporterActivity, 4), Ui.px(this@SupporterActivity, 8))
+            isSelected = on
+            name.setTextColor(if (on) Ui.GOLD else BattleUi.INK)
+        }
+        mark(worn())
+        cells += worn to mark
     }
 
-    private fun repaint() {
-        val y = (content.parent as View).scrollY
-        paint()
-        FeedView.gameType(this, content)
-        (content.parent as View).post { (content.parent as View).scrollTo(0, y) }
-    }
+    private fun remark() = cells.forEach { (worn, mark) -> mark(worn()) }
 
     private fun rings() {
         val week = Pass.weekRing()
@@ -220,13 +227,14 @@ class SupporterActivity : AppCompatActivity() {
             addView(
                 Ui.strip(this@SupporterActivity, 8) {
                     for (r in Rings.SUPPORTERS + listOf(week, Rings.PRISM, Rings.SUNRISE).distinct()) addView(
-                        cell(r.id == ring.id, getString(r.name), Rings.preview(this@SupporterActivity, r, Ui.px(this@SupporterActivity, 48), spin = true), 92) {
+                        cell({ r.id == ring.id }, getString(r.name), Rings.preview(this@SupporterActivity, r, Ui.px(this@SupporterActivity, 48), spin = true), 92) {
                             ring = r
                             if (active) {
                                 BubbleLook.setRing(this@SupporterActivity, r.id)
                                 Stats.event(this@SupporterActivity, "app_ring_equip", mapOf("ring" to r.id, "from" to "supporter"))
                             }
-                            repaint()
+                            dress()
+                            remark()
                         },
                     )
                 },
@@ -240,7 +248,7 @@ class SupporterActivity : AppCompatActivity() {
                 Ui.row(this@SupporterActivity, 8).apply {
                     for (t in BubbleLook.THEMES.filter { it.supporter }) addView(
                         cell(
-                            t.id == theme?.id, getString(t.label),
+                            { t.id == theme?.id }, getString(t.label),
                             View(this@SupporterActivity).apply {
                                 background = BubbleLook.badge(this@SupporterActivity, t)
                                 layoutParams = LinearLayout.LayoutParams(Ui.px(this@SupporterActivity, 44), Ui.px(this@SupporterActivity, 44))
@@ -249,7 +257,8 @@ class SupporterActivity : AppCompatActivity() {
                         ) {
                             theme = t
                             if (active) BubbleLook.setTheme(this@SupporterActivity, t.id)
-                            repaint()
+                            dress()
+                            remark()
                         }.grow(),
                     )
                 },
@@ -262,12 +271,12 @@ class SupporterActivity : AppCompatActivity() {
             addView(
                 Ui.row(this@SupporterActivity, 8).apply {
                     for ((id, label) in BubbleFx.STYLES) addView(
-                        cell(active && BubbleLook.fxStyle(this@SupporterActivity) == id, getString(label), BubbleFx.sample(this@SupporterActivity, id), 0) {
+                        cell({ active && BubbleLook.fxStyle(this@SupporterActivity) == id }, getString(label), BubbleFx.sample(this@SupporterActivity, id), 0) {
                             if (active) {
                                 BubbleLook.setFxStyle(this@SupporterActivity, id)
                                 BubbleLook.setWinFx(this@SupporterActivity, true)
                                 Stats.event(this@SupporterActivity, "app_fx_style", mapOf("style" to id))
-                                repaint()
+                                remark()
                             }
                             (content.parent as ScrollView).smoothScrollTo(0, 0)
                             stage.postDelayed({ if (!isFinishing && !isDestroyed) burst(id) }, 280)
