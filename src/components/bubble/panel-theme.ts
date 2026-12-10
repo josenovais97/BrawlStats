@@ -25,6 +25,9 @@ export const PANEL_THEMES: Record<string, Theme> = {
   // Bubble Supporter themes (app 1.46): gold on dark stone, and holographic.
   obsidian: { brand: '#ffc53d', strong: '#e0a92a', ink: '#120f1a', top: '#9a90ad', depth: '#2e2938' },
   holo: { brand: '#c7a8ff', strong: '#9f7dff', ink: '#1a1033', top: '#ffb3e6', depth: '#5a8fd6' },
+  // App 1.51: two more.
+  ruby: { brand: '#ff5c7a', strong: '#e0234a', ink: '#2c0410', top: '#ffb3c2', depth: '#8f0f2a' },
+  galaxy: { brand: '#d58cff', strong: '#9a5cff', ink: '#14082e', top: '#ff9ae8', depth: '#4330c9' },
 };
 
 const KEY = 'brawlzone.bubble.theme';

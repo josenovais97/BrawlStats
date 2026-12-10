@@ -150,6 +150,8 @@ export async function GET(request: NextRequest) {
       bnames,
       modeIcons,
       supporter: supporter != null,
+      // 1.51: the ring they wear, for their picture in friends' apps.
+      ring: supporter?.ring ?? null,
       // 2026-12-02: the short profile link, for the app's Settings.
       link: supporter?.slug ? shortLink(supporter.slug) : null,
       views,

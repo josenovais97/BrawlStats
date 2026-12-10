@@ -121,6 +121,9 @@ function participants(entry: BSBattleLogEntry): BSBattlePlayer[] {
   return [];
 }
 
+/** How much wider the gap between two line-ups is than between their averages. See below. */
+const SPREAD = 2.5;
+
 /**
  * Two measured win rates turned into one head-to-head chance.
  *
@@ -135,6 +138,14 @@ function participants(entry: BSBattleLogEntry): BSBattlePlayer[] {
  * the gap, convert back. Two even sides give exactly 50%, which is the
  * property that makes the output readable as a probability at all.
  *
+ * The gap is then widened (2026-12-10). A side's number is the average of its
+ * three brawlers, but three good picks add up rather than average out, so the
+ * chance was far too close to 50%: drafts it gave 44% won 37%, and ones it
+ * gave 57% won 71%. Fitted on 362,541 Ranked games of two days against rates
+ * from the days before them, the log-odds gap belongs 2.61 times as wide
+ * (standard error 0.03); `SPREAD` is a little under that, because part of a
+ * brawler's rate is the people who play it.
+ *
  * What it is not: a fitted model of *this match*. It knows the drafts and the
  * map. It knows nothing about aim, positioning, gadget timing or who is better
  * at the game, and those decide most matches. It is the draft's chance, not
@@ -144,7 +155,7 @@ function winProbability(mine: number, theirs: number): number {
   // Clamped so a lopsided sample cannot produce an infinite log-odds.
   const clamp = (p: number) => Math.min(0.95, Math.max(0.05, p));
   const logit = (p: number) => Math.log(p / (1 - p));
-  const delta = logit(clamp(mine)) - logit(clamp(theirs));
+  const delta = SPREAD * (logit(clamp(mine)) - logit(clamp(theirs)));
   return 1 / (1 + Math.exp(-delta));
 }
 

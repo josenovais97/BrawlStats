@@ -939,6 +939,8 @@ model BubbleSupporter {
   slug      String?  @unique
   /// The profile theme (lib/supporter-theme), or null for gold.
   theme     String?
+  /// The ring on their bubble (the app's Rings), drawn round their picture in friends' apps.
+  ring      String?
 
   @@map("bubble_supporters")
 }

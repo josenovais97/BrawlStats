@@ -29,6 +29,13 @@ import { type SupporterTheme, isSupporterTheme } from '@/lib/supporter-theme';
 /** Play purchase tokens are long opaque strings; the test build sends a short stand-in. */
 const TOKEN = /^[A-Za-z0-9._:-]{2,1000}$/;
 
+/** A ring's id in the app (Rings.kt). The app ignores one it does not know, so only the shape is checked. */
+const RING = /^[a-z]{2,16}$/;
+
+export function isRingId(value: unknown): value is string {
+  return typeof value === 'string' && RING.test(value);
+}
+
 export function isSupporterToken(value: unknown): value is string {
   return typeof value === 'string' && TOKEN.test(value);
 }
@@ -42,8 +49,8 @@ function hash(token: string): string {
  * did not put it up. `status` (1.47, 2026-12-02) goes up with the badge: a
  * key of lib/supporter-status, null for none, undefined to leave it as it is.
  * `cover` likewise: the brawler id on the profile cover, null for the
- * trophy main; and `theme`, the profile's colour (lib/supporter-theme), null
- * for gold.
+ * trophy main; `theme`, the profile's colour (lib/supporter-theme), null for
+ * gold; and `ring` (1.51), the ring on their bubble, null for none.
  */
 export async function setSupporter(
   tag: string,
@@ -52,6 +59,7 @@ export async function setSupporter(
   status?: SupporterStatus | null,
   cover?: number | null,
   theme?: SupporterTheme | null,
+  ring?: string | null,
 ): Promise<'ok' | 'bad' | 'denied'> {
   const prisma = getPrisma();
   if (!prisma || !isSupporterToken(token)) return 'bad';
@@ -60,12 +68,13 @@ export async function setSupporter(
   if (on) {
     await prisma.bubbleSupporter.upsert({
       where: { tag },
-      create: { tag, tokenHash, status: status ?? null, cover: cover ?? null, theme: theme ?? null },
+      create: { tag, tokenHash, status: status ?? null, cover: cover ?? null, theme: theme ?? null, ring: ring ?? null },
       update: {
         tokenHash,
         ...(status === undefined ? {} : { status }),
         ...(cover === undefined ? {} : { cover }),
         ...(theme === undefined ? {} : { theme }),
+        ...(ring === undefined ? {} : { ring }),
       },
     });
     return 'ok';
@@ -100,6 +109,8 @@ export interface SupporterProfile {
   slug: string | null;
   /** The profile's colour, gold unless picked. */
   theme: SupporterTheme;
+  /** The ring on their bubble, or null: no ring, or an app before 1.51. */
+  ring: string | null;
 }
 
 /**
@@ -111,7 +122,7 @@ export async function supporterProfile(tag: string): Promise<SupporterProfile | 
   if (!prisma || isOptedOut(tag)) return null;
   const row = await prisma.bubbleSupporter.findUnique({
     where: { tag },
-    select: { createdAt: true, status: true, cover: true, slug: true, theme: true },
+    select: { createdAt: true, status: true, cover: true, slug: true, theme: true, ring: true },
   });
   if (!row) return null;
   return {
@@ -120,6 +131,7 @@ export async function supporterProfile(tag: string): Promise<SupporterProfile | 
     cover: row.cover,
     slug: row.slug,
     theme: isSupporterTheme(row.theme) ? row.theme : 'gold',
+    ring: row.ring,
   };
 }
 

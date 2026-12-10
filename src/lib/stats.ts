@@ -3845,6 +3845,54 @@ function scorePairings(
   return out;
 }
 
+/**
+ * The matrices loaded once and read for as many line-ups as the caller likes.
+ *
+ * The coach (lib/coach, 2026-12-10) tries every brawler a player owns in a
+ * finished draft, which is a line-up per brawler. Asking `getCounterScores`
+ * each time would read both matrices back out of the cache each time; this
+ * reads them once, filed by the named brawler, so a line-up costs a few
+ * hundred additions.
+ */
+export async function getPairingReader(
+  side: 'enemy' | 'ally',
+  windowDays = 21,
+  bracket?: number,
+): Promise<(otherIds: number[]) => Map<number, CounterScore>> {
+  const byOther = (matrix: PairingRow[]) => {
+    const out = new Map<number, PairingRow[]>();
+    for (const row of matrix) {
+      const rows = out.get(row[1]);
+      if (rows) rows.push(row);
+      else out.set(row[1], [row]);
+    }
+    return (ids: number[]) => [...new Set(ids)].flatMap((id) => out.get(id) ?? []);
+  };
+  const [matrix, overall] = await Promise.all([
+    cachedPairingMatrix(side, windowDays),
+    cachedOverallWinRates(windowDays),
+  ]);
+  const all = byOther(matrix);
+  if (!bracket) return (otherIds) => scorePairings(all(otherIds), overall, otherIds);
+
+  /*
+   * At one rank: that rank's Ranked lobbies, measured against the brawler's
+   * own rate at that rank. A brawler with too few battles against the named
+   * line-up at this rank keeps its every-rank answer rather than vanishing
+   * from the draft -- the enemy can still pick it.
+   */
+  const [rankMatrix, rankOverall] = await Promise.all([
+    cachedRankedPairingMatrix(side, windowDays, bracket),
+    cachedRankedOverallWinRates(windowDays, bracket),
+  ]);
+  const ranked = byOther(rankMatrix);
+  return (otherIds) => {
+    const atRank = scorePairings(ranked(otherIds), rankOverall, otherIds);
+    for (const [id, score] of scorePairings(all(otherIds), overall, otherIds)) if (!atRank.has(id)) atRank.set(id, score);
+    return atRank;
+  };
+}
+
 async function pairingScores(
   otherIds: number[],
   side: 'enemy' | 'ally',
@@ -3854,26 +3902,7 @@ async function pairingScores(
   if (otherIds.length === 0) return new Map();
 
   try {
-    const [matrix, overall] = await Promise.all([
-      cachedPairingMatrix(side, windowDays),
-      cachedOverallWinRates(windowDays),
-    ]);
-    const all = scorePairings(matrix, overall, otherIds);
-    if (!bracket) return all;
-
-    /*
-     * At one rank: that rank's Ranked lobbies, measured against the brawler's
-     * own rate at that rank. A brawler with too few battles against the named
-     * line-up at this rank keeps its every-rank answer rather than vanishing
-     * from the draft -- the enemy can still pick it.
-     */
-    const [rankMatrix, rankOverall] = await Promise.all([
-      cachedRankedPairingMatrix(side, windowDays, bracket),
-      cachedRankedOverallWinRates(windowDays, bracket),
-    ]);
-    const atRank = scorePairings(rankMatrix, rankOverall, otherIds);
-    for (const [id, score] of all) if (!atRank.has(id)) atRank.set(id, score);
-    return atRank;
+    return (await getPairingReader(side, windowDays, bracket))(otherIds);
   } catch (error) {
     swallow('pairingScores', error);
     return new Map();
