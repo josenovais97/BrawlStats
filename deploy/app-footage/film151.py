@@ -175,11 +175,12 @@ prefs('brawlzone-welcome', '<boolean name="bubble_used" value="true" />')
 prefs('brawlzone-pass', '<set name="owned">\n<string>prism</string>\n<string>sunrise</string>\n<string>galaxy</string>\n'
       '<string>lava</string>\n<string>spark</string>\n<string>ember</string>\n</set>')
 sh('logcat -c; logcat -b crash -c')
+live = subprocess.Popen(['adb', 'logcat', '-b', 'main,system,crash', '-v', 'time', '*:W', 'ActivityManager:I'], stdout=open(f'{OUT}/live.txt', 'w'))
 
 
 # ------------------------------------------------------------------ 1.51: the coach, the rings, what Supporters get
 import os
-ONLY = {'feed', 'perks', 'ar', 'narrow'}
+ONLY = {'home', 'feed', 'perks', 'ar', 'narrow'}
 NAV_Y = 2252
 NAV = {'home': 88, 'season': 268, 'builds': 448, 'feed': 628, 'squad': 808, 'profile': 988}
 film = json.load(open('film.json'))
