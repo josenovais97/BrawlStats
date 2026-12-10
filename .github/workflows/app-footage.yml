@@ -8,13 +8,13 @@ name: App footage
 
 on:
   push:
-    branches: [app-footage]
+    branches: [app-footage-b]
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-footage
+  group: app-footage-b
   cancel-in-progress: true
 
 jobs:
@@ -66,9 +66,9 @@ jobs:
       - name: Shoot
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-test/bubble-test.apk"
+          curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk"
           mkdir -p out
-          python3 -u deploy/app-footage/film_diag.py 2>&1 | tee out/log.txt
+          python3 -u deploy/app-footage/film_fix.py 2>&1 | tee out/log.txt
 
       - name: Machine log
         if: always()
@@ -83,9 +83,9 @@ jobs:
           date > out/when.txt
           (cd out && zip -qr ../footage.zip .)
           for try in 1 2 3; do
-            gh release delete app-footage --cleanup-tag --yes || true
+            gh release delete app-footage-b --cleanup-tag --yes || true
             sleep 4
-            gh release create app-footage footage.zip --target main --prerelease --title "App footage" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
+            gh release create app-footage-b footage.zip --target main --prerelease --title "App footage B" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
             sleep 15
           done
           exit 1
