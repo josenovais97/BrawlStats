@@ -8,25 +8,19 @@ name: App footage
 
 on:
   push:
-    branches: [app-footage-c]
+    branches: [app-footage-s]
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-footage-c
+  group: app-footage-s
   cancel-in-progress: true
 
 jobs:
   shoot:
     runs-on: ubuntu-24.04
     timeout-minutes: 50
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [plain-swiftshader_indirect-1, plain-swiftshader_indirect-2, nostretch-swiftshader_indirect-1, nostretch-swiftshader_indirect-2, still-swiftshader_indirect-1, still-swiftshader_indirect-2, pass-swiftshader_indirect-1, pass-swiftshader_indirect-2, settings-swiftshader_indirect-1, plain-swangle_indirect-1, plain-swangle_indirect-2]
-    env:
-      CASE: ${{ matrix.case }}
     steps:
       - uses: actions/checkout@v5
 
@@ -59,7 +53,7 @@ jobs:
             echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -f -n phone -k "system-images;android-34;google_apis;x86_64" -d pixel_7
             ls -la "$ANDROID_AVD_HOME"
             printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
-            nohup "$SDK/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu $(echo $CASE | cut -d- -f2) -cores 4 -memory 4096 > out/emulator.log 2>&1 &
+            nohup "$SDK/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -cores 4 -memory 4096 > out/emulator.log 2>&1 &
             timeout 500 "$SDK/platform-tools/adb" wait-for-device
             for i in $(seq 1 120); do
               [ "$("$SDK/platform-tools/adb" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
@@ -74,20 +68,11 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk"
           mkdir -p out
-          python3 -u deploy/app-footage/stress.py 2>&1 | tee out/log.txt
+          python3 -u deploy/app-footage/stills.py 2>&1 | tee out/log.txt
 
       - name: Machine log
         if: always()
         run: sudo dmesg -T | tail -60 > out/dmesg.txt; ls -la /tmp/android-* ~/.android/avd 2>/dev/null | head -40 >> out/dmesg.txt; ls -la /var/crash >> out/dmesg.txt 2>&1 || true
-
-      - name: Crash file
-        if: always()
-        run: |
-          pip install --quiet --break-system-packages minidump || pip install --quiet minidump || true
-          find /tmp/android-* -type f | xargs ls -la > out/crash-files.txt 2>&1 || true
-          for f in $(find /tmp/android-* -name "*.dmp"); do
-            timeout 200 python3 deploy/app-footage/dump.py "$f" >> out/crash-report.txt 2>&1 || true
-          done
 
       - name: Publish
         if: always()
@@ -98,9 +83,9 @@ jobs:
           date > out/when.txt
           (cd out && zip -qr ../footage.zip .)
           for try in 1 2 3; do
-            gh release delete app-footage-c-$CASE --cleanup-tag --yes || true
+            gh release delete app-footage-s --cleanup-tag --yes || true
             sleep 4
-            gh release create app-footage-c-$CASE footage.zip --target main --prerelease --title "Emulator check $CASE" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
+            gh release create app-footage-s footage.zip --target main --prerelease --title "App stills" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
             sleep 15
           done
           exit 1
