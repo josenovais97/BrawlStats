@@ -357,3 +357,5 @@ for c in 'en fr de es es-419 it pt nl pl tr fi ru zh-Hans zh-Hant ja ko ms id vi
 crash = sh('logcat -b crash -d'); open(f'{OUT}/crash.txt', 'w').write(crash)
 open(f'{OUT}/result.txt', 'w').write('done\n')
 say('done')
+live.kill()
+subprocess.run(['adb', 'kill-server'], timeout=20)

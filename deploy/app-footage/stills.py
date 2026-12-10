@@ -344,12 +344,15 @@ def pages(k, tall):
 
 
 sh('settings put global animator_duration_scale 0; settings put global transition_animation_scale 0; settings put global window_animation_scale 0')
-step('art', art)
-size(1620, 3600, 630)
-pages('n_', False)
-size(1620, 8000, 630)
-pages('t_', True)
+import sys
+if sys.argv[1] == 'n':
+    step('art', art)
+    size(1620, 3600, 630); pages('n_', False)
+else:
+    size(1620, 8000, 630); pages('t_', True)
 sh('wm size reset; wm density reset')
 crash = sh('logcat -b crash -d'); open(f'{OUT}/crash.txt', 'w').write(crash)
 open(f'{OUT}/result.txt', 'w').write(f"crashes of ours: {len(re.findall('Process: ' + re.escape(PKG), crash))}\n")
 say('done')
+live.kill()
+subprocess.run(['adb', 'kill-server'], timeout=20)

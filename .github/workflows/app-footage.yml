@@ -8,19 +8,25 @@ name: App footage
 
 on:
   push:
-    branches: [app-footage-l]
+    branches: [app-footage-p]
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-footage-l
+  group: app-footage-p
   cancel-in-progress: true
 
 jobs:
   shoot:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [n, t, l]
+    env:
+      CASE: ${{ matrix.case }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
 
@@ -68,7 +74,9 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk"
           mkdir -p out
-          python3 -u deploy/app-footage/langs.py 2>&1 | tee out/log.txt
+          if [ $CASE = l ]; then S=langs.py; else S="stills.py $CASE"; fi
+          timeout 1300 python3 -u deploy/app-footage/$S > out/log.txt 2>&1 < /dev/null || true
+          tail -5 out/log.txt
 
       - name: Machine log
         if: always()
@@ -83,9 +91,9 @@ jobs:
           date > out/when.txt
           (cd out && zip -qr ../footage.zip .)
           for try in 1 2 3; do
-            gh release delete app-footage-l --cleanup-tag --yes || true
+            gh release delete app-footage-p-$CASE --cleanup-tag --yes || true
             sleep 4
-            gh release create app-footage-l footage.zip --target main --prerelease --title "App languages" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
+            gh release create app-footage-p-$CASE footage.zip --target main --prerelease --title "App languages" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
             sleep 15
           done
           exit 1
