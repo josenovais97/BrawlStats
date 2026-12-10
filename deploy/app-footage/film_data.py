@@ -144,6 +144,143 @@ seasons = {'tag': OWN,
            'last': {'number': 50, 'from': '2026-10-15', 'to': '2026-11-19', 'games': 140, 'wins': 88, 'best': best(top[1][0]),
                     'peakIndex': 12, 'peakRank': RANKS[12], 'peakIcon': rank_icon(12)}}
 
+# 2026-12-10 (1.50): Battle History. Full games for everybody, best of three from Mythic up, plus some trophy games.
+import os
+NAMES = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), 'film_names.json')))
+ALL_B = [int(b) for b in NAMES['brawlers']]
+RANKED_MAPS = {'gemGrab': [], 'brawlBall': [], 'knockout': [], 'bounty': [], 'heist': [], 'hotZone': []}
+KNOWN_MAPS = {'bounty': ['Hideout'], 'knockout': ["Belle's Rock", 'Out in the Open'], 'hotZone': ['Ring of Fire', 'Parallel Plays'],
+              'gemGrab': ['Hard Rock Mine', 'Double Swoosh'], 'heist': ['Safe Zone', 'Kaboom Canyon'], 'brawlBall': ['Center Stage', 'Pinball Dreams']}
+for m, l in KNOWN_MAPS.items():
+    RANKED_MAPS[m] = [k for k in l if k in NAMES['maps']] or [next(iter(NAMES['maps']))]
+COUNTS = {'gemGrab': 'gemsHeld', 'brawlBall': 'goals', 'bounty': 'bountyStars', 'hotZone': 'hotZoneTime', 'heist': 'safeDamage'}
+PEOPLE = ['Rexy', 'Pixel', 'Bolt', 'Juno', 'Taz', 'Ivy', 'Orbit', 'Frost', 'Comet', 'Echo', 'Sage', 'Blaze', 'Ryder', 'Misty', 'Jett', 'Koda']
+LETTERS = '0289PYLQGRJCUV'
+
+
+def fake_tag(name):
+    r = random.Random(name)
+    return 'Q' + ''.join(r.choice(LETTERS) for _ in range(8))
+
+
+def side(win, brawlers, mode, names, tier, you=None, ranked=True):
+    out = []
+    for b, n in zip(brawlers, names):
+        k = random.randint(2, 11) if win else random.randint(0, 6)
+        d = random.randint(0, 4) if win else random.randint(2, 7)
+        q = {'b': b, 'n': n, 't': TAG_OF.get(n) or fake_tag(n), 'r': tier if ranked else random.randint(700, 1400), 'k': k, 'd': d,
+             'dm': random.randint(16000, 78000), 'h': random.randint(0, 24000), 'tk': random.randint(12000, 60000)}
+        if mode in COUNTS:
+            q['v'] = {'gemGrab': random.randint(0, 9), 'brawlBall': random.choice([0, 0, 1, 1, 2]), 'bounty': random.randint(0, 11),
+                      'hotZone': random.randint(4, 48), 'heist': random.randint(4000, 42000)}[mode]
+        if n == you:
+            q['you'] = 1
+        out.append(q)
+    return out
+
+
+TAG_OF = {p['name']: t_ for t_, p in players.items()}
+
+
+def full(ago, win, mode, mk, who, mains_, tier, mates, foes, ranked=True, picks=None, bans=None):
+    mine_b, foes_b = picks
+    a = side(win, mine_b, mode, [who] + mates, tier, who, ranked)
+    b = side(not win, foes_b, mode, foes, tier, None, ranked)
+    best_ = max(a if win else b, key=lambda q: q['k'] * 9000 + q['dm'])
+    best_['star'] = 1
+    g = {'t': t(ago), 'kind': 'R' if ranked else 'T', 'win': win, 'm': mode, 'mk': mk, 's': random.randint(75, 190), 'mine': a, 'foes': b}
+    if mode in COUNTS:
+        g['vt'] = COUNTS[mode]
+    if ranked:
+        for q, x in zip(a + b, bans):
+            q['x'] = x
+        g['bans'] = {'mine': bans[:3], 'foes': bans[3:]}
+    else:
+        g['tr'] = random.choice([8, 9, 7]) if win else random.choice([-6, -7, -5])
+    return g
+
+
+def battles(tag, streak_win, streak_len, first_ago, mains_, tier, matches=22, base=0.62):
+    """Newest first. From Mythic I (tier 13) a match is a best of three on one map."""
+    who = players[tag]['name']
+    squad_ = [n for n in ('Kiro', 'Luna', 'Mika', 'Nova') if n != who]
+    out, ago, left = [], first_ago, streak_len
+    for i in range(matches):
+        if i in (5, 9, 14, 18):
+            ago += random.choice([6, 9, 20]) * 3600
+        ranked = i % 6 != 4
+        mode = random.choice(sorted(RANKED_MAPS))
+        mk = random.choice(RANKED_MAPS[mode])
+        mates = random.sample(squad_, 1) + random.sample(PEOPLE[:5], 1) if i % 2 == 0 else random.sample(PEOPLE, 2)
+        foes = random.sample([n for n in PEOPLE if n not in mates], 3)
+        pool = random.sample(ALL_B, 11)
+        mine_b = [BID[random.choice(mains_)]] + [b for b in pool[:5]][:2]
+        foes_b = [b for b in pool[5:] if b not in mine_b][:3]
+        bans = [b for b in random.sample(ALL_B, 12) if b not in mine_b + foes_b][:6]
+        if ranked and tier >= 13:
+            win = streak_win if left > 0 else random.random() < base
+            score = [win, win] if (random.random() < 0.55 or left > 0) else random.choice([[win, not win, win], [not win, win, win]])
+            left -= len(score) if left > 0 else 0
+            run = []
+            for w in reversed(score):
+                run.append(full(ago, w, mode, mk, who, mains_, tier, mates, foes, True, (mine_b, foes_b), bans))
+                ago += random.randint(130, 230)
+            out += run
+        else:
+            win = streak_win if left > 0 else random.random() < base
+            left -= 1
+            out.append(full(ago, win, mode, mk, who, mains_, tier, mates, foes, ranked, (mine_b, foes_b), bans))
+            ago += random.randint(130, 230)
+        ago += random.randint(60, 260)
+    return out
+
+
+BATTLES = {
+    OWN: battles(OWN, True, 5, 300, mains, 14, 30, 0.66),
+    KIRO: battles(KIRO, True, 4, 900, known(['Mortis', 'Crow', 'Leon', 'Max']) or mains, 16),
+    LUNA: battles(LUNA, False, 4, 1500, known(['Piper', 'Byron', 'Gene', 'Max']) or mains, 15, base=0.5),
+    ZED: battles(ZED, True, 1, 9000, known(['Bo', 'Rico', 'Spike', 'Shelly']) or mains, 11, base=0.5),
+    MIKA: battles(MIKA, True, 6, 600, known(['Leon', 'Crow', 'Gene', 'Colt']) or mains, 19, base=0.7),
+}
+battle_answer = {'players': BATTLES, **NAMES}
+
+
+def light(g):
+    """A full game as /api/bubble/me lists it, so every page tells the same story."""
+    y = next(q for q in g['mine'] if q.get('you'))
+    return {'t': g['t'], 'win': g['win'], 'star': bool(y.get('star')), 'brawler': next((n for n, i in BID.items() if i == y['b']), '?'), 'mode': g['m'],
+            'bid': y['b'], 'map': g['mk'], 'mk': g['mk'], 'foes': [q['b'] for q in g['foes']], 'k': y['k'], 'd': y['d'], 'dmg': y['dm'], 'rk': y['r']}
+
+
+for tag_, p in players.items():
+    p['games'] = [light(g) for g in BATTLES[tag_] if g['kind'] == 'R'][:25]
+nova_games = players[OWN]['games']
+
+rnd = random.Random(7)
+squad_season = {}
+for tag_, (gm, rate, kd) in {OWN: (86, .686, 1.71), KIRO: (112, .61, 1.38), LUNA: (74, .54, 1.12), ZED: (58, .5, .97), MIKA: (140, .71, 2.04)}.items():
+    fo = gm - 8
+    deaths = int(fo * rnd.uniform(2.0, 2.9))
+    squad_season[tag_] = {'games': gm, 'wins': int(gm * rate), 'fought': fo, 'kills': int(deaths * kd), 'deaths': deaths, 'stars': int(fo * rnd.uniform(.16, .31)),
+                          'deathless': int(fo * rnd.uniform(.06, .15)), 'damage': int(fo * rnd.uniform(34000, 52000)), 'healing': int(fo * rnd.uniform(3000, 14000)), 'seconds': fo * 125}
+
+# The elo line of the season, one reading a day, ending at today's elo.
+days_in = (dt.datetime.fromtimestamp(NOW, dt.timezone.utc).date() - season_start).days
+line, e = [], 4820
+for i in range(days_in + 1):
+    line.append([(dt.datetime.fromtimestamp(NOW, dt.timezone.utc).date() - dt.timedelta(days=i)).isoformat(), max(2900, int(e))])
+    e -= rnd.choice([130, 160, 95, -60, 120, -45, 70])
+seasons['now']['series'] = list(reversed(line))
+
+
+def draft_of(g):
+    y = next(q for q in g['mine'] if q.get('you'))
+    return {'battleTime': g['t'], 'mapName': g['mk'], 'mode': g['m'], 'result': 'victory' if g['win'] else 'defeat', 'eloChange': 24 if g['win'] else -21,
+            'winChance': 0.57 if g['win'] else 0.44, 'verdict': 'draftWon' if g['win'] else 'draftLost', 'mine': [], 'theirs': [],
+            'worst': {'brawlerId': y['b'], 'againstId': g['foes'][0]['b'], 'edge': -6.2, 'battles': 412},
+            'keyEnemy': {'brawlerId': g['foes'][1]['b'], 'edge': 4.1}, 'better': {'outId': y['b'], 'inId': ALL_B[3], 'gain': 5.4}}
+
+
 review = {'latest': nova_games[0]['t'], 'newGames': 0, 'elo': 4820, 'game': None, 'games': nova_games[:3]}
 
 plan_names = known(['Piper', 'Gene', 'Byron']) or mains[:3]
@@ -193,7 +330,10 @@ routes += [
     {'path': '/api/bubble/season', 'q': {'which': 'last'}, 'body': season_last},
     {'path': '/api/bubble/season', 'body': season_now},
     {'path': '/api/bubble/seasons', 'body': seasons},
+    *[{'path': '/api/bubble/review', 'q': {'game': g['t']}, 'body': {**review, 'game': draft_of(g)}} for g in BATTLES[OWN][:40] if g['kind'] == 'R'],
     {'path': '/api/bubble/review', 'body': review},
+    {'path': '/api/bubble/battles', 'body': battle_answer},
+    {'path': '/api/bubble/squad', 'body': {'season': {'number': 51, 'from': '2026-11-19', 'to': '2026-12-17'}, 'players': squad_season}},
     {'path': '/api/bubble/plan', 'body': plan},
     {'path': '/api/bubble/teammates', 'body': teammates},
     {'path': '/api/bubble/activity', 'body': activity},

@@ -66,9 +66,9 @@ jobs:
       - name: Shoot
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-test/bubble-test.apk"
+          curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk"
           mkdir -p out
-          python3 -u deploy/app-footage/film.py 2>&1 | tee out/log.txt
+          python3 -u deploy/app-footage/film150.py 2>&1 | tee out/log.txt
 
       - name: Publish
         if: always()
