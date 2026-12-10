@@ -72,7 +72,7 @@ internal fun MainActivity.openSupporterWall() {
                                 }
                             }.grow(),
                         )
-                        addView(Ui.text(this@openSupporterWall, "›", 20f, getColor(R.color.muted), bold = true))
+                        addView(Ui.icon(this@openSupporterWall, R.drawable.ic_next, 18))
                     },
                 )
             }

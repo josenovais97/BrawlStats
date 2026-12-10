@@ -22,7 +22,7 @@ class VoiceActivity : Activity() {
         val lang = intent.getStringExtra(EXTRA_LANG) ?: AppLang.current(this)
         val listen = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, AppLang.locale(lang).toLanguageTag())
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, java.util.Locale.forLanguageTag(lang).toLanguageTag())
             .putExtra(RecognizerIntent.EXTRA_PROMPT, AppLang.wrap(this).getString(R.string.ask_voice_prompt))
             .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
         try {

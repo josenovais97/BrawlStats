@@ -46,6 +46,23 @@ object EloLog {
         }
     }
 
+    /**
+     * The elo a session moved (1.50), from the hourly readings around it: the
+     * last one before it began and the first one after it ended. Null unless
+     * both were taken close enough to belong to it.
+     */
+    fun moved(context: Context, tag: String, from: Long, to: Long): Int? {
+        val season = Alerts.last(context)?.season?.number ?: return null
+        val list = read(prefs(context).getString(key(tag, season), null))
+        // A game's time is when it ended, and the log can be a few minutes behind.
+        val before = list.lastOrNull { it.first <= from - 4 * 60_000L } ?: return null
+        val after = list.firstOrNull { it.first >= to } ?: return null
+        if (from - before.first > 12 * 60 * 60 * 1000L || after.first - to > 3 * 60 * 60 * 1000L) return null
+        // Another session between a reading and this one: the difference is not this session's alone.
+        if (Tally.battles(context, tag).any { it.at > before.first && it.at < from || it.at > to && it.at <= after.first }) return null
+        return after.second - before.second
+    }
+
     /** The phone's readings and the site's daily ones (at noon UTC), oldest first. */
     fun points(context: Context, tag: String, season: Int?): List<Pair<Long, Int>> {
         if (season == null) return emptyList()

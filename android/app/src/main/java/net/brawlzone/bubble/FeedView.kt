@@ -41,23 +41,22 @@ object FeedView {
 
         view.background = card(activity, Feed.color(post))
         val avatar = view.findViewById<ImageView>(R.id.post_avatar)
-        val emoji = view.findViewById<TextView>(R.id.post_emoji)
-        emoji.text = Feed.emoji(post)
+        val mark = view.findViewById<ImageView>(R.id.post_emoji)
+        mark.setImageResource(Feed.art(post))
         val name = view.findViewById<TextView>(R.id.post_name)
         if (post.kind == "awards") {
             // Squad awards are about everyone: the medal stands in for a face.
             name.text = activity.getString(R.string.feed_title)
             avatar.setImageDrawable(null)
-            emoji.visibility = View.GONE
-            avatar.setImageBitmap(null)
-            avatar.scaleType = ImageView.ScaleType.CENTER
-            avatar.setImageDrawable(EmojiDrawable(Feed.emoji(post), px(26).toFloat()))
+            mark.visibility = View.GONE
+            avatar.scaleType = ImageView.ScaleType.FIT_CENTER
+            avatar.setImageResource(Feed.art(post))
         } else {
             name.text = post.name
             name.setTextColor(activity.getColor(if (post.tag == me) R.color.brand else R.color.foreground))
             avatar.scaleType = ImageView.ScaleType.CENTER_CROP
             avatar.setImageDrawable(null)
-            emoji.visibility = View.VISIBLE
+            mark.visibility = View.VISIBLE
             load(activity, avatar, post.icon)
         }
         view.findViewById<TextView>(R.id.post_time).text =
@@ -113,13 +112,17 @@ object FeedView {
         val mine = Feed.mine(app, post.id)
         val supporter = Supporter.active(app)
 
-        fun chip(key: String, glyph: String, gold: Boolean, locked: Boolean): TextView {
+        fun chip(key: String, gold: Boolean, locked: Boolean): View {
             val count = all.count { it.r == key }
-            val chip = TextView(activity).apply {
-                text = if (count > 0) "$glyph $count" else glyph
-                textSize = 15f
+            val chip = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER
-                setTextColor(activity.getColor(R.color.foreground))
+                minimumHeight = px(38)
+                contentDescription = key
+                isClickable = true
+                isFocusable = true
+                addView(Ui.icon(activity, Icons.reaction(key), 24))
+                if (count > 0) addView(Ui.text(activity, " $count", 13f, if (mine == key) Ui.GOLD else 0xFFEEF1FA.toInt(), bold = true, lines = 1))
                 if (gold && mine != key) {
                     // 1.47: the supporter reactions sit on a gold rim.
                     background = android.graphics.drawable.GradientDrawable().apply {
@@ -130,7 +133,7 @@ object FeedView {
                 } else {
                     setBackgroundResource(if (mine == key) R.drawable.chip_active else R.drawable.chip)
                 }
-                setPadding(px(9), px(5), px(9), px(8))
+                setPadding(px(4), px(4), px(4), px(6))
                 alpha = if (locked && count == 0) 0.5f else if (mine != null && mine != key && count == 0) 0.6f else 1f
             }
             chip.setOnClickListener {
@@ -160,8 +163,8 @@ object FeedView {
 
         val bar = view.findViewById<LinearLayout>(R.id.post_bar)
         bar.removeAllViews()
-        for ((key, glyph) in Feed.REACTIONS) {
-            bar.addView(chip(key, glyph, gold = false, locked = false), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = px(5) })
+        for ((key, _) in Feed.REACTIONS) {
+            bar.addView(chip(key, gold = false, locked = false), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = px(5) })
         }
         /*
          * 1.47: the supporter row. A supporter always has it; anyone else sees
@@ -175,8 +178,8 @@ object FeedView {
         val used = all.any { r -> Feed.SUPPORTER_REACTIONS.any { it.first == r.r } }
         gold.visibility = if (canSend || (Ads.SOLD && used)) View.VISIBLE else View.GONE
         if (gold.visibility == View.VISIBLE) {
-            for ((key, glyph) in Feed.SUPPORTER_REACTIONS) {
-                gold.addView(chip(key, glyph, gold = true, locked = !canSend), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = px(5) })
+            for ((key, _) in Feed.SUPPORTER_REACTIONS) {
+                gold.addView(chip(key, gold = true, locked = !canSend), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = px(5) })
             }
             // Three chips at the width of the six above, starting under the first.
             gold.addView(View(activity), LinearLayout.LayoutParams(0, 1, 3f))
@@ -225,6 +228,7 @@ object FeedView {
 
     /** The app's display face on bold Latin text, as on the app screen. */
     fun gameType(activity: Activity, root: View) {
+        Icons.dress(root)
         if (AppLang.byCode(AppLang.current(activity))?.latin == false) return
         val display = androidx.core.content.res.ResourcesCompat.getFont(activity, R.font.lilita_one) ?: return
         val large = 15f * activity.resources.displayMetrics.scaledDensity
@@ -237,22 +241,5 @@ object FeedView {
             }
         }
         walk(root)
-    }
-
-    /** An emoji as a drawable, for the awards card's "face". */
-    private class EmojiDrawable(private val glyph: String, size: Float) : Drawable() {
-        private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = size
-            textAlign = android.graphics.Paint.Align.CENTER
-        }
-        override fun draw(canvas: android.graphics.Canvas) {
-            val b = bounds
-            val y = b.exactCenterY() - (paint.descent() + paint.ascent()) / 2
-            canvas.drawText(glyph, b.exactCenterX(), y, paint)
-        }
-        override fun setAlpha(alpha: Int) { paint.alpha = alpha }
-        override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) { paint.colorFilter = colorFilter }
-        @Deprecated("Deprecated in Java")
-        override fun getOpacity(): Int = android.graphics.PixelFormat.TRANSLUCENT
     }
 }

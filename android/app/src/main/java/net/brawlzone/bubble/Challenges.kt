@@ -217,17 +217,14 @@ internal fun MainActivity.paintChallenges() {
     box.visibility = View.VISIBLE
     val card = Ui.card(this, 10)
     card.addView(
-        Ui.row(this, 10).apply {
-            gravity = Gravity.CENTER_VERTICAL
-            addView(Ui.text(this@paintChallenges, "⚔️", 22f))
-            addView(Ui.text(this@paintChallenges, getString(R.string.challenge_title), 16f, bold = true, lines = 1).grow())
-        },
+        Ui.heading(this, R.drawable.ic_versus, getString(R.string.challenge_title)),
     )
     val races = Challenges.races(this)
     if (races.isEmpty()) card.addView(Ui.text(this, getString(R.string.challenge_empty), 13f, Ui.MUTED, lines = 3))
     for (r in races) card.addView(raceRow(r, me.name, r.other in friends))
     card.addView(Ui.button(this, getString(R.string.challenge_new)) { pickChallenge() })
     box.addView(card)
+    gameType(box)
 }
 
 private fun MainActivity.raceRow(r: Challenges.Race, myName: String, friend: Boolean): View = Ui.column(this, 4).apply {

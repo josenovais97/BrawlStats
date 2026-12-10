@@ -282,7 +282,8 @@ object Widgets {
         val goal = Goal.goal(context)
         if (goal > 0) {
             v.setViewVisibility(R.id.widget_rank_goal, View.VISIBLE)
-            v.setTextViewText(R.id.widget_rank_streak, "\uD83D\uDD25 " + Goal.streak(context, me.tag))
+            v.setTextViewText(R.id.widget_rank_streak, Goal.streak(context, me.tag).toString())
+            v.setTextViewCompoundDrawablesRelative(R.id.widget_rank_streak, R.drawable.mini_fire, 0, 0, 0)
             v.setTextViewText(
                 R.id.widget_rank_today,
                 local.getString(R.string.widget_today, Goal.todayWins(context, me.tag).coerceAtMost(goal), goal),
@@ -379,7 +380,8 @@ object Widgets {
                 else -> local.getString(R.string.widget_trophies_left, hours)
             }
             v.setTextViewText(row.sub, listOfNotNull(who?.name, left.takeIf { it.isNotEmpty() }).joinToString(" · "))
-            v.setTextViewText(row.count, who?.trophies?.let { "🏆 " + fmt.format(it) } ?: "")
+            v.setTextViewText(row.count, who?.trophies?.let { fmt.format(it) } ?: "")
+            v.setTextViewCompoundDrawablesRelative(row.count, if (who?.trophies != null) R.drawable.mini_trophy else 0, 0, 0, 0)
             portrait(context, v, row.face, who?.icon, hideWhenMissing = false)
         }
         return v
@@ -440,7 +442,8 @@ object Widgets {
                 if (today >= target) local.getString(R.string.widget_goal_done, target) else local.getString(R.string.widget_goal_today, today.coerceAtMost(target), target),
             )
             val streak = Goal.streak(context, tag)
-            v.setTextViewText(R.id.widget_goal_streak, if (streak >= 2) "🔥 $streak" else "")
+            v.setTextViewText(R.id.widget_goal_streak, if (streak >= 2) streak.toString() else "")
+            v.setTextViewCompoundDrawablesRelative(R.id.widget_goal_streak, if (streak >= 2) R.drawable.mini_fire else 0, 0, 0, 0)
         } else {
             v.setViewVisibility(R.id.widget_goal_today_row, View.GONE)
         }

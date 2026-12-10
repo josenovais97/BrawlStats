@@ -62,7 +62,7 @@ internal fun MainActivity.paintStart() {
         Triple(getString(R.string.start_bubble), Start.bubbleDone(this)) { findViewById<View>(R.id.start).performClick() },
         Triple(getString(R.string.start_goal), Start.goalDone(this)) {
             selectTab(Tabs.SEASON)
-            findViewById<View>(R.id.season_goal_row).performClick()
+            pickGoal()
         },
         Triple(getString(R.string.start_share), Start.shareDone(this)) { Share.rank(this) },
     )
@@ -86,10 +86,10 @@ internal fun MainActivity.paintStart() {
             Ui.row(this, 10).apply {
                 gravity = Gravity.CENTER_VERTICAL
                 minimumHeight = Ui.px(this@paintStart, 40)
-                addView(Ui.text(this@paintStart, if (ok) "✅" else "⬜", 16f))
+                addView(Ui.icon(this@paintStart, if (ok) R.drawable.ic_done else R.drawable.ic_todo, 22))
                 addView(Ui.text(this@paintStart, label, 14f, if (ok) Ui.MUTED else 0xFFEEF1FA.toInt(), bold = !ok, lines = 2).grow())
                 if (!ok) {
-                    addView(Ui.text(this@paintStart, "›", 20f, Ui.GOLD, bold = true))
+                    addView(Ui.icon(this@paintStart, R.drawable.ic_next, 18))
                     isClickable = true
                     isFocusable = true
                     setOnClickListener { go() }

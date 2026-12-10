@@ -8,6 +8,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import net.brawlzone.bubble.Ui.below
 import net.brawlzone.bubble.Ui.grow
 
 /**
@@ -22,7 +23,8 @@ internal object SettingsPages {
         R.id.settings_widgets_caption, R.id.settings_app_caption,
     )
     val NAMES = arrayOf("account", "alerts", "look", "widgets", "app")
-    val ICONS = arrayOf("👤", "🔔", "🫧", "🧱", "🌍")
+    val ICONS = intArrayOf(R.drawable.fk_player, R.drawable.fk_megaphone, R.drawable.fk_design, R.drawable.fk_news, R.drawable.fk_settings)
+    val COLORS = intArrayOf(0xFF2F4FB8.toInt(), 0xFFB0512A.toInt(), 0xFF7C3FB5.toInt(), 0xFF1F8A78.toInt(), 0xFF3A5A8C.toInt())
     const val ACCOUNT = 0
 
     /** The open group, or -1 for the menu. */
@@ -92,28 +94,59 @@ internal fun MainActivity.paintSettingsPages() {
         val hidden = ownVisibility[view] ?: view.visibility.also { ownVisibility[view] = it }
         view.visibility = if (group == open && view.id !in SettingsPages.CAPTIONS) hidden else View.GONE
     }
-    val title = findViewById<TextView>(R.id.settings_title)
-    title.text = if (open < 0) getString(R.string.tab_settings) else "‹  " + groupTitle(open)
-    title.isClickable = open >= 0
-    title.setOnClickListener(if (open >= 0) View.OnClickListener { openSettingsGroup(-1) } else null)
+    paintTopBar()
     val menu = findViewById<LinearLayout>(R.id.settings_menu)
     menu.removeAllViews()
-    menu.visibility = if (open < 0) View.VISIBLE else View.GONE
+    // The account's own page keeps the card on top: whose tag the button under it changes.
+    val mine = open == SettingsPages.ACCOUNT && Account.tag(this).isNotEmpty()
+    menu.visibility = if (open < 0 || mine) View.VISIBLE else View.GONE
+    if (mine) {
+        menu.addView(accountCard(link = false))
+        gameType(menu)
+    }
     if (open >= 0) return
+    menu.addView(accountCard())
+    // The other four as tiles, like Home's: what each is for shows at a glance.
     menu.addView(
-        Ui.card(this, 0).apply {
-            setPadding(0, 0, 0, 0)
-            for (i in SettingsPages.CAPTIONS.indices) {
-                if (i > 0) addView(View(this@paintSettingsPages).apply {
-                    setBackgroundColor(getColor(R.color.surface_3))
-                    layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this@paintSettingsPages, 1))
-                })
-                addView(menuRow(i))
-            }
-        },
+        homeGrid(
+            (1 until SettingsPages.CAPTIONS.size).map { i ->
+                HomeTile(groupTitle(i), summary(i), SettingsPages.ICONS[i], SettingsPages.COLORS[i]) { openSettingsGroup(i) }
+            },
+        ).below(12),
     )
     if (Ads.SOLD) menu.addView(adsCard())
     gameType(menu)
+}
+
+/** The bar's title on this page: the open group, or Settings. */
+internal fun MainActivity.settingsTitle(): String =
+    if (SettingsPages.open < 0) getString(R.string.tab_settings) else groupTitle(SettingsPages.open)
+
+/** Whose app it is: the player's icon, name, rank and tag, and the way into Account. */
+private fun MainActivity.accountCard(link: Boolean = true): View {
+    val tag = Account.tag(this)
+    val me = Me.last(this)?.takeIf { tag.isNotEmpty() }
+    val (frame, body) = Ui.hero(this, if (me?.rank != null) Ui.rankColor(me.rankIndex) else SettingsPages.COLORS[SettingsPages.ACCOUNT])
+    if (link) {
+        frame.isClickable = true
+        frame.isFocusable = true
+        frame.setOnClickListener { openSettingsGroup(SettingsPages.ACCOUNT) }
+    }
+    body.addView(
+        Ui.row(this, 13).apply {
+            if (me?.iconUrl != null) addView(Ui.image(this@accountCard, 62, 16).also { Ui.load(this@accountCard, it, me.iconUrl) })
+            else addView(Ui.icon(this@accountCard, R.drawable.fk_player, 58))
+            addView(
+                Ui.column(this@accountCard, 2).apply {
+                    addView(Ui.text(this@accountCard, me?.name ?: getString(R.string.account_caption).let { Ui.sentence(this@accountCard, it) }, 20f, if (me != null && Supporter.badgeShown(this@accountCard)) Supporter.GOLD else 0xFFFFFFFF.toInt(), bold = true, lines = 1))
+                    val line = if (tag.isEmpty()) getString(R.string.squad_no_tag) else listOfNotNull(me?.rank, "#$tag").joinToString(" · ")
+                    addView(Ui.text(this@accountCard, line, 13f, 0xFFE4EAFF.toInt(), lines = 2))
+                }.grow(),
+            )
+            if (link) addView(Ui.icon(this@accountCard, R.drawable.ic_next, 20))
+        },
+    )
+    return frame
 }
 
 /**
@@ -126,10 +159,10 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
     (layoutParams as LinearLayout.LayoutParams).topMargin = Ui.px(this@adsCard, 12)
     val rows = mutableListOf<View>()
     if (Ads.removed(this@adsCard)) {
-        rows += plainRow("✨", getString(R.string.ads_removed_title), getString(R.string.ads_removed_sub), null)
+        rows += plainRow(R.drawable.fk_supporter, getString(R.string.ads_removed_title), getString(R.string.ads_removed_sub), null)
         // 1.47: whether friends see the badge (a gold name) and can get supporter reactions.
         rows += switchRow(
-            "🏅",
+            R.drawable.fk_crown,
             getString(R.string.badge_title),
             getString(R.string.badge_body) + " " + getString(R.string.badge_wall),
             Supporter.showBadge(this@adsCard),
@@ -137,19 +170,19 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
             Supporter.setShowBadge(this@adsCard, on)
         }
         // 2026-12-02: the status line on the brawlzone.net profile.
-        rows += plainRow("💬", getString(R.string.status_title), Supporter.statusName(this@adsCard) ?: getString(R.string.status_none)) {
+        rows += plainRow(R.drawable.pin_lol, getString(R.string.status_title), Supporter.statusName(this@adsCard) ?: getString(R.string.status_none)) {
             pickStatus()
         }
         // The brawler on the profile's cover, and the short profile link.
-        rows += plainRow("🖼️", getString(R.string.cover_title), Supporter.coverName(this@adsCard) ?: getString(R.string.cover_auto)) {
+        rows += plainRow(R.drawable.fk_skins, getString(R.string.cover_title), Supporter.coverName(this@adsCard) ?: getString(R.string.cover_auto)) {
             Face.pickCover(this@adsCard) { paintSettingsPages() }
         }
         // The profile's colour: gold, diamond, ruby, emerald or galaxy.
-        rows += plainRow("🎨", getString(R.string.theme_title), Supporter.themeName(this@adsCard)) {
+        rows += plainRow(R.drawable.pin_paint, getString(R.string.theme_title), Supporter.themeName(this@adsCard)) {
             pickTheme()
         }
         Supporter.link(this@adsCard)?.let { link ->
-            rows += plainRow("🔗", getString(R.string.link_title), link.removePrefix("https://")) {
+            rows += plainRow(R.drawable.ic_link, getString(R.string.link_title), link.removePrefix("https://")) {
                 Stats.event(this@adsCard, "app_profile_link")
                 runCatching {
                     startActivity(
@@ -164,15 +197,15 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
     } else {
         val price = Ads.price()
         rows += plainRow(
-            "⭐",
+            R.drawable.fk_supporter,
             getString(R.string.ads_remove_title),
             if (price != null) getString(R.string.ads_remove_price, price) else getString(R.string.ads_remove_once),
         ) { Ads.buy(this@adsCard) }
-        rows += plainRow("↺", getString(R.string.ads_restore), "") { Ads.restore(this@adsCard) }
+        rows += plainRow(R.drawable.fk_reload, getString(R.string.ads_restore), "") { Ads.restore(this@adsCard) }
     }
-    rows += plainRow("👑", getString(R.string.wall_title), getString(R.string.wall_sub)) { openSupporterWall() }
+    rows += plainRow(R.drawable.fk_podium, getString(R.string.wall_title), getString(R.string.wall_sub)) { openSupporterWall() }
     if (Ads.privacyChoicesNeeded(this@adsCard)) {
-        rows += plainRow("🛡️", getString(R.string.ads_privacy), "") { Ads.showPrivacyChoices(this@adsCard) }
+        rows += plainRow(R.drawable.fk_shield, getString(R.string.ads_privacy), "") { Ads.showPrivacyChoices(this@adsCard) }
     }
     for ((i, row) in rows.withIndex()) {
         if (i > 0) addView(View(this@adsCard).apply {
@@ -199,11 +232,28 @@ private fun MainActivity.pickStatus() {
         .show()
 }
 
+private fun themeColor(key: String): Int = when (key) {
+    "diamond" -> 0xFF4FD8F5
+    "ruby" -> 0xFFE0304A
+    "emerald" -> 0xFF26C26A
+    "galaxy" -> 0xFFA64DF0
+    else -> 0xFFFFC53D
+}.toInt()
+
 /** The theme picker (2026-12-02): Supporter.THEMES, the profile and share cards in that colour. */
 private fun MainActivity.pickTheme() {
     val keys = Supporter.THEMES.map { it.first }
-    val dots = listOf("🟡", "💎", "🔴", "🟢", "🌌")
-    val names = Supporter.THEMES.mapIndexed { i, it -> "${dots[i]}  ${getString(it.second)}" }.toTypedArray()
+    val names = Supporter.THEMES.map { (key, label) ->
+        val dot = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.OVAL
+            setColor(themeColor(key))
+            setStroke(Ui.px(this@pickTheme, 2), Ui.OUTLINE)
+            setBounds(0, 0, Ui.px(this@pickTheme, 18), Ui.px(this@pickTheme, 18))
+        }
+        android.text.SpannableStringBuilder("   ").append(getString(label)).apply {
+            setSpan(android.text.style.ImageSpan(dot, android.text.style.ImageSpan.ALIGN_BASELINE), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+    }.toTypedArray<CharSequence>()
     androidx.appcompat.app.AlertDialog.Builder(this)
         .setTitle(R.string.theme_title)
         .setSingleChoiceItems(names, keys.indexOf(Supporter.theme(this)).coerceAtLeast(0)) { dialog, which ->
@@ -218,7 +268,7 @@ private fun MainActivity.pickTheme() {
 }
 
 /** A plain row with a switch at its end (1.47). */
-private fun MainActivity.switchRow(icon: String, title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit): View {
+private fun MainActivity.switchRow(icon: Int, title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit): View {
     val row = plainRow(icon, title, sub, null) as android.view.ViewGroup
     row.addView(
         android.widget.Switch(this).apply {
@@ -230,7 +280,7 @@ private fun MainActivity.switchRow(icon: String, title: String, sub: String, che
 }
 
 /** A row like the menu's own, for things that are not a group. */
-private fun MainActivity.plainRow(icon: String, title: String, sub: String, onTap: (() -> Unit)?): View = Ui.row(this, 14).apply {
+private fun MainActivity.plainRow(icon: Int, title: String, sub: String, onTap: (() -> Unit)?): View = Ui.row(this, 14).apply {
     minimumHeight = Ui.px(this@plainRow, 60)
     val p = Ui.px(this@plainRow, 16)
     setPadding(p, Ui.px(this@plainRow, 8), p, Ui.px(this@plainRow, 8))
@@ -240,11 +290,7 @@ private fun MainActivity.plainRow(icon: String, title: String, sub: String, onTa
         setOnClickListener { onTap() }
     }
     addView(
-        Ui.text(this@plainRow, icon, 18f).apply {
-            gravity = android.view.Gravity.CENTER
-            background = Ui.rounded(this@plainRow, getColor(R.color.surface_3), 13, 0)
-            layoutParams = LinearLayout.LayoutParams(Ui.px(this@plainRow, 42), Ui.px(this@plainRow, 42))
-        },
+        Ui.iconTile(this@plainRow, icon, 44),
     )
     addView(
         Ui.column(this@plainRow, 1).apply {
@@ -252,36 +298,12 @@ private fun MainActivity.plainRow(icon: String, title: String, sub: String, onTa
             if (sub.isNotEmpty()) addView(Ui.text(this@plainRow, sub, 12.5f, Ui.MUTED, lines = 2))
         }.grow(),
     )
-    if (onTap != null) addView(Ui.text(this@plainRow, "›", 22f, getColor(R.color.muted), bold = true))
+    if (onTap != null) addView(Ui.icon(this@plainRow, R.drawable.ic_next, 18))
 }
 
 private fun MainActivity.groupTitle(i: Int): String = getString(
     listOf(R.string.account_caption, R.string.alerts_caption, R.string.look_caption, R.string.widgets_caption, R.string.app_caption)[i],
 ).lowercase(AppLang.locale(AppLang.current(this))).replaceFirstChar { it.titlecase(AppLang.locale(AppLang.current(this))) }
-
-private fun MainActivity.menuRow(i: Int): View = Ui.row(this, 14).apply {
-    minimumHeight = Ui.px(this@menuRow, 68)
-    val p = Ui.px(this@menuRow, 16)
-    setPadding(p, Ui.px(this@menuRow, 8), p, Ui.px(this@menuRow, 8))
-    isClickable = true
-    isFocusable = true
-    setOnClickListener { openSettingsGroup(i) }
-    addView(
-        Ui.text(this@menuRow, SettingsPages.ICONS[i], 20f).apply {
-            gravity = android.view.Gravity.CENTER
-            background = Ui.rounded(this@menuRow, getColor(R.color.surface_3), 13, 0)
-            layoutParams = LinearLayout.LayoutParams(Ui.px(this@menuRow, 42), Ui.px(this@menuRow, 42))
-        },
-    )
-    addView(
-        Ui.column(this@menuRow, 1).apply {
-            addView(Ui.text(this@menuRow, groupTitle(i), 16f, bold = true, lines = 1))
-            val sub = summary(i)
-            if (sub.isNotEmpty()) addView(Ui.text(this@menuRow, sub, 12.5f, Ui.MUTED, lines = 1))
-        }.grow(),
-    )
-    addView(Ui.text(this@menuRow, "›", 22f, getColor(R.color.muted), bold = true))
-}
 
 /** One line of what is set in each group, from the settings themselves. */
 private fun MainActivity.summary(i: Int): String = when (i) {
@@ -309,8 +331,11 @@ internal fun MainActivity.wireRefresh() {
         else (findViewById<View>(Tabs.PAGES[tab]) as? ScrollView)?.canScrollVertically(-1) ?: false
     }
     pull.setOnRefreshListener {
-        if (webTabs.isWeb(tab)) webTabs.reload(tab) { pull.isRefreshing = false }
-        else pullRefresh { pull.isRefreshing = false }
+        when {
+            webTabs.isWeb(tab) -> webTabs.reload(tab) { pull.isRefreshing = false }
+            tab == Tabs.SETTINGS -> pullRefresh { pull.isRefreshing = false }
+            else -> refreshTab(tab, force = true)
+        }
     }
     val density = resources.displayMetrics.density
     seasonSwipe = GestureDetector(

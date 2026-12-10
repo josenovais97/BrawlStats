@@ -97,6 +97,7 @@ object Friends {
         writeTags(context, tags(context) - tag)
         prefs(context).edit().remove("me_$tag").remove("best_$tag").remove("season_$tag").apply()
         Tally.forget(context, tag)
+        Battles.forget(context, tag)
     }
 
     fun last(context: Context, tag: String): Me.Data? =

@@ -44,24 +44,28 @@ object Sets {
         val star get() = games.any { it.star }
     }
 
-    fun group(battles: List<Tally.Battle>): List<GameSet> {
-        val out = mutableListOf<MutableList<Tally.Battle>>()
-        for (b in battles.sortedBy { it.at }) {
+    fun group(battles: List<Tally.Battle>): List<GameSet> = runs(battles.map { it to Row(it.at, it.win, it.rk, it.mapKey ?: it.map) }).map { GameSet(it) }
+
+    /** What the rule reads of a game, whichever list it comes from (Tally, or 1.50's Battles). */
+    data class Row(val at: Long, val win: Boolean, val tier: Int, val map: String?)
+
+    /** The rule itself: the games of each set together, oldest first. */
+    fun <T> runs(games: List<Pair<T, Row>>): List<List<T>> {
+        val out = mutableListOf<MutableList<Pair<T, Row>>>()
+        for (g in games.sortedBy { it.second.at }) {
             val open = out.lastOrNull()
-            if (open != null && joins(open, b)) open += b else out += mutableListOf(b)
+            if (open != null && joins(open.map { it.second }, g.second)) open += g else out += mutableListOf(g)
         }
-        return out.map { GameSet(it) }
+        return out.map { run -> run.map { it.first } }
     }
 
-    private fun joins(open: List<Tally.Battle>, b: Tally.Battle): Boolean {
+    private fun joins(open: List<Row>, b: Row): Boolean {
         val last = open.last()
         val wins = open.count { it.win }
         if (wins >= 2 || open.size - wins >= 2) return false
-        if (b.rk in 1 until MYTHIC || last.rk in 1 until MYTHIC) return false
+        if (b.tier in 1 until MYTHIC || last.tier in 1 until MYTHIC) return false
         if (b.at - last.at > GAP_MS || b.at < last.at) return false
-        val map = b.mapKey ?: b.map
-        val lastMap = last.mapKey ?: last.map
-        return map != null && map == lastMap
+        return b.map != null && b.map == last.map
     }
 
     /** Sets won and lost, sweeps, comebacks and the decider's record, over decided best-of-threes. */

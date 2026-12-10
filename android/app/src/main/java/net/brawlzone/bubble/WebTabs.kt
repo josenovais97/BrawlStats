@@ -336,7 +336,7 @@ internal class WebTabs(private val activity: MainActivity) {
             val app = activity.applicationContext
             if (!Daily.record(app, day, mode, solved, guesses)) return
             activity.runOnUiThread {
-                if (!activity.isFinishing && !activity.isDestroyed) activity.paintDaily()
+                if (!activity.isFinishing && !activity.isDestroyed) activity.paintHomeTiles()
             }
         }
     }

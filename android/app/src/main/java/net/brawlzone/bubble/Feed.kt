@@ -372,20 +372,20 @@ object Feed {
         }
     }
 
-    /** The emoji that marks each kind of post. */
-    fun emoji(p: Post): String = when (p.kind) {
-        "rank" -> "🎉"
-        "pass" -> "👀"
-        "streak" -> "🔥"
-        "tilt" -> "🫠"
-        "session" -> if (p.args.optBoolean("hot")) "📈" else "😵"
-        "lead" -> "👑"
-        "duel" -> "🏆"
-        "mvp" -> "⭐"
-        "awards" -> "🏅"
-        "challenge" -> "⚔️"
-        "daily" -> "🧩"
-        else -> "✨"
+    /** The picture that marks each kind of post. */
+    fun art(p: Post): Int = when (p.kind) {
+        "rank" -> R.drawable.fk_up
+        "pass" -> R.drawable.fk_eyes
+        "streak" -> R.drawable.fk_fire
+        "tilt" -> R.drawable.pin_phew
+        "session" -> if (p.args.optBoolean("hot")) R.drawable.ic_trophy else R.drawable.pin_sad
+        "lead" -> R.drawable.fk_crown
+        "duel" -> R.drawable.ic_trophy
+        "mvp" -> R.drawable.ic_star
+        "awards" -> R.drawable.fk_podium
+        "challenge" -> R.drawable.ic_versus
+        "daily" -> R.drawable.fk_daily
+        else -> R.drawable.fk_news
     }
 
     /** Each kind's colour, for the card's glow. */

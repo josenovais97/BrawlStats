@@ -113,21 +113,22 @@ internal fun MainActivity.friendSheet(row: Friends.Row) {
         )
         val bar = Ui.row(this, 6).below(6) as LinearLayout
         val choices = Feed.REACTIONS + if (Supporter.active(this)) Feed.SUPPORTER_REACTIONS else emptyList()
-        for ((key, glyph) in choices) {
+        for ((key, _) in choices) {
             bar.addView(
-                TextView(this).apply {
-                    text = glyph
-                    textSize = 21f
-                    gravity = Gravity.CENTER
+                android.widget.ImageView(this).apply {
+                    setImageResource(Icons.reaction(key))
+                    scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+                    val inset = Ui.px(this@friendSheet, 7)
+                    setPadding(inset, inset, inset, inset)
                     background = Ui.rounded(this@friendSheet, if (key == mine) 0x55FFC53D else getColor(R.color.surface_2), 12, if (key == mine) 2 else 0, Ui.GOLD)
                     isClickable = true
                     isFocusable = true
-                    contentDescription = glyph
+                    contentDescription = key
                     setOnClickListener {
                         Feed.reactLocal(app, id, key)
                         Stats.event(app, "app_friend_cheer", mapOf("r" to key, "win" to streak.win))
                         if (real) Thread { Feed.send(app, id, key) }.start()
-                        Toast.makeText(this@friendSheet, getString(R.string.friend_sent, glyph, friend.name), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@friendSheet, Icons.plain(getString(R.string.friend_sent, Feed.glyph(key), friend.name)).replaceFirstChar { it.uppercase() }, Toast.LENGTH_SHORT).show()
                         dialog.dismiss()
                     }
                 },

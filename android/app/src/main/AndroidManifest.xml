@@ -166,6 +166,11 @@
             android:name=".PassActivity"
             android:exported="false" />
 
+        <!-- One match of Battle History (1.50): both teams, the bans, the scoreboard. -->
+        <activity
+            android:name=".BattleActivity"
+            android:exported="false" />
+
         <!-- The squad feed (1.42): posts about the player and their friends, with reactions. -->
         <activity
             android:name=".FeedActivity"

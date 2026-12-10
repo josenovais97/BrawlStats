@@ -13,7 +13,11 @@ import org.json.JSONObject
  */
 object SquadSeason {
 
-    data class Row(val games: Int, val wins: Int, val fought: Int, val kills: Int, val deaths: Int)
+    data class Row(
+        val games: Int, val wins: Int, val fought: Int, val kills: Int, val deaths: Int,
+        /** 1.50, over the fought games: Star Player, games without dying, damage and healing in all. */
+        val stars: Int = 0, val deathless: Int = 0, val damage: Long = 0, val healing: Long = 0,
+    )
 
     private const val PREFS = "brawlzone-squad-season"
     private const val KEY = "data"
@@ -35,7 +39,7 @@ object SquadSeason {
         val players = runCatching { JSONObject(prefs(context).getString(KEY, null) ?: return emptyMap()).optJSONObject("players") }.getOrNull() ?: return emptyMap()
         return players.keys().asSequence().mapNotNull { tag ->
             val o = players.optJSONObject(tag) ?: return@mapNotNull null
-            tag to Row(o.optInt("games"), o.optInt("wins"), o.optInt("fought"), o.optInt("kills"), o.optInt("deaths"))
+            tag to Row(o.optInt("games"), o.optInt("wins"), o.optInt("fought"), o.optInt("kills"), o.optInt("deaths"), o.optInt("stars"), o.optInt("deathless"), o.optLong("damage"), o.optLong("healing"))
         }.toMap()
     }
 

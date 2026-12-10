@@ -20,7 +20,7 @@ internal object PassBoost {
             left > 0 -> {
                 view.visibility = View.VISIBLE
                 val hours = ((left + 3_599_999L) / 3_600_000L).toInt().coerceAtLeast(1)
-                view.text = activity.getString(R.string.pass_boost_on, hours)
+                view.text = Icons.rich(activity, activity.getString(R.string.pass_boost_on, hours), view.textSize)
                 view.setOnClickListener(null)
                 view.isClickable = false
             }

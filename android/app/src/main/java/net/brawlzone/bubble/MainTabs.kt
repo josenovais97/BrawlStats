@@ -45,12 +45,15 @@ internal object Tabs {
     const val BUILDS = 3
     const val SQUAD = 4
     const val SETTINGS = 5
-    // 1.47 (owner, 2026-12-02): the squad feed as a tab of its own, not the foot of Squad.
+    // The second tab of the bar's right side: the squad feed in 1.47, Battle History since 1.50
+    // (BattleHistory; the squad's news are back on Squad). The key keeps its name in the usage counts.
     const val FEED = 6
     // 2026-12-02: the daily challenge, a web page opened from its Home card (no bar button).
     const val DAILY = 7
     // 1.49: the giveaway, a web page opened from its Home card (no bar button).
     const val GIVEAWAY = 8
+    /** Pages without a button in the bar: the top bar has a way back to the tab they were opened from. */
+    val ASIDE = setOf(SETTINGS, DAILY, GIVEAWAY)
     val PAGES = intArrayOf(
         R.id.scroll, R.id.scroll_season, R.id.page_profile, R.id.page_builds, R.id.scroll_squad, R.id.scroll_settings, R.id.scroll_feed,
         R.id.page_daily, R.id.page_giveaway,
@@ -85,12 +88,15 @@ internal object Tabs {
     const val ACTION_OPEN_HOME = "net.brawlzone.bubble.OPEN_HOME"
     const val ACTION_OPEN_SEASON = "net.brawlzone.bubble.OPEN_SEASON"
     const val ACTION_OPEN_SQUAD = "net.brawlzone.bubble.OPEN_SQUAD"
+    /** 1.50: the recap after a session opens the games it is about. */
+    const val ACTION_OPEN_BATTLES = "net.brawlzone.bubble.OPEN_BATTLES"
 
     /** The tab an OPEN_* action asks for, or null for any other intent. */
     fun forAction(action: String?): Int? = when (action) {
         ACTION_OPEN_HOME -> HOME
         ACTION_OPEN_SEASON -> SEASON
         ACTION_OPEN_SQUAD -> SQUAD
+        ACTION_OPEN_BATTLES -> FEED
         else -> null
     }
     const val KEY_PIN_DONE = "pin_done"
@@ -109,6 +115,7 @@ internal fun MainActivity.paintTabs(selected: Int) {
         findViewById<TextView>(b.label).setTextColor(color)
         findViewById<View>(b.button).isSelected = on
     }
+    paintTopBar()
 }
 
 // ------------------------------------------------------------------ Home
@@ -116,65 +123,22 @@ internal fun MainActivity.paintTabs(selected: Int) {
 internal fun MainActivity.paintHome() {
     val me = Me.last(this)
     val tag = Account.tag(this)
-    findViewById<TextView>(R.id.home_greeting).text = when {
-        tag.isNotEmpty() && me != null && me.rank != null -> getString(R.string.home_hi_rank, me.name, me.rank)
-        tag.isNotEmpty() && me != null -> getString(R.string.home_hi, me.name)
-        else -> getString(R.string.tagline_short)
-    }
     findViewById<View>(R.id.first_run).visibility = if (Welcome.wasBubbleUsed(this)) View.GONE else View.VISIBLE
+    paintTopBar()
+    paintHomeHero(me, tag)
     paintStart()
-    paintDaily()
-    paintGiveaway()
-    paintToday(tag)
     paintHomeStreak()
-    paintHomeFight()
-    paintPassCard()
-    paintLastGame(me, tag)
-    paintHomeRank(me, tag)
-    paintHomeViews(me, tag)
+    paintHomeTiles()
+    // 1.48: the daily gift.
+    if (Pass.week(this) == null) findViewById<View>(R.id.gift_card).visibility = View.GONE
+    else Gifts.paintCard(this, findViewById(R.id.gift_card)) { paintHome() }
+    paintHomePicks()
+    paintHomeSquad(tag)
+    paintHomeCoach(SeasonData.last(this, SeasonPages.NOW), tag)
     paintWeekRecap(me, tag)
+    paintHomeViews(me, tag)
     paintPin()
     paintAdsOffer()
-}
-
-private fun MainActivity.colored(text: String, color: Int): CharSequence =
-    SpannableStringBuilder(text).apply { setSpan(ForegroundColorSpan(color), 0, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
-
-/**
- * Bubble Pass on Home (1.43): the week's legendary ring turning around the
- * player's bubble, the tier, the bar to the next one and what is left.
- */
-private fun MainActivity.paintPassCard() {
-    val card = findViewById<View>(R.id.pass_card)
-    val week = Pass.week(this)
-    if (week == null) {
-        card.visibility = View.GONE
-        findViewById<View>(R.id.pass_card_quests).visibility = View.GONE
-        findViewById<View>(R.id.pass_card_boost).visibility = View.GONE
-        findViewById<View>(R.id.pass_card_ring_video).visibility = View.GONE
-        findViewById<View>(R.id.gift_card).visibility = View.GONE
-        return
-    }
-    card.visibility = View.VISIBLE
-    PassBoost.paint(this, findViewById(R.id.pass_card_boost), "home") { paintHome() }
-    VideoRing.paintButton(this, findViewById(R.id.pass_card_ring_video), "home") { paintHome() }
-    // 1.48: the daily gift.
-    Gifts.paintCard(this, findViewById(R.id.gift_card)) { paintHome() }
-    val holder = findViewById<android.widget.FrameLayout>(R.id.pass_card_ring)
-    if (holder.tag != week.legendary.id) {
-        holder.removeAllViews()
-        holder.addView(Rings.preview(this, week.legendary, (40 * resources.displayMetrics.density).toInt(), spin = true))
-        holder.tag = week.legendary.id
-    }
-    findViewById<TextView>(R.id.pass_card_tier).text =
-        if (week.left == 0) getString(R.string.pass_card_done, week.tier)
-        else getString(R.string.pass_card_tier, week.tier, week.left)
-    findViewById<ProgressBar>(R.id.pass_card_bar).progress =
-        if (week.tier >= Pass.TIERS) 100 else week.xpInTier * 100 / Pass.XP_PER_TIER
-    findViewById<TextView>(R.id.pass_card_line).text =
-        getString(R.string.pass_card_line, getString(week.legendary.name), Pass.resetsOn(this, week))
-    paintPassQuests(week)
-    card.setOnClickListener { startActivity(Intent(this, PassActivity::class.java)) }
 }
 
 /** The ring row under the bubble look (1.43): what the bubble wears; the pass picks it. */
@@ -183,170 +147,6 @@ internal fun MainActivity.paintRingRow() {
     val ring = Rings.byId(BubbleLook.ring(this))
     row.text = getString(R.string.look_ring, ring?.let { getString(it.name) } ?: getString(R.string.ring_none))
     row.setOnClickListener { startActivity(Intent(this, PassActivity::class.java)) }
-}
-
-/** Today: Ranked wins–losses on this phone, elo moved since the day began, the daily goal. */
-private fun MainActivity.paintToday(tag: String) {
-    val caption = findViewById<View>(R.id.today_caption)
-    val row = findViewById<View>(R.id.today_row)
-    if (tag.isEmpty()) {
-        caption.visibility = View.GONE
-        row.visibility = View.GONE
-        return
-    }
-    caption.visibility = View.VISIBLE
-    row.visibility = View.VISIBLE
-    val session = Review.session(this)
-    val record = findViewById<TextView>(R.id.today_record)
-    if (session == null) {
-        record.text = "0–0"
-    } else {
-        record.text = SpannableStringBuilder()
-            .append(colored(session.wins.toString(), getColor(R.color.victory)))
-            .append("–")
-            .append(colored(session.losses.toString(), 0xFFFF7A8C.toInt()))
-    }
-    val elo = findViewById<TextView>(R.id.today_elo)
-    val moved = session?.elo
-    elo.text = when {
-        moved == null -> "–"
-        moved > 0 -> "+$moved"
-        moved < 0 -> "−${-moved}"
-        else -> "0"
-    }
-    elo.setTextColor(
-        when {
-            moved == null || moved == 0 -> getColor(R.color.foreground)
-            moved > 0 -> getColor(R.color.victory)
-            else -> 0xFFFF7A8C.toInt()
-        },
-    )
-    val goal = Goal.goal(this)
-    val wins = Goal.todayWins(this, tag)
-    val goalText = findViewById<TextView>(R.id.today_goal)
-    val bar = findViewById<ProgressBar>(R.id.today_goal_bar)
-    if (goal > 0) {
-        goalText.text = "${wins.coerceAtMost(goal)}/$goal"
-        bar.visibility = View.VISIBLE
-        bar.progress = (wins.coerceAtMost(goal) * 100 / goal)
-    } else {
-        goalText.text = getString(R.string.goal_off)
-        bar.visibility = View.GONE
-    }
-}
-
-/**
- * The newest Ranked game the bubble reviewed, if it was today or yesterday;
- * otherwise today's newest game from the phone's own list, without a review.
- */
-private fun MainActivity.paintLastGame(me: Me.Data?, tag: String) {
-    val card = findViewById<View>(R.id.last_card)
-    if (tag.isEmpty()) {
-        card.visibility = View.GONE
-        return
-    }
-    val game = Review.lastGame(this)
-    val gameAt = game?.optString("battleTime")?.let { Tally.time(it) }
-    val dayMs = 24L * 60 * 60 * 1000
-    val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(AppLang.locale(AppLang.current(this)))
-    fun clock(at: Long) = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()).format(time)
-    val result = findViewById<TextView>(R.id.last_result)
-    val review = findViewById<View>(R.id.last_review)
-    val line = findViewById<TextView>(R.id.last_line)
-
-    if (game != null && gameAt != null && System.currentTimeMillis() - gameAt < dayMs) {
-        card.visibility = View.VISIBLE
-        val won = game.optString("result") == "victory"
-        findViewById<TextView>(R.id.last_caption).text = getString(R.string.last_caption, clock(gameAt)).uppercase()
-        val elo = if (game.isNull("eloChange")) null else game.optInt("eloChange")
-        val word = getString(if (won) R.string.last_victory else R.string.last_defeat)
-        result.text = when {
-            elo == null -> word
-            elo >= 0 -> "$word +$elo"
-            else -> "$word −${-elo}"
-        }
-        result.setTextColor(if (won) getColor(R.color.victory) else 0xFFFF7A8C.toInt())
-        val mode = game.optString("mode").takeIf { it.isNotEmpty() && it != "null" }
-        val modeName = mode?.let { me?.modes?.get(it) ?: me?.modes?.get(it.lowercase()) }
-        val map = game.optString("mapName").takeIf { it.isNotEmpty() && it != "null" }
-        findViewById<TextView>(R.id.last_map).text = listOfNotNull(map, modeName).joinToString(" · ")
-        val verdict = when (game.optString("verdict")) {
-            "draftWon" -> R.string.last_v_draftWon
-            "upset" -> R.string.last_v_upset
-            "even" -> R.string.last_v_even
-            "draftLost" -> R.string.last_v_draftLost
-            "playLost" -> R.string.last_v_playLost
-            else -> null
-        }
-        line.visibility = if (verdict != null) View.VISIBLE else View.GONE
-        if (verdict != null) line.setText(verdict)
-        review.visibility = View.VISIBLE
-        review.setOnClickListener {
-            Stats.event(this, "app_last_review")
-            if (Shortcuts.startBubble(this, null)) {
-                runCatching {
-                    startService(
-                        Intent(this, BubbleService::class.java)
-                            .setAction(BubbleService.ACTION_SHOW_REVIEW)
-                            .putExtra(BubbleService.EXTRA_TEXT, game.toString()),
-                    )
-                }
-                moveTaskToBack(true)
-            } else {
-                Toast.makeText(this, R.string.status_perm, Toast.LENGTH_SHORT).show()
-            }
-        }
-    } else {
-        val newest = Tally.battles(this, tag).maxByOrNull { it.at }
-        if (newest == null || System.currentTimeMillis() - newest.at >= dayMs) {
-            card.visibility = View.GONE
-            return
-        }
-        card.visibility = View.VISIBLE
-        findViewById<TextView>(R.id.last_caption).text = getString(R.string.last_caption, clock(newest.at)).uppercase()
-        result.text = getString(if (newest.win) R.string.last_victory else R.string.last_defeat)
-        result.setTextColor(if (newest.win) getColor(R.color.victory) else 0xFFFF7A8C.toInt())
-        val modeName = newest.mode?.let { me?.modes?.get(it) }
-        findViewById<TextView>(R.id.last_map).text = listOfNotNull(newest.brawler, modeName).joinToString(" · ")
-        line.visibility = View.GONE
-        review.visibility = View.GONE
-    }
-    findViewById<View>(R.id.last_history).setOnClickListener {
-        Stats.event(this, "app_last_history")
-        if (Shortcuts.startBubble(this, "history")) moveTaskToBack(true)
-        else Toast.makeText(this, R.string.status_perm, Toast.LENGTH_SHORT).show()
-    }
-}
-
-/** The rank in one row; the full season is a tab away. */
-private fun MainActivity.paintHomeRank(me: Me.Data?, tag: String) {
-    val card = findViewById<View>(R.id.home_rank)
-    if (tag.isEmpty() || me == null || me.rank == null) {
-        card.visibility = View.GONE
-        return
-    }
-    card.visibility = View.VISIBLE
-    val fmt = java.text.NumberFormat.getIntegerInstance()
-    findViewById<TextView>(R.id.home_rank_name).text = me.rank
-    findViewById<TextView>(R.id.home_rank_elo).text = me.elo?.let { fmt.format(it) } ?: ""
-    findViewById<ProgressBar>(R.id.home_rank_bar).progress = ((me.share ?: 1.0) * 100).toInt().coerceIn(0, 100)
-    val toGo = when {
-        me.next == null -> getString(R.string.widget_rank_top)
-        me.winsToNext != null && me.winsToNext >= 2 -> getString(R.string.widget_rank_wins, me.winsToNext, me.next)
-        me.toNext != null -> getString(R.string.widget_rank_elo_to, fmt.format(me.toNext), me.next)
-        else -> ""
-    }
-    // 2026-12-02: the day the next rank comes at this week's pace (Rivals.forecast).
-    val forecast = Rivals.forecast(this, me, Alerts.last(this)?.season?.number)
-    findViewById<TextView>(R.id.home_rank_next).text =
-        if (forecast == null) toGo else toGo + "\n" + getString(R.string.forecast_line, forecast.rank, Rivals.dayLabel(this, forecast.day))
-    val badge = findViewById<ImageView>(R.id.home_rank_badge)
-    val app = applicationContext
-    Thread {
-        val bitmap = Widgets.badge(app, me.rankIcon)
-        runOnUiThread { if (bitmap != null && !isDestroyed) badge.setImageBitmap(bitmap) }
-    }.start()
-    card.setOnClickListener { selectTab(Tabs.SEASON) }
 }
 
 /**
@@ -407,7 +207,7 @@ private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
     card.addView(
         Ui.row(this, 14).apply {
             gravity = android.view.Gravity.CENTER_VERTICAL
-            addView(Ui.text(this@paintHomeViews, "👀", 28f))
+            addView(Ui.icon(this@paintHomeViews, R.drawable.fk_eyes, 38))
             addView(
                 Ui.column(this@paintHomeViews).apply {
                     addView(Ui.text(this@paintHomeViews, getString(R.string.views_title), 13f, Ui.MUTED, bold = true, lines = 1))
@@ -480,19 +280,19 @@ private fun MainActivity.paintInsights(tag: String) {
     val nemesis = Rivals.nemesis(this, tag)?.let { n -> Rivals.name(this, n.id)?.let { n to it } }
     val note = findViewById<TextView>(R.id.insights_note)
     val density = resources.displayMetrics.density
-    fun add(icon: String, text: String) {
-        val view = TextView(this).apply {
-            this.text = "$icon  $text"
-            setTextColor(getColor(R.color.foreground))
-            textSize = 14f
-            setPadding(0, (5 * density).toInt(), 0, (5 * density).toInt())
-        }
-        rows.addView(view)
+    fun add(icon: Int, text: String) {
+        rows.addView(
+            Ui.row(this, 11).apply {
+                setPadding(0, (5 * density).toInt(), 0, (5 * density).toInt())
+                addView(Ui.icon(this@paintInsights, icon, 26))
+                addView(Ui.text(this@paintInsights, text, 14f).grow())
+            },
+        )
     }
     // 2026-12-02: the enemy brawler that beats the player most (Rivals).
-    nemesis?.let { (n, name) -> add("😈", getString(R.string.nemesis_line, name, n.lost, n.faced) + " " + getString(R.string.nemesis_ban)) }
+    nemesis?.let { (n, name) -> add(R.drawable.pin_angry, getString(R.string.nemesis_line, name, n.lost, n.faced) + " " + getString(R.string.nemesis_ban)) }
     if (read.lines.isEmpty()) {
-        add("⏳", if (read.games < Insights.MIN_GAMES) getString(R.string.ins_empty, Insights.MIN_GAMES - read.games) else getString(R.string.ins_flat))
+        add(R.drawable.fk_clock, if (read.games < Insights.MIN_GAMES) getString(R.string.ins_empty, Insights.MIN_GAMES - read.games) else getString(R.string.ins_flat))
         note.visibility = View.GONE
         return
     }
@@ -500,17 +300,17 @@ private fun MainActivity.paintInsights(tag: String) {
     for (line in read.lines) {
         when (line) {
             is Insights.Line.Hours -> add(
-                if (line.best) "⏰" else "🌙",
+                if (line.best) R.drawable.fk_clock else R.drawable.pin_phew,
                 getString(
                     if (line.best) R.string.ins_time_best else R.string.ins_time_worst,
                     Insights.hour(this, line.from), Insights.hour(this, line.to), line.pct,
                 ),
             )
             is Insights.Line.Brawler -> add(
-                if (line.up) "📈" else "📉",
+                if (line.up) R.drawable.fk_up else R.drawable.fk_lost,
                 getString(if (line.up) R.string.ins_brawler_up else R.string.ins_brawler_down, line.name, line.pct, line.games),
             )
-            is Insights.Line.Mode -> add("🏆", getString(R.string.ins_mode, modes[line.key] ?: line.key, line.pct))
+            is Insights.Line.Mode -> add(R.drawable.ic_trophy, getString(R.string.ins_mode, modes[line.key] ?: line.key, line.pct))
         }
     }
     note.visibility = View.VISIBLE
@@ -527,6 +327,7 @@ internal fun MainActivity.paintSquad() {
     findViewById<View>(R.id.squad_empty_head).visibility = if (tag.isNotEmpty() && !hasFriends) View.VISIBLE else View.GONE
     paintChallenges()
     paintSquadTable()
+    paintSquadNews()
     paintMates()
     if (tag.isNotEmpty() && Teammates.isStale(this) && Friends.canAddMore(this)) {
         val app = applicationContext
@@ -657,6 +458,18 @@ internal fun MainActivity.wireNotifications() {
         setOnCheckedChangeListener { _, on -> NotifyPrefs.setDailyLimit(this@wireNotifications, on) }
     }
     paintNotificationRows()
+    // 1.50: a picture before each kind, like the rows on the Settings page itself.
+    for ((id, icon) in listOf(
+        R.id.notif_rewards to R.drawable.fk_gift,
+        R.id.notif_season to R.drawable.ic_ranked,
+        R.id.notif_patch to R.drawable.ic_tier_list,
+        R.id.notif_progress to R.drawable.fk_up,
+        R.id.notif_friends to R.drawable.fk_club,
+    )) (findViewById<View>(id).parent as? LinearLayout)?.addView(
+        Ui.iconTile(this, icon, 38),
+        0,
+        LinearLayout.LayoutParams(Ui.px(this, 38), Ui.px(this, 38)).apply { marginEnd = Ui.px(this@wireNotifications, 12) },
+    )
     findViewById<Switch>(R.id.alerts_switch).setOnCheckedChangeListener { _, on ->
         Alerts.setEnabled(this, on)
         paintNotificationRows()
@@ -682,22 +495,23 @@ internal fun MainActivity.paintWidgets() {
     val density = resources.displayMetrics.density
     fun px(dp: Int) = (dp * density).toInt()
     val list = listOf(
-        R.string.widget_rank_name to RankWidget::class.java,
-        R.string.widget_goal_name to GoalWidget::class.java,
-        R.string.widget_meta_name to MetaWidget::class.java,
-        R.string.widget_name to RewardsWidget::class.java,
-        R.string.widget_small_name to SmallRewardWidget::class.java,
-        R.string.widget_trophies_name to TrophiesWidget::class.java,
-        R.string.widget_friends_name to FriendsWidget::class.java,
-        R.string.widget_ask_name to AskWidget::class.java,
+        Triple(R.string.widget_rank_name, RankWidget::class.java, R.drawable.ic_ranked),
+        Triple(R.string.widget_goal_name, GoalWidget::class.java, R.drawable.fk_aim),
+        Triple(R.string.widget_meta_name, MetaWidget::class.java, R.drawable.ic_tier_list),
+        Triple(R.string.widget_name, RewardsWidget::class.java, R.drawable.fk_news),
+        Triple(R.string.widget_small_name, SmallRewardWidget::class.java, R.drawable.fk_gift),
+        Triple(R.string.widget_trophies_name, TrophiesWidget::class.java, R.drawable.ic_trophy),
+        Triple(R.string.widget_friends_name, FriendsWidget::class.java, R.drawable.fk_club),
+        Triple(R.string.widget_ask_name, AskWidget::class.java, R.drawable.pin_question),
     )
-    for ((label, provider) in list) {
+    for ((label, provider, icon) in list) {
         val have = runCatching { manager.getAppWidgetIds(ComponentName(this, provider)).isNotEmpty() }.getOrDefault(false)
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, px(9), 0, px(9))
+            setPadding(0, px(7), 0, px(7))
         }
+        row.addView(Ui.iconTile(this, icon, 40), LinearLayout.LayoutParams(px(40), px(40)).apply { marginEnd = px(12) })
         row.addView(TextView(this).apply {
             setText(label)
             setTextColor(getColor(R.color.foreground))
@@ -765,8 +579,8 @@ private fun MainActivity.widgetLookRow(px: (Int) -> Int): View {
         val locked = look != Widgets.LOOK_CLASSIC && !supporter
         val on = look == drawn
         chips.addView(TextView(this).apply {
-            text = (if (locked) "⭐ " else if (on) "✓ " else "") + getString(label)
             textSize = 13f
+            text = Icons.rich(this@widgetLookRow, (if (locked) "⭐ " else if (on) "✓ " else "") + getString(label), textSize)
             setTypeface(typeface, android.graphics.Typeface.BOLD)
             setTextColor(getColor(if (on) R.color.brand else if (locked) R.color.muted else R.color.foreground))
             if (on) setBackgroundResource(R.drawable.btn_outline)

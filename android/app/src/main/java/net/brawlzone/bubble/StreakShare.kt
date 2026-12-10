@@ -37,13 +37,10 @@ internal fun MainActivity.paintHomeStreak() {
         setPadding(Ui.px(this@paintHomeStreak, 14), Ui.px(this@paintHomeStreak, 12), Ui.px(this@paintHomeStreak, 12), Ui.px(this@paintHomeStreak, 12))
     }
     card.addView(
-        Ui.text(this, "🔥", 30f).apply {
-            gravity = Gravity.CENTER
-            layoutParams = LinearLayout.LayoutParams(Ui.px(this@paintHomeStreak, 44), Ui.px(this@paintHomeStreak, 44))
-        },
+        Ui.icon(this, if (hot) R.drawable.fk_streak else R.drawable.fk_fire, 46),
     )
     val words = Ui.column(this, 2)
-    words.addView(Ui.text(this, getString(R.string.streak_wins, run.count), 17f, accent, bold = true, lines = 1))
+    words.addView(Ui.text(this, getString(R.string.streak_wins, run.count), 17f, accent, bold = true, lines = 2))
     words.addView(Ui.text(this, getString(R.string.streak_share_body), 13f, Ui.MUTED, lines = 2))
     card.addView(words.grow())
     lateinit var share: android.widget.TextView

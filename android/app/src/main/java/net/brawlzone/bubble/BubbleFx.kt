@@ -172,7 +172,7 @@ class BubbleFx(
     private class FxView(context: Context, val kinds: Set<Kind>, val toward: Float, val bubbleR: Float) : View(context) {
         private val d = context.resources.displayMetrics.density
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+        private val crown = context.getDrawable(R.drawable.fk_crown)?.mutate()
         private var t = 0f // ms since start
         private var animator: ValueAnimator? = null
 
@@ -312,8 +312,6 @@ class BubbleFx(
             if (fade <= 0f) return
             val rise = min(tt, end) / end * 8 * d
             val size = 30 * d * pop
-            text.textSize = size
-            text.alpha = (255 * fade).toInt()
             val y = cy - bubbleR - 6 * d - rise
             // Sparkles round the crown.
             paint.color = 0xFFFFE79A.toInt()
@@ -324,7 +322,13 @@ class BubbleFx(
                 val s = (2.2f + (i % 2) * 1.2f) * d * (0.6f + 0.4f * sin(tt * 0.02f + i))
                 canvas.drawCircle(cx + cos(a) * r, y - size * 0.35f + sin(a) * r * 0.6f, s, paint)
             }
-            canvas.drawText("👑", cx, y, text)
+            crown?.let {
+                val half = size * 0.62f
+                val mid = y - size * 0.35f
+                it.setBounds((cx - half).toInt(), (mid - half).toInt(), (cx + half).toInt(), (mid + half).toInt())
+                it.alpha = (255 * fade).toInt()
+                it.draw(canvas)
+            }
         }
     }
 

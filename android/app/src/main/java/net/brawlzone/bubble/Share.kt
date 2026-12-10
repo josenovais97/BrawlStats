@@ -219,7 +219,10 @@ object Share {
 
     /** A copy under a readable name ("season-wrapped.png"), then the share sheet. */
     private fun send(activity: Activity, source: File, name: String, text: String = activity.getString(R.string.share_text)) {
-        val file = runCatching { source.copyTo(File(dir(activity), "$name.png"), overwrite = true) }.getOrNull() ?: return
+        // 1.50: a picture already saved under its own name is sent as it is. Copying it
+        // over itself deleted it first, so "Share this duel" opened nothing.
+        val target = File(dir(activity), "$name.png")
+        val file = if (source == target) source else runCatching { source.copyTo(target, overwrite = true) }.getOrNull() ?: return
         val uri: Uri = FileProvider.getUriForFile(activity, "${activity.packageName}.share", file)
         val send = Intent(Intent.ACTION_SEND)
             .setType("image/png")

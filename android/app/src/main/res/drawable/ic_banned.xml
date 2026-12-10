@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.50: "banned", a ring with a slash, beside the words. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#050A1F" android:strokeWidth="6.4" android:pathData="M12,12m-7.6,0a7.6,7.6 0,1 1,15.2 0a7.6,7.6 0,1 1,-15.2 0M6.6,17.4L17.4,6.6" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF4D62" android:strokeWidth="3.2" android:pathData="M12,12m-7.6,0a7.6,7.6 0,1 1,15.2 0a7.6,7.6 0,1 1,-15.2 0M6.6,17.4L17.4,6.6" />
+</vector>

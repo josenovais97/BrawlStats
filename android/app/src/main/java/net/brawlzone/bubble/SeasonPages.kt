@@ -57,7 +57,8 @@ internal fun MainActivity.refreshSeasonData(force: Boolean = false, done: () -> 
             if (isFinishing || isDestroyed) return@runOnUiThread
             if (which == SeasonPages.which) SeasonPages.failed = !got
             paintSeasonPages()
-            paintHomeFight()
+            paintHomeHero(Me.last(this), Account.tag(this))
+            if (SeasonPages.which == SeasonPages.NOW) paintRankPage()
             done()
         }
     }.start()

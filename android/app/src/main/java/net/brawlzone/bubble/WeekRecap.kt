@@ -103,7 +103,7 @@ internal fun MainActivity.paintWeekRecap(me: Me.Data?, tag: String) {
     card.addView(
         Ui.row(this, 10).apply {
             gravity = Gravity.CENTER_VERTICAL
-            addView(Ui.text(this@paintWeekRecap, "📅", 22f))
+            addView(Ui.icon(this@paintWeekRecap, R.drawable.fk_calendar, 26))
             addView(Ui.text(this@paintWeekRecap, getString(R.string.week_title), 16f, bold = true, lines = 1).grow())
             addView(
                 Ui.text(this@paintWeekRecap, "✕", 16f, Ui.MUTED).apply {

@@ -141,6 +141,8 @@ class AlertJob : JobService() {
             // 1.47: the Supporter badge friends see, if the purchase, the switch or the tag changed.
             runCatching { Supporter.sync(context) }
             if (me != null) Versus.fetch(context)
+            // 1.50: Battle History keeps games the site's log has forgotten.
+            runCatching { Battles.background(context) }
             Widgets.prefetch(context, alerts, me)
             Widgets.updateAll(context)
         }

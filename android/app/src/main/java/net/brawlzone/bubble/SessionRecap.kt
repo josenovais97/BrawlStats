@@ -130,23 +130,23 @@ object SessionRecap {
         val title = (
             if (signed != null) local.getString(R.string.recap_title_elo, wins, losses, signed)
             else local.getString(R.string.recap_title, wins, losses)
-            ) + if (wins > losses) " 🔥" else ""
+            )
 
         val lines = mutableListOf<String>()
-        lines += "✅ " + local.getString(R.string.recap_record, wins, losses, (wins * 100.0 / session.size).roundToInt())
+        lines += local.getString(R.string.recap_record, wins, losses, (wins * 100.0 / session.size).roundToInt())
         val startRank = if (sameStart) p.getString("start_rank_${me.tag}", null) else null
-        if (startRank != null && me.rank != null && startRank != me.rank) lines += "📈 $startRank → ${me.rank}"
+        if (startRank != null && me.rank != null && startRank != me.rank) lines += "$startRank → ${me.rank}"
         val stars = session.count { it.star }
-        if (stars > 0) lines += "⭐ " + local.getString(R.string.recap_stars, stars)
+        if (stars > 0) lines += local.getString(R.string.recap_stars, stars)
         session.filter { it.win && it.brawler != null }.groupBy { it.brawler!! }.maxByOrNull { it.value.size }?.let { (name, list) ->
-            lines += "🏆 " + local.getString(R.string.recap_mvp, name, list.size)
+            lines += local.getString(R.string.recap_mvp, name, list.size)
         }
         // 1.45: kills and deaths, and the game with the most kills over deaths.
         val fight = Combat.of(session)
         if (fight.games >= 2) {
-            lines += "⚔️ " + local.getString(R.string.recap_kd, Combat.ratio(fight.kd), fight.kills, fight.deaths)
+            lines += local.getString(R.string.recap_kd, Combat.ratio(fight.kd), fight.kills, fight.deaths)
             session.filter { it.fought }.maxByOrNull { (it.kills - it.deaths) * 100 + it.kills }?.takeIf { it.kills >= 3 && it.kills > it.deaths }?.let { b ->
-                lines += "💥 " + (
+                lines += (
                     if (b.deaths == 0) local.getString(R.string.recap_best_clean, b.kills, b.brawler ?: "")
                     else local.getString(R.string.recap_best, b.kills, b.deaths, b.brawler ?: "")
                     ).trim()
@@ -158,10 +158,10 @@ object SessionRecap {
             run = if (b.win) run + 1 else 0
             best = maxOf(best, run)
         }
-        if (best >= 2) lines += "🔥 " + local.getString(R.string.recap_streak, best)
+        if (best >= 2) lines += local.getString(R.string.recap_streak, best)
         // A game is about three minutes; the last one's length is added on.
         val minutes = ((session.last().at - first) / 60_000L + 3).toInt()
-        lines += "⏱ " + local.getString(R.string.recap_time, minutes)
+        lines += local.getString(R.string.recap_time, minutes)
         return title to lines.joinToString("\n")
     }
 

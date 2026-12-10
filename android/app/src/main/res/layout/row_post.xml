@@ -31,15 +31,13 @@
                 android:padding="4dp"
                 android:scaleType="centerCrop" />
 
-            <TextView
+            <ImageView
                 android:id="@+id/post_emoji"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
                 android:layout_gravity="bottom|end"
-                android:background="@drawable/chip"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:textSize="12sp" />
+                android:contentDescription="@null"
+                android:scaleType="fitCenter" />
         </FrameLayout>
 
         <LinearLayout

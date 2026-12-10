@@ -128,9 +128,9 @@ class NameSearch(
                 ellipsize = android.text.TextUtils.TruncateAt.END
             })
             texts.addView(TextView(activity).apply {
-                text = "#" + m.tag + (m.trophies?.let { " · 🏆 " + fmt.format(it) } ?: "")
-                setTextColor(activity.getColor(R.color.muted))
                 textSize = 12f
+                text = Icons.rich(activity, "#" + m.tag + (m.trophies?.let { " · 🏆 " + fmt.format(it) } ?: ""), textSize)
+                setTextColor(activity.getColor(R.color.muted))
                 maxLines = 1
             })
             row.addView(texts)

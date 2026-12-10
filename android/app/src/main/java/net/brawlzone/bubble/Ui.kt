@@ -70,8 +70,9 @@ internal object Ui {
 
     fun text(context: Context, value: CharSequence, size: Float = 14f, color: Int = 0xFFEEF1FA.toInt(), bold: Boolean = false, lines: Int = 0): TextView =
         TextView(context).apply {
-            text = value
             textSize = size
+            // 1.50: an emoji in a text is drawn as its Fan Kit picture (Icons).
+            text = Icons.rich(context, value, textSize)
             setTextColor(color)
             if (bold) setTypeface(typeface, Typeface.BOLD)
             if (lines > 0) {
@@ -79,6 +80,12 @@ internal object Ui {
                 ellipsize = android.text.TextUtils.TruncateAt.END
             }
         }
+
+    /** A caption written in capitals ("TOP RANKED PICKS") as a title ("Top ranked picks"). */
+    fun sentence(context: Context, value: String): String {
+        val locale = AppLang.locale(AppLang.current(context))
+        return value.lowercase(locale).replaceFirstChar { it.titlecase(locale) }
+    }
 
     /** The small heading above a group of cards. */
     fun caption(context: Context, value: CharSequence): TextView =
@@ -183,13 +190,26 @@ internal object Ui {
         }
     }
 
+    /**
+     * Pictures already decoded (1.50): a screen of a hundred small faces used
+     * to read and decode the same dozen files every time it was painted.
+     */
+    private val memory = object : android.util.LruCache<String, android.graphics.Bitmap>(12 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: android.graphics.Bitmap) = value.byteCount
+    }
+
     /** A picture from the site, kept on the phone (Widgets.badge), set when it is in. */
     fun load(activity: Activity, view: ImageView, url: String?, large: Boolean = false) {
         if (url == null) return
         view.tag = url
         val app = activity.applicationContext
+        memory.get(if (large) "big:$url" else url)?.let {
+            view.setImageBitmap(it)
+            return
+        }
         loader.execute {
-            val bitmap = (if (large) Widgets.picture(app, url) else Widgets.badge(app, url)) ?: return@execute
+            val key = if (large) "big:$url" else url
+            val bitmap = memory.get(key) ?: (if (large) Widgets.picture(app, url) else Widgets.badge(app, url))?.also { memory.put(key, it) } ?: return@execute
             activity.runOnUiThread {
                 if (!activity.isDestroyed && view.tag == url) {
                     view.alpha = 0f
@@ -199,6 +219,95 @@ internal object Ui {
             }
         }
     }
+
+    /** A picture's bitmap, for a view that draws it itself (EloChart): at once when it is in memory. */
+    fun bitmap(activity: Activity, url: String?, done: (android.graphics.Bitmap) -> Unit) {
+        if (url == null) return
+        memory.get(url)?.let {
+            done(it)
+            return
+        }
+        val app = activity.applicationContext
+        loader.execute {
+            val b = Widgets.badge(app, url)?.also { memory.put(url, it) } ?: return@execute
+            activity.runOnUiThread { if (!activity.isDestroyed) done(b) }
+        }
+    }
+
+    /** Whether the finger is on something that moves sideways itself, so a swipe there is not a page change. */
+    fun sideways(root: View, x: Float, y: Float): Boolean {
+        if (root.visibility != View.VISIBLE) return false
+        val at = IntArray(2)
+        root.getLocationOnScreen(at)
+        if (x < at[0] || x > at[0] + root.width || y < at[1] || y > at[1] + root.height) return false
+        if (root is EloChart) return true
+        if (root is android.widget.HorizontalScrollView) return root.canScrollHorizontally(1) || root.canScrollHorizontally(-1)
+        if (root is ViewGroup) for (i in 0 until root.childCount) if (sideways(root.getChildAt(i), x, y)) return true
+        return false
+    }
+
+    /** One of the app's own pictures (1.50), `size` dp square, never read aloud. */
+    fun icon(context: Context, res: Int, size: Int, tint: Int? = null): ImageView = ImageView(context).apply {
+        layoutParams = LinearLayout.LayoutParams(px(context, size), px(context, size))
+        scaleType = ImageView.ScaleType.FIT_CENTER
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        setImageResource(res)
+        if (tint != null) setColorFilter(tint)
+    }
+
+    /** A picture on a rounded tile, at the start of a menu row or a card. */
+    fun iconTile(context: Context, res: Int, size: Int = 46, color: Int = context.getColor(R.color.surface_3)): FrameLayout = FrameLayout(context).apply {
+        background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(lighten(color, 1.22f), lighten(color, 0.78f))).apply {
+            cornerRadius = px(context, 14).toFloat()
+            setStroke(px(context, 2), OUTLINE)
+        }
+        layoutParams = LinearLayout.LayoutParams(px(context, size), px(context, size))
+        val inner = (size * 0.68f).toInt()
+        addView(icon(context, res, inner), FrameLayout.LayoutParams(px(context, inner), px(context, inner), Gravity.CENTER))
+    }
+
+    /** A section's title with its picture, and what a tap on its end does. */
+    fun heading(context: Context, icon: Int?, title: CharSequence, more: CharSequence? = null, onMore: (() -> Unit)? = null): LinearLayout = row(context, 8).apply {
+        minimumHeight = px(context, 36)
+        if (icon != null) addView(icon(context, icon, 24))
+        addView(text(context, title, 18f, bold = true, lines = 1).grow())
+        if (more != null) {
+            addView(
+                text(context, more, 13.5f, GOLD, bold = true, lines = 1).apply {
+                    gravity = Gravity.CENTER_VERTICAL
+                    minHeight = px(context, 40)
+                    setPadding(px(context, 10), 0, 0, 0)
+                    if (onMore != null) {
+                        isClickable = true
+                        isFocusable = true
+                        setOnClickListener { onMore() }
+                    }
+                },
+            )
+        }
+    }
+
+    /** A hairline between two rows of a card. */
+    fun line(context: Context): View = View(context).apply {
+        setBackgroundColor(context.getColor(R.color.surface_3))
+        layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, px(context, 1))
+    }
+
+    /** A row of things that scrolls sideways, to the screen's edges. */
+    fun strip(context: Context, gap: Int, edge: Int = 0, fill: LinearLayout.() -> Unit): android.widget.HorizontalScrollView =
+        android.widget.HorizontalScrollView(context).apply {
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+            clipToPadding = false
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            setPadding(px(context, edge), 0, px(context, edge), 0)
+            addView(
+                row(context, gap).apply {
+                    layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT)
+                    fill()
+                },
+            )
+        }
 
     /** Placeholders that breathe while an answer is on its way. */
     fun skeleton(context: Context, heights: List<Int>): LinearLayout = column(context, 12).apply {
@@ -263,6 +372,12 @@ internal object Ui {
                 cornerRadius = px(context, 20).toFloat()
                 setStroke(px(context, 3), OUTLINE)
             }
+            // The outline again on top, so the picture at the side stays inside it.
+            foreground = GradientDrawable().apply {
+                setColor(0)
+                cornerRadius = px(context, 20).toFloat()
+                setStroke(px(context, 3), OUTLINE)
+            }
             clipToOutline = true
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
         }
@@ -274,9 +389,17 @@ internal object Ui {
         return frame to body
     }
 
+    /**
+     * How many dp of words fit across, with the phone's own text size counted:
+     * 360 on a common phone, under 340 on a small one or with large letters.
+     */
+    fun room(context: Context): Int = context.resources.configuration.let { (it.screenWidthDp / maxOf(it.fontScale, 0.85f)).toInt() }
+
     /** A brawler behind a hero card's text, bottom right. */
     fun heroArt(activity: Activity, frame: FrameLayout, url: String?, heightDp: Int = 170) {
         if (url == null) return
+        val room = room(activity)
+        val art = if (room < 340) 104 else if (room < 380) 126 else 148
         val view = ImageView(activity).apply {
             scaleType = ImageView.ScaleType.FIT_END
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
@@ -284,19 +407,17 @@ internal object Ui {
         frame.addView(
             view, 0,
             // A width of its own, so a wide brawler gets smaller instead of reaching the words.
-            FrameLayout.LayoutParams(px(activity, ART_DP), px(activity, heightDp), Gravity.BOTTOM or Gravity.END).apply {
+            FrameLayout.LayoutParams(px(activity, art), px(activity, heightDp), Gravity.BOTTOM or Gravity.END).apply {
                 marginEnd = -px(activity, 8)
                 bottomMargin = -px(activity, 10)
             },
         )
         // The words keep to the other side of the card.
         (frame.getChildAt(frame.childCount - 1) as? LinearLayout)?.let {
-            it.setPaddingRelative(it.paddingStart, it.paddingTop, px(activity, ART_DP), it.paddingBottom)
+            it.setPaddingRelative(it.paddingStart, it.paddingTop, px(activity, art), it.paddingBottom)
         }
         load(activity, view, url, large = true)
     }
-
-    private const val ART_DP = 148
 
     private fun lighten(color: Int, k: Float): Int {
         fun c(shift: Int) = (((color shr shift) and 0xFF) * k).toInt().coerceIn(0, 255)

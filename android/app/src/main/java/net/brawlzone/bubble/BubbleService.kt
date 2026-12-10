@@ -1150,10 +1150,9 @@ class BubbleService : Service() {
             elevation = dp(10).toFloat()
         }
         card.addView(
-            TextView(this).apply {
-                text = "☕"
-                textSize = 24f
-                setPadding(0, 0, dp(10), 0)
+            ImageView(this).apply {
+                setImageResource(R.drawable.pin_phew)
+                layoutParams = LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(10) }
             },
         )
         val words = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }

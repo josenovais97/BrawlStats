@@ -97,17 +97,21 @@ class PassActivity : AppCompatActivity() {
         } else {
             bar.progress = target
         }
-        findViewById<TextView>(R.id.pass_xp).text =
+        val xp = findViewById<TextView>(R.id.pass_xp)
+        xp.text = Icons.rich(
+            this,
             if (week.tier >= Pass.TIERS) getString(R.string.pass_max)
             else getString(R.string.pass_xp, week.xpInTier, Pass.XP_PER_TIER, week.tier + 1) +
                 // Bubble Supporter (1.46): the doubled XP says so.
-                if (Supporter.active(this)) "  ·  ⭐ 2× XP" else ""
+                if (Supporter.active(this)) "  ·  ⭐ 2× XP" else "",
+            xp.textSize,
+        )
         // 1.47: a rewarded video for 2x XP, or how long the one watched has left.
         PassBoost.paint(this, findViewById(R.id.pass_boost), "pass") { paint(animate = false) }
         findViewById<TextView>(R.id.pass_resets).text = getString(R.string.pass_resets, Pass.resetsOn(this, week))
         val streak = findViewById<TextView>(R.id.pass_streak)
         streak.visibility = if (week.streak > 0) View.VISIBLE else View.GONE
-        streak.text = "🔥 " + getString(R.string.pass_streak, week.streak) + if (Pass.shielded(this)) "  🛡️" else ""
+        streak.text = Icons.rich(this, "🔥 " + getString(R.string.pass_streak, week.streak) + if (Pass.shielded(this)) "  🛡️" else "", streak.textSize)
         findViewById<TextView>(R.id.pass_legend).text =
             getString(R.string.pass_legend, getString(week.legendary.name))
     }
@@ -173,8 +177,6 @@ class PassActivity : AppCompatActivity() {
 
     private fun questTitle(q: Pass.Quest): String = PassText.title(this, q)
 
-    private fun questIcon(k: Pass.Kind): String = PassText.icon(k)
-
     /** Quests to do first, done ones after, each with its bar and XP. */
     private fun paintQuests(week: Pass.Week) {
         val box = findViewById<LinearLayout>(R.id.pass_quests)
@@ -187,11 +189,10 @@ class PassActivity : AppCompatActivity() {
                 setPadding(0, px(10), 0, px(10))
                 if (q.done) alpha = 0.6f
             }
-            row.addView(TextView(this).apply {
-                text = if (q.done) "✅" else questIcon(q.kind)
-                textSize = 22f
-                layoutParams = LinearLayout.LayoutParams(px(38), LinearLayout.LayoutParams.WRAP_CONTENT)
-            })
+            row.addView(
+                Ui.icon(this, if (q.done) R.drawable.ic_done else PassText.icon(q.kind), 30),
+                LinearLayout.LayoutParams(px(30), px(30)).apply { marginEnd = px(12) },
+            )
             val mid = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)

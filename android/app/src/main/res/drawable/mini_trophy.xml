@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.50: a Fan Kit picture at text size, for the widgets (they cannot draw one inside a text). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="16dp"
+        android:height="16dp"
+        android:drawable="@drawable/ic_trophy"
+        android:gravity="center" />
+</layer-list>

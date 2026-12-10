@@ -133,7 +133,7 @@ object Notify {
 
     /** The end-of-session recap (1.44, SessionRecap): tapping opens Home, with today's games and the last one. */
     fun postRecap(context: Context, title: String, text: String) =
-        post(context, CH_PROGRESS, 7600, title, text, Tabs.ACTION_OPEN_HOME)
+        post(context, CH_PROGRESS, 7600, title, text, Tabs.ACTION_OPEN_BATTLES)
 
     /** The daily challenge is waiting (2026-12-02, Daily); tapping opens Home, where its card is. */
     fun postDaily(context: Context, title: String, text: String) =
@@ -209,11 +209,13 @@ object Notify {
         val notification = Notification.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_bubble_mono)
             .setColor(context.getColor(R.color.brand))
-            .setContentTitle(title)
-            .setContentText(text)
-            .setStyle(Notification.BigTextStyle().bigText(text))
+            .setContentTitle(Icons.plain(title))
+            .setContentText(Icons.plain(text))
+            .setStyle(Notification.BigTextStyle().bigText(Icons.plain(text)))
             .setContentIntent(open)
             .setAutoCancel(true)
+        // 1.50: the title's emoji as a picture beside it.
+        (Icons.first(title) ?: Icons.first(text))?.let { notification.setLargeIcon(Icons.bitmap(context, it)) }
         deliver(context, channel, id, notification)
     }
 
@@ -294,10 +296,11 @@ object Notify {
             val builder = Notification.Builder(context, CH_REWARDS)
                 .setSmallIcon(R.drawable.ic_bubble_mono)
                 .setColor(context.getColor(R.color.brand))
-                .setContentTitle(local.getString(R.string.alert_reward_title))
+                .setContentTitle(Icons.plain(local.getString(R.string.alert_reward_title)))
                 .setContentText(local.getString(R.string.alert_reward_text, reward.name))
                 .setContentIntent(open)
                 .setAutoCancel(true)
+                .setLargeIcon(Icons.bitmap(context, R.drawable.fk_gift))
             picture(reward.image)?.let { bitmap ->
                 builder.setLargeIcon(bitmap)
                 builder.setStyle(Notification.BigPictureStyle().bigPicture(bitmap).bigLargeIcon(null as Bitmap?))
@@ -358,11 +361,12 @@ object Notify {
         val notification = Notification.Builder(context, CH_SEASON)
             .setSmallIcon(R.drawable.ic_bubble_mono)
             .setColor(context.getColor(R.color.brand))
-            .setContentTitle(title)
+            .setContentTitle(Icons.plain(title))
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(play)
             .setAutoCancel(true)
+            .setLargeIcon(Icons.bitmap(context, if (start) R.drawable.ic_ranked else R.drawable.fk_clock))
         deliver(context, CH_SEASON, if (start) 7001 else 7002, notification)
     }
 

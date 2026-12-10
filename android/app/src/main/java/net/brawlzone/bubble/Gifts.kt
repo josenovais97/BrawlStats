@@ -545,16 +545,12 @@ internal object Gifts {
                 FrameLayout.LayoutParams(size, size).apply { setMargins(pad, pad, pad, pad) },
             )
         }
+        Kind.SHIELD -> Ui.icon(context, R.drawable.fk_shield, 0).apply { layoutParams = FrameLayout.LayoutParams(size, size) }
         else -> TextView(context).apply {
-            text = when (gift.kind) {
-                Kind.XP -> "+$XP"
-                Kind.SHIELD -> "🛡️"
-                else -> "2×"
-            }
+            text = if (gift.kind == Kind.XP) "+$XP" else "2×"
             gravity = Gravity.CENTER
             setTextColor(context.getColor(R.color.foreground))
-            textSize = if (gift.kind == Kind.SHIELD) size / context.resources.displayMetrics.density * 0.42f
-            else size / context.resources.displayMetrics.density * 0.30f
+            textSize = size / context.resources.displayMetrics.density * 0.30f
             setTypeface(typeface, Typeface.BOLD)
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL

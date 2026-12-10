@@ -123,13 +123,13 @@ class HomeActivity : AppCompatActivity() {
                 refreshTab(index)
             }
         }
-        // 1.47: Settings is the gear on Home now; back from it returns to the tab it was opened from.
-        findViewById<View>(R.id.home_settings).setOnClickListener { selectTab(Tabs.SETTINGS) }
+        // 1.50: the bar over the pages: Settings on every tab; back from it returns to the tab it was opened from.
+        wireTopBar()
         onBackPressedDispatcher.addCallback(
             this,
             object : androidx.activity.OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    if ((tab == Tabs.SETTINGS && SettingsPages.open < 0) || tab == Tabs.DAILY || tab == Tabs.GIVEAWAY) {
+                    if (tab in Tabs.ASIDE && (tab != Tabs.SETTINGS || SettingsPages.open < 0)) {
                         selectTab(tabBeforeSettings)
                         return
                     }
@@ -139,7 +139,9 @@ class HomeActivity : AppCompatActivity() {
                 }
             },
         )
-        findViewById<View>(R.id.feed_page_cta).setOnClickListener { selectTab(Tabs.SQUAD) }
+        findViewById<View>(R.id.feed_page_cta).setOnClickListener {
+            if (Account.tag(this).isEmpty()) findViewById<View>(R.id.setup_cta).performClick() else selectTab(Tabs.SQUAD)
+        }
         selectTab(savedInstanceState?.getInt(KEY_TAB, Tabs.HOME) ?: Tabs.HOME, track = false)
         Stats.firstOpen(this)
 
@@ -175,8 +177,8 @@ class HomeActivity : AppCompatActivity() {
         wireVersus()
         // 1.42: a welcome-week tip that lands here (the Friends card, or adding a widget).
         Welcome.handle(this, intent)
-        // 1.42: a reaction notification opens the squad feed (1.47: its own tab).
-        if (intent?.action == Feed.ACTION_OPEN) selectTab(Tabs.FEED, track = false)
+        // 1.42: a reaction notification opens the squad's news (1.50: on the Squad tab again).
+        if (intent?.action == Feed.ACTION_OPEN) selectTab(Tabs.SQUAD, track = false)
         // 1.43: a Bubble Pass notification opens the pass.
         if (intent?.action == Pass.ACTION_OPEN) startActivity(Intent(this, PassActivity::class.java))
         // 1.44: a notification about the season, the squad or today opens that tab.
@@ -184,6 +186,7 @@ class HomeActivity : AppCompatActivity() {
         // 1.45: pull down on any tab; swipe between the Season pages; Settings as a short menu.
         wireRefresh()
         wireSettingsPages()
+        openAsked(intent)
         findViewById<View>(R.id.rate_button).setOnClickListener { Rate.open(this) }
         // 1.40: the Season Wrapped notification makes the card straight away.
         if (intent?.action == Share.ACTION_WRAPPED) Share.wrapped(this) { busy -> shareBusy(null, busy) }
@@ -229,6 +232,9 @@ class HomeActivity : AppCompatActivity() {
         val pages = Tabs.PAGES.map { findViewById<android.view.ViewGroup>(it) }
         val nav = findViewById<View>(R.id.bottom_nav)
         val adFrame = findViewById<View>(R.id.ad_frame)
+        // 1.50: the bar over the pages takes the top, its own padding on top of the clock's.
+        val topBar = findViewById<View>(R.id.top_bar)
+        val edge = intArrayOf(topBar.paddingLeft, topBar.paddingTop, topBar.paddingRight, topBar.paddingBottom)
         for (page in pages) page.clipToPadding = false
         val gap = (16 * resources.displayMetrics.density).toInt()
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root)) { _, insets ->
@@ -237,7 +243,8 @@ class HomeActivity : AppCompatActivity() {
             nav.visibility = if (ime > 0) View.GONE else View.VISIBLE
             adFrame.visibility = nav.visibility
             nav.setPadding(bars.left, 0, bars.right, bars.bottom)
-            for (page in pages) page.setPadding(bars.left, bars.top, bars.right, if (ime > 0) ime else 0)
+            topBar.setPadding(bars.left + edge[0], bars.top + edge[1], bars.right + edge[2], edge[3])
+            for (page in pages) page.setPadding(bars.left, 0, bars.right, if (ime > 0) ime else 0)
             if (ime > 0) {
                 val scroll = pages.firstOrNull { it.visibility == View.VISIBLE } as? android.widget.ScrollView
                 scroll?.findFocus()?.let { focused ->
@@ -338,10 +345,11 @@ class HomeActivity : AppCompatActivity() {
         }
         if (Welcome.handle(this, intent)) return
         if (intent.action == Feed.ACTION_OPEN) {
-            selectTab(Tabs.FEED, track = false)
-            refreshTab(Tabs.FEED, force = true)
+            selectTab(Tabs.SQUAD, track = false)
+            refreshTab(Tabs.SQUAD, force = true)
             return
         }
+        if (openAsked(intent)) return
         if (intent.action == Pass.ACTION_OPEN) {
             startActivity(Intent(this, PassActivity::class.java))
             return
@@ -352,6 +360,13 @@ class HomeActivity : AppCompatActivity() {
             return
         }
         if (Shortcuts.handle(this, intent)) moveTaskToBack(true)
+    }
+
+    /** A player tapped on a match's page (BattleActivity) opens their profile. */
+    private fun openAsked(intent: Intent?): Boolean {
+        if (intent?.action != BattleActivity.ACTION_PROFILE) return false
+        intent.getStringExtra(BattleActivity.TAG)?.let { webTabs.openProfile(it) }
+        return true
     }
 
     override fun onPause() {
@@ -483,6 +498,8 @@ class HomeActivity : AppCompatActivity() {
         val color = if (on) getColor(R.color.victory) else getColor(R.color.muted)
         statusText.setTextColor(color)
         tintDot(color)
+        // 1.50: Stop stands beside Play only while there is something to stop.
+        findViewById<View>(R.id.stop).visibility = if (on) View.VISIBLE else View.GONE
         return granted
     }
 
@@ -518,14 +535,17 @@ class HomeActivity : AppCompatActivity() {
         }
         when {
             webTabs.isWeb(index) -> webTabs.reload(index, done)
-            index == Tabs.FEED -> {
+            // 1.50: Battle History asks for its games only; everything else is another tab's.
+            index == Tabs.FEED -> paintBattles(findViewById(R.id.feed_page_list), ask = true, done = done)
+            // The squad's news with its reactions.
+            index == Tabs.SQUAD -> {
                 val app = applicationContext
                 pullRefresh {
                     Feed.markSeen(this)
                     Thread {
                         runCatching { Feed.syncReactions(app) }
                         runOnUiThread {
-                            if (!isFinishing && !isDestroyed) paintFeed()
+                            if (!isFinishing && !isDestroyed) paintSquadNews()
                             done()
                         }
                     }.start()
@@ -544,18 +564,18 @@ class HomeActivity : AppCompatActivity() {
         val changed = next != tab
         if (track && changed) Stats.event(this, "app_tab", mapOf("tab" to Tabs.NAMES[next]))
         // Settings and the daily challenge have no bar button: back returns to the tab they were opened from.
-        val aside = setOf(Tabs.SETTINGS, Tabs.DAILY, Tabs.GIVEAWAY)
-        if (next in aside && tab !in aside) tabBeforeSettings = tab
+        if (next in Tabs.ASIDE && tab !in Tabs.ASIDE) tabBeforeSettings = tab
         tab = next
         paintTabs(next)
-        if (next == Tabs.FEED) {
-            paintFeed()
+        webTabs.shown(next)
+        if (next == Tabs.SQUAD) {
+            paintSquad()
             Feed.markSeen(this)
         }
-        webTabs.shown(next)
-        if (next == Tabs.SQUAD) paintSquad()
+        paintFeed()
         // 1.45: leaving Settings closes the open group, so it starts at its menu again.
         if (next == Tabs.SETTINGS) paintSettingsPages() else if (SettingsPages.open >= 0) SettingsPages.open = -1
+        paintTopBar()
         if (next == Tabs.SEASON) refreshSeasonData()
         // 1.48: a tab the player switched to is a pause: the daily gift may offer itself (once a day).
         if (track && changed) Gifts.maybeOffer(this) { paintHome() }
@@ -595,9 +615,14 @@ class HomeActivity : AppCompatActivity() {
 
     /** 1.45: a sideways swipe on the Season tab changes its page (SettingsPages.wireRefresh). */
     internal var seasonSwipe: android.view.GestureDetector? = null
+    private var swiping = true
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
-        if (tab == Tabs.SEASON) seasonSwipe?.onTouchEvent(ev)
+        // 1.50: a finger that started on the chart or on a strip of chips moves that, not the page.
+        if (tab == Tabs.SEASON) {
+            if (ev.actionMasked == android.view.MotionEvent.ACTION_DOWN) swiping = !Ui.sideways(findViewById(R.id.scroll_season), ev.rawX, ev.rawY)
+            if (swiping) seasonSwipe?.onTouchEvent(ev)
+        }
         return super.dispatchTouchEvent(ev)
     }
 
@@ -697,121 +722,12 @@ class HomeActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.roast_me).setOnClickListener { Roast.show(this, Account.tag(this)) }
         // The whole season on brawlzone.net (1.41): the profile's Ranked tab.
         findViewById<TextView>(R.id.open_site_season).setOnClickListener { openSiteSeason() }
-        findViewById<View>(R.id.season_goal_row).setOnClickListener {
-            val choices = Goal.CHOICES
-            val labels = choices.map { if (it == 0) getString(R.string.goal_off) else it.toString() }.toTypedArray()
-            val current = choices.indexOf(Goal.goal(this))
-            androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle(R.string.goal_pick_title)
-                .setSingleChoiceItems(labels, current) { dialog, which ->
-                    Goal.setGoal(this, choices[which])
-                    dialog.dismiss()
-                    paintSeason()
-                    Thread { Widgets.updateAll(applicationContext) }.start()
-                }
-                .show()
-        }
     }
 
     private fun paintSeason() {
-        tintSeasonCard(Me.last(this)?.rankIndex ?: -1)
-        val caption = findViewById<View>(R.id.season_caption)
-        val card = findViewById<View>(R.id.season_card)
-        val me = Me.last(this)
-        if (me == null || me.rank == null) {
-            caption.visibility = View.GONE
-            card.visibility = View.GONE
-            return
-        }
-        caption.visibility = View.VISIBLE
-        card.visibility = View.VISIBLE
         // Both share cards drawn ahead of a tap, so Share usually opens at once.
-        Share.prefetch(this)
-        // 1.42: personal records.
-        val records = Records.get(this, me.tag)
-        findViewById<View>(R.id.season_records).visibility =
-            if (records.streak + records.day + records.elo > 0) View.VISIBLE else View.GONE
-        fun tile(id: Int, icon: String, value: String, label: Int) {
-            val text = android.text.SpannableString("$icon $value\n${getString(label)}")
-            text.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, icon.length + 1 + value.length, 0)
-            text.setSpan(android.text.style.RelativeSizeSpan(1.35f), 0, icon.length + 1 + value.length, 0)
-            findViewById<TextView>(id).text = text
-        }
-        tile(R.id.record_streak_tile, "\uD83D\uDD25", records.streak.toString(), R.string.record_streak)
-        tile(R.id.record_day_tile, "\uD83D\uDCC5", records.day.toString(), R.string.record_day)
-        tile(R.id.record_elo_tile, "\u2B50", if (records.elo > 0) java.text.NumberFormat.getIntegerInstance().format(records.elo) else "–", R.string.record_elo)
-        // 1.45: the most kills and damage in one game, under the first three.
-        paintFightRecords(records)
-        // 1.42: elo through the season, drawn once the card has its width.
-        val graph = findViewById<ImageView>(R.id.season_graph)
-        val points = EloLog.points(this, me.tag, Alerts.last(this)?.season?.number)
-        val window = EloGraph.window(this, me.tag)
-        /*
-         * 1.46: only once the readings span two days. A first day's readings sit
-         * hours apart on a season-wide axis, so the line was a dot at the left
-         * edge of an empty box.
-         */
-        val spansDays = points.size >= 2 && points.last().first - points.first().first >= 2 * 86_400_000L
-        if (spansDays && window != null) {
-            graph.visibility = View.VISIBLE
-            graph.post {
-                EloGraph.bitmap(this, graph.width, graph.height, points, window.first, window.second)?.let { graph.setImageBitmap(it) }
-            }
-        } else {
-            graph.visibility = View.GONE
-        }
-        val fmt = java.text.NumberFormat.getIntegerInstance()
-        findViewById<TextView>(R.id.season_rank).text = me.rank
-        findViewById<TextView>(R.id.season_elo).text = me.elo?.let { getString(R.string.widget_elo, fmt.format(it)) } ?: ""
-        findViewById<android.widget.ProgressBar>(R.id.season_bar).progress =
-            ((me.share ?: 1.0) * 100).toInt().coerceIn(0, 100)
-        findViewById<TextView>(R.id.season_next).text = when {
-            me.next == null -> getString(R.string.widget_rank_top)
-            me.winsToNext != null && me.winsToNext >= 2 -> getString(R.string.widget_rank_wins, me.winsToNext, me.next)
-            me.toNext != null -> getString(R.string.widget_rank_elo_to, fmt.format(me.toNext), me.next)
-            else -> ""
-        }
-        val badge = findViewById<ImageView>(R.id.season_badge)
-        val app = applicationContext
-        Thread {
-            val bitmap = Widgets.badge(app, me.rankIcon)
-            runOnUiThread { if (bitmap != null) badge.setImageBitmap(bitmap) }
-        }.start()
-
-        val goal = Goal.goal(this)
-        val wins = Goal.todayWins(this, me.tag)
-        val streakBox = findViewById<View>(R.id.season_streak_box)
-        val count = findViewById<TextView>(R.id.season_goal_count)
-        val line = findViewById<TextView>(R.id.season_goal_line)
-        if (goal > 0) {
-            streakBox.visibility = View.VISIBLE
-            findViewById<TextView>(R.id.season_streak).text = "\uD83D\uDD25 " + Goal.streak(this, me.tag)
-            count.visibility = View.VISIBLE
-            count.text = "${wins.coerceAtMost(goal)}/$goal"
-            line.text = if (Goal.doneToday(this, me.tag)) getString(R.string.goal_line_done)
-            else getString(R.string.goal_line, goal)
-        } else {
-            streakBox.visibility = View.GONE
-            count.visibility = View.GONE
-            line.text = getString(R.string.goal_line_off)
-        }
-
-        val stats = Season.current(this, me.tag)
-        val number = stats?.number ?: Alerts.last(this)?.season?.number
-        val seasonLine = findViewById<TextView>(R.id.season_line)
-        seasonLine.text = when {
-            number == null -> ""
-            stats == null || stats.games == 0 -> getString(R.string.season_line_empty, number)
-            stats.best != null -> getString(
-                R.string.season_line_best, number, stats.wins, stats.games - stats.wins,
-                "${Math.round(stats.wins * 100.0 / stats.games)}%", stats.best,
-            )
-            else -> getString(
-                R.string.season_line, number, stats.wins, stats.games - stats.wins,
-                "${Math.round(stats.wins * 100.0 / stats.games)}%",
-            )
-        }
-        seasonLine.visibility = if (seasonLine.text.isEmpty()) View.GONE else View.VISIBLE
+        if (Me.last(this)?.rank != null) Share.prefetch(this)
+        paintRankPage()
     }
 
     private fun wireFriends() {
@@ -1041,24 +957,27 @@ class HomeActivity : AppCompatActivity() {
         gameType(card)
     }
 
-    /** The squad feed's newest three posts (1.42); the rest are a tap away. */
     /**
-     * The Feed tab (1.47; the foot of Squad before): every post on the phone,
-     * newest first. Without friends, what it is and the way to Squad. The bar
-     * counts new posts while the tab is closed.
+     * The Battles tab (1.50, BattleHistory). Drawn only while it is open: it
+     * reads a few hundred games. The bar counts the squad's new posts on
+     * Squad while that tab is closed.
      */
     private fun paintFeed() {
-        // 1.49: the Games tab (GamesFeed): sessions and matches, the player's own too, then posts.
-        val list = findViewById<LinearLayout>(R.id.feed_page_list)
         val noTag = Account.tag(this).isEmpty()
-        val noFriends = Friends.tags(this).isEmpty()
-        paintGames(list)
-        findViewById<View>(R.id.feed_page_none).visibility = if (noTag || noFriends) View.VISIBLE else View.GONE
-        findViewById<TextView>(R.id.feed_page_none_text).setText(if (noTag) R.string.games_no_tag else R.string.feed_no_friends)
-        findViewById<View>(R.id.feed_page_cta).visibility = View.VISIBLE
-        val fresh = if (tab == Tabs.FEED) 0 else Feed.unseen(this)
-        findViewById<TextView>(R.id.nav_feed_label).text =
-            if (fresh > 0) "${getString(R.string.tab_games)} · $fresh" else getString(R.string.tab_games)
+        if (tab == Tabs.FEED) {
+            paintBattles(findViewById(R.id.feed_page_list))
+            findViewById<View>(R.id.feed_page_none).visibility = if (noTag || Friends.tags(this).isEmpty()) View.VISIBLE else View.GONE
+            findViewById<TextView>(R.id.feed_page_none_text).setText(if (noTag) R.string.games_no_tag else R.string.battles_no_friends)
+            findViewById<TextView>(R.id.feed_page_cta).apply {
+                visibility = View.VISIBLE
+                setText(if (noTag) R.string.setup_cta else R.string.friends_add)
+                setBackgroundResource(if (noTag) R.drawable.btn_gold else R.drawable.btn_outline)
+                setTextColor(getColor(if (noTag) R.color.brand_ink else R.color.foreground))
+            }
+        }
+        val fresh = if (tab == Tabs.SQUAD) 0 else Feed.unseen(this)
+        findViewById<TextView>(R.id.nav_squad_label).text =
+            if (fresh > 0) "${getString(R.string.tab_squad)} · $fresh" else getString(R.string.tab_squad)
     }
 
     internal fun paintFriends() {
@@ -1092,7 +1011,7 @@ class HomeActivity : AppCompatActivity() {
         val duel = findViewById<TextView>(R.id.friends_duel)
         val week = if (hasFriends) Duel.thisWeek(this) else emptyList()
         duel.visibility = if (hasFriends) View.VISIBLE else View.GONE
-        if (hasFriends) duel.text = getString(R.string.duel_week, Duel.line(this, week))
+        if (hasFriends) duel.text = Icons.rich(this, getString(R.string.duel_week, Duel.line(this, week)), duel.textSize)
         val crown = Duel.leader(week)
         findViewById<View>(R.id.friends_online).visibility = if (hasFriends) View.VISIBLE else View.GONE
         if (!hasFriends) return
@@ -1104,7 +1023,7 @@ class HomeActivity : AppCompatActivity() {
             val name = view.findViewById<TextView>(R.id.friend_name)
             // 1.48: 🔥5 on a win streak of three or more, 🧊3 on two losses or more (FriendMarks).
             val mark = FriendMarks.mark(this, row.data.tag)
-            name.text = (if (row.data.tag == crown) "\uD83D\uDC51 " else "") +
+            name.text = (if (row.data.tag == crown) "👑 " else "") +
                 (if (row.you) getString(R.string.friends_you, row.data.name) else row.data.name) +
                 (if (mark.isEmpty()) "" else "  $mark")
             if (row.you) name.setTextColor(getColor(R.color.brand))
@@ -1140,7 +1059,7 @@ class HomeActivity : AppCompatActivity() {
             }.start()
             if (!row.you) {
                 // 1.42: the flame (or a tap on the row) roasts the friend.
-                val roast = view.findViewById<TextView>(R.id.friend_roast)
+                val roast = view.findViewById<ImageView>(R.id.friend_roast)
                 roast.visibility = View.VISIBLE
                 roast.contentDescription = getString(R.string.roast_friend, row.data.name)
                 roast.setOnClickListener { Roast.show(this, row.data.tag) }
@@ -1778,13 +1697,10 @@ class HomeActivity : AppCompatActivity() {
                 val cell = android.widget.FrameLayout(this).apply {
                     addView(swatch, android.widget.FrameLayout.LayoutParams(px(48), px(48)))
                     if (theme.supporter) addView(
-                        TextView(this@HomeActivity).apply {
-                            text = "⭐"
-                            textSize = 12f
-                        },
+                        Ui.icon(this@HomeActivity, R.drawable.ic_star, 17),
                         android.widget.FrameLayout.LayoutParams(
-                            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
-                            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                            px(17),
+                            px(17),
                             android.view.Gravity.END or android.view.Gravity.BOTTOM,
                         ),
                     )
@@ -1834,13 +1750,10 @@ class HomeActivity : AppCompatActivity() {
                 val cell = android.widget.FrameLayout(this).apply {
                     addView(tile, android.widget.FrameLayout.LayoutParams(px(60), px(60)))
                     if (icon.id != "classic") addView(
-                        TextView(this@HomeActivity).apply {
-                            text = "⭐"
-                            textSize = 12f
-                        },
+                        Ui.icon(this@HomeActivity, R.drawable.ic_star, 17),
                         android.widget.FrameLayout.LayoutParams(
-                            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
-                            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                            px(17),
+                            px(17),
                             android.view.Gravity.END or android.view.Gravity.BOTTOM,
                         ),
                     )
@@ -1869,7 +1782,7 @@ class HomeActivity : AppCompatActivity() {
         val fxRow = findViewById<View>(R.id.look_fx_row)
         val fxSwitch = findViewById<Switch>(R.id.look_fx)
         fxRow.visibility = if (Ads.SOLD) View.VISIBLE else View.GONE
-        findViewById<TextView>(R.id.look_fx_title).text = getString(R.string.fx_title) + "  ⭐"
+        findViewById<TextView>(R.id.look_fx_title).text = Icons.rich(this, getString(R.string.fx_title) + "  ⭐", findViewById<TextView>(R.id.look_fx_title).textSize)
         fun paintFx() {
             fxSwitch.setOnCheckedChangeListener(null)
             fxSwitch.isChecked = BubbleLook.winFx(this)
@@ -1991,11 +1904,7 @@ class HomeActivity : AppCompatActivity() {
             })
             row.addView(names, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             if (chosen) {
-                row.addView(TextView(this).apply {
-                    text = "✓"
-                    textSize = 18f
-                    setTextColor(getColor(R.color.brand))
-                })
+                row.addView(Ui.icon(this, R.drawable.ic_done, 24))
             }
             list.addView(row, LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -2038,6 +1947,8 @@ class HomeActivity : AppCompatActivity() {
          * so those languages keep the system's own bold, which is drawn for
          * their script.
          */
+        // 1.50: any emoji in the text as a picture, whatever the script.
+        Icons.dress(root)
         if (AppLang.byCode(AppLang.current(this))?.latin == false) return
         val display = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.lilita_one) ?: return
         val metrics = resources.displayMetrics

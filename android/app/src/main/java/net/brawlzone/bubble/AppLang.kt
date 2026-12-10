@@ -121,7 +121,8 @@ object AppLang {
         return "en"
     }
 
-    fun locale(code: String): Locale = Locale.forLanguageTag(code)
+    /** Arabic with 0-9, as the game writes its numbers: scores and K/D were 0-9 already, the counts beside them were not. */
+    fun locale(code: String): Locale = Locale.forLanguageTag(if (code == "ar") "ar-u-nu-latn" else code)
 
     /** A context whose resources answer in the app's language. */
     fun wrap(base: Context): Context {
