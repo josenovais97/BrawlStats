@@ -180,7 +180,7 @@ live = subprocess.Popen(['adb', 'logcat', '-b', 'main,system,crash', '-v', 'time
 
 # ------------------------------------------------------------------ 1.51: the coach, the rings, what Supporters get
 import os
-ONLY = {'home', 'feed', 'perks', 'ar', 'narrow'}
+ONLY = {'home', 'feed', 'perks', 'ar', 'narrow', 'free'}
 NAV_Y = 2252
 NAV = {'home': 88, 'season': 268, 'builds': 448, 'feed': 628, 'squad': 808, 'profile': 988}
 film = json.load(open('film.json'))
@@ -259,8 +259,12 @@ def home():
 
 
 def feed(k='b', scrolls=5, at=None):
-    front(); nav('feed', wait=8)
+    front()
+    tap_xy(452, NAV_Y, 8) if k.startswith('h_ar') else nav('feed', wait=8)
     shot(f'{k}00_matches')
+    if k == 'b':
+        # A mode, then Ranked again: all of Ranked has to come back.
+        tap_xy(660, 645, 4); shot('b02_mode'); tap_xy(120, 645, 4); shot('b03_ranked_again')
     down(f'{k}01_matches_down', 2)
     top()
     tap_xy(*(at or (856, 797)), wait=6)
@@ -292,8 +296,7 @@ def perks():
     for x, name in ((185, 'confetti'), (422, 'gems'), (658, 'stars'), (892, 'hearts')):
         top(); swipe(1800, 1300, 900)
         shot(f'c30_{name}_before')
-        n = 2230 - 500
-        record(f'c3_{name}', 5, lambda: sh(f'input tap {x} {n}'))
+        record(f'c3_{name}', 14, lambda: (time.sleep(3), sh(f'input tap {x} 1730')))
     back()
 
 
