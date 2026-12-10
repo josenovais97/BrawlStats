@@ -508,6 +508,20 @@ class StreakAura(
 
     // ------------------------------------------------------------ pictures
 
+    /** Film art (WIP branch only): the look's pictures round a badge [badge] px across, to a map of name to bitmap. */
+    internal fun art(m: Mood, badge: Int): Map<String, Bitmap> {
+        radius = badge / 2f
+        reach = (badge * 1.22f * 0.95f - radius) * 0.94f * if (m == Mood.WARM) 0.6f else 1f
+        val s = sideFor(m, radius, reach)
+        return if (m.fire) (0 until 6).associate { "$it" to fireFrame(m, s, radius, 11 + it * 37) }
+        else mapOf(
+            "0" to frostFrame(m, s, radius),
+            "glint" to (glintDrawable(s, radius) as android.graphics.drawable.BitmapDrawable).bitmap,
+            "snow" to snowBitmap(120),
+            "shard" to shardBitmap(200),
+        )
+    }
+
     private fun palette(m: Mood): IntArray = when (m) {
         // Outer, middle, core.
         Mood.BLAZE -> intArrayOf(0xFF2A6BFF.toInt(), 0xFF53C8FF.toInt(), 0xFFF2FDFF.toInt())
