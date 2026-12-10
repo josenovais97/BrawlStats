@@ -6,6 +6,7 @@ import {
   answerFor,
   compareGuess,
   dayIndex,
+  knownClues,
   shareGrid,
 } from '@/lib/brawldle';
 
@@ -179,4 +180,26 @@ test('the share grid never leaks the answer', () => {
   const answer = make({ id: 16_000_010, name: 'SECRETBRAWLER' });
   const text = shareGrid([compareGuess(make({ id: 1 }), answer), compareGuess(answer, answer)], '2026-09-29');
   assert.ok(!text.includes('SECRETBRAWLER'), 'the grid must be safe to paste before others have played');
+});
+
+const known = (key: string, ...guesses: BrawldleBrawler[]) =>
+  knownClues(guesses.map((g) => compareGuess(g, make({ id: 16_000_050, rarity: 'Mythic', tier: 'A', range: 'Long', className: 'Tank' })))).find((k) => k.key === key);
+
+test('the clues add up to a range, and to the answer when only one is left', () => {
+  // Nothing guessed: nothing known, unless the class was given away.
+  assert.deepEqual(knownClues([]).map((k) => k.value ?? k.from ?? k.to), [null, null, null, null, null, null, null]);
+  assert.equal(knownClues([], 'Tank').find((k) => k.key === 'class')?.value, 'Tank');
+  // Rare is three below Mythic: an arrow up, so Super Rare or better.
+  assert.deepEqual(known('rarity', make({ id: 16_000_001, rarity: 'Rare' })), { key: 'rarity', value: null, from: 'Super Rare', to: 'Ultra Legendary' });
+  // Squeezed from both sides.
+  assert.deepEqual(known('rarity', make({ id: 16_000_001, rarity: 'Rare' }), make({ id: 16_000_002, rarity: 'Ultra Legendary' })), { key: 'rarity', value: null, from: 'Super Rare', to: 'Legendary' });
+  // One step away with an arrow can only be the answer.
+  assert.equal(known('rarity', make({ id: 16_000_001, rarity: 'Epic' }))?.value, 'Mythic');
+  assert.equal(known('range', make({ id: 16_000_001, range: 'Very Long' }))?.value, 'Long');
+  assert.equal(known('tier', make({ id: 16_000_001, tier: 'A' }))?.value, 'A');
+  // Releases: far, then within five.
+  assert.deepEqual(known('released', make({ id: 16_000_010 })), { key: 'released', value: null, from: '#12', to: null });
+  assert.deepEqual(known('released', make({ id: 16_000_010 }), make({ id: 16_000_053 })), { key: 'released', value: null, from: '#49', to: '#53' });
+  // A brawler with no tier says nothing.
+  assert.deepEqual(known('tier', make({ id: 16_000_001, tier: null })), { key: 'tier', value: null, from: null, to: null });
 });

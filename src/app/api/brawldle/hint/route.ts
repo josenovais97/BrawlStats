@@ -36,19 +36,20 @@ export async function GET(request: Request) {
 
   const thresholds = { starPower: STAR_POWER_AT, gadget: GADGET_AT };
 
-  // Nothing unlocked means nothing to look up, and no reason to read the
-  // roster or call the game API at all.
-  if (!unlocked.starPower && !unlocked.gadget) {
-    return Response.json(
-      { thresholds, starPower: null, gadget: null },
-      { headers: { 'cache-control': 'no-store' } },
-    );
-  }
-
   const roster = await brawldleRoster().catch(() => []);
   const answer = answerFor(new Date().toISOString().slice(0, 10), roster);
   if (!answer) {
-    return Response.json({ thresholds, starPower: null, gadget: null }, { status: 503 });
+    return Response.json({ thresholds, starPower: null, gadget: null, className: null }, { status: 503 });
+  }
+  // 2026-12-10: the class is given away before the first guess. A puzzle that
+  // opens with no clue at all asks for a blind guess, and nobody made one.
+  const className = answer.className;
+
+  if (!unlocked.starPower && !unlocked.gadget) {
+    return Response.json(
+      { thresholds, starPower: null, gadget: null, className },
+      { headers: { 'cache-control': 'no-store' } },
+    );
   }
 
   const official = await getOfficialBrawlers()
@@ -58,6 +59,7 @@ export async function GET(request: Request) {
   return Response.json(
     {
       thresholds,
+      className,
       starPower:
         unlocked.starPower && official?.starPowers?.[0]
           ? starPowerArt(official.starPowers[0].id)

@@ -55,12 +55,14 @@ export async function brawldleRoster(): Promise<BrawldleBrawler[]> {
     });
 }
 
-/** Just enough for the picker: no clue values, no answer. */
+/** Just enough for the picker: no answer, and no clue values but the class. */
 export interface PickerEntry {
   id: number;
   name: string;
   slug: string;
   imageUrl: string | null;
+  /** 2026-12-10: the class is a free clue in Classic, so its faces come first. Public knowledge, not a clue value. */
+  className: string | null;
 }
 
 /**
@@ -73,5 +75,5 @@ export interface PickerEntry {
  * server-side for that reason; this is only what the autocomplete needs.
  */
 export function pickerEntries(roster: BrawldleBrawler[]): PickerEntry[] {
-  return roster.map((b) => ({ id: b.id, name: b.name, slug: b.slug, imageUrl: b.imageUrl }));
+  return roster.map((b) => ({ id: b.id, name: b.name, slug: b.slug, imageUrl: b.imageUrl, className: b.className }));
 }

@@ -263,6 +263,67 @@ export function compareGuess(guess: BrawldleBrawler, answer: BrawldleBrawler): G
   };
 }
 
+/** What the guesses so far say about the answer, one entry per clue. */
+export interface Known {
+  key: Clue['key'];
+  /** The answer's own value, once it can only be one. */
+  value: string | null;
+  /** Otherwise what it still lies between, where the guesses have said anything. */
+  from: string | null;
+  to: string | null;
+}
+
+const SCALES: Partial<Record<Clue['key'], readonly string[]>> = {
+  rarity: RARITY_ORDER,
+  movement: MOVEMENT_SCALE,
+  range: RANGE_SCALE,
+  reload: RELOAD_SCALE,
+  tier: TIER_ORDER,
+};
+
+/** The board's order, which the tiles and the "what you know" panel share. */
+export const CLUE_KEYS: readonly Clue['key'][] = ['rarity', 'class', 'movement', 'range', 'reload', 'released', 'tier'];
+
+/**
+ * The clues added up (2026-12-10, owner: "fix daily challenge classic, it just
+ * doesn't work"). Classic opened on an empty search box, with nothing to look
+ * at, and nobody played it; the panel this feeds is the puzzle on screen, and
+ * fills in with every guess. Only what the guesses already said: an arrow
+ * bounds the answer, and one step away with an arrow is the answer itself.
+ */
+export function knownClues(results: GuessResult[], className: string | null = null): Known[] {
+  return CLUE_KEYS.map((key) => {
+    const clues = results.map((r) => r.clues.find((c) => c.key === key)).filter((c): c is Clue => c !== undefined);
+    const hit = clues.find((c) => c.verdict === 'hit');
+    if (hit) return { key, value: hit.value, from: null, to: null };
+    if (key === 'class') return { key, value: className, from: null, to: null };
+    const scale = SCALES[key];
+    const at = (c: Clue) => (scale ? (c.scale?.index ?? null) : Number(c.value.replace('#', '')) || null);
+    let low: number | null = null;
+    let high: number | null = null;
+    for (const c of clues) {
+      const i = at(c);
+      if (i === null || !c.direction) continue;
+      // On a scale, "near" is exactly one step; a release is near within five.
+      const reach = c.verdict === 'near' ? (scale ? 1 : RELEASE_NEAR) : null;
+      if (c.direction === 'up') {
+        low = Math.max(low ?? i + 1, i + 1);
+        if (reach !== null) high = Math.min(high ?? i + reach, i + reach);
+      } else {
+        high = Math.min(high ?? i - 1, i - 1);
+        if (reach !== null) low = Math.max(low ?? i - reach, i - reach);
+      }
+    }
+    if (low === null && high === null) return { key, value: null, from: null, to: null };
+    const top = scale ? scale.length - 1 : null;
+    if (scale) low = Math.max(low ?? 0, 0);
+    if (top !== null) high = Math.min(high ?? top, top);
+    const name = (i: number | null) => (i === null ? null : scale ? (scale[i] ?? null) : `#${Math.max(1, i)}`);
+    if (low !== null && low === high) return { key, value: name(low), from: null, to: null };
+    return { key, value: null, from: name(low), to: name(high) };
+  });
+}
+
 /** The emoji grid people paste into a chat. Order matches the board. */
 export function shareGrid(results: GuessResult[], date: string): string {
   const square: Record<Verdict, string> = { hit: '🟩', near: '🟨', miss: '🟥' };

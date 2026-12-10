@@ -1,0 +1,114 @@
+{
+  "Very Slow": {
+    "es": "Muy lento",
+    "pt": "Muito lento",
+    "tr": "Çok yavaş",
+    "de": "Sehr langsam",
+    "ru": "Очень медленно",
+    "fr": "Très lent"
+  },
+  "Slow": {
+    "es": "Lento",
+    "pt": "Lento",
+    "tr": "Yavaş",
+    "de": "Langsam",
+    "ru": "Медленно",
+    "fr": "Lent"
+  },
+  "Normal": {
+    "es": "Normal",
+    "pt": "Normal",
+    "tr": "Normal",
+    "de": "Normal",
+    "ru": "Средне",
+    "fr": "Normal"
+  },
+  "Fast": {
+    "es": "Rápido",
+    "pt": "Rápido",
+    "tr": "Hızlı",
+    "de": "Schnell",
+    "ru": "Быстро",
+    "fr": "Rapide"
+  },
+  "Very Fast": {
+    "es": "Muy rápido",
+    "pt": "Muito rápido",
+    "tr": "Çok hızlı",
+    "de": "Sehr schnell",
+    "ru": "Очень быстро",
+    "fr": "Très rapide"
+  },
+  "Very Short": {
+    "es": "Muy corto",
+    "pt": "Muito curto",
+    "tr": "Çok kısa",
+    "de": "Sehr kurz",
+    "ru": "Очень близко",
+    "fr": "Très court"
+  },
+  "Short": {
+    "es": "Corto",
+    "pt": "Curto",
+    "tr": "Kısa",
+    "de": "Kurz",
+    "ru": "Близко",
+    "fr": "Court"
+  },
+  "Long": {
+    "es": "Largo",
+    "pt": "Longo",
+    "tr": "Uzun",
+    "de": "Lang",
+    "ru": "Далеко",
+    "fr": "Long"
+  },
+  "Very Long": {
+    "es": "Muy largo",
+    "pt": "Muito longo",
+    "tr": "Çok uzun",
+    "de": "Sehr lang",
+    "ru": "Очень далеко",
+    "fr": "Très long"
+  },
+  "The class is free. Tap a face to guess: every guess fills in more.": {
+    "es": "La clase es gratis. Toca una cara para adivinar: cada intento revela más.",
+    "pt": "A classe é de graça. Toque em um rosto para adivinhar: cada palpite revela mais.",
+    "tr": "Sınıf bedava. Tahmin için bir yüze dokun: her tahmin daha fazlasını açar.",
+    "de": "Die Klasse gibt’s gratis. Tippe auf ein Gesicht: Jeder Versuch verrät mehr.",
+    "ru": "Класс открыт сразу. Нажми на лицо, чтобы угадать: каждая попытка открывает больше.",
+    "fr": "La classe est offerte. Touche un visage pour deviner : chaque essai en révèle plus."
+  },
+  "Who is today’s brawler?": {
+    "es": "¿Quién es el brawler de hoy?",
+    "pt": "Quem é o brawler de hoje?",
+    "tr": "Bugünün savaşçısı kim?",
+    "de": "Wer ist der Brawler von heute?",
+    "ru": "Кто сегодняшний боец?",
+    "fr": "Qui est le brawler du jour ?"
+  },
+  "{found} of {total} clues found": {
+    "es": "{found} de {total} pistas encontradas",
+    "pt": "{found} de {total} pistas encontradas",
+    "tr": "{total} ipucundan {found} tanesi bulundu",
+    "de": "{found} von {total} Hinweisen gefunden",
+    "ru": "Найдено подсказок: {found} из {total}",
+    "fr": "{found} indices trouvés sur {total}"
+  },
+  "No brawler with that name.": {
+    "es": "No hay ningún brawler con ese nombre.",
+    "pt": "Nenhum brawler com esse nome.",
+    "tr": "Bu isimde bir savaşçı yok.",
+    "de": "Kein Brawler mit diesem Namen.",
+    "ru": "Бойца с таким именем нет.",
+    "fr": "Aucun brawler avec ce nom."
+  },
+  "Tap a face, or type a name": {
+    "es": "Toca una cara o escribe un nombre",
+    "pt": "Toque em um rosto ou digite um nome",
+    "tr": "Bir yüze dokun ya da isim yaz",
+    "de": "Tippe auf ein Gesicht oder gib einen Namen ein",
+    "ru": "Нажми на лицо или введи имя",
+    "fr": "Touche un visage ou tape un nom"
+  }
+}

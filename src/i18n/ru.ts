@@ -5798,4 +5798,32 @@ export const RU: Record<string, string> = {
     "Играть",
   "My points":
     "Мои очки",
+  "Very Slow":
+    "Очень медленно",
+  "Slow":
+    "Медленно",
+  "Normal":
+    "Средне",
+  "Fast":
+    "Быстро",
+  "Very Fast":
+    "Очень быстро",
+  "Very Short":
+    "Очень близко",
+  "Short":
+    "Близко",
+  "Long":
+    "Далеко",
+  "Very Long":
+    "Очень далеко",
+  "The class is free. Tap a face to guess: every guess fills in more.":
+    "Класс открыт сразу. Нажми на лицо, чтобы угадать: каждая попытка открывает больше.",
+  "Who is today’s brawler?":
+    "Кто сегодняшний боец?",
+  "{found} of {total} clues found":
+    "Найдено подсказок: {found} из {total}",
+  "No brawler with that name.":
+    "Бойца с таким именем нет.",
+  "Tap a face, or type a name":
+    "Нажми на лицо или введи имя",
 };

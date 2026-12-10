@@ -702,4 +702,32 @@ export const CLIENT_TR: Record<string, string> = {
     "Puanlarım",
   "Enter free":
     "Ücretsiz katıl",
+  "Very Slow":
+    "Çok yavaş",
+  "Slow":
+    "Yavaş",
+  "Normal":
+    "Normal",
+  "Fast":
+    "Hızlı",
+  "Very Fast":
+    "Çok hızlı",
+  "Very Short":
+    "Çok kısa",
+  "Short":
+    "Kısa",
+  "Long":
+    "Uzun",
+  "Very Long":
+    "Çok uzun",
+  "The class is free. Tap a face to guess: every guess fills in more.":
+    "Sınıf bedava. Tahmin için bir yüze dokun: her tahmin daha fazlasını açar.",
+  "Who is today’s brawler?":
+    "Bugünün savaşçısı kim?",
+  "{found} of {total} clues found":
+    "{total} ipucundan {found} tanesi bulundu",
+  "No brawler with that name.":
+    "Bu isimde bir savaşçı yok.",
+  "Tap a face, or type a name":
+    "Bir yüze dokun ya da isim yaz",
 };

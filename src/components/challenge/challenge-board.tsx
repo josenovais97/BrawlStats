@@ -1,10 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
+import { BrawlerPicker } from '@/components/challenge/brawler-picker';
 import { ClassIcon, GadgetIcon, StarPowerIcon } from '@/components/game-icons';
-import type { Clue, GuessResult } from '@/lib/brawldle';
+import { type Clue, type GuessResult, type Known, knownClues } from '@/lib/brawldle';
 import type { PickerEntry } from '@/lib/brawldle-data';
 import {
   type DailyStats,
@@ -38,6 +39,26 @@ const VERDICT_CLASS: Record<Clue['verdict'], string> = {
   near: 'bg-amber-400/20 border-amber-300/60 text-amber-100',
   miss: 'bg-rose-500/15 border-rose-400/40 text-rose-100',
 };
+
+/** What each clue is called over its tile. */
+const CLUE: Record<Clue['key'], { label: string }> = {
+  rarity: { label: 'Rarity' },
+  class: { label: 'Class' },
+  movement: { label: 'Movement' },
+  range: { label: 'Range' },
+  reload: { label: 'Reload' },
+  released: { label: 'Released' },
+  tier: { label: 'Tier' },
+};
+
+/** The clue values that are words, listed so the dictionaries carry them (scripts/i18n-keys). */
+export const CLUE_WORDS = [
+  { label: 'Common' }, { label: 'Rare' }, { label: 'Super Rare' }, { label: 'Epic' }, { label: 'Mythic' }, { label: 'Legendary' }, { label: 'Ultra Legendary' },
+  { label: 'Very Slow' }, { label: 'Slow' }, { label: 'Normal' }, { label: 'Fast' }, { label: 'Very Fast' },
+  { label: 'Very Short' }, { label: 'Short' }, { label: 'Long' }, { label: 'Very Long' },
+  { label: 'Damage Dealer' }, { label: 'Tank' }, { label: 'Marksman' }, { label: 'Artillery' }, { label: 'Controller' }, { label: 'Assassin' }, { label: 'Support' },
+  { label: 'Unranked' },
+];
 
 const ARROW: Record<'up' | 'down', string> = { up: '▲', down: '▼' };
 
@@ -112,24 +133,28 @@ function ClueTile({ clue, animate, delayMs }: { clue: Clue; animate: boolean; de
   return (
     <div
       style={animate ? { animationDelay: `${delayMs}ms` } : undefined}
-      className={`flex min-h-[5rem] flex-col items-center justify-center gap-1 rounded-xl border-2 px-1 py-2 text-center ${
+      className={`flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 rounded-xl border-2 px-1 py-1.5 text-center ${
         VERDICT_CLASS[clue.verdict]
       } ${animate ? 'animate-clue-flip' : ''}`}
     >
-      {/* A real per-class image, not a generic glyph. Returns null for a class
-          it has no art for, so the tile falls back to the word alone. */}
-      {clue.key === 'class' ? <ClassIcon name={clue.value} className="size-5" /> : null}
-
+      <span className="text-[10px] font-semibold leading-none opacity-70">{t(CLUE[clue.key].label)}</span>
       <span
-        className="text-[12px] font-bold leading-tight"
+        className="flex flex-wrap items-center justify-center gap-x-1 text-[12px] font-bold leading-tight"
         /* The game's own colour, but only as the text: tinting the whole tile
            would fight the green/amber/red, which is the thing the player is
            actually reading. */
         style={tint ? { color: tint } : undefined}
       >
-        {clue.value}
+        {/* A real per-class image, not a generic glyph. Returns null for a class
+            it has no art for, so the tile falls back to the word alone. */}
+        {clue.key === 'class' ? <ClassIcon name={clue.value} className="size-4" /> : null}
+        {t(clue.value)}
+        {clue.direction ? (
+          <span aria-label={clue.direction === 'up' ? t('higher') : t('lower')} className="text-foreground opacity-80">
+            {ARROW[clue.direction]}
+          </span>
+        ) : null}
       </span>
-
       {clue.scale ? (
         <span className="flex items-center gap-[3px]" aria-hidden>
           {Array.from({ length: clue.scale.of }, (_unused, n) => (
@@ -142,15 +167,65 @@ function ClueTile({ clue, animate, delayMs }: { clue: Clue; animate: boolean; de
           ))}
         </span>
       ) : null}
+    </div>
+  );
+}
 
-      {clue.direction ? (
-        <span
-          aria-label={clue.direction === 'up' ? t('higher') : t('lower')}
-          className="text-sm leading-none opacity-80"
-        >
-          {ARROW[clue.direction]}
-        </span>
-      ) : null}
+/**
+ * The puzzle itself (2026-12-10): the mystery brawler and the seven things to
+ * find out about it, on screen from the first second. The class is given away;
+ * everything else fills in from the guesses (lib/brawldle knownClues).
+ */
+function MysteryCard({ known, guesses, answer }: { known: Known[]; guesses: number; answer: GuessResult['brawler'] | null }) {
+  const t = useT();
+  const found = known.filter((k) => k.value !== null).length;
+  return (
+    <div className="card relative overflow-hidden p-4">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-amber-400/25 via-orange-500/10 to-transparent" />
+      <div className="relative flex items-center gap-3">
+        <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-brand/70 bg-surface-2">
+          {answer?.imageUrl ? (
+            <Image src={answer.imageUrl} alt={answer.name} width={64} height={64} className="animate-picture-reveal size-16" unoptimized />
+          ) : (
+            <Image src="/icons/daily-classic.png" alt="" width={48} height={48} className="size-12" unoptimized />
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="label-game text-base capitalize">{answer ? answer.name.toLowerCase() : t('Who is today’s brawler?')}</p>
+          <p className="text-xs text-muted">
+            {guesses === 0
+              ? t('The class is free. Tap a face to guess: every guess fills in more.')
+              : t('{found} of {total} clues found', { found, total: known.length })}
+          </p>
+        </div>
+      </div>
+      <div className="relative mt-3 grid grid-cols-4 gap-1.5 *:last:col-span-2 sm:grid-cols-7 sm:*:last:col-span-1">
+        {known.map((k) => {
+          const range = k.value === null && (k.from !== null || k.to !== null);
+          return (
+            <div
+              key={k.key}
+              className={`flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 rounded-xl border-2 px-1 py-1.5 text-center ${
+                k.value !== null ? VERDICT_CLASS.hit : range ? VERDICT_CLASS.near : 'border-border bg-surface-2/70'
+              }`}
+            >
+              <span className="text-[10px] font-semibold leading-none opacity-70">{t(CLUE[k.key].label)}</span>
+              {k.value !== null ? (
+                <span className="flex flex-wrap items-center justify-center gap-x-1 text-[12px] font-bold leading-tight">
+                  {k.key === 'class' ? <ClassIcon name={k.value} className="size-4" /> : null}
+                  {t(k.value)}
+                </span>
+              ) : range ? (
+                <span className="text-[11px] font-bold leading-tight">
+                  {k.from !== null && k.to !== null ? `${t(k.from)} – ${t(k.to)}` : k.from !== null ? `${t(k.from)} +` : `≤ ${t(k.to ?? '')}`}
+                </span>
+              ) : (
+                <span className="text-lg font-black leading-none text-muted">?</span>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -159,6 +234,8 @@ interface Hints {
   thresholds: { starPower: number; gadget: number };
   starPower: string | null;
   gadget: string | null;
+  /** The answer's class, free from the start. */
+  className?: string | null;
 }
 
 /**
@@ -306,7 +383,6 @@ export function ChallengeBoard({
    * without it a solved board flashes empty on every load.
    */
   const [board, setBoard] = useState<Saved | null>(null);
-  const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -314,7 +390,6 @@ export function ChallengeBoard({
   const [stats, setStats] = useState<DailyStats | null>(null);
   const [yesterday, setYesterday] = useState<{ name: string; imageUrl: string | null } | null>(null);
   const [countdown, setCountdown] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   /*
    * Read on mount rather than during render.
@@ -391,13 +466,7 @@ export function ChallengeBoard({
 
   const guessed = useMemo(() => new Set(results.map((r) => r.brawler.slug)), [results]);
 
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return picker
-      .filter((b) => b.name.toLowerCase().includes(q) && !guessed.has(b.slug))
-      .slice(0, 6);
-  }, [query, picker, guessed]);
+  const known = useMemo(() => knownClues(results, hints?.className ?? null), [results, hints]);
 
   async function submit(slug: string) {
     if (busy || solved) return;
@@ -434,8 +503,6 @@ export function ChallengeBoard({
         });
       }
 
-      setQuery('');
-      inputRef.current?.focus();
     } catch {
       setError(t('Could not reach the server. Try again.'));
     } finally {
@@ -468,49 +535,10 @@ export function ChallengeBoard({
 
   return (
     <div className="space-y-4">
+      <MysteryCard known={known} guesses={results.length} answer={solved ? (results.at(-1)?.brawler ?? null) : null} />
+
       {!solved ? (
-        <div className="relative">
-          <input
-            ref={inputRef}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && matches[0]) submit(matches[0].slug);
-            }}
-            placeholder={t('Type a brawler name…')}
-            aria-label={t('Guess a brawler')}
-            autoComplete="off"
-            disabled={busy}
-            className="w-full rounded-xl border border-border bg-surface-2 px-4 py-3 text-base outline-none placeholder:text-muted focus:border-brand"
-          />
-          {matches.length > 0 ? (
-            <ul className="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-border bg-surface shadow-xl">
-              {matches.map((b) => (
-                <li key={b.id}>
-                  <button
-                    type="button"
-                    onClick={() => submit(b.slug)}
-                    className="row-interactive flex w-full items-center gap-3 px-3 py-2 text-left"
-                  >
-                    {b.imageUrl ? (
-                      <Image
-                        src={b.imageUrl}
-                        alt=""
-                        width={32}
-                        height={32}
-                        className="size-8 rounded-md bg-surface-2"
-                        unoptimized
-                      />
-                    ) : (
-                      <span className="size-8 rounded-md bg-surface-2" />
-                    )}
-                    <span className="font-semibold capitalize">{b.name.toLowerCase()}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
+        <BrawlerPicker picker={picker} used={guessed} busy={busy} first={hints?.className} onPick={(b) => submit(b.slug)} />
       ) : null}
 
       {error ? <p className="text-sm text-rose-400">{error}</p> : null}
@@ -519,49 +547,24 @@ export function ChallengeBoard({
         <HintPanel hints={hints} guesses={results.length} />
       ) : null}
 
-      {results.length > 0 ? (
-        /* Seven columns do not fit a phone at a readable size, and shrinking
-           the type until "Very Fast" fits is how a board becomes unreadable.
-           It scrolls sideways instead. */
-        <div className="-mx-4 space-y-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-          {/* Column headings once, so five labels are not repeated on every row */}
-          <div className="label-game grid min-w-[620px] grid-cols-[3rem_repeat(7,1fr)] gap-1.5 px-1 text-xs text-muted">
-            <span />
-            <span className="text-center">{t('Rarity')}</span>
-            <span className="text-center">{t('Class')}</span>
-            <span className="text-center">{t('Movement')}</span>
-            <span className="text-center">{t('Range')}</span>
-            <span className="text-center">{t('Reload')}</span>
-            <span className="text-center">{t('Released')}</span>
-            <span className="text-center">{t('Tier')}</span>
+      {/* Each guess is two short rows of tiles on a phone, its own labels on
+          them: the seven-column table it was had to be scrolled sideways. */}
+      {[...results].reverse().map((r, i) => (
+        <div key={`${r.brawler.slug}-${results.length - i}`} className="card p-3">
+          <p className="mb-2 flex items-center gap-2 text-sm font-black capitalize">
+            {r.brawler.imageUrl ? (
+              <Image src={r.brawler.imageUrl} alt="" width={32} height={32} className="size-8 rounded-lg bg-surface-2" unoptimized />
+            ) : null}
+            {r.brawler.name.toLowerCase()}
+            <span className="ml-auto text-xs font-bold tabular-nums text-muted">#{results.length - i}</span>
+          </p>
+          <div className="grid grid-cols-4 gap-1.5 *:last:col-span-2 sm:grid-cols-7 sm:*:last:col-span-1">
+            {r.clues.map((c, col) => (
+              <ClueTile key={c.key} clue={c} animate={i === 0} delayMs={col * 90} />
+            ))}
           </div>
-
-          {[...results].reverse().map((r, i) => (
-            <div
-              key={`${r.brawler.slug}-${i}`}
-              className="grid min-w-[620px] grid-cols-[3rem_repeat(7,1fr)] items-stretch gap-1.5"
-            >
-              <div className="flex items-center justify-center">
-                {r.brawler.imageUrl ? (
-                  <Image
-                    src={r.brawler.imageUrl}
-                    alt={r.brawler.name}
-                    width={40}
-                    height={40}
-                    className="size-10 rounded-lg bg-surface-2"
-                    unoptimized
-                  />
-                ) : null}
-              </div>
-              {r.clues.map((c, col) => (
-                <ClueTile key={c.key} clue={c} animate={i === 0} delayMs={col * 90} />
-              ))}
-            </div>
-          ))}
         </div>
-      ) : (
-        <p className="card p-4 text-sm leading-relaxed text-muted">{t('Guess today’s brawler. Each guess shows how close you are on five clues: green is exact, amber is close, and an arrow points toward the answer.')}</p>
-      )}
+      ))}
 
       {solved ? (
         <div className="card card-glow overflow-hidden">

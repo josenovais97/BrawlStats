@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
@@ -65,7 +66,7 @@ export function GiveawayTicket({ date, finished }: { date: string; finished: boo
       data-umami-event-from="daily"
       className="card flex items-center gap-3 px-4 py-3 text-sm hover:border-brand/60"
     >
-      <span className="text-2xl leading-none">{claimed === date ? '🎟️' : '🎁'}</span>
+      <Image src="/rewards/gift.png" alt="" width={36} height={36} className="size-9 shrink-0" unoptimized />
       <span className="min-w-0 flex-1 font-semibold">
         {!code
           ? t('Win a free Brawl Stars skin: enter the giveaway, then every day you finish a puzzle is +1 point.')

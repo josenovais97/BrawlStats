@@ -5797,4 +5797,32 @@ export const PT: Record<string, string> = {
     "Jogar",
   "My points":
     "Meus pontos",
+  "Very Slow":
+    "Muito lento",
+  "Slow":
+    "Lento",
+  "Normal":
+    "Normal",
+  "Fast":
+    "Rápido",
+  "Very Fast":
+    "Muito rápido",
+  "Very Short":
+    "Muito curto",
+  "Short":
+    "Curto",
+  "Long":
+    "Longo",
+  "Very Long":
+    "Muito longo",
+  "The class is free. Tap a face to guess: every guess fills in more.":
+    "A classe é de graça. Toque em um rosto para adivinhar: cada palpite revela mais.",
+  "Who is today’s brawler?":
+    "Quem é o brawler de hoje?",
+  "{found} of {total} clues found":
+    "{found} de {total} pistas encontradas",
+  "No brawler with that name.":
+    "Nenhum brawler com esse nome.",
+  "Tap a face, or type a name":
+    "Toque em um rosto ou digite um nome",
 };

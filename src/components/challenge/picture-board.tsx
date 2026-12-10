@@ -1,8 +1,10 @@
 'use client';
 
+import { Heart } from 'lucide-react';
 import Image from 'next/image';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
+import { BrawlerPicker } from '@/components/challenge/brawler-picker';
 import type { PickerEntry } from '@/lib/brawldle-data';
 import { type DailyStats, EMPTY_STATS, currentStreak, recordResult } from '@/lib/brawldle-stats';
 import { useT } from '@/components/i18n/use-t';
@@ -88,11 +90,9 @@ export function PictureBoard({
   const t = useT();
   const [board, setBoard] = useState<PictureSaved | null>(null);
   const [stats, setStats] = useState<DailyStats>(EMPTY_STATS);
-  const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shake, setShake] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   // A one-shot read of browser storage; see ChallengeBoard for why it is an effect.
   useEffect(() => {
@@ -107,12 +107,6 @@ export function PictureBoard({
   const over = solved || misses >= TRIES;
   const step = over ? TRIES : misses;
   const guessed = useMemo(() => new Set(guesses.map((g) => g.slug)), [guesses]);
-
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return picker.filter((b) => b.name.toLowerCase().includes(q) && !guessed.has(b.slug)).slice(0, 6);
-  }, [query, picker, guessed]);
 
   function commit(next: PictureSaved, finished: boolean, won: boolean) {
     setBoard(next);
@@ -149,8 +143,6 @@ export function PictureBoard({
       }
       if (!data.correct) setShake((n) => n + 1);
       commit({ date, guesses: list, solved: data.correct, answer }, data.correct || lost, data.correct);
-      setQuery('');
-      inputRef.current?.focus();
     } catch {
       setError(t('Could not reach the server. Try again.'));
     } finally {
@@ -173,9 +165,11 @@ export function PictureBoard({
           {/* Hearts: what a wrong guess costs, visible before it is spent. */}
           <div className="flex gap-1" aria-label={t('{n} guesses left', { n: TRIES - misses })}>
             {Array.from({ length: TRIES }, (_unused, i) => (
-              <span key={i} className={`text-lg leading-none transition-opacity ${i < TRIES - misses ? '' : 'opacity-20 grayscale'}`}>
-                ❤️
-              </span>
+              <Heart
+                key={i}
+                aria-hidden
+                className={`size-4 transition-opacity ${i < TRIES - misses ? 'fill-rose-500 text-rose-500' : 'fill-white/10 text-white/20'}`}
+              />
             ))}
           </div>
         </div>
@@ -197,43 +191,7 @@ export function PictureBoard({
         ) : null}
       </div>
 
-      {!over ? (
-        <div className="relative">
-          <input
-            ref={inputRef}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && matches[0]) submit(matches[0]);
-            }}
-            placeholder={t('Type a brawler name…')}
-            aria-label={t('Guess a brawler')}
-            autoComplete="off"
-            disabled={busy}
-            className="w-full rounded-xl border border-border bg-surface-2 px-4 py-3 text-base outline-none placeholder:text-muted focus:border-brand"
-          />
-          {matches.length > 0 ? (
-            <ul className="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-border bg-surface shadow-xl">
-              {matches.map((b) => (
-                <li key={b.id}>
-                  <button
-                    type="button"
-                    onClick={() => submit(b)}
-                    className="row-interactive flex w-full items-center gap-3 px-3 py-2 text-left"
-                  >
-                    {b.imageUrl ? (
-                      <Image src={b.imageUrl} alt="" width={32} height={32} className="size-8 rounded-md bg-surface-2" unoptimized />
-                    ) : (
-                      <span className="size-8 rounded-md bg-surface-2" />
-                    )}
-                    <span className="font-semibold capitalize">{b.name.toLowerCase()}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-      ) : null}
+      {!over ? <BrawlerPicker picker={picker} used={guessed} busy={busy} onPick={submit} /> : null}
 
       {error ? <p className="text-sm text-rose-400">{error}</p> : null}
 
@@ -271,7 +229,7 @@ export function PictureBoard({
               {board.answer ? (
                 <p className="text-sm text-muted">
                   {t('It was')} <span className="font-bold capitalize text-foreground">{board.answer.name.toLowerCase()}</span>
-                  {streak > 1 ? <> · {t('{n}-day streak', { n: streak })} 🔥</> : null}
+                  {streak > 1 ? <> · {t('{n}-day streak', { n: streak })}</> : null}
                 </p>
               ) : null}
             </div>

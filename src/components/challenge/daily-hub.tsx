@@ -1,5 +1,6 @@
 'use client';
 
+import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -51,10 +52,11 @@ function tellApp(mode: Mode, status: Status, date: string) {
   const bridge = (window as { BrawlZoneTab?: { solved?: (m: string, s: boolean, g: number, d: string) => void } }).BrawlZoneTab;
   if (status.done && status.guesses > 0) bridge?.solved?.(mode, status.solved, status.guesses, date);
 }
-const MODES: { key: Mode; icon: string; label: string }[] = [
-  { key: 'classic', icon: '🧩', label: 'Classic' },
-  { key: 'shadow', icon: '👤', label: 'Shadow' },
-  { key: 'zoom', icon: '🔍', label: 'Zoom' },
+/** `art` is the Fan Kit icon on the page; `icon` only goes into the shared text, where a picture cannot. */
+const MODES: { key: Mode; icon: string; art: string; label: string }[] = [
+  { key: 'classic', icon: '🧩', art: '/icons/daily-classic.png', label: 'Classic' },
+  { key: 'shadow', icon: '👤', art: '/icons/daily-shadow.png', label: 'Shadow' },
+  { key: 'zoom', icon: '🔍', art: '/icons/daily-zoom.png', label: 'Zoom' },
 ];
 const PLAY_KEY = 'brawlzone-daily-played';
 
@@ -103,7 +105,13 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
    * open for half an hour) and when the clock passes midnight UTC.
    */
   const [date, setDate] = useState(renderedDate);
-  const [mode, setMode] = useState<Mode>('classic');
+  /*
+   * Which puzzles are unfolded (2026-12-10, owner: "once you click on the other
+   * challenges the others disappear, what's wrong with that?"). They were tabs,
+   * one board at a time; now all three are on the page, one under the other,
+   * and the buttons on top jump to one. Finished puzzles start folded.
+   */
+  const [open, setOpen] = useState<Record<Mode, boolean>>({ classic: true, shadow: true, zoom: true });
   const [status, setStatus] = useState<Record<Mode, Status> | null>(null);
   const [burst, setBurst] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -164,10 +172,8 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
     setStatus(read);
     // The app again, in case a send failed last time (it ignores repeats).
     for (const m of MODES) tellApp(m.key, read[m.key], date);
-    // Open on the first puzzle not finished yet, so a returning player lands
-    // where they left off.
-    const next = MODES.find((m) => !read[m.key].done);
-    if (next) setMode(next.key);
+    // Finished ones are folded, so a returning player lands on what is left.
+    setOpen({ classic: !read.classic.done, shadow: !read.shadow.done, zoom: !read.zoom.done });
   }, [date]);
 
   useEffect(() => {
@@ -219,8 +225,21 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
   const finished = status ? MODES.filter((m) => status[m.key].done).length : 0;
   const streak = play ? currentPlayStreak(play, date) : 0;
   const playedToday = play?.last === date;
-  const crowd = tally?.[mode];
-  const crowdLabel = MODES.find((m) => m.key === mode)?.label ?? '';
+
+  function goTo(key: Mode) {
+    setOpen((was) => ({ ...was, [key]: true }));
+    // After the section has unfolded, or it would scroll to where it was.
+    requestAnimationFrame(() => document.getElementById(`daily-${key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+
+  /** "62% of players solved today's Zoom", in the puzzle's own header. */
+  function crowdLine(m: (typeof MODES)[number]): string | null {
+    const crowd = tally?.[m.key];
+    if (!crowd || crowd.players < TALLY_MIN_PLAYERS) return null;
+    return m.key === 'classic'
+      ? t('{n} players solved today’s Classic', { n: crowd.solved })
+      : t('{pct}% of players solved today’s {mode}', { pct: Math.round((crowd.solved / crowd.players) * 100), mode: t(m.label) });
+  }
 
   function shareText() {
     const line = (m: (typeof MODES)[number]) => {
@@ -260,30 +279,25 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
 
       {streak >= 2 ? (
         <div className="card flex items-center justify-center gap-2 px-4 py-2 text-sm">
-          <span className="text-xl leading-none">🔥</span>
+          <Image src="/icons/streak.png" alt="" width={24} height={24} className="size-6" unoptimized />
           <span className="font-black">{t('{n}-day streak', { n: streak })}</span>
           {!playedToday ? <span className="text-muted">· {t('finish one puzzle today to keep it')}</span> : null}
         </div>
       ) : null}
 
-      <div className="grid grid-cols-3 gap-2" role="tablist">
+      <div className="grid grid-cols-3 gap-2">
         {MODES.map((m) => {
           const s = status?.[m.key] ?? NONE;
-          const active = mode === m.key;
           return (
             <button
               key={m.key}
               type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setMode(m.key)}
-              className={`card flex flex-col items-center gap-1 px-2 py-3 transition-transform ${
-                active ? 'scale-[1.03] border-brand ring-2 ring-brand/40' : 'opacity-80 hover:opacity-100'
-              }`}
+              onClick={() => goTo(m.key)}
+              className={`card flex flex-col items-center gap-1 px-2 py-2.5 ${s.solved ? 'border-emerald-400/60' : s.done ? 'border-rose-400/50' : ''}`}
             >
-              <span className="text-2xl leading-none">{m.icon}</span>
-              <span className="text-sm font-black">{t(m.label)}</span>
-              <span className={`text-[11px] font-semibold ${s.solved ? 'text-emerald-300' : s.done ? 'text-rose-300' : 'text-muted'}`}>
+              <Image src={m.art} alt="" width={36} height={36} className={`size-9 ${s.done ? 'opacity-60' : ''}`} unoptimized />
+              <span className="text-sm font-black leading-tight">{t(m.label)}</span>
+              <span className={`text-[11px] font-semibold leading-tight ${s.solved ? 'text-emerald-300' : s.done ? 'text-rose-300' : 'text-muted'}`}>
                 {s.solved ? `✓ ${s.guesses}` : s.done ? '✗' : s.guesses > 0 ? t('playing') : t('new')}
               </span>
             </button>
@@ -291,39 +305,48 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
         })}
       </div>
 
-      {crowd && crowd.players >= TALLY_MIN_PLAYERS ? (
-        <p className="animate-picture-in text-center text-sm text-muted">
-          {mode === 'classic' ? (
-            <>
-              👥 {t('{n} players solved today’s Classic', { n: crowd.solved })}
-              {crowd.average !== null ? <> · {t('average {n} guesses', { n: crowd.average })}</> : null}
-            </>
-          ) : (
-            <>
-              👥{' '}
-              {t('{pct}% of players solved today’s {mode}', {
-                pct: Math.round((crowd.solved / crowd.players) * 100),
-                mode: t(crowdLabel),
-              })}
-              {status?.[mode]?.done && crowd.average !== null ? <> · {t('average {n} guesses', { n: crowd.average })}</> : null}
-            </>
-          )}
-        </p>
-      ) : null}
-
-      <div className={mode === 'classic' ? '' : 'hidden'}>
-        <ChallengeBoard
-          date={date}
-          picker={picker}
-          onChange={(s) => update('classic', { done: s.solved, solved: s.solved, guesses: s.guesses })}
-          onShare={share}
-        />
-      </div>
-      {(['shadow', 'zoom'] as const).map((m) => (
-        <div key={m} className={mode === m ? '' : 'hidden'}>
-          <PictureBoard mode={m} date={date} picker={picker} onChange={(saved) => update(m, pictureStatus(saved))} />
-        </div>
-      ))}
+      {MODES.map((m) => {
+        const s = status?.[m.key] ?? NONE;
+        const crowd = crowdLine(m);
+        return (
+          <section key={m.key} id={`daily-${m.key}`} className="scroll-mt-20 space-y-3">
+            <button
+              type="button"
+              aria-expanded={open[m.key]}
+              onClick={() => setOpen((was) => ({ ...was, [m.key]: !was[m.key] }))}
+              className="flex w-full items-center gap-2.5 text-left"
+            >
+              <Image src={m.art} alt="" width={32} height={32} className="size-8 shrink-0" unoptimized />
+              <span className="min-w-0 flex-1">
+                <span className="label-game block text-lg leading-tight">{t(m.label)}</span>
+                {crowd ? <span className="block text-xs text-muted">{crowd}</span> : null}
+              </span>
+              {s.done ? (
+                <span className={`text-sm font-black ${s.solved ? 'text-emerald-300' : 'text-rose-300'}`}>{s.solved ? `✓ ${s.guesses}` : '✗'}</span>
+              ) : null}
+              <ChevronDown aria-hidden className={`size-5 shrink-0 text-muted transition-transform ${open[m.key] ? 'rotate-180' : ''}`} />
+            </button>
+            {/* Folded, not unmounted: a board keeps what it has on screen. */}
+            <div className={open[m.key] ? '' : 'hidden'}>
+              {m.key === 'classic' ? (
+                <ChallengeBoard
+                  date={date}
+                  picker={picker}
+                  onChange={(st) => update('classic', { done: st.solved, solved: st.solved, guesses: st.guesses })}
+                  onShare={share}
+                />
+              ) : (
+                <PictureBoard
+                  mode={m.key}
+                  date={date}
+                  picker={picker}
+                  onChange={(saved) => update(m.key, pictureStatus(saved))}
+                />
+              )}
+            </div>
+          </section>
+        );
+      })}
 
       {finished > 0 ? (
         <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
@@ -355,7 +378,7 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
             if (!c) return null;
             return (
               <span key={m.key} className="flex items-center gap-1.5">
-                <span>{m.icon}</span>
+                <Image src={m.art} alt="" width={18} height={18} className="size-[18px]" unoptimized />
                 {c.imageUrl ? (
                   <Image src={c.imageUrl} alt="" width={20} height={20} className="size-5 rounded bg-surface-2" unoptimized />
                 ) : null}

@@ -702,4 +702,32 @@ export const CLIENT_FR: Record<string, string> = {
     "Mes points",
   "Enter free":
     "Participer gratuitement",
+  "Very Slow":
+    "Très lent",
+  "Slow":
+    "Lent",
+  "Normal":
+    "Normal",
+  "Fast":
+    "Rapide",
+  "Very Fast":
+    "Très rapide",
+  "Very Short":
+    "Très court",
+  "Short":
+    "Court",
+  "Long":
+    "Long",
+  "Very Long":
+    "Très long",
+  "The class is free. Tap a face to guess: every guess fills in more.":
+    "La classe est offerte. Touche un visage pour deviner : chaque essai en révèle plus.",
+  "Who is today’s brawler?":
+    "Qui est le brawler du jour ?",
+  "{found} of {total} clues found":
+    "{found} indices trouvés sur {total}",
+  "No brawler with that name.":
+    "Aucun brawler avec ce nom.",
+  "Tap a face, or type a name":
+    "Touche un visage ou tape un nom",
 };

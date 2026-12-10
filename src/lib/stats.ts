@@ -2,6 +2,7 @@ import 'server-only';
 
 import { isListedMode } from '@/lib/battle-mode';
 import { mergeBracketRows } from '@/lib/bracket-merge';
+import { type BattleGame, battleFromStored } from '@/lib/bubble-battles';
 import { combatFromStored, type CombatDay } from '@/lib/combat';
 import { solveEloRate, type EloRate } from '@/lib/ranked-elo';
 import { dayBefore, dayRange, type RankedGame } from '@/lib/ranked-season';
@@ -5890,6 +5891,12 @@ export interface SquadSeasonRow {
   fought: number;
   kills: number;
   deaths: number;
+  /** 2026-12-10, of the same games: Star Player, no deaths, damage, healing and time played. */
+  stars: number;
+  deathless: number;
+  damage: number;
+  healing: number;
+  seconds: number;
 }
 
 /**
@@ -5918,24 +5925,91 @@ export async function getSquadSeason(tags: string[], from: string, to: string): 
         WHERE day = ANY(${days}::date[]) AND player_tag = ANY(${wanted})
         GROUP BY player_tag
       `,
-      prisma.$queryRaw<{ player_tag: string; games: bigint; kills: bigint; deaths: bigint }[]>`
-        SELECT player_tag, SUM(games) AS games, SUM(kills) AS kills, SUM(deaths) AS deaths
+      prisma.$queryRaw<{ player_tag: string; games: bigint; kills: bigint; deaths: bigint; stars: bigint; deathless: bigint; damage: bigint; healing: bigint; seconds: bigint }[]>`
+        SELECT player_tag, SUM(games) AS games, SUM(kills) AS kills, SUM(deaths) AS deaths, SUM(stars) AS stars,
+               SUM(deathless) AS deathless, SUM(damage::bigint) AS damage, SUM(healing::bigint) AS healing, SUM(seconds) AS seconds
         FROM player_ranked_combat_daily
         WHERE day = ANY(${days}::date[]) AND player_tag = ANY(${wanted})
         GROUP BY player_tag
       `,
     ]);
     for (const r of games) {
-      if (Number(r.games) > 0) out.set(r.player_tag, { games: Number(r.games), wins: Number(r.wins), fought: 0, kills: 0, deaths: 0 });
+      if (Number(r.games) > 0) out.set(r.player_tag, { games: Number(r.games), wins: Number(r.wins), fought: 0, kills: 0, deaths: 0, stars: 0, deathless: 0, damage: 0, healing: 0, seconds: 0 });
     }
     for (const r of combat) {
       const row = out.get(r.player_tag);
-      if (row) Object.assign(row, { fought: Number(r.games), kills: Number(r.kills), deaths: Number(r.deaths) });
+      if (row) {
+        Object.assign(row, {
+          fought: Number(r.games),
+          kills: Number(r.kills),
+          deaths: Number(r.deaths),
+          stars: Number(r.stars),
+          deathless: Number(r.deathless),
+          damage: Number(r.damage),
+          healing: Number(r.healing),
+          seconds: Number(r.seconds),
+        });
+      }
     }
   } catch (error) {
     swallow('getSquadSeason', error);
   }
   return out;
+}
+
+/**
+ * One player's Ranked games as the sampler kept them, newest first, for the
+ * Bubble app's Battle History (2026-12-10). Raw rows live about two weeks. The
+ * battle_type list is written out so the partial index on (player_tag,
+ * battle_time) is used; 60 rows measured at 13 ms.
+ */
+export async function getStoredBattles(tag: string, limit: number): Promise<BattleGame[]> {
+  const prisma = getPrisma();
+  if (!prisma || isOptedOut(tag)) return [];
+  try {
+    const rows = await prisma.$queryRaw<
+      {
+        battle_key: string;
+        brawler_id: number;
+        result: string;
+        mode: string;
+        map_name: string | null;
+        ally_brawler_ids: number[] | null;
+        enemy_brawler_ids: number[] | null;
+        ban_ids: number[] | null;
+        lineup_stats: number[] | null;
+        lobby_rank: number | null;
+      }[]
+    >`
+      SELECT t.battle_key, t.brawler_id, t.result, t.mode, t.map_name, t.ally_brawler_ids, t.enemy_brawler_ids, t.ban_ids, t.lineup_stats, s.lobby_rank
+      FROM (
+        SELECT * FROM battle_team_samples
+        WHERE player_tag = ${tag} AND battle_type IN ('soloRanked', 'teamRanked')
+        ORDER BY battle_time DESC
+        LIMIT ${limit}
+      ) t
+      LEFT JOIN battle_samples s ON s.battle_key = t.battle_key
+    `;
+    return rows
+      .map((r) =>
+        battleFromStored({
+          battleKey: r.battle_key,
+          brawlerId: r.brawler_id,
+          result: r.result,
+          mode: r.mode,
+          mapName: r.map_name,
+          allies: r.ally_brawler_ids ?? [],
+          enemies: r.enemy_brawler_ids ?? [],
+          bans: r.ban_ids,
+          lineup: r.lineup_stats,
+          lobbyRank: r.lobby_rank,
+        }),
+      )
+      .filter((g): g is BattleGame => g !== null);
+  } catch (error) {
+    swallow('getStoredBattles', error);
+    return [];
+  }
 }
 
 /** Days from `from` up to today or the exclusive `to`, whichever is first. */
