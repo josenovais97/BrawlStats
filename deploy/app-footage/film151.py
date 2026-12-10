@@ -179,7 +179,7 @@ sh('logcat -c; logcat -b crash -c')
 
 # ------------------------------------------------------------------ 1.51: the coach, the rings, what Supporters get
 import os
-ONLY = set(os.environ.get('FILM_ONLY', '').split()) or None
+ONLY = {'feed', 'perks', 'ar', 'narrow'}
 NAV_Y = 2252
 NAV = {'home': 88, 'season': 268, 'builds': 448, 'feed': 628, 'squad': 808, 'profile': 988}
 film = json.load(open('film.json'))
@@ -241,7 +241,9 @@ def lost_set(tag):
         if g['kind'] == 'R':
             run.append(g)
     runs.append(run)
-    return next((r for r in runs if len(r) > 1 and sum(g['win'] for g in r) * 2 < len(r)), runs[0])
+    said = json.load(open(f'coach-{tag}.json'))
+    lost = [r for r in runs if len(r) > 1 and sum(g['win'] for g in r) * 2 < len(r)]
+    return next((r for r in lost if len(said[r[-1]['t']]['better']) > 1 and len(said[r[0]['t']]['better']) > 1), lost[0] if lost else runs[0])
 
 
 def won_set(tag):
@@ -255,19 +257,14 @@ def home():
     top()
 
 
-def feed(k='b', scrolls=5):
+def feed(k='b', scrolls=5, at=None):
     front(); nav('feed', wait=8)
     shot(f'{k}00_matches')
     down(f'{k}01_matches_down', 2)
     top()
-    tabs = [n for n in nodes() if (n.get('text') or '') in ('Coach', 'Trainer', '\u0627\u0644\u0645\u062f\u0631\u0628')]
-    if tabs:
-        a, b, c, d = map(int, re.findall(r'-?\d+', tabs[-1].get('bounds')))
-        tap_xy((a + c) // 2, (b + d) // 2, wait=5)
-        shot(f'{k}10_coach')
-        down(f'{k}11_coach_down', scrolls)
-    else:
-        say('no coach tab')
+    tap_xy(*(at or (856, 797)), wait=6)
+    shot(f'{k}10_coach')
+    down(f'{k}11_coach_down', scrolls)
     match_page(own, lost_set(own), f'{k}20_lost', 3)
 
 
@@ -288,20 +285,14 @@ def supporter(k='c', lead=None):
 
 def perks():
     supporter()
-    for i, name in enumerate(('Diamond', 'Eclipse', 'Supporter')):
-        if tap(has=name, wait=2.5):
-            shot(f'c1{i}_{name.lower()}')
-    swipe(1700, 1150, 700)
-    for i, name in enumerate(('Ruby', 'Galaxy')):
-        if tap(has=name, wait=2):
-            top(); shot(f'c2{i}_{name.lower()}'); swipe(1700, 1150, 700)
-    for name in ('Gems', 'Stars', 'Hearts', 'Confetti'):
-        top(); swipe(1800, 900, 700)
-        n = find(has=name)
-        if n is None:
-            say('no effect', name); continue
-        a, b, c, d = map(int, re.findall(r'-?\d+', n.get('bounds')))
-        record(f'c3_{name.lower()}', 5, lambda: sh(f'input tap {(a + c) // 2} {(b + d) // 2}'))
+    tap_xy(725, 1365, 2.5); shot('c10_diamond')
+    tap_xy(656, 1800, 2.5); shot('c20_ruby')
+    tap_xy(892, 1800, 2.5); shot('c21_galaxy')
+    for x, name in ((185, 'confetti'), (422, 'gems'), (658, 'stars'), (892, 'hearts')):
+        top(); swipe(1800, 1300, 900)
+        shot(f'c30_{name}_before')
+        n = 2230 - 500
+        record(f'c3_{name}', 5, lambda: sh(f'input tap {x} {n}'))
     back()
 
 
@@ -341,7 +332,7 @@ def language(code):
     stop()
     prefs('brawlzone-lang', f'<string name="lang">{code}</string>')
     front(12)
-    feed(f'h_{code}_b', 3)
+    feed(f'h_{code}_b', 3, (224, 797) if code == 'ar' else None)
     supporter(f'h_{code}_c'); back()
 
 
@@ -350,7 +341,7 @@ def narrow(density=540, scale=1.15):
     sh(f'wm density {density}; settings put system font_scale {scale}'); time.sleep(3)
     front(12)
     tap('nav_feed', wait=6); shot('i_matches')
-    feed('i_b', 4)
+    feed('i_b', 5, (843, 998))
     supporter('i_c'); back()
     sh('wm density reset; settings put system font_scale 1.0'); time.sleep(2)
 
