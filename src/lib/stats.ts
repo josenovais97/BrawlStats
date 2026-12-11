@@ -2377,6 +2377,126 @@ const CHOOSER_SHARE_LIVE = 0.15;
 /** Below this many battles a win rate is noise, so it is withheld. */
 const MIN_BATTLES_FOR_ABILITY_WIN_RATE = 40;
 
+/** One answer counted: an ability, who owns only that one, and their record. */
+interface AbilityChoiceRow {
+  kind: string;
+  item_id: number;
+  choosers: bigint;
+  wins: bigint;
+  decided: bigint;
+  owners: bigint;
+}
+
+/** One brawler's counted rows as the section the page shows, or null. */
+function abilityChoicesFrom(rows: AbilityChoiceRow[]): BrawlerAbilityChoices | null {
+  const owners = Number(rows[0]?.owners ?? 0);
+
+  const build = (kind: string): AbilityChoice[] => {
+    const forKind = rows.filter((row) => row.kind === kind);
+    const total = forKind.reduce((sum, row) => sum + Number(row.choosers), 0);
+
+    // Both gates: enough people to measure, and enough of the playerbase for
+    // them to represent it.
+    if (total < MIN_CHOOSERS) return [];
+
+    return forKind
+      .map((row) => {
+        const decided = Number(row.decided);
+        return {
+          itemId: row.item_id,
+          choosers: Number(row.choosers),
+          share: Number(row.choosers) / total,
+          winRate:
+            decided >= MIN_BATTLES_FOR_ABILITY_WIN_RATE
+              ? Number(row.wins) / decided
+              : null,
+          decidedSampleSize: decided,
+        };
+      })
+      .sort((a, b) => b.share - a.share);
+  };
+
+  const starPowers = build('starPower');
+  const gadgets = build('gadget');
+  if (starPowers.length === 0 && gadgets.length === 0) return null;
+
+  const sampleSize =
+    starPowers.reduce((sum, c) => sum + c.choosers, 0) +
+    gadgets.reduce((sum, c) => sum + c.choosers, 0);
+
+  // Both halves matter: how many people were measured, and whether they are
+  // a live slice of the playerbase or the stragglers.
+  const share = owners > 0 ? sampleSize / (owners * 2) : 0;
+  const confidence: MapConfidence =
+    share >= CHOOSER_SHARE_LIVE && sampleSize >= 60
+      ? 'high'
+      : sampleSize >= 40
+        ? 'medium'
+        : 'low';
+
+  return { starPowers, gadgets, sampleSize, confidence };
+}
+
+/**
+ * Every brawler's ability choices in one pass (2026-12-11), for the precompute
+ * job: the same cure as `computeAllBrawlerBuffies`, for the same illness. The
+ * per-brawler query reads ~100k scattered rows of a 4 GB table. After a deploy
+ * emptied the cache, ten of them ran side by side for over four minutes each
+ * and kept the disk, and the load, high for the whole time.
+ *
+ * Battles are joined only for players who own exactly one ability of a kind,
+ * which is a small share of the roll-up.
+ */
+async function computeAllBrawlerAbilityChoices(windowDays = 21): Promise<Record<number, BrawlerAbilityChoices>> {
+  const prisma = getPrisma();
+  if (!prisma) return {};
+  const since = windowStartUtc(windowDays);
+  const rows = await prisma.$queryRaw<(AbilityChoiceRow & { brawler_id: number })[]>`
+    WITH latest AS MATERIALIZED (
+      SELECT DISTINCT ON (brawler_id, player_tag)
+             brawler_id, player_tag, star_power_ids, gadget_ids
+      FROM player_brawler_snapshots
+      WHERE snapshot_date >= ${since}
+      ORDER BY brawler_id, player_tag, snapshot_date DESC
+    ),
+    owners AS (
+      SELECT brawler_id, COUNT(*) AS owners FROM latest GROUP BY brawler_id
+    ),
+    picked AS MATERIALIZED (
+      SELECT brawler_id, player_tag, 'starPower' AS kind, star_power_ids[1] AS item_id
+      FROM latest WHERE cardinality(star_power_ids) = 1
+      UNION ALL
+      SELECT brawler_id, player_tag, 'gadget' AS kind, gadget_ids[1] AS item_id
+      FROM latest WHERE cardinality(gadget_ids) = 1
+    ),
+    battles AS (
+      SELECT d.brawler_id, d.player_tag, SUM(d.wins) AS wins, SUM(d.decided) AS decided
+      FROM player_battle_daily d
+      JOIN (SELECT DISTINCT brawler_id, player_tag FROM picked) p
+        ON p.brawler_id = d.brawler_id AND p.player_tag = d.player_tag
+      WHERE d.day >= ${since}
+      GROUP BY d.brawler_id, d.player_tag
+    )
+    SELECT p.brawler_id, p.kind, p.item_id,
+           COUNT(*) AS choosers,
+           COALESCE(SUM(b.wins), 0) AS wins,
+           COALESCE(SUM(b.decided), 0) AS decided,
+           MAX(o.owners) AS owners
+    FROM picked p
+    JOIN owners o ON o.brawler_id = p.brawler_id
+    LEFT JOIN battles b ON b.brawler_id = p.brawler_id AND b.player_tag = p.player_tag
+    GROUP BY p.brawler_id, p.kind, p.item_id
+  `;
+  const byBrawler = new Map<number, AbilityChoiceRow[]>();
+  for (const row of rows) byBrawler.set(row.brawler_id, [...(byBrawler.get(row.brawler_id) ?? []), row]);
+  const out: Record<number, BrawlerAbilityChoices> = {};
+  for (const [brawlerId, list] of byBrawler) {
+    const choices = abilityChoicesFrom(list);
+    if (choices) out[brawlerId] = choices;
+  }
+  return out;
+}
+
 async function compute_getBrawlerAbilityChoices(
   brawlerId: number,
   windowDays = 21,
@@ -2387,16 +2507,7 @@ async function compute_getBrawlerAbilityChoices(
   try {
     const since = windowStartUtc(windowDays);
 
-    const rows = await prisma.$queryRaw<
-      {
-        kind: string;
-        item_id: number;
-        choosers: bigint;
-        wins: bigint;
-        decided: bigint;
-        owners: bigint;
-      }[]
-    >`
+    const rows = await prisma.$queryRaw<AbilityChoiceRow[]>`
       WITH latest AS (
         SELECT DISTINCT ON (player_tag)
                player_tag, star_power_ids, gadget_ids
@@ -2434,52 +2545,7 @@ async function compute_getBrawlerAbilityChoices(
       GROUP BY p.kind, p.item_id
     `;
 
-    const owners = Number(rows[0]?.owners ?? 0);
-
-    const build = (kind: string): AbilityChoice[] => {
-      const forKind = rows.filter((row) => row.kind === kind);
-      const total = forKind.reduce((sum, row) => sum + Number(row.choosers), 0);
-
-      // Both gates: enough people to measure, and enough of the playerbase for
-      // them to represent it.
-      if (total < MIN_CHOOSERS) return [];
-
-      return forKind
-        .map((row) => {
-          const decided = Number(row.decided);
-          return {
-            itemId: row.item_id,
-            choosers: Number(row.choosers),
-            share: Number(row.choosers) / total,
-            winRate:
-              decided >= MIN_BATTLES_FOR_ABILITY_WIN_RATE
-                ? Number(row.wins) / decided
-                : null,
-            decidedSampleSize: decided,
-          };
-        })
-        .sort((a, b) => b.share - a.share);
-    };
-
-    const starPowers = build('starPower');
-    const gadgets = build('gadget');
-    if (starPowers.length === 0 && gadgets.length === 0) return null;
-
-    const sampleSize =
-      starPowers.reduce((sum, c) => sum + c.choosers, 0) +
-      gadgets.reduce((sum, c) => sum + c.choosers, 0);
-
-    // Both halves matter: how many people were measured, and whether they are
-    // a live slice of the playerbase or the stragglers.
-    const share = owners > 0 ? sampleSize / (owners * 2) : 0;
-    const confidence: MapConfidence =
-      share >= CHOOSER_SHARE_LIVE && sampleSize >= 60
-        ? 'high'
-        : sampleSize >= 40
-          ? 'medium'
-          : 'low';
-
-    return { starPowers, gadgets, sampleSize, confidence };
+    return abilityChoicesFrom(rows);
   } catch (error) {
     swallow('compute_getBrawlerAbilityChoices', error);
     return null;
@@ -6418,6 +6484,7 @@ export async function precomputeJobs(): Promise<{ key: string; run: () => Promis
     { key: 'indexable-pairs', run: computeStickyIndexablePairs },
     { key: 'account-value-dist', run: computeAccountValueDistribution },
     { key: 'brawler-buffies:7', run: () => computeAllBrawlerBuffies(7) },
+    { key: 'brawler-ability-choices:21', run: () => computeAllBrawlerAbilityChoices(21) },
     ...[8, 30].map((limit) => ({ key: rankedCompsKey(limit), run: async () => (await comps()).ranked(0, limit) })),
     ...BRACKET_IDS.map((b) => ({ key: rankedCompsKey(8, b), run: async () => (await comps()).ranked(b, 8) })),
     // A rank too thin to list is stored as 'none', so the page shows every
@@ -7038,7 +7105,16 @@ export async function getBrawlerBuffies(brawlerId: number, windowDays = 7): Prom
   }
   return cachedBrawlerBuffies(brawlerId, windowDays);
 }
-export const getBrawlerAbilityChoices = cachedRead('brawler-ability-choices', compute_getBrawlerAbilityChoices);
+const cachedBrawlerAbilityChoices = cachedRead('brawler-ability-choices', compute_getBrawlerAbilityChoices);
+
+/** A brawler's ability choices: from the precomputed table of all of them, else live. */
+export async function getBrawlerAbilityChoices(brawlerId: number, windowDays = 21): Promise<BrawlerAbilityChoices | null> {
+  if (windowDays === 21) {
+    const all = await precomputed<Record<number, BrawlerAbilityChoices>>('brawler-ability-choices:21');
+    if (all) return all[brawlerId] ?? null;
+  }
+  return cachedBrawlerAbilityChoices(brawlerId, windowDays);
+}
 export const getLatestBrawlerStats = cachedRead('latest-brawler-stats', compute_getLatestBrawlerStats);
 export const getBrawlerStat = cachedRead('brawler-stat', compute_getBrawlerStat);
 export const getMetaMovers = cachedRead('meta-movers', compute_getMetaMovers);
