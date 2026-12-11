@@ -40,6 +40,7 @@ def shot(name):
 
 def nodes(tries=3):
     for _ in range(tries):
+        sh('rm -f /sdcard/u.xml')  # a screen that never stops moving gives no dump: not the last one's
         sh('uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1', t=25)
         x = adb('exec-out', 'cat', '/sdcard/u.xml')
         try:
@@ -377,9 +378,8 @@ def season():
 
 def daily():
     """The site's puzzles inside the app: each button on top, then one guess in each."""
-    stop(); front(14); nav('home'); top()
-    if not tap(has='Daily', wait=2):
-        swipe(1500, 900); tap(has='Daily', wait=2)
+    stop(); front(30); tap_xy(NAV['home'], NAV_Y, 4); shot('l00_home')
+    tap_xy(290, 1470, 1.5)  # the Daily challenge tile, under the rank, Play and the streak
     shot('l00_daily_opening'); time.sleep(9); shot('l01_daily')
     say('texts', [n.get('text') for n in nodes() if n.get('text')][:40])
     for i, (name, x) in enumerate((('classic', 200), ('shadow', 540), ('zoom', 880))):
@@ -399,7 +399,7 @@ def faces():
     nav('home'); tap('home_settings', wait=3, xy=(1000, 180)); shot('m10_settings')
 
 
-for name, f in (('home', home), ('season', season), ('daily', daily), ('faces', faces), ('free', free)):
+for name, f in (('daily', daily),):
     step(name, f)
 sh('input keyevent 3')
 
