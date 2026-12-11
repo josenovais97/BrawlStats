@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 import { playerIconUrl } from '@/lib/brawlapi';
+import { drawableName } from '@/lib/drawable-name';
 import { nameColorToCss } from '@/lib/format';
 import { isIntlLocale, type Locale } from '@/lib/i18n';
 import { getRoast } from '@/lib/roast-data';
@@ -72,7 +73,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
           ) : null}
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
             <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 70, color: accent, lineHeight: 1.05 }}>
-              {player.name}
+              {drawableName(player.name, displayTag(player.tag))}
             </div>
             <div style={{ display: 'flex', fontSize: 34, color: DIM, marginTop: 8 }}>{displayTag(player.tag)}</div>
           </div>

@@ -3,6 +3,7 @@ import { ImageResponse } from 'next/og';
 import { getOfficialBrawlers, getPlayer } from '@/lib/bs-api';
 import { playerIconUrl } from '@/lib/brawlapi';
 import { loadIcon } from '@/lib/slide-chrome';
+import { drawableName } from '@/lib/drawable-name';
 import { nameColorToCss, titleCaseLabel } from '@/lib/format';
 import { SITE_NAME } from '@/lib/site';
 import { computeSkillScore } from '@/lib/skill-score';
@@ -54,6 +55,7 @@ export default async function Image({ params }: { params: Promise<{ tag: string 
   }
 
   const accent = nameColorToCss(player.nameColor);
+  const club = drawableName(player.club?.name ?? '', '');
   const number = (n: number) => n.toLocaleString('en-US');
 
   /*
@@ -151,13 +153,13 @@ export default async function Image({ params }: { params: Promise<{ tag: string 
                 lineHeight: 1.05,
               }}
             >
-              {player.name}
+              {drawableName(player.name, displayTag(player.tag))}
             </div>
             {/* One interpolation, not two: Satori requires an explicit display
                 on any element with more than one child node, and two adjacent
                 expressions count as two. */}
             <div style={{ fontSize: 32, color: '#8b95b8', marginTop: 8 }}>
-              {`${displayTag(player.tag)}${player.club?.name ? `  ·  ${player.club.name}` : ''}`}
+              {`${displayTag(player.tag)}${club ? `  ·  ${club}` : ''}`}
             </div>
           </div>
         </div>

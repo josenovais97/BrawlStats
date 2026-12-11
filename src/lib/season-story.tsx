@@ -4,6 +4,7 @@ import { seasonFor } from '@/lib/player-season-data';
 import { brawlerIconUrl, playerIconUrl, rankedTierIconUrl } from '@/lib/brawlapi';
 import { getOfficialBrawlers, getPlayer } from '@/lib/bs-api';
 import { MIN_COMBAT_GAMES, combatRates } from '@/lib/combat';
+import { drawableName } from '@/lib/drawable-name';
 import { nameColorToCss, titleCaseLabel } from '@/lib/format';
 import { NUMBER_LOCALE, isIntlLocale, type Locale } from '@/lib/i18n';
 import { BG, BODY, BRAND, DIM, DISPLAY, FG, MUTED, SLIDE_SIZE, loadIcon, slideFonts } from '@/lib/slide-chrome';
@@ -104,7 +105,7 @@ export async function seasonStory(tag: string, lang: string, which: 'auto' | 'la
             <img src={icon} alt="" width={130} height={130} style={{ borderRadius: 26, background: '#1b2136' }} />
           ) : null}
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-            <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 68, color: accent, lineHeight: 1.05 }}>{player.name}</div>
+            <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 68, color: accent, lineHeight: 1.05 }}>{drawableName(player.name, displayTag(player.tag))}</div>
             <div style={{ display: 'flex', fontSize: 34, color: DIM }}>{displayTag(player.tag)}</div>
           </div>
         </div>

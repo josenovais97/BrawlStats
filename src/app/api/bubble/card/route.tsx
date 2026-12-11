@@ -10,6 +10,7 @@ import { supporterProfile } from '@/lib/bubble-supporter';
 import { GoldPanel, SupporterRibbon, cornerStars, frameBackground, innerBox } from '@/lib/supporter-art';
 import { alpha, themeColors } from '@/lib/supporter-theme';
 import { MIN_COMBAT_GAMES, combatRates } from '@/lib/combat';
+import { drawableName, isRtlLang } from '@/lib/drawable-name';
 import { isIntlLocale, type Locale } from '@/lib/i18n';
 import { RANK_ELO_FLOORS, rankProgress, winsToNext } from '@/lib/ranked-elo';
 import { firstSureDay } from '@/lib/ranked-season';
@@ -18,7 +19,7 @@ import { BG, BODY, BRAND, DIM, DISPLAY, FG, loadIcon, loadLogo, slideFonts } fro
 import { getPlayerCombat } from '@/lib/player-combat';
 import { getPlayerPeakElo, getPlayerSeasonStats, getRankedEloRates } from '@/lib/stats';
 import { translate } from '@/lib/t';
-import { normalizeTag } from '@/lib/tags';
+import { displayTag, normalizeTag } from '@/lib/tags';
 import type { BABrawler } from '@/types/brawlapi';
 
 /**
@@ -96,10 +97,12 @@ export async function GET(request: NextRequest) {
   const asked = q.get('kind');
   const kind = asked === 'season' || asked === 'versus' || asked === 'streak' ? asked : 'rank';
 
-  const [fonts, player, name, rates, pair, logo, supporter] = await Promise.all([
+  // Arabic and Hebrew cannot be drawn here: those cards use the English names.
+  const [fonts, player, localName, name, rates, pair, logo, supporter] = await Promise.all([
     slideFonts(),
     getPlayer(tag).catch(() => null),
     appNames(lang),
+    appNames(isRtlLang(lang) ? 'en' : lang),
     getRankedEloRates().catch(() => ({})),
     getSeasonPair().catch(() => ({ now: null, last: null })),
     loadLogo(96),
@@ -114,6 +117,7 @@ export async function GET(request: NextRequest) {
   const running = !q.get('n') || int(q.get('n')) === pair.now?.number ? q.get('which') !== 'last' : false;
   if (!player) return new Response('not found', { status: 404 });
 
+  const shown = drawableName(player.name, displayTag(tag));
   const progress = rankProgress(player.rankedElo ?? null);
   const indexOf = (rank: string | undefined | null) =>
     rank ? RANK_ELO_FLOORS.findIndex(([n]) => n === rank.toUpperCase()) : -1;
@@ -144,7 +148,7 @@ export async function GET(request: NextRequest) {
         />
       ) : null}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14 }}>
-        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 76, color: FG }}>{player.name}</div>
+        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 76, color: FG }}>{shown}</div>
         {ribbon}
       </div>
     </div>
@@ -267,7 +271,7 @@ export async function GET(request: NextRequest) {
         games,
         wins,
         peak: peak >= 0 && peak < RANK_ELO_FLOORS.length ? peak : -1,
-        best: (q.get(`${p}b`) ?? '').slice(0, 24) || null,
+        best: (isRtlLang(lang) ? name(art.get(bestId ?? -1)?.name ?? '') : (q.get(`${p}b`) ?? '').slice(0, 24)) || null,
         bestId: bestId !== null && art.has(bestId) ? bestId : null,
       };
     };
@@ -359,7 +363,13 @@ export async function GET(request: NextRequest) {
      * what the app counted (`top`: [[name, games, wins], ...] in the app's
      * language), matched back to a brawler by its localized name for the art.
      */
-    const byLocalName = new Map([...art.entries()].map(([id, b]) => [name(b.name).toLowerCase(), id] as const));
+    const byLocalName = new Map([...art.entries()].map(([id, b]) => [localName(b.name).toLowerCase(), id] as const));
+    // What the app sent, in its language: drawn as it came unless it cannot be.
+    const fromApp = (label: string) => {
+      const id = byLocalName.get(label.toLowerCase()) ?? null;
+      const english = id === null ? '' : name(art.get(id)?.name ?? '');
+      return { id, label: isRtlLang(lang) ? english || drawableName(label, '?') : label.slice(0, 24) };
+    };
     type TopRow = { id: number | null; label: string; games: number; wins: number };
     let top: TopRow[] = [];
     if (useDb) {
@@ -370,7 +380,7 @@ export async function GET(request: NextRequest) {
         if (Array.isArray(raw)) {
           top = raw
             .filter((r): r is [string, number, number] => Array.isArray(r) && typeof r[0] === 'string' && Number.isFinite(r[1]) && Number.isFinite(r[2]))
-            .map(([label, g, w]) => ({ id: byLocalName.get(label.toLowerCase()) ?? null, label: label.slice(0, 24), games: Math.max(0, Math.round(g)), wins: Math.max(0, Math.round(w)) }))
+            .map(([label, g, w]) => ({ ...fromApp(label), games: Math.max(0, Math.round(g)), wins: Math.max(0, Math.round(w)) }))
             .filter((r) => r.games > 0)
             .sort((a, b) => b.wins - a.wins || b.games - a.games)
             .slice(0, 3);
@@ -379,7 +389,7 @@ export async function GET(request: NextRequest) {
         top = [];
       }
       const best = q.get('best');
-      if (top.length === 0 && best) top = [{ id: byLocalName.get(best.toLowerCase()) ?? null, label: best.slice(0, 24), games: 0, wins: 0 }];
+      if (top.length === 0 && best) top = [{ ...fromApp(best), games: 0, wins: 0 }];
     }
     const topIcons = await Promise.all(
       top.map((r) => (r.id !== null ? loadIcon(art.get(r.id)?.imageUrl ?? brawlerIconUrl(r.id), 200) : Promise.resolve(null))),
@@ -430,7 +440,7 @@ export async function GET(request: NextRequest) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginTop: 8 }}>
           {icon ? <img alt="" src={icon} width={116} height={116} style={{ borderRadius: 26, border: `5px solid ${BRAND}` }} /> : null}
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 64, color: FG, lineHeight: 1.05 }}>{player.name}</div>
+            <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 64, color: FG, lineHeight: 1.05 }}>{shown}</div>
             {peakName ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 4 }}>
                 {peakBadge ? <img alt="" src={peakBadge} width={64} height={64} /> : null}

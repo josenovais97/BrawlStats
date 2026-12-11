@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 
 import { brawlerIconUrl, playerIconUrl } from '@/lib/brawlapi';
 import { getOfficialBrawlers, getPlayer } from '@/lib/bs-api';
+import { drawableName } from '@/lib/drawable-name';
 import { nameColorToCss, titleCaseLabel } from '@/lib/format';
 import { isIntlLocale, type Locale } from '@/lib/i18n';
 import { computeSkillScore } from '@/lib/skill-score';
@@ -71,6 +72,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
   }
 
   const accent = nameColorToCss(player.nameColor);
+  const club = drawableName(player.club?.name ?? '', '');
   const number = (n: number) => n.toLocaleString(NUMBER_LOCALE[locale]);
   const catalogue = await getOfficialBrawlers()
     .then((res) => res.items.length)
@@ -148,10 +150,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ tag
           ) : null}
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
             <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 84, color: accent, lineHeight: 1.05 }}>
-              {player.name}
+              {drawableName(player.name, displayTag(player.tag))}
             </div>
             <div style={{ display: 'flex', fontSize: 38, color: DIM, marginTop: 10 }}>
-              {`${displayTag(player.tag)}${player.club?.name ? `  ·  ${player.club.name}` : ''}`}
+              {`${displayTag(player.tag)}${club ? `  ·  ${club}` : ''}`}
             </div>
             {gold ? (
               <div style={{ display: 'flex', marginTop: 16 }}>
