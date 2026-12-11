@@ -11,13 +11,11 @@
 #   brawlzone-viral [--no-post] newbrawler <dir>
 #   brawlzone-viral [--no-post] daily
 #
-# Run at 15:30 UTC by brawlzone-viral.timer. A quiz every day since
-# 2026-10-29 (the channel's best format), themed by weekday:
-#
-#   Mon shadowquiz  Tue maptier  Wed zoomquiz  Thu skinquiz  Fri shadowquiz  Sat maptier  Sun maptier
-#   (maptier, one map's tier list per rank, from 2026-12-11: before it the plain quiz on Tue and Sat,
-#   "pick one from each row" on Sun; rank tier lists are the best format, those two fell under 30 views)
-#   (skinquiz and iconquiz from 2026-11-05: the brawler in one of its Fan Kit skins, or from one of its ability icons)
+# Run at 15:30 UTC by brawlzone-viral.timer. One map's tier list at Masters,
+# Legendary and Mythic (maptier) every day since 2026-12-12, except Wednesday,
+# which is the zoom quiz. Before it a quiz every day (from 2026-10-29): the
+# rank tier lists got two to eight times their views on Instagram. The other
+# quizzes (quiz, shadowquiz, skinquiz, iconquiz, pickrow) still run by name.
 #
 # deploy/viral/make.py draws it (formats described there). `broken` needs a
 # snapshot from about a week ago, which this job keeps in $ROOT/history, and
@@ -90,12 +88,14 @@ skip=0
 [ -z "$kind" ] && [ -e "$ROOT/skip-$DAY" ] && skip=1
 if [ -z "$kind" ]; then
   case "$(date -u +%u)" in
-    1|5) kind=shadowquiz ;;
     3) kind=zoomquiz ;;
-    4) kind=skinquiz ;;
-    # One map's tier list per rank (2026-12-11, owner), in place of the plain
-    # quiz (8 to 25 views its last four times) and Sunday's pickrow (7).
-    *) kind=maptier ;;
+    # One map's tier list per rank, every day but Wednesday (2026-12-11,
+    # owner). Instagram over 32 days: rank tier lists 2,700 to 10,600 views
+    # and 38 to 294 shares each; every quiz about 1,300 views and under 5
+    # shares. On YouTube the shadow, skin and plain quizzes had 3 to 25 views;
+    # the zoom quiz (904) keeps its day. 24 maps: four weeks without a repeat.
+    # The 11th itself keeps its quiz: Hot Potato goes out by hand at 17:00.
+    *) kind=maptier; [ "$DAY" = 2026-12-11 ] && kind=shadowquiz ;;
   esac
 fi
 if [ "$kind" = extra ]; then
