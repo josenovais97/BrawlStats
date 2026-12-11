@@ -144,10 +144,11 @@ android {
       // 2026-12-03). One unit for every reward (2x XP, the Prism ring, a
       // friend place); the app's own app_rewarded counts say which.
       buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-9381565116085110/6470944422\"")
-      // The daily gift (1.48): a rewarded interstitial unit of its own, the
-      // owner makes it in AdMob. Empty = the automatic offer stays off and the
-      // Home gift card plays the rewarded unit above instead.
-      buildConfigField("String", "GIFT_UNIT", "\"\"")
+      // The daily gift (1.48): a rewarded interstitial unit of its own
+      // ("DailyGift", made by the owner 2026-12-11, in the app since 1.52).
+      // Empty = the automatic offer stays off and the Home gift card plays the
+      // rewarded unit above instead.
+      buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-9381565116085110/3824641340\"")
     }
     /*
      * "Bubble Test" (1.40): a release build under its own package and name,
