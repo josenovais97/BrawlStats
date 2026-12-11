@@ -177,6 +177,22 @@
 		respond "Refused. See /robots.txt" 403
 	}
 
+	# Its fingerprint, whatever browser it claims (2026-12-11, 16:30). After the
+	# rule above it carried on as Firefox 159 from 106 addresses, and the app's
+	# own limiter was refusing 16 a second at 0.3 s each. Every request says it
+	# came from the home page, which links to /draft and never to a draft with
+	# picks in it. Checked against 25 days of logs: 1,589,741 full page loads with
+	# this referer on a deep draft, all of them the scraper.
+	@draft_scraper {
+		path_regexp ^(/(es|pt|tr|de|ru|fr))?/draft/[^/]+/[^/]+/.+
+		header_regexp Referer "^https://(www\.)?brawlzone\.net/((es|pt|tr|de|ru|fr)/?)?$"
+		not query _rsc=*
+	}
+	handle @draft_scraper {
+		header Cache-Control no-store
+		respond "Refused. Start your draft at https://brawlzone.net/draft" 403
+	}
+
 	# The same scraper on player pages (2026-12-11, 15:00): 1,200 profiles in 13
 	# minutes from 537 addresses, half with a google.com referer it never came
 	# from. Each is a live render, they queued up, and the app ran out of memory.

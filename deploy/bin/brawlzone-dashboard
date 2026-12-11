@@ -380,7 +380,8 @@ def now_part():
         bad('warning', f'Job failed: {u.removeprefix("brawlzone-").removesuffix(".service")}', 'Last run ended with an error')
     if mins[0] and (mins[2] or 0) > 20:
         bad('serious', f'{mins[2]:,} failed requests in 10 minutes')
-    if (mins[1] or 0) > 2000:
+    # Refusing one costs next to nothing, so it is only news when the box feels it.
+    if (mins[1] or 0) > 2000 and os.getloadavg()[2] > 5:
         top = db.execute("select key from req_dim where kind='path' and hour>=? group by key order by sum(n) desc limit 1", (int(NOW) // 3600 * 3600,)).fetchone()
         bad('warning', f'A crawler is hitting {top[0] if top else "the site"}', f'{mins[1]:,} requests refused in the last 10 minutes')
     # Formats switched off on purpose; the health check still waits for them.
