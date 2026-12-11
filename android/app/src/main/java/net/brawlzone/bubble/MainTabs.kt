@@ -231,10 +231,9 @@ private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
 internal fun MainActivity.paintAdsOffer() {
     val card = findViewById<View>(R.id.ads_offer) ?: return
     val prefs = getSharedPreferences(Tabs.PREFS, android.content.Context.MODE_PRIVATE)
-    // The test build offers it from the first day, so it can be looked at straight away.
-    // 3 -> 2 days (1.47): 4 in 5 new players had stopped opening the app before day 3.
-    val days = if (BuildConfig.BUILD_TYPE == "qa") 1 else 2
-    val show = Ads.SOLD && !Ads.removed(this) && Ads.adDays(this) >= days &&
+    // 1.52: from the first ad, once the bubble has been used. It waited for a second
+    // day with ads, and nearly half of new phones open the app on one day only.
+    val show = Ads.SOLD && !Ads.removed(this) && Ads.adDays(this) >= 1 && Welcome.wasBubbleUsed(this) &&
         System.currentTimeMillis() >= prefs.getLong(Tabs.KEY_ADS_OFFER_UNTIL, 0L)
     card.visibility = if (show) View.VISIBLE else View.GONE
     if (!show) return
