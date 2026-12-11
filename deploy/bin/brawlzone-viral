@@ -79,15 +79,19 @@ PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.49.1-noble"
 
 die() { echo "$*" >&2; exit 1; }
 
+# `--plan YYYY-MM-DD [extra]` only prints the format that day gets, for the
+# private status page; nothing is drawn or posted.
+plan=""
+if [ "${1:-}" = "--plan" ]; then plan=$(date -u -d "${2:-today}" +%Y-%m-%d) || exit 1; shift $(($# < 2 ? $# : 2)); fi
 post=1
 [ "${1:-}" = "--no-post" ] && { post=0; shift; }
 kind="${1:-}"
-DAY=$(date -u +%Y-%m-%d)
+DAY=${plan:-$(date -u +%Y-%m-%d)}
 
 skip=0
 [ -z "$kind" ] && [ -e "$ROOT/skip-$DAY" ] && skip=1
 if [ -z "$kind" ]; then
-  case "$(date -u +%u)" in
+  case "$(date -u -d "$DAY" +%u)" in
     3) kind=zoomquiz ;;
     # One map's tier list per rank, every day but Wednesday (2026-12-11,
     # owner). Instagram over 32 days: rank tier lists 2,700 to 10,600 views
@@ -99,23 +103,23 @@ if [ -z "$kind" ]; then
   esac
 fi
 if [ "$kind" = extra ]; then
-  case "$(date -u +%u)" in
+  case "$(date -u -d "$DAY" +%u)" in
     # Drops at most once a fortnight (2026-11-23): the fourth simulation in
     # three weeks did 503 views against ~1,100 before. Otherwise the race.
     1) kind=drops
        for i in $(seq 1 13); do
-         grep -qs '"kind": "drops"' "$PUBLIC/$(date -u -d "-$i day" +%Y-%m-%d)"*/meta.json && kind=wrrace
+         grep -qs '"kind": "drops"' "$PUBLIC/$(date -u -d "$DAY -$i day" +%Y-%m-%d)"*/meta.json && kind=wrrace
        done ;;
     2) kind=higherlower ;;
     3) kind=ranktier ;;
     # Thursday (2026-11-25): bans, kills, deaths and damage in Ranked, in
     # turn, in place of whatsnew.
-    4) if [ "$(date -u +%-d)" -ge 15 ] && [ "$(date -u +%-d)" -le 21 ]; then kind=seasonclimb; else kind=numbers; fi ;;
+    4) if [ "$(date -u -d "$DAY" +%-d)" -ge 15 ] && [ "$(date -u -d "$DAY" +%-d)" -le 21 ]; then kind=seasonclimb; else kind=numbers; fi ;;
     # The Friday after a reset (the third Thursday), from December: the new
     # season's top ten so far (newseason, 2026-11-19); else broken.
     #    Every other Friday during the skins giveaway (to 2027-01-17) is its
     #    reminder, after its launch Short on 2026-12-04; a reset Friday stays newseason.
-    5) if [ "$(date -u +%-d)" -ge 16 ] && [ "$(date -u +%-d)" -le 22 ] && [ "$DAY" \> 2026-11-30 ]; then kind=newseason
+    5) if [ "$(date -u -d "$DAY" +%-d)" -ge 16 ] && [ "$(date -u -d "$DAY" +%-d)" -le 22 ] && [ "$DAY" \> 2026-11-30 ]; then kind=newseason
        elif [[ " 2026-12-11 2026-12-25 2027-01-08 " == *" $DAY "* ]]; then kind=giveaway
        else kind=hiddenop; fi ;;
     # Saturday (2026-11-26): the one-rank tier list again, the next rank in
@@ -126,6 +130,7 @@ if [ "$kind" = extra ]; then
   esac
 fi
 
+[ -n "$plan" ] && { echo "$kind"; exit 0; }
 case "$kind" in quiz|shadowquiz|zoomquiz|skinquiz|iconquiz|broken|ranks|modes|newbrawler|daily|everyrank|classrank|stop|giveaway|drops|whatsnew|rankedrefresh|seasonclimb|wrapped|roastmains|newseason|bubblepromo|appfilm|appnew|ranktier|higherlower|hiddenop|wrrace|pickrow|gwdraw|worlds|numbers|maptier) ;;
   *) die "::error::unknown format '$kind' (quiz, shadowquiz, zoomquiz, skinquiz, iconquiz, broken, ranks, modes, newbrawler, daily, extra, everyrank, classrank, stop, giveaway, drops, whatsnew, rankedrefresh, seasonclimb, wrapped, roastmains, newseason, bubblepromo, appfilm, appnew, ranktier, higherlower, hiddenop, wrrace, pickrow, gwdraw, worlds, numbers or maptier)" ;; esac
 

@@ -8,6 +8,10 @@
 <title>BrawlZone HQ</title>
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-icon.png">
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BrawlZone HQ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="rubik.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Lilita; src: url(LilitaOne-Regular.ttf); font-display: swap }
@@ -130,11 +134,40 @@ th { text-align: left; color: var(--soft); font-weight: 400; font-size: 13px; wh
 th.r, td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap } td.r:last-child, th.r:last-child { padding-right: 0 }
 .cell { display: inline-flex; align-items: center; gap: 9px; vertical-align: middle } .cell .i { width: 17px; height: 17px }
 
+.cover { width: 40px; aspect-ratio: 9 / 14; border-radius: 7px; overflow: hidden; flex: none; background: var(--raised) } .cover img { width: 100%; height: 100%; object-fit: cover }
+.pace { color: var(--soft); font-size: 12.5px; margin-top: 5px }
+
+/* Notes in plain words, picked from the numbers. */
+.worth { list-style: none; padding: 0; display: grid; gap: 16px 28px; align-items: center } .worth a, .worth button { display: flex; align-items: center; gap: 13px; width: 100% } .worth .pic, .worth .cover { width: 44px } .worth .pic { height: 44px }
+.worth b { display: block; font-weight: 500; line-height: 1.3 } .worth span > span { color: var(--soft); font-size: 13.5px; line-height: 1.4; display: block; margin-top: 2px } .worth .cover { display: block } .worth a:hover b, .worth button:hover b { color: var(--gold) }
+
+/* Who is here now. */
+.here { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-bottom: 13px; border-bottom: 1px solid var(--line) } .here span { display: inline-flex; align-items: center; gap: 6px } .here b { font-weight: 500 }
+.feed, .plan { list-style: none; padding: 0 } .feed li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 0 } .feed li:last-child { padding-bottom: 0 }
+.feed .n b { display: block; font-weight: 500; font-size: 14.5px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .feed .n > span { display: flex; align-items: center; gap: 0; color: var(--soft); font-size: 13px; white-space: pre } .feed .n .pic { margin-right: 6px } .feed li > .num { color: var(--soft); font-size: 13px; white-space: nowrap }
+.feed em { font-style: normal; font-weight: 500; color: #07251b; background: #2fcf9f; border-radius: 5px; padding: 0 6px; margin-left: 8px; font-size: 12px; line-height: 17px }
+
+/* Posts: done, then coming. */
+.plan li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 8px 0; min-height: 42px } .plan b { font-weight: 500; font-size: 14.5px; line-height: 1.3 } .plan .at { color: var(--soft); font-size: 14px } .plan small { display: block; font-size: 11.5px; line-height: 1.2 }
+.plan .to { display: flex } .plan .to .pic { margin-left: -5px; box-shadow: 0 0 0 2px var(--panel) } .plan .i { color: var(--soft) } .plan .past b { color: var(--soft) }
+.cut { color: var(--soft); font-size: 13px; display: flex; align-items: center; gap: 10px } .cut::after { content: ''; flex: 1; border-top: 1px solid var(--line) } .plan + .cut { margin-top: 10px }
+
+/* Kinds of videos: two bars each. */
+.kinds { list-style: none; padding: 0; display: grid; gap: 14px 32px } .kinds a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center } .kinds .cover, .kinds .pic:first-child { grid-row: span 2 } .kinds .cover { width: 44px } .kinds .n { display: flex; align-items: baseline; gap: 8px } .kinds .n b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .kinds .n span { color: var(--soft); font-size: 13px; white-space: nowrap }
+.kbs { display: grid; gap: 4px } .kb { display: grid; grid-template-columns: 18px minmax(0, 1fr) 48px; align-items: center; gap: 8px; font-size: 13px; font-weight: 500 } .kb .track { margin: 0; height: 7px } .kb .num { text-align: right } .kb .pic { grid-row: auto !important }
+
+.geo { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) } .map { position: relative; aspect-ratio: 1000 / 490; min-width: 0 } .map svg { width: 100%; height: auto } .map path, .map circle { stroke: var(--panel); stroke-width: .8; cursor: pointer } .map path:hover, .map circle:hover { stroke: #fff; stroke-width: 1.4 }
+.scale { display: flex; align-items: center; gap: 2px; font-size: 12px; color: var(--soft); margin-top: 4px } .scale i { width: 22px; height: 8px } .scale span:first-child { margin-right: 5px } .scale span:last-child { margin-left: 5px }
+
+.install { display: flex; align-items: center; gap: 12px } .install b { display: block; font-weight: 500; line-height: 1.3 } .install div span { font-size: 13px; color: var(--soft) } .install div { margin-right: auto } .cta { background: var(--gold); color: #1c1503; font-weight: 600; border-radius: 9px; padding: 8px 16px } .no { color: var(--soft); padding: 6px }
+.wait { background: linear-gradient(100deg, var(--panel) 40%, var(--raised) 50%, var(--panel) 60%) 0 0 / 300% 100% }
+
 @media (min-width: 720px) {
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)) } .two { grid-template-columns: repeat(2, minmax(0, 1fr)) } .three { grid-template-columns: repeat(3, minmax(0, 1fr)) } .wide { grid-column: 1 / -1 }
   .rings { grid-template-columns: repeat(4, minmax(0, 1fr)) } .nets { grid-template-columns: repeat(6, minmax(0, 1fr)) } .net { grid-column: span 2 } .net.half { grid-column: span 3 }
   .apps { grid-template-columns: repeat(6, minmax(0, 1fr)) } .row.wideable { grid-template-columns: auto minmax(0, 1fr) 120px minmax(150px, auto) } .row.wideable .spark { display: block }
   .hero { padding: 26px 28px; min-height: 216px } .hero .who { height: 224px; right: 26px; bottom: -26px } .hero h2 { font-size: 32px } .hero p { max-width: 60ch; font-size: 15px } .strip { grid-auto-columns: 150px }
+  .worth, .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)) } .geo { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 32px; align-items: center }
   .jobs { columns: 2; column-gap: 32px } .jobs li { break-inside: avoid }
 }
 @media (min-width: 1040px) {
@@ -144,7 +177,7 @@ th.r, td.r { text-align: right; font-variant-numeric: tabular-nums; white-space:
   main { grid-column: 2; grid-row: 1 / span 2; padding: 26px 32px 48px; width: 100%; gap: 16px } .split { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) } .split > div { display: grid; gap: 16px } .split .rings { grid-template-columns: repeat(2, minmax(0, 1fr)) } .split .apps { grid-template-columns: repeat(4, minmax(0, 1fr)) }
 }
 .split > div { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); min-width: 0 }
-@media (prefers-reduced-motion: no-preference) { .dot { animation: p 2.4s ease-out infinite } @keyframes p { 0% { box-shadow: 0 0 0 0 rgb(53 208 127 / .55) } 70%, 100% { box-shadow: 0 0 0 9px rgb(53 208 127 / 0) } } }
+@media (prefers-reduced-motion: no-preference) { .wait { animation: w 1.6s linear infinite } @keyframes w { from { background-position: 100% 0 } to { background-position: -50% 0 } } .dot { animation: p 2.4s ease-out infinite } @keyframes p { 0% { box-shadow: 0 0 0 0 rgb(53 208 127 / .55) } 70%, 100% { box-shadow: 0 0 0 9px rgb(53 208 127 / 0) } } }
 </style>
 </head>
 <body>
@@ -185,6 +218,7 @@ const LU = {
   "archive": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8m-10 4h4\"/></g>",
   "arrow-down": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 5v14m7-7l-7 7l-7-7\"/>",
   "arrow-up": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m5 12l7-7l7 7m-7 7V5\"/>",
+  "arrow-up-down": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/></g>",
   "bell": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10.268 21a2 2 0 0 0 3.464 0m-10.47-5.674A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>",
   "bot": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 8V4H8\"/><rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\"/><path d=\"M2 14h2m16 0h2m-7-1v2m-6-2v2\"/></g>",
   "calendar-clock": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 2v3m1 10.5v1.7l1 .625m3-8.889V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935M3 9h9.873M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/></g>",
@@ -199,6 +233,7 @@ const LU = {
   "external-link": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 3h6v6m-11 5L21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>",
   "eye": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 19.876 0a1 1 0 0 1 0 .696a10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></g>",
   "file-text": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8\"/></g>",
+  "flame": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/></g>",
   "gauge": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m12 14l4-4M3.34 19a10 10 0 1 1 17.32 0\"/>",
   "gift": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 7v14m8-10v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8m3.5-4a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5a1 1 0 0 1 0 5\"/><rect width=\"18\" height=\"4\" x=\"3\" y=\"7\" rx=\"1\"/></g>",
   "globe": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20M2 12h20\"/></g>",
@@ -210,7 +245,9 @@ const LU = {
   "info": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4m0-4h.01\"/></g>",
   "languages": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m5 8l6 6m-7 0l6-6l2-3M2 5h12M7 2h1m14 20l-5-10l-5 10m2-4h6\"/>",
   "layout-dashboard": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/></g>",
+  "lightbulb": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/></g>",
   "link": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m11 6l1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13m-5 5l-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11m3 4l6-6\"/>",
+  "list-checks": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/></g>",
   "loader-circle": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M21 12a9 9 0 1 1-6.219-8.56\"/>",
   "mail": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/></g>",
   "map-pin": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></g>",
@@ -220,6 +257,7 @@ const LU = {
   "network": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><rect width=\"6\" height=\"6\" x=\"16\" y=\"16\" rx=\"1\"/><rect width=\"6\" height=\"6\" x=\"2\" y=\"16\" rx=\"1\"/><rect width=\"6\" height=\"6\" x=\"9\" y=\"2\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3m-7-4V8\"/></g>",
   "pin": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4a1 1 0 0 1 1 1z\"/>",
   "play": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>",
+  "radio": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M4.9 19.1C1 15.2 1 8.8 4.9 4.9\"/><path d=\"M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5\"/><path d=\"M19.1 4.9C23 8.8 23 15.1 19.1 19\"/></g>",
   "refresh-cw": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M3 12a9 9 0 0 1 9-9a9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5m5 4a9 9 0 0 1-9 9a9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></g>",
   "repeat": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"m17 2l4 4l-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4l4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/></g>",
   "rocket": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/><path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/></g>",
@@ -241,6 +279,7 @@ const LU = {
   "user-plus": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M19 8v6m3-3h-6\"/></g>",
   "users": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/></g>",
   "wallet": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/></g>",
+  "x": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></g>",
   "zap": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>",
 };
 const icon = (n, color) => { const e = s('svg', { viewBox: '0 0 24 24', class: 'i', 'aria-hidden': 'true' }); e.innerHTML = LU[n]; if (color) e.style.color = color; return e; };
@@ -313,7 +352,7 @@ function ring(ic, label, value, max, text, sub, [w, c]) {
     s('circle', { cx: 52, cy: 52, r: 42, fill: 'none', stroke: q >= c ? 'var(--critical)' : q >= w ? 'var(--warning)' : 'var(--s1)', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': `${Math.max(.01, C * p)} ${C}`, transform: 'rotate(-90 52 52)' }),
     s('text', { x: 52, y: 59, 'text-anchor': 'middle' }, text)), h('b', {}, icon(ic), label), h('span', {}, sub));
 }
-const meter = (p, label, value, max, right, color) => h('div', { class: 'meter', role: 'img', 'aria-label': `${label}: ${right}` }, pic(p, 34), h('div', {}, h('div', { class: 't' }, h('span', {}, label), h('span', { class: 'num' }, right)), h('div', { class: 'track' }, h('i', { style: `width:${max ? Math.min(100, 100 * value / max) : 0}%${color ? ';background:' + color : ''}` }))));
+const meter = (p, label, value, max, right, color, pace) => h('div', { class: 'meter', role: 'img', 'aria-label': `${label}: ${right}` }, pic(p, 34), h('div', {}, h('div', { class: 't' }, h('span', {}, label), h('span', { class: 'num' }, right)), h('div', { class: 'track' }, h('i', { style: `width:${max ? Math.min(100, 100 * value / max) : 0}%${color ? ';background:' + color : ''}` })), pace && h('div', { class: 'pace' }, pace)));
 const OPEN = new Set();
 const moreButton = (key, left, then) => { const b = h('button', { class: 'more', onclick: () => { OPEN.add(key); then(); b.remove(); } }, `Show ${left} more`, icon('arrow-down')); return b; };
 function rank(key, list, name = (x) => x, picture, color, limit = 8) {
@@ -405,8 +444,8 @@ async function load(name) {
   D[name] = await r.json();
 }
 const TABS = {
-  home: ['Overview', 'layout-dashboard', ['now', 'traffic', 'app', 'social', 'growth']], server: ['Server', 'server', ['now', 'server']], people: ['Visitors', 'users', ['traffic', 'growth']],
-  app: ['App', 'smartphone', ['app']], social: ['Social', 'clapperboard', ['social']], money: ['Money', 'wallet', ['growth', 'app', 'social']],
+  home: ['Overview', 'layout-dashboard', ['now', 'live', 'traffic', 'app', 'social', 'growth']], server: ['Server', 'server', ['now', 'server']], people: ['Visitors', 'users', ['traffic', 'live', 'growth']],
+  app: ['App', 'smartphone', ['app', 'live']], social: ['Social', 'clapperboard', ['social']], money: ['Money', 'wallet', ['growth', 'app', 'social']],
 };
 let tab = TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
 
@@ -418,18 +457,27 @@ const bar = (title, seg) => h('div', { class: 'bar' }, h('h2', {}, title), seg);
 const group = (t) => h('h3', { class: 'group' }, t);
 
 // What things are called, and the picture that goes with them.
-const PAGES = { '/': ['Home', 'a:site'], Home: ['Home', 'a:site'], '/rewards': ['Free rewards', 'a:coin'], '/ranked': ['Ranked', 'a:ranked'], '/tier-list/ranked': ['Ranked tier list', 'a:tier-list'], '/tier-list/trophy': ['Trophy tier list', 'a:trophy'], '/tier-list': ['Tier lists', 'a:tier-list'], '/brawlers': ['Brawlers', 'a:brawlers'], '/giveaway': ['Giveaway', 'a:skins'], '/maps': ['Maps', 'a:maps'], '/starr-drops': ['Starr Drops', 'a:starr-drop'], '/draft': ['Draft', 'a:draft'], '/account-value': ['Account value', 'a:power-point'], '/daily-challenge': ['Daily challenge', 'a:daily-challenge'], '/leaderboard': ['Leaderboard', 'a:leaderboard'], '/bubble': ['Bubble app page', 'a:bubble'], '/player': ['Player pages', 'a:profile-icon'], '/compare': ['Compare brawlers', 'a:compare'], '/club': ['Club pages', 'a:club'], '/wrapped': ['Season wrapped', 'a:crown'], '/events': ['Events', 'a:events'], '/about': ['About', 'i:info'], '/api/bubble': ['Bubble app, live numbers', 'a:bubble'], '/api/v1': ['Bubble app, draft help', 'a:bubble'], 'Files and pictures': ['Files and pictures', 'i:image'] };
+const PAGES = { '/': ['Home', 'a:site'], Home: ['Home', 'a:site'], '/rewards': ['Free rewards', 'a:coin'], '/ranked': ['Ranked', 'a:ranked'], '/tier-list/ranked': ['Ranked tier list', 'a:tier-list'], '/tier-list/trophy': ['Trophy tier list', 'a:trophy'], '/tier-list': ['Tier lists', 'a:tier-list'], '/brawlers': ['Brawlers', 'a:brawlers'], '/giveaway': ['Giveaway', 'a:skins'], '/maps': ['Maps', 'a:maps'], '/starr-drops': ['Starr Drops', 'a:starr-drop'], '/draft': ['Draft', 'a:draft'], '/account-value': ['Account value', 'a:power-point'], '/daily-challenge': ['Daily challenge', 'a:daily-challenge'], '/leaderboard': ['Leaderboard', 'a:leaderboard'], '/bubble': ['Bubble page', 'a:bubble'], '/player': ['Player pages', 'a:profile-icon'], '/compare': ['Compare brawlers', 'a:compare'], '/club': ['Club pages', 'a:club'], '/wrapped': ['Season wrapped', 'a:crown'], '/events': ['Events', 'a:events'], '/about': ['About', 'i:info'], '/api/bubble': ['Bubble app, live numbers', 'a:bubble'], '/api/v1': ['Bubble app, draft help', 'a:bubble'], 'Files and pictures': ['Files and pictures', 'i:image'] };
 const RANKS = { diamond: 'Diamond', mythic: 'Mythic', legendary: 'Legendary', masters: 'Masters' };
-const pageInfo = (p) => { if (PAGES[p]) return PAGES[p]; const r = /^\/tier-list\/ranked\/rank\/(\w+)/.exec(p)?.[1]; if (RANKS[r]) return [`Tier list, ${RANKS[r]}`, `a:rank-${r}.webp`]; const b = PAGES['/' + p.split('/')[1]], who = /^\/brawlers\/([\w-]+)$/.exec(p)?.[1]; const vs = /^\/compare\/([\w-]+)-vs-([\w-]+)$/.exec(p); if (vs) return [vs.slice(1).map((x) => x.split('-').map(cap).join(' ')).join(' vs '), 'a:compare']; if (who) return [`${who.split('-').map(cap).join(' ')} page`, 'a:brawlers']; if (/^\/(es|pt|tr|de|ru|fr)$/.test(p)) return [`Home, ${language(p.slice(1))}`, 'a:site']; return [p, b ? b[1] : 'i:file-text']; };
+const pageInfo = (p) => { if (PAGES[p]) return PAGES[p]; const r = /^\/tier-list\/ranked\/rank\/(\w+)/.exec(p)?.[1]; if (RANKS[r]) return [`Tier list, ${RANKS[r]}`, `a:rank-${r}.webp`]; const b = PAGES['/' + p.split('/')[1]], who = /^\/brawlers\/([\w-]+)$/.exec(p)?.[1]; const vs = /^\/compare\/([\w-]+)-vs-([\w-]+)$/.exec(p); if (vs) return [vs.slice(1).map((x) => x.split('-').map(cap).join(' ')).join(' vs '), 'a:compare']; if (who) return [`${who.split('-').map(cap).join(' ')} page`, 'a:brawlers']; if (/^\/(es|pt|tr|de|ru|fr)$/.test(p)) return [`Home, ${language(p.slice(1))}`, 'a:site']; const deep = p.split('/').filter(Boolean); if (b && deep.length > 1) return [`${b[0]}: ${cap(deep.at(-1).replaceAll('-', ' '))}`, b[1]]; return [p, b ? b[1] : 'i:file-text']; };
 const page = (p) => pageInfo(p)[0], pagePic = (p) => pageInfo(p)[1];
 const REFS = { 'Direct or app': ['Direct or app', 'i:link'], 'google.com': ['Google', 'l:google'], 'com.google.android.googlequicksearchbox': ['Google app', 'l:google'], 'bing.com': ['Bing', 'l:bing'], 'chatgpt.com': ['ChatGPT', 'l:openai'], 'duckduckgo.com': ['DuckDuckGo', 'l:duckduckgo'], 'search.brave.com': ['Brave Search', 'l:brave'], 'l.instagram.com': ['Instagram', 'l:instagram'], 'instagram.com': ['Instagram, web', 'l:instagram'], 'youtube.com': ['YouTube', 'l:youtube'], 'm.youtube.com': ['YouTube, phone', 'l:youtube'], 'tiktok.com': ['TikTok', 'l:tiktok'], 'discord.com': ['Discord', 'l:discord'], 'com.google.android.gm': ['Gmail', 'l:gmail'], 'ecosia.org': ['Ecosia', 'l:ecosia'], 'perplexity.ai': ['Perplexity', 'l:perplexity'], 'claude.ai': ['Claude', 'l:claude'], 'search.yahoo.com': ['Yahoo', 'l:yahoo'], 'yandex.ru': ['Yandex', 'i:search'] };
+// The kinds of videos, from their titles. The first rule that fits wins.
+const KINDS = [['Giveaway', 'a:skins', /giveaway|win a (free|€)|\d+ players, \d+ tickets|win the .* skin/i], ['Free reward', 'a:coin', /free brawl stars reward|free reward|voucher|mega box/i], ['World Finals', 'a:trophy', /world finals|worlds/i], ['Higher or lower', 'i:arrow-up-down', /higher or lower/i],
+  ['Map tier list', 'a:maps', /masters vs legendary|one tier list per rank|tier list:.*\bmap\b/i], ['Tier list for one rank', 'a:rank-legendary.webp', /what wins at your rank|ranked games only/i], ['Zoom puzzle of the day', 'a:daily-zoom', /today.s zoom puzzle|guess today/i], ['Zoom quiz', 'a:daily-zoom', /guess the brawler from (this|an extreme) zoom/i], ['Shadow quiz', 'a:daily-shadow', /guess the brawler by its shadow/i], ['Skin quiz', 'a:skins', /guess the brawler by its skin/i], ['Gadget quiz', 'a:quest', /guess the brawler from its gadget/i], ['Mixed quiz', 'a:daily-classic', /guess the brawler/i],
+  ['Opening Starr Drops', 'a:starr-drop', /real drop rates|1,000 .*drops/i], ['Pick one from each row', 'i:list-checks', /pick one/i], ['Win rate race', 'i:trending-up', /who ruled ranked|two weeks/i], ['New season', 'a:ranked', /new ranked season|season starts/i], ['Every brawler ranked', 'a:tier-list', /every brawler ranked|all \d+ brawlers ranked|ban tier list/i], ['Underrated brawler', 'a:brawlers', /underrated|is only #\d+/i],
+  ['Ranked numbers', 'a:leaderboard', /who kills|kills a game|highest dps|damage a second|most banned|dies the most|deaths a game/i], ['What your main says', 'a:brawlers', /your main says/i], ['Bubble app', 'a:bubble', /bubble|free app|coaches you|this app/i], ['Who to pick on a map', 'a:maps', /who to pick on|best brawlers for|best picks/i], ['Counters', 'a:battles', /struggling against|how to (beat|counter)/i]];
+const kindOf = (p) => KINDS.find(([, , rx]) => rx.test(p.t || '')) || ['Something else', 'i:clapperboard'];
+const PLAN = { quiz: 'Mixed quiz', shadowquiz: 'Shadow quiz', zoomquiz: 'Zoom quiz', skinquiz: 'Skin quiz', iconquiz: 'Gadget quiz', maptier: 'Map tier list', ranktier: 'Tier list for one rank', everyrank: 'Every brawler ranked', classrank: 'One class, ranked', higherlower: 'Higher or lower', hiddenop: 'Underrated brawler', numbers: 'Ranked numbers', wrrace: 'Win rate race', drops: 'Opening Starr Drops', giveaway: 'Giveaway', seasonclimb: 'New season', newseason: 'New season', worlds: 'World Finals', pickrow: 'Pick one from each row' };
+// Where each posting job sends its post.
+const SENDS = { viral: 'yt ig tt dc', 'viral-extra': 'yt ig tt dc', 'viral-daily': 'yt ig dc', 'viral-worlds': 'yt ig tt dc', tiktok: 'tt', 'tiktok-tiers': 'tt' }, SHORT = { yt: 'youtube', ig: 'instagram', tt: 'tiktok', dc: 'discord' };
 const ref = (k) => REFS[k]?.[0] || k, refPic = (k) => REFS[k]?.[1] || (/yahoo/.test(k) ? 'l:yahoo' : /google\./.test(k) ? 'l:google' : /yandex/.test(k) ? 'i:search' : 'i:globe');
 const AGENTS = { Googlebot: 'l:google', Bing: 'l:bing', ChatGPT: 'l:openai', Claude: 'l:claude', Perplexity: 'l:perplexity', Amazon: 'l:amazon', 'TikTok / Bytedance': 'l:bytedance', Semrush: 'l:semrush', 'Facebook / Instagram': 'l:meta', 'Discord / Telegram previews': 'l:discord', 'Our own jobs': 'a:site', 'People (browsers)': 'i:users' };
 const DEVICES = { 'Android OS': ['Android', 'l:android'], iOS: ['iPhone and iPad', 'l:apple'], 'Windows 10': ['Windows', 'l:windows'], 'Windows 11': ['Windows 11', 'l:windows'], 'Mac OS': ['Mac', 'l:apple'], 'Chrome OS': ['Chromebook', 'l:chrome'] };
 const EVENTS = { reward_claim: 'Claimed a free reward', drop_open: 'Opened a Starr Drop', giveaway_strip_close: 'Closed the giveaway strip', share_image: 'Shared a picture', account_value_open: 'Checked account value', play_store: 'Tapped Google Play', name_search_pick: 'Searched a player name', rewards_notify: 'Turned on reward alerts', drop_share: 'Shared a drop', pwa_install: 'Installed the web app', telegram_open: 'Opened Telegram', notify_nudge_dismiss: 'Closed the alerts question', yt_card_subscribe: 'Tapped Subscribe on YouTube', yt_card_later: 'YouTube card: later', yt_card_never: 'YouTube card: never', nudge_follow: 'Tapped Follow', giveaway_name_pick: 'Picked a name in the giveaway', support_tap: 'Tapped Support us',
-  app_bubble_start: 'Started the bubble', app_open: 'Opened the app', app_quest_done: 'Finished a quest', app_first_open: 'First time in the app', app_play: 'Tapped Play', app_notify: 'Got a notification', app_recap: 'Got a game recap', app_onb_view: 'Saw the setup', app_onb_allow_tap: 'Setup: tapped Allow', app_tag_set: 'Added their player tag', app_tab: 'Changed tabs', app_onb_overlay: 'Setup: allowed the bubble', app_pass_tier: 'Reached a Bubble Pass tier', app_onb_done: 'Finished the setup', app_pass_open: 'Opened Bubble Pass', app_onb_tag_skip: 'Setup: skipped the tag', app_onb_skip_all: 'Setup: skipped it all', app_offer: 'Saw the Supporter offer', app_offer_buy: 'Tapped Buy Supporter', app_ring_equip: 'Changed their ring', app_supporter_wall: 'Opened the Supporter page', app_pin: 'Pinned a brawler', app_daily_done: 'Solved a daily puzzle', app_last_history: 'Opened match history', app_last_review: 'Opened a match review', app_rewarded: 'Started a reward video', app_rewarded_done: 'Finished a reward video', app_giveaway_open: 'Opened the giveaway', app_widget_add: 'Added a widget', app_notify_setting: 'Changed notifications', app_battles_kind: 'Filtered battles', app_friend_add: 'Added a friend', app_gift: 'Took a daily gift', app_gift_offer: 'Saw the daily gift', app_home_mode: 'Changed the Home view' };
+  app_bubble_start: 'Started the bubble', app_open: 'Opened the app', app_quest_done: 'Finished a quest', app_first_open: 'First time in the app', app_play: 'Tapped Play', app_notify: 'Got a notification', app_recap: 'Got a game recap', app_onb_view: 'Saw the setup', app_onb_allow_tap: 'Setup: tapped Allow', app_tag_set: 'Added their player tag', app_tab: 'Changed tabs', app_onb_overlay: 'Setup: allowed the bubble', app_pass_tier: 'Reached a Bubble Pass tier', app_onb_done: 'Finished the setup', app_pass_open: 'Opened Bubble Pass', app_onb_tag_skip: 'Setup: skipped the tag', app_onb_skip_all: 'Setup: skipped it all', app_offer: 'Saw the Supporter offer', app_offer_buy: 'Tapped Buy Supporter', app_ring_equip: 'Changed their ring', app_supporter_wall: 'Opened the Supporter page', app_pin: 'Pinned a brawler', app_daily_done: 'Solved a daily puzzle', app_last_history: 'Opened match history', app_last_review: 'Opened a match review', app_rewarded: 'Started a reward video', app_rewarded_done: 'Finished a reward video', app_giveaway_open: 'Opened the giveaway', app_widget_add: 'Added a widget', app_notify_setting: 'Changed notifications', app_battles_kind: 'Filtered battles', app_friend_add: 'Added a friend', app_gift: 'Took a daily gift', app_gift_offer: 'Saw the daily gift', app_home_mode: 'Changed the Home view', app_rank_range: 'Changed the rank range', app_battles_view: 'Looked at their battles', app_battles_mode: 'Filtered battles', app_battle_open: 'Opened a battle', app_battle_player: 'Opened a player from a battle', app_battles_who: 'Filtered battles', app_squad_stat: 'Looked at their squad', app_squad_period: 'Looked at their squad', app_fx_style: 'Changed the effects', app_status: 'Set their status', app_theme: 'Changed the theme', app_widget_look: 'Changed the widget', app_start_done: 'Finished the first steps', app_friend_cheer: 'Cheered a friend', app_friend_sheet: 'Opened a friend', app_challenge_sent: 'Challenged a friend', app_gift_done: 'Opened a daily gift', app_games_filter: 'Filtered games', app_profile_link: 'Opened a profile', app_home_reward: 'Opened a reward', giveaway_daily_point: 'Got a giveaway point', giveaway_name_auto: 'Joined the giveaway' };
 const event = (e) => EVENTS[e] || cap(e.replace(/^app_/, '').replaceAll('_', ' '));
-const EVPIC = [[/^reward_/, 'a:coin'], [/^drop_open/, 'a:starr-drop'], [/share/, 'i:share-2'], [/giveaway/, 'a:skins'], [/account_value/, 'a:power-point'], [/^play_store/, 'l:play'], [/pwa_install/, 'i:download'], [/notify/, 'i:bell'], [/name_search/, 'i:search'], [/^yt_/, 'l:youtube'], [/telegram/, 'l:telegram'], [/nudge|support_tap/, 'i:heart'], [/bubble_start/, 'a:bubble'], [/quest/, 'a:quest'], [/first_open/, 'i:sparkles'], [/app_play/, 'i:play'], [/recap|battles/, 'a:battles'], [/tag_set/, 'i:hash'], [/onb/, 'i:settings'], [/pass|offer|supporter/, 'a:crown'], [/daily/, 'a:daily-challenge'], [/last_/, 'i:history'], [/gift/, 'i:gift'], [/rewarded/, 'i:tv'], [/widget|app_home/, 'i:layout-dashboard'], [/friend/, 'i:user-plus'], [/app_pin/, 'i:pin'], [/ring/, 'i:circle'], [/app_open/, 'i:smartphone']];
+const EVPIC = [[/^reward_/, 'a:coin'], [/^drop_open/, 'a:starr-drop'], [/share/, 'i:share-2'], [/giveaway/, 'a:skins'], [/account_value/, 'a:power-point'], [/^play_store/, 'l:play'], [/pwa_install/, 'i:download'], [/notify/, 'i:bell'], [/name_search/, 'i:search'], [/^yt_/, 'l:youtube'], [/telegram/, 'l:telegram'], [/nudge|support_tap/, 'i:heart'], [/bubble_start/, 'a:bubble'], [/quest/, 'a:quest'], [/first_open/, 'i:sparkles'], [/app_play/, 'i:play'], [/recap|battles/, 'a:battles'], [/tag_set/, 'i:hash'], [/onb/, 'i:settings'], [/pass|offer|supporter/, 'a:crown'], [/daily/, 'a:daily-challenge'], [/last_/, 'i:history'], [/gift/, 'i:gift'], [/rewarded/, 'i:tv'], [/widget|app_home/, 'i:layout-dashboard'], [/friend/, 'i:user-plus'], [/app_pin/, 'i:pin'], [/ring/, 'i:circle'], [/app_open/, 'i:smartphone'], [/rank_range/, 'a:ranked'], [/battle|games/, 'a:battles'], [/squad|status|profile/, 'i:users'], [/theme|fx/, 'i:sparkles'], [/start_done/, 'i:circle-check']];
 const eventPic = (e) => EVPIC.find(([r]) => r.test(e))?.[1] || 'i:mouse-pointer-click';
 const TAPS = { home: ['Home page', 'a:site'], footer: ['Page footer', 'i:arrow-down'], bubble: ['Bubble page', 'a:bubble'], 'claim-nudge': ['After claiming a reward', 'a:coin'], 'rewards-card': ['Rewards page card', 'a:coin'], 'install-bar': ['Install bar', 'i:download'], 'panel-update': ['Update message', 'i:refresh-cw'], telegram: ['Telegram', 'l:telegram'], discord: ['Discord', 'l:discord'], 'home-bubble': ['Home, Bubble section', 'a:bubble'], 'strip-draft': ['Draft page', 'a:draft'], 'strip-ranked': ['Ranked page', 'a:ranked'], 'strip-brawler': ['Brawler page', 'a:brawlers'] };
 const PROGRAMS = { app: ['Website', 'Next.js', 'l:nextjs'], db: ['Database', 'PostgreSQL', 'l:postgres'], caddy: ['Web server', 'Caddy', 'l:caddy'], umami: ['Visitor stats', 'Umami', 'l:umami'], 'brawlzone-sampler-job': ['Battle data', 'Reading games now', 'a:battles'] };
@@ -442,20 +490,21 @@ const NETS = { YouTube: ['l:youtube', 'var(--yt)'], Instagram: ['l:instagram', '
 const LINKS = [['YouTube Studio', 'l:youtube', 'https://studio.youtube.com'], ['Instagram', 'l:instagram', 'https://www.instagram.com/brawlzonenet/'], ['TikTok', 'l:tiktok', 'https://www.tiktok.com/@brawlzone.net'], ['Discord', 'l:discord', 'https://discord.com/app'], ['Play Console', 'l:play', 'https://play.google.com/console'], ['AdMob', 'l:admob', 'https://admob.google.com'], ['Adsterra', 'l:adsterra', 'https://beta.publishers.adsterra.com'], ['Search Console', 'l:searchconsole', 'https://search.google.com/search-console'], ['Cloudflare', 'l:cloudflare', 'https://dash.cloudflare.com'], ['Gmail', 'l:gmail', 'https://mail.google.com'], ['Telegram', 'l:telegram', 'https://t.me/brawlzone_rewards'], ['The site', 'a:site', 'https://brawlzone.net']];
 
 /* ------------------------------------------------------------ shared parts */
-const LEVEL = { critical: ['circle-x', 'var(--critical)'], serious: ['triangle-alert', 'var(--serious)'], warning: ['triangle-alert', 'var(--warning)'] }, ORDER = ['critical', 'serious', 'warning'];
+const LEVEL = { critical: ['circle-x', 'var(--critical)'], serious: ['triangle-alert', 'var(--serious)'], warning: ['triangle-alert', 'var(--warning)'], info: ['info', 'var(--soft)'] }, ORDER = ['critical', 'serious', 'warning', 'info'];
+const toCheck = (p) => p.filter((x) => x.level !== 'info');
 const problemRow = (x) => h('li', { class: 'problem' }, h('div', { class: 'row' }, icon(...LEVEL[x.level]), h('span', { class: 'n' }, h('b', {}, cap(x.title)), x.detail && h('span', {}, x.detail))));
 function problems(p) {
   if (!p.length) return null;
   const list = [...p].sort((a, b) => ORDER.indexOf(a.level) - ORDER.indexOf(b.level)), cut = OPEN.has('problems') || list.length < 5 ? list.length : 3, ul = rows(...list.slice(0, cut).map(problemRow));
   return panel(null, null, null, ul, cut < list.length && moreButton('problems', list.length - cut, () => ul.append(...list.slice(cut).map(problemRow))));
 }
-function hero(n, t, a) {
-  const p = n.problems, worst = ORDER.find((l) => p.some((x) => x.level === l)), bad = worst === 'critical', mood = bad ? 'critical' : worst ? 'warning' : 'good';
+function hero(n, v) {
+  const p = toCheck(n.problems), worst = ORDER.find((l) => p.some((x) => x.level === l)), bad = worst === 'critical', mood = bad ? 'critical' : worst ? 'warning' : 'good';
   const title = bad ? p.find((x) => x.level === 'critical').title : !p.length ? 'Everything is running' : p.length === 1 ? 'One thing to check' : `${p.length} things to check`;
   const speed = n.home.code === 200 ? `The site opens in ${ms(n.home.ms)}.` : 'The home page does not open.', busy = n.load[0] < 2 ? 'The server is calm.' : n.load[0] < 5 ? 'The server is busy, but fine.' : 'The server is very busy.';
   return h('section', { class: `hero ${mood}` }, h('img', { class: 'who', src: `art/${{ good: 'ruffs.webp', warning: 'eightbit.webp', critical: 'error-npc.png' }[mood]}`, alt: '' }),
     h('div', {}, h('h2', {}, cap(title)), h('p', {}, `${speed} ${busy}`)),
-    h('div', { class: 'live' }, h('div', {}, h('b', { class: 'num' }, h('i', { class: 'dot' }), t.live.now), h('span', {}, 'on the site')), h('div', {}, h('b', { class: 'num' }, h('i', { class: 'dot' }), a.now), h('span', {}, 'in the app'))));
+    h('div', { class: 'live' }, h('div', {}, h('b', { class: 'num' }, h('i', { class: 'dot' }), v.site), h('span', {}, 'on the site')), h('div', {}, h('b', { class: 'num' }, h('i', { class: 'dot' }), v.app), h('span', {}, 'in the app'))));
 }
 const rings = (n) => h('div', { class: 'rings' },
   ring('cpu', 'Processor', n.cpu.busy, 100, pct(n.cpu.busy), n.cores + ' cores', [85, 95]), ring('memory-stick', 'Memory', n.mem.used, n.mem.total, pct(100 * n.mem.used / n.mem.total), `${bytes(n.mem.used)} of ${bytes(n.mem.total)}`, [85, 93]),
@@ -464,7 +513,7 @@ const gained = (r) => { if (!r?.length) return null; const last = r.at(-1)[1], o
 const plus = (n) => n == null ? '' : `${n >= 0 ? '+' : ''}${full(n)} this week`;
 function goals(so) {
   const subs = so.youtube?.subs ?? 0, views = sum(ytDaily().slice(-90).map((x) => x[1])), f = so.instagram?.followers ?? 0;
-  return h('div', {}, meter('l:youtube', 'Subscribers, for tips', subs, 500, `${full(subs)} of 500`, 'var(--yt)'), meter('l:youtube', 'Shorts views, for tips', views, 3e6, `${num(views)} of 3M`, 'var(--yt)'), meter('l:youtube', 'Subscribers, for ads', subs, 1000, `${full(subs)} of 1,000`, 'var(--yt)'), meter('l:instagram', 'Followers', f, 1000, `${full(f)} of 1,000`, 'var(--ig)'), note('For tips, YouTube wants the subscribers and the views (over 90 days), or 3,000 hours watched.'));
+  return h('div', {}, meter('l:youtube', 'Subscribers, for tips', subs, 500, `${full(subs)} of 500`, 'var(--yt)', pace(so.days.yt_subs, subs, 500)), meter('l:youtube', 'Shorts views, for tips', views, 3e6, `${num(views)} of 3M`, 'var(--yt)'), meter('l:youtube', 'Subscribers, for ads', subs, 1000, `${full(subs)} of 1,000`, 'var(--yt)', pace(so.days.yt_subs, subs, 1000)), meter('l:instagram', 'Followers', f, 1000, `${full(f)} of 1,000`, 'var(--ig)', pace(so.days.ig_followers, f, 1000)), note('For tips, YouTube wants the subscribers and the views (over 90 days), or 3,000 hours watched. The pace is that of the last 2 weeks.'));
 }
 const allPosts = (so) => [['YouTube', so.youtube], ['Instagram', so.instagram], ['TikTok', so.tiktok]].flatMap(([k, x]) => (x?.posts || []).map((p) => ({ ...p, net: k })));
 function strip(key, posts) {
@@ -473,13 +522,103 @@ function strip(key, posts) {
     h('div', { class: 'th' }, p.th ? h('img', { src: `thumbs/${p.th}`, alt: '', loading: 'lazy', decoding: 'async' }) : icon('play'), pic(NETS[p.net][0], 26), h('div', { class: 'views num' }, icon('eye'), num(p.v), h('span', { class: 'lk' }, icon('heart'), num(p.l)))),
     h('p', {}, (p.t || 'Untitled').replace(/\s*#Shorts\b/i, '')), h('div', { class: 'sub' }, ago(p.at)))));
 }
+const median = (a) => { const v = [...a].sort((x, y) => x - y), m = v.length >> 1; return v.length ? v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2 : null; };
+/** Views each kind of video usually gets, per network. A day old at least. */
+function kinds(posts) {
+  const m = new Map(), old = Date.now() / 1000 - 86400;
+  for (const p of posts) {
+    if (p.v == null || p.at > old || p.net === 'TikTok') continue;
+    const [k, art] = kindOf(p), x = m.get(k) || m.set(k, { k, art, YouTube: [], Instagram: [], best: p }).get(k); x[p.net].push(p.v); if (p.v > x.best.v) x.best = p;
+  }
+  return [...m.values()].map((x) => ({ ...x, n: x.YouTube.length + x.Instagram.length, yt: median(x.YouTube), ig: median(x.Instagram) })).filter((x) => x.k !== 'Something else');
+}
+/** When a goal comes, if the last two weeks go on like this. */
+function pace(r, value, goal) {
+  const old = r.filter((x) => x[0] <= iso(Date.now() - 14 * 864e5)).at(-1), rate = old && (value - old[1]) / 14;
+  if (value >= goal) return 'Done';
+  if (!(rate > 0)) return null;
+  const left = (goal - value) / rate, d = new Date(Date.now() + left * 864e5);
+  return left > 900 ? 'Years away at this pace' : `Around ${d.toLocaleDateString('en-GB', left < 45 ? { day: 'numeric', month: 'long' } : { month: 'long', year: 'numeric' })} at this pace`;
+}
+/** Three or four things worth knowing today, picked from the numbers. */
+function worth() {
+  const t = D.traffic, a = D.app, so = D.social, out = [], add = (score, p, title, text, to, href) => out.push({ score, p, title, text, to, href });
+  const nu = a.new.filter((x) => x.d < TODAY()), today = a.new.find((x) => x.d === TODAY())?.n || 0, top = Math.max(...nu.map((x) => x.n), 0);
+  if (today > top && today >= 5) add(100, 'a:bubble', 'Best day ever for new phones', `${today} people opened the app for the first time today. The old record was ${top}.`, 'app');
+  else if (a.newp7 && Math.abs(a.new7 / a.newp7 - 1) >= .15) { const up = a.new7 > a.newp7; add(60, 'a:bubble', `${up ? 'More' : 'Fewer'} new phones this week`, `${a.new7}, against ${a.newp7} the week before.`, 'app'); }
+  const posts = allPosts(so), month = posts.filter((p) => p.at > Date.now() / 1000 - 30 * 86400), week = posts.filter((p) => p.at > Date.now() / 1000 - 7 * 86400 && p.v != null).sort((x, y) => y.v - x.v)[0];
+  if (week) { const usual = median(month.filter((p) => p.net === week.net && p.v != null).map((p) => p.v)), x = Math.round(week.v / usual); add(90, week, `${kindOf(week)[0]}: ${num(week.v)} views on ${week.net}`, `Your best video this week${x >= 2 ? `, ${x} times a usual one` : ''}.`, null, week.u); }
+  const ks = kinds(month);
+  for (const [net, key] of [['Instagram', 'ig'], ['YouTube', 'yt']]) {
+    const r = ks.filter((x) => x[net].length >= 3).sort((x, y) => y[key] - x[key]); if (r.length < 2) continue;
+    const hi = r[0], lo = r.at(-1);
+    if (lo[key] * 5 < hi[key]) add(net === 'YouTube' ? 80 : 70, NETS[net][0], `${hi.k} works on ${net}`, `It usually gets ${num(hi[key])} views. ${lo.k} gets ${num(lo[key])}.`, 'social');
+  }
+  const w = t['7'], d = Math.round(100 * (w.people / w.before - 1));
+  if (w.before && Math.abs(d) >= 15) add(d < 0 ? 85 : 75, 'a:site', `${d < 0 ? 'Fewer' : 'More'} people on the site this week`, `${full(w.people)}, against ${full(w.before)} the week before (${d > 0 ? '+' : '−'}${Math.abs(d)}%).`, 'people');
+  for (const [name, r, word] of [['Instagram', so.days.ig_followers, 'followers'], ['YouTube', so.days.yt_subs, 'subscribers']]) {
+    const g = r.map((x, i) => i >= 7 ? x[1] - r[i - 7][1] : null).filter((x) => x != null); if (g.length > 14 && g.at(-1) > 5 && g.at(-1) >= Math.max(...g.slice(0, -7))) add(65, NETS[name][0], `Best week yet on ${name}`, `${g.at(-1)} new ${word} in 7 days.`, 'social');
+  }
+  if (!out.length) return null;
+  const cover = (p) => typeof p === 'string' ? pic(p, 44) : p.th ? h('span', { class: 'cover' }, h('img', { src: `thumbs/${p.th}`, alt: '' })) : pic(NETS[p.net][0], 44);
+  return panel('Worth knowing', 'lightbulb', null, h('ul', { class: 'worth' }, out.sort((x, y) => y.score - x.score).slice(0, 4).map((x) => { const kids = [cover(x.p), h('span', {}, h('b', {}, x.title), h('span', {}, x.text))]; return h('li', {}, x.href ? h('a', { href: x.href, target: '_blank', rel: 'noopener noreferrer' }, kids) : h('button', { onclick: () => go(x.to) }, kids)); })));
+}
+/** Who is here: one line for each person, with the last thing they did. */
+function livePanel(v) {
+  const feed = v.feed || [];
+  return panel('Live, last 30 minutes', 'radio', null, h('div', { class: 'here' }, (v.countries || []).slice(0, 9).map((c) => h('span', { title: country(c.k) }, pic(flag(c.k), 22), h('b', { class: 'num' }, c.n)))),
+    feed.length ? h('ul', { class: 'feed' }, feed.slice(0, 7).map((f) => h('li', {}, pic(f.e ? eventPic(f.e) : pagePic(f.p), 34), h('span', { class: 'n' }, h('b', {}, f.e ? event(f.e) : `Opened ${page(f.p)}`), h('span', {}, pic(flag(f.c), 15), country(f.c), f.app ? ', in the app' : ', on the site', f.fresh && h('em', {}, 'New'))), h('span', { class: 'num' }, ago(f.at).replace(' ago', ''))))) : h('p', { class: 'empty' }, 'Nobody right now.'));
+}
+/** What went out today and what comes next, from the timers. */
+function todayPanel(n) {
+  const start = new Date(); start.setHours(0, 0, 0, 0); const now = Date.now() / 1000, list = [];
+  for (const j of n.jobs) {
+    const one = j.name.startsWith('bz-oneoff-') && j.name.slice(10), info = JOBS[j.name] || (one ? [PLAN[one] || 'Extra post', 'l:youtube', 1] : null); if (!info || info[2] !== 1 || j.name === 'tiktok-latest') continue;
+    const to = SENDS[j.name] || (one ? 'yt ig tt dc' : null), nets = to ? to.split(' ').map((k) => SHORT[k]) : [info[1].slice(2)], label = (k) => PLAN[k] || (k ? cap(k) : info[0]);
+    if (j.last && j.last >= start / 1000) list.push({ at: j.last, name: label(j.kind), nets, done: j.ok, run: j.running });
+    if (j.next && j.next < now + 86400) list.push({ at: j.next, name: label(j.then), nets });
+  }
+  list.sort((x, y) => x.at - y.at);
+  const past = list.filter((x) => x.done != null), next = list.filter((x) => x.done == null), tomorrow = (t) => new Date(t * 1000).getDate() !== new Date().getDate();
+  const item = (x) => h('li', { class: x.done != null && !x.run ? 'past' : null }, h('span', { class: 'num at' }, clock(x.at), tomorrow(x.at) && h('small', {}, 'tomorrow')), h('b', {}, x.name), h('span', { class: 'to' }, x.nets.map((k) => pic('l:' + k, 22))), x.done == null ? icon('clock') : icon(...STATE[x.run ? 'run' : x.done ? 'good' : 'bad']));
+  return panel('Posts', 'calendar-clock', null, past.length ? h('p', { class: 'cut' }, `${past.length} out today`) : null, h('ul', { class: 'plan' }, (OPEN.has('past') ? past : past.slice(-3)).map(item)), h('p', { class: 'cut' }, 'Coming up'), h('ul', { class: 'plan' }, next.slice(0, 5).map(item)));
+}
+/** Usual views for each kind of video, the two networks side by side. */
+function kindsPanel(posts, n) {
+  const r = kinds(posts).filter((x) => x.n >= 2).sort((x, y) => ((y.ig || 0) + (y.yt || 0)) - ((x.ig || 0) + (x.yt || 0))), max = Math.max(...r.flatMap((x) => [x.ig || 0, x.yt || 0]), 1), cut = OPEN.has('kinds') ? r.length : 8;
+  const b = (p, v, c, k) => h('span', { class: 'kb' }, pic(p, 18), h('span', { class: 'track' }, v != null && h('i', { style: `width:${Math.max(1, 100 * v / max)}%;background:${c}` })), h('span', { class: 'num' }, v == null ? '–' : num(v)));
+  const item = (x) => h('li', {}, h('a', { href: x.best.u, target: '_blank', rel: 'noopener noreferrer', title: 'Open the best one' }, pic(x.art, 44), h('span', { class: 'n' }, h('b', {}, x.k), h('span', {}, `${x.n} posts`)), h('span', { class: 'kbs' }, b('l:instagram', x.ig, 'var(--ig)'), b('l:youtube', x.yt, 'var(--yt)'))));
+  if (!r.length) return null;
+  const ul = h('ul', { class: 'kinds' }, r.slice(0, cut).map(item));
+  return panel(`What works best, ${n} days`, 'flame', null, ul, cut < r.length && moreButton('kinds', r.length - cut, () => ul.append(...r.slice(cut).map(item))), note('Views a post of that kind usually gets (the middle one, so one lucky hit does not count). Tap one to open its best video.'));
+}
+/** The world, each country by how many people came from it. */
+let WORLD = null;
+const STEPS = ['#1d3f78', '#24589f', '#338ced', '#79b5f7', '#c3defc'];
+function worldMap(list, word) {
+  const box = h('div', { class: 'map' });
+  if (!WORLD) { fetch('world.json', { credentials: 'same-origin' }).then((r) => r.json()).then((w) => { WORLD = w; box.replaceWith(worldMap(list, word)); }).catch(() => {}); return box; }
+  const n = new Map(list.map((r) => [r.k.toLowerCase(), r.n])), max = Math.max(...n.values(), 1), cuts = [.03, .12, .35, .7].map((c) => Math.max(1, Math.round(c * max))), color = (v) => STEPS[cuts.filter((c) => v > c).length];
+  const tip = h('div', { class: 'tip', hidden: true }), svg = s('svg', { viewBox: `0 0 ${WORLD.w} ${WORLD.h}`, role: 'img', 'aria-label': `World map of ${word}. The list has the same numbers.` }); let timer;
+  const show = (e, cc, hold) => { const v = n.get(cc), b = box.getBoundingClientRect(); tip.replaceChildren(h('b', { class: 'num' }, full(v || 0)), ' ', h('span', { class: 't' }, country(cc.toUpperCase()))); tip.hidden = false; const x = e.clientX - b.left; tip.style.left = `${Math.max(0, Math.min(x - tip.offsetWidth / 2, b.width - tip.offsetWidth))}px`; tip.style.top = `${Math.max(0, e.clientY - b.top - 46)}px`; clearTimeout(timer); if (hold) timer = setTimeout(() => { tip.hidden = true; }, 2500); };
+  const on = (el, cc) => { el.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && show(e, cc)); el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') tip.hidden = true; }); el.addEventListener('click', (e) => show(e, cc, true)); return el; };
+  for (const [cc, d] of Object.entries(WORLD.shapes)) svg.append(on(s('path', { d, fill: n.get(cc) ? color(n.get(cc)) : 'var(--raised)' }), cc));
+  for (const [cc, [x, y]] of Object.entries(WORLD.dots)) if (n.get(cc)) svg.append(on(s('circle', { cx: x, cy: y, r: 5, fill: color(n.get(cc)) }), cc));
+  box.append(svg, h('div', { class: 'scale num' }, h('span', {}, '1'), STEPS.map((c) => h('i', { style: `background:${c}` })), h('span', {}, full(max))), tip); return box;
+}
+const geo = (title, key, list, word, color) => wide(panel(title, 'globe', full(list.length) + ' countries', h('div', { class: 'geo' }, worldMap(list, word), rank(key, list, country, flag, color, 6))));
+/** Chrome offers to put the page on the home screen; ask once, on the page. */
+let ASK = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ASK = e; if (D.now) render(); });
+const installCard = () => ASK && !localStorage.getItem('no-install') && h('section', { class: 'panel install' }, pic('a:site', 44), h('div', {}, h('b', {}, 'Keep it on your home screen'), h('span', {}, 'Opens like an app, without the browser bar.')), h('button', { class: 'cta', onclick: async () => { const a = ASK; ASK = null; await a.prompt(); render(); } }, 'Add'), h('button', { class: 'no', 'aria-label': 'Not now', onclick: () => { localStorage.setItem('no-install', 1); render(); } }, icon('x')));
 const views7 = (r) => sum(r.slice(-8, -1).map((x) => x[1])), viewsBefore = (r) => sum(r.slice(-15, -8).map((x) => x[1]));
 
 /* ------------------------------------------------------------------ tabs */
 const VIEW = {
   home() {
-    const n = D.now, t = D.traffic, a = D.app, so = D.social, g = D.growth, ppl = lastDays(t.days || [], 30, (r) => r.n), phones = lastDays(a.days, 30, (r) => r.n, null).filter((r) => r[0] >= a.since), yt = ytDaily(), ig = so.days.ig_views, ads = g.adsterra?.days || [], month = TODAY().slice(0, 7), gd = (g.google?.days || []), tt = so.tiktok?.posts || [], bars = (r) => r.slice(-14).map((x) => x[1]);
-    return [hero(n, t, a), problems(n.problems),
+    const n = D.now, v = D.live, t = D.traffic, a = D.app, so = D.social, g = D.growth, ppl = lastDays(t.days || [], 30, (r) => r.n), phones = lastDays(a.days, 30, (r) => r.n, null).filter((r) => r[0] >= a.since), yt = ytDaily(), ig = so.days.ig_views, ads = g.adsterra?.days || [], month = TODAY().slice(0, 7), gd = (g.google?.days || []), tt = so.tiktok?.posts || [], bars = (r) => r.slice(-14).map((x) => x[1]);
+    return [hero(n, v), problems(n.problems), installCard(), worth(),
+      h('div', { class: 'two' }, livePanel(v), todayPanel(n)),
       h('div', { class: 'split' },
         h('div', {}, panel('Everything at a glance', null, null, rows(
           line({ p: 'a:site', title: 'Website', sub: 'People today', bars: bars(ppl), color: 'var(--s1)', v: full(t.live.today), d: change(t.live.today, t.live.yesterday, 'on yesterday'), to: 'people' }),
@@ -527,13 +666,13 @@ const VIEW = {
       ...[['Posts', 'clapperboard', 1], ['Brawl Stars data', 'database', 2], ['Upkeep', 'settings', 3]].map(([l, ic, k]) => { const p = panel(l, ic, null, rows(...jobs(k).map(job))); p.querySelector('.rows').classList.add('jobs'); return p; })];
   },
   people() {
-    const t = D.traffic, n = RANGE.people, r = t[n], days = lastDays(t.days, n, (x) => x.n), all = new Map((t.all || []).map((x) => [x.d, x.n])), g = D.growth.google, gd = lastDays(g?.days || [], n, (x) => x, null), hours = t.live.hours || [], seen = gd.filter((x) => x[1]);
+    const t = D.traffic, v = D.live, n = RANGE.people, r = t[n], days = lastDays(t.days, n, (x) => x.n), all = new Map((t.all || []).map((x) => [x.d, x.n])), g = D.growth.google, gd = lastDays(g?.days || [], n, (x) => x, null), hours = t.live.hours || [], seen = gd.filter((x) => x[1]);
     return [bar('Visitors', SEG('people', DAYS)),
-      stats(stat('activity', 'On the site now', t.live.now, `${t.live.half} in the last 30 min`), stat('sun', 'Today', full(t.live.today), change(t.live.today, t.live.yesterday, 'on yesterday')), stat('users', `People, ${n} days`, full(r.people), n < 90 ? change(r.people, r.before, `on the ${n} days before`) : null), stat('l:google', 'From Google', full(sum(seen.map((x) => x[1].c))), `clicks in ${n} days`)),
+      stats(stat('activity', 'On the site now', v.site, `${v.half} in the last 30 min`), stat('sun', 'Today', full(t.live.today), change(t.live.today, t.live.yesterday, 'on yesterday')), stat('users', `People, ${n} days`, full(r.people), n < 90 ? change(r.people, r.before, `on the ${n} days before`) : null), stat('l:google', 'From Google', full(sum(seen.map((x) => x[1].c))), `clicks in ${n} days`)),
       panel('People a day', 'users', null, dayChart('people', days, { height: 210 }), note(`Someone who opened two pages or tapped something. Umami itself counts ${full(sum(days.map((d) => all.get(d[0]))))}, most of them robots.`)),
-      h('div', { class: 'two' }, panel('Countries', 'globe', null, rank('pc', r.countries, country, flag)), panel('Where they come from', 'link', null, rank('refs', r.refs, ref, refPic)), panel('Pages', 'file-text', null, rank('pages', r.pages, page, pagePic)), panel('What they tap', 'mouse-pointer-click', null, rank('taps', r.taps, event, eventPic)),
-        panel('Devices', 'monitor-smartphone', null, rank('dev', r.devices, (k) => DEVICES[k]?.[0] || k, (k) => DEVICES[k]?.[1] || 'i:monitor-smartphone')), panel('Languages', 'languages', null, rank('lang', r.langs, language, (k) => 'f:' + (SPOKEN[k.slice(0, 2)] || k.slice(0, 2)))),
-        wide(panel('People an hour, last 2 days', 'clock', null, chart({ x: hours.map((x) => x.h), series: [{ name: 'people', v: hours.map((x) => x.n) }] })))),
+      h('div', { class: 'two' }, geo(`Where in the world, ${n} days`, 'pc', r.countries, 'visitors'), panel('Where they come from', 'link', null, rank('refs', r.refs, ref, refPic)), panel('Pages', 'file-text', null, rank('pages', r.pages, page, pagePic)), panel('What they tap', 'mouse-pointer-click', null, rank('taps', r.taps, event, eventPic)),
+        panel('Languages', 'languages', null, rank('lang', r.langs, language, (k) => 'f:' + (SPOKEN[k.slice(0, 2)] || k.slice(0, 2)))), panel('Devices', 'monitor-smartphone', null, rank('dev', r.devices, (k) => DEVICES[k]?.[0] || k, (k) => DEVICES[k]?.[1] || 'i:monitor-smartphone')),
+        panel('People an hour, last 2 days', 'clock', null, chart({ x: hours.map((x) => x.h), series: [{ name: 'people', v: hours.map((x) => x.n) }], height: 210 }))),
       group('Google search'),
       h('div', { class: 'two' }, panel('Clicks a day', 'mouse-pointer-click', null, dayChart('clicks', gd.map(([d, x]) => [d, x?.c ?? null]), { open: false })), panel('Times shown a day', 'eye', null, dayChart('times shown', gd.map(([d, x]) => [d, x?.i ?? null]), { open: false })),
         panel('What people searched, 28 days', 'search', null, table(['Search', '>Clicks', '>Shown', '>Place'], (g?.queries || []).map((x) => [x.k, full(x.c), full(x.i), x.p]))), panel('Pages Google sends to, 28 days', 'file-text', null, table(['Page', '>Clicks', '>Shown', '>Place'], (g?.pages || []).map((x) => [withPic(pagePic(x.k), page(x.k)), full(x.c), full(x.i), x.p])))),
@@ -542,7 +681,7 @@ const VIEW = {
   app() {
     const a = D.app, n = RANGE.app, f = a.funnel, days = lastDays(a.days, n, (r) => r.n, null).filter((r) => r[0] >= a.since), nu = lastDays(a.new, n, (r) => r.n).filter((r) => r[0] >= a.since), taps = lastDays(a.tapdays || [], n, (r) => r.n), p = (x, y) => y ? Math.round(100 * x / y) + '%' : '–', c = 'var(--app)', step = (ic, l, v) => meter(ic, l, v, f.open, `${full(v)}, ${p(v, f.open)}`, c);
     return [bar('Bubble app', SEG('app', DAYS)),
-      stats(stat('smartphone', 'Phones so far', full(a.ever), `since ${day(a.since)}`), stat('activity', 'In the app now', a.now, 'last 30 min'), stat('users', 'This week', full(a.d7), change(a.d7, a.p7, 'on last week')), stat('user-plus', 'New this week', full(a.new7), change(a.new7, a.newp7, 'on last week')),
+      stats(stat('smartphone', 'Phones so far', full(a.ever), `since ${day(a.since)}`), stat('activity', 'In the app now', D.live.app, 'last 30 min'), stat('users', 'This week', full(a.d7), change(a.d7, a.p7, 'on last week')), stat('user-plus', 'New this week', full(a.new7), change(a.new7, a.newp7, 'on last week')),
         stat('sun', 'Today', full(a.d1), 'phones'), stat('repeat', 'Came back another day', p(a.back.next, a.back.n), `${a.back.next} of ${a.back.n} new phones`), stat('calendar-clock', 'Still here after a week', p(a.week.next, a.week.n), `${a.week.next} of ${a.week.n} new phones`), stat('a:crown', 'Supporters', full(a.supporters), 'sold')),
       h('div', { class: 'two' }, panel('Phones a day', 'smartphone', null, dayChart('phones', days, { color: c })), panel('New phones a day', 'user-plus', null, dayChart('new phones', nu, { color: c })),
         panel('First steps, new phones in 30 days', 'trending-up', null, step('i:smartphone', 'Opened the app', f.open), step('a:bubble', 'Started the bubble', f.bubble), step('i:hash', 'Added their tag', f.tag), step('i:play', 'Tapped Play', f.play)), panel('Countries, 30 days', 'globe', null, rank('ac', a.countries, country, flag, c, 6)),
@@ -565,7 +704,7 @@ const VIEW = {
         net(0, 'l:tiktok', 'TikTok', '@brawlzone.net', 'https://www.tiktok.com/@brawlzone.net', num(sum(tt.map((p) => p.v || 0))), `views, newest ${tt.length} videos`, null, [['Likes', full(sum(tt.map((p) => p.l || 0)))], ['Views a video', tt.length ? num(sum(tt.map((p) => p.v || 0)) / tt.length) : '–'], ['Last video', tt.length ? ago(Math.max(...tt.map((p) => p.at))) : '–']]),
         net(1, 'l:discord', 'Discord', 'BrawlZone server', 'https://discord.gg/964EMQBBUJ', full(so.discord?.members), 'members', `${so.discord?.online ?? '–'} online now`), net(1, 'l:telegram', 'Telegram', '@brawlzone_rewards', 'https://t.me/brawlzone_rewards', full(so.telegram?.members), 'members')),
       h('div', { class: 'two' }, panel('Views a day', 'eye', null, chart({ x: ds, series: [{ ...two[0], v: ds.map((d) => ig.get(d) ?? null) }, { ...two[1], v: ds.map((d) => yt.get(d) ?? null) }], height: 210 })), panel('Followers', 'users', null, chart({ x: fo, series: [{ ...two[0], v: fo.map((d) => is.get(d) ?? null) }, { ...two[1], v: fo.map((d) => ys.get(d) ?? null) }], height: 210 }))),
-      panel(`Best videos, ${n} days`, 'trophy', null, strip('best', best.slice(0, 12))), panel('Newest on YouTube and Instagram', 'clapperboard', null, strip('new', [...of('YouTube'), ...of('Instagram')].sort((a, b) => b.at - a.at).slice(0, 12))), panel('Newest on TikTok', 'clapperboard', null, strip('tt', of('TikTok').slice(0, 12)), note('TikTok gives us the newest 20 videos, not the followers.')),
+      kindsPanel(posts, n), panel(`Best videos, ${n} days`, 'trophy', null, strip('best', best.slice(0, 12))), panel('Newest on YouTube and Instagram', 'clapperboard', null, strip('new', [...of('YouTube'), ...of('Instagram')].sort((a, b) => b.at - a.at).slice(0, 12))), panel('Newest on TikTok', 'clapperboard', null, strip('tt', of('TikTok').slice(0, 12)), note('TikTok gives us the newest 20 videos, not the followers.')),
       panel('Goals', 'trophy', null, goals(so))];
   },
   money() {
@@ -584,7 +723,7 @@ const VIEW = {
 /* ----------------------------------------------------------------- render */
 function header() {
   const n = D.now; if (!n) return;
-  const old = Date.now() / 1000 - n.at, p = n.problems, worst = ORDER.find((l) => p.some((x) => x.level === l));
+  const old = Date.now() / 1000 - n.at, p = toCheck(n.problems), worst = ORDER.find((l) => p.some((x) => x.level === l));
   $('#age').textContent = old > 300 ? `Stopped updating ${dur(old)} ago` : `Updated ${dur(old)} ago`;
   const pill = $('#pill'); pill.hidden = false;
   pill.replaceChildren(...(old > 300 ? [icon('circle-x', 'var(--critical)'), 'Old numbers'] : p.length ? [icon(...LEVEL[worst]), `${p.length} to check`] : [icon('circle-check', 'var(--good)'), 'All good']));
@@ -593,7 +732,7 @@ function render() {
   const y = scrollY, need = TABS[tab][2].filter((k) => !D[k]), at = Object.fromEntries([...document.querySelectorAll('.strip')].map((x) => [x.dataset.k, x.scrollLeft]));
   for (const b of $('#nav').children) b.toggleAttribute('aria-current', false), b.dataset.t === tab && b.setAttribute('aria-current', 'page');
   header();
-  if (need.length) { $('#main').replaceChildren(h('p', { class: 'empty' }, 'Getting the numbers…')); return; }
+  if (need.length) { $('#main').replaceChildren(...[190, 250, 320].map((x) => h('div', { class: 'panel wait', style: `height:${x}px` }))); return; }
   try { $('#main').replaceChildren(...VIEW[tab]().filter(Boolean)); } catch (e) { console.error(e); $('#main').replaceChildren(h('p', { class: 'empty' }, `This part could not be drawn: ${e.message}`)); }
   for (const x of document.querySelectorAll('.strip')) if (at[x.dataset.k]) x.scrollLeft = at[x.dataset.k];
   scrollTo(0, y);
@@ -601,7 +740,7 @@ function render() {
 async function go(t) { tab = t; history.replaceState(null, '', '#' + t); render(); scrollTo(0, 0); await refresh(false); }
 const got = {};
 async function refresh(all) {
-  const need = [...new Set(['now', ...TABS[tab][2]])].filter((k) => all || !D[k] || Date.now() - (got[k] || 0) > (k === 'now' ? 25e3 : 24e4));
+  const need = [...new Set(['now', ...TABS[tab][2]])].filter((k) => all || !D[k] || Date.now() - (got[k] || 0) > (k === 'now' || k === 'live' ? 25e3 : 24e4));
   const res = await Promise.allSettled(need.map((k) => load(k).then(() => { got[k] = Date.now(); })));
   if (res.some((r) => r.status === 'rejected') && !D.now) { $('#main').replaceChildren(h('p', { class: 'empty' }, 'Could not get the numbers. Trying again in a few seconds.')); return; }
   // Do not redraw under a finger that is reading a chart or a table.

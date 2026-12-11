@@ -31,6 +31,7 @@ AGENT = 'BrawlZone dashboard'
 YT_CHANNEL, YT_UPLOADS = 'UCFHUOC2ySM5BLMVhY9Hxdjw', 'UUFHUOC2ySM5BLMVhY9Hxdjw'
 DISCORD_INVITE = '964EMQBBUJ'
 ADSTERRA_SITE = '6249061'
+VIRAL = f'{REPO}/deploy/bin/brawlzone-viral'
 FFMPEG = 'lscr.io/linuxserver/ffmpeg:9.0-cli-ls84'  # the same one the videos use
 NOW = time.time()
 TODAY = dt.datetime.now(dt.UTC).date()
@@ -256,8 +257,19 @@ def access():
     put('access_pos', pos)
 
 
+def plan(t, job):
+    """Which format the daily Short of that day is, from the posting script itself."""
+    day, known, hour = str(dt.datetime.fromtimestamp(t, dt.UTC).date()), kv('plan', {}), int(NOW // 3600)
+    key = f'{day} {job} {hour}'
+    if key not in known:
+        known = {k: v for k, v in known.items() if k.endswith(f' {hour}')}
+        known[key] = sh(['bash', VIRAL, '--plan', day, *(['extra'] if job == 'viral-extra' else [])]).strip()[:20]
+        put('plan', known)
+    return known[key]
+
+
 def jobs():
-    timers = [t for t in json.loads(sh(['systemctl', 'list-timers', '--all', '--output=json', '--no-pager']) or '[]') if t['unit'].startswith('brawlzone-')]
+    timers = [t for t in json.loads(sh(['systemctl', 'list-timers', '--all', '--output=json', '--no-pager']) or '[]') if t['unit'].startswith(('brawlzone-', 'bz-oneoff-'))]
     units = sorted({t['activates'] for t in timers})
     info = {}
     for block in sh(['systemctl', 'show', '-p', 'Id,Description,Result,ActiveState,ExecMainStartTimestamp,ExecMainExitTimestamp', *units]).split('\n\n'):
@@ -279,6 +291,9 @@ def jobs():
         out.append({'name': t['unit'].removeprefix('brawlzone-').removesuffix('.timer'), 'about': re.sub(r'^BrawlZone:? ', '', d.get('Description', '')),
                     'last': start or (last // 10**6 or None), 'secs': end - start if start and end and end >= start else None,
                     'next': (t.get('next') or 0) // 10**6 or None, 'running': running, 'ok': d.get('Result', 'success') == 'success'})
+    for j in out:  # the two daily Shorts change format by weekday
+        if j['name'] in ('viral', 'viral-extra'):
+            j['kind'], j['then'] = (plan(t, j['name']) if t else None for t in (j['last'], j['next']))
     # The login-banner fetch fails by itself on every Ubuntu box; nobody reads it here.
     failed = [line.split()[0] for line in sh(['systemctl', 'list-units', '--failed', '--plain', '--no-legend', '--no-pager']).splitlines() if line.strip() and not line.startswith('motd-')]
     return sorted(out, key=lambda j: j['next'] or 9e12), failed
@@ -380,8 +395,9 @@ def now_part():
         bad('warning', f'Job failed: {u.removeprefix("brawlzone-").removesuffix(".service")}', 'Last run ended with an error')
     if mins[0] and (mins[2] or 0) > 20:
         bad('serious', f'{mins[2]:,} failed requests in 10 minutes')
-    # Refusing one costs next to nothing, so it is only news when the box feels it.
-    if (mins[1] or 0) > 2000 and os.getloadavg()[2] > 5:
+    # Caddy refuses one for next to nothing (403). It is news when they reach the app and it has to say no (429).
+    by_app = db.execute("select coalesce(sum(n),0) from req_dim where kind='status' and key='429' and hour>=?", (int(NOW) // 3600 * 3600,)).fetchone()[0]
+    if by_app > 3000 and (mins[1] or 0) > 2000:
         top = db.execute("select key from req_dim where kind='path' and hour>=? group by key order by sum(n) desc limit 1", (int(NOW) // 3600 * 3600,)).fetchone()
         bad('warning', f'A crawler is hitting {top[0] if top else "the site"}', f'{mins[1]:,} requests refused in the last 10 minutes')
     # Formats switched off on purpose; the health check still waits for them.
@@ -392,7 +408,7 @@ def now_part():
              'N operational file(s) in the repo are not the ones installed on the box': 'New scripts are waiting for the next site update'}
     for m in read('/var/lib/brawlzone/health.state').split('\n')[0].split(';'):
         if m and m != 'ok' and not retired.search(m) and not repeats.search(m):
-            bad('warning', plain.get(m) or re.sub(r'\bN(?=[A-Za-z]?\b)', '…', re.sub(r' returned HTTP N.*$', '', m)), 'From the 10-minute health check')
+            bad('info' if m in plain else 'warning', plain.get(m) or re.sub(r'\bN(?=[A-Za-z]?\b)', '…', re.sub(r' returned HTTP N.*$', '', m)), 'From the 10-minute health check')
 
     save('now', {
         'cpu': cpu, 'cores': os.cpu_count(), 'load': load, 'uptime': int(float(read('/proc/uptime').split()[0])),
@@ -483,7 +499,7 @@ def top_sql(n):
     j = f'ev e join ppl p on p.sid=e.sid and p.d=e.d where {w}'
     one = lambda col, extra='', lim=12: f"(select json_agg(x) from (select {col} k, count(distinct e.sid) n from {j} {extra} group by 1 order by 2 desc limit {lim}) x)"
     return f'''select json_build_object('people', (select count(distinct sid) from ppl e where {w}), 'before', (select count(distinct sid) from ppl where d<=(now() at time zone 'utc')::date-{n} and d>(now() at time zone 'utc')::date-{2 * n}),
-      'pages', {one('e.path', 'and e.t=1', 15)}, 'countries', {one("coalesce(e.country,'?')")}, 'devices', {one("coalesce(e.os,'?')", '', 7)}, 'langs', {one("split_part(coalesce(e.language,'?'),'-',1)", '', 8)},
+      'pages', {one('e.path', 'and e.t=1', 15)}, 'countries', {one("coalesce(e.country,'?')", '', 200)}, 'devices', {one("coalesce(e.os,'?')", '', 7)}, 'langs', {one("split_part(coalesce(e.language,'?'),'-',1)", '', 8)},
       'taps', {one('e.n', f'and e.t=2 and e.n not in {PASSIVE}', 14)},
       'refs', (select json_agg(x) from (select coalesce(r,'Direct or app') k, count(*) n from (select e.sid, min(e.ref) filter (where e.ref not like '%brawlzone%') r from {j} group by 1) q group by 1 order by 2 desc limit 14) x));
 '''
@@ -492,6 +508,34 @@ def top_sql(n):
 def traffic_part():
     rows = sql('umami', TRAFFIC + ''.join(top_sql(n) for n in (7, 30, 90)))
     save('traffic', {'days': rows[0]['days'], 'all': rows[0]['all'], 'live': rows[1], '7': rows[2], '30': rows[3], '90': rows[4]})
+
+
+# The last half hour, every minute. A player's page is only ever "a player page".
+LIVE = f'''
+create temp table ev as select e.event_id id, e.session_id sid, e.created_at at, e.event_type t, e.event_name n, s.country, coalesce(e.event_name like 'app\\_%', false) app,
+  regexp_replace(coalesce(nullif({LANG},''),'/'), '^/(player|club|wrapped|roast|account-value|compare/players|giveaway)/.*$', '/\\1') path,
+  (s.os is distinct from 'Linux' and s.screen not in ('288x448','1600x1600')) ok
+ from website_event e join session s on s.session_id=e.session_id
+ where e.created_at > now()-interval '30 minutes' and e.event_type in (1,2) and coalesce(e.event_name,'') not like 'panel\\_%'
+  and e.url_path !~ '/bubble/panel' and (e.event_name like 'app\\_%' or split_part(e.url_path,'#',1) !~ '/app/?$');
+delete from ev where ok is not true or n in {PASSIVE} or (app and not exists (select 1 from event_data x where x.website_event_id=ev.id and x.data_key='src' and x.string_value='play'));
+create temp table who as select sid from ev group by sid having count(*) filter (where t=1)>=2 or count(*) filter (where t=2)>=1;
+-- The draft scraper runs our script too: one page each, deep in the draft.
+delete from ev where t=1 and path ~ '^/draft/[^/]+/[^/]+/.' and sid not in (select sid from who);
+alter table ev add who text;
+update ev set who=coalesce((select x.string_value from event_data x where ev.app and x.website_event_id=ev.id and x.data_key='iid' limit 1), sid::text);
+select json_build_object('site', (select count(distinct who) from ev where not app and at>now()-interval '5 minutes'), 'half', (select count(distinct who) from ev where not app),
+  'app', (select count(distinct who) from ev where app),
+  'pages', (select json_agg(x) from (select path k, count(distinct who) n from ev where t=1 and not app group by 1 order by 2 desc limit 6) x),
+  'countries', (select json_agg(x) from (select coalesce(country,'?') k, count(distinct who) n from ev group by 1 order by 2 desc limit 60) x),
+  'feed', (select json_agg(x order by at desc) from (select extract(epoch from at)::bigint at, coalesce(country,'?') c, app, case when t=1 then path end p, n e, (select count(*) from ev b where b.who=q.who) steps,
+     exists (select 1 from ev b where b.who=q.who and b.n='app_first_open') fresh
+     from (select distinct on (who) * from ev where sid in (select sid from who) and coalesce(n,'') not in ('app_tab','app_home_mode','app_battles_kind','app_notify','app_offer','app_gift_offer') order by who, at desc) q order by q.at desc limit 12) x));
+'''
+
+
+def live_part():
+    save('live', sql('umami', LIVE, timeout=25)[0])
 
 
 # ------------------------------------------------------------------- the app
@@ -580,14 +624,20 @@ def instagram():
         for m in r['data']:
             day_put({'views': 'ig_views', 'reach': 'ig_reach', 'total_interactions': 'ig_inter', 'profile_links_taps': 'ig_links'}[m['name']], d, (m.get('total_value') or {}).get('value'))
     month = {m['name']: (m.get('total_value') or {}).get('value') for m in api('me/insights', metric='views,reach,total_interactions,profile_links_taps', period='day', metric_type='total_value', since=int(NOW) - 30 * 86400, until=int(NOW))['data']}
-    posts = []
-    for m in api('me/media', fields='id,timestamp,like_count,comments_count,caption,permalink,media_type,media_url,thumbnail_url', limit=40)['data']:
+    # The newest 40 every hour; the rest of two months from the last daily read.
+    old = kv('ig_old', {'at': 0, 'posts': []})
+    daily, posts = NOW - old['at'] > 86000, []
+    for m in api('me/media', fields='id,timestamp,like_count,comments_count,caption,permalink,media_type,media_url,thumbnail_url', limit=100 if daily else 40)['data']:
         try:
             ins = {x['name']: x['values'][0]['value'] for x in api(f"{m['id']}/insights", metric='views,shares')['data']}
         except urllib.error.HTTPError:
             ins = {}
         posts.append({'t': (m.get('caption') or '').split('\n')[0][:90], 'u': m['permalink'], 'at': iso(m['timestamp'].replace('+0000', '+00:00')), 'v': ins.get('views'), 's': ins.get('shares'), 'l': m.get('like_count', 0),
-                      'src': [u for u in [m.get('thumbnail_url') or (m.get('media_url') if m.get('media_type') != 'VIDEO' else None)] if u]})
+                      # A reel's own cover is its empty first frame, so the video itself comes first.
+                      'video': m.get('media_type') == 'VIDEO', 'src': [u for u in (m.get('media_url'), m.get('thumbnail_url')) if u]})
+    fresh = {p['u'] for p in posts}
+    posts += [p for p in old['posts'] if p['u'] not in fresh and NOW - p['at'] < 62 * 86400]
+    put('ig_old', {'at': NOW if daily else old['at'], 'posts': [{k: v for k, v in p.items() if k not in ('src', 'th')} for p in posts]})
     return {'followers': me['followers_count'], 'posts_n': me['media_count'], 'month': month, 'posts': posts}
 
 
@@ -609,26 +659,32 @@ def thumbs(nets):
             show += sorted((p for p in posts if p['at'] > NOW - days_back * 86400), key=lambda p: -(p['v'] or 0))[:12]
         for p in posts:
             src = p.pop('src', None)  # signed links, not for the page
-            name = f"{tag}-{re.sub(r'[^A-Za-z0-9_-]', '', p['u'].rstrip('/').split('/')[-1])}.webp"
+            ending = f"-{re.sub(r'[^A-Za-z0-9_-]', '', p['u'].rstrip('/').split('/')[-1])}.webp"
+            name = ('igv' if p.pop('video', None) else tag) + ending
             if p not in show:
                 continue
             if os.path.exists(f'{folder}/{name}'):
                 p['th'] = name
             elif src:
                 new[name] = (src, p)
+                if os.path.exists(f'{folder}/{tag}{ending}'):
+                    p['th'] = tag + ending
             keep.add(name)
     with tempfile.TemporaryDirectory() as tmp:
-        for name, (src, p) in new.items():
+        for name, (src, p) in list(new.items())[:8]:  # the rest an hour later
             for url in src:
                 try:
-                    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20) as r, open(f'{tmp}/{name}.in', 'wb') as f:
-                        f.write(r.read(8_000_000))
+                    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=40) as r, open(f'{tmp}/{name}.in', 'wb') as f:
+                        shutil.copyfileobj(r, f)
                     break
                 except (urllib.error.URLError, TimeoutError):
                     continue
         if os.listdir(tmp):
+            # From a video, the most telling frame of a few seconds near its middle.
             subprocess.run(['docker', 'run', '--rm', '--cpu-shares=128', '--network=none', '--user', f'{os.getuid()}:{os.getgid()}', '-v', f'{tmp}:/w', '-w', '/w', '--entrypoint', 'sh', FFMPEG,
-                            '-c', 'for f in *.in; do ffmpeg -v error -y -i "$f" -frames:v 1 -vf scale=300:-2 -quality 76 "${f%.in}" </dev/null || rm -f "${f%.in}"; done'], capture_output=True, timeout=240)
+                            '-c',
+                            'for f in *.in; do s=$(ffprobe -v error -select_streams v -show_entries format=duration -of csv=p=0 "$f" | awk "{print (\\$1 > 3) ? \\$1 * .45 : 0}"); '
+                            'ffmpeg -v error -y -ss "${s:-0}" -i "$f" -frames:v 1 -vf "scale=300:-2,thumbnail=90" -quality 76 "${f%.in}" </dev/null || rm -f "${f%.in}"; done'], capture_output=True, timeout=240)
         for name, (_, p) in new.items():
             if os.path.exists(f'{tmp}/{name}') and os.path.getsize(f'{tmp}/{name}'):
                 shutil.copyfile(f'{tmp}/{name}', f'{folder}/{name}')
@@ -667,7 +723,7 @@ def social_part():
         print(f'thumbs: {type(e).__name__}: {str(e)[:200]}')
         for net in out.values():
             for p in (net or {}).get('posts') or []:
-                p.pop('src', None)
+                p.pop('src', None), p.pop('video', None)
     out['days'] = {k: days(k) for k in ('yt_subs', 'yt_views', 'ig_followers', 'ig_views', 'ig_reach', 'ig_links', 'discord', 'telegram')}
     save('social', out)
 
@@ -716,7 +772,7 @@ def growth_part():
 
 
 # Game art the page uses, from the site's own pictures: name there -> file in public/.
-ART = {**{n: f'icons/{n}.png' for n in ('battles', 'brawlers', 'club', 'coin', 'compare', 'crown', 'daily-challenge', 'draft', 'events', 'leaderboard', 'maps', 'power-point', 'profile-icon', 'quest', 'ranked', 'skins', 'starr-drop', 'tier-list', 'trophy')},
+ART = {**{n: f'icons/{n}.png' for n in ('battles', 'brawlers', 'club', 'coin', 'compare', 'crown', 'daily-challenge', 'daily-classic', 'daily-shadow', 'daily-zoom', 'draft', 'events', 'leaderboard', 'maps', 'power-point', 'profile-icon', 'quest', 'ranked', 'skins', 'starr-drop', 'tier-list', 'trophy')},
        'bubble': 'bubble/app-icon.png', 'error-npc': 'art/error-npc.png', 'ruffs': 'fankit/body/16000044-*.webp', 'eightbit': 'fankit/body/16000027-*.webp',
        **{f'rank-{n}': f'fankit/rank/{i}-*.webp' for n, i in (('diamond', 12), ('mythic', 15), ('legendary', 18), ('masters', 21))}}
 
@@ -742,7 +798,7 @@ def page():
             os.replace(dest + '.tmp', dest)
 
 
-PARTS = [('now', 0, now_part), ('server', 290, server_part), ('traffic', 590, traffic_part), ('app', 590, app_part), ('social', 3590, social_part), ('growth', 3590, growth_part)]
+PARTS = [('now', 0, now_part), ('live', 0, live_part), ('server', 290, server_part), ('traffic', 590, traffic_part), ('app', 590, app_part), ('social', 3590, social_part), ('growth', 3590, growth_part)]
 
 if __name__ == '__main__':
     force, rc = '--all' in sys.argv, 0
@@ -752,7 +808,7 @@ if __name__ == '__main__':
         if not force and NOW - due.get(name, 0) < every:
             continue
         # Heavy reads wait while the box is struggling; the minute numbers never do.
-        if name not in ('now', 'server') and not force and os.getloadavg()[0] > 8 and NOW - due.get(name, 0) < 4 * 3600:
+        if name not in ('now', 'live', 'server') and not force and os.getloadavg()[0] > 8 and NOW - due.get(name, 0) < 4 * 3600:
             continue
         t0 = time.time()
         try:
