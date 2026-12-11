@@ -177,6 +177,20 @@
 		respond "Refused. See /robots.txt" 403
 	}
 
+	# The same scraper on player pages (2026-12-11, 15:00): 1,200 profiles in 13
+	# minutes from 537 addresses, half with a google.com referer it never came
+	# from. Each is a live render, they queued up, and the app ran out of memory.
+	# One version narrower than the rule above: a person may well open their own
+	# profile on last month's Chrome, so only two versions behind is refused.
+	@linux_scraper_player {
+		path_regexp ^(/(es|pt|tr|de|ru|fr))?/player/.+
+		header_regexp User-Agent "X11; (Ubuntu; )?Linux x86_64.* Chrome/1([0-4][0-9]|5[0-7])\."
+	}
+	handle @linux_scraper_player {
+		header Cache-Control no-store
+		respond "Refused: this Chrome is out of date. Update it to open player pages." 403
+	}
+
 	# The translated prefixes, and requests no browser sends (2026-10-26).
 	#
 	# A crawler on ~125 US datacenter addresses walked /pt/draft/... at two
