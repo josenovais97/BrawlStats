@@ -132,6 +132,9 @@ services:
       - /var/lib/brawlzone/reels:/srv/reels:ro
       # Carousels drawn on the box rather than by the site (deploy/bin/brawlzone-weekly).
       - /var/lib/brawlzone/social:/srv/social:ro
+      # The private status page (deploy/bin/brawlzone-dashboard) and the snippet
+      # holding its password hash, which must not be in this repository.
+      - /var/lib/brawlzone/ops:/srv/ops:ro
     depends_on:
       - app
       - umami

@@ -5657,6 +5657,16 @@ export const DE: Record<string, string> = {
   "BrawlZone Bubble is a free Android app that floats over Brawl Stars with the tier list at your rank, counters and every brawler's build. Tap it during the draft.":
     "BrawlZone Bubble ist eine kostenlose Android-App, die über Brawl Stars schwebt: mit der Tierlist für deinen Rang, Kontern und dem Build jedes Brawlers. Tipp sie während des Drafts an.",
   // Bubble 1.46 changelog (live on Play 2026-12-01).
+  "Battle History: your Ranked and trophy matches with full stats, and your friends' too.":
+    "Kampfverlauf: deine Ranglisten- und Trophäenkämpfe mit allen Werten, und die deiner Freunde.",
+  "Coach: lost a 3v3? See which of your brawlers was the better pick, and why.":
+    "Coach: 3 gegen 3 verloren? Sieh, welcher deiner Brawler die bessere Wahl war und warum.",
+  "Home, Season, Squad and Settings, all redesigned.":
+    "Start, Saison, Squad und Einstellungen neu gestaltet.",
+  "Daily puzzles, and a daily gift for watching a short video.":
+    "Tägliche Rätsel und ein tägliches Geschenk für ein kurzes Video.",
+  "Every ring redrawn. Supporters get Phoenix, Diamond and Eclipse, 2 new themes and 3 new win effects.":
+    "Alle Ringe neu gezeichnet. Unterstützer bekommen Phönix, Diamant und Finsternis, 2 neue Designs und 3 neue Siegeseffekte.",
   "Bubble Supporter: one purchase removes the banner and adds a Supporter ring, two themes, double Bubble Pass XP and room for 15 friends.":
     "Bubble-Unterstützer: Ein einziger Kauf entfernt das Banner und bringt einen Unterstützer-Ring, zwei Themes, doppelte Bubble-Pass-XP und Platz für 15 Freunde.",
   "The app's own screens show one small banner. The bubble, its panel and the widgets have no ads.":

@@ -108,6 +108,10 @@
 		file_server
 	}
 
+	# The private status page: its routes and password hash live on the box, not
+	# here. The glob is what makes it optional, a missing file is only a warning.
+	import /srv/ops/caddy/*.caddy
+
 	handle_path /reels/* {
 		root * /srv/reels
 		header Cache-Control no-store
