@@ -354,7 +354,7 @@ def free():
     """Before buying: what a locked thing opens."""
     stop()
     prefs('brawlzone-lang', '<string name="lang">en</string>')
-    prefs('brawlzone-ads', '<boolean name="removed" value="false" />')
+    prefs('brawlzone-ads', '<boolean name="removed" value="false" />\n<int name="ad_days" value="1" />')
     prefs('brawlzone-bubble-look', '<string name="size">large</string>')
     front(10); nav('home'); down('j00_home_down', 4)
     supporter('j_c', 'Friends list full. Supporters have room for 15.')
@@ -399,7 +399,7 @@ def faces():
     nav('home'); tap('home_settings', wait=3, xy=(1000, 180)); shot('m10_settings')
 
 
-for name, f in (('home', home), ('season', season), ('daily', daily), ('faces', faces)):
+for name, f in (('home', home), ('season', season), ('daily', daily), ('faces', faces), ('free', free)):
     step(name, f)
 sh('input keyevent 3')
 
@@ -411,3 +411,5 @@ open(f'{OUT}/errors.txt', 'w').write('\n'.join(l for l in log.splitlines() if re
 ours = len(re.findall(r'Process: ' + re.escape(PKG) + r'\b', crash))
 open(f'{OUT}/result.txt', 'w').write(f'crashes of ours: {ours}\n')
 say('crashes of ours:', ours)
+# Left running it holds tee's pipe open, and the job hangs until GitHub's limit (2026-12-11).
+live.terminate()
