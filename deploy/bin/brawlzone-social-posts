@@ -52,6 +52,7 @@ def classify(text):
         # weakest can give its weekday to the strongest.
         # The 2026-11-23 formats.
         ('viral: higher or lower', r'higher or lower'),
+        ('viral: map tier list', r'tier list: masters vs legendary vs mythic|one tier list per rank'),
         ('viral: rank tier list', r'tier list: what wins at your rank|ranked games only'),
         ('viral: underrated', r'most underrated brawler|also hiding'),
         ('viral: win-rate race', r'who ruled ranked|day by day for two weeks'),

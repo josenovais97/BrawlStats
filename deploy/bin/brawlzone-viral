@@ -5,7 +5,7 @@
 #   brawlzone-viral [--no-post] [quiz|broken|ranks|modes]
 #   brawlzone-viral [--no-post] extra|everyrank|classrank|stop|drops|whatsnew|rankedrefresh|seasonclimb
 #   brawlzone-viral [--no-post] ranktier|higherlower|hiddenop|wrrace|pickrow
-#   [MAPTIER='Hot Potato'] brawlzone-viral [--no-post] maptier   (one map's tier list per rank; by hand so far)
+#   [MAPTIER='Hot Potato'] brawlzone-viral [--no-post] maptier   (one map's tier list per rank)
 #   WRAPPED_TAG=<tag> brawlzone-viral [--no-post] wrapped
 #   brawlzone-viral [--no-post] roastmains
 #   brawlzone-viral [--no-post] newbrawler <dir>
@@ -14,8 +14,9 @@
 # Run at 15:30 UTC by brawlzone-viral.timer. A quiz every day since
 # 2026-10-29 (the channel's best format), themed by weekday:
 #
-#   Mon shadowquiz  Tue quiz  Wed zoomquiz  Thu skinquiz  Fri shadowquiz  Sat quiz  Sun pickrow
-#   (Sun was iconquiz, the weakest quiz, until 2026-11-23: "pick one from each row" instead)
+#   Mon shadowquiz  Tue maptier  Wed zoomquiz  Thu skinquiz  Fri shadowquiz  Sat maptier  Sun maptier
+#   (maptier, one map's tier list per rank, from 2026-12-11: before it the plain quiz on Tue and Sat,
+#   "pick one from each row" on Sun; rank tier lists are the best format, those two fell under 30 views)
 #   (skinquiz and iconquiz from 2026-11-05: the brawler in one of its Fan Kit skins, or from one of its ability icons)
 #
 # deploy/viral/make.py draws it (formats described there). `broken` needs a
@@ -92,8 +93,9 @@ if [ -z "$kind" ]; then
     1|5) kind=shadowquiz ;;
     3) kind=zoomquiz ;;
     4) kind=skinquiz ;;
-    7) kind=pickrow ;;
-    *) kind=quiz ;;
+    # One map's tier list per rank (2026-12-11, owner), in place of the plain
+    # quiz (8 to 25 views its last four times) and Sunday's pickrow (7).
+    *) kind=maptier ;;
   esac
 fi
 if [ "$kind" = extra ]; then
@@ -178,6 +180,10 @@ elif [ "$kind" = maptier ]; then
   OUT="$PUBLIC/$DAY-maptier"
   DATA_IN=/data/maptiers.json
   PREV=-
+  if [ "$skip" = 1 ]; then
+    echo "skip-$DAY is set: a hand-made video has today's slot"
+    exit 0
+  fi
   mkdir -p "$CACHE"
   (cd "$REPO" && docker compose run --rm -T sampler node --import tsx --conditions=react-server scripts/map-tiers.ts) \
     2> "$CACHE/data.err" | grep '^{' > "$ROOT/maptiers.json.new"
@@ -207,7 +213,7 @@ TRACK=${TRACK:-$(python3 - "$REPO/deploy/viral/tracks.json" "$kind" <<'PY'
 import datetime, json, sys
 names = sorted(json.load(open(sys.argv[1])))
 extra = sys.argv[2] in ('broken', 'ranks', 'modes', 'stop', 'everyrank', 'classrank', 'giveaway', 'drops', 'whatsnew', 'rankedrefresh', 'seasonclimb', 'wrapped', 'roastmains', 'newseason', 'bubblepromo', 'appfilm', 'appnew',
-                        'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'worlds', 'numbers', 'maptier')
+                        'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'worlds', 'numbers')
 print(names[(datetime.date.today().toordinal() + extra) % len(names)])
 PY
 )}
@@ -561,9 +567,13 @@ recent () { # kind: drawn in the last 13 days, whichever folder it went to
   return 1
 }
 
+newest_snapshot () { # for a fallback from a format that brought its own data file
+  echo "/data/history/$(find "$ROOT/history" -name '*.json' -printf '%f\n' | sort | tail -n 1)"
+}
+
 draw "$kind"; rc=$?
 if [ "$rc" = 3 ] && { [ "$kind" = classrank ] || [ "$kind" = stop ] || [ "$kind" = broken ] || [ "$kind" = ranks ] || [ "$kind" = modes ] || [ "$kind" = giveaway ] || [ "$kind" = drops ] || [ "$kind" = whatsnew ] || [ "$kind" = seasonclimb ] || [ "$kind" = newseason ] \
-     || [ "$kind" = ranktier ] || [ "$kind" = higherlower ] || [ "$kind" = hiddenop ] || [ "$kind" = wrrace ] || [ "$kind" = numbers ] || [ "$kind" = maptier ]; }; then
+     || [ "$kind" = ranktier ] || [ "$kind" = higherlower ] || [ "$kind" = hiddenop ] || [ "$kind" = wrrace ] || [ "$kind" = numbers ]; }; then
   # The 14:00 slot never falls back to the quiz the 15:30 slot may already be
   # posting today. From 2026-11-04 (make.py fresh_or_exit: a format that
   # would repeat itself steps aside) it takes the next drop or box simulation,
@@ -571,10 +581,7 @@ if [ "$rc" = 3 ] && { [ "$kind" = classrank ] || [ "$kind" = stop ] || [ "$kind"
   # next class countdown, a different class every episode and so never a
   # repeat. The full countdown, which always has data, is the last resort.
   orig=$kind; why=$(tail -n 1 "$CACHE/make-0.log")
-  # These two bring their own data file; the formats below read the day's snapshot.
-  if [ "$kind" = maptier ] || [ "$kind" = numbers ]; then
-    DATA_IN="/data/history/$(find "$ROOT/history" -name '*.json' -printf '%f\n' | sort | tail -n 1)"
-  fi
+  [ "$kind" = numbers ] && DATA_IN=$(newest_snapshot)
   for alt in drops classrank everyrank; do
     [ "$alt" = "$orig" ] && continue
     [ "$alt" = drops ] && recent drops && continue
@@ -585,6 +592,7 @@ if [ "$rc" = 3 ] && { [ "$kind" = classrank ] || [ "$kind" = stop ] || [ "$kind"
   done
 elif [ "$rc" = 3 ] && [ "$kind" != quiz ] && [ "$kind" != newbrawler ] && [ "$kind" != daily ] && [ "$kind" != everyrank ]; then
   echo "$(tail -n 1 "$CACHE/make-0.log"); drawing the quiz instead"
+  [ "$kind" = maptier ] && DATA_IN=$(newest_snapshot)
   kind=quiz; draw quiz; rc=$?
 fi
 [ "$rc" = 0 ] || die "::error::make.py $kind failed: $(tail -c 600 "$CACHE/make-0.log") $(tail -c 300 "$CACHE/make-1.log")"
