@@ -3,14 +3,12 @@ import { test } from 'node:test';
 
 import {
   ADSTERRA,
-  INFOLINKS,
   adsAllowed,
   isAdFree,
   isAppPage,
+  looksAutomated,
   nativeReady,
   needsConsent,
-  popunderDue,
-  POPUNDER_GAP_MS,
   showMessage,
   traceCountry,
 } from '@/lib/site-ads';
@@ -57,7 +55,6 @@ test('nothing loads in Europe without a yes; elsewhere the notice shows once', (
 });
 
 test('ad units: empty ones stay off, filled ones are well formed', () => {
-  assert.equal(INFOLINKS.pid > 0, true);
   assert.equal(nativeReady({ src: '', container: '' }), false);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'container-abc123' }), true);
   assert.equal(nativeReady({ src: 'https://x/invoke.js', container: 'abc' }), false);
@@ -70,15 +67,14 @@ test('each native slot has its own div, or two on a page would fight over it', (
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('the popunder is armed at most once a day per visitor', () => {
-  const now = Date.parse('2026-12-04T13:00:00Z');
-  const h = 60 * 60 * 1000;
-  assert.equal(POPUNDER_GAP_MS, 24 * h);
-  assert.equal(popunderDue(null, now), true);
-  assert.equal(popunderDue(now - 23 * h, now), false);
-  assert.equal(popunderDue(now - 24 * h, now), true);
-  // A clock put back, or junk in storage, must not block it for good.
-  assert.equal(popunderDue(now + 48 * h, now), true);
-  assert.equal(popunderDue(Number('x'), now), true);
-  assert.match(ADSTERRA.popunder.src, /^https:\/\//);
+test('no ads for a browser nobody is looking at', () => {
+  const linux = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36';
+  const phone = 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36';
+  const windows = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36';
+  assert.equal(looksAutomated(linux, false, 0), true);
+  // Chrome on a phone asking for the desktop site.
+  assert.equal(looksAutomated(linux, false, 5), false);
+  assert.equal(looksAutomated(phone, false, 5), false);
+  assert.equal(looksAutomated(windows, false, 0), false);
+  assert.equal(looksAutomated(windows, true, 0), true);
 });

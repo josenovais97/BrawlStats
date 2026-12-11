@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 
 import { AdsterraNative } from '@/components/ads/site-ads';
 import { GiveawayBanner } from '@/components/giveaway/giveaway-banner';
+import { RewardsAppCard } from '@/components/rewards/app-card';
 import { ClaimNudge } from '@/components/rewards/claim-nudge';
 import { DailyGift } from '@/components/rewards/daily-gift';
 import { DropOdds } from '@/components/rewards/drop-odds';
@@ -121,6 +122,8 @@ export default async function RewardsPage() {
       {/* What this phone has claimed of the live ones (2026-11-11). */}
       <ClaimSummary ids={live.map((r) => r.id)} />
       {hero ? <RewardStage reward={hero} total={live.length} /> : <EmptyStage />}
+
+      <RewardsAppCard />
 
       <GiveawayBanner from="rewards" />
 

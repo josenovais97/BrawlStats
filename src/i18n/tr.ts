@@ -5618,14 +5618,14 @@ export const TR: Record<string, string> = {
   "Free, no account. Everything in it is on the site too. The app just saves you switching apps mid-draft.":
     "Ücretsiz, hesap yok. İçindeki her şey sitede de var. Uygulama yalnızca draft ortasında uygulama değiştirmeni önler.",
   // Privacy policy for the 1.46 app (2026-11-27): the AdMob banner and Bubble Supporter.
-  "No trackers beyond ad services: Infolinks, Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.":
-    "Reklam hizmetleri dışında izleyici yok: sitede Infolinks, Adsterra ve Google AdSense, Google Play uygulamasındaki banner için Google AdMob.",
+  "No trackers beyond ad services: Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.":
+    "Reklam hizmetleri dışında izleyici yok: sitede Adsterra ve Google AdSense, Google Play uygulamasındaki banner için Google AdMob.",
   "On the website, and one banner in the Google Play app.":
     "Sitede ve Google Play uygulamasında tek bir banner olarak.",
   "Since version 1.46, the Google Play version of the BrawlZone Bubble app shows one banner on its own screens, served by Google AdMob. The bubble, its panel and the widgets show no ads. AdMob collects the device's IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google's consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android's settings. Bubble Supporter, a one-time purchase, removes the banner for good.":
     "1.46 sürümünden beri BrawlZone Bubble uygulamasının Google Play sürümü kendi ekranlarında Google AdMob tarafından sunulan tek bir banner gösterir. Baloncuk, paneli ve widget'lar reklam göstermez. AdMob, reklamları göstermek, ölçmek ve dolandırıcılığı önlemek için cihazın IP adresini (yaklaşık konum için), Android reklam kimliğini, reklamın nasıl görüldüğünü ve dokunulduğunu ve tanılama verilerini toplar. AEA, Birleşik Krallık ve İsviçre'de uygulama önce Google'ın onay mesajıyla sorar ve Ayarlar'da cevabı değiştirmek için bir bağlantı vardır. Reklam kimliği Android ayarlarından sıfırlanabilir veya silinebilir. Tek seferlik bir satın alma olan Bubble Destekçisi, banner'ı sonsuza dek kaldırır.",
-  "Since December 2026 the website also shows ads from Infolinks and Adsterra. They and their partners receive the visitor's IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of their code loads until you tap Accept on the site's ad message. The Ad choices link at the bottom of every page changes the answer. Their own policies:":
-    "Aralık 2026'dan beri sitede Infolinks ve Adsterra reklamları da gösteriliyor. Bu şirketler ve ortakları ziyaretçinin IP adresini ve tarayıcı bilgilerini alır, reklamları seçmek ve ölçmek için çerez kullanabilir. AEA, Birleşik Krallık ve İsviçre'de sitenin reklam mesajında Kabul et'e dokunana kadar kodlarının hiçbiri yüklenmez. Her sayfanın altındaki Reklam tercihleri bağlantısı cevabı değiştirir. Kendi politikaları:",
+  "Since December 2026 the website also shows ads from Adsterra. It and its partners receive the visitor's IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of its code loads until you tap Accept on the site's ad message. The Ad choices link at the bottom of every page changes the answer. Its own policy:":
+    "Aralık 2026'dan beri sitede Adsterra reklamları da gösteriliyor. Adsterra ve ortakları ziyaretçinin IP adresini ve tarayıcı bilgilerini alır, reklamları seçmek ve ölçmek için çerez kullanabilir. AEA, Birleşik Krallık ve İsviçre'de sitenin reklam mesajında Kabul et'e dokunana kadar kodunun hiçbiri yüklenmez. Her sayfanın altındaki Reklam tercihleri bağlantısı cevabı değiştirir. Kendi politikası:",
   "No account, and it cannot see your screen.":
     "Hesap yok ve ekranını göremez.",
   ", so opening it counts as an anonymous page view here and nothing more. All traffic is encrypted (HTTPS). Apart from Google AdMob for the banner (see Advertising), the app contains no advertising or analytics SDK and shares nothing with third parties.":
@@ -5833,4 +5833,8 @@ export const TR: Record<string, string> = {
     "Her yanlış tahmin biraz daha gösterir.",
   "The picture did not load.":
     "Resim yüklenmedi.",
+  "Get an alert for every new reward":
+    "Her yeni ödülde bildirim al",
+  "BrawlZone Bubble is a free Android app. It tells you when a new reward is out, and shows the best picks for your map while you play.":
+    "BrawlZone Bubble ücretsiz bir Android uygulaması. Yeni ödül çıkınca haber verir, oynarken haritana göre en iyi seçimleri gösterir.",
 };

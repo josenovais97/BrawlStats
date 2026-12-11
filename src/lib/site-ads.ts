@@ -1,20 +1,16 @@
 /**
- * Ad networks on the website, after AdSense's third refusal (2026-12-03, the
- * owner's OK): Infolinks and Adsterra side by side. Neither asks for
- * exclusivity. AdSense's own loader stays as it was.
+ * Ads on the website, after AdSense's third refusal (2026-12-03, the owner's
+ * OK). AdSense's own loader stays as it was.
  *
- * Native banners only since 2026-12-08 (owner's OK): over Dec 3-8 the four
- * Adsterra banners took ~5,500 impressions for $0.01 while the one native
- * block made $0.75 from 458. Plus one Adsterra Popunder on a week's test
- * (owner, 2026-12-04): at most one per visitor a day, under the same consent
- * and app-page rules as the rest. Still never Social Bar or Smartlink, nor
- * Infolinks InScreen (off in its dashboard).
+ * One Adsterra native block, which is what pays: over Dec 3-8 the four banners
+ * took ~5,500 impressions for $0.01 while it made $0.75 from 458. Tried and
+ * dropped on 2026-12-11 (owner's OK):
+ * - the Popunder: ~$0.08 a day, and it took the visitor's first tap. Outside
+ *   Europe 88% of phone visitors to /rewards claimed one before it and 34%
+ *   after; in Europe, asked first, 87% and 81%. Do not bring it back.
+ * - Infolinks: refused the site on Dec 8, so its script earned nothing.
+ * Still never Social Bar or Smartlink.
  */
-
-/** From the Infolinks dashboard ("Integration"). Not a secret: it is in every page. */
-export const INFOLINKS = { pid: 3450224, wsid: 0 } as const;
-
-export const INFOLINKS_SRC = 'https://resources.infolinks.com/js/infolinks_main.js';
 
 /**
  * Adsterra units, from its dashboard ("Get code"). A native unit is its
@@ -28,8 +24,6 @@ export const ADSTERRA = {
   nativeTop: { src: 'https://bauval.org/21/3b16a61156d00f444e378bb3a99375c6', container: 'container-3b16a61156d00f444e378bb3a99375c6' },
   /** Native banner mid-page on /rewards and brawler pages. */
   nativeMid: { src: '', container: '' },
-  /** Popunder (placement 32656244): their script opens a tab behind the page on the visitor's next tap. */
-  popunder: { src: 'https://abscloud.org/1/ac564050f826d7cbe3c8508b8ff9de4e' },
 };
 
 export type NativeUnit = 'native' | 'nativeTop' | 'nativeMid';
@@ -38,19 +32,14 @@ export function nativeReady(unit: { src: string; container: string }): boolean {
   return /^https:\/\//.test(unit.src) && /^container-[0-9a-z]+$/i.test(unit.container);
 }
 
-/** When the visitor last tapped with the popunder armed, in localStorage (ms since 1970). */
-export const POPUNDER_KEY = 'bz-pop-at';
-
-/** At most one popunder per visitor in this long. */
-export const POPUNDER_GAP_MS = 24 * 60 * 60 * 1000;
-
 /**
- * Whether to arm the popunder on this page load. A time in the future (a
- * clock put back) counts as never, or it would block the unit for good.
+ * A browser nobody is looking at: ads shown to one are invalid traffic on the
+ * account. On 2026-12-11 three in four "US visitors" were one setup, desktop
+ * Linux Chrome, a page each. Chrome on a phone also says X11 Linux when it
+ * asks for the desktop site, and its touch screen tells it apart.
  */
-export function popunderDue(lastAt: number | null, now: number, gap = POPUNDER_GAP_MS): boolean {
-  if (lastAt === null || !Number.isFinite(lastAt) || lastAt > now) return true;
-  return now - lastAt >= gap;
+export function looksAutomated(ua: string, webdriver: boolean, touchPoints: number): boolean {
+  return webdriver || /Headless/i.test(ua) || (/X11; Linux/.test(ua) && touchPoints === 0);
 }
 
 /**

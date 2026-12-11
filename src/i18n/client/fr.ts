@@ -734,4 +734,6 @@ export const CLIENT_FR: Record<string, string> = {
     "Chaque mauvais essai en montre un peu plus.",
   "The picture did not load.":
     "L'image n'a pas chargé.",
+  "Reward alerts and the best picks, free":
+    "Alertes récompenses et meilleurs picks, gratuit",
 };

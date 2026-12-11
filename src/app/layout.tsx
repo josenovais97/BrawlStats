@@ -143,7 +143,7 @@ export default function RootLayout({
         <PwaTelemetry />
         {/* Google AdSense, website only: never on the Bubble panel (see the component). */}
         <AdsenseLoader />
-        {/* Infolinks + Adsterra and the ad message, never on the app's pages (see the component). */}
+        {/* The ad message, never on the app's pages (see the component). */}
         <SiteAds />
         {/* Google Analytics, for ad networks that read traffic from it (see the component). */}
         <GoogleAnalytics />

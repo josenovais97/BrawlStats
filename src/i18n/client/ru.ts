@@ -734,4 +734,6 @@ export const CLIENT_RU: Record<string, string> = {
     "Каждая неверная попытка открывает чуть больше.",
   "The picture did not load.":
     "Картинка не загрузилась.",
+  "Reward alerts and the best picks, free":
+    "Уведомления о наградах и лучшие пики, бесплатно",
 };

@@ -734,4 +734,6 @@ export const CLIENT_TR: Record<string, string> = {
     "Her yanlış tahmin biraz daha gösterir.",
   "The picture did not load.":
     "Resim yüklenmedi.",
+  "Reward alerts and the best picks, free":
+    "Ödül bildirimleri ve en iyi seçimler, ücretsiz",
 };

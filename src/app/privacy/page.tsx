@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const NOTHING = [
   'No account, because there is nothing to sign in to.',
   'No cookies of our own. The website\'s ads may set some, and in Europe only after you agree.',
-  'No trackers beyond ad services: Infolinks, Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.',
+  'No trackers beyond ad services: Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.',
   'No email address, name, phone number or payment details — none are ever asked for.',
 ];
 
@@ -158,10 +158,8 @@ export default function PrivacyPage() {
                 >{t('Google\'s own policy')}</a>
                 .
               </p>
-              {/* 2026-12-03: Infolinks and Adsterra on the website, after AdSense's third refusal. */}
-              <p>{t('Since December 2026 the website also shows ads from Infolinks and Adsterra. They and their partners receive the visitor\'s IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of their code loads until you tap Accept on the site\'s ad message. The Ad choices link at the bottom of every page changes the answer. Their own policies:')}{' '}
-                <a href="https://www.infolinks.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-2">Infolinks</a>
-                ,{' '}
+              {/* 2026-12-03: Adsterra on the website, after AdSense's third refusal. */}
+              <p>{t('Since December 2026 the website also shows ads from Adsterra. It and its partners receive the visitor\'s IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of its code loads until you tap Accept on the site\'s ad message. The Ad choices link at the bottom of every page changes the answer. Its own policy:')}{' '}
                 <a href="https://adsterra.com/privacy-policy-managed/" target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-2">Adsterra</a>
                 .
               </p>

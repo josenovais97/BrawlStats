@@ -9,15 +9,12 @@ import { localePath, type Locale } from '@/lib/i18n';
 import {
   AD_CHOICE_KEY,
   ADSTERRA,
-  INFOLINKS,
-  INFOLINKS_SRC,
-  POPUNDER_KEY,
   adsAllowed,
   isAdFree,
   isAppPage,
+  looksAutomated,
   nativeReady,
   needsConsent,
-  popunderDue,
   showMessage,
   traceCountry,
   type AdChoice,
@@ -25,7 +22,7 @@ import {
 } from '@/lib/site-ads';
 
 /**
- * Infolinks and Adsterra on the website (see `lib/site-ads`). One small store
+ * Adsterra on the website (see `lib/site-ads`). One small store
  * holds where the visitor is and what they answered, shared by the message,
  * the slots and the footer's "Ad choices".
  *
@@ -67,6 +64,7 @@ let started = false;
 function start() {
   if (started) return;
   started = true;
+  if (looksAutomated(navigator.userAgent, navigator.webdriver === true, navigator.maxTouchPoints ?? 0)) return;
   const choice = readChoice();
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
   let cached: string | null = null;
@@ -107,69 +105,15 @@ function reportFill(unit: string, result: 'filled' | 'empty' | 'blocked') {
   });
 }
 
-let infolinksLoaded = false;
-
-function loadInfolinks() {
-  if (infolinksLoaded) return;
-  infolinksLoaded = true;
-  const w = window as unknown as Record<string, unknown>;
-  w.infolinks_pid = INFOLINKS.pid;
-  w.infolinks_wsid = INFOLINKS.wsid;
-  const s = document.createElement('script');
-  s.src = INFOLINKS_SRC;
-  s.async = true;
-  let blocked = false;
-  s.onerror = () => {
-    blocked = true;
-  };
-  document.body.append(s);
-  // Infolinks' own elements carry IL_ ids and classes (in-text links, the bottom bar).
-  window.setTimeout(() => {
-    const shown = document.querySelector('[id^="IL_"], [class*="IL_"], iframe[src*="infolinks"]');
-    reportFill('infolinks', blocked ? 'blocked' : shown ? 'filled' : 'empty');
-  }, FILL_CHECK_MS + 4000);
-}
-
-let popunderArmed = false;
-
-/**
- * Adsterra's popunder: their script waits for the visitor's next tap and
- * opens its tab behind the page then. Loaded once per page load, and only if
- * the visitor has not tapped with it armed in the last 24 hours; that tap is
- * what gets stored. `filled` in `ad_fill` means armed, not that a tab opened.
- */
-function armPopunder() {
-  if (popunderArmed) return;
-  let last: number | null = null;
-  try {
-    const v = localStorage.getItem(POPUNDER_KEY);
-    last = v === null ? null : Number(v);
-  } catch {}
-  if (!popunderDue(last, Date.now())) return;
-  popunderArmed = true;
-  const s = document.createElement('script');
-  s.async = true;
-  s.dataset.cfasync = 'false';
-  s.src = ADSTERRA.popunder.src;
-  s.onerror = () => reportFill('popunder', 'blocked');
-  s.onload = () => {
-    reportFill('popunder', 'filled');
-    const stamp = () => {
-      try {
-        localStorage.setItem(POPUNDER_KEY, String(Date.now()));
-      } catch {}
-    };
-    document.addEventListener('click', stamp, { capture: true, once: true });
-  };
-  document.body.append(s);
-}
+/** Set once a network's script has run on this page load. */
+let adsLoaded = false;
 
 /** Saves the answer. Saying no after ads have loaded reloads the page, which is the only way to unload them. */
 export function chooseAds(choice: AdChoice) {
   try {
     localStorage.setItem(AD_CHOICE_KEY, choice);
   } catch {}
-  if (choice === 'no' && (infolinksLoaded || popunderArmed)) {
+  if (choice === 'no' && adsLoaded) {
     window.location.reload();
     return;
   }
@@ -235,24 +179,17 @@ const COPY: Record<Locale, { ask: string; notice: string; yes: string; no: strin
 
 /**
  * In the root layout: asks first in Europe (nothing loads before "Accept"),
- * shows a one-time notice elsewhere, and loads Infolinks and the popunder
- * where allowed. Never on the pages the Android app shows inside itself.
+ * shows a one-time notice elsewhere. Never on the pages the Android app shows
+ * inside itself.
  */
 export function SiteAds() {
   const path = usePathname() ?? '/';
   const locale = useLocale();
   const s = useAdState();
-  const on = useAdsOn();
 
   useEffect(() => {
     if (PROD) start();
   }, []);
-
-  useEffect(() => {
-    if (!on) return;
-    loadInfolinks();
-    if (/^https:\/\//.test(ADSTERRA.popunder.src)) armPopunder();
-  }, [on]);
 
   if (!PROD || !s.ready || isAppPage(path) || !showMessage(s.ask, s.choice)) return null;
   const c = COPY[locale];
@@ -317,6 +254,7 @@ export function AdsterraNative({ unit = 'native', className }: { unit?: NativeUn
       blocked = true;
     };
     el.append(box, s);
+    adsLoaded = true;
     const timer = window.setTimeout(() => {
       if (!box.isConnected) return;
       reportFill(FILL_NAME[unit], blocked ? 'blocked' : box.childElementCount > 0 && box.offsetHeight > 0 ? 'filled' : 'empty');

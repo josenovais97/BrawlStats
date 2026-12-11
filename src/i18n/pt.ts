@@ -5618,14 +5618,14 @@ export const PT: Record<string, string> = {
   "Free, no account. Everything in it is on the site too. The app just saves you switching apps mid-draft.":
     "Grátis, sem conta. Tudo o que ela mostra também está no site. O app só te poupa de trocar de app no meio do draft.",
   // Privacy policy for the 1.46 app (2026-11-27): the AdMob banner and Bubble Supporter.
-  "No trackers beyond ad services: Infolinks, Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.":
-    "Nenhum rastreador além dos serviços de anúncios: Infolinks, Adsterra e Google AdSense no site, e Google AdMob para o banner do app do Google Play.",
+  "No trackers beyond ad services: Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.":
+    "Nenhum rastreador além dos serviços de anúncios: Adsterra e Google AdSense no site, e Google AdMob para o banner do app do Google Play.",
   "On the website, and one banner in the Google Play app.":
     "No site, e um banner no app do Google Play.",
   "Since version 1.46, the Google Play version of the BrawlZone Bubble app shows one banner on its own screens, served by Google AdMob. The bubble, its panel and the widgets show no ads. AdMob collects the device's IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google's consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android's settings. Bubble Supporter, a one-time purchase, removes the banner for good.":
     "Desde a versão 1.46, a versão do Google Play do app BrawlZone Bubble mostra um banner nas suas próprias telas, servido pelo Google AdMob. A bolinha, o painel e os widgets não mostram anúncios. O AdMob coleta o endereço IP do aparelho (para uma localização aproximada), o ID de publicidade do Android, como o anúncio é visto e tocado, e dados de diagnóstico, para mostrar e medir anúncios e evitar fraudes. No EEE, no Reino Unido e na Suíça o app pergunta antes, pela mensagem de consentimento do Google, e os Ajustes têm um link para mudar a resposta. O ID de publicidade pode ser redefinido ou apagado nas configurações do Android. O Apoiador do Bubble, uma compra única, remove o banner para sempre.",
-  "Since December 2026 the website also shows ads from Infolinks and Adsterra. They and their partners receive the visitor's IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of their code loads until you tap Accept on the site's ad message. The Ad choices link at the bottom of every page changes the answer. Their own policies:":
-    "Desde dezembro de 2026 o site também mostra anúncios da Infolinks e da Adsterra. Elas e seus parceiros recebem o endereço IP e os dados do navegador do visitante, e podem usar cookies para escolher e medir os anúncios. No EEE, no Reino Unido e na Suíça nenhum código delas é carregado até você tocar em Aceitar na mensagem de anúncios do site. O link Opções de anúncios no rodapé de cada página muda a resposta. As políticas delas:",
+  "Since December 2026 the website also shows ads from Adsterra. It and its partners receive the visitor's IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of its code loads until you tap Accept on the site's ad message. The Ad choices link at the bottom of every page changes the answer. Its own policy:":
+    "Desde dezembro de 2026 o site também mostra anúncios da Adsterra. Ela e seus parceiros recebem o endereço IP e os dados do navegador do visitante, e podem usar cookies para escolher e medir os anúncios. No EEE, no Reino Unido e na Suíça nenhum código dela é carregado até você tocar em Aceitar na mensagem de anúncios do site. O link Opções de anúncios no rodapé de cada página muda a resposta. A política dela:",
   "No account, and it cannot see your screen.":
     "Sem conta, e ele não consegue ver sua tela.",
   ", so opening it counts as an anonymous page view here and nothing more. All traffic is encrypted (HTTPS). Apart from Google AdMob for the banner (see Advertising), the app contains no advertising or analytics SDK and shares nothing with third parties.":
@@ -5833,4 +5833,8 @@ export const PT: Record<string, string> = {
     "Cada palpite errado mostra um pouco mais.",
   "The picture did not load.":
     "A imagem não carregou.",
+  "Get an alert for every new reward":
+    "Receba um aviso a cada recompensa nova",
+  "BrawlZone Bubble is a free Android app. It tells you when a new reward is out, and shows the best picks for your map while you play.":
+    "O BrawlZone Bubble é um app grátis para Android. Ele avisa quando sai uma recompensa nova e mostra os melhores picks para o seu mapa enquanto você joga.",
 };

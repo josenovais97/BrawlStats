@@ -1206,4 +1206,6 @@ export const CLIENT_ES: Record<string, string> = {
     "Cada intento fallido muestra un poco más.",
   "The picture did not load.":
     "La imagen no se cargó.",
+  "Reward alerts and the best picks, free":
+    "Avisos de recompensas y mejores picks, gratis",
 };

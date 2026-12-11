@@ -734,4 +734,6 @@ export const CLIENT_DE: Record<string, string> = {
     "Jeder falsche Tipp zeigt ein bisschen mehr.",
   "The picture did not load.":
     "Das Bild wurde nicht geladen.",
+  "Reward alerts and the best picks, free":
+    "Belohnungs-Alarm und beste Picks, kostenlos",
 };

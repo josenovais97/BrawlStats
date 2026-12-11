@@ -1206,4 +1206,6 @@ export const CLIENT_PT: Record<string, string> = {
     "Cada palpite errado mostra um pouco mais.",
   "The picture did not load.":
     "A imagem não carregou.",
+  "Reward alerts and the best picks, free":
+    "Avisos de recompensas e melhores picks, grátis",
 };
