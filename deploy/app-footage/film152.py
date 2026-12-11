@@ -382,15 +382,19 @@ def daily():
     tap_xy(290, 1470, 1.5)  # the Daily challenge tile, under the rank, Play and the streak
     shot('l00_daily_opening'); time.sleep(9); shot('l01_daily')
     say('texts', [n.get('text') for n in nodes() if n.get('text')][:40])
-    for i, (name, x) in enumerate((('classic', 200), ('shadow', 540), ('zoom', 880))):
-        top(); top()
-        tap(has=name, wait=3, xy=(x, 800)); shot(f'l1{i}_{name}')
-        faces = [n for n in nodes() if (n.get('class') or '').endswith('Button') and re.search('brock|gene|barley', ((n.get('text') or '') + (n.get('content-desc') or '')).lower())]
-        say(name, 'faces found', [(n.get('text'), n.get('bounds')) for n in faces][:6])
-        on = [n for n in faces if 400 < int(re.findall(r'-?\d+', n.get('bounds'))[1]) < 2050]
+    time.sleep(12); shot('l02_daily_later')
+    # By place: the page's own text says "shadow" and "zoom" before the buttons do.
+    for i, (name, x) in enumerate((('shadow', 540), ('zoom', 887), ('classic', 193))):
+        tap_xy(x, 866, 6); shot(f'l1{i}_{name}')
+        on = []
+        for n in nodes():
+            b_ = list(map(int, re.findall(r'-?\d+', n.get('bounds') or '')))
+            if (n.get('class') or '').endswith('Button') and len(b_) == 4 and 120 < b_[2] - b_[0] < 210 and 1300 < b_[1] < 2050:
+                on.append((n.get('text') or n.get('content-desc'), b_))
+        say(name, 'faces on screen', on[:8])
         if on:
-            a_, b_, c_, d_ = map(int, re.findall(r'-?\d+', on[0].get('bounds')))
-            tap_xy((a_ + c_) // 2, (b_ + d_) // 2, 4)
+            b_ = on[0][1]
+            tap_xy((b_[0] + b_[2]) // 2, (b_[1] + b_[3]) // 2, 5)
         shot(f'l2{i}_{name}_guessed')
 
 
