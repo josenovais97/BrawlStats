@@ -59,13 +59,13 @@ WORDS = {
     'en': {},
 }
 TEXT = {
-    'en': {'new': '🎁 New free Brawl Stars reward: {n}', 'tap': 'Tap the button on the phone with the game and claim it before it expires.', 'day': "🎁 Today's free store reward: {n}", 'how': "Sign in to Supercell's store with your Supercell ID and claim it. It changes every day at 08:00 UTC.", 'claim': 'Claim: {n}', 'all': 'All free rewards'},
-    'tr': {'new': '🎁 Yeni ücretsiz Brawl Stars ödülü: {n}', 'tap': 'Oyunun olduğu telefonda düğmeye dokun ve süresi dolmadan al.', 'day': '🎁 Mağazadaki bugünün ücretsiz ödülü: {n}', 'how': 'Supercell mağazasında Supercell ID ile giriş yapıp al. Her gün Türkiye saatiyle 11:00’de değişir.', 'claim': 'Al: {n}', 'all': 'Tüm ücretsiz ödüller'},
-    'pt': {'new': '🎁 Nova recompensa grátis de Brawl Stars: {n}', 'tap': 'Toque no botão no celular com o jogo e resgate antes que expire.', 'day': '🎁 A recompensa grátis de hoje na loja: {n}', 'how': 'Entre na loja da Supercell com seu Supercell ID e resgate. Muda todo dia às 5h (horário de Brasília).', 'claim': 'Resgatar: {n}', 'all': 'Todas as recompensas grátis'},
-    'es': {'new': '🎁 Nueva recompensa gratis de Brawl Stars: {n}', 'tap': 'Toca el botón en el móvil con el juego y reclámala antes de que expire.', 'day': '🎁 La recompensa gratis de hoy en la tienda: {n}', 'how': 'Entra en la tienda de Supercell con tu Supercell ID y reclámala. Cambia cada día a las 08:00 UTC.', 'claim': 'Reclamar: {n}', 'all': 'Todas las recompensas gratis'},
-    'de': {'new': '🎁 Neue Gratis-Belohnung für Brawl Stars: {n}', 'tap': 'Tippe auf dem Handy mit dem Spiel auf den Knopf und hol sie ab, bevor sie abläuft.', 'day': '🎁 Die heutige Gratis-Belohnung im Store: {n}', 'how': 'Melde dich mit deiner Supercell ID im Supercell Store an und hol sie ab. Sie wechselt täglich um 08:00 UTC.', 'claim': 'Abholen: {n}', 'all': 'Alle Gratis-Belohnungen'},
-    'ru': {'new': '🎁 Новая бесплатная награда Brawl Stars: {n}', 'tap': 'Нажми кнопку на телефоне с игрой и забери, пока не истекла.', 'day': '🎁 Бесплатная награда дня в магазине: {n}', 'how': 'Войди в магазин Supercell через Supercell ID и забери её. Меняется каждый день в 11:00 по Москве.', 'claim': 'Забрать: {n}', 'all': 'Все бесплатные награды'},
-    'fr': {'new': '🎁 Nouvelle récompense Brawl Stars gratuite : {n}', 'tap': 'Touche le bouton sur le téléphone avec le jeu et récupère-la avant qu’elle expire.', 'day': '🎁 La récompense gratuite du jour en boutique : {n}', 'how': 'Connecte-toi à la boutique Supercell avec ton Supercell ID et récupère-la. Elle change chaque jour à 08:00 UTC.', 'claim': 'Récupérer : {n}', 'all': 'Toutes les récompenses gratuites'},
+    'en': {'new': '🎁 New free Brawl Stars reward: {n}', 'tap': 'Tap the button on the phone with the game and claim it before it expires.', 'day': "🎁 Today's free store reward: {n}", 'how': "Sign in to Supercell's store with your Supercell ID and claim it. It changes every day at 08:00 UTC.", 'claim': 'Claim: {n}', 'all': 'All free rewards', 'app': '📲 Get alerts: free Android app'},
+    'tr': {'new': '🎁 Yeni ücretsiz Brawl Stars ödülü: {n}', 'tap': 'Oyunun olduğu telefonda düğmeye dokun ve süresi dolmadan al.', 'day': '🎁 Mağazadaki bugünün ücretsiz ödülü: {n}', 'how': 'Supercell mağazasında Supercell ID ile giriş yapıp al. Her gün Türkiye saatiyle 11:00’de değişir.', 'claim': 'Al: {n}', 'all': 'Tüm ücretsiz ödüller', 'app': '📲 Bildirim al: ücretsiz Android uygulaması'},
+    'pt': {'new': '🎁 Nova recompensa grátis de Brawl Stars: {n}', 'tap': 'Toque no botão no celular com o jogo e resgate antes que expire.', 'day': '🎁 A recompensa grátis de hoje na loja: {n}', 'how': 'Entre na loja da Supercell com seu Supercell ID e resgate. Muda todo dia às 5h (horário de Brasília).', 'claim': 'Resgatar: {n}', 'all': 'Todas as recompensas grátis', 'app': '📲 Receba avisos: app grátis para Android'},
+    'es': {'new': '🎁 Nueva recompensa gratis de Brawl Stars: {n}', 'tap': 'Toca el botón en el móvil con el juego y reclámala antes de que expire.', 'day': '🎁 La recompensa gratis de hoy en la tienda: {n}', 'how': 'Entra en la tienda de Supercell con tu Supercell ID y reclámala. Cambia cada día a las 08:00 UTC.', 'claim': 'Reclamar: {n}', 'all': 'Todas las recompensas gratis', 'app': '📲 Recibe avisos: app gratis para Android'},
+    'de': {'new': '🎁 Neue Gratis-Belohnung für Brawl Stars: {n}', 'tap': 'Tippe auf dem Handy mit dem Spiel auf den Knopf und hol sie ab, bevor sie abläuft.', 'day': '🎁 Die heutige Gratis-Belohnung im Store: {n}', 'how': 'Melde dich mit deiner Supercell ID im Supercell Store an und hol sie ab. Sie wechselt täglich um 08:00 UTC.', 'claim': 'Abholen: {n}', 'all': 'Alle Gratis-Belohnungen', 'app': '📲 Alarm aufs Handy: gratis Android-App'},
+    'ru': {'new': '🎁 Новая бесплатная награда Brawl Stars: {n}', 'tap': 'Нажми кнопку на телефоне с игрой и забери, пока не истекла.', 'day': '🎁 Бесплатная награда дня в магазине: {n}', 'how': 'Войди в магазин Supercell через Supercell ID и забери её. Меняется каждый день в 11:00 по Москве.', 'claim': 'Забрать: {n}', 'all': 'Все бесплатные награды', 'app': '📲 Уведомления: приложение для Android'},
+    'fr': {'new': '🎁 Nouvelle récompense Brawl Stars gratuite : {n}', 'tap': 'Touche le bouton sur le téléphone avec le jeu et récupère-la avant qu’elle expire.', 'day': '🎁 La récompense gratuite du jour en boutique : {n}', 'how': 'Connecte-toi à la boutique Supercell avec ton Supercell ID et récupère-la. Elle change chaque jour à 08:00 UTC.', 'claim': 'Récupérer : {n}', 'all': 'Toutes les récompenses gratuites', 'app': '📲 Reçois des alertes : appli Android gratuite'},
 }
 OFFICIAL = re.compile(r'^https://(?:link\.brawlstars\.com|store\.supercell\.com)/')
 STORE = 'https://store.supercell.com/brawlstars'
@@ -122,6 +122,10 @@ def post(lang, text, buttons, silent):
     return bool(r.get('ok'))
 
 
+# The app's own alert for each reward (2026-12-11); Play Console names these installs by their source.
+PLAY = 'https://play.google.com/store/apps/details?id=net.brawlzone.bubble&referrer=' + urllib.parse.quote('utm_source=telegram&utm_medium=rewards')
+
+
 def site(lang):
     return f'https://brawlzone.net/{"" if lang == "en" else lang + "/"}rewards?from=telegram'
 
@@ -150,11 +154,11 @@ for lang in CHANNELS:
         steps = [x.replace('with the link or the code', 'with the button') for r in rewards for x in r.get('steps', [])]
         text += html.escape('\n'.join(f'{k}. {x}' for k, x in enumerate(steps, 1)) if steps and lang == 'en' else t['tap'])
         rows = [[{'text': t['claim'].format(n=n)[:60], 'url': r['url']}] for n, r in zip(names, rewards)]
-        ok = bool(rewards) and post(lang, text, rows + [[{'text': t['all'], 'url': site(lang)}]], False)
+        ok = bool(rewards) and post(lang, text, rows + [[{'text': t['all'], 'url': site(lang)}], [{'text': t['app'], 'url': PLAY}]], False)
     elif mode == 'daily' and len(args) == 3:
         n, url = local(args[1], lang), args[2] if OFFICIAL.match(args[2]) else STORE
         text = f'<b>{html.escape(t["day"].format(n=n))}</b>\n\n{html.escape(t["how"])}'
-        ok = post(lang, text, [[{'text': t['claim'].format(n=n)[:60], 'url': url}], [{'text': t['all'], 'url': site(lang)}]], True)
+        ok = post(lang, text, [[{'text': t['claim'].format(n=n)[:60], 'url': url}], [{'text': t['all'], 'url': site(lang)}], [{'text': t['app'], 'url': PLAY}]], True)
     else:
         sys.exit('usage: brawlzone-telegram rewards <rewards.json> | daily "<name>" "<url>" | check')
     sent += ok

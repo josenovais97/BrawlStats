@@ -197,7 +197,8 @@ call('POST', f'/channels/{chan}/messages', {
                         else f"Free from the Supercell Store:\n\n{lines}\n\n{steps}\n\n")
                        +
                        f"On PC? Scan the QR {'codes' if n > 1 else 'code'} below with your phone.\n"
-                       "Every free reward in one place: https://brawlzone.net/rewards",
+                       "Every free reward in one place: https://brawlzone.net/rewards\n"
+                       "Get an alert on your phone for each one: [our free Android app](https://play.google.com/store/apps/details?id=net.brawlzone.bubble&referrer=utm_source%3Ddiscord%26utm_medium%3Drewards)",
         'color': 0xFFC72C,
         'image': {'url': f"{base}/{n + 2 if n > 1 else 2}.jpg"},
         'footer': {'text': 'Official Supercell links · BrawlZone is an unofficial fan project'},
