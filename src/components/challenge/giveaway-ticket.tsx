@@ -59,13 +59,13 @@ export function GiveawayTicket({ date, finished }: { date: string; finished: boo
   if (code === undefined || !GIVEAWAY_PUBLIC || !isOpen()) return null;
   const app = 'BrawlZoneTab' in window;
   const href = lp(app ? '/giveaway/app?app=bubble' : '/giveaway');
-  return (
-    <Link
-      href={href}
-      data-umami-event="giveaway_banner"
-      data-umami-event-from="daily"
-      className="card flex items-center gap-3 px-4 py-3 text-sm hover:border-brand/60"
-    >
+  const look = {
+    'data-umami-event': 'giveaway_banner',
+    'data-umami-event-from': 'daily',
+    className: 'card flex w-full items-center gap-3 px-4 py-3 text-left text-sm hover:border-brand/60',
+  };
+  const inside = (
+    <>
       <Image src="/rewards/gift.png" alt="" width={36} height={36} className="size-9 shrink-0" unoptimized />
       <span className="min-w-0 flex-1 font-semibold">
         {!code
@@ -75,6 +75,17 @@ export function GiveawayTicket({ date, finished }: { date: string; finished: boo
             : t('Finish one puzzle today for +1 giveaway point.')}
       </span>
       <span className="shrink-0 font-bold text-brand">{code ? t('My points') : t('Enter free')}</span>
+    </>
+  );
+  // Not a link in the app: up to 1.51 it stops every link it does not know, and
+  // it does not know this one, so the card did nothing (2026-12-11).
+  return app ? (
+    <button type="button" onClick={() => window.location.assign(href)} {...look}>
+      {inside}
+    </button>
+  ) : (
+    <Link href={href} {...look}>
+      {inside}
     </Link>
   );
 }
