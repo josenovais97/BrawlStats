@@ -1,3 +1,5 @@
+import { after } from 'next/server';
+
 import { brawldleRoster } from '@/lib/brawldle-data';
 import { PICTURE_MODES, PICTURE_TRIES, type PictureMode, pictureAnswer, pictureImage } from '@/lib/brawldle-picture';
 
@@ -25,18 +27,21 @@ export async function GET(request: Request) {
 
   const date = new Date().toISOString().slice(0, 10);
   const roster = await brawldleRoster().catch(() => []);
-  const answer = await pictureAnswer(mode, date, roster);
+  const answer = await pictureAnswer(mode, date, roster).catch(() => null);
   const image = answer ? await pictureImage(mode, answer, date, step).catch(() => null) : null;
   if (!image) {
-    return Response.json({ error: 'no puzzle today' }, { status: 503 });
+    return Response.json({ error: 'no puzzle today' }, { status: 503, headers: { 'cache-control': 'no-store' } });
   }
+
+  // The picture a wrong guess asks for next, drawn while the player thinks.
+  if (answer && step < PICTURE_TRIES) after(() => pictureImage(mode, answer, date, step + 1).catch(() => null));
 
   return new Response(new Uint8Array(image), {
     headers: {
       'content-type': 'image/webp',
-      // Private: the URL carries no date, so a shared cache could hand
-      // yesterday's picture to someone today.
-      'cache-control': 'private, max-age=600',
+      // Private, and kept only when the page and the server agree on the day:
+      // a phone with a wrong clock must not hold today's picture as tomorrow's.
+      'cache-control': params.get('d') === date ? 'private, max-age=21600' : 'no-store',
     },
   });
 }

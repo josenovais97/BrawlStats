@@ -1,0 +1,34 @@
+{
+  "More points, more chances. Winners are drawn at random every week.": {
+    "es": "Más puntos, más posibilidades. Los ganadores se sortean al azar cada semana.",
+    "pt": "Mais pontos, mais chances. Os vencedores são sorteados ao acaso toda semana.",
+    "tr": "Daha fazla puan, daha fazla şans. Kazananlar her hafta rastgele çekilir.",
+    "de": "Mehr Punkte, mehr Chancen. Die Gewinner werden jede Woche zufällig gezogen.",
+    "ru": "Больше очков — больше шансов. Победители выбираются случайно каждую неделю.",
+    "fr": "Plus de points, plus de chances. Les gagnants sont tirés au sort chaque semaine."
+  },
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, and winners are picked at random, weighted by points (each point is one ticket). You can win each skin once: a winner leaves the later draws for that skin and stays in for the other. Winners are announced in a video and on brawlzone.net.": {
+    "es": "Los sorteos son a las 20:00 UTC en estas fechas, con el número de ganadores: {dates}. Una participación cuenta para todos los sorteos. Cada sorteo usa todas las participaciones hechas antes de él, y los ganadores se eligen al azar, según los puntos (cada punto es un boleto). Puedes ganar cada aspecto una vez: quien gana sale de los sorteos siguientes de ese aspecto y sigue en los del otro. Los ganadores se anuncian en un video y en brawlzone.net.",
+    "pt": "Os sorteios são às 20:00 UTC nestas datas, com o número de vencedores: {dates}. Uma participação vale para todos os sorteios. Cada sorteio usa todas as participações feitas antes dele, e os vencedores são escolhidos ao acaso, conforme os pontos (cada ponto é um bilhete). Você pode ganhar cada visual uma vez: quem ganha sai dos sorteios seguintes daquele visual e continua nos do outro. Os vencedores são anunciados em um vídeo e no brawlzone.net.",
+    "tr": "Çekilişler şu tarihlerde saat 20:00 UTC'de yapılır, kazanan sayısıyla birlikte: {dates}. Bir katılım tüm çekilişlerde geçerlidir. Her çekiliş, ondan önce yapılan tüm katılımları kullanır ve kazananlar puanlara göre ağırlıklı olarak rastgele seçilir (her puan bir bilet). Her kostümü bir kez kazanabilirsin: kazanan, o kostümün sonraki çekilişlerinden çıkar ve diğerinde kalır. Kazananlar bir videoda ve brawlzone.net'te duyurulur.",
+    "de": "Die Ziehungen sind um 20:00 UTC an diesen Terminen, mit der Zahl der Gewinner: {dates}. Eine Teilnahme zählt für jede Ziehung. Jede Ziehung nutzt alle Teilnahmen davor, und die Gewinner werden zufällig gezogen, gewichtet nach Punkten (jeder Punkt ist ein Los). Du kannst jeden Skin einmal gewinnen: Wer gewinnt, ist bei den späteren Ziehungen für diesen Skin nicht mehr dabei, bleibt aber für den anderen drin. Die Gewinner werden in einem Video und auf brawlzone.net bekanntgegeben.",
+    "ru": "Розыгрыши проходят в 20:00 UTC в эти даты (в скобках число победителей): {dates}. Одна заявка участвует во всех розыгрышах. Каждый розыгрыш учитывает все заявки, поданные до него, а победители выбираются случайно с весом по очкам (каждое очко — один билет). Каждый скин можно выиграть один раз: победитель выбывает из следующих розыгрышей этого скина и остаётся в розыгрышах второго. Победители объявляются в видео и на brawlzone.net.",
+    "fr": "Les tirages ont lieu à 20:00 UTC à ces dates, avec le nombre de gagnants : {dates}. Une participation compte pour tous les tirages. Chaque tirage utilise toutes les participations faites avant lui, et les gagnants sont tirés au sort, pondérés par les points (chaque point est un ticket). Tu peux gagner chaque skin une fois : un gagnant ne participe plus aux tirages suivants pour ce skin et reste dans ceux de l'autre. Les gagnants sont annoncés dans une vidéo et sur brawlzone.net."
+  },
+  "Every wrong guess shows more of it.": {
+    "es": "Cada intento fallido muestra un poco más.",
+    "pt": "Cada palpite errado mostra um pouco mais.",
+    "tr": "Her yanlış tahmin biraz daha gösterir.",
+    "de": "Jeder falsche Tipp zeigt ein bisschen mehr.",
+    "ru": "Каждая неверная попытка открывает чуть больше.",
+    "fr": "Chaque mauvais essai en montre un peu plus."
+  },
+  "The picture did not load.": {
+    "es": "La imagen no se cargó.",
+    "pt": "A imagem não carregou.",
+    "tr": "Resim yüklenmedi.",
+    "de": "Das Bild wurde nicht geladen.",
+    "ru": "Картинка не загрузилась.",
+    "fr": "L'image n'a pas chargé."
+  }
+}

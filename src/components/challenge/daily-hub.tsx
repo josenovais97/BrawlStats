@@ -103,8 +103,19 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
    * about the wrong day. The tally API answers with the server's date; it is
    * read on load, whenever the page comes back into view (the app keeps it
    * open for half an hour) and when the clock passes midnight UTC.
+   *
+   * The phone's own clock goes first (2026-12-11, owner: "takes a lot to load,
+   * and doesn't work"): the cached page is hours old on a quiet day, so every
+   * board opened on yesterday's puzzle, asked the server for its pictures and
+   * then threw them away for today's. Until the day is known (`day` is null,
+   * one frame) the boards are placeholders and ask for nothing.
    */
-  const [date, setDate] = useState(renderedDate);
+  const [day, setDate] = useState<string | null>(null);
+  const date = day ?? renderedDate;
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the clock is only right in the browser
+    setDate((was) => was ?? new Date().toISOString().slice(0, 10));
+  }, []);
   /*
    * Which puzzles are unfolded (2026-12-10, owner: "once you click on the other
    * challenges the others disappear, what's wrong with that?"). They were tabs,
@@ -134,17 +145,18 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
   }, []);
 
   const loadTally = useCallback(() => {
+    if (!day) return;
     fetch('/api/brawldle/tally', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { date: string; tally: DayTally } | null) => {
         if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date)) return;
-        if (d.date !== date) {
+        if (d.date !== day) {
           setTally(null);
           setDate(d.date);
         } else setTally(d.tally);
       })
       .catch(() => {});
-  }, [date]);
+  }, [day]);
   useEffect(loadTally, [loadTally]);
   const syncDay = useRef(loadTally);
   useEffect(() => {
@@ -163,18 +175,19 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
   }, []);
 
   useEffect(() => {
+    if (!day) return;
     const read = {
-      classic: classicStatus(date),
-      shadow: pictureStatus(loadPicture('shadow', date)),
-      zoom: pictureStatus(loadPicture('zoom', date)),
+      classic: classicStatus(day),
+      shadow: pictureStatus(loadPicture('shadow', day)),
+      zoom: pictureStatus(loadPicture('zoom', day)),
     };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot read of browser storage
     setStatus(read);
     // The app again, in case a send failed last time (it ignores repeats).
-    for (const m of MODES) tellApp(m.key, read[m.key], date);
+    for (const m of MODES) tellApp(m.key, read[m.key], day);
     // Finished ones are folded, so a returning player lands on what is left.
     setOpen({ classic: !read.classic.done, shadow: !read.shadow.done, zoom: !read.zoom.done });
-  }, [date]);
+  }, [day]);
 
   useEffect(() => {
     let day = new Date().toISOString().slice(0, 10);
@@ -328,8 +341,11 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
             </button>
             {/* Folded, not unmounted: a board keeps what it has on screen. */}
             <div className={open[m.key] ? '' : 'hidden'}>
-              {m.key === 'classic' ? (
+              {!day ? (
+                <div className="card h-96 animate-pulse" aria-hidden />
+              ) : m.key === 'classic' ? (
                 <ChallengeBoard
+                  key={day}
                   date={date}
                   picker={picker}
                   onChange={(st) => update('classic', { done: st.solved, solved: st.solved, guesses: st.guesses })}
@@ -337,6 +353,7 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
                 />
               ) : (
                 <PictureBoard
+                  key={day}
                   mode={m.key}
                   date={date}
                   picker={picker}

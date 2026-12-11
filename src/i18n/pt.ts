@@ -5825,4 +5825,12 @@ export const PT: Record<string, string> = {
     "Nenhum brawler com esse nome.",
   "Tap a face, or type a name":
     "Toque em um rosto ou digite um nome",
+  "More points, more chances. Winners are drawn at random every week.":
+    "Mais pontos, mais chances. Os vencedores são sorteados ao acaso toda semana.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, and winners are picked at random, weighted by points (each point is one ticket). You can win each skin once: a winner leaves the later draws for that skin and stays in for the other. Winners are announced in a video and on brawlzone.net.":
+    "Os sorteios são às 20:00 UTC nestas datas, com o número de vencedores: {dates}. Uma participação vale para todos os sorteios. Cada sorteio usa todas as participações feitas antes dele, e os vencedores são escolhidos ao acaso, conforme os pontos (cada ponto é um bilhete). Você pode ganhar cada visual uma vez: quem ganha sai dos sorteios seguintes daquele visual e continua nos do outro. Os vencedores são anunciados em um vídeo e no brawlzone.net.",
+  "Every wrong guess shows more of it.":
+    "Cada palpite errado mostra um pouco mais.",
+  "The picture did not load.":
+    "A imagem não carregou.",
 };

@@ -12,8 +12,8 @@ which says what skin it is for (PRIZES: Whale Watch Nita, and Tabby Kit since
      below, `givenTo` marks it) by email, sent through the Gmail relay msmtp uses;
   3. the owner gets a summary (brawlzone-alert);
   4. the replay video is rendered and posted (brawlzone-viral gwdraw);
-  5. the draw goes on brawlzone.net/giveaway: winners, the list (tags and
-     points), the round, the video (/social/giveaway/<id>.json).
+  5. the draw goes on brawlzone.net/giveaway: winners and the video
+     (/social/giveaway/<id>.json).
 
   brawlzone-giveaway-draw --due             the oldest draw whose time has passed and is not finished (the timer)
   brawlzone-giveaway-draw --draw N          that draw; finishes whatever step is left, never repeats one
@@ -242,10 +242,11 @@ def post_video(gid, n, video, test):
     return url.group(1)
 
 
-HOW = ('Each pick: digest = sha256 of the lines "tag:points" of the list (without earlier picks of the same draw), joined '
-       'with newlines. ticket = 1 + (the first 6 bytes of HMAC-SHA256(key = randomness as bytes, message = digest as text), '
-       'big endian) modulo tickets. Count that many tickets down the list. randomness is https://api.drand.sh/public/<round>, '
-       'the first round published at or after the draw time.')
+def public(record):
+    """What the site shows of a draw: who won, never the entry list or the number (owner, 2026-12-11).
+    The proof, with both, stays in the private folder."""
+    return {**{k: record.get(k) for k in ('draw', 'drawAt', 'prize', 'video')},
+            'winners': [{'name': w.get('name'), 'tag': w.get('tag')} for w in record['winners']]}
 
 
 def publish(gid, record):
@@ -255,8 +256,9 @@ def publish(gid, record):
     try:
         data = json.load(open(path))
     except (OSError, ValueError):
-        data = {'giveaway': gid, 'howToCheck': HOW, 'draws': []}
-    data['draws'] = sorted([d for d in data['draws'] if d['draw'] != record['draw']] + [record], key=lambda d: d['draw'])
+        data = {'draws': []}
+    rows = [d for d in data['draws'] if d['draw'] != record['draw']] + [record]
+    data = {'giveaway': gid, 'draws': [public(d) for d in sorted(rows, key=lambda d: d['draw'])]}
     write_json(path, data, 0o644)
     try:  # the pages re-read it within five minutes; this makes it now
         secret = re.search(r'^CRON_SECRET=(.*)$', open(f'{REPO}/.env.production').read(), re.M).group(1).strip().strip('"')

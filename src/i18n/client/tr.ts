@@ -730,4 +730,8 @@ export const CLIENT_TR: Record<string, string> = {
     "Bu isimde bir savaşçı yok.",
   "Tap a face, or type a name":
     "Bir yüze dokun ya da isim yaz",
+  "Every wrong guess shows more of it.":
+    "Her yanlış tahmin biraz daha gösterir.",
+  "The picture did not load.":
+    "Resim yüklenmedi.",
 };

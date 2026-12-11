@@ -1202,4 +1202,8 @@ export const CLIENT_ES: Record<string, string> = {
     "No hay ningún brawler con ese nombre.",
   "Tap a face, or type a name":
     "Toca una cara o escribe un nombre",
+  "Every wrong guess shows more of it.":
+    "Cada intento fallido muestra un poco más.",
+  "The picture did not load.":
+    "La imagen no se cargó.",
 };

@@ -95,33 +95,59 @@ const modelUrl = (id: number, date: string) =>
   (date >= FANKIT_FROM ? fankitBodySource(id) : null) ?? brawlifyModel(id);
 
 /*
- * The models, kept in memory, trimmed to the figure and at most 2,000px tall
- * (the Fan Kit's canvases are loose and large). A handful of brawlers a day
- * (today's two, and yesterday's for the answers line), ~1 MB each. Not keyed
- * by day: asking for yesterday's answers must not empty today's (2026-10-23).
- * Emptied at 24 entries so it cannot grow.
+ * What a day's puzzles are made of, kept in memory (2026-12-11, owner: "takes a
+ * lot to load, and doesn't work"). On globalThis because every API route gets
+ * its own copy of this module: the picture route and the guess route each
+ * downloaded and measured the art themselves, and could disagree on the answer.
+ *
+ * `models`: the art, trimmed to the figure and at most 2,000px tall (the Fan
+ * Kit's canvases are loose and large), ~1 MB each, a handful a day.
+ * `answers`: who it is, per mode and day. `pictures`: the finished images, up
+ * to seven steps for each mode; each was redrawn for every request before.
  */
-const models = new Map<string, Buffer | null>();
+interface Store {
+  models: Map<string, Promise<Buffer | null>>;
+  answers: Map<string, BrawldleBrawler>;
+  pictures: Map<string, Promise<Buffer | null>>;
+}
+const store: Store = ((globalThis as { __brawldlePictures?: Store }).__brawldlePictures ??= {
+  models: new Map(),
+  answers: new Map(),
+  pictures: new Map(),
+});
 
-async function model(id: number, date: string): Promise<Buffer | null> {
+/** One promise per key, shared by whoever asks meanwhile; a failure is forgotten, so the next ask tries again. */
+function once<T>(map: Map<string, Promise<T>>, key: string, max: number, make: () => Promise<T>): Promise<T> {
+  const have = map.get(key);
+  if (have) return have;
+  if (map.size >= max) map.clear();
+  const made = make();
+  map.set(key, made);
+  made.catch(() => {
+    if (map.get(key) === made) map.delete(key);
+  });
+  return made;
+}
+
+/**
+ * The art, or null when there is none for this brawler. A download that fails
+ * for any other reason throws: it used to count as "no art", which quietly
+ * moved the day's answer on to another brawler until the next restart.
+ */
+function model(id: number, date: string): Promise<Buffer | null> {
   const url = modelUrl(id, date);
-  if (models.size >= 24 && !models.has(url)) models.clear();
-  if (!models.has(url)) {
-    const body = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(15_000) })
-      .then((r) => (r.ok ? r.arrayBuffer() : null))
-      .then((b) =>
-        b
-          ? sharp(Buffer.from(b))
-              .trim()
-              .resize({ height: 2000, width: 2000, fit: 'inside', withoutEnlargement: true })
-              .png()
-              .toBuffer()
-          : null,
-      )
-      .catch(() => null);
-    models.set(url, body);
-  }
-  return models.get(url) ?? null;
+  return once(store.models, url, 24, async () => {
+    const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) {
+      if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) return null;
+      throw new Error(`brawler art: HTTP ${res.status}`);
+    }
+    return sharp(Buffer.from(await res.arrayBuffer()))
+      .trim()
+      .resize({ height: 2000, width: 2000, fit: 'inside', withoutEnlargement: true })
+      .png()
+      .toBuffer();
+  });
 }
 
 /**
@@ -136,6 +162,9 @@ export async function pictureAnswer(
   date: string,
   roster: BrawldleBrawler[],
 ): Promise<BrawldleBrawler | null> {
+  const key = `${mode}:${date}`;
+  const known = store.answers.get(key);
+  if (known) return known;
   if (roster.length === 0) return null;
   const taken = new Set<number>([answerFor(date, roster)?.id ?? -1]);
   for (const other of PICTURE_MODES) {
@@ -147,7 +176,11 @@ export async function pictureAnswer(
   for (let i = 0; i < roster.length; i++) {
     const b = roster[(start + i) % roster.length];
     if (taken.has(b.id)) continue;
-    if (await model(b.id, date)) return b;
+    if (await model(b.id, date)) {
+      if (store.answers.size >= 16) store.answers.clear();
+      store.answers.set(key, b);
+      return b;
+    }
   }
   return null;
 }
@@ -156,12 +189,16 @@ export async function pictureAnswer(
  * The image for `step` wrong guesses so far, as WebP. At PICTURE_TRIES (the
  * puzzle is over, won or lost) both modes show the model itself.
  */
-export async function pictureImage(
+export function pictureImage(
   mode: PictureMode,
   answer: BrawldleBrawler,
   date: string,
   step: number,
 ): Promise<Buffer | null> {
+  return once(store.pictures, `${mode}:${date}:${answer.id}:${step}`, 40, () => draw(mode, answer, date, step));
+}
+
+async function draw(mode: PictureMode, answer: BrawldleBrawler, date: string, step: number): Promise<Buffer | null> {
   const src = await model(answer.id, date);
   if (!src) return null;
   const trimmed = await sharp(src).trim().png().toBuffer({ resolveWithObject: true });
@@ -175,17 +212,20 @@ export async function pictureImage(
 
   if (mode === 'shadow') {
     // Keep only the outline: every visible pixel goes to one flat colour.
-    const alpha = await sharp(trimmed.data).extractChannel('alpha').toBuffer();
-    const shadow = sharp({ create: { width, height, channels: 3, background: SILHOUETTE } }).joinChannel(alpha);
-    if (!hard) return shadow.resize(560, 560, { fit: 'inside' }).webp({ quality: 90 }).toBuffer();
+    const alpha = await sharp(trimmed.data).extractChannel('alpha').raw().toBuffer();
+    if (!hard) {
+      return sharp({ create: { width, height, channels: 3, background: SILHOUETTE } })
+        .joinChannel(alpha, { raw: { width, height, channels: 1 } })
+        .png()
+        .toBuffer()
+        .then((b) => sharp(b).resize(560, 560, { fit: 'inside' }).webp({ quality: 90 }).toBuffer());
+    }
 
     // A window on part of it, centred on a spot of the figure that slides to
     // the middle as the window widens, so the last step is the whole outline.
     const S = Math.max(width, height);
-    const square = await sharp({ create: { width: S, height: S, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-      .composite([{ input: await shadow.png().toBuffer(), left: Math.round((S - width) / 2), top: Math.round((S - height) / 2) }])
-      .png()
-      .toBuffer();
+    const padX = Math.round((S - width) / 2);
+    const padY = Math.round((S - height) / 2);
     const rnd = seeded(date, 0x2f6b1c3d);
     const spotX = (S - width) / 2 + width * (0.3 + rnd() * 0.4);
     const spotY = (S - height) / 2 + height * (0.25 + rnd() * 0.4);
@@ -197,8 +237,22 @@ export async function pictureImage(
     const cy = S / 2 + (spotY - S / 2) * t;
     const left = Math.round(Math.min(Math.max(cx - side / 2, 0), S - side));
     const top = Math.round(Math.min(Math.max(cy - side / 2, 0), S - side));
-    const window = sharp(square).extract({ left, top, width: side, height: side }).resize(560, 560, { fit: 'fill' });
-    return (mirror ? window.flop() : window).webp({ quality: 90 }).toBuffer();
+    // Only the outline matters, so only the alpha is cut and scaled: the figure
+    // sits in an S x S square, and the window may reach past its edges.
+    const cut = Buffer.alloc(side * side);
+    for (let y = 0; y < side; y++) {
+      const sy = top + y - padY;
+      if (sy < 0 || sy >= height) continue;
+      const from = Math.max(0, left - padX);
+      const to = Math.min(width, left - padX + side);
+      if (to > from) alpha.copy(cut, y * side + from - (left - padX), sy * width + from, sy * width + to);
+    }
+    const scaled = sharp(cut, { raw: { width: side, height: side, channels: 1 } }).resize(560, 560, { fit: 'fill' });
+    const mask = await (mirror ? scaled.flop() : scaled).toColourspace('b-w').raw().toBuffer();
+    return sharp({ create: { width: 560, height: 560, channels: 3, background: SILHOUETTE } })
+      .joinChannel(mask, { raw: { width: 560, height: 560, channels: 1 } })
+      .webp({ quality: 90 })
+      .toBuffer();
   }
 
   // Zoom: a square around the upper part of the model (the face, usually),

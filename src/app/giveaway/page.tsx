@@ -200,7 +200,7 @@ export default async function GiveawayPage() {
           <p className="rounded-2xl bg-surface p-5 text-sm text-muted">{t('Nobody yet. Enter now and you are first.')}</p>
         )}
         <p className="text-sm text-muted">
-          {t('More points, more chances. Winners are drawn at random every week, with a public random number nobody can know in advance, so nobody can rig it, us included.')}{' '}
+          {t('More points, more chances. Winners are drawn at random every week.')}{' '}
           <Link href={lp('/giveaway/rules')} className="font-semibold text-brand hover:underline">{t('Read the full rules')}</Link>
         </p>
       </section>

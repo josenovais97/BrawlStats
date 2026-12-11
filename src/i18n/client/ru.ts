@@ -730,4 +730,8 @@ export const CLIENT_RU: Record<string, string> = {
     "Бойца с таким именем нет.",
   "Tap a face, or type a name":
     "Нажми на лицо или введи имя",
+  "Every wrong guess shows more of it.":
+    "Каждая неверная попытка открывает чуть больше.",
+  "The picture did not load.":
+    "Картинка не загрузилась.",
 };

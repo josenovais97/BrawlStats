@@ -70,14 +70,13 @@ export async function getGiveawayResult(): Promise<GiveawayResult | null> {
 /**
  * The skins giveaway's draws so far (2026-12-04): deploy/bin/brawlzone-giveaway-draw
  * adds each one to /social/giveaway/<id>.json as soon as its winners are
- * emailed. A winner without a name is a privacy-excluded player.
+ * emailed. Only the winners: the entry list stays private (owner, 2026-12-11).
+ * A winner without a name is a privacy-excluded player.
  */
 export interface GiveawayDraw {
   draw: number;
   drawAt: string;
-  round: number;
   winners: { name: string; tag: string | null }[];
-  entrants: number;
   video: string | null;
   /** The skin it was for. */
   prize: string | null;
@@ -89,7 +88,7 @@ export function parseGiveawayDraws(raw: unknown, id = GIVEAWAY.id): GiveawayDraw
   const out: GiveawayDraw[] = [];
   for (const d of r.draws as Record<string, unknown>[]) {
     if (!d || !Number.isInteger(d.draw) || typeof d.drawAt !== 'string' || Number.isNaN(Date.parse(d.drawAt))) continue;
-    if (!Number.isInteger(d.round) || !Array.isArray(d.winners) || !Array.isArray(d.list)) continue;
+    if (!Array.isArray(d.winners)) continue;
     const winners = (d.winners as { name?: unknown; tag?: unknown }[])
       .map((w) => ({
         name: typeof w?.name === 'string' ? w.name.replace(/<\/?c[0-9a-f]*>/gi, '').trim().slice(0, 40) : '',
@@ -97,7 +96,7 @@ export function parseGiveawayDraws(raw: unknown, id = GIVEAWAY.id): GiveawayDraw
       }));
     const video = typeof d.video === 'string' && /^https:\/\/[^\s"<>]+$/.test(d.video) ? d.video : null;
     const prize = typeof d.prize === 'string' && d.prize.length <= 40 ? d.prize : null;
-    out.push({ prize, draw: d.draw as number, drawAt: d.drawAt, round: d.round as number, winners, entrants: d.list.length, video });
+    out.push({ prize, draw: d.draw as number, drawAt: d.drawAt, winners, video });
   }
   return out.sort((a, b) => a.draw - b.draw);
 }

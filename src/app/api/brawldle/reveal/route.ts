@@ -18,7 +18,7 @@ export async function GET(request: Request) {
   }
   const date = new Date().toISOString().slice(0, 10);
   const roster = await brawldleRoster().catch(() => []);
-  const answer = await pictureAnswer(mode, date, roster);
+  const answer = await pictureAnswer(mode, date, roster).catch(() => null);
   if (!answer) {
     return Response.json({ error: 'no puzzle today' }, { status: 503 });
   }

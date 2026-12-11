@@ -166,7 +166,7 @@ test('the winners file: bad rows are dropped, colour codes and odd tags never re
     giveaway: 'gw2',
     draws: [
       { draw: 2, drawAt: '2026-12-17T20:00:00Z', round: 9, winners: [{ name: '<c3>Zed</c>', tag: '#ZZZ9' }, { name: '', tag: null }], list: [['#ZZZ9', 1], ['hidden', 2]], video: 'javascript:alert(1)' },
-      { draw: 1, drawAt: '2026-12-10T20:00:00Z', round: 7, prize: 'Tabby Kit', winners: [{ name: 'Amy', tag: 'not a tag' }], list: [['#AAA', 1]], video: 'https://brawlzone.net/social/viral/x/video.mp4' },
+      { draw: 1, drawAt: '2026-12-10T20:00:00Z', round: 7, prize: 'Tabby Kit', winners: [{ name: 'Amy', tag: 'not a tag' }], video: 'https://brawlzone.net/social/viral/x/video.mp4' },
       { draw: 'x', drawAt: 'soon', winners: [] },
     ],
   };
@@ -178,7 +178,7 @@ test('the winners file: bad rows are dropped, colour codes and odd tags never re
   assert.equal(d[0].prize, 'Tabby Kit');
   assert.equal(d[1].prize, null);
   assert.equal(d[1].video, null);
-  assert.equal(d[1].entrants, 2);
+  assert.equal('list' in d[1], false, 'the entry list never reaches the page');
   assert.deepEqual(parseGiveawayDraws(ok, 'gw3'), []);
   assert.deepEqual(parseGiveawayDraws(null, 'gw2'), []);
 });

@@ -1,6 +1,6 @@
 'use client';
 
-import { Heart } from 'lucide-react';
+import { Heart, LoaderCircle } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -75,6 +75,62 @@ const GLOW: Record<PictureMode, string> = {
   shadow: 'from-violet-500/40 via-indigo-500/20 to-transparent',
   zoom: 'from-sky-500/40 via-cyan-500/15 to-transparent',
 };
+
+/**
+ * The picture in its frame (2026-12-11). On a slow line it was an empty box for
+ * seconds, and for good when the download failed, which read as a broken
+ * puzzle. Now it spins while it waits, tries once more by itself, then offers
+ * a button. The shadow sits on a bright ground, as on the share card: near
+ * black on dark blue was a hole in the page.
+ */
+function MysteryPicture({ mode, src, alt }: { mode: PictureMode; src: string; alt: string }) {
+  const t = useT();
+  const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const [attempt, setAttempt] = useState(0);
+
+  const again = () => {
+    setState('loading');
+    setAttempt((n) => n + 1);
+  };
+  useEffect(() => {
+    if (state !== 'failed' || attempt > 0) return;
+    const id = setTimeout(again, 1200);
+    return () => clearTimeout(id);
+  }, [state, attempt]);
+
+  return (
+    <div
+      aria-busy={state === 'loading'}
+      className={`relative size-full overflow-hidden rounded-2xl border-4 border-white/80 shadow-2xl ${
+        mode === 'shadow' ? 'bg-gradient-to-br from-yellow-300 to-pink-400' : 'bg-surface-2'
+      }`}
+    >
+      {state !== 'ready' ? (
+        <div className={`absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm font-bold ${mode === 'shadow' ? 'text-[#10142a]' : ''}`}>
+          {state === 'failed' && attempt > 0 ? (
+            <>
+              <p>{t('The picture did not load.')}</p>
+              <button type="button" onClick={again} className="btn-game bg-brand hover:bg-brand-strong px-4 py-2 text-sm text-[#0b0f1d]">
+                {t('Try again')}
+              </button>
+            </>
+          ) : (
+            <LoaderCircle aria-hidden className="size-12 animate-spin opacity-70" />
+          )}
+        </div>
+      ) : null}
+      {/* eslint-disable-next-line @next/next/no-img-element -- a dynamic API image, not a static asset */}
+      <img
+        key={attempt}
+        src={attempt > 0 ? `${src}&try=${attempt}` : src}
+        alt={alt}
+        onLoad={() => setState('ready')}
+        onError={() => setState('failed')}
+        className={`absolute inset-0 size-full object-contain transition-opacity ${state === 'ready' ? '' : 'pointer-events-none opacity-0'}`}
+      />
+    </div>
+  );
+}
 
 export function PictureBoard({
   mode,
@@ -179,15 +235,16 @@ export function PictureBoard({
             over ? 'animate-picture-reveal' : shake ? 'animate-picture-shake' : 'animate-picture-in'
           }`}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- a dynamic API image, not a static asset */}
-          <img
+          <MysteryPicture
+            mode={mode}
             src={`/api/brawldle/picture?mode=${mode}&step=${step}&d=${date}`}
             alt={over && board.answer ? board.answer.name : t('Today’s mystery brawler')}
-            className={`size-full object-contain ${mode === 'zoom' ? 'rounded-2xl border-4 border-white/80 shadow-2xl' : 'drop-shadow-[0_0_24px_rgba(167,139,250,0.55)]'}`}
           />
         </div>
-        {mode === 'zoom' && !over ? (
-          <p className="relative mt-2 text-center text-xs text-muted">{t('Every wrong guess zooms out a little.')}</p>
+        {!over ? (
+          <p className="relative mt-2 text-center text-xs text-muted">
+            {mode === 'zoom' ? t('Every wrong guess zooms out a little.') : t('Every wrong guess shows more of it.')}
+          </p>
         ) : null}
       </div>
 

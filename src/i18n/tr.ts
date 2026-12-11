@@ -5825,4 +5825,12 @@ export const TR: Record<string, string> = {
     "Bu isimde bir savaşçı yok.",
   "Tap a face, or type a name":
     "Bir yüze dokun ya da isim yaz",
+  "More points, more chances. Winners are drawn at random every week.":
+    "Daha fazla puan, daha fazla şans. Kazananlar her hafta rastgele çekilir.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, and winners are picked at random, weighted by points (each point is one ticket). You can win each skin once: a winner leaves the later draws for that skin and stays in for the other. Winners are announced in a video and on brawlzone.net.":
+    "Çekilişler şu tarihlerde saat 20:00 UTC'de yapılır, kazanan sayısıyla birlikte: {dates}. Bir katılım tüm çekilişlerde geçerlidir. Her çekiliş, ondan önce yapılan tüm katılımları kullanır ve kazananlar puanlara göre ağırlıklı olarak rastgele seçilir (her puan bir bilet). Her kostümü bir kez kazanabilirsin: kazanan, o kostümün sonraki çekilişlerinden çıkar ve diğerinde kalır. Kazananlar bir videoda ve brawlzone.net'te duyurulur.",
+  "Every wrong guess shows more of it.":
+    "Her yanlış tahmin biraz daha gösterir.",
+  "The picture did not load.":
+    "Resim yüklenmedi.",
 };

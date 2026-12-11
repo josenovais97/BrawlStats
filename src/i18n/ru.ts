@@ -5826,4 +5826,12 @@ export const RU: Record<string, string> = {
     "Бойца с таким именем нет.",
   "Tap a face, or type a name":
     "Нажми на лицо или введи имя",
+  "More points, more chances. Winners are drawn at random every week.":
+    "Больше очков — больше шансов. Победители выбираются случайно каждую неделю.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, and winners are picked at random, weighted by points (each point is one ticket). You can win each skin once: a winner leaves the later draws for that skin and stays in for the other. Winners are announced in a video and on brawlzone.net.":
+    "Розыгрыши проходят в 20:00 UTC в эти даты (в скобках число победителей): {dates}. Одна заявка участвует во всех розыгрышах. Каждый розыгрыш учитывает все заявки, поданные до него, а победители выбираются случайно с весом по очкам (каждое очко — один билет). Каждый скин можно выиграть один раз: победитель выбывает из следующих розыгрышей этого скина и остаётся в розыгрышах второго. Победители объявляются в видео и на brawlzone.net.",
+  "Every wrong guess shows more of it.":
+    "Каждая неверная попытка открывает чуть больше.",
+  "The picture did not load.":
+    "Картинка не загрузилась.",
 };

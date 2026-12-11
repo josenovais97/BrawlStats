@@ -1,15 +1,15 @@
-import { Download, Play, Trophy } from 'lucide-react';
+import { Play, Trophy } from 'lucide-react';
 
-import { BRAWL_PASS_ART, GIVEAWAY, PAST_GIVEAWAYS } from '@/lib/giveaway';
+import { BRAWL_PASS_ART, PAST_GIVEAWAYS } from '@/lib/giveaway';
 import type { GiveawayDraw } from '@/lib/giveaway-result';
 import { DATE_LOCALE } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
 import { getT } from '@/lib/t';
 
 /**
- * The skins giveaway's winners, draw by draw (2026-12-04), as the rules
- * promise: who won, the replay, the random number and the list each draw used.
- * Written by deploy/bin/brawlzone-giveaway-draw minutes after each draw.
+ * The skins giveaway's winners, draw by draw (2026-12-04): who won and the
+ * replay. Written by deploy/bin/brawlzone-giveaway-draw minutes after each
+ * draw. The random number and the entry list went on 2026-12-11 (owner).
  */
 export function GiveawayWinners({ draws }: { draws: GiveawayDraw[] }) {
   const locale = requestLocale();
@@ -32,21 +32,12 @@ export function GiveawayWinners({ draws }: { draws: GiveawayDraw[] }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-              {d.video ? (
-                <a href={d.video} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline">
-                  <Play aria-hidden className="size-4 fill-current" />
-                  {t('Watch the draw')}
-                </a>
-              ) : null}
-              <a href={`https://api.drand.sh/public/${d.round}`} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">
-                {t('See the random number')}
+            {d.video ? (
+              <a href={d.video} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
+                <Play aria-hidden className="size-4 fill-current" />
+                {t('Watch the draw')}
               </a>
-              <a href={`/social/giveaway/${GIVEAWAY.id}.json`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand hover:underline">
-                <Download aria-hidden className="size-4" />
-                {t('Download the list')}
-              </a>
-            </p>
+            ) : null}
           </li>
         ))}
       </ol>

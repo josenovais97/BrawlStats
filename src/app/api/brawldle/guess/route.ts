@@ -44,7 +44,7 @@ export async function GET(request: Request) {
    */
   const mode = url.searchParams.get('mode') as PictureMode | null;
   if (mode && PICTURE_MODES.includes(mode)) {
-    const pictured = await pictureAnswer(mode, date, roster);
+    const pictured = await pictureAnswer(mode, date, roster).catch(() => null);
     const guessed = roster.find((b) => b.slug === slug);
     if (!pictured) return Response.json({ error: 'no puzzle today' }, { status: 503 });
     if (!guessed) return Response.json({ error: 'unknown brawler' }, { status: 404 });

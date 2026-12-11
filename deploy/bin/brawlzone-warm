@@ -49,6 +49,11 @@ print('\n'.join(first + [u for u in urls if path(u) not in seen]))
 PY
 )
 hot=$(printf '%s\n' "$popular" | grep -c . || true)
+# The daily puzzles' pictures (2026-12-11): the first one after a restart fetches
+# the art and draws it, seconds a player would spend looking at an empty frame.
+for m in shadow zoom; do
+  curl -s -o /dev/null -m 60 -A 'BrawlZone warm-up (https://brawlzone.net)' "$SITE/api/brawldle/picture?mode=$m&step=0&d=$(date -u +%F)"
+done
 for u in $urls; do
   [ "$(date +%s)" -lt "$end" ] || { echo "warmed $n pages ($slow slow) before the ${budget}s budget ran out (busiest first, $hot visited paths)"; exit 0; }
   t=$(curl -s -o /dev/null -m 60 -A 'BrawlZone warm-up (https://brawlzone.net)' -w '%{time_total}' "$u")
