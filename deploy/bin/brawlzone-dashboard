@@ -18,7 +18,7 @@ hash lives on the box (/var/lib/brawlzone/ops/caddy), never in this repository.
 Only totals leave this script: no player tags, names, emails or addresses.
 A source that fails keeps its last good numbers and says when they are from.
 """
-import base64, collections, csv, datetime as dt, glob, json, os, re, sqlite3, subprocess, sys, tempfile, time
+import base64, collections, csv, datetime as dt, glob, json, os, re, shutil, sqlite3, subprocess, sys, tempfile, time
 import urllib.error, urllib.parse, urllib.request
 
 HOME = '/home/ubuntu'
@@ -31,6 +31,7 @@ AGENT = 'BrawlZone dashboard'
 YT_CHANNEL, YT_UPLOADS = 'UCFHUOC2ySM5BLMVhY9Hxdjw', 'UUFHUOC2ySM5BLMVhY9Hxdjw'
 DISCORD_INVITE = '964EMQBBUJ'
 ADSTERRA_SITE = '6249061'
+FFMPEG = 'lscr.io/linuxserver/ffmpeg:9.0-cli-ls84'  # the same one the videos use
 NOW = time.time()
 TODAY = dt.datetime.now(dt.UTC).date()
 
@@ -386,9 +387,10 @@ def now_part():
     retired = re.compile(r'TikTok (build|trio) |brawlzone-weekly\.timer|^The weekly Ranked report')
     # Said above already, from fresher numbers.
     repeats = re.compile(r'container is unhealthy|^load has averaged|^site returned HTTP')
+    plain = {'no current Ranked season resolved from the wiki': 'The current Ranked season was not found'}
     for m in read('/var/lib/brawlzone/health.state').split('\n')[0].split(';'):
         if m and m != 'ok' and not retired.search(m) and not repeats.search(m):
-            bad('warning', re.sub(r'\bN(?=[A-Za-z]?\b)', '…', re.sub(r' returned HTTP N.*$', '', m)), 'From the 10-minute health check')
+            bad('warning', plain.get(m) or re.sub(r'\bN(?=[A-Za-z]?\b)', '…', re.sub(r' returned HTTP N.*$', '', m)), 'From the 10-minute health check')
 
     save('now', {
         'cpu': cpu, 'cores': os.cpu_count(), 'load': load, 'uptime': int(float(read('/proc/uptime').split()[0])),
@@ -555,7 +557,8 @@ def youtube():
     vids = []
     for i in range(0, len(ids), 50):
         for v in api('videos', part='snippet,statistics', id=','.join(ids[i:i + 50]))['items']:
-            vids.append({'t': v['snippet']['title'][:90], 'u': f"https://youtube.com/shorts/{v['id']}", 'at': iso(v['snippet']['publishedAt']), 'v': int(v['statistics'].get('viewCount', 0)), 'l': int(v['statistics'].get('likeCount', 0))})
+            vids.append({'t': v['snippet']['title'][:90], 'u': f"https://youtube.com/shorts/{v['id']}", 'at': iso(v['snippet']['publishedAt']), 'v': int(v['statistics'].get('viewCount', 0)), 'l': int(v['statistics'].get('likeCount', 0)),
+                         'src': [f"https://i.ytimg.com/vi/{v['id']}/{f}.jpg" for f in ('oar2', 'mqdefault')]})
     day_put('yt_subs', TODAY, int(s['subscriberCount'])); day_put('yt_views', TODAY, int(s['viewCount']))
     return {'subs': int(s['subscriberCount']), 'views': int(s['viewCount']), 'videos': int(s['videoCount']), 'posts': vids}
 
@@ -576,19 +579,61 @@ def instagram():
             day_put({'views': 'ig_views', 'reach': 'ig_reach', 'total_interactions': 'ig_inter', 'profile_links_taps': 'ig_links'}[m['name']], d, (m.get('total_value') or {}).get('value'))
     month = {m['name']: (m.get('total_value') or {}).get('value') for m in api('me/insights', metric='views,reach,total_interactions,profile_links_taps', period='day', metric_type='total_value', since=int(NOW) - 30 * 86400, until=int(NOW))['data']}
     posts = []
-    for m in api('me/media', fields='id,timestamp,like_count,comments_count,caption,permalink', limit=40)['data']:
+    for m in api('me/media', fields='id,timestamp,like_count,comments_count,caption,permalink,media_type,media_url,thumbnail_url', limit=40)['data']:
         try:
             ins = {x['name']: x['values'][0]['value'] for x in api(f"{m['id']}/insights", metric='views,shares')['data']}
         except urllib.error.HTTPError:
             ins = {}
-        posts.append({'t': (m.get('caption') or '').split('\n')[0][:90], 'u': m['permalink'], 'at': iso(m['timestamp'].replace('+0000', '+00:00')), 'v': ins.get('views'), 's': ins.get('shares'), 'l': m.get('like_count', 0)})
+        posts.append({'t': (m.get('caption') or '').split('\n')[0][:90], 'u': m['permalink'], 'at': iso(m['timestamp'].replace('+0000', '+00:00')), 'v': ins.get('views'), 's': ins.get('shares'), 'l': m.get('like_count', 0),
+                      'src': [u for u in [m.get('thumbnail_url') or (m.get('media_url') if m.get('media_type') != 'VIDEO' else None)] if u]})
     return {'followers': me['followers_count'], 'posts_n': me['media_count'], 'month': month, 'posts': posts}
 
 
 def tiktok():
     v = json.loads(read(f'{HOME}/.brawlzone-tiktok-videos.json'))['videos']
-    return {'posts': [{'t': (x.get('title') or '')[:90], 'u': f"https://www.tiktok.com/@brawlzone.net/video/{x['id']}", 'at': x['create_time'], 'v': x.get('view_count', 0), 'l': x.get('like_count', 0)} for x in v],
+    return {'posts': [{'t': (x.get('title') or '')[:90], 'u': f"https://www.tiktok.com/@brawlzone.net/video/{x['id']}", 'v': int(x.get('view_count') or 0), 'l': int(x.get('like_count') or 0), 'at': int(x['create_time']),
+                       'src': [x['cover_image_url']] if x.get('cover_image_url') else []} for x in v],
             'read': int(os.path.getmtime(f'{HOME}/.brawlzone-tiktok-videos.json'))}
+
+
+def thumbs(nets):
+    """Small pictures of the videos the page shows: each network's newest and best twelve."""
+    folder, keep, new = f'{ROOT}/www/thumbs', set(), {}
+    os.makedirs(folder, exist_ok=True)
+    for net, tag in (('youtube', 'yt'), ('instagram', 'ig'), ('tiktok', 'tt')):
+        posts = (nets.get(net) or {}).get('posts') or []
+        show = sorted(posts, key=lambda p: -p['at'])[:12]
+        for days_back in (7, 30, 90):
+            show += sorted((p for p in posts if p['at'] > NOW - days_back * 86400), key=lambda p: -(p['v'] or 0))[:12]
+        for p in posts:
+            src = p.pop('src', None)  # signed links, not for the page
+            name = f"{tag}-{re.sub(r'[^A-Za-z0-9_-]', '', p['u'].rstrip('/').split('/')[-1])}.webp"
+            if p not in show:
+                continue
+            if os.path.exists(f'{folder}/{name}'):
+                p['th'] = name
+            elif src:
+                new[name] = (src, p)
+            keep.add(name)
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, (src, p) in new.items():
+            for url in src:
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20) as r, open(f'{tmp}/{name}.in', 'wb') as f:
+                        f.write(r.read(8_000_000))
+                    break
+                except (urllib.error.URLError, TimeoutError):
+                    continue
+        if os.listdir(tmp):
+            subprocess.run(['docker', 'run', '--rm', '--cpu-shares=128', '--network=none', '--user', f'{os.getuid()}:{os.getgid()}', '-v', f'{tmp}:/w', '-w', '/w', '--entrypoint', 'sh', FFMPEG,
+                            '-c', 'for f in *.in; do ffmpeg -v error -y -i "$f" -frames:v 1 -vf scale=300:-2 -quality 76 "${f%.in}" </dev/null || rm -f "${f%.in}"; done'], capture_output=True, timeout=240)
+        for name, (_, p) in new.items():
+            if os.path.exists(f'{tmp}/{name}') and os.path.getsize(f'{tmp}/{name}'):
+                shutil.copyfile(f'{tmp}/{name}', f'{folder}/{name}')
+                p['th'] = name
+    for f in os.listdir(folder):  # gone from every list for a month
+        if f not in keep and NOW - os.path.getmtime(f'{folder}/{f}') > 30 * 86400:
+            os.unlink(f'{folder}/{f}')
 
 
 def discord():
@@ -614,6 +659,13 @@ def social_part():
     out = {}
     for k, fn in (('youtube', youtube), ('instagram', instagram), ('tiktok', tiktok), ('discord', discord), ('telegram', telegram)):
         part(out, k, fn)
+    try:
+        thumbs(out)
+    except Exception as e:  # pictures are extra: the numbers must not wait for them
+        print(f'thumbs: {type(e).__name__}: {str(e)[:200]}')
+        for net in out.values():
+            for p in (net or {}).get('posts') or []:
+                p.pop('src', None)
     out['days'] = {k: days(k) for k in ('yt_subs', 'yt_views', 'ig_followers', 'ig_views', 'ig_reach', 'ig_links', 'discord', 'telegram')}
     save('social', out)
 
@@ -661,14 +713,28 @@ def growth_part():
     save('growth', out)
 
 
+# Game art the page uses, from the site's own pictures: name there -> file in public/.
+ART = {**{n: f'icons/{n}.png' for n in ('battles', 'brawlers', 'club', 'coin', 'compare', 'crown', 'daily-challenge', 'draft', 'events', 'leaderboard', 'maps', 'power-point', 'profile-icon', 'quest', 'ranked', 'skins', 'starr-drop', 'tier-list', 'trophy')},
+       'bubble': 'bubble/app-icon.png', 'error-npc': 'art/error-npc.png', 'ruffs': 'fankit/body/16000044-*.webp', 'eightbit': 'fankit/body/16000027-*.webp',
+       **{f'rank-{n}': f'fankit/rank/{i}-*.webp' for n, i in (('diamond', 12), ('mythic', 15), ('legendary', 18), ('masters', 21))}}
+
+
 def page():
     """The page itself comes from the live checkout, so a deploy updates it."""
-    # The logo and title font too: the page has to look right while the site is down.
-    for src in [*glob.glob(f'{REPO}/deploy/dashboard/*'), f'{REPO}/src/app/icon.svg', f'{REPO}/src/app/apple-icon.png', f'{REPO}/public/fonts/LilitaOne-Regular.ttf']:
-        dest = f'{ROOT}/www/{os.path.basename(src)}'
+    base = f'{REPO}/deploy/dashboard'
+    files = {os.path.relpath(f, base): f for f in glob.glob(f'{base}/**', recursive=True) if os.path.isfile(f)}
+    # The logo, title font and art too: the page has to look right while the site is down.
+    files |= {'icon.svg': f'{REPO}/src/app/icon.svg', 'apple-icon.png': f'{REPO}/src/app/apple-icon.png', 'LilitaOne-Regular.ttf': f'{REPO}/public/fonts/LilitaOne-Regular.ttf'}
+    for name, where in ART.items():
+        hit = next(iter(glob.glob(f'{REPO}/public/{where}')), None)
+        if hit:
+            files[f'art/{name}{os.path.splitext(hit)[1]}'] = hit
+    for name, src in files.items():
+        dest = f'{ROOT}/www/{name}'
         with open(src, 'rb') as f:
             new = f.read()
         if not os.path.exists(dest) or open(dest, 'rb').read() != new:
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest + '.tmp', 'wb') as f:
                 f.write(new)
             os.replace(dest + '.tmp', dest)

@@ -38,3 +38,8 @@ in `/var/lib/brawlzone/ops/caddy/dashboard.caddy` (the Caddyfile imports that
 folder), the password in `~/.brawlzone-dashboard`. It sits under `/api/`
 because Cloudflare's cache rule skips that path. New numbers go into the script
 as totals only: no tags, names, emails or addresses.
+
+The page's pictures: `deploy/dashboard/logos` (gilbarbara/logos and simple-icons,
+CC0; skill-icons, MIT), `flags.svg` (circle-flags, MIT), icons inside the page
+(Lucide, ISC), the Rubik font (OFL). Game art comes from `public/`, and small
+copies of our video covers are kept in `/var/lib/brawlzone/ops/www/thumbs`.
