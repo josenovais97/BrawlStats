@@ -367,7 +367,7 @@ def season():
     shot('k00_season')
     down('k01_season_down', 2, 1700, 1000)
     top()
-    for y in (900, 1100, 1300, 1500):
+    for y in (1750, 1900, 2000):
         p = subprocess.Popen(['adb', 'shell', f'input swipe 500 {y} 640 {y + 4} 2600'])
         time.sleep(1.7)
         shot(f'k10_hold_{y}')
@@ -377,7 +377,7 @@ def season():
 
 def daily():
     """The site's puzzles inside the app: each button on top, then one guess in each."""
-    front(4); nav('home'); top()
+    stop(); front(14); nav('home'); top()
     if not tap(has='Daily', wait=2):
         swipe(1500, 900); tap(has='Daily', wait=2)
     shot('l00_daily_opening'); time.sleep(9); shot('l01_daily')
