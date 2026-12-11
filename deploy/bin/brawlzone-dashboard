@@ -1,0 +1,696 @@
+#!/usr/bin/env python3
+"""Numbers for the owner's private status page (2026-12-11).
+
+    brawlzone-dashboard            one round; each part runs when it is due
+    brawlzone-dashboard --all      one round, every part now
+
+Runs every minute from brawlzone-dashboard.timer and writes JSON files that
+deploy/dashboard/index.html draws. Caddy serves both behind a password whose
+hash lives on the box (/var/lib/brawlzone/ops/caddy), never in this repository.
+
+  now      every minute   the box, containers, jobs, problems
+  server   every 5 min    history for the server charts
+  traffic  every 10 min   visitors (Umami)
+  app      every 10 min   phones with the Bubble
+  social   every hour     YouTube, Instagram, TikTok, Discord, Telegram
+  growth   every hour     Google search, ad money, outreach
+
+Only totals leave this script: no player tags, names, emails or addresses.
+A source that fails keeps its last good numbers and says when they are from.
+"""
+import base64, collections, csv, datetime as dt, glob, json, os, re, sqlite3, subprocess, sys, tempfile, time
+import urllib.error, urllib.parse, urllib.request
+
+HOME = '/home/ubuntu'
+REPO = f'{HOME}/brawlstats'
+ROOT = '/var/lib/brawlzone/ops'
+OUT = f'{ROOT}/www/data'
+ACCESS = '/var/log/brawlzone/access/access.log'
+SITE = 'https://brawlzone.net'
+AGENT = 'BrawlZone dashboard'
+YT_CHANNEL, YT_UPLOADS = 'UCFHUOC2ySM5BLMVhY9Hxdjw', 'UUFHUOC2ySM5BLMVhY9Hxdjw'
+DISCORD_INVITE = '964EMQBBUJ'
+ADSTERRA_SITE = '6249061'
+NOW = time.time()
+TODAY = dt.datetime.now(dt.UTC).date()
+
+os.makedirs(OUT, exist_ok=True)
+db = sqlite3.connect(f'{ROOT}/metrics.db')
+db.executescript('''
+create table if not exists sample(ts integer primary key, cpu real, sys real, iowait real, load real, mem real, disk real,
+  read_mb real, write_mb real, rx_mb real, tx_mb real, app_cpu real, app_mem real, db_cpu real, db_mem real, home_ms real, page_ms real, db_conn real, db_slow real);
+create table if not exists req(ts integer primary key, n integer, ok integer, redir integer, refused integer, missing integer, err integer, bytes integer, secs real, slow integer, bots integer);
+create table if not exists req_dim(hour integer, kind text, key text, n integer, primary key(hour, kind, key));
+create table if not exists daily(metric text, day text, value real, primary key(metric, day));
+create table if not exists kv(k text primary key, v text);
+''')
+
+
+def kv(k, default=None):
+    r = db.execute('select v from kv where k=?', (k,)).fetchone()
+    return json.loads(r[0]) if r else default
+
+
+def put(k, v):
+    db.execute('insert or replace into kv values(?,?)', (k, json.dumps(v)))
+
+
+def day_put(metric, day, value):
+    if value is not None:
+        db.execute('insert or replace into daily values(?,?,?)', (metric, str(day), value))
+
+
+def days(metric, n=90):
+    since = str(TODAY - dt.timedelta(days=n - 1))
+    return [[d, v] for d, v in db.execute('select day, value from daily where metric=? and day>=? order by day', (metric, since))]
+
+
+def sh(cmd, timeout=30, stdin=None):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, input=stdin).stdout
+
+
+def read(path, default=''):
+    try:
+        with open(path) as f:
+            return f.read()
+    except OSError:
+        return default
+
+
+def secret(name, key=None):
+    raw = read(f'{HOME}/{name}')
+    if key is None:
+        return raw.strip().split('=', 1)[-1].strip().strip('"')
+    return json.loads(raw)[key]
+
+
+def get(url, headers=None, data=None, timeout=30):
+    req = urllib.request.Request(url, data=data, headers={'User-Agent': 'Mozilla/5.0', **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def save(name, data):
+    data['at'] = int(time.time())
+    tmp = f'{OUT}/.{name}.tmp'
+    with open(tmp, 'w') as f:
+        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(tmp, f'{OUT}/{name}.json')
+
+
+def sql(database, statements, timeout=90):
+    """Runs statements in one session; returns the JSON each `select` printed."""
+    out = subprocess.run(['docker', 'exec', '-i', 'brawlstats-db-1', 'psql', '-U', 'brawlzone', '-d', database, '-qAtX', '-v', 'ON_ERROR_STOP=1'],
+                         input="set statement_timeout='60s'; set work_mem='48MB';\n" + statements, capture_output=True, text=True, timeout=timeout)
+    if out.returncode:
+        raise RuntimeError(out.stderr.strip()[:300])
+    vals, text, i = [], out.stdout, 0  # json_agg breaks its lines, so read value by value
+    while i < len(text):
+        if text[i].isspace():
+            i += 1
+            continue
+        v, i = json.JSONDecoder().raw_decode(text, i)
+        vals.append(v)
+    return vals
+
+
+def part(store, key, fn):
+    """One source: its fresh numbers, or the last good ones marked as old."""
+    try:
+        v = fn()
+        store[key] = {'at': int(time.time()), **v} if isinstance(v, dict) else v
+        put(f'last:{key}', store[key])
+    except Exception as e:  # any one service may be down; the page must not be
+        print(f'{key}: {type(e).__name__}: {str(e)[:200]}')
+        store[key] = kv(f'last:{key}')
+        if isinstance(store[key], dict):
+            store[key]['stale'] = True
+
+
+# ------------------------------------------------------------------- the box
+
+def cpu_ticks():
+    return [int(x) for x in read('/proc/stat').split('\n')[0].split()[1:9]]
+
+
+def io_bytes():
+    r = w = 0
+    for line in read('/proc/diskstats').splitlines():
+        p = line.split()
+        if p[2] == 'sda':
+            r, w = int(p[5]) * 512, int(p[9]) * 512
+    rx = tx = 0
+    for line in read('/proc/net/dev').splitlines()[2:]:
+        name, rest = line.split(':')
+        if re.match(r'(en|eth)', name.strip()):
+            p = rest.split()
+            rx, tx = rx + int(p[0]), tx + int(p[8])
+    return r, w, rx, tx
+
+
+def iso(s):
+    try:
+        return int(dt.datetime.fromisoformat(re.sub(r'\.\d+', '', s).replace('Z', '+00:00')).timestamp())
+    except ValueError:
+        return None
+
+
+def containers(prev, dtm):
+    ids = sh(['docker', 'ps', '-aq', '--no-trunc', '--filter', 'label=com.docker.compose.project=brawlstats']).split()
+    if not ids:
+        return [], {}
+    out, usage = [], {}
+    for c in json.loads(sh(['docker', 'inspect', *ids])):
+        st, name = c['State'], c['Name'].strip('/').removeprefix('brawlstats-').removesuffix('-1')
+        cg = f"/sys/fs/cgroup/system.slice/docker-{c['Id']}.scope"
+        use = int((re.search(r'usage_usec (\d+)', read(f'{cg}/cpu.stat')) or [0, 0])[1])
+        stat = read(f'{cg}/memory.stat')
+        # What `docker stats` shows: memory less the page cache the kernel can take back.
+        mem = int(read(f'{cg}/memory.current', '0') or 0) - int((re.search(r'^inactive_file (\d+)', stat, re.M) or [0, 0])[1])
+        usage[c['Id']] = use
+        old = prev.get(c['Id'])
+        out.append({'name': name, 'state': st['Status'], 'health': (st.get('Health') or {}).get('Status'), 'since': iso(st['StartedAt']),
+                    'restarts': c.get('RestartCount', 0), 'mem': max(mem, 0),
+                    'cpu': round((use - old) / 1e4 / dtm, 1) if old is not None and use >= old and dtm else None})
+    order = {'app': 0, 'db': 1, 'caddy': 2, 'umami': 3}
+    return sorted((c for c in out if c['state'] == 'running' or c['name'] in order), key=lambda c: (order.get(c['name'], 9), c['name'])), usage
+
+
+def probe(path, direct=False):
+    cmd = ['curl', '-s', '-o', '/dev/null', '-m', '20', '-A', AGENT, '-w', '%{http_code} %{time_total}']
+    if direct:  # straight to Caddy, so Cloudflare's copy cannot hide a slow app
+        cmd += ['--resolve', 'brawlzone.net:443:127.0.0.1']
+    code, secs = (sh(cmd + [SITE + path]) or '000 20').split()
+    return {'path': path, 'code': int(code), 'ms': round(float(secs) * 1000)}
+
+
+BOTS = [('Googlebot', 'googlebot|google-inspection|googleother|storebot'), ('Bing', 'bingbot|bingpreview'), ('ChatGPT', 'gptbot|chatgpt|oai-search'),
+        ('Claude', 'claudebot|claude-'), ('Perplexity', 'perplexity'), ('Amazon', 'amazonbot'), ('TikTok / Bytedance', 'bytespider|tiktok'), ('Ahrefs', 'ahrefs'),
+        ('Semrush', 'semrush'), ('Yandex', 'yandex'), ('Facebook / Instagram', 'facebookexternalhit|meta-external'), ('Discord / Telegram previews', 'discordbot|telegrambot|whatsapp'),
+        ('Our own jobs', 'brawlzone'), ('Other bots', r'bot\b|crawl|spider|python|curl|headless|go-http|lightpanda|axios|node|wget|scrapy|java/')]
+BOTS = [(n, re.compile(p, re.I)) for n, p in BOTS]
+
+
+def agent(ua):
+    if not ua:
+        return 'Other bots'
+    for name, rx in BOTS:
+        if rx.search(ua):
+            return name
+    # Linux desktops are nearly all scrapers dressed as Chrome (2026-12-11: 60,000 draft pages in an afternoon).
+    return 'Scrapers posing as people' if 'X11;' in ua else 'People (browsers)'
+
+
+def group(uri):
+    p = re.sub(r'^/(es|pt|tr|de|ru|fr)(?=/|$)', '', uri.split('?')[0]) or '/'
+    seg = [s for s in p.split('/') if s]
+    if not seg:
+        return 'Home'
+    if seg[0] in ('_next', 'icons', 'fonts', 'brand', 'social', 'reels') or re.search(r'\.(png|jpe?g|webp|svg|ico|js|css|woff2?|txt|xml|json|mp4|webmanifest)$', p):
+        return 'Files and pictures'
+    if seg[0] == 'api':
+        return '/api/' + (seg[1] if len(seg) > 1 else '')
+    return '/' + seg[0]
+
+
+def access():
+    """Counts the log lines written since the last round."""
+    try:
+        size = os.path.getsize(ACCESS)
+    except OSError:
+        return
+    pos = kv('access_pos', 0)
+    if pos > size:
+        pos = 0
+    mins, dims = {}, collections.Counter()
+    with open(ACCESS, 'rb') as f:
+        f.seek(pos)
+        for raw in f:
+            if not raw.endswith(b'\n'):
+                break
+            pos += len(raw)
+            try:
+                j = json.loads(raw)
+                r, st, ts = j['request'], j['status'], int(j['ts'])
+            except (ValueError, KeyError):
+                continue
+            h = r.get('headers', {})
+            who = agent((h.get('User-Agent') or [''])[0])
+            if who == 'Our own jobs' and AGENT in (h.get('User-Agent') or [''])[0]:
+                continue
+            m = mins.setdefault(ts // 60 * 60, [0] * 10)
+            refused = st in (403, 429)
+            secs = j.get('duration', 0)
+            for i, v in enumerate((1, 200 <= st < 300, 300 <= st < 400, refused, 400 <= st < 500 and not refused, st >= 500, j.get('size', 0), secs, secs > 2, who not in ('People (browsers)', 'Our own jobs'))):
+                m[i] += v
+            hour = ts // 3600 * 3600
+            for kind, key in (('path', group(r.get('uri', '/'))), ('agent', who), ('country', (h.get('Cf-Ipcountry') or ['?'])[0]), ('status', str(st))):
+                dims[hour, kind, key] += 1
+    for ts, m in mins.items():
+        db.execute('''insert into req values(?,?,?,?,?,?,?,?,?,?,?) on conflict(ts) do update set n=n+excluded.n, ok=ok+excluded.ok, redir=redir+excluded.redir,
+          refused=refused+excluded.refused, missing=missing+excluded.missing, err=err+excluded.err, bytes=bytes+excluded.bytes, secs=secs+excluded.secs,
+          slow=slow+excluded.slow, bots=bots+excluded.bots''', (ts, *m))
+    for (hour, kind, key), n in dims.items():
+        db.execute('insert into req_dim values(?,?,?,?) on conflict(hour,kind,key) do update set n=n+excluded.n', (hour, kind, key, n))
+    put('access_pos', pos)
+
+
+def jobs():
+    timers = [t for t in json.loads(sh(['systemctl', 'list-timers', '--all', '--output=json', '--no-pager']) or '[]') if t['unit'].startswith('brawlzone-')]
+    units = sorted({t['activates'] for t in timers})
+    info = {}
+    for block in sh(['systemctl', 'show', '-p', 'Id,Description,Result,ActiveState,ExecMainStartTimestamp,ExecMainExitTimestamp', *units]).split('\n\n'):
+        d = dict(line.split('=', 1) for line in block.strip().splitlines() if '=' in line)
+        if d:
+            info[d['Id']] = d
+
+    def stamp(s):
+        try:
+            return int(dt.datetime.strptime(s, '%a %Y-%m-%d %H:%M:%S UTC').replace(tzinfo=dt.UTC).timestamp())
+        except ValueError:
+            return None
+    out = []
+    for t in timers:
+        d = info.get(t['activates'], {})
+        start, end = stamp(d.get('ExecMainStartTimestamp', '')), stamp(d.get('ExecMainExitTimestamp', ''))
+        running = d.get('ActiveState') in ('active', 'activating')
+        last = t.get('last') or 0
+        out.append({'name': t['unit'].removeprefix('brawlzone-').removesuffix('.timer'), 'about': re.sub(r'^BrawlZone:? ', '', d.get('Description', '')),
+                    'last': start or (last // 10**6 or None), 'secs': end - start if start and end and end >= start else None,
+                    'next': (t.get('next') or 0) // 10**6 or None, 'running': running, 'ok': d.get('Result', 'success') == 'success'})
+    # The login-banner fetch fails by itself on every Ubuntu box; nobody reads it here.
+    failed = [line.split()[0] for line in sh(['systemctl', 'list-units', '--failed', '--plain', '--no-legend', '--no-pager']).splitlines() if line.strip() and not line.startswith('motd-')]
+    return sorted(out, key=lambda j: j['next'] or 9e12), failed
+
+
+def deploy():
+    git = ['git', '-C', REPO]
+    log = re.sub(r'\x1b\[[0-9;]*m', '', sh(['tail', '-n', '600', '/var/log/brawlzone/deploy/deploy.log']))
+    built = re.findall(r'^(\S+Z).*Built and restarted in (\d+)s', log, re.M)
+    live = read(f'{HOME}/.brawlzone-built').strip()[:40]
+    main = sh(git + ['rev-parse', 'origin/main']).strip()
+    return {'live': live[:8], 'title': sh(git + ['log', '-1', '--format=%s', live or 'HEAD']).strip(), 'behind': int(sh(git + ['rev-list', '--count', f'{live}..{main}']).strip() or 0) if live else None,
+            'at': iso(built[-1][0]) if built else None, 'secs': int(built[-1][1]) if built else None}
+
+
+def backup():
+    files = sorted(glob.glob(f'{HOME}/backups/brawlzone-*.sql.gz'), key=os.path.getmtime)
+    return {'at': int(os.path.getmtime(files[-1])), 'size': os.path.getsize(files[-1]), 'count': len(files)} if files else None
+
+
+def now_part():
+    prev = kv('prev', {})
+    dtm = NOW - prev.get('t', 0)
+    if dtm > 900:
+        prev, dtm = {}, 0
+    t, io = cpu_ticks(), io_bytes()
+    cpu = {}
+    if dtm:
+        d = [a - b for a, b in zip(t, prev['cpu'])]
+        tot = sum(d) or 1
+        cpu = {'busy': round(100 * (tot - d[3] - d[4]) / tot, 1), 'sys': round(100 * (d[2] + d[5] + d[6]) / tot, 1), 'iowait': round(100 * d[4] / tot, 1)}
+    rate = [round((a - b) / dtm / 1e6, 3) if dtm and a >= b else None for a, b in zip(io, prev.get('io', io))]
+    boxes, usage = containers(prev.get('cg', {}), dtm)
+    put('prev', {'t': NOW, 'cpu': t, 'io': io, 'cg': usage})
+
+    mi = {k: int(v) * 1024 for k, v in re.findall(r'^(\w+):\s+(\d+) kB', read('/proc/meminfo'), re.M)}
+    vfs = os.statvfs('/')
+    load = [float(x) for x in read('/proc/loadavg').split()[:3]]
+    kept = sh(['systemctl', 'show', '-p', 'MemoryCurrent', '--value', 'brawlzone-reserve-memory.service']).strip()
+    home, rot = probe('/'), ['/', '/brawlers/shelly', '/pt', '/rewards', '/tier-list/ranked']
+    pages = kv('pages', {})
+    p = probe(rot[int(NOW // 60) % len(rot)], direct=True)
+    pages[p['path']] = {**p, 'at': int(NOW)}
+    put('pages', pages)
+
+    pg = {}
+    try:
+        pg = sql('brawlzone', '''select json_build_object('conn', count(*) filter (where datname is not null), 'active', count(*) filter (where state='active' and pid<>pg_backend_pid()),
+          'slow', coalesce(max(extract(epoch from now()-query_start)) filter (where state='active' and pid<>pg_backend_pid() and backend_type='client backend'),0)::int,
+          'max', current_setting('max_connections')::int, 'hit', (select round(100.0*sum(blks_hit)/nullif(sum(blks_hit+blks_read),0),1) from pg_stat_database)) from pg_stat_activity;
+          select coalesce(json_agg(r order by r.started desc),'[]') from (select extract(epoch from started_at)::int started, extract(epoch from finished_at)::int finished, status, players_sampled players, battles_recorded battles
+            from aggregation_runs where started_at > (now() at time zone 'utc') - interval '48 hours') r;''', timeout=40)
+        pg, runs = pg[0], pg[1]
+    except Exception as e:
+        print('postgres:', str(e)[:200])
+        runs = None
+    access()
+    by = {c['name']: c for c in boxes}
+    g = lambda n, k: (by.get(n) or {}).get(k)
+    mem_used = mi['MemTotal'] - mi['MemAvailable']
+    disk_pct = 100 * (1 - vfs.f_bavail / vfs.f_blocks)
+    db.execute('insert or replace into sample values(' + ','.join('?' * 19) + ')',
+               (int(NOW), cpu.get('busy'), cpu.get('sys'), cpu.get('iowait'), load[0], round(100 * mem_used / mi['MemTotal'], 1), round(disk_pct, 1), *rate,
+                g('app', 'cpu'), g('app', 'mem'), g('db', 'cpu'), g('db', 'mem'), home['ms'], p['ms'], pg.get('conn'), pg.get('slow')))
+
+    work, failed = jobs()
+    dep, bak = deploy(), backup()
+    mins = db.execute('select sum(n), sum(refused), sum(err), sum(bots), sum(secs), sum(slow) from req where ts>=?', (int(NOW) - 600,)).fetchone()
+    problems = []
+
+    def bad(level, title, detail=''):
+        problems.append({'level': level, 'title': title, 'detail': detail})
+    if home['code'] != 200:
+        bad('critical', f"The site answers {home['code'] or 'nothing'}", 'Home page, through Cloudflare')
+    elif home['ms'] > 3000:
+        bad('serious', f"The site is slow: {home['ms'] / 1000:.1f} s", 'Home page, through Cloudflare')
+    for c in pages.values():
+        if c['code'] != 200 and NOW - c['at'] < 600:
+            bad('serious', f"{c['path']} answers {c['code']}", 'Asked the server directly')
+    for n in ('app', 'db', 'caddy', 'umami'):
+        c = by.get(n)
+        if not c or c['state'] != 'running' or c['health'] == 'unhealthy':
+            bad('critical', f'{n} is {"down" if not c else c["health"] or c["state"]}', 'Docker container')
+    if load[2] > 6:
+        bad('warning', f'Busy for a while: load {load[2]:.1f}', 'Average of the last 15 minutes, on 2 cores')
+    if disk_pct > 80:
+        bad('serious', f'Disk {disk_pct:.0f}% full')
+    if mi['MemAvailable'] < 0.08 * mi['MemTotal']:
+        bad('serious', 'Memory almost full', f"{mi['MemAvailable'] / 1e9:.1f} GB left")
+    if pg.get('slow', 0) > 300:
+        bad('warning', f"A database query has run for {pg['slow'] // 60} min")
+    done = [r for r in runs or [] if r['finished'] and r['status'] != 'failed']
+    if runs is not None and (not done or NOW - done[0]['finished'] > 5 * 3600):
+        bad('serious', 'Battle data is old', 'No good sampler run in the last 5 hours')
+    if not bak or NOW - bak['at'] > 30 * 3600:
+        bad('serious', 'No backup in the last day')
+    for u in failed:
+        bad('warning', f'Job failed: {u.removeprefix("brawlzone-").removesuffix(".service")}', 'Last run ended with an error')
+    if mins[0] and (mins[2] or 0) > 20:
+        bad('serious', f'{mins[2]} server errors in 10 minutes')
+    if (mins[1] or 0) > 2000:
+        top = db.execute("select key from req_dim where kind='path' and hour>=? group by key order by sum(n) desc limit 1", (int(NOW) // 3600 * 3600,)).fetchone()
+        bad('warning', f'A crawler is hitting {top[0] if top else "the site"}', f'{mins[1]:,} requests refused in the last 10 minutes')
+    # Formats switched off on purpose; the health check still waits for them.
+    retired = re.compile(r'TikTok (build|trio) |brawlzone-weekly\.timer|^The weekly Ranked report')
+    for m in read('/var/lib/brawlzone/health.state').split('\n')[0].split(';'):
+        if m and m != 'ok' and not retired.search(m):
+            bad('warning', re.sub(r'\bN(?=[A-Za-z]?\b)', '…', m), 'From the 10-minute health check')
+
+    save('now', {
+        'cpu': cpu, 'cores': os.cpu_count(), 'load': load, 'uptime': int(float(read('/proc/uptime').split()[0])),
+        'mem': {'total': mi['MemTotal'], 'used': mem_used, 'cache': mi['Cached'] + mi.get('SReclaimable', 0), 'free': mi['MemFree'], 'kept': int(kept) if kept.isdigit() else None},
+        'disk': {'total': vfs.f_blocks * vfs.f_frsize, 'free': vfs.f_bavail * vfs.f_frsize, 'pct': round(disk_pct, 1)},
+        'io': dict(zip(('read', 'write', 'rx', 'tx'), rate)), 'containers': boxes, 'home': home, 'pages': sorted(pages.values(), key=lambda x: rot.index(x['path']) if x['path'] in rot else 9),
+        'pg': pg, 'runs': runs, 'jobs': work, 'deploy': dep, 'backup': bak, 'problems': problems,
+        'req10': dict(zip(('n', 'refused', 'err', 'bots', 'secs', 'slow'), mins))})
+
+
+# ------------------------------------------------------------ server history
+
+SERIES = ['cpu', 'iowait', 'load', 'mem', 'disk', 'read_mb', 'write_mb', 'rx_mb', 'tx_mb', 'app_cpu', 'app_mem', 'db_cpu', 'db_mem', 'home_ms', 'page_ms', 'db_conn']
+
+
+def backfill():
+    """The box already kept 10-minute records (sysstat): start the charts with them."""
+    for path in sorted(glob.glob('/var/log/sysstat/sa[0-9][0-9]')):
+        try:
+            stats = json.loads(sh(['sadf', '-j', path, '--', '-u', '-r', '-q', '-b', '-n', 'DEV'], timeout=60))['sysstat']['hosts'][0]['statistics']
+        except (ValueError, KeyError, IndexError):
+            continue
+        for s in stats:
+            try:
+                ts = int(dt.datetime.strptime(s['timestamp']['date'] + s['timestamp']['time'], '%Y-%m-%d%H:%M:%S').replace(tzinfo=dt.UTC).timestamp())
+                c, m, b = s['cpu-load'][0], s['memory'], s['io']
+                net = [n for n in s['network']['net-dev'] if re.match(r'(en|eth)', n['iface'])]
+                row = (100 - c['idle'] - c['iowait'], c['system'], c['iowait'], s['queue']['ldavg-1'], 100 * (1 - m['avail'] / 12213000),
+                       b['io-reads']['bread'] * 512 / 1e6, b['io-writes']['bwrtn'] * 512 / 1e6, sum(n['rxkB'] for n in net) / 1e3, sum(n['txkB'] for n in net) / 1e3)
+            except (KeyError, IndexError, ValueError):
+                continue
+            db.execute('insert or ignore into sample(ts,cpu,sys,iowait,load,mem,read_mb,write_mb,rx_mb,tx_mb) values(?,?,?,?,?,?,?,?,?,?)', (ts, *row))
+    put('backfilled', True)
+
+
+def server_part():
+    if not kv('backfilled'):
+        backfill()
+    out = {}
+    for name, span, step in (('3h', 3 * 3600, 60), ('24h', 86400, 600), ('7d', 7 * 86400, 3600), ('30d', 30 * 86400, 4 * 3600)):
+        cols = ', '.join(f'round(avg({c}),2)' for c in SERIES)
+        rows = db.execute(f'select ts/{step}*{step} b, {cols} from sample where ts>=? group by b order by b', (int(NOW) - span,)).fetchall()
+        rq = db.execute(f'''select ts/{step}*{step} b, round(sum(n)*60.0/{step},1), round(sum(refused)*60.0/{step},1), round((sum(err)+0.0)*60/{step},2), round(sum(bots)*60.0/{step},1),
+          round(1000*sum(secs)/max(sum(n),1)) from req where ts>=? and ts<? group by b order by b''', (int(NOW) - span, int(NOW) // 60 * 60)).fetchall()
+        out[name] = {'step': step, 'ts': [r[0] for r in rows], **{c: [r[i + 1] for r in rows] for i, c in enumerate(SERIES)},
+                     'req': {'ts': [r[0] for r in rq], 'n': [r[1] for r in rq], 'refused': [r[2] for r in rq], 'err': [r[3] for r in rq], 'bots': [r[4] for r in rq], 'ms': [r[5] for r in rq]}}
+        if span >= 86400:
+            top = {}
+            for kind in ('path', 'agent', 'country', 'status'):
+                top[kind] = db.execute('select key, sum(n) s from req_dim where kind=? and hour>=? group by key order by s desc limit 14', (kind, int(NOW) - span)).fetchall()
+            out[name]['top'] = top
+    part(out, 'tables', lambda: {'size': sql('brawlzone', "select json_build_object('db', pg_database_size('brawlzone'), 'umami', pg_database_size('umami'), 'top', (select json_agg(t) from (select relname name, n_live_tup rows_, pg_total_relation_size(relid) bytes from pg_stat_user_tables order by 3 desc limit 8) t));")[0]})
+    db.execute('delete from sample where ts<?', (int(NOW) - 120 * 86400,))
+    db.execute('delete from req where ts<?', (int(NOW) - 120 * 86400,))
+    db.execute('delete from req_dim where hour<?', (int(NOW) - 31 * 86400,))
+    save('server', out)
+
+
+# ------------------------------------------------------------------ visitors
+
+# A person: two pages, or a tap, and not one of the known robots. Umami's own
+# total is mostly robots (Linux desktops and two odd screen sizes).
+PASSIVE = "('ad_fill','notify_nudge_shown','yt_card_shown','giveaway_banner','giveaway_error')"
+LANG = "regexp_replace(split_part(e.url_path,'#',1),'^/(es|pt|tr|de|ru|fr)(?=/|$)','')"
+
+TRAFFIC = f'''
+create temp table ev as select e.session_id sid, e.created_at at, (e.created_at at time zone 'utc')::date d, e.event_type t, coalesce(nullif({LANG},''),'/') path, e.event_name n,
+  nullif(regexp_replace(lower(coalesce(e.referrer_domain,'')),'^www\\.',''),'') ref, s.country, s.device, s.os, s.language,
+  (s.os is distinct from 'Linux' and s.screen not in ('288x448','1600x1600')) ok
+ from website_event e join session s on s.session_id=e.session_id
+ where e.created_at >= date_trunc('day', now() at time zone 'utc') - interval '179 days' and e.event_type in (1,2)
+  and coalesce(e.event_name,'') not like 'app\\_%' and coalesce(e.event_name,'') not like 'panel\\_%'
+  and e.url_path !~ '/bubble/panel' and split_part(e.url_path,'#',1) !~ '/app/?$';
+create temp table day as select sid, d, count(*) filter (where t=1) v, count(*) filter (where t=2 and n not in {PASSIVE}) a, bool_and(ok) ok from ev group by 1,2;
+create temp table ppl as select sid, d, v from day where ok and (v>=2 or a>=1);
+create index on ppl(sid,d); analyze ppl; analyze ev;
+select json_build_object('days', (select json_agg(x order by d) from (select d, count(*) n, sum(v) v from ppl where d>=current_date-89 group by d) x),
+  'all', (select json_agg(x order by d) from (select d, count(*) n from day where d>=current_date-89 group by d) x));
+select json_build_object('now', (select count(distinct sid) from ev where ok and at>now()-interval '5 minutes'), 'half', (select count(distinct sid) from ev where ok and at>now()-interval '30 minutes'),
+  'today', (select count(*) from ppl where d=(now() at time zone 'utc')::date),
+  'yesterday', (select count(*) from (select sid from ev where ok and d=(now() at time zone 'utc')::date-1 and at<now()-interval '1 day' group by sid having count(*) filter (where t=1)>=2 or count(*) filter (where t=2 and n not in {PASSIVE})>=1) y),
+  'hours', (select json_agg(x order by h) from (select extract(epoch from date_trunc('hour',at))::bigint h, count(distinct e.sid) n from ev e join ppl p on p.sid=e.sid and p.d=e.d where at>now()-interval '48 hours' group by 1) x));
+'''
+
+
+def top_sql(n):
+    w = f"e.d > (now() at time zone 'utc')::date-{n}"
+    j = f'ev e join ppl p on p.sid=e.sid and p.d=e.d where {w}'
+    one = lambda col, extra='', lim=12: f"(select json_agg(x) from (select {col} k, count(distinct e.sid) n from {j} {extra} group by 1 order by 2 desc limit {lim}) x)"
+    return f'''select json_build_object('people', (select count(distinct sid) from ppl e where {w}), 'before', (select count(distinct sid) from ppl where d<=(now() at time zone 'utc')::date-{n} and d>(now() at time zone 'utc')::date-{2 * n}),
+      'pages', {one('e.path', 'and e.t=1', 15)}, 'countries', {one("coalesce(e.country,'?')")}, 'devices', {one("coalesce(e.os,'?')", '', 7)}, 'langs', {one("split_part(coalesce(e.language,'?'),'-',1)", '', 8)},
+      'taps', {one('e.n', f'and e.t=2 and e.n not in {PASSIVE}', 14)},
+      'refs', (select json_agg(x) from (select coalesce(r,'Direct or app') k, count(*) n from (select e.sid, min(e.ref) filter (where e.ref not like '%brawlzone%') r from {j} group by 1) q group by 1 order by 2 desc limit 14) x));
+'''
+
+
+def traffic_part():
+    rows = sql('umami', TRAFFIC + ''.join(top_sql(n) for n in (7, 30, 90)))
+    save('traffic', {'days': rows[0]['days'], 'all': rows[0]['all'], 'live': rows[1], '7': rows[2], '30': rows[3], '90': rows[4]})
+
+
+# ------------------------------------------------------------------- the app
+
+APP = '''
+create temp table ap as select e.event_id, e.created_at at, (e.created_at at time zone 'utc')::date d, e.event_name n, max(x.string_value) filter (where x.data_key='iid') iid,
+  max(x.string_value) filter (where x.data_key='v') v, max(x.string_value) filter (where x.data_key='src') src, max(s.country) country
+ from website_event e join event_data x on x.website_event_id=e.event_id join session s on s.session_id=e.session_id
+ where e.event_name like 'app\\_%' and x.data_key in ('iid','v','src') group by e.event_id, e.created_at, e.event_name;
+delete from ap where iid is null or src is distinct from 'play' or v like '%test%';
+create temp table f as select iid, min(d) d from ap where n='app_first_open' group by 1;
+create temp table seen as select distinct iid, d from ap;
+select json_build_object('ever', (select count(distinct iid) from ap), 'since', (select min(d) from ap),
+ 'now', (select count(distinct iid) from ap where at>now()-interval '30 minutes'),
+ 'd1', (select count(distinct iid) from ap where d=(now() at time zone 'utc')::date), 'd7', (select count(distinct iid) from ap where at>now()-interval '7 days'), 'p7', (select count(distinct iid) from ap where at<=now()-interval '7 days' and at>now()-interval '14 days'),
+ 'd30', (select count(distinct iid) from ap where at>now()-interval '30 days'),
+ 'new7', (select count(*) from f where d>(now() at time zone 'utc')::date-7), 'newp7', (select count(*) from f where d<=(now() at time zone 'utc')::date-7 and d>(now() at time zone 'utc')::date-14),
+ 'days', (select json_agg(x order by d) from (select d, count(distinct iid) n from ap group by d) x),
+ 'new', (select json_agg(x order by d) from (select d, count(*) n from f group by d) x),
+ 'versions', (select json_agg(x) from (select v k, count(*) n from (select distinct on (iid) iid, v from ap where at>now()-interval '7 days' order by iid, at desc) q group by 1 order by 2 desc limit 8) x),
+ 'countries', (select json_agg(x) from (select coalesce(country,'?') k, count(distinct iid) n from ap where at>now()-interval '30 days' group by 1 order by 2 desc limit 12) x),
+ 'features', (select json_agg(x) from (select n k, count(distinct iid) n from ap where at>now()-interval '7 days' group by 1 order by 2 desc limit 24) x),
+ 'back', (select json_build_object('n', count(*), 'next', count(*) filter (where exists(select 1 from seen s where s.iid=f.iid and s.d>f.d))) from f where d<=(now() at time zone 'utc')::date-2),
+ 'week', (select json_build_object('n', count(*), 'next', count(*) filter (where exists(select 1 from seen s where s.iid=f.iid and s.d>=f.d+7))) from f where d<=(now() at time zone 'utc')::date-8),
+ 'funnel', (select json_build_object('open', count(*), 'tag', count(*) filter (where exists(select 1 from ap a where a.iid=f.iid and a.n='app_tag_set')), 'bubble', count(*) filter (where exists(select 1 from ap a where a.iid=f.iid and a.n='app_bubble_start')),
+    'play', count(*) filter (where exists(select 1 from ap a where a.iid=f.iid and a.n='app_play'))) from f where d>(now() at time zone 'utc')::date-30));
+select json_build_object('taps', (select json_agg(x) from (select coalesce(x.string_value,'?') k, count(distinct e.session_id) n from website_event e left join event_data x on x.website_event_id=e.event_id and x.data_key='from'
+   where e.event_name='play_store' and e.created_at>now()-interval '30 days' group by 1 order by 2 desc limit 12) x),
+ 'tapdays', (select json_agg(x order by d) from (select (created_at at time zone 'utc')::date d, count(distinct session_id) n from website_event where event_name='play_store' and created_at>now()-interval '90 days' group by 1) x));
+'''
+
+
+def app_part():
+    a, b = sql('umami', APP)
+    # A Supporter row made by a test build has a made-up receipt.
+    c = sql('brawlzone', '''select json_build_object('supporters', (select count(*) from bubble_supporters where token_hash not in (encode(sha256(('qa-test-'||tag)::bytea),'hex'), encode(sha256(('qa-test-'||ltrim(tag,'#'))::bytea),'hex'))),
+      'push', (select count(*) from push_subscriptions), 'invites', (select count(*) from bubble_invite_accepts),
+      'giveaway', (select json_build_object('people', count(*), 'week', count(*) filter (where created_at>(now() at time zone 'utc')-interval '7 days')) from giveaway_entries where giveaway=(select giveaway from giveaway_entries order by created_at desc limit 1)),
+      'players', (select count(*) from sampled_players), 'battles', (select n_live_tup from pg_stat_user_tables where relname='battle_samples'));''')[0]
+    store = {**a, **b, **c}
+    part(store, 'store', play_page) if int(NOW // 600) % 6 == 0 or not kv('last:store') else store.update(store=kv('last:store'))
+    save('app', store)
+
+
+def play_page():
+    req = urllib.request.Request('https://play.google.com/store/apps/details?id=net.brawlzone.bubble&hl=en&gl=US', headers={'User-Agent': 'Mozilla/5.0'})
+    s = urllib.request.urlopen(req, timeout=30).read().decode('utf8', 'replace')
+    grab = lambda rx: (re.search(rx, s) or [None, None])[1]
+    return {'downloads': grab(r'>([\d,.KM]+\+)</div><div[^>]*>Downloads'), 'rating': grab(r'Rated ([\d.]+) stars'), 'version': grab(r'\[\[\["(\d+\.\d+(?:\.\d+)?)"\]\]'), 'updated': grab(r'Updated on</div><div[^>]*>([^<]+)')}
+
+
+# -------------------------------------------------------------------- social
+
+def youtube():
+    key = secret('.brawlzone-youtube-key.json', 'api_key')
+    api = lambda path, **p: get(f'https://www.googleapis.com/youtube/v3/{path}?' + urllib.parse.urlencode({**p, 'key': key}))
+    s = api('channels', part='statistics', id=YT_CHANNEL)['items'][0]['statistics']
+    ids, page = [], ''
+    for _ in range(3):
+        r = api('playlistItems', part='contentDetails', playlistId=YT_UPLOADS, maxResults=50, pageToken=page)
+        ids += [i['contentDetails']['videoId'] for i in r['items']]
+        page = r.get('nextPageToken', '')
+        if not page:
+            break
+    vids = []
+    for i in range(0, len(ids), 50):
+        for v in api('videos', part='snippet,statistics', id=','.join(ids[i:i + 50]))['items']:
+            vids.append({'t': v['snippet']['title'][:90], 'u': f"https://youtube.com/shorts/{v['id']}", 'at': iso(v['snippet']['publishedAt']), 'v': int(v['statistics'].get('viewCount', 0)), 'l': int(v['statistics'].get('likeCount', 0))})
+    day_put('yt_subs', TODAY, int(s['subscriberCount'])); day_put('yt_views', TODAY, int(s['viewCount']))
+    return {'subs': int(s['subscriberCount']), 'views': int(s['viewCount']), 'videos': int(s['videoCount']), 'posts': vids}
+
+
+def instagram():
+    tok = secret('.brawlzone-instagram.json', 'access_token')
+    api = lambda path, **p: get(f'https://graph.instagram.com/{path}?' + urllib.parse.urlencode({**p, 'access_token': tok}))
+    me = api('me', fields='followers_count,media_count')
+    day_put('ig_followers', TODAY, me['followers_count'])
+    have = {d for d, _ in days('ig_views', 30)}
+    for i in range(29, -1, -1):
+        d = TODAY - dt.timedelta(days=i)
+        if i > 1 and str(d) in have:
+            continue
+        start = int(dt.datetime.combine(d, dt.time(), dt.UTC).timestamp())
+        r = api('me/insights', metric='views,reach,total_interactions,profile_links_taps', period='day', metric_type='total_value', since=start, until=min(start + 86400, int(NOW)))
+        for m in r['data']:
+            day_put({'views': 'ig_views', 'reach': 'ig_reach', 'total_interactions': 'ig_inter', 'profile_links_taps': 'ig_links'}[m['name']], d, (m.get('total_value') or {}).get('value'))
+    month = {m['name']: (m.get('total_value') or {}).get('value') for m in api('me/insights', metric='views,reach,total_interactions,profile_links_taps', period='day', metric_type='total_value', since=int(NOW) - 30 * 86400, until=int(NOW))['data']}
+    posts = []
+    for m in api('me/media', fields='id,timestamp,like_count,comments_count,caption,permalink', limit=40)['data']:
+        try:
+            ins = {x['name']: x['values'][0]['value'] for x in api(f"{m['id']}/insights", metric='views,shares')['data']}
+        except urllib.error.HTTPError:
+            ins = {}
+        posts.append({'t': (m.get('caption') or '').split('\n')[0][:90], 'u': m['permalink'], 'at': iso(m['timestamp'].replace('+0000', '+00:00')), 'v': ins.get('views'), 's': ins.get('shares'), 'l': m.get('like_count', 0)})
+    return {'followers': me['followers_count'], 'posts_n': me['media_count'], 'month': month, 'posts': posts}
+
+
+def tiktok():
+    v = json.loads(read(f'{HOME}/.brawlzone-tiktok-videos.json'))['videos']
+    return {'posts': [{'t': (x.get('title') or '')[:90], 'u': f"https://www.tiktok.com/@brawlzone.net/video/{x['id']}", 'at': x['create_time'], 'v': x.get('view_count', 0), 'l': x.get('like_count', 0)} for x in v],
+            'read': int(os.path.getmtime(f'{HOME}/.brawlzone-tiktok-videos.json'))}
+
+
+def discord():
+    r = get(f'https://discord.com/api/v10/invites/{DISCORD_INVITE}?with_counts=true')
+    day_put('discord', TODAY, r['approximate_member_count'])
+    return {'members': r['approximate_member_count'], 'online': r['approximate_presence_count']}
+
+
+def telegram():
+    t = json.loads(read(f'{HOME}/.brawlzone-telegram'))
+    chans = t['channels'].values() if isinstance(t['channels'], dict) else t['channels']
+    n = sum(get(f"https://api.telegram.org/bot{t['token']}/getChatMemberCount?chat_id={urllib.parse.quote(str(c.get('id') if isinstance(c, dict) else c))}")['result'] for c in chans)
+    day_put('telegram', TODAY, n)
+    return {'members': n}
+
+
+def social_part():
+    for line in read('/var/lib/brawlzone/social-history.jsonl').splitlines():
+        j = json.loads(line)
+        for k in ('yt_subs', 'yt_views', 'ig_followers'):
+            if j.get(k) is not None:
+                db.execute('insert or ignore into daily values(?,?,?)', (k, j['date'], j[k]))
+    out = {}
+    for k, fn in (('youtube', youtube), ('instagram', instagram), ('tiktok', tiktok), ('discord', discord), ('telegram', telegram)):
+        part(out, k, fn)
+    out['days'] = {k: days(k) for k in ('yt_subs', 'yt_views', 'ig_followers', 'ig_views', 'ig_reach', 'ig_links', 'discord', 'telegram')}
+    save('social', out)
+
+
+# ---------------------------------------------------------- search and money
+
+def google():
+    k = json.loads(read(f'{HOME}/.brawlzone-search.json'))
+    b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'=')
+    t = int(time.time())
+    head = b64(b'{"alg":"RS256","typ":"JWT"}') + b'.' + b64(json.dumps({'iss': k['client_email'], 'scope': 'https://www.googleapis.com/auth/webmasters.readonly', 'aud': k['token_uri'], 'iat': t, 'exp': t + 3600}).encode())
+    fd, kp = tempfile.mkstemp()
+    os.write(fd, k['private_key'].encode()); os.close(fd)
+    try:
+        sig = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', kp], input=head, capture_output=True, check=True).stdout
+    finally:
+        os.unlink(kp)
+    tok = get(k['token_uri'], data=urllib.parse.urlencode({'grant_type': 'urn:ietf:params:oauth:grant-type:jwt-bearer', 'assertion': (head + b'.' + b64(sig)).decode()}).encode())['access_token']
+
+    def q(dims, n, limit):
+        body = {'startDate': str(TODAY - dt.timedelta(days=n)), 'endDate': str(TODAY), 'dimensions': dims, 'rowLimit': limit}
+        return get('https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Abrawlzone.net/searchAnalytics/query', {'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'}, json.dumps(body).encode()).get('rows', [])
+    row = lambda r: {'k': r['keys'][0].replace(SITE, '') or '/', 'c': r['clicks'], 'i': r['impressions'], 'p': round(r['position'], 1)}
+    return {'days': [row(r) for r in q(['date'], 90, 100)], 'queries': [row(r) for r in q(['query'], 28, 15)], 'pages': [row(r) for r in q(['page'], 28, 12)]}
+
+
+def adsterra():
+    key = secret('.brawlzone-adsterra')
+    api = lambda by: get(f'https://api3.adsterratools.com/publisher/stats.json?domain={ADSTERRA_SITE}&start_date={max(dt.date(2026, 12, 3), TODAY - dt.timedelta(days=89))}&finish_date={TODAY}&group_by[]={by}', {'X-API-Key': key})['items']
+    return {'days': [[r['date'], r['revenue'], r['impression']] for r in api('date')],
+            'countries': sorted(([r['country'], r['revenue'], r['impression']] for r in api('country')), key=lambda r: -r[1])[:10]}
+
+
+def outreach():
+    rows = list(csv.DictReader(open(f'{HOME}/ops/creators.csv', encoding='utf-8')))
+    sent = [r for r in rows if r['sent']]
+    by = collections.Counter(r['sent'] for r in sent)
+    return {'sent': len(sent), 'replies': sum(1 for r in sent if r['reply'] and not r['reply'].startswith('skip')), 'days': sorted(by.items())}
+
+
+def growth_part():
+    out = {}
+    for k, fn in (('google', google), ('adsterra', adsterra), ('outreach', outreach)):
+        part(out, k, fn)
+    save('growth', out)
+
+
+def page():
+    """The page itself comes from the live checkout, so a deploy updates it."""
+    for src in glob.glob(f'{REPO}/deploy/dashboard/*'):
+        dest = f'{ROOT}/www/{os.path.basename(src)}'
+        with open(src, 'rb') as f:
+            new = f.read()
+        if not os.path.exists(dest) or open(dest, 'rb').read() != new:
+            with open(dest + '.tmp', 'wb') as f:
+                f.write(new)
+            os.replace(dest + '.tmp', dest)
+
+
+PARTS = [('now', 0, now_part), ('server', 290, server_part), ('traffic', 590, traffic_part), ('app', 590, app_part), ('social', 3590, social_part), ('growth', 3590, growth_part)]
+
+if __name__ == '__main__':
+    force, rc = '--all' in sys.argv, 0
+    page()
+    due = kv('due', {})
+    for name, every, fn in PARTS:
+        if not force and NOW - due.get(name, 0) < every:
+            continue
+        # Heavy reads wait while the box is struggling; the minute numbers never do.
+        if name not in ('now', 'server') and not force and os.getloadavg()[0] > 8 and NOW - due.get(name, 0) < 4 * 3600:
+            continue
+        t0 = time.time()
+        try:
+            fn()
+        except Exception as e:
+            print(f'{name} FAILED: {type(e).__name__}: {str(e)[:300]}')
+            rc = 1
+        due[name] = NOW
+        put('due', due)
+        db.commit()
+        if force:
+            print(f'{name}: {time.time() - t0:.1f}s')
+    sys.exit(rc if force else 0)

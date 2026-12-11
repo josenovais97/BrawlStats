@@ -27,3 +27,14 @@ ssh brawlzone 'cd ~/brawlstats && ./deploy/bootstrap.sh'
 - Database dumps — `~/backups` on the box, pulled to the dev machine daily.
 
 Both are what you need to restore; neither belongs in a public repo.
+
+## The private status page (2026-12-11)
+
+`brawlzone-dashboard` runs every minute and writes totals (the box, jobs,
+visitors, the Bubble app, social, ad money) as JSON to
+`/var/lib/brawlzone/ops/www/data`; `deploy/dashboard/index.html` draws them at
+brawlzone.net/ops. The routes, the password hash and the cookie live on the box
+in `/var/lib/brawlzone/ops/caddy/dashboard.caddy` (the Caddyfile imports that
+folder), the password in `~/.brawlzone-dashboard`. It sits under `/api/`
+because Cloudflare's cache rule skips that path. New numbers go into the script
+as totals only: no tags, names, emails or addresses.

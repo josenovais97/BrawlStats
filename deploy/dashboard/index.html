@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1333">
+<title>BrawlZone HQ</title>
+<link rel="icon" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<style>
+@font-face { font-family: Lilita; src: url(/fonts/LilitaOne-Regular.ttf); font-display: swap }
+@font-face { font-family: Nunito; src: url(nunito.woff2) format('woff2'); font-weight: 200 1000; font-display: swap }
+:root {
+  color-scheme: dark;
+  --bg: #0b1333; --card: #141d4a; --card-2: #1b2660; --line: #25326f; --ink: #050a1f;
+  --text: #eef1fa; --soft: #a9b5e0; --gold: #ffc53d;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --track: #22306c;
+  --good: #35d07f; --warning: #fbb315; --serious: #f18a59; --critical: #ff6b6d;
+}
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { background: var(--bg); color: var(--text); font: 600 15px/1.45 Nunito, system-ui, sans-serif; min-height: 100dvh; padding-bottom: calc(76px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent }
+h1, h2, h3 { font-family: Lilita, Nunito, sans-serif; font-weight: 400; letter-spacing: .01em; text-wrap: balance }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
+a { color: inherit }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px }
+
+header { position: sticky; top: 0; z-index: 20; background: rgb(11 19 51 / .94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: calc(10px + env(safe-area-inset-top)) 16px 10px }
+.top { max-width: 1240px; margin: auto; display: flex; align-items: center; gap: 12px }
+.top img { width: 34px; height: 34px; border-radius: 9px }
+.top h1 { font-size: 21px; line-height: 1.1 }
+.top .age { font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums }
+.pill { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 99px; background: var(--card-2); font-weight: 800; font-size: 13px; white-space: nowrap }
+.pill svg { width: 16px; height: 16px }
+
+nav { position: fixed; inset: auto 0 0; z-index: 20; background: rgb(11 19 51 / .97); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(6, 1fr) }
+nav button { display: grid; justify-items: center; gap: 3px; padding: 7px 2px 5px; border-radius: 12px; font-size: 11px; font-weight: 800; color: var(--soft) }
+nav svg { width: 22px; height: 22px }
+nav button[aria-current=page] { color: var(--ink); background: var(--gold) }
+
+main { max-width: 1240px; margin: auto; padding: 16px }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px }
+.bar h2 { font-size: 26px; line-height: 1.1; margin-right: auto }
+.seg { display: inline-flex; background: var(--card); border-radius: 11px; padding: 3px }
+.seg button { padding: 7px 13px; border-radius: 8px; font-weight: 800; font-size: 13px; color: var(--soft) }
+.seg button[aria-pressed=true] { background: var(--card-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line) }
+h3.group { font-size: 19px; margin: 26px 0 10px }
+.grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.card { background: var(--card); border-radius: 16px; padding: 14px; min-width: 0 }
+.card > .head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px }
+.card > .head b { font-weight: 800; font-size: 15px; line-height: 1.25 }
+.card > .head .fig { margin-left: auto; font-weight: 800; font-size: 19px; white-space: nowrap }
+.note { color: var(--soft); font-size: 12.5px; margin-top: 10px }
+.tile .l { color: var(--soft); font-size: 13px; line-height: 1.25 }
+.tile .v { font-size: 30px; font-weight: 800; line-height: 1.15; margin-top: 2px; letter-spacing: -.01em }
+.tile .v small { font-size: 15px; color: var(--soft); font-weight: 700; letter-spacing: 0 }
+.tile .d { font-size: 12.5px; color: var(--soft); margin-top: 3px }
+.tile svg.spark { display: block; width: 100%; height: 30px; margin-top: 8px }
+.up { color: #5fe09b; font-weight: 800 } .down { color: #ff9a9b; font-weight: 800 }
+
+.problems { display: grid; gap: 8px; margin-bottom: 14px; padding: 0; list-style: none }
+.problems li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; background: var(--card); border-radius: 14px; padding: 11px 14px; align-items: center }
+.problems svg { width: 22px; height: 22px }
+.problems b { font-weight: 800 } .problems span { grid-column: 2; color: var(--soft); font-size: 13px }
+
+.meter { margin-top: 10px } .meter:first-of-type { margin-top: 2px }
+.meter .row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px }
+.meter .row span:last-child { color: var(--soft); text-align: right; white-space: nowrap }
+.track { height: 10px; border-radius: 99px; background: var(--track); margin-top: 5px; overflow: hidden }
+.track i { display: block; height: 100%; border-radius: 99px; background: var(--s1) }
+
+.rank { list-style: none; padding: 0; display: grid; gap: 8px }
+.rank li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; font-size: 14px }
+.rank .k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .rank .n { font-variant-numeric: tabular-nums; font-weight: 800 }
+.rank .track { grid-column: 1 / -1; height: 6px; margin: 0; background: none } .rank .track i { border-radius: 0 4px 4px 0; min-width: 2px }
+
+.chart { position: relative; touch-action: pan-y }
+.chart svg { display: block; width: 100%; overflow: visible }
+.chart text { fill: var(--soft); font: 600 11px Nunito, system-ui, sans-serif; font-variant-numeric: tabular-nums }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--soft); margin-bottom: 6px }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; white-space: nowrap; box-shadow: 0 6px 20px rgb(0 0 0 / .4) }
+.tip .t { color: var(--soft) } .tip b { font-weight: 800 } .tip i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle }
+.more { font-size: 12.5px; font-weight: 800; color: var(--soft); padding: 8px 0 2px; text-decoration: underline; text-underline-offset: 3px }
+
+.scroll { overflow-x: auto; margin: 0 -14px; padding: 0 14px }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px }
+th { text-align: left; color: var(--soft); font-weight: 700; font-size: 12.5px; white-space: nowrap }
+th, td { padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top } tr:last-child td { border-bottom: 0 }
+th.r, td.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap } td.r:last-child, th.r:last-child { padding-right: 0 }
+td .sub { display: block; color: var(--soft); font-size: 12.5px } td a { text-decoration-color: var(--line); text-underline-offset: 3px }
+.state { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap } .state svg { width: 15px; height: 15px }
+.empty { color: var(--soft); font-size: 14px; padding: 8px 0 }
+.loading { opacity: .5 }
+
+@media (min-width: 720px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)) } .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)) } .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)) } .grid .wide { grid-column: 1 / -1 } .card { padding: 16px } .scroll { margin: 0 -16px; padding: 0 16px } }
+@media (min-width: 1000px) {
+  body { padding-bottom: 24px }
+  nav { position: sticky; inset: auto; top: 57px; background: var(--bg); border: 0; border-bottom: 1px solid var(--line); display: flex; justify-content: center; gap: 4px; padding: 8px }
+  nav button { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; padding: 8px 16px } nav svg { width: 18px; height: 18px }
+}
+@media (prefers-reduced-motion: no-preference) { .track i { transition: width .4s } }
+</style>
+</head>
+<body>
+<header><div class="top">
+  <img src="/apple-icon.png" alt="">
+  <div><h1>BrawlZone HQ</h1><div class="age" id="age" aria-live="off">Loading…</div></div>
+  <button class="pill" id="pill" hidden></button>
+</div></header>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main"></main>
+<script>
+'use strict';
+/* ---------------------------------------------------------------- helpers */
+const $ = (s) => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+// Every label on this page is data from somewhere: it only ever becomes a text node.
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'style') el.style.cssText = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(3).filter((x) => x != null && x !== false).map((x) => (x instanceof Node ? x : String(x))));
+  return el;
+}
+function s(tag, props, ...kids) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(props || {})) if (v != null) el.setAttribute(k, v);
+  el.append(...kids.filter((x) => x != null).map((x) => (x instanceof Node ? x : String(x))));
+  return el;
+}
+const ICONS = {
+  home: 'M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+  people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.3M18 14.5a6.5 6.5 0 0 1 3.5 5.5',
+  phone: 'M7 2.5h10a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-17a1 1 0 0 1 1-1ZM11 18.5h2',
+  play: 'M3.5 5h17v14h-17zM10 9v6l5-3z',
+  coin: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM14.8 9.2c-.6-.9-1.6-1.2-2.8-1.2-1.6 0-2.8.8-2.8 2s1 1.700 2.800 2 2.900.8 2.900 2.100-1.200 2-2.900 2c-1.300 0-2.400-.4-3-1.400M12 6.500v11',
+  good: 'M5 12.500l4.500 4.500L19 7.500', warn: 'M12 4 2.500 20h19zM12 10v4.500M12 17.300h.01', bad: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM9 9l6 6M15 9l-6 6', run: 'M12 3a9 9 0 1 0 9 9M12 7v5l3 2',
+};
+const icon = (n, color) => s('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: color || 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }, s('path', { d: ICONS[n] }));
+const num = (n) => n == null ? '–' : Math.abs(n) >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + 'M' : Math.abs(n) >= 1e4 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'K' : Math.round(n).toLocaleString('en');
+const full = (n) => n == null ? '–' : Math.round(n).toLocaleString('en');
+const pct = (n) => n == null ? '–' : Math.round(n) + '%';
+const bytes = (b) => b == null ? '–' : b >= 1e12 ? (b / 1e12).toFixed(1) + ' TB' : b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b >= 1e6 ? Math.round(b / 1e6) + ' MB' : Math.round(b / 1e3) + ' KB';
+const ms = (v) => v == null ? '–' : v >= 1000 ? (v / 1000).toFixed(1) + ' s' : Math.round(v) + ' ms';
+const usd = (v) => v == null ? '–' : '$' + v.toFixed(2);
+const dur = (t) => t == null ? '–' : t < 90 ? Math.round(t) + ' s' : t < 5400 ? Math.round(t / 60) + ' min' : t < 172800 ? Math.round(t / 3600) + ' h' : Math.round(t / 86400) + ' days';
+const ago = (t) => t ? dur(Date.now() / 1000 - t) + ' ago' : 'never';
+const clock = (t) => new Date(t * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const day = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const when = (t) => new Date(t * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + clock(t);
+const sum = (a) => a.reduce((x, y) => x + (y || 0), 0);
+const iso = (t) => new Date(t).toISOString().slice(0, 10);
+const TODAY = () => iso(Date.now());
+const region = new Intl.DisplayNames(['en'], { type: 'region' }), lang = new Intl.DisplayNames(['en'], { type: 'language' });
+const country = (c) => { try { return c === '?' || c === 'XX' ? 'Unknown' : c === 'T1' ? 'Tor' : region.of(c); } catch { return c; } };
+const language = (c) => { try { return lang.of(c); } catch { return c; } };
+
+/** Change against the period before, as words a person would use. */
+function change(now, before, label) {
+  if (!before) return null;
+  const p = Math.round(100 * (now - before) / before);
+  return [h('span', { class: p >= 0 ? 'up' : 'down' }, (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p) + '%'), ' ' + label];
+}
+/** A value for each of the last n days, 0 or null where there is none. */
+function lastDays(rows, n, get, empty = 0) {
+  const m = new Map(rows.map((r) => [r.d ?? r[0] ?? r.k, r])), out = [];
+  for (let i = n - 1; i >= 0; i--) { const d = iso(Date.now() - i * 864e5), r = m.get(d); out.push([d, r ? get(r) : empty]); }
+  return out;
+}
+
+/* ----------------------------------------------------------------- pieces */
+const tile = (l, v, d, spark) => h('div', { class: 'card tile' }, h('div', { class: 'l' }, l), h('div', { class: 'v' }, v), d && h('div', { class: 'd' }, d), spark && sparkline(spark));
+function sparkline(vals) {
+  const v = vals.map((x) => x ?? 0), max = Math.max(...v, 1), w = 100 / v.length;
+  return s('svg', { class: 'spark', viewBox: '0 0 100 30', preserveAspectRatio: 'none', 'aria-hidden': 'true' }, ...v.map((x, i) => {
+    const t = Math.max(1, 28 * x / max); return s('rect', { x: i * w + w * .12, width: w * .76, y: 30 - t, height: t, rx: .8, fill: i === v.length - 1 ? 'var(--gold)' : '#3b4c98' });
+  }));
+}
+const card = (title, fig, ...body) => h('section', { class: 'card' }, h('div', { class: 'head' }, h('b', {}, title), fig != null && h('span', { class: 'fig' }, fig)), ...body);
+const note = (...t) => h('p', { class: 'note' }, ...t);
+const wide = (el) => (el.classList.add('wide'), el);
+function meter(label, value, max, right, limits) {
+  const p = max ? Math.min(100, 100 * value / max) : 0, [w, c] = limits || [101, 101];
+  return h('div', { class: 'meter', role: 'img', 'aria-label': `${label}: ${right}` }, h('div', { class: 'row' }, h('span', {}, label), h('span', {}, right)),
+    h('div', { class: 'track' }, h('i', { style: `width:${p}%;background:${p >= c ? 'var(--critical)' : p >= w ? 'var(--warning)' : limits ? 'var(--s1)' : 'var(--gold)'}` })));
+}
+function rank(rows, name = (x) => x, limit = 8) {
+  if (!rows?.length) return h('p', { class: 'empty' }, 'Nothing yet.');
+  const list = rows.map((r) => Array.isArray(r) ? r : [r.k, r.n]), max = Math.max(...list.map((r) => r[1]));
+  const item = ([k, n]) => h('li', {}, h('span', { class: 'k', title: name(k) }, name(k)), h('span', { class: 'n' }, full(n)), h('div', { class: 'track' }, h('i', { style: `width:${100 * n / max}%` })));
+  const ul = h('ul', { class: 'rank' }, list.slice(0, limit).map(item));
+  if (list.length <= limit) return ul;
+  const b = h('button', { class: 'more', onclick: () => { ul.append(...list.slice(limit).map(item)); b.remove(); } }, `Show ${list.length - limit} more`);
+  return h('div', {}, ul, b);
+}
+const table = (head, rows) => h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, head.map((x) => h('th', { class: x.startsWith('>') ? 'r' : null }, x.replace('>', ''))))), h('tbody', {}, rows.map((r) => h('tr', {}, r.map((c, i) => h('td', { class: head[i].startsWith('>') ? 'r' : null }, c)))))));
+const STATE = { good: ['good', 'var(--good)'], warn: ['warn', 'var(--warning)'], bad: ['bad', 'var(--critical)'], run: ['run', 'var(--gold)'] };
+const state = (k, text) => h('span', { class: 'state' }, icon(STATE[k][0], STATE[k][1]), text);
+
+/* ----------------------------------------------------------------- charts */
+function nice(max, n = 3) {
+  if (!(max > 0)) return [0, 1];
+  const raw = max / n, p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find((m) => m * p >= raw) * p, out = [];
+  for (let v = 0; v < max + step * .999; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+/**
+ * One chart. x: unix seconds or 'YYYY-MM-DD'. series: [{name, color, v}].
+ * Bars turn into a line when a phone has no room for them. `open` marks the
+ * last day as still running.
+ */
+function chart({ x, series, fmt = num, bars, height = 170, max, ref, open, label }) {
+  const isDay = typeof x[0] === 'string', box = h('div', { class: 'chart' }), colors = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+  series = series.map((q, i) => ({ color: colors[i], ...q }));
+  if (!x.length || series.every((q) => q.v.every((v) => v == null))) return h('p', { class: 'empty' }, 'No numbers yet. This starts filling from today.');
+  const span = isDay ? 0 : x[x.length - 1] - x[0];
+  const xl = (v) => isDay ? day(v) : span > 2 * 86400 ? new Date(v * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : clock(v);
+  let at = null, W = 0, svg, tip;
+  function draw() {
+    const w = box.clientWidth; if (!w || w === W) return; W = w;
+    const top = 10, bottom = 22, ticks = nice(max ?? Math.max(...series.flatMap((q) => q.v.map((v) => v ?? 0)), ref?.v ?? 0)), hi = max ?? ticks[ticks.length - 1];
+    const left = Math.max(...ticks.map((t) => fmt(t).length)) * 6.6 + 8, iw = w - left - 6, ih = height - top - bottom, n = x.length, band = iw / n;
+    const asBars = bars && series.length === 1 && band >= 6;
+    const X = (i) => left + (asBars ? band * (i + .5) : n > 1 ? iw * (isDay ? i / (n - 1) : (x[i] - x[0]) / (span || 1)) : iw / 2), Y = (v) => top + ih * (1 - Math.min(v, hi) / hi);
+    svg = s('svg', { viewBox: `0 0 ${w} ${height}`, height, role: 'img', tabindex: 0, 'aria-label': label || series.map((q) => q.name).join(', ') });
+    for (const t of ticks) if (t <= hi) svg.append(s('line', { x1: left, x2: w, y1: Y(t), y2: Y(t), stroke: t ? 'var(--line)' : '#3c4fa0' }), s('text', { x: left - 7, y: Y(t) + 4, 'text-anchor': 'end' }, fmt(t)));
+    const k = Math.max(2, Math.min(6, Math.floor(iw / 78)));
+    for (let j = 0; j < k; j++) { const i = Math.round(j * (n - 1) / (k - 1)); if (j && i === Math.round((j - 1) * (n - 1) / (k - 1))) continue; svg.append(s('text', { x: X(i), y: height - 5, 'text-anchor': j === 0 && !asBars ? 'start' : j === k - 1 ? 'end' : 'middle' }, xl(x[i]))); }
+    if (asBars) {
+      const bw = Math.min(24, band - 2);
+      series[0].v.forEach((v, i) => { if (!v) return; const y = Y(v), b = Y(0), r = Math.min(4, bw / 2, b - y), l = X(i) - bw / 2;
+        svg.append(s('path', { d: `M${l} ${b}V${y + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${b}z`, fill: series[0].color, opacity: open && i === n - 1 ? .5 : 1, 'data-i': i })); });
+    } else for (const q of series) {
+      const gap = isDay ? Infinity : 3 * Math.max(60, span / Math.max(n - 1, 1)); let d = '', start = null, prev = null;
+      q.v.forEach((v, i) => { if (v == null) return; const brk = prev == null || (!isDay && x[i] - x[prev] > gap); d += `${brk ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`; if (start == null) start = i; prev = i; });
+      if (series.length === 1 && !/M.*M/.test(d)) svg.append(s('path', { d: `${d}L${X(prev)} ${Y(0)}L${X(start)} ${Y(0)}z`, fill: q.color, opacity: .12 }));
+      svg.append(s('path', { d, fill: 'none', stroke: q.color, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    }
+    if (ref && ref.v <= hi) svg.append(s('line', { x1: left, x2: w, y1: Y(ref.v), y2: Y(ref.v), stroke: 'var(--soft)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }), s('text', { x: w - 2, y: Y(ref.v) - 5, 'text-anchor': 'end' }, ref.label));
+    const hair = s('line', { y1: top, y2: height - bottom, stroke: 'var(--soft)', visibility: 'hidden' }); svg.append(hair);
+    const dots = asBars ? [] : series.map((q) => { const c = s('circle', { r: 4.5, fill: q.color, stroke: 'var(--card)', 'stroke-width': 2, visibility: 'hidden' }); svg.append(c); return c; });
+    tip?.remove(); tip = h('div', { class: 'tip', hidden: true });
+    const show = (i) => {
+      at = i; if (i == null) { tip.hidden = true; hair.setAttribute('visibility', 'hidden'); dots.forEach((c) => c.setAttribute('visibility', 'hidden')); svg.querySelectorAll('[data-i]').forEach((b) => b.removeAttribute('filter')); return; }
+      const px = X(i); if (!asBars) { hair.setAttribute('x1', px); hair.setAttribute('x2', px); hair.setAttribute('visibility', 'visible'); }
+      dots.forEach((c, j) => { const v = series[j].v[i]; c.setAttribute('visibility', v == null ? 'hidden' : 'visible'); if (v != null) { c.setAttribute('cx', px); c.setAttribute('cy', Y(v)); } });
+      svg.querySelectorAll('[data-i]').forEach((b) => b.style.filter = +b.dataset.i === i ? 'brightness(1.35)' : '');
+      tip.replaceChildren(h('div', { class: 't' }, (isDay ? day(x[i]) : when(x[i])) + (open && i === n - 1 ? ', so far' : '')), ...series.map((q) => h('div', {}, h('i', { style: `background:${q.color}` }), h('b', {}, q.v[i] == null ? '–' : (q.fmt || (fmt === num ? full : fmt))(q.v[i])), ' ' + q.name)), ...(ref ? [h('div', { class: 't' }, `${ref.label}`)] : []));
+      tip.hidden = false; const tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(w - tw, px - tw / 2)) + 'px'; tip.style.top = '-6px';
+    };
+    const near = (e) => { const r = svg.getBoundingClientRect(), px = e.clientX - r.left; let b = 0, bd = 1e9; for (let i = 0; i < n; i++) { const dd = Math.abs(X(i) - px); if (dd < bd) { bd = dd; b = i; } } show(b); };
+    svg.addEventListener('pointermove', near); svg.addEventListener('pointerdown', near); svg.addEventListener('pointerleave', () => show(null)); svg.addEventListener('blur', () => show(null));
+    svg.addEventListener('keydown', (e) => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); show(Math.max(0, Math.min(n - 1, (at ?? n - 1) + (e.key === 'ArrowLeft' ? -1 : 1)))); });
+    box.replaceChildren(svg, tip);
+  }
+  new ResizeObserver(draw).observe(box);
+  const tb = h('button', { class: 'more', 'aria-expanded': 'false', onclick: () => {
+    if (tb.nextSibling) { tb.nextSibling.remove(); tb.textContent = 'Show as a table'; tb.setAttribute('aria-expanded', 'false'); return; }
+    const rows = x.map((v, i) => [isDay ? day(v) : when(v), ...series.map((q) => q.v[i] == null ? '–' : (q.fmt || (fmt === num ? full : fmt))(q.v[i]))]).reverse().slice(0, 120);
+    tb.after(table([isDay ? 'Day' : 'Time', ...series.map((q) => '>' + q.name)], rows)); tb.textContent = 'Hide the table'; tb.setAttribute('aria-expanded', 'true');
+  } }, 'Show as a table');
+  return h('div', {}, series.length > 1 && h('div', { class: 'legend' }, series.map((q) => h('span', {}, h('i', { style: `background:${q.color}` }), q.name))), box, tb);
+}
+const dayChart = (name, rows, o = {}) => chart({ x: rows.map((r) => r[0]), series: [{ name, v: rows.map((r) => r[1]), ...(o.color && { color: o.color }) }], bars: true, open: rows.length && rows[rows.length - 1][0] === TODAY(), ...o });
+
+/* ------------------------------------------------------------------- data */
+const D = {}, RANGE = { server: '24h', people: 30, app: 30, social: 30, money: 30 };
+async function load(name) {
+  const r = await fetch(`data/${name}.json?${Math.floor(Date.now() / 10000)}`, { cache: 'no-store', credentials: 'same-origin' });
+  if (r.status === 401) location.reload();
+  if (!r.ok) throw new Error(`${name}: ${r.status}`);
+  D[name] = await r.json();
+}
+const TABS = {
+  home: ['Overview', 'home', ['now', 'traffic', 'app', 'social', 'growth', 'server']], server: ['Server', 'server', ['now', 'server']], people: ['Visitors', 'people', ['traffic', 'growth']],
+  app: ['App', 'phone', ['app']], social: ['Social', 'play', ['social']], money: ['Money', 'coin', ['growth', 'app', 'social']],
+};
+let tab = TABS[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
+
+/** Daily views on YouTube come from its running total. */
+const ytDaily = () => { const r = D.social.days.yt_views; return r.slice(1).map((v, i) => [v[0], Math.max(0, v[1] - r[i][1])]); };
+const SEG = (key, opts) => h('div', { class: 'seg', role: 'group', 'aria-label': 'Period' }, opts.map(([v, l]) => h('button', { 'aria-pressed': String(RANGE[key] === v), onclick: () => { RANGE[key] = v; render(); } }, l)));
+const DAYS = [[7, '7 days'], [30, '30 days'], [90, '90 days']];
+const bar = (title, seg) => h('div', { class: 'bar' }, h('h2', {}, title), seg);
+const group = (t) => h('h3', { class: 'group' }, t);
+
+const PAGES = { '/': 'Home', '/rewards': 'Free rewards', '/ranked': 'Ranked', '/tier-list/ranked': 'Ranked tier list', '/tier-list/trophy': 'Trophy tier list', '/brawlers': 'All brawlers', '/giveaway': 'Giveaway', '/maps': 'Maps', '/starr-drops': 'Starr Drops', '/draft': 'Draft', '/account-value': 'Account value', '/daily-challenge': 'Daily challenge', '/leaderboard': 'Leaderboard', '/bubble': 'Bubble app page', '/tier-list/ranked/rank/masters': 'Tier list, Masters', '/tier-list/ranked/rank/legendary': 'Tier list, Legendary', '/tier-list/ranked/rank/mythic': 'Tier list, Mythic' };
+const page = (p) => PAGES[p] || p;
+const REFS = { 'google.com': 'Google', 'com.google.android.googlequicksearchbox': 'Google app', 'bing.com': 'Bing', 'chatgpt.com': 'ChatGPT', 'duckduckgo.com': 'DuckDuckGo', 'search.brave.com': 'Brave Search', 'l.instagram.com': 'Instagram', 'instagram.com': 'Instagram (web)', 'youtube.com': 'YouTube', 'm.youtube.com': 'YouTube (phone)', 'tiktok.com': 'TikTok', 'discord.com': 'Discord', 'com.google.android.gm': 'Gmail', 'yandex.ru': 'Yandex', 'ecosia.org': 'Ecosia', 'perplexity.ai': 'Perplexity' };
+const EVENTS = { reward_claim: 'Claimed a free reward', drop_open: 'Opened a Starr Drop', giveaway_strip_close: 'Closed the giveaway strip', share_image: 'Shared a picture', account_value_open: 'Checked account value', play_store: 'Tapped Google Play', name_search_pick: 'Searched a player name', rewards_notify: 'Turned on reward alerts', drop_share: 'Shared a drop', pwa_install: 'Installed the web app', telegram_open: 'Opened Telegram', notify_nudge_dismiss: 'Closed the alerts question', yt_card_subscribe: 'Tapped Subscribe on YouTube', yt_card_later: 'YouTube card: later', yt_card_never: 'YouTube card: never', nudge_follow: 'Tapped Follow', giveaway_name_pick: 'Picked a name in the giveaway', support_tap: 'Tapped Support us',
+  app_bubble_start: 'Started the bubble', app_open: 'Opened the app', app_quest_done: 'Finished a quest', app_first_open: 'First time in the app', app_play: 'Tapped Play', app_notify: 'Got a notification', app_recap: 'Got a game recap', app_onb_view: 'Saw the setup', app_onb_allow_tap: 'Setup: tapped Allow', app_tag_set: 'Added their player tag', app_tab: 'Changed tabs', app_onb_overlay: 'Setup: allowed the bubble', app_pass_tier: 'Reached a Bubble Pass tier', app_onb_done: 'Finished the setup', app_pass_open: 'Opened Bubble Pass', app_onb_tag_skip: 'Setup: skipped the tag', app_offer: 'Saw the Supporter offer', app_offer_buy: 'Tapped Buy Supporter', app_ring_equip: 'Changed their ring', app_supporter_wall: 'Opened the Supporter page', app_pin: 'Pinned a brawler', app_daily_done: 'Solved a daily puzzle', app_last_history: 'Opened match history', app_last_review: 'Opened a match review', app_rewarded: 'Started a reward video', app_rewarded_done: 'Finished a reward video', app_giveaway_open: 'Opened the giveaway', app_widget_add: 'Added a widget', app_notify_setting: 'Changed notifications', app_battles_kind: 'Filtered battles', app_friend_add: 'Added a friend', app_gift: 'Took a daily gift', app_gift_offer: 'Saw the daily gift', app_home_mode: 'Changed the Home view' };
+const event = (e) => EVENTS[e] || e.replace(/^app_/, '').replaceAll('_', ' ');
+const TAPS = { home: 'Home page', footer: 'Page footer', bubble: 'Bubble page', 'claim-nudge': 'After claiming a reward', 'rewards-card': 'Rewards page card', 'install-bar': 'Install bar', 'panel-update': 'Update message', telegram: 'Telegram', discord: 'Discord', 'home-bubble': 'Home, Bubble section', 'strip-draft': 'Draft page', 'strip-ranked': 'Ranked page', 'strip-brawler': 'Brawler page', '?': 'Elsewhere' };
+
+/* ------------------------------------------------------------------ tabs */
+const VIEW = {
+  home() {
+    const n = D.now, t = D.traffic, a = D.app, so = D.social, g = D.growth;
+    const ppl = lastDays(t.days || [], 30, (r) => r.n), yt = ytDaily(), ig = so.days.ig_views, month = TODAY().slice(0, 7), ads = g.adsterra?.days || [];
+    const w = (r, from, to) => sum(r.slice(from, to).map((x) => x[1]));
+    return [
+      problems(n.problems),
+      h('div', { class: 'tiles' },
+        tile('On the site now', t.live.now, `${t.live.half} in the last 30 min`),
+        tile('In the app now', a.now, 'phones in the last 30 min'),
+        tile('Server load', n.load[0].toFixed(1), n.load[0] < 2 ? 'Calm' : n.load[0] < 5 ? 'Busy, fine' : 'Very busy'),
+        tile('Site speed', ms(n.home.ms), n.home.code === 200 ? 'Home page' : `Answers ${n.home.code}`)),
+      group('Today'),
+      h('div', { class: 'tiles' },
+        tile('People on the site', full(t.live.today), change(t.live.today, t.live.yesterday, 'than this time yesterday'), ppl.slice(-14).map((r) => r[1])),
+        tile('Phones using the app', full(a.d1), `${full(a.d7)} in the last 7 days`, lastDays(a.days, 14, (r) => r.n).map((r) => r[1])),
+        tile('Instagram views, 7 days', num(w(ig, -8, -1)), change(w(ig, -8, -1), w(ig, -15, -8), 'than the week before'), ig.slice(-14).map((r) => r[1])),
+        tile('YouTube views, 7 days', num(w(yt, -8, -1)), change(w(yt, -8, -1), w(yt, -15, -8), 'than the week before'), yt.slice(-14).map((r) => r[1])),
+        tile('YouTube subscribers', full(so.youtube?.subs), gained(so.days.yt_subs)),
+        tile('Instagram followers', full(so.instagram?.followers), gained(so.days.ig_followers)),
+        tile('Site ads this month', usd(sum(ads.filter((r) => r[0].startsWith(month)).map((r) => r[1]))), `${usd(ads.at(-1)?.[0] === TODAY() ? ads.at(-1)[1] : 0)} today`),
+        tile('Bubble Supporters', full(a.supporters), 'sold so far')),
+      group('Last 30 days'),
+      h('div', { class: 'grid two' },
+        card('People on the site, per day', null, dayChart('people', ppl)),
+        card('Phones using the app, per day', null, dayChart('phones', lastDays(a.days, 30, (r) => r.n, null).filter((r) => r[0] >= a.since))),
+        card('Server', null, meters(n)), card('Goals', null, goals(so)))];
+  },
+  server() {
+    const n = D.now, v = D.server[RANGE.server], q = v.req, one = (title, key, fmt, o = {}) => card(title, fmt(v[key].filter((x) => x != null).at(-1)), chart({ x: v.ts, series: [{ name: o.name || title.toLowerCase(), v: v[key] }], fmt, ...o }));
+    const top = (v.top || D.server['24h'].top), reset = n.jobs.filter((j) => !j.ok).length;
+    return [bar('Server', SEG('server', [['3h', '3 hours'], ['24h', '24 hours'], ['7d', '7 days'], ['30d', '30 days']])), problems(n.problems),
+      h('div', { class: 'grid two' },
+        card('Right now', null, meters(n), note(`Running for ${dur(n.uptime)} without a restart. Disk ${n.io.read ?? '–'} MB/s read, ${n.io.write ?? '–'} MB/s written.`)),
+        card('Programs', null, table(['Name', '>CPU', '>Memory', '>Up for'], n.containers.map((c) => [state(c.state !== 'running' || c.health === 'unhealthy' ? 'bad' : 'good', NAMES[c.name] || c.name), c.cpu == null ? '–' : c.cpu.toFixed(0) + '%', bytes(c.mem), dur(Date.now() / 1000 - c.since)])), note('CPU: 200% is the whole server, it has 2 cores.')),
+        card('Processor', pct(v.cpu.at(-1)), chart({ x: v.ts, series: [{ name: 'busy', v: v.cpu }, { name: 'waiting for the disk', v: v.iowait }], fmt: pct, max: 100 })),
+        one('Load', 'load', (x) => x == null ? '–' : x.toFixed(1), { ref: { v: 2, label: '2 cores' }, name: 'load' }),
+        one('Memory in use', 'mem', pct, { max: 100 }),
+        card('Site speed', ms(v.home_ms.filter((x) => x != null).at(-1)), chart({ x: v.ts, series: [{ name: 'home page, as visitors get it', v: v.home_ms }, { name: 'pages made by the app', v: v.page_ms }], fmt: ms })),
+        card('Requests per minute', num(q.n.at(-1)), chart({ x: q.ts, series: [{ name: 'all', v: q.n }, { name: 'refused', v: q.refused }], fmt: num }), note('Only what reaches the server. Cloudflare answers the rest.')),
+        card('Server errors per minute', null, chart({ x: q.ts, series: [{ name: 'errors', v: q.err }], fmt: (x) => x == null ? '–' : x < 10 ? +x.toFixed(2) + '' : num(x) })),
+        card('Disk traffic', null, chart({ x: v.ts, series: [{ name: 'read', v: v.read_mb }, { name: 'written', v: v.write_mb }], fmt: (x) => x == null ? '–' : +x.toFixed(1) + ' MB/s' })),
+        card('Network', null, chart({ x: v.ts, series: [{ name: 'out', v: v.tx_mb }, { name: 'in', v: v.rx_mb }], fmt: (x) => x == null ? '–' : +x.toFixed(2) + ' MB/s' }))),
+      group(`Who asks for pages, last ${{ '3h': '24 hours', '24h': '24 hours', '7d': '7 days', '30d': '30 days' }[RANGE.server]}`),
+      h('div', { class: 'grid three' }, card('Who', null, rank(top.agent)), card('What', null, rank(top.path)), card('From where', null, rank(top.country, country))),
+      group('Data and database'),
+      h('div', { class: 'grid two' },
+        card('Database', bytes(D.server.tables?.size?.db), table(['Biggest tables', '>Rows', '>Size'], (D.server.tables?.size?.top || []).map((r) => [r.name.replaceAll('_', ' '), num(r.rows_), bytes(r.bytes)])), note(`${n.pg.conn ?? '–'} of ${n.pg.max ?? '–'} connections. Slowest query now: ${dur(n.pg.slow)}. ${n.pg.hit ?? '–'}% answered from memory.`)),
+        card('Battle data updates', null, table(['Started', '>Took', '>Players', '>Battles'], (n.runs || []).slice(0, 8).map((r) => [state(r.finished ? r.status === 'failed' ? 'bad' : 'good' : 'run', when(r.started)), r.finished ? dur(r.finished - r.started) : 'running', full(r.players), full(r.battles)]))),
+        card('Pages checked', null, table(['Page', '>Answer', '>Time'], [['Home, through Cloudflare', n.home], ...n.pages.map((p) => [page(p.path) + ', straight from the app', p])].map(([l, p]) => [state(p.code === 200 ? 'good' : 'bad', l), p.code || 'none', ms(p.ms)]))),
+        card('Safety', null, table(['What', '>State'], [['Last backup', n.backup ? `${ago(n.backup.at)}, ${bytes(n.backup.size)}` : 'none'], ['Backups kept', n.backup?.count ?? 0], ['Site updated', ago(n.deploy.at)], ['Updates waiting', n.deploy.behind ?? '–'], ['Build took', dur(n.deploy.secs)]]), note('Live version: ' + n.deploy.title))),
+      group('Jobs'), wide(card(reset ? `${reset} failed` : 'All jobs fine', `${n.jobs.length}`, table(['Job', '>Last run', '>Took', '>Next'], n.jobs.map((j) => [[state(j.running ? 'run' : j.ok ? 'good' : 'bad', j.name.replaceAll('-', ' ')), h('span', { class: 'sub' }, j.about)], j.running ? 'now' : ago(j.last), dur(j.secs), j.next ? 'in ' + dur(Math.max(0, j.next - Date.now() / 1000)) : '–']))))];
+  },
+  people() {
+    const t = D.traffic, n = RANGE.people, r = t[n], days = lastDays(t.days, n, (x) => x.n), all = new Map((t.all || []).map((x) => [x.d, x.n])), g = D.growth.google, gd = lastDays(g?.days || [], n, (x) => x, null).map(([d, x]) => [d, x]);
+    const hours = (t.live.hours || []), seen = gd.filter((x) => x[1]);
+    return [bar('Visitors', SEG('people', DAYS)),
+      h('div', { class: 'tiles' }, tile('On the site now', t.live.now, `${t.live.half} in the last 30 min`), tile('Today so far', full(t.live.today), change(t.live.today, t.live.yesterday, 'than this time yesterday')),
+        tile(`People, ${n} days`, full(r.people), n < 90 && change(r.people, r.before, `than the ${n} days before`)), tile('Found us on Google', full(sum(seen.map((x) => x[1].c))), `clicks in ${n} days`)),
+      h('div', { class: 'grid two', style: 'margin-top:12px' },
+        wide(card('People per day', null, dayChart('people', days), note(`A person opened two pages or tapped something. Umami itself counts ${full(sum(days.map((d) => all.get(d[0]))))} for this period, most of them robots.`))),
+        card('People per hour', null, chart({ x: hours.map((x) => x.h), series: [{ name: 'people', v: hours.map((x) => x.n) }] })),
+        card('Pages', null, rank(r.pages, page)), card('Where they come from', null, rank(r.refs, (k) => REFS[k] || k)), card('What they tap', null, rank(r.taps, event)),
+        card('Countries', null, rank(r.countries, country)), card('Languages', null, rank(r.langs, language)), card('Devices', null, rank(r.devices))),
+      group('Google search'),
+      h('div', { class: 'grid two' },
+        card('Clicks per day', null, dayChart('clicks', gd.map(([d, x]) => [d, x?.c ?? null]), { open: false })), card('Times shown per day', null, dayChart('times shown', gd.map(([d, x]) => [d, x?.i ?? null]), { open: false })),
+        card('What people searched', null, table(['Search, 28 days', '>Clicks', '>Shown', '>Place'], (g?.queries || []).map((x) => [x.k, full(x.c), full(x.i), x.p]))),
+        card('Pages found', null, table(['Page, 28 days', '>Clicks', '>Shown', '>Place'], (g?.pages || []).map((x) => [page(x.k), full(x.c), full(x.i), x.p])))),
+      note('Google is 2 to 3 days late with its numbers.')];
+  },
+  app() {
+    const a = D.app, n = RANGE.app, f = a.funnel, days = lastDays(a.days, n, (r) => r.n, null).filter((r) => r[0] >= a.since), nu = lastDays(a.new, n, (r) => r.n).filter((r) => r[0] >= a.since), taps = lastDays(a.tapdays || [], n, (r) => r.n), p = (x, y) => y ? Math.round(100 * x / y) + '%' : '–';
+    return [bar('Bubble app', SEG('app', DAYS)),
+      h('div', { class: 'tiles' }, tile('Phones that used it', full(a.ever), `since ${day(a.since)}`), tile('In the app now', a.now, 'last 30 min'), tile('Active, 7 days', full(a.d7), change(a.d7, a.p7, 'than the week before')), tile('New, 7 days', full(a.new7), change(a.new7, a.newp7, 'than the week before')),
+        tile('Today', full(a.d1), 'phones'), tile('Come back another day', p(a.back.next, a.back.n), `${a.back.next} of ${a.back.n} new phones`), tile('Still here after a week', p(a.week.next, a.week.n), `${a.week.next} of ${a.week.n} new phones`), tile('Bubble Supporters', full(a.supporters), 'sold')),
+      h('div', { class: 'grid two', style: 'margin-top:12px' },
+        card('Phones per day', null, dayChart('phones', days)), card('New phones per day', null, dayChart('new phones', nu)),
+        card('First steps, new phones in 30 days', null, meter('Opened the app', f.open, f.open, full(f.open)), meter('Started the bubble', f.bubble, f.open, `${f.bubble} · ${p(f.bubble, f.open)}`), meter('Added their tag', f.tag, f.open, `${f.tag} · ${p(f.tag, f.open)}`), meter('Tapped Play', f.play, f.open, `${f.play} · ${p(f.play, f.open)}`)),
+        card('Versions, 7 days', null, rank(a.versions, (v) => 'Bubble ' + v)), card('Countries, 30 days', null, rank(a.countries, country)), card('What they do, 7 days', null, rank(a.features, event)),
+        card('Google Play taps on our site', null, dayChart('people', taps)), card('Where they tap, 30 days', null, rank(a.taps, (k) => TAPS[k] || k)),
+        card('Google Play page', null, table(['What', '>Now'], [['Downloads shown', a.store?.downloads || '–'], ['Rating', a.store?.rating || 'none yet'], ['Updated', a.store?.updated || '–']]), note('Google Play Console has the exact installs and uninstalls.')),
+        card('Around the app', null, table(['What', '>Now'], [['Phones with web reward alerts', full(a.push)], ['Giveaway entries', `${full(a.giveaway.people)}, ${a.giveaway.week} this week`], ['Friends invited', full(a.invites)], ['Players we follow', full(a.players)], ['Battles saved', num(a.battles)]]))),
+      note('Counted from the phones themselves. Reinstalling counts as a new phone, and phones that block our stats are missing.')];
+  },
+  social() {
+    const so = D.social, n = RANGE.social, since = Date.now() / 1000 - n * 86400, yt = new Map(ytDaily()), ig = new Map(so.days.ig_views), ds = lastDays([], n, () => 0).map((r) => r[0]).filter((d) => yt.has(d) || ig.has(d));
+    const fo = lastDays([], n, () => 0).map((r) => r[0]).filter((d) => d >= (so.days.yt_subs[0]?.[0] || '')), ys = new Map(so.days.yt_subs), is = new Map(so.days.ig_followers);
+    const nets = [['YouTube', so.youtube], ['Instagram', so.instagram], ['TikTok', so.tiktok]], posts = nets.flatMap(([k, x]) => (x?.posts || []).map((p) => ({ ...p, net: k }))).filter((p) => p.at >= since), best = [...posts].filter((p) => p.v != null).sort((a, b) => b.v - a.v).slice(0, 15);
+    const avg = (k) => { const p = posts.filter((x) => x.net === k && x.v != null && x.at < Date.now() / 1000 - 86400); return p.length ? num(sum(p.map((x) => x.v)) / p.length) : '–'; };
+    return [bar('Social', SEG('social', DAYS)),
+      h('div', { class: 'tiles' }, tile('YouTube subscribers', full(so.youtube?.subs), gained(so.days.yt_subs)), tile('Instagram followers', full(so.instagram?.followers), gained(so.days.ig_followers)), tile('Discord members', full(so.discord?.members), `${so.discord?.online ?? '–'} online now`), tile('Telegram members', full(so.telegram?.members)),
+        tile('YouTube views ever', num(so.youtube?.views), `${full(so.youtube?.videos)} videos`), tile('Instagram views, 30 days', num(so.instagram?.month?.views), `${num(so.instagram?.month?.reach)} accounts reached`), tile('Average YouTube Short', avg('YouTube'), `views, posted in ${n} days`), tile('Average Instagram post', avg('Instagram'), 'views, newest 40 posts')),
+      h('div', { class: 'grid two', style: 'margin-top:12px' },
+        wide(card('Views per day', null, chart({ x: ds, series: [{ name: 'Instagram', v: ds.map((d) => ig.get(d) ?? null) }, { name: 'YouTube', v: ds.map((d) => yt.get(d) ?? null) }], height: 200 }), note('Instagram gives the last 30 days, and we keep them from now on. Today is still counting.'))),
+        card('Followers', null, chart({ x: fo, series: [{ name: 'Instagram', v: fo.map((d) => is.get(d) ?? null) }, { name: 'YouTube', v: fo.map((d) => ys.get(d) ?? null) }] })), card('Goals', null, goals(so)),
+        wide(card('Best posts', null, table(['Post', '>Views', '>Likes'], best.map((p) => [[h('a', { href: p.u, target: '_blank', rel: 'noopener noreferrer' }, p.t || 'Untitled'), h('span', { class: 'sub' }, `${p.net}, ${when(p.at)}`)], full(p.v), full(p.l)])))),
+        wide(card('Newest posts', null, table(['Post', '>Views', '>Likes'], [...posts].sort((a, b) => b.at - a.at).slice(0, 15).map((p) => [[h('a', { href: p.u, target: '_blank', rel: 'noopener noreferrer' }, p.t || 'Untitled'), h('span', { class: 'sub' }, `${p.net}, ${ago(p.at)}`)], full(p.v), full(p.l)]))))),
+      note(`TikTok only lets us read the newest 20 videos, not followers. Last read ${ago(so.tiktok?.read)}.`)];
+  },
+  money() {
+    const g = D.growth, a = D.app, n = RANGE.money, ads = g.adsterra?.days || [], rows = lastDays(ads, n, (r) => r[1], null).filter((r) => r[0] >= '2026-12-03'), now = new Date(), m = TODAY().slice(0, 7), got = sum(ads.filter((r) => r[0].startsWith(m)).map((r) => r[1]));
+    const full7 = ads.filter((r) => r[0] < TODAY()).slice(-7), per = full7.length ? sum(full7.map((r) => r[1])) / full7.length : 0, imp = sum(full7.map((r) => r[2])), left = new Date(now.getUTCFullYear(), now.getUTCMonth() + 1, 0).getDate() - now.getUTCDate();
+    return [bar('Money', SEG('money', DAYS)),
+      h('div', { class: 'tiles' }, tile('Site ads this month', usd(got), `about ${usd(got + per * left)} by the end`), tile('Site ads per day', usd(per), 'average of the last 7 days'), tile('Paid per 1,000 ads', usd(imp ? 1000 * sum(full7.map((r) => r[1])) / imp : 0), 'last 7 days'), tile('Bubble Supporters', full(a.supporters), '€1.99 each, before Google’s cut')),
+      h('div', { class: 'grid two', style: 'margin-top:12px' },
+        wide(card('Site ads per day', null, dayChart('earned', rows, { fmt: usd }), note('Adsterra, in dollars. App ads are not here: AdMob shows them only in its own app.'))),
+        card('Best countries, site ads', null, table(['Country', '>Earned', '>Ads shown'], (g.adsterra?.countries || []).map((r) => [country(r[0]), usd(r[1]), full(r[2])]))),
+        card('Getting paid by YouTube', null, goals(D.social)),
+        card('Emails to creators', full(g.outreach?.sent), dayChart('emails', lastDays(g.outreach?.days || [], n, (r) => r[1])), note(`${g.outreach?.replies ?? 0} answered so far.`)))];
+  },
+};
+const NAMES = { app: 'Website', db: 'Database', caddy: 'Web server', umami: 'Visitor stats', 'brawlzone-sampler-job': 'Battle data job' };
+const meters = (n) => h('div', {}, meter('Processor', n.cpu.busy ?? 0, 100, pct(n.cpu.busy), [85, 95]), meter('Memory', n.mem.used, n.mem.total, `${bytes(n.mem.used)} of ${bytes(n.mem.total)}`, [85, 93]), meter('Disk', n.disk.pct, 100, `${bytes(n.disk.free)} free`, [70, 85]), meter('Load', n.load[0], n.cores * 4, `${n.load.map((x) => x.toFixed(1)).join(' · ')} (1, 5, 15 min)`, [75, 95]));
+const gained = (rows) => { if (!rows?.length) return null; const last = rows.at(-1)[1], old = rows.filter((r) => r[0] <= iso(Date.now() - 7 * 864e5)).at(-1); return old ? `${last >= old[1] ? '+' : ''}${full(last - old[1])} in 7 days` : null; };
+function goals(so) {
+  const subs = so.youtube?.subs ?? 0, v = ytDaily().slice(-90), views = sum(v.map((x) => x[1]));
+  return h('div', {}, meter('YouTube tips: 500 subscribers', subs, 500, `${full(subs)} of 500`), meter('YouTube tips: 3M Shorts views in 90 days', views, 3e6, `${num(views)} of 3M`), meter('YouTube ads: 1,000 subscribers', subs, 1000, `${full(subs)} of 1,000`), meter('Instagram: 1,000 followers', so.instagram?.followers ?? 0, 1000, `${full(so.instagram?.followers)} of 1,000`), note('YouTube needs both the subscribers and the views (or 3,000 hours watched).'));
+}
+const LEVEL = { critical: ['bad', 'var(--critical)'], serious: ['warn', 'var(--serious)'], warning: ['warn', 'var(--warning)'] };
+const problems = (p) => h('ul', { class: 'problems' }, p.length ? p.map((x) => h('li', {}, icon(...LEVEL[x.level]), h('b', {}, x.title[0].toUpperCase() + x.title.slice(1)), x.detail && h('span', {}, x.detail))) : h('li', {}, icon('good', 'var(--good)'), h('b', {}, 'Everything is running fine')));
+
+/* ----------------------------------------------------------------- render */
+function header() {
+  const n = D.now; if (!n) return;
+  const old = Date.now() / 1000 - n.at, p = n.problems, worst = p.some((x) => x.level === 'critical') ? 'critical' : p.some((x) => x.level === 'serious') ? 'serious' : 'warning';
+  $('#age').textContent = old > 300 ? `Stopped updating ${dur(old)} ago` : `Updated ${dur(old)} ago`;
+  const pill = $('#pill'); pill.hidden = false;
+  pill.replaceChildren(...(old > 300 ? [icon('bad', 'var(--critical)'), 'Old numbers'] : p.length ? [icon(...LEVEL[worst]), `${p.length} to check`] : [icon('good', 'var(--good)'), 'All good']));
+}
+function render() {
+  const y = scrollY, need = TABS[tab][2].filter((k) => !D[k]);
+  for (const b of $('#nav').children) b.toggleAttribute('aria-current', false), b.dataset.t === tab && b.setAttribute('aria-current', 'page');
+  header();
+  if (need.length) { $('#main').replaceChildren(h('p', { class: 'empty' }, 'Getting the numbers…')); return; }
+  try { $('#main').replaceChildren(...VIEW[tab]().filter(Boolean)); } catch (e) { console.error(e); $('#main').replaceChildren(h('p', { class: 'empty' }, `This part could not be drawn: ${e.message}`)); }
+  scrollTo(0, y);
+}
+async function go(t) { tab = t; history.replaceState(null, '', '#' + t); render(); scrollTo(0, 0); await refresh(false); }
+const got = {};
+async function refresh(all) {
+  const need = [...new Set(['now', ...TABS[tab][2]])].filter((k) => all || !D[k] || Date.now() - (got[k] || 0) > (k === 'now' ? 25e3 : 24e4));
+  const res = await Promise.allSettled(need.map((k) => load(k).then(() => { got[k] = Date.now(); })));
+  if (res.some((r) => r.status === 'rejected') && !D.now) { $('#main').replaceChildren(h('p', { class: 'empty' }, 'Could not get the numbers. Trying again in a few seconds.')); return; }
+  // Do not redraw under a finger that is reading a chart or a table.
+  if (need.length && !document.querySelector('.tip:not([hidden]), .more[aria-expanded=true]')) render(); else header();
+}
+$('#nav').append(...Object.entries(TABS).map(([k, [l, i]]) => h('button', { 'data-t': k, onclick: () => go(k) }, icon(i), l)));
+$('#pill').addEventListener('click', () => go('home'));
+addEventListener('hashchange', () => { const t = location.hash.slice(1); if (TABS[t] && t !== tab) go(t); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(false); });
+setInterval(() => { if (!document.hidden) refresh(false); }, 30e3); setInterval(header, 5e3);
+render(); refresh(true);
+</script>
+</body>
+</html>

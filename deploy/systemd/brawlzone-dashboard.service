@@ -1,0 +1,10 @@
+[Unit]
+Description=BrawlZone: numbers for the private status page
+# No OnFailure mail: it runs every minute, and the page says when it is old.
+[Service]
+Type=oneshot
+User=ubuntu
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=300
+ExecStart=/usr/local/bin/brawlzone-dashboard

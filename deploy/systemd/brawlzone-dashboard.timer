@@ -1,0 +1,8 @@
+[Unit]
+Description=Numbers for the private status page, every minute
+[Timer]
+OnCalendar=*:*:20
+AccuracySec=5s
+Unit=brawlzone-dashboard.service
+[Install]
+WantedBy=timers.target
