@@ -351,16 +351,17 @@ def now_part():
     def bad(level, title, detail=''):
         problems.append({'level': level, 'title': title, 'detail': detail})
     if home['code'] != 200:
-        bad('critical', f"The site answers {home['code'] or 'nothing'}", 'Home page, through Cloudflare')
+        bad('critical', 'The site is down' if not home['code'] else f"The site shows error {home['code']}", 'The home page did not load' if not home['code'] else 'Home page')
     elif home['ms'] > 3000:
         bad('serious', f"The site is slow: {home['ms'] / 1000:.1f} s", 'Home page, through Cloudflare')
     for c in pages.values():
         if c['code'] != 200 and NOW - c['at'] < 600:
-            bad('serious', f"{c['path']} answers {c['code']}", 'Asked the server directly')
+            bad('serious', f"{c['path']} shows error {c['code']}" if c['code'] else f"{c['path']} did not load", 'Asked the server directly')
     for n in ('app', 'db', 'caddy', 'umami'):
         c = by.get(n)
         if not c or c['state'] != 'running' or c['health'] == 'unhealthy':
-            bad('critical', f'{n} is {"down" if not c else c["health"] or c["state"]}', 'Docker container')
+            name = {'app': 'The website program', 'db': 'The database', 'caddy': 'The web server', 'umami': 'Visitor stats'}[n]
+            bad('critical', f'{name} is {"not running" if not c or c["state"] != "running" else "not answering"}')
     if load[2] > 6:
         bad('warning', f'Busy for a while: load {load[2]:.1f}', 'Average of the last 15 minutes, on 2 cores')
     if disk_pct > 80:
@@ -377,15 +378,17 @@ def now_part():
     for u in failed:
         bad('warning', f'Job failed: {u.removeprefix("brawlzone-").removesuffix(".service")}', 'Last run ended with an error')
     if mins[0] and (mins[2] or 0) > 20:
-        bad('serious', f'{mins[2]} server errors in 10 minutes')
+        bad('serious', f'{mins[2]:,} failed requests in 10 minutes')
     if (mins[1] or 0) > 2000:
         top = db.execute("select key from req_dim where kind='path' and hour>=? group by key order by sum(n) desc limit 1", (int(NOW) // 3600 * 3600,)).fetchone()
         bad('warning', f'A crawler is hitting {top[0] if top else "the site"}', f'{mins[1]:,} requests refused in the last 10 minutes')
     # Formats switched off on purpose; the health check still waits for them.
     retired = re.compile(r'TikTok (build|trio) |brawlzone-weekly\.timer|^The weekly Ranked report')
+    # Said above already, from fresher numbers.
+    repeats = re.compile(r'container is unhealthy|^load has averaged|^site returned HTTP')
     for m in read('/var/lib/brawlzone/health.state').split('\n')[0].split(';'):
-        if m and m != 'ok' and not retired.search(m):
-            bad('warning', re.sub(r'\bN(?=[A-Za-z]?\b)', '…', m), 'From the 10-minute health check')
+        if m and m != 'ok' and not retired.search(m) and not repeats.search(m):
+            bad('warning', re.sub(r'\bN(?=[A-Za-z]?\b)', '…', re.sub(r' returned HTTP N.*$', '', m)), 'From the 10-minute health check')
 
     save('now', {
         'cpu': cpu, 'cores': os.cpu_count(), 'load': load, 'uptime': int(float(read('/proc/uptime').split()[0])),
@@ -660,7 +663,8 @@ def growth_part():
 
 def page():
     """The page itself comes from the live checkout, so a deploy updates it."""
-    for src in glob.glob(f'{REPO}/deploy/dashboard/*'):
+    # The logo and title font too: the page has to look right while the site is down.
+    for src in [*glob.glob(f'{REPO}/deploy/dashboard/*'), f'{REPO}/src/app/icon.svg', f'{REPO}/src/app/apple-icon.png', f'{REPO}/public/fonts/LilitaOne-Regular.ttf']:
         dest = f'{ROOT}/www/{os.path.basename(src)}'
         with open(src, 'rb') as f:
             new = f.read()

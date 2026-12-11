@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1333">
 <title>BrawlZone HQ</title>
-<link rel="icon" href="/icon.svg">
-<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-icon.png">
 <style>
-@font-face { font-family: Lilita; src: url(/fonts/LilitaOne-Regular.ttf); font-display: swap }
+@font-face { font-family: Lilita; src: url(LilitaOne-Regular.ttf); font-display: swap }
 @font-face { font-family: Nunito; src: url(nunito.woff2) format('woff2'); font-weight: 200 1000; font-display: swap }
 :root {
   color-scheme: dark;
@@ -106,7 +106,7 @@ td .sub { display: block; color: var(--soft); font-size: 12.5px } td a { text-de
 </head>
 <body>
 <header><div class="top">
-  <img src="/apple-icon.png" alt="">
+  <img src="apple-icon.png" alt="">
   <div><h1>BrawlZone HQ</h1><div class="age" id="age" aria-live="off">Loading…</div></div>
   <button class="pill" id="pill" hidden></button>
 </div></header>
@@ -391,15 +391,17 @@ const VIEW = {
     const so = D.social, n = RANGE.social, since = Date.now() / 1000 - n * 86400, yt = new Map(ytDaily()), ig = new Map(so.days.ig_views), ds = lastDays([], n, () => 0).map((r) => r[0]).filter((d) => yt.has(d) || ig.has(d));
     const fo = lastDays([], n, () => 0).map((r) => r[0]).filter((d) => d >= (so.days.yt_subs[0]?.[0] || '')), ys = new Map(so.days.yt_subs), is = new Map(so.days.ig_followers);
     const nets = [['YouTube', so.youtube], ['Instagram', so.instagram], ['TikTok', so.tiktok]], posts = nets.flatMap(([k, x]) => (x?.posts || []).map((p) => ({ ...p, net: k }))).filter((p) => p.at >= since), best = [...posts].filter((p) => p.v != null).sort((a, b) => b.v - a.v).slice(0, 15);
+    const tt = so.tiktok?.posts || [], ttNew = Math.max(0, ...tt.map((p) => p.at));
     const avg = (k) => { const p = posts.filter((x) => x.net === k && x.v != null && x.at < Date.now() / 1000 - 86400); return p.length ? num(sum(p.map((x) => x.v)) / p.length) : '–'; };
     return [bar('Social', SEG('social', DAYS)),
       h('div', { class: 'tiles' }, tile('YouTube subscribers', full(so.youtube?.subs), gained(so.days.yt_subs)), tile('Instagram followers', full(so.instagram?.followers), gained(so.days.ig_followers)), tile('Discord members', full(so.discord?.members), `${so.discord?.online ?? '–'} online now`), tile('Telegram members', full(so.telegram?.members)),
-        tile('YouTube views ever', num(so.youtube?.views), `${full(so.youtube?.videos)} videos`), tile('Instagram views, 30 days', num(so.instagram?.month?.views), `${num(so.instagram?.month?.reach)} accounts reached`), tile('Average YouTube Short', avg('YouTube'), `views, posted in ${n} days`), tile('Average Instagram post', avg('Instagram'), 'views, newest 40 posts')),
+        tile('YouTube views ever', num(so.youtube?.views), `${full(so.youtube?.videos)} videos`), tile('Instagram views, 30 days', num(so.instagram?.month?.views), `${num(so.instagram?.month?.reach)} accounts reached`), tile('Average YouTube Short', avg('YouTube'), `views, posted in ${n} days`), tile('Average Instagram post', avg('Instagram'), 'views, newest 40 posts'), tile('TikTok views', num(sum(tt.map((p) => p.v || 0))), `newest ${tt.length} videos`), tile('TikTok likes', full(sum(tt.map((p) => p.l || 0))), `newest ${tt.length} videos`), tile('Average TikTok', tt.length ? num(sum(tt.map((p) => p.v || 0)) / tt.length) : '–', 'views a video'), tile('Last TikTok', ttNew ? ago(ttNew) : '–', 'the rest wait in your TikTok inbox')),
       h('div', { class: 'grid two', style: 'margin-top:12px' },
         wide(card('Views per day', null, chart({ x: ds, series: [{ name: 'Instagram', v: ds.map((d) => ig.get(d) ?? null) }, { name: 'YouTube', v: ds.map((d) => yt.get(d) ?? null) }], height: 200 }), note('Instagram gives the last 30 days, and we keep them from now on. Today is still counting.'))),
         card('Followers', null, chart({ x: fo, series: [{ name: 'Instagram', v: fo.map((d) => is.get(d) ?? null) }, { name: 'YouTube', v: fo.map((d) => ys.get(d) ?? null) }] })), card('Goals', null, goals(so)),
         wide(card('Best posts', null, table(['Post', '>Views', '>Likes'], best.map((p) => [[h('a', { href: p.u, target: '_blank', rel: 'noopener noreferrer' }, p.t || 'Untitled'), h('span', { class: 'sub' }, `${p.net}, ${when(p.at)}`)], full(p.v), full(p.l)])))),
         wide(card('Newest posts', null, table(['Post', '>Views', '>Likes'], [...posts].sort((a, b) => b.at - a.at).slice(0, 15).map((p) => [[h('a', { href: p.u, target: '_blank', rel: 'noopener noreferrer' }, p.t || 'Untitled'), h('span', { class: 'sub' }, `${p.net}, ${ago(p.at)}`)], full(p.v), full(p.l)]))))),
+      wide(card('TikTok videos', null, table(['Video', '>Views', '>Likes'], [...tt].sort((a, b) => b.at - a.at).slice(0, 10).map((p) => [[h('a', { href: p.u, target: '_blank', rel: 'noopener noreferrer' }, p.t || 'Untitled'), h('span', { class: 'sub' }, `${when(p.at)}`)], full(p.v), full(p.l)])))),
       note(`TikTok only lets us read the newest 20 videos, not followers. Last read ${ago(so.tiktok?.read)}.`)];
   },
   money() {
@@ -422,7 +424,14 @@ function goals(so) {
   return h('div', {}, meter('YouTube tips: 500 subscribers', subs, 500, `${full(subs)} of 500`), meter('YouTube tips: 3M Shorts views in 90 days', views, 3e6, `${num(views)} of 3M`), meter('YouTube ads: 1,000 subscribers', subs, 1000, `${full(subs)} of 1,000`), meter('Instagram: 1,000 followers', so.instagram?.followers ?? 0, 1000, `${full(so.instagram?.followers)} of 1,000`), note('YouTube needs both the subscribers and the views (or 3,000 hours watched).'));
 }
 const LEVEL = { critical: ['bad', 'var(--critical)'], serious: ['warn', 'var(--serious)'], warning: ['warn', 'var(--warning)'] };
-const problems = (p) => h('ul', { class: 'problems' }, p.length ? p.map((x) => h('li', {}, icon(...LEVEL[x.level]), h('b', {}, x.title[0].toUpperCase() + x.title.slice(1)), x.detail && h('span', {}, x.detail))) : h('li', {}, icon('good', 'var(--good)'), h('b', {}, 'Everything is running fine')));
+const problem = (x) => h('li', {}, icon(...LEVEL[x.level]), h('b', {}, x.title[0].toUpperCase() + x.title.slice(1)), x.detail && h('span', {}, x.detail));
+let allProblems = false;
+const problems = (p) => {
+  if (!p.length) return h('ul', { class: 'problems' }, h('li', {}, icon('good', 'var(--good)'), h('b', {}, 'Everything is running fine')));
+  const order = ['critical', 'serious', 'warning'], list = [...p].sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level)), cut = allProblems || list.length < 5 ? list.length : 3;
+  const ul = h('ul', { class: 'problems' }, list.slice(0, cut).map(problem));
+  return cut === list.length ? ul : h('div', {}, ul, h('button', { class: 'more', style: 'margin:-4px 0 14px', onclick: (e) => { allProblems = true; ul.append(...list.slice(cut).map(problem)); e.target.remove(); } }, `Show ${list.length - cut} more`));
+};
 
 /* ----------------------------------------------------------------- render */
 function header() {
