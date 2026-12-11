@@ -160,6 +160,23 @@
 		respond "Too many requests. Try again in a moment." 429
 	}
 
+	# The Linux Chrome scraper, third time (2026-12-11): 21,000 draft pages in 14
+	# minutes, each a different set of picks, from ~275 addresses. It passes
+	# Cloudflare's managed challenge, so it arrives with a clearance cookie and
+	# full browser headers. The edge rule of 2026-11-14 names Chrome 157 and 158;
+	# it moved to 156. What does not change is a Linux desktop on an OLD Chrome:
+	# real ones update themselves. Only links with picks in them are refused, so
+	# a Linux visitor still gets the draft page of any map. Raise the version
+	# here when it moves again.
+	@linux_scraper {
+		path_regexp ^(/(es|pt|tr|de|ru|fr))?/draft/[^/]+/[^/]+/.+
+		header_regexp User-Agent "X11; (Ubuntu; )?Linux x86_64.* Chrome/1([0-4][0-9]|5[0-8])\."
+	}
+	handle @linux_scraper {
+		header Cache-Control no-store
+		respond "Refused. See /robots.txt" 403
+	}
+
 	# The translated prefixes, and requests no browser sends (2026-10-26).
 	#
 	# A crawler on ~125 US datacenter addresses walked /pt/draft/... at two
