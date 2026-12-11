@@ -181,6 +181,12 @@ internal object Ui {
             setOnClickListener { onTap() }
         }
 
+    /** A face in the gold frame (avatar_frame): cut to its round corners, with the rim on top of the picture (1.52). */
+    fun framed(face: View) {
+        face.foreground = face.context.getDrawable(R.drawable.avatar_ring)
+        face.clipToOutline = true
+    }
+
     fun image(context: Context, size: Int, radius: Int = 10): ImageView = ImageView(context).apply {
         layoutParams = LinearLayout.LayoutParams(px(context, size), px(context, size))
         scaleType = ImageView.ScaleType.CENTER_CROP

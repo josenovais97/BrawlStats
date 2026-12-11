@@ -112,6 +112,7 @@ class NameSearch(
             val icon = ImageView(activity).apply {
                 layoutParams = LinearLayout.LayoutParams(px(34), px(34))
                 setBackgroundResource(R.drawable.avatar_frame)
+                Ui.framed(this)
                 scaleType = ImageView.ScaleType.CENTER_CROP
             }
             row.addView(icon)

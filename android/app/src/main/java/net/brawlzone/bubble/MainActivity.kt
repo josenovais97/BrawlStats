@@ -1151,6 +1151,7 @@ class HomeActivity : AppCompatActivity() {
         val chipsCaption = findViewById<TextView>(R.id.chips_caption)
         val filterLabel = findViewById<TextView>(R.id.filter_label)
         val icon = findViewById<ImageView>(R.id.account_icon)
+        Ui.framed(icon)
         val name = findViewById<TextView>(R.id.account_name)
         val meta = findViewById<TextView>(R.id.account_meta)
         val tagLine = findViewById<TextView>(R.id.account_tag)

@@ -63,6 +63,7 @@ internal fun MainActivity.paintTopBar() {
 }
 
 internal fun MainActivity.wireTopBar() {
+    Ui.framed(findViewById(R.id.top_face))
     findViewById<View>(R.id.home_settings).setOnClickListener { selectTab(Tabs.SETTINGS) }
     findViewById<View>(R.id.top_back).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
     findViewById<View>(R.id.top_who).setOnClickListener {

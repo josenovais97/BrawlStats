@@ -379,7 +379,7 @@ internal class WebTabs(private val activity: MainActivity) {
                 if (u.protocol !== 'https:' && u.protocol !== 'http:') return;
                 if (u.origin === location.origin) {
                   if (u.pathname === location.pathname) return;
-                  if (/^(\/(es|pt|tr|de|ru|fr))?\/(player\/[^/]+\/app|bubble\/panel|daily-challenge\/app)(\/|$)/.test(u.pathname)) return;
+                  if (/^(\/(es|pt|tr|de|ru|fr))?\/(player\/[^/]+\/app|bubble\/panel|daily-challenge\/app|giveaway\/app)(\/|$)/.test(u.pathname)) return;
                 }
                 e.preventDefault();
                 e.stopPropagation();
