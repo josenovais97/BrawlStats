@@ -5,6 +5,7 @@
 #   brawlzone-viral [--no-post] [quiz|broken|ranks|modes]
 #   brawlzone-viral [--no-post] extra|everyrank|classrank|stop|drops|whatsnew|rankedrefresh|seasonclimb
 #   brawlzone-viral [--no-post] ranktier|higherlower|hiddenop|wrrace|pickrow
+#   [MAPTIER='Hot Potato'] brawlzone-viral [--no-post] maptier   (one map's tier list per rank; by hand so far)
 #   WRAPPED_TAG=<tag> brawlzone-viral [--no-post] wrapped
 #   brawlzone-viral [--no-post] roastmains
 #   brawlzone-viral [--no-post] newbrawler <dir>
@@ -123,8 +124,8 @@ if [ "$kind" = extra ]; then
   esac
 fi
 
-case "$kind" in quiz|shadowquiz|zoomquiz|skinquiz|iconquiz|broken|ranks|modes|newbrawler|daily|everyrank|classrank|stop|giveaway|drops|whatsnew|rankedrefresh|seasonclimb|wrapped|roastmains|newseason|bubblepromo|appfilm|appnew|ranktier|higherlower|hiddenop|wrrace|pickrow|gwdraw|worlds|numbers) ;;
-  *) die "::error::unknown format '$kind' (quiz, shadowquiz, zoomquiz, skinquiz, iconquiz, broken, ranks, modes, newbrawler, daily, extra, everyrank, classrank, stop, giveaway, drops, whatsnew, rankedrefresh, seasonclimb, wrapped, roastmains, newseason, bubblepromo, appfilm, appnew, ranktier, higherlower, hiddenop, wrrace, pickrow, gwdraw, worlds or numbers)" ;; esac
+case "$kind" in quiz|shadowquiz|zoomquiz|skinquiz|iconquiz|broken|ranks|modes|newbrawler|daily|everyrank|classrank|stop|giveaway|drops|whatsnew|rankedrefresh|seasonclimb|wrapped|roastmains|newseason|bubblepromo|appfilm|appnew|ranktier|higherlower|hiddenop|wrrace|pickrow|gwdraw|worlds|numbers|maptier) ;;
+  *) die "::error::unknown format '$kind' (quiz, shadowquiz, zoomquiz, skinquiz, iconquiz, broken, ranks, modes, newbrawler, daily, extra, everyrank, classrank, stop, giveaway, drops, whatsnew, rankedrefresh, seasonclimb, wrapped, roastmains, newseason, bubblepromo, appfilm, appnew, ranktier, higherlower, hiddenop, wrrace, pickrow, gwdraw, worlds, numbers or maptier)" ;; esac
 
 if [ "$kind" = newbrawler ]; then
   OUT="${2:-}"
@@ -171,6 +172,17 @@ names = {b['id']: b['n'] for b in snap['newest'] + snap['all']}
 json.dump({'date': newest[:10], 'ranks': ranks, 'names': names}, open(f'{root}/numbers.json.new', 'w'))
 os.replace(f'{root}/numbers.json.new', f'{root}/numbers.json')
 PY
+elif [ "$kind" = maptier ]; then
+  # One Ranked map's tier list at Masters, Legendary and Mythic apart
+  # (2026-12-11). The map shown least comes next; MAPTIER=<map name> picks one.
+  OUT="$PUBLIC/$DAY-maptier"
+  DATA_IN=/data/maptiers.json
+  PREV=-
+  mkdir -p "$CACHE"
+  (cd "$REPO" && docker compose run --rm -T sampler node --import tsx --conditions=react-server scripts/map-tiers.ts) \
+    2> "$CACHE/data.err" | grep '^{' > "$ROOT/maptiers.json.new"
+  [ -s "$ROOT/maptiers.json.new" ] || die "::error::scripts/map-tiers.ts printed nothing: $(tail -c 400 "$CACHE/data.err")"
+  mv "$ROOT/maptiers.json.new" "$ROOT/maptiers.json"
 elif [ "$kind" = daily ]; then
   OUT="$PUBLIC/$DAY-daily"
   DATA_IN=/out/daily.json
@@ -195,7 +207,7 @@ TRACK=${TRACK:-$(python3 - "$REPO/deploy/viral/tracks.json" "$kind" <<'PY'
 import datetime, json, sys
 names = sorted(json.load(open(sys.argv[1])))
 extra = sys.argv[2] in ('broken', 'ranks', 'modes', 'stop', 'everyrank', 'classrank', 'giveaway', 'drops', 'whatsnew', 'rankedrefresh', 'seasonclimb', 'wrapped', 'roastmains', 'newseason', 'bubblepromo', 'appfilm', 'appnew',
-                        'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'worlds', 'numbers')
+                        'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'worlds', 'numbers', 'maptier')
 print(names[(datetime.date.today().toordinal() + extra) % len(names)])
 PY
 )}
@@ -253,7 +265,7 @@ if [ "$kind" = wrapped ]; then
     "$SITE/player/${WRAPPED_TAG#\#}/season-story/en" || die "::error::could not fetch the Season Wrapped card for that tag"
 fi
 
-if [ "$kind" != newbrawler ] && [ "$kind" != daily ] && [ "$kind" != gwdraw ] && [ "$kind" != worlds ] && [ "$kind" != numbers ]; then
+if [ "$kind" != newbrawler ] && [ "$kind" != daily ] && [ "$kind" != gwdraw ] && [ "$kind" != worlds ] && [ "$kind" != numbers ] && [ "$kind" != maptier ]; then
 
 # ---------------------------------------------------------------- data
 cd "$REPO" || die "::error::no checkout at $REPO"
@@ -451,7 +463,7 @@ if gem and cached_from('/cache/drops/gems.png') != gem:
         print(f"no gem icon: {e}")
 PY
 [ "$(find "$CACHE/faces" -name '*.png' | wc -l)" -gt 50 ] || die "::error::brawler portraits could not be fetched"
-fi  # not newbrawler, daily, gwdraw, worlds or numbers
+fi  # not newbrawler, daily, gwdraw, worlds, numbers or maptier
 
 # ---------------------------------------------------------------- render
 # The Remotion look (2026-11-13, owner: "the design is still the same... make
@@ -460,7 +472,7 @@ fi  # not newbrawler, daily, gwdraw, worlds or numbers
 # it does for the Pillow frames (picks, clues, timeline) and Remotion only
 # draws it. Anything failing on that side falls back to the Pillow frames, so
 # a broken render never costs a post.
-MOTION_KINDS=" quiz shadowquiz zoomquiz skinquiz iconquiz everyrank classrank seasonclimb modes ranks stop giveaway drops wrapped roastmains daily broken whatsnew newbrawler newseason bubblepromo appfilm appnew ranktier higherlower hiddenop wrrace pickrow gwdraw worlds numbers "
+MOTION_KINDS=" quiz shadowquiz zoomquiz skinquiz iconquiz everyrank classrank seasonclimb modes ranks stop giveaway drops wrapped roastmains daily broken whatsnew newbrawler newseason bubblepromo appfilm appnew ranktier higherlower hiddenop wrrace pickrow gwdraw worlds numbers maptier "
 SHELL_BIN="$MOTION_APP/node_modules/.remotion/chrome-headless-shell/linux-arm64/chrome-headless-shell-linux-arm64/headless_shell"
 motion_ready () {
   [ -e "$ROOT/motion-on" ] || return 1
@@ -476,7 +488,7 @@ motion_ready () {
 }
 motion_draw () { # kind: 0 drawn into $OUT/silent.mp4, 3 nothing to say today, else failed
   rm -rf "$OUT/public" "$OUT/plan.json" "$OUT/silent.mp4"
-  docker run --rm --cpus=1.8 --user "$(id -u):$(id -g)" -e ASSETS=/cache -e TRACK="$TRACK" -e WORLDS="${WORLDS:-}" -e NUMBERS="${NUMBERS:-}" -e VOICE="${VOICE:-}" -e VOICE_SPEED="${VOICE_SPEED:-}" \
+  docker run --rm --cpus=1.8 --user "$(id -u):$(id -g)" -e ASSETS=/cache -e TRACK="$TRACK" -e WORLDS="${WORLDS:-}" -e NUMBERS="${NUMBERS:-}" -e MAPTIER="${MAPTIER:-}" -e VOICE="${VOICE:-}" -e VOICE_SPEED="${VOICE_SPEED:-}" \
     -v "$REPO/deploy/viral:/code:ro" -v "$CACHE:/cache" -v "$ROOT:/data" -v "$OUT:/out" -w /code \
     "$PYTHON_IMAGE" sh -c "PYTHONPATH=/cache/py python make.py $1 $DATA_IN $PREV /data/state.json /out --plan" \
     > "$CACHE/make-0.log" 2>&1
@@ -551,7 +563,7 @@ recent () { # kind: drawn in the last 13 days, whichever folder it went to
 
 draw "$kind"; rc=$?
 if [ "$rc" = 3 ] && { [ "$kind" = classrank ] || [ "$kind" = stop ] || [ "$kind" = broken ] || [ "$kind" = ranks ] || [ "$kind" = modes ] || [ "$kind" = giveaway ] || [ "$kind" = drops ] || [ "$kind" = whatsnew ] || [ "$kind" = seasonclimb ] || [ "$kind" = newseason ] \
-     || [ "$kind" = ranktier ] || [ "$kind" = higherlower ] || [ "$kind" = hiddenop ] || [ "$kind" = wrrace ] || [ "$kind" = numbers ]; }; then
+     || [ "$kind" = ranktier ] || [ "$kind" = higherlower ] || [ "$kind" = hiddenop ] || [ "$kind" = wrrace ] || [ "$kind" = numbers ] || [ "$kind" = maptier ]; }; then
   # The 14:00 slot never falls back to the quiz the 15:30 slot may already be
   # posting today. From 2026-11-04 (make.py fresh_or_exit: a format that
   # would repeat itself steps aside) it takes the next drop or box simulation,
@@ -559,6 +571,10 @@ if [ "$rc" = 3 ] && { [ "$kind" = classrank ] || [ "$kind" = stop ] || [ "$kind"
   # next class countdown, a different class every episode and so never a
   # repeat. The full countdown, which always has data, is the last resort.
   orig=$kind; why=$(tail -n 1 "$CACHE/make-0.log")
+  # These two bring their own data file; the formats below read the day's snapshot.
+  if [ "$kind" = maptier ] || [ "$kind" = numbers ]; then
+    DATA_IN="/data/history/$(find "$ROOT/history" -name '*.json' -printf '%f\n' | sort | tail -n 1)"
+  fi
   for alt in drops classrank everyrank; do
     [ "$alt" = "$orig" ] && continue
     [ "$alt" = drops ] && recent drops && continue
@@ -666,5 +682,7 @@ if meta.get('shown'):
     state.setdefault('last_shown', {})[meta['kind']] = meta['shown']
 if meta.get('worlds'):  # the World Finals episodes already out
     state.setdefault('worlds', []).append(meta['worlds'])
+if meta.get('map'):  # the maps shown so far, so every one gets its turn
+    state.setdefault('maptier_maps', []).append(meta['map'])
 json.dump(state, open(path + '.tmp', 'w')); os.replace(path + '.tmp', path)
 PY

@@ -16,7 +16,7 @@ import {Weekly} from './Weekly';
 import {AppFilm} from './AppFilm';
 import {AppNew} from './AppNew';
 import {BubblePromo} from './BubblePromo';
-import {HiddenOp, HigherLower, PickRow, RankTier, WinRace} from './Arena';
+import {HiddenOp, HigherLower, MapTier, PickRow, RankTier, WinRace} from './Arena';
 import {Plan, loadFonts} from './theme';
 
 loadFonts();
@@ -47,6 +47,7 @@ export const Root: React.FC = () => (
     <Composition id="NewBrawler" component={NewBrawler} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="Broken" component={Broken} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="RankTier" component={RankTier} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
+    <Composition id="MapTier" component={MapTier} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="HigherLower" component={HigherLower} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="HiddenOp" component={HiddenOp} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="WinRace" component={WinRace} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />

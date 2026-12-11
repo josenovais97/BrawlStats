@@ -2894,7 +2894,7 @@ if KIND == 'wrapped':
 # lower on win rates, the most underrated brawler, a two-week win-rate race
 # and "pick one from each row". Without Remotion they exit 3 and the job
 # draws its fallback.
-NEW_KINDS = ('ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow')
+NEW_KINDS = ('ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow', 'maptier')
 TIER_ORDER = 'SABCDEF'
 # The rank tier list rotates by episode: (data key, title word, tag, league badges).
 BRACKET_SHOW = [
@@ -2953,6 +2953,75 @@ if KIND == 'ranktier':
         'description': f"Every brawler ranked from {RT_TAG.title()} Ranked games only ({RT_GAMES:,} games this week, Season "
                        f"{data.get('season')}). Top 3: {_top3}. The meta at your rank is not the meta at the top. What's your rank? 👇\n\n"
                        f'The tier list for every rank: https://brawlzone.net/tier-list/ranked{FOOTER}\n{TAGS} #tierlist',
+    }
+
+if KIND == 'maptier':
+    # One Ranked map, its whole tier list at Masters, Legendary and Mythic
+    # apart (2026-12-11, owner: "do tier list per map shorts and when u do
+    # this, show masters, legendary and mythics, seperatly"). Numbers from
+    # scripts/map-tiers.ts. MAPTIER=<map name> picks the map; otherwise the
+    # one shown least, not the last episode's mode again.
+    # Games of a brawler at that rank on that map before it gets a letter: an S
+    # or an A needs more (on 72 games Doug topped Hot Potato in Masters).
+    MT_MIN, MT_MIN_TOP = 50, 150
+    _maps = [m for m in data.get('maps') or [] if mode_key(m['mode'])]
+    _seen = state.get('maptier_maps', [])
+    _want = os.environ.get('MAPTIER', '').strip().lower()
+    if _want:
+        _maps = [m for m in _maps if m['map'].lower() == _want]
+        if not _maps:
+            print(f'no Ranked map called {_want}'); sys.exit(5)
+    if not _maps:
+        print('no Ranked maps in the data'); sys.exit(3)
+    rnd.shuffle(_maps)
+    _last_mode = _seen[-1].split('|')[0] if _seen else None
+    MT = min(_maps, key=lambda m: (_seen.count(f"{m['mode']}|{m['map']}"), m['mode'] == _last_mode))
+    MT_MODE = mode_key(MT['mode'])
+    MT_RANKS = []
+    for _key, _word, _tag, _badges in BRACKET_SHOW:
+        _r = MT['ranks'].get(_key) or {}
+        _ro = [b for b in _r.get('all', []) if b['battles'] >= (MT_MIN_TOP if b['tier'] in 'SA' else MT_MIN)]
+        if len(_ro) < 40:
+            print(f"only {len(_ro)} rated brawlers on {MT['map']} in {_key}"); sys.exit(3)
+        MT_RANKS.append({'key': _key, 'word': _word, 'tag': _tag, 'badges': _badges, 'games': _r['battles'], 'roster': _ro,
+                         'rows': [(t, bs) for t, bs in ((t, [b for b in _ro if b['tier'] == t]) for t in TIER_ORDER) if bs]})
+    by_id = {b['id']: b for r in MT_RANKS for b in r['roster']}
+    _at = [{b['id']: b for b in r['roster']} for r in MT_RANKS]
+    _all3 = [i for i in _at[0] if all(i in a for a in _at)]
+    def _letters(i): return [a[i]['tier'] for a in _at]
+    # The pick that holds at all three: the best of everyone's worst score.
+    MT_SAFE = max(_all3, key=lambda i: min(a[i]['score'] for a in _at))
+    # The five known brawlers whose letter moves most between Masters and
+    # Mythic, the ones better in Masters first.
+    _move = {i: TIER_ORDER.index(_at[2][i]['tier']) - TIER_ORDER.index(_at[0][i]['tier']) for i in _all3}
+    _known = {b['id'] for a in _at for b in popular(list(a.values()), 0.4)}
+    _cand = sorted((i for i in _all3 if i in _known and i != MT_SAFE and abs(_move[i]) >= 2),
+                   key=lambda i: (-abs(_move[i]) - any(t in 'SAB' for t in _letters(i)), -max(a[i]['use'] for a in _at)))
+    _ups, _downs = [i for i in _cand if _move[i] > 0], [i for i in _cand if _move[i] < 0]
+    _n_up = min(len(_ups), max(3, 5 - len(_downs)))
+    MT_DIFF = _ups[:_n_up] + _downs[:5 - _n_up]
+    SHOWN = [f"{MT['mode']}|{MT['map']}"]
+    MT_PLACE = MT['map'].upper()
+    tl.add(4, 'mt_intro')
+    for _i in range(3): tl.add(11, 'mt_board', r=_i)
+    tl.add(5, 'mt_safe', b=by_id[MT_SAFE], tiers=_letters(MT_SAFE))
+    if len(MT_DIFF) >= 3: tl.add(7, 'mt_diff')
+    tl.add(7, 'mt_outro')
+    _loc = MT.get('names') or {}
+    _mn = lambda lang: _loc.get(lang) or MT['map']
+    _tops = '\n'.join(f"{r['tag'].title()}: {', '.join(nice(b['n']) for b in r['roster'][:5])}" for r in MT_RANKS)
+    META = {
+        'title': f"{MT['map']} TIER LIST: Masters vs Legendary vs Mythic 🏆 #Shorts",
+        'titles': {'pt-BR': f"Tier list de {_mn('pt')}: Mestres vs Lendário vs Mítico 🏆 #Shorts",
+                   'es-419': f"Tier list de {_mn('es')}: Maestros vs Legendario vs Mítico 🏆 #Shorts",
+                   **more_titles(id=f"Tier list {MT['map']}: Masters vs Legendary vs Mythic 🏆 #Shorts",
+                                 de=f"{_mn('de')} Tier List: Meister vs Legendär vs Mythisch 🏆 #Shorts",
+                                 tr=f"{_mn('tr')} tier list: Ustalar, Efsanevi, Gizemli 🏆 #Shorts",
+                                 pl=f"Tier lista {MT['map']}: Masters vs Legendary vs Mythic 🏆 #Shorts")},
+        'description': f"Every brawler on {MT['map']} ({MODE_NAME[MT_MODE].title()}) in Ranked, one tier list per rank, from "
+                       f"{sum(r['games'] for r in MT_RANKS):,} games in the last {data.get('days', 21)} days.\n\nBest picks\n{_tops}\n\n"
+                       f"Which map next? 👇\n\nEvery map by rank: https://brawlzone.net/maps{FOOTER}\n{TAGS} #tierlist",
+        'map': SHOWN[0],
     }
 
 if KIND == 'higherlower':
@@ -3108,7 +3177,7 @@ if KIND == 'pickrow':
 PLAN_KINDS = ('quiz', 'shadowquiz', 'zoomquiz', 'skinquiz', 'iconquiz', 'everyrank', 'classrank', 'seasonclimb',
               'modes', 'ranks', 'stop', 'giveaway', 'drops', 'wrapped', 'roastmains',
               'daily', 'broken', 'newbrawler', 'whatsnew', 'newseason', 'bubblepromo', 'appfilm', 'appnew',
-              'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow', 'gwdraw', 'worlds', 'numbers')
+              'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow', 'gwdraw', 'worlds', 'numbers', 'maptier')
 
 
 # The ending's reason to visit (2026-11-19, owner approved: ~30k Shorts views
@@ -3268,6 +3337,30 @@ def export_plan(out):
                           for t, bs in RT_ROWS],
                     big=[save(Image.open(f"{os.environ.get('ASSETS', '.')}/ranked/league-{n}.png").convert('RGBA'), f'c/league-{n}.png')
                          for n in RT_BADGES if os.path.exists(f"{os.environ.get('ASSETS', '.')}/ranked/league-{n}.png")])
+    if KIND == 'maptier':
+        import sfx
+        ranked_dir = f"{os.environ.get('ASSETS', '.')}/ranked"
+        plan.update(
+            map={'name': MT_PLACE, 'mode': MODE_NAME[MT_MODE], 'color': hexc(MODE_COL[MT_MODE]), 'icon': mode_icon(MT_MODE, A),
+                 'img': map_picture(MT.get('eventId'), A)},
+            ranks=[{'word': r['word'], 'tag': r['tag'], 'games': r['games'],
+                    'badges': [save(Image.open(f'{ranked_dir}/league-{n}.png').convert('RGBA'), f'c/league-{n}.png')
+                               for n in r['badges'] if os.path.exists(f'{ranked_dir}/league-{n}.png')],
+                    'rows': [{'tier': t, 'items': [bz(b) for b in bs]} for t, bs in r['rows']]} for r in MT_RANKS],
+            diff=[{**bz(by_id[i]), 'tiers': _letters(i), 'up': _move[i] > 0} for i in MT_DIFF],
+            hook={'lead': 'EVERY MAP, EVERY RANK', 'url': 'brawlzone.net/maps'})
+        cues = []
+        for g in tl.segments:
+            t0, k = g['start'] * tl.step, g['kind']
+            if t0: cues.append((max(0, t0 - .16), 'whoosh', .6))
+            if k == 'mt_intro': cues += [(t0 + (1.6 + i * .5) * tl.step, 'pop', .7) for i in range(3)]
+            elif k == 'mt_board':
+                n = len(MT_RANKS[g['r']]['rows'])
+                cues += [(t0 + .25 * tl.step, 'impact', .9)] + [(t0 + at * tl.step, 'pop', .6) for at in MT_ROWS_AT[:n]]
+            elif k == 'mt_safe': cues += [(t0 + .5 * tl.step, 'impact', .8)] + [(t0 + (2 + i * .7) * tl.step, 'ding', .6) for i in range(3)]
+            elif k == 'mt_diff': cues += [(t0 + (1.6 + i * .8) * tl.step, 'pop', .6) for i in range(len(MT_DIFF))]
+        plan['rowsAt'] = MT_ROWS_AT
+        sfx.track(cues, tl.dur, f'{out}/sfx.wav')
     if KIND == 'hiddenop':
         plan.update(total=HO_TOTAL, hero={**bz(HERO, full=True), 'useRank': HO_USE[HERO['id']], 'wrRank': HO_WR[HERO['id']],
                                           'cls': (HERO.get('cls') or '').upper(),
@@ -3498,6 +3591,28 @@ def export_plan(out):
         plan['hook'] = hooks[day.toordinal() % len(hooks)]
     json.dump(plan, open(f'{out}/plan.json', 'w'), ensure_ascii=False)
     print(KIND, 'plan', len(segs), 'segments', round(tl.dur, 2), 's')
+
+
+# When each tier's row lands on a map board, in beats from the cut (maptier).
+MT_ROWS_AT = [2.6, 3.8, 5.0, 6.0, 6.8, 7.4, 8.0]
+
+
+def map_picture(event_id, A):
+    """A map's layout from Brawlify, fetched once into ASSETS/maps (2026-12-11)."""
+    if not event_id: return None
+    cache = f"{os.environ.get('ASSETS', '.')}/maps/{event_id}.png"
+    if not os.path.exists(cache):
+        try:
+            import io, urllib.request
+            body = urllib.request.urlopen(urllib.request.Request(f'https://cdn.brawlify.com/maps/regular/{event_id}.png',
+                                                                 headers={'User-Agent': 'BrawlZone (https://brawlzone.net)'}), timeout=30).read()
+            img = Image.open(io.BytesIO(body)).convert('RGB')
+            os.makedirs(os.path.dirname(cache), exist_ok=True)
+            img.save(cache)
+        except Exception as e:
+            print(f'no picture of map {event_id}: {e}'); return None
+    Image.open(cache).save(f'{A}/c/map.png')
+    return 'c/map.png'
 
 
 def mode_icon(mk, A):

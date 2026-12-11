@@ -4972,6 +4972,8 @@ async function computeBracketMapPicks(
   bracket: number,
   perMap = 3,
   windowDays = RANKED_MAP_WINDOW_DAYS,
+  /** Below-average brawlers too, for a whole tier list rather than picks. */
+  everyone = false,
 ): Promise<RankedMapPicks[]> {
   const prisma = getPrisma();
   if (!prisma) return [];
@@ -5075,7 +5077,7 @@ async function computeBracketMapPicks(
         eventId: eventOf.get(m.mapName) ?? null,
         mode: m.mode,
         picks: picks
-          .filter((p) => p.score > 0.5)
+          .filter((p) => everyone || p.score > 0.5)
           .sort((a, b) => b.score - a.score)
           .slice(0, perMap),
         sampleSize: Math.round(m.rank / APPEARANCES_PER_BATTLE),
@@ -5093,7 +5095,64 @@ async function computeBracketMapPicks(
   }
 }
 
-const cachedBracketMapPicks = cachedRead('bracket-map-picks', computeBracketMapPicks);
+const cachedBracketMapPicks = cachedRead(
+  'bracket-map-picks',
+  (bracket: number, perMap: number, windowDays: number) => computeBracketMapPicks(bracket, perMap, windowDays),
+);
+
+/** One map's whole tier list at one rank. */
+export interface BracketMapTiers {
+  mapName: string;
+  mode: string;
+  eventId: number | null;
+  /** Battles at this rank on this map. */
+  battles: number;
+  brawlers: {
+    brawlerId: number;
+    brawlerName: string;
+    tier: Tier;
+    score: number;
+    winRate: number;
+    pickRate: number;
+    battles: number;
+  }[];
+}
+
+/**
+ * Every Ranked map's tier list at one rank, for the per-map Shorts
+ * (2026-12-11). The same map estimate the site's "By rank" picks use, put
+ * through the tier lists' own score, so a letter means here what it means on
+ * the site. Uncached and heavy: for jobs, never for a page.
+ */
+export async function computeBracketMapTiers(
+  bracket: number,
+  windowDays = RANKED_MAP_WINDOW_DAYS,
+): Promise<BracketMapTiers[]> {
+  const [maps, edges] = await Promise.all([
+    computeBracketMapPicks(bracket, Infinity, windowDays, true),
+    getSkillEdge('ranked').catch(() => new Map<number, SkillEdge>()),
+  ]);
+  return maps.map((m) => ({
+    mapName: m.mapName,
+    mode: m.mode,
+    eventId: m.eventId,
+    battles: m.sampleSize,
+    brawlers: m.picks
+      .map((p) => {
+        const score = metaScore(p.score, p.pickRate, 'ranked', edges.get(p.brawlerId)?.edge ?? null) ?? 0;
+        return {
+          brawlerId: p.brawlerId,
+          brawlerName: p.brawlerName,
+          tier: assignTierFromScore(score) ?? ('F' as Tier),
+          score,
+          winRate: p.score,
+          pickRate: p.pickRate,
+          battles: p.decidedSampleSize,
+        };
+      })
+      .sort((a, b) => b.score - a.score),
+  }));
+}
 
 export async function getBracketMapPicks(
   bracket: number,

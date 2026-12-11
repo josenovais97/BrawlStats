@@ -4,7 +4,7 @@
 // from each row". make.py --plan decides what each says; this only draws it.
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {Art, Backdrop, Banner, BrandBug, Burst, Chip, Confetti, Crown, Flare, Halo, Label, Ring, SpeedLines, Title} from './fx';
+import {Art, Backdrop, Banner, BrandBug, Burst, Chip, Confetti, Crown, Flare, Halo, Label, RankTag, Ring, SpeedLines, Title} from './fx';
 import {Ending, Face, StatPill, Stamp, pop} from './Formats';
 import {SceneProps, Stage} from './Stage';
 import {TrendArrow} from './Tier';
@@ -46,15 +46,19 @@ const boardRows = (plan: Plan) => {
   });
 };
 
-/** The tier board, filled up to tier `upto`; `now` is the tier landing this scene. */
-const Board: React.FC<{plan: Plan; upto: number; frame: number; now?: number}> = ({plan, upto, frame, now = -1}) => {
+/** The tier board, filled up to tier `upto`; `now` is the tier landing this
+ *  scene. With `starts` (frames, one per row) every row lands in this scene
+ *  at its own time instead, and only the last to land stays lit (maptier). */
+const Board: React.FC<{plan: Plan; upto?: number; frame: number; now?: number; starts?: number[]}> = ({plan, upto: to = -1, frame: f0, now = -1, starts}) => {
   const rows = boardRows(plan);
   return (
     <>
       {rows.map((r, i) => {
         const col = TIER[r.tier] || '#888';
-        const lit = i === now;
-        const glow = lit ? clamp(frame / 8) * (0.7 + 0.3 * Math.sin(frame / 4)) : 0;
+        const frame = starts ? f0 - starts[i] : f0;
+        const upto = starts ? (frame >= 0 ? rows.length : -1) : to;
+        const lit = starts ? frame >= 0 : i === now;
+        const glow = (lit ? clamp(frame / 8) * (0.7 + 0.3 * Math.sin(frame / 4)) : 0) * (starts ? 1 - clamp((frame - 14) / 14) : 1);
         return (
           <React.Fragment key={r.tier}>
             <div style={{position: 'absolute', left: BOARD.left, top: r.y, width: BOARD.label, height: r.h - 4, borderRadius: 20,
@@ -207,6 +211,215 @@ const RtOutro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
 
 export const RankTier: React.FC<{plan: Plan}> = ({plan}) => (
   <Stage plan={plan} scenes={{rt_intro: RtIntro, rt_tier: RtTier, rt_top: RtTop, rt_diff: RtDiff, rt_outro: RtOutro}} swipeInto={['rt_top', 'rt_diff', 'rt_outro']} />
+);
+
+// ================================================================ maptier
+// One Ranked map, a tier board per rank: Masters, Legendary, Mythic
+// (2026-12-11, owner: "tier list per map... show them seperatly").
+const rankCol = (r: any): string => RANK_COL[r.word] || GOLD;
+
+/** A long map name over two lines, as even as its words allow. */
+const twoLines = (name: string): string[] => {
+  const w = name.split(' ');
+  if (name.length <= 11 || w.length < 2) return [name];
+  let best = 1;
+  for (let i = 1; i < w.length; i++) {
+    const d = (k: number) => Math.abs(w.slice(0, k).join(' ').length - w.slice(k).join(' ').length);
+    if (d(i) < d(best)) best = i;
+  }
+  return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
+};
+
+const TierBox: React.FC<{tier: string; size: number; glow?: string}> = ({tier, size, glow}) => {
+  const c = TIER[tier] || '#888';
+  return (
+    <div style={{width: size, height: size, borderRadius: size * 0.22, display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: `linear-gradient(180deg, ${mix(c, '#fff', 0.35)} 0%, ${c} 50%, ${shade(c, 0.72)} 100%)`,
+      boxShadow: `0 0 0 5px ${INK}, 0 7px 0 5px ${DEEP}${glow ? `, 0 0 34px 8px ${alpha(glow, 0.75)}` : ''}`}}>
+      <Label text={tier} size={size * 0.74} />
+    </div>
+  );
+};
+
+/** The map itself, faint behind a scene. */
+const MapGhost: React.FC<{plan: Plan; t: number; a?: number}> = ({plan, t, a = 0.2}) => plan.map.img ? (
+  <Img src={staticFile(plan.map.img)} style={{position: 'absolute', left: -60, top: -40 - 20 * Math.sin(t * 0.4), width: W + 120, height: 2040, objectFit: 'cover', opacity: a, mixBlendMode: 'luminosity'}} />
+) : null;
+
+/** The mode's icon with its name, or with the map's. */
+const MapTag: React.FC<{plan: Plan; y: number; size?: number; scale?: number; name?: boolean}> = ({plan, y, size = 46, scale = 1, name}) => (
+  <div style={{position: 'absolute', left: W / 2, top: y, transform: `translate(-50%,-50%) scale(${scale})`, display: 'flex', alignItems: 'center', gap: 14, whiteSpace: 'nowrap',
+    padding: '8px 30px 10px 16px', borderRadius: 999, background: `linear-gradient(180deg, ${mix(plan.map.color, '#fff', 0.2)}, ${shade(plan.map.color, 0.75)})`,
+    boxShadow: `0 0 0 5px ${INK}, 0 9px 0 5px ${DEEP}`}}>
+    {plan.map.icon && <Img src={staticFile(plan.map.icon)} style={{width: size * 1.5, height: size * 1.5, objectFit: 'contain'}} />}
+    <Label text={name ? plan.map.name : plan.map.mode} size={size} />
+  </div>
+);
+
+const MtIntro: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
+  const lines = twoLines(plan.map.name);
+  const k = outBack((frame + 3) / 11, 1.4);
+  const size = lines.length > 1 ? 150 : 190;
+  return (
+    <AbsoluteFill>
+      <Backdrop color={plan.map.color} t={t} rays={0.9} cy={860} />
+      <Halo x={W / 2} y={900} r={560} color={mix(plan.map.color, '#fff', 0.4)} a={0.8} />
+      {plan.map.img && (
+        <div style={{position: 'absolute', left: W / 2, top: 930, width: 560, height: 852, borderRadius: 34, overflow: 'hidden', background: INK,
+          transform: `translate(-50%,-50%) scale(${(0.7 + 0.3 * k) * (1 + 0.02 * t)}) rotate(${-4 + Math.sin(t * 1.4) * 1.2}deg)`,
+          boxShadow: `0 0 0 9px #fff, 0 0 0 18px ${INK}, 0 30px 0 18px ${DEEP}`}}>
+          <Img src={staticFile(plan.map.img)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        </div>
+      )}
+      {lines.map((l, i) => <Title key={i} text={l} size={size} frame={frame + 6} at={i * 3} stagger={0.5} y={(lines.length > 1 ? 265 : 320) + i * 155} glow={shade(plan.map.color, 0.5)} />)}
+      <MapTag plan={plan} y={1268} scale={pop(frame, spb * 0.2)} />
+      <Title text="TIER LIST" size={215} gold frame={frame} at={spb * 0.3} stagger={0.5} y={1400} glow="#8a2400" />
+      {plan.ranks.map((r: any, i: number) => {
+        const kk = pop(frame, spb * (1.6 + i * 0.5), 9, 2);
+        return kk > 0 ? (
+          <div key={i} style={{position: 'absolute', left: W / 2 + (i - 1) * 325, top: 1622, transform: `translate(-50%,-50%) scale(${kk})`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}>
+            <Img src={staticFile(r.badges[0])} style={{width: 190, height: 190, objectFit: 'contain', filter: 'drop-shadow(0 10px 0 rgba(0,0,0,0.35))'}} />
+            <Label text={r.word} size={46} color={mix(rankCol(r), '#fff', 0.35)} />
+          </div>
+        ) : null;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** Where we are in the three boards. */
+const MtSteps: React.FC<{plan: Plan; now: number; y: number}> = ({plan, now, y}) => (
+  <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', gap: 18, transform: 'translateY(-50%)'}}>
+    {plan.ranks.map((r: any, i: number) => {
+      const on = i === now, c = rankCol(r);
+      return (
+        <div key={i} style={{display: 'flex', alignItems: 'center', gap: 8, padding: '6px 20px 8px 10px', borderRadius: 999, opacity: on ? 1 : 0.55,
+          background: on ? `linear-gradient(180deg, ${mix(c, '#fff', 0.25)}, ${shade(c, 0.8)})` : 'rgba(10,12,30,0.8)', boxShadow: `0 0 0 4px ${on ? '#fff' : INK}`}}>
+          <Img src={staticFile(r.badges[0])} style={{width: 46, height: 46, objectFit: 'contain'}} />
+          <Label text={r.word} size={34} />
+        </div>
+      );
+    })}
+  </div>
+);
+
+const MtBoard: React.FC<SceneProps> = ({plan, seg, frame, t, spb}) => {
+  const r = plan.ranks[seg.r];
+  const col = rankCol(r);
+  const starts = (plan.rowsAt as number[]).map((b) => Math.round(b * spb));
+  // The rank slams in over the empty board, then makes way for the rows.
+  const k = outBack(frame / 9, 1.5);
+  const away = clamp((frame - spb * 2) / 9);
+  return (
+    <AbsoluteFill>
+      <Backdrop color={r.word === 'MASTERS' ? '#ff6a1e' : mix(col, '#1a1f4a', 0.25)} t={t} rays={0.35} cy={900} dark />
+      <MapGhost plan={plan} t={t} a={0.16} />
+      <RankTag rank={{label: `${r.tag} ONLY`, badges: r.badges}} />
+      <Title text={plan.map.name} size={96} gold frame={999} y={226} />
+      <Board plan={{...plan, rows: r.rows}} frame={frame} starts={starts} />
+      <MtSteps plan={plan} now={seg.r} y={1556} />
+      <div style={{position: 'absolute', left: W / 2, top: 1628, transform: 'translate(-50%,-50%)', opacity: 0.85}}><Label text="brawlzone.net" size={40} stroke={6} /></div>
+      <div style={{position: 'absolute', left: W / 2, top: 1680, transform: 'translate(-50%,-50%)', opacity: 0.7, whiteSpace: 'nowrap'}}><Label text={`NOT LISTED = TOO FEW ${r.word} GAMES`} size={28} color="#cfd6ff" stroke={4} /></div>
+      {away < 1 && (
+        <AbsoluteFill style={{opacity: 1 - away, background: alpha(DEEP, 0.72)}}>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, transform: `scale(${1 + away * 0.5})`}}>
+            <Halo x={W / 2} y={800} r={460} color={col} a={0.8} />
+            {r.badges.map((src: string, i: number) => {
+              const n = r.badges.length, s = n > 1 ? 430 : 520;
+              return <Img key={i} src={staticFile(src)} style={{position: 'absolute', left: W / 2 + (i - (n - 1) / 2) * 360 - s / 2, top: 780 - s / 2, width: s, height: s, objectFit: 'contain',
+                transform: `scale(${(2.4 - 1.4 * clamp(k)) * (k > 0 ? 1 : 0)}) rotate(${Math.sin(t * 2 + i) * 4}deg)`, filter: 'drop-shadow(0 18px 0 rgba(0,0,0,0.4))'}} />;
+            })}
+            <Title text={r.word} size={r.word.length > 8 ? 176 : 220} frame={frame} at={2} stagger={0.5} y={1150} color={mix(col, '#fff', 0.25)} glow={shade(col, 0.45)} />
+            <Title text={`${Math.floor(r.games / 1000)}K GAMES ON THIS MAP`} size={58} frame={frame} at={spb * 0.7} stagger={0.2} y={1310} color="#fff1c9" />
+          </div>
+        </AbsoluteFill>
+      )}
+      <Flare f={frame - 2} y={800} color={col} />
+    </AbsoluteFill>
+  );
+};
+
+/** Three rank badges over three tier letters. */
+const RankRow: React.FC<{plan: Plan; tiers: string[]; y: number; frame: number; at: number; step: number; size?: number; gap?: number}> = ({plan, tiers, y, frame, at, step, size = 130, gap = 290}) => (
+  <>
+    {plan.ranks.map((r: any, i: number) => {
+      const k = pop(frame, at + i * step, 9, 2);
+      return k > 0 ? (
+        <div key={i} style={{position: 'absolute', left: W / 2 + (i - 1) * gap, top: y, transform: `translate(-50%,-50%) scale(${k})`, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 4}}>
+            <Img src={staticFile(r.badges[0])} style={{width: 92, height: 92, objectFit: 'contain'}} />
+            <TierBox tier={tiers[i]} size={size} glow={TIER[tiers[i]]} />
+          </div>
+          <Label text={r.word} size={36} color={mix(rankCol(r), '#fff', 0.35)} />
+        </div>
+      ) : null;
+    })}
+  </>
+);
+
+const MtSafe: React.FC<SceneProps> = ({plan, seg, frame, t, spb}) => {
+  const b = seg.b, u = frame / 12;
+  return (
+    <AbsoluteFill>
+      <Backdrop color={GOLD} t={t} rays={1} cy={860} />
+      <MapGhost plan={plan} t={t} a={0.12} />
+      <MapTag plan={plan} y={100} size={44} name />
+      <Title text={seg.tiers.every((x: string) => x === 'S') ? 'S TIER' : 'SAFE PICK'} size={170} gold frame={frame + 5} stagger={0.6} y={262} glow="#8a2400" />
+      <Title text="AT EVERY RANK" size={108} frame={frame} at={spb * 0.5} stagger={0.5} y={410} glow="#8a2400" />
+      <Halo x={W / 2} y={860} r={500} color="#fff0b0" a={0.85} />
+      <div style={{position: 'absolute', left: W / 2, top: 870, transform: `translate(-50%,-50%) translateY(${(1 - outBack(u, 1.4)) * 260}px) scale(${0.6 + 0.4 * outBack(u, 1.5)})`}}>
+        <Art src={b.art} size={760} style={{filter: 'drop-shadow(0 22px 0 rgba(0,0,0,0.3))'}} />
+      </div>
+      <Banner text={b.name} color={TIER.S} size={b.name.length <= 8 ? 130 : 100} y={1300} frame={frame} at={4} />
+      <RankRow plan={plan} tiers={seg.tiers} y={1530} frame={frame} at={spb * 2} step={spb * 0.7} />
+      <Burst f={frame - 3} x={W / 2} y={870} />
+      {frame > spb * 2 && <Confetti t={(frame - spb * 2) / 30} />}
+    </AbsoluteFill>
+  );
+};
+
+const MtDiff: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
+  const rows: any[] = plan.diff || [];
+  const h = 178, top = 560, cols = [560, 735, 910];
+  return (
+    <AbsoluteFill>
+      <Backdrop color="#5b3df0" t={t} rays={0.5} cy={900} dark />
+      <MapGhost plan={plan} t={t} a={0.12} />
+      <MapTag plan={plan} y={100} size={44} name />
+      <Title text="SAME MAP" size={130} frame={frame + 5} stagger={0.6} y={232} />
+      <Title text="DIFFERENT RANK" size={108} gold frame={frame} at={spb * 0.5} stagger={0.5} y={362} />
+      {plan.ranks.map((r: any, i: number) => (
+        <Img key={i} src={staticFile(r.badges[0])} style={{position: 'absolute', left: cols[i] + 0 - 52, top: top - 112, width: 104, height: 104, objectFit: 'contain', transform: `scale(${pop(frame, spb * (0.9 + i * 0.2), 8, 2)})`}} />
+      ))}
+      {rows.map((b, i) => {
+        const at = spb * (1.6 + i * 0.8);
+        const k = outBack((frame - at) / 10, 1.3);
+        if (frame < at) return null;
+        const c = b.up ? GREEN : RED;
+        return (
+          <div key={b.id} style={{position: 'absolute', left: 44 + (1 - k) * -700, top: top + 10 + i * h, width: W - 88, height: h - 22, borderRadius: 30,
+            background: 'linear-gradient(180deg, rgba(38,44,104,0.95), rgba(14,17,44,0.95))', boxShadow: `0 0 0 5px ${INK}, 0 9px 0 5px ${DEEP}, inset 14px 0 0 ${c}`}}>
+            <div style={{position: 'absolute', left: 36, top: 14}}><Face src={b.face} size={128} color={c} /></div>
+            <div style={{position: 'absolute', left: 184, top: 34, width: 280}}>
+              <Label text={b.name} size={b.name.length > 11 ? 34 : b.name.length > 8 ? 42 : 54} />
+              <div style={{marginTop: 12}}><Label text={b.up ? 'BETTER IN MASTERS' : 'BETTER IN MYTHIC'} size={25} color={c} stroke={0} /></div>
+            </div>
+            {b.tiers.map((tier: string, j: number) => (
+              <div key={j} style={{position: 'absolute', left: cols[j] - 44 - 59, top: 19, transform: `scale(${pop(frame, at + 5 + j * 4, 8, 2)})`}}><TierBox tier={tier} size={118} /></div>
+            ))}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+const MtOutro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
+  <Ending frame={frame} t={t} spb={spb} color={plan.map.color} big="WHICH MAP" line1="DO YOU WANT NEXT?" line2="COMMENT IT" {...hookOf(plan, 'EVERY MAP, EVERY RANK')} />
+);
+
+export const MapTier: React.FC<{plan: Plan}> = ({plan}) => (
+  <Stage plan={plan} scenes={{mt_intro: MtIntro, mt_board: MtBoard, mt_safe: MtSafe, mt_diff: MtDiff, mt_outro: MtOutro}} swipeInto={['mt_board', 'mt_safe', 'mt_diff', 'mt_outro']} />
 );
 
 // ================================================================ higherlower
