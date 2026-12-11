@@ -387,7 +387,8 @@ def now_part():
     retired = re.compile(r'TikTok (build|trio) |brawlzone-weekly\.timer|^The weekly Ranked report')
     # Said above already, from fresher numbers.
     repeats = re.compile(r'container is unhealthy|^load has averaged|^site returned HTTP')
-    plain = {'no current Ranked season resolved from the wiki': 'The current Ranked season was not found'}
+    plain = {'no current Ranked season resolved from the wiki': 'The wiki has not listed the new Ranked season yet',
+             'N operational file(s) in the repo are not the ones installed on the box': 'New scripts are waiting for the next site update'}
     for m in read('/var/lib/brawlzone/health.state').split('\n')[0].split(';'):
         if m and m != 'ok' and not retired.search(m) and not repeats.search(m):
             bad('warning', plain.get(m) or re.sub(r'\bN(?=[A-Za-z]?\b)', '…', re.sub(r' returned HTTP N.*$', '', m)), 'From the 10-minute health check')
