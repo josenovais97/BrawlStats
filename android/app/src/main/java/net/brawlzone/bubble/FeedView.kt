@@ -41,6 +41,7 @@ object FeedView {
 
         view.background = card(activity, Feed.color(post))
         val avatar = view.findViewById<ImageView>(R.id.post_avatar)
+        Ui.framed(avatar)
         val mark = view.findViewById<ImageView>(R.id.post_emoji)
         mark.setImageResource(Feed.art(post))
         val name = view.findViewById<TextView>(R.id.post_name)

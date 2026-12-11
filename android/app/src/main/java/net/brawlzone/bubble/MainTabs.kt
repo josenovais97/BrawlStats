@@ -363,6 +363,7 @@ private fun MainActivity.paintMates() {
         val icon = ImageView(this).apply {
             layoutParams = LinearLayout.LayoutParams(px(40), px(40))
             setBackgroundResource(R.drawable.avatar_frame)
+            Ui.framed(this)
             setPadding(px(2), px(2), px(2), px(2))
         }
         row.addView(icon)

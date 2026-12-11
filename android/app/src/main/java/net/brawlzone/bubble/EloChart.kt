@@ -120,12 +120,12 @@ internal class EloChart(private val activity: Activity) : View(activity) {
             val floor = Ranks.FLOORS[i].toFloat()
             if (floor <= lo || floor >= hi) continue
             val at = y(floor)
-            if (last - at < 22 * d) continue
+            if (last - at < BADGE_H * d) continue
             last = at
             grid.color = Ranks.color(i)
             grid.alpha = 110
             canvas.drawLine(left, at, right, at, grid)
-            badges[i]?.let { canvas.drawBitmap(it, null, RectF(2 * d, at - 11 * d, 24 * d, at + 11 * d), image) }
+            badges[i]?.let { drawBadge(canvas, it, 13 * d, at) }
         }
         // The days.
         val ticks = if (right - left < small.measureText("30 September") * 3.6f) 2 else 3
@@ -161,6 +161,14 @@ internal class EloChart(private val activity: Activity) : View(activity) {
         if (held in points.indices) reading(canvas, points[held])
     }
 
+    /** A rank's badge round a point, in its own shape: they are taller than wide, and were drawn square (1.52). */
+    private fun drawBadge(canvas: Canvas, art: Bitmap, cx: Float, cy: Float) {
+        val k = minOf(BADGE_W * d / art.width, BADGE_H * d / art.height)
+        val w = art.width * k / 2
+        val h = art.height * k / 2
+        canvas.drawBitmap(art, null, RectF(cx - w, cy - h, cx + w, cy + h), image)
+    }
+
     /** A dot with a ring of the card's colour round it, so it stands off the line. */
     private fun mark(canvas: Canvas, p: Pair<Long, Int>, r: Float, color: Int) {
         dot.color = activity.getColor(R.color.surface)
@@ -188,7 +196,7 @@ internal class EloChart(private val activity: Activity) : View(activity) {
         val box = RectF(x0, 0f, x0 + w, 38 * d)
         dot.color = 0xFF0A1233.toInt()
         canvas.drawRoundRect(box, 10 * d, 10 * d, dot)
-        if (badge != null) canvas.drawBitmap(badge, null, RectF(x0 + 7 * d, 6 * d, x0 + 33 * d, 32 * d), image)
+        if (badge != null) drawBadge(canvas, badge, x0 + 20 * d, 19 * d)
         canvas.drawText(elo, x0 + 9 * d + art, 17 * d, big)
         canvas.drawText(day, x0 + 9 * d + art, 31 * d, small)
     }
@@ -223,5 +231,11 @@ internal class EloChart(private val activity: Activity) : View(activity) {
         if (next == held) return
         held = next
         invalidate()
+    }
+
+    private companion object {
+        /** The room a rank's badge has at the side of the chart, in dp. */
+        const val BADGE_W = 22
+        const val BADGE_H = 28
     }
 }
