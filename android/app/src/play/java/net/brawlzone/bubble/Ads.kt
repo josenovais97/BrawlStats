@@ -395,13 +395,26 @@ object Ads {
         main.post {
             val app = screen?.get()?.applicationContext ?: return@post
             when (result.responseCode) {
-                BillingResponseCode.OK -> bought?.forEach { handle(app, it, announce = true) }
+                BillingResponseCode.OK -> {
+                    val paid = bought?.any { it.purchaseState == Purchase.PurchaseState.PURCHASED } == true
+                    outcome(app, if (paid) "bought" else "pending")
+                    bought?.forEach { handle(app, it, announce = true) }
+                }
                 BillingResponseCode.ITEM_ALREADY_OWNED -> checkOwned(app) { owned -> if (owned == true) say(R.string.ads_restored) }
-                BillingResponseCode.USER_CANCELED -> Unit
-                else -> say(R.string.ads_unavailable)
+                BillingResponseCode.USER_CANCELED -> outcome(app, "closed")
+                else -> {
+                    outcome(app, "error_${result.responseCode}")
+                    say(R.string.ads_unavailable)
+                }
             }
         }
     }
+
+    /**
+     * How a tap on Buy ended (1.52), as an anonymous count: bought, closed at
+     * the price, or refused by Play, which need three different fixes.
+     */
+    private fun outcome(app: Context, result: String) = Stats.event(app, "app_buy_result", mapOf("result" to result))
 
     private fun connect(app: Context, then: () -> Unit, failed: () -> Unit = {}) {
         val client = billing ?: BillingClient.newBuilder(app)
@@ -539,7 +552,10 @@ object Ads {
         val app = activity.applicationContext
         connect(app, then = {
             val launch = launch@{
-                val details = product ?: return@launch say(R.string.ads_unavailable)
+                val details = product ?: run {
+                    outcome(app, "no_product")
+                    return@launch say(R.string.ads_unavailable)
+                }
                 if (activity.isFinishing || activity.isDestroyed) return@launch
                 val params = BillingFlowParams.newBuilder()
                     .setProductDetailsParamsList(
@@ -550,11 +566,17 @@ object Ads {
                 when (result?.responseCode) {
                     BillingResponseCode.OK -> Unit
                     BillingResponseCode.ITEM_ALREADY_OWNED -> checkOwned(app) { owned -> if (owned == true) say(R.string.ads_restored) }
-                    else -> say(R.string.ads_unavailable)
+                    else -> {
+                        outcome(app, "error_${result?.responseCode}")
+                        say(R.string.ads_unavailable)
+                    }
                 }
             }
             if (product != null) launch() else loadProduct(launch)
-        }, failed = { say(R.string.ads_unavailable) })
+        }, failed = {
+            outcome(app, "no_billing")
+            say(R.string.ads_unavailable)
+        })
     }
 
     /** "Restore purchase": the same check every visit makes, with an answer. */
