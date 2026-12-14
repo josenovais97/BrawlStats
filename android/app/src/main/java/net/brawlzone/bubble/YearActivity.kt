@@ -335,7 +335,7 @@ class YearActivity : AppCompatActivity() {
         return view
     }
 
-    /** Icons falling past the words, for the pages that celebrate. */
+    /** Icons falling down both sides, for the pages that celebrate. */
     private fun shower(icon: Int, count: Int) {
         val w = resources.displayMetrics.widthPixels
         val h = resources.displayMetrics.heightPixels
@@ -344,10 +344,13 @@ class YearActivity : AppCompatActivity() {
             val size = 18 + random.nextInt(22)
             val v = Ui.icon(this, icon, size)
             rain.addView(v, FrameLayout.LayoutParams(Ui.px(this, size), Ui.px(this, size)))
-            v.x = random.nextInt(w).toFloat()
+            // Down the sides only: through the middle they crossed the words.
+            val band = (w * 0.16f).toInt().coerceAtLeast(1)
+            val px = Ui.px(this, size)
+            v.x = (if (random.nextBoolean()) random.nextInt(band) else w - px - random.nextInt(band)).toFloat()
             v.y = -Ui.px(this, 60).toFloat()
             v.rotation = random.nextInt(360).toFloat()
-            v.alpha = 0.9f
+            v.alpha = 0.85f
             v.animate().y(h.toFloat() + Ui.px(this, 40)).rotationBy(180f + random.nextInt(180)).setStartDelay(400L + random.nextInt(2600))
                 .setDuration(2600L + random.nextInt(2200)).setInterpolator(LinearInterpolator()).start()
         }
