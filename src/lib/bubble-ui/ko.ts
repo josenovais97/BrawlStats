@@ -263,6 +263,13 @@ const ko: UiStrings = {
   'build.chose': "{n}%가 선택",
   'build.wins': "승률 {n}%",
   'build.buyFirstCaveat': "둘 중 하나만 가진 플레이어 {n}명 기준.",
+  'custom.open': "패널 꾸미기",
+  'custom.title': "내 패널",
+  'custom.sub': "쓰는 탭을 고르고 순서를 정하세요. 탭이 하나면 탭 바가 사라져요.",
+  'custom.up': "위로",
+  'custom.down': "아래로",
+  'custom.all': "모두 보기",
+  'custom.done': "완료",
 };
 
 export default ko;

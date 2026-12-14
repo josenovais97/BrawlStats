@@ -263,6 +263,13 @@ const tr: UiStrings = {
   'build.chose': "%{n} seçti",
   'build.wins': "%{n} galibiyet",
   'build.buyFirstCaveat': "İkisinden yalnızca birine sahip {n} oyuncudan.",
+  'custom.open': "Paneli özelleştir",
+  'custom.title': "Senin panelin",
+  'custom.sub': "Kullandığın sekmeleri işaretle ve sırala. Tek sekme kalınca sekme çubuğu kaybolur.",
+  'custom.up': "Yukarı",
+  'custom.down': "Aşağı",
+  'custom.all': "Hepsini göster",
+  'custom.done': "Tamam",
 };
 
 export default tr;

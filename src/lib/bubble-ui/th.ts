@@ -263,6 +263,13 @@ const th: UiStrings = {
   'build.chose': "{n}% เลือก",
   'build.wins': "ชนะ {n}%",
   'build.buyFirstCaveat': "จากผู้เล่น {n} คนที่มีเพียงหนึ่งในสองอย่าง",
+  'custom.open': "ปรับแต่งแผง",
+  'custom.title': "แผงของคุณ",
+  'custom.sub': "เลือกแท็บที่คุณใช้และจัดลำดับ ถ้าเหลือแท็บเดียว แถบแท็บจะหายไป",
+  'custom.up': "ขึ้น",
+  'custom.down': "ลง",
+  'custom.all': "แสดงทั้งหมด",
+  'custom.done': "เสร็จ",
 };
 
 export default th;

@@ -263,6 +263,13 @@ const fr: UiStrings = {
   'build.chose': "{n} % l'ont choisi",
   'build.wins': "{n} % de victoires",
   'build.buyFirstCaveat': "Sur {n} joueurs qui n'ont qu'un des deux.",
+  'custom.open': "Personnaliser le panneau",
+  'custom.title': "Ton panneau",
+  'custom.sub': "Coche les onglets que tu utilises et range-les. Avec un seul onglet, la barre d’onglets disparaît.",
+  'custom.up': "Monter",
+  'custom.down': "Descendre",
+  'custom.all': "Tout afficher",
+  'custom.done': "Terminé",
 };
 
 export default fr;

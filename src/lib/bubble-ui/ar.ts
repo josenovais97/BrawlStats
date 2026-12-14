@@ -263,6 +263,13 @@ const ar: UiStrings = {
   'build.chose': "اختاره {n}%",
   'build.wins': "فوز {n}%",
   'build.buyFirstCaveat': "من {n} لاعبًا يملكون واحدًا فقط من الاثنين.",
+  'custom.open': "تخصيص اللوحة",
+  'custom.title': "لوحتك",
+  'custom.sub': "اختر التبويبات التي تستخدمها ورتّبها. مع تبويب واحد يختفي شريط التبويبات.",
+  'custom.up': "للأعلى",
+  'custom.down': "للأسفل",
+  'custom.all': "إظهار الكل",
+  'custom.done': "تم",
 };
 
 export default ar;

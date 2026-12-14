@@ -263,6 +263,13 @@ const vi: UiStrings = {
   'build.chose': "{n}% chọn",
   'build.wins': "thắng {n}%",
   'build.buyFirstCaveat': "Từ {n} người chơi chỉ sở hữu một trong hai.",
+  'custom.open': "Tùy chỉnh bảng",
+  'custom.title': "Bảng của bạn",
+  'custom.sub': "Chọn các tab bạn dùng và sắp xếp thứ tự. Khi chỉ còn một tab, thanh tab sẽ ẩn đi.",
+  'custom.up': "Lên",
+  'custom.down': "Xuống",
+  'custom.all': "Hiện tất cả",
+  'custom.done': "Xong",
 };
 
 export default vi;

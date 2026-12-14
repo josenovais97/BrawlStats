@@ -263,6 +263,13 @@ const zhHant: UiStrings = {
   'build.chose': "{n}% 選擇",
   'build.wins': "勝率 {n}%",
   'build.buyFirstCaveat': "根據 {n} 名只擁有其中之一的玩家。",
+  'custom.open': "自訂面板",
+  'custom.title': "你的面板",
+  'custom.sub': "勾選你用的分頁並排好順序。只剩一個分頁時，分頁列會隱藏。",
+  'custom.up': "上移",
+  'custom.down': "下移",
+  'custom.all': "全部顯示",
+  'custom.done': "完成",
 };
 
 export default zhHant;

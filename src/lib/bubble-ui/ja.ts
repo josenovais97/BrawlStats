@@ -263,6 +263,13 @@ const ja: UiStrings = {
   'build.chose': "{n}%が選択",
   'build.wins': "勝率{n}%",
   'build.buyFirstCaveat': "2つのうち1つだけを持つ{n}人のプレイヤーから。",
+  'custom.open': "パネルをカスタマイズ",
+  'custom.title': "あなたのパネル",
+  'custom.sub': "使うタブを選んで並べ替えましょう。タブが1つだけならタブバーは消えます。",
+  'custom.up': "上へ",
+  'custom.down': "下へ",
+  'custom.all': "すべて表示",
+  'custom.done': "完了",
 };
 
 export default ja;

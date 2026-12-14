@@ -263,6 +263,13 @@ const zhHans: UiStrings = {
   'build.chose': "{n}% 选择",
   'build.wins': "胜率 {n}%",
   'build.buyFirstCaveat': "基于 {n} 名只拥有其中之一的玩家。",
+  'custom.open': "自定义面板",
+  'custom.title': "你的面板",
+  'custom.sub': "勾选你用的标签并排好顺序。只剩一个标签时，标签栏会隐藏。",
+  'custom.up': "上移",
+  'custom.down': "下移",
+  'custom.all': "全部显示",
+  'custom.done': "完成",
 };
 
 export default zhHans;

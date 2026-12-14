@@ -263,6 +263,13 @@ const it: UiStrings = {
   'build.chose': "l'ha scelto il {n}%",
   'build.wins': "{n}% vittorie",
   'build.buyFirstCaveat': "Su {n} giocatori che ne hanno solo uno dei due.",
+  'custom.open': "Personalizza pannello",
+  'custom.title': "Il tuo pannello",
+  'custom.sub': "Spunta le schede che usi e mettile in ordine. Con una sola scheda, la barra delle schede sparisce.",
+  'custom.up': "Su",
+  'custom.down': "Giù",
+  'custom.all': "Mostra tutte",
+  'custom.done': "Fatto",
 };
 
 export default it;

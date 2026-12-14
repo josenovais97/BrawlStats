@@ -263,6 +263,13 @@ const nl: UiStrings = {
   'build.chose': "{n}% koos dit",
   'build.wins': "{n}% winst",
   'build.buyFirstCaveat': "Van {n} spelers die maar één van de twee hebben.",
+  'custom.open': "Paneel aanpassen",
+  'custom.title': "Jouw paneel",
+  'custom.sub': "Vink de tabbladen aan die je gebruikt en zet ze op volgorde. Met één tabblad verdwijnt de tabbalk.",
+  'custom.up': "Omhoog",
+  'custom.down': "Omlaag",
+  'custom.all': "Alles tonen",
+  'custom.done': "Klaar",
 };
 
 export default nl;

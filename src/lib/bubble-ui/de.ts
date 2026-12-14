@@ -263,6 +263,13 @@ const de: UiStrings = {
   'build.chose': "{n}% wählten es",
   'build.wins': "{n}% Siege",
   'build.buyFirstCaveat': "Von {n} Spielern, die nur eins von beiden besitzen.",
+  'custom.open': "Panel anpassen",
+  'custom.title': "Dein Panel",
+  'custom.sub': "Wähle die Tabs, die du nutzt, und ordne sie. Mit nur einem Tab verschwindet die Tab-Leiste.",
+  'custom.up': "Nach oben",
+  'custom.down': "Nach unten",
+  'custom.all': "Alle zeigen",
+  'custom.done': "Fertig",
 };
 
 export default de;

@@ -263,6 +263,13 @@ const fi: UiStrings = {
   'build.chose': "{n} % valitsi",
   'build.wins': "{n} % voittoja",
   'build.buyFirstCaveat': "{n} pelaajalta, joilla on vain toinen kahdesta.",
+  'custom.open': "Muokkaa paneelia",
+  'custom.title': "Sinun paneelisi",
+  'custom.sub': "Valitse käyttämäsi välilehdet ja järjestä ne. Yhdellä välilehdellä välilehtipalkki katoaa.",
+  'custom.up': "Ylös",
+  'custom.down': "Alas",
+  'custom.all': "Näytä kaikki",
+  'custom.done': "Valmis",
 };
 
 export default fi;

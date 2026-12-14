@@ -263,6 +263,13 @@ const pl: UiStrings = {
   'build.chose': "wybrało {n}%",
   'build.wins': "{n}% wygranych",
   'build.buyFirstCaveat': "Spośród {n} graczy, którzy mają tylko jedno z dwóch.",
+  'custom.open': "Dostosuj panel",
+  'custom.title': "Twój panel",
+  'custom.sub': "Zaznacz karty, których używasz, i ułóż je. Przy jednej karcie pasek kart znika.",
+  'custom.up': "W górę",
+  'custom.down': "W dół",
+  'custom.all': "Pokaż wszystkie",
+  'custom.done': "Gotowe",
 };
 
 export default pl;

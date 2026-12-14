@@ -263,6 +263,13 @@ const ru: UiStrings = {
   'build.chose': "выбрали {n}%",
   'build.wins': "{n}% побед",
   'build.buyFirstCaveat': "По {n} игрокам, у которых есть только одно из двух.",
+  'custom.open': "Настроить панель",
+  'custom.title': "Твоя панель",
+  'custom.sub': "Отметь вкладки, которыми пользуешься, и расставь их по порядку. Если вкладка одна, панель вкладок исчезает.",
+  'custom.up': "Выше",
+  'custom.down': "Ниже",
+  'custom.all': "Показать все",
+  'custom.done': "Готово",
 };
 
 export default ru;

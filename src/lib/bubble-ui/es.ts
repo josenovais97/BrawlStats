@@ -268,6 +268,13 @@ const es: UiStrings = {
   'build.chose': "lo eligió el {n}%",
   'build.wins': "{n}% victorias",
   'build.buyFirstCaveat': "De {n} jugadores que tienen solo uno de los dos.",
+  'custom.open': "Personalizar panel",
+  'custom.title': "Tu panel",
+  'custom.sub': "Marca las pestañas que usas y ordénalas. Con una sola pestaña, la barra de pestañas desaparece.",
+  'custom.up': "Subir",
+  'custom.down': "Bajar",
+  'custom.all': "Mostrar todas",
+  'custom.done': "Listo",
 };
 
 export default es;

@@ -282,6 +282,13 @@ export const UI_EN = {
   'build.chose': "{n}% chose it",
   'build.wins': "{n}% wins",
   'build.buyFirstCaveat': "From {n} players who own just one of the two.",
+  'custom.open': "Customize panel",
+  'custom.title': "Your panel",
+  'custom.sub': "Tick the tabs you use and put them in order. With one tab, the tab bar goes away.",
+  'custom.up': "Move up",
+  'custom.down': "Move down",
+  'custom.all': "Show all",
+  'custom.done': "Done",
 } as const;
 
 export type UiKey = keyof typeof UI_EN;

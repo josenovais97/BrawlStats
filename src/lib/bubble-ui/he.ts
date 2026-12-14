@@ -263,6 +263,13 @@ const he: UiStrings = {
   'build.chose': "{n}% בחרו בו",
   'build.wins': "{n}% ניצחונות",
   'build.buyFirstCaveat': "מתוך {n} שחקנים שיש להם רק אחד מהשניים.",
+  'custom.open': "התאמת הלוח",
+  'custom.title': "הלוח שלכם",
+  'custom.sub': "סמנו את הלשוניות שאתם משתמשים בהן וסדרו אותן. עם לשונית אחת, סרגל הלשוניות נעלם.",
+  'custom.up': "למעלה",
+  'custom.down': "למטה",
+  'custom.all': "להציג הכול",
+  'custom.done': "סיום",
 };
 
 export default he;

@@ -263,6 +263,13 @@ const ms: UiStrings = {
   'build.chose': "{n}% memilihnya",
   'build.wins': "{n}% menang",
   'build.buyFirstCaveat': "Daripada {n} pemain yang hanya memiliki satu daripada dua.",
+  'custom.open': "Ubah suai panel",
+  'custom.title': "Panel anda",
+  'custom.sub': "Tandakan tab yang anda guna dan susun. Jika tinggal satu tab, bar tab hilang.",
+  'custom.up': "Naik",
+  'custom.down': "Turun",
+  'custom.all': "Tunjuk semua",
+  'custom.done': "Selesai",
 };
 
 export default ms;

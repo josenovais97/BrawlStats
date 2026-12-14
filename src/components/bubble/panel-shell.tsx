@@ -16,8 +16,10 @@ import { useLastRankedGame, useSinceTagRecord, type PanelSeason } from '@/compon
 import { PanelClub } from '@/components/bubble/panel-club';
 import { PanelHistory } from '@/components/bubble/panel-history';
 import { PanelReview, type PostGameReview } from '@/components/bubble/panel-review';
-import { BarChart3, Check, ChevronDown, Hammer, History, LayoutGrid, MoreVertical, Search, Shield, Sparkles, Trophy, Users, X } from 'lucide-react';
+import { BarChart3, Check, ChevronDown, Hammer, History, LayoutGrid, MoreVertical, Search, Shield, SlidersHorizontal, Sparkles, Trophy, Users, X } from 'lucide-react';
 import { PanelAsk } from '@/components/bubble/panel-ask';
+import { PanelCustomize } from '@/components/bubble/panel-customize';
+import { isTab, readShown, STORED_TABS, type Tab } from '@/components/bubble/panel-tabs';
 import { MIN_COMBAT_GAMES, combatRates } from '@/lib/combat';
 import { rankProgress, winsToNext, type EloRate } from '@/lib/ranked-elo';
 import { panelTrack, panelTrackOpen } from '@/lib/panel-telemetry';
@@ -42,8 +44,6 @@ import { usePanelTheme } from '@/components/bubble/panel-theme';
  */
 
 const STORED_TAB = 'brawlzone.bubble.tab';
-
-type Tab = 'meta' | 'comps' | 'draft' | 'counters' | 'builds' | 'trophies';
 
 export function PanelShell({
   modes,
@@ -76,20 +76,36 @@ export function PanelShell({
    * remembered, so every later opening goes straight to it.
    */
   const [tab, setTab] = useState<Tab | null>(null);
+  // The tabs this reader keeps, in their order (panel-tabs, 2026-12-14).
+  const [shown, setShown] = useState<Tab[]>(() => readShown(null));
+  const [customOpen, setCustomOpen] = useState(false);
   usePanelTheme();
 
   useEffect(() => {
     try {
+      const kept = readShown(window.localStorage.getItem(STORED_TABS));
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setShown(kept);
       const saved = window.localStorage.getItem(STORED_TAB);
-      if (saved === 'meta' || saved === 'draft' || saved === 'comps' || saved === 'counters' || saved === 'builds' || saved === 'trophies') {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setTab(saved);
-      }
+      // A saved tab the reader has since hidden gives way to their first one;
+      // with one tab kept there is nothing to choose, so it opens on it.
+      if (isTab(saved)) setTab(kept.includes(saved) ? saved : kept[0]);
+      else if (kept.length === 1) setTab(kept[0]);
     } catch {
       // Private windows and blocked site data both throw. The chooser is a
       // fine outcome; a panel that fails to render is not.
     }
   }, []);
+
+  const keepTabs = (next: Tab[]) => {
+    setShown(next);
+    if (tab !== null && !next.includes(tab)) choose(next[0]);
+    try {
+      window.localStorage.setItem(STORED_TABS, JSON.stringify(next));
+    } catch {
+      // ignored
+    }
+  };
 
   const choose = (next: Tab) => {
     if (next !== tab) panelTrack('panel_tab', { tab: next });
@@ -118,7 +134,7 @@ export function PanelShell({
     const open = (next: string) => {
       if (next === 'history') setHistoryOpen(true);
       else if (next === 'ask') setAskOpen(true);
-      else if (next === 'meta' || next === 'draft' || next === 'comps' || next === 'counters' || next === 'builds' || next === 'trophies') chooseRef.current(next);
+      else if (isTab(next)) chooseRef.current(next);
     };
     (window as unknown as { __bzOpenTab?: (t: string) => void }).__bzOpenTab = open;
     const fromHash = new URLSearchParams(window.location.hash.slice(1)).get('tab');
@@ -237,6 +253,20 @@ export function PanelShell({
           onCounters={(id) => {
             setAskOpen(false);
             reviewCounters(id);
+          }}
+        />
+      </div>
+    );
+  }
+  if (customOpen) {
+    return (
+      <div data-panel-overlay>
+        <PanelCustomize
+          shown={shown}
+          onChange={keepTabs}
+          onClose={() => {
+            setCustomOpen(false);
+            panelTrack('panel_tabs_custom', { shown: shown.join(','), n: shown.length });
           }}
         />
       </div>
@@ -412,6 +442,17 @@ export function PanelShell({
                 {t('history.open')}
               </button>
             ) : null}
+            <button
+              type="button"
+              onClick={() => {
+                setMoreOpen(false);
+                setCustomOpen(true);
+              }}
+              className="bz-chip flex w-full items-center gap-2 px-3 py-2 text-start text-[13px]"
+            >
+              <SlidersHorizontal className="size-4 shrink-0" aria-hidden />
+              {t('custom.open')}
+            </button>
             <LanguagePicker variant="row" />
           </div>
         </>
@@ -534,6 +575,8 @@ export function PanelShell({
           panel (2026-11-26) the icons go and the words stay: at 360 px, the
           panel with the phone upright, every language was cut ("Me…",
           "Coun…"), and Russian in Nunito Black already below ~440 px. */}
+      {/* Only the tabs the reader keeps (2026-12-14); with one, no bar at all. */}
+      {shown.length > 1 ? (
       <div role="tablist" aria-label="Panel view" className="@container mb-2 flex gap-1 px-1">
         {(
           [
@@ -544,7 +587,10 @@ export function PanelShell({
             ['builds', t('tab.builds'), Hammer],
             ['trophies', t('tab.trophies'), Trophy],
           ] as const
-        ).map(([key, label, Icon]) => (
+        )
+          .filter(([key]) => shown.includes(key))
+          .sort(([a], [b]) => shown.indexOf(a) - shown.indexOf(b))
+          .map(([key, label, Icon]) => (
           <button
             key={key}
             type="button"
@@ -560,6 +606,7 @@ export function PanelShell({
           </button>
         ))}
       </div>
+      ) : null}
 
       {tab === null ? (
         <div className="bz-panel mx-1 px-3 py-3">
@@ -575,7 +622,10 @@ export function PanelShell({
                 ['builds', t('tab.builds'), t('chooser.builds')],
                 ['trophies', t('tab.trophies'), t('chooser.trophies')],
               ] as const
-            ).map(([key, label, hint]) => (
+            )
+              .filter(([key]) => shown.includes(key))
+              .sort(([a], [b]) => shown.indexOf(a) - shown.indexOf(b))
+              .map(([key, label, hint]) => (
               <li key={key}>
                 <button
                   type="button"

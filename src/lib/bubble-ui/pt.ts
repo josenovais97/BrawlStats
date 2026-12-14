@@ -264,6 +264,13 @@ const pt: UiStrings = {
   'build.chose': "{n}% escolheram",
   'build.wins': "{n}% de vitórias",
   'build.buyFirstCaveat': "De {n} jogadores que têm só um dos dois.",
+  'custom.open': "Personalizar painel",
+  'custom.title': "Seu painel",
+  'custom.sub': "Marque as abas que você usa e coloque em ordem. Com uma aba só, a barra de abas some.",
+  'custom.up': "Subir",
+  'custom.down': "Descer",
+  'custom.all': "Mostrar todas",
+  'custom.done': "Pronto",
 };
 
 export default pt;

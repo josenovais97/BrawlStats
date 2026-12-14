@@ -263,6 +263,13 @@ const id: UiStrings = {
   'build.chose': "{n}% memilihnya",
   'build.wins': "{n}% menang",
   'build.buyFirstCaveat': "Dari {n} pemain yang hanya punya salah satu dari keduanya.",
+  'custom.open': "Atur panel",
+  'custom.title': "Panelmu",
+  'custom.sub': "Centang tab yang kamu pakai dan urutkan. Kalau tinggal satu tab, bilah tab hilang.",
+  'custom.up': "Naik",
+  'custom.down': "Turun",
+  'custom.all': "Tampilkan semua",
+  'custom.done': "Selesai",
 };
 
 export default id;
