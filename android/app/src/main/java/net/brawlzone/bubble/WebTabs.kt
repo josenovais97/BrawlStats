@@ -169,7 +169,9 @@ internal class WebTabs(private val activity: MainActivity) {
      * where a pull down would otherwise reload it under the reader's thumb.
      */
     fun canScrollUp(index: Int): Boolean {
-        if (index == Tabs.BUILDS) return true
+        // A pull mid-puzzle reloaded the page and lost the guess being typed
+        // (2026-12-14): the daily challenge renews itself on a new day instead.
+        if (index == Tabs.BUILDS || index == Tabs.DAILY) return true
         val web = pages[index]?.web ?: return false
         return web.visibility == View.VISIBLE && (web.canScrollVertically(-1) || web.scrollY > 0)
     }
@@ -327,6 +329,24 @@ internal class WebTabs(private val activity: MainActivity) {
             val uri = runCatching { Uri.parse(href) }.getOrNull() ?: return
             activity.runOnUiThread {
                 if (!activity.isFinishing && !activity.isDestroyed) route(web, uri)
+            }
+        }
+
+        /**
+         * 1.53: the phone's share sheet for the daily challenge's score and the
+         * giveaway's link (lib/app-share on the site): a WebView has no
+         * navigator.share, and its clipboard API refuses.
+         */
+        @JavascriptInterface
+        fun share(text: String) {
+            if (text.isBlank() || text.length > 2000) return
+            activity.runOnUiThread {
+                if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread
+                runCatching {
+                    activity.startActivity(
+                        Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null),
+                    )
+                }
             }
         }
 

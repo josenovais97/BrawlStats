@@ -251,11 +251,33 @@ internal fun MainActivity.paintAdsOffer() {
     if (holder.childCount == 0) {
         holder.addView(Rings.preview(this, Rings.SUPPORTER, (40 * resources.displayMetrics.density).toInt(), spin = true))
     }
+    // 1.53: one perk at a time, a different one each day, over the price; the
+    // whole list was one long sentence nobody read to the end.
     val price = Ads.price()
-    findViewById<TextView>(R.id.ads_offer_body).text =
-        if (price != null) getString(R.string.ads_offer_body, price) else getString(R.string.ads_offer_body_noprice)
+    val today = java.time.LocalDate.now()
+    val perks = listOfNotNull(
+        getString(R.string.sup_year).takeIf { YearReview.yearOn(today) != null },
+        getString(R.string.sup_kept),
+        getString(R.string.sup_giveaway),
+        Rings.next(today)?.let { (r, day) ->
+            getString(R.string.ring_next, getString(r.name), day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(AppLang.locale(AppLang.current(this)))))
+        },
+        getString(R.string.sup_no_ads),
+        getString(R.string.sup_records),
+        getString(R.string.sup_profile),
+        getString(R.string.sup_xp),
+    )
+    val perk = perks[(today.toEpochDay() % perks.size).toInt()]
+    val gold = android.text.SpannableString(perk).apply {
+        setSpan(android.text.style.ForegroundColorSpan(Ui.GOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
+    findViewById<TextView>(R.id.ads_offer_body).text = android.text.SpannableStringBuilder(gold).append("\n").append(
+        if (price != null) "$price · ${getString(R.string.sup_once)}" else getString(R.string.sup_once),
+    )
     findViewById<View>(R.id.ads_offer_later).setOnClickListener {
-        prefs.edit().putLong(Tabs.KEY_ADS_OFFER_UNTIL, System.currentTimeMillis() + 14L * 24 * 60 * 60 * 1000).apply()
+        // 1.53: back after 5 days (was 14), owner: "show it more often".
+        prefs.edit().putLong(Tabs.KEY_ADS_OFFER_UNTIL, System.currentTimeMillis() + 5L * 24 * 60 * 60 * 1000).apply()
         card.visibility = View.GONE
     }
     findViewById<View>(R.id.ads_offer_buy).setOnClickListener { SupporterActivity.open(this, "home_card") }

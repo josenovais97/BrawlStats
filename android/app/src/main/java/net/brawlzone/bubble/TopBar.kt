@@ -26,6 +26,8 @@ internal fun MainActivity.paintTopBar() {
     findViewById<View>(R.id.top_back).visibility = if (aside) View.VISIBLE else View.GONE
     findViewById<View>(R.id.home_settings).visibility = if (tab == Tabs.SETTINGS) View.GONE else View.VISIBLE
     findViewById<View>(R.id.status_pill).visibility = if (home) View.VISIBLE else View.GONE
+    // 1.53 (owner: "do we show Become a supporter from time to time?"): always one tap away on Home.
+    findViewById<View>(R.id.top_supporter).visibility = if (home && Ads.SOLD && !Supporter.active(this)) View.VISIBLE else View.GONE
 
     val face = findViewById<FrameLayout>(R.id.top_face)
     face.visibility = if (home) View.VISIBLE else View.GONE
@@ -65,6 +67,7 @@ internal fun MainActivity.paintTopBar() {
 internal fun MainActivity.wireTopBar() {
     Ui.framed(findViewById(R.id.top_face))
     findViewById<View>(R.id.home_settings).setOnClickListener { selectTab(Tabs.SETTINGS) }
+    findViewById<View>(R.id.top_supporter).setOnClickListener { SupporterActivity.open(this, "top_crown") }
     findViewById<View>(R.id.top_back).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
     findViewById<View>(R.id.top_who).setOnClickListener {
         if (tab == Tabs.HOME && Account.tag(this).isNotEmpty()) selectTab(Tabs.PROFILE)
