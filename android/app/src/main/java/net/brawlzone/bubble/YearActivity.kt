@@ -466,9 +466,11 @@ class YearActivity : AppCompatActivity() {
             for ((k, t) in data.top.drop(1).withIndex()) rest.addView(
                 Ui.column(this, 4).apply {
                     gravity = Gravity.CENTER_HORIZONTAL
-                    addView(Ui.text(this@YearActivity, "#${k + 2}", 14f, ink, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+                    // Labels wrap their text: a stretched one took the face's 60 dp and cut "12 Matches" (de).
+                    val wrap = { LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT) }
+                    addView(Ui.text(this@YearActivity, "#${k + 2}", 14f, ink, bold = true, lines = 1).apply { gravity = Gravity.CENTER }, wrap())
                     addView(face(t.brawler, 60, 0xAAFFFFFF.toInt()))
-                    addView(Ui.text(this@YearActivity, getString(R.string.games_n, t.games), 13f, ink, lines = 1).apply { gravity = Gravity.CENTER })
+                    addView(Ui.text(this@YearActivity, getString(R.string.games_n, t.games), 13f, ink, lines = 1).apply { gravity = Gravity.CENTER }, wrap())
                 },
                 LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT),
             )
@@ -594,7 +596,8 @@ class YearActivity : AppCompatActivity() {
         val diff = l.damage / maxOf(1.0, l.othersDamage) - 1
         val sign = if (diff >= 0) "+" else "−"
         val points = (kotlin.math.abs(diff) * 100).toInt()
-        huge(points, if (diff >= 0) 0xFFD8FF5C.toInt() else 0xFFFF8A8A.toInt()) { "$sign$it%" }
+        // Left to right in every language: Arabic and Hebrew turned "+2%" into "2%+".
+        huge(points, if (diff >= 0) 0xFFD8FF5C.toInt() else 0xFFFF8A8A.toInt()) { "$sign$it%" }.textDirection = View.TEXT_DIRECTION_LTR
         line(getString(R.string.year_vs_damage), 18f, bold = true)
         gap(18)
         val table = Ui.column(this, 10).apply {
