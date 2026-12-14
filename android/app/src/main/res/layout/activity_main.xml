@@ -3858,7 +3858,7 @@
                 android:layout_height="30dp"
                 android:contentDescription="@null"
                 android:scaleType="fitCenter"
-                android:src="@drawable/fk_player" />
+                android:src="@drawable/fk_nav_profile" />
 
             <TextView
                 android:id="@+id/nav_profile_label"

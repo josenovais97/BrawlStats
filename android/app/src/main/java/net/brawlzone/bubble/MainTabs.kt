@@ -126,6 +126,36 @@ internal fun MainActivity.paintTabs(selected: Int) {
     paintTopBar()
 }
 
+/**
+ * The Profile tab wears the player's own icon, round (1.53, owner: "the home
+ * and profile icons on the bottom menu are square"), with a gold rim while it
+ * is open; a round Fan Kit skull until the app knows whose phone it is.
+ */
+internal fun MainActivity.paintProfileTab(on: Boolean) {
+    val view = findViewById<ImageView>(R.id.nav_profile_icon) ?: return
+    val url = Me.last(this)?.iconUrl?.takeIf { Account.tag(this).isNotEmpty() }
+    if (url == null) {
+        view.clipToOutline = false
+        view.foreground = null
+        view.scaleType = ImageView.ScaleType.FIT_CENTER
+        if (view.tag != null) {
+            view.tag = null
+            view.setImageResource(R.drawable.fk_nav_profile)
+        }
+        return
+    }
+    view.scaleType = ImageView.ScaleType.CENTER_CROP
+    view.outlineProvider = object : android.view.ViewOutlineProvider() {
+        override fun getOutline(v: View, outline: android.graphics.Outline) = outline.setOval(0, 0, v.width, v.height)
+    }
+    view.clipToOutline = true
+    view.foreground = android.graphics.drawable.GradientDrawable().apply {
+        shape = android.graphics.drawable.GradientDrawable.OVAL
+        setStroke(Ui.px(this@paintProfileTab, 2), if (on) Ui.GOLD else 0xFF5A6A9E.toInt())
+    }
+    if (view.tag != url) Ui.load(this, view, url)
+}
+
 // ------------------------------------------------------------------ Home
 
 internal fun MainActivity.paintHome() {

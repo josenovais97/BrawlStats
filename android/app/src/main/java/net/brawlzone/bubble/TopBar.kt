@@ -29,6 +29,9 @@ internal fun MainActivity.paintTopBar() {
     // 1.53 (owner: "do we show Become a supporter from time to time?"): always one tap away on Home.
     findViewById<View>(R.id.top_supporter).visibility = if (home && Ads.SOLD && !Supporter.active(this)) View.VISIBLE else View.GONE
 
+    // Painted with the bar, which runs whenever the player's details change.
+    paintProfileTab(tab == Tabs.PROFILE)
+
     val face = findViewById<FrameLayout>(R.id.top_face)
     face.visibility = if (home) View.VISIBLE else View.GONE
     val icon = findViewById<ImageView>(R.id.top_icon)
