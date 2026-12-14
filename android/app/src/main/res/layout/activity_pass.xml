@@ -141,7 +141,7 @@
                         android:textStyle="bold"
                         android:visibility="gone" />
 
-                    <!-- 1.54: "As a Supporter you'd be on tier 6" (Play build, free players only). -->
+                    <!-- 1.53: "As a Supporter you'd be on tier 6" (Play build, free players only). -->
                     <TextView
                         android:id="@+id/pass_supporter"
                         android:layout_width="match_parent"

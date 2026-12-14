@@ -27,7 +27,7 @@ internal fun MainActivity.paintTopBar() {
     findViewById<View>(R.id.home_settings).visibility = if (tab == Tabs.SETTINGS) View.GONE else View.VISIBLE
     findViewById<View>(R.id.status_pill).visibility = if (home) View.VISIBLE else View.GONE
     // 1.53 (owner: "do we show Become a supporter from time to time?"): always one tap away on Home.
-    // 1.54: a Supporter keeps the crown too, on blue: their perks at work, one tap from Home.
+    // 1.53: a Supporter keeps the crown too, on blue: their perks at work, one tap from Home.
     val crown = findViewById<View>(R.id.top_supporter)
     val supporter = Supporter.active(this)
     crown.visibility = if (home && Ads.SOLD) View.VISIBLE else View.GONE

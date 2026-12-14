@@ -92,7 +92,7 @@ internal object Tabs {
     const val ACTION_OPEN_SQUAD = "net.brawlzone.bubble.OPEN_SQUAD"
     /** 1.50: the recap after a session opens the games it is about. */
     const val ACTION_OPEN_BATTLES = "net.brawlzone.bubble.OPEN_BATTLES"
-    /** 1.54: the Supporter page's perks open what they are about. */
+    /** 1.53: the Supporter page's perks open what they are about. */
     const val ACTION_OPEN_BESTS = "net.brawlzone.bubble.OPEN_BESTS"
     const val ACTION_OPEN_PROFILE = "net.brawlzone.bubble.OPEN_PROFILE"
     const val ACTION_OPEN_GIVEAWAY = "net.brawlzone.bubble.OPEN_GIVEAWAY"
@@ -304,7 +304,16 @@ internal fun MainActivity.paintAdsOffer() {
         getString(R.string.sup_profile),
         getString(R.string.sup_xp),
     )
-    val perk = perks[(today.toEpochDay() % perks.size).toInt()]
+    // 1.53: what is already waiting for this player comes first, on alternate days.
+    val tag = Account.tag(this)
+    val mine = listOfNotNull(
+        HomeYear.data?.takeIf { it.second == tag }?.first?.let { y ->
+            getString(R.string.sup_wait_story, YearActivity.title(this, y), java.text.NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this))).format(y.games))
+        },
+        tag.takeIf { it.isNotEmpty() }?.let { Season.archived(this, it).size }?.takeIf { it > 0 }?.let { getString(R.string.sup_wait_seasons, it) },
+    )
+    val perk = if (mine.isNotEmpty() && today.toEpochDay() % 2 == 0L) mine[((today.toEpochDay() / 2) % mine.size).toInt()]
+        else perks[(today.toEpochDay() % perks.size).toInt()]
     val gold = android.text.SpannableString(perk).apply {
         setSpan(android.text.style.ForegroundColorSpan(Ui.GOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)

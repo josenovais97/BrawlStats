@@ -35,7 +35,7 @@ internal object BattleHistory {
     /** One mode of those, or null for all of them. */
     var mode: String? = null
     /**
-     * One brawler of the player's (1.54): a tap on a brawler in Stats shows the
+     * One brawler of the player's (1.53): a tap on a brawler in Stats shows the
      * whole tab for it, the matches, maps, teammates, rivals and the coach.
      */
     var brawler: Int? = null
@@ -263,7 +263,7 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
         }.below(12),
     )
 
-    // 1.54: one brawler picked in Stats, and the way back to all of them.
+    // 1.53: one brawler picked in Stats, and the way back to all of them.
     BattleHistory.brawler?.let { id ->
         list.addView(
             Ui.row(this, 10).apply {
@@ -422,11 +422,13 @@ private fun MainActivity.battleList(list: LinearLayout, m: BattleHistory.Model) 
         val d = BattleUi.day(s.end)
         if (d != day) {
             day = d
-            val won = m.sessions.filter { BattleUi.day(it.end) == d }.flatMap { it.games }
+            val that = m.sessions.filter { BattleUi.day(it.end) == d }
+            val won = that.flatMap { it.games }
             list.addView(
                 Ui.row(this).apply {
                     addView(Ui.text(this@battleList, BattleUi.dayName(this@battleList, d), 18f, bold = true, lines = 1).grow())
-                    addView(Ui.text(this@battleList, "${won.count { it.win == true }}–${won.count { it.win == false }}", 15f, Ui.MUTED, bold = true))
+                    // 1.53: one session that day already shows the same record under it.
+                    if (that.size > 1) addView(Ui.text(this@battleList, "${won.count { it.win == true }}–${won.count { it.win == false }}", 15f, Ui.MUTED, bold = true))
                 }.below(20),
             )
         }
@@ -639,7 +641,7 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
     if (Ads.SOLD && BattleHistory.who == null) recordsCard(list, m, games)
 
     table(list, R.string.by_mode, sum.modes, { BattleUi.modeIcon(this, m.meta, it) }, { BattleUi.mode(this, m.meta, it) ?: "–" }, round = false, max = 8)
-    // 1.54: a tap on a brawler shows the whole tab for that brawler.
+    // 1.53: a tap on a brawler shows the whole tab for that brawler.
     if (BattleHistory.brawler == null) table(list, R.string.season_page_brawlers, sum.brawlers, { BattleUi.faceUrl(m.meta, it) }, { BattleUi.brawler(this, m.meta, it) }, round = true, max = 10) { id ->
         BattleHistory.brawler = id
         BattleHistory.shown = BattleHistory.PAGE

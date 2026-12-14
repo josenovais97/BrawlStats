@@ -489,7 +489,7 @@ private fun MainActivity.paintBrawlers(box: LinearLayout, data: SeasonData.Data?
 
 private fun MainActivity.brawlerRow(b: SeasonData.Row): View = Ui.row(this, 12).apply {
     setBackgroundResource(R.drawable.card_surface)
-    // 1.54: a brawler opens Battle History on that brawler's own games.
+    // 1.53: a brawler opens Battle History on that brawler's own games.
     isClickable = true
     isFocusable = true
     foreground = getDrawable(android.util.TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }.resourceId)

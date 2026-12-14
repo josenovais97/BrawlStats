@@ -47,7 +47,7 @@ class SupporterActivity : AppCompatActivity() {
     private var ring: Rings.Ring = Rings.SUPPORTER
     private var theme: BubbleLook.Theme? = null
     private var active = false
-    /** Bought while this page was open (1.54): the hero says welcome. */
+    /** Bought while this page was open (1.53): the hero says welcome. */
     private var welcome = false
     private val handler = Handler(Looper.getMainLooper())
 
@@ -111,7 +111,7 @@ class SupporterActivity : AppCompatActivity() {
             if (isFinishing || isDestroyed) return
             val now = Supporter.active(this@SupporterActivity)
             if (now != active || price != Ads.price()) {
-                // 1.54: bought on this page: a welcome, with confetti on their bubble.
+                // 1.53: bought on this page: a welcome, with confetti on their bubble.
                 val bought = now && !active
                 active = now
                 price = Ads.price()
@@ -154,7 +154,7 @@ class SupporterActivity : AppCompatActivity() {
                 }.below(10),
             )
         }
-        // 1.54 (owner 2026-12-14: "users need to realize it makes sense to buy it"):
+        // 1.53 (owner 2026-12-14: "users need to realize it makes sense to buy it"):
         // a Supporter sees their perks at work, anyone else what is already waiting
         // for them and the free app beside the Supporter one.
         if (active) hub() else {
@@ -200,7 +200,7 @@ class SupporterActivity : AppCompatActivity() {
     }
 
     /**
-     * A Supporter's perks at work (1.54): how many games are kept, the next
+     * A Supporter's perks at work (1.53): how many games are kept, the next
      * draw they are in, their profile's week, their story, room for friends.
      * Each line opens the thing it is about.
      */
@@ -235,7 +235,7 @@ class SupporterActivity : AppCompatActivity() {
     }
 
     /**
-     * What a purchase would open today, from the player's own phone (1.54):
+     * What a purchase would open today, from the player's own phone (1.53):
      * only lines that are true for them, so it reads as theirs, never as an ad.
      * The games are counted off the main thread and added when ready.
      */
@@ -272,7 +272,7 @@ class SupporterActivity : AppCompatActivity() {
         }.start()
     }
 
-    /** The free app beside the Supporter one (1.54), a line per difference. */
+    /** The free app beside the Supporter one (1.53), a line per difference. */
     private fun compare() {
         val card = Ui.card(this, 0)
         card.addView(Ui.heading(this, R.drawable.fk_supporter, getString(R.string.cmp_title)))
@@ -490,7 +490,7 @@ class SupporterActivity : AppCompatActivity() {
                 R.drawable.fk_skins to R.string.sup_icons,
                 R.drawable.pin_goat to R.string.sup_reactions,
             )
-            // 1.54: the table above already has ads, games, giveaway, stories and XP.
+            // 1.53: the table above already has ads, games, giveaway, stories and XP.
             val inTable = setOf(R.string.sup_no_ads, R.string.sup_kept, R.string.sup_giveaway, R.string.sup_year, R.string.sup_month, R.string.sup_xp)
             for ((icon, text) in rows.filter { active || it.second !in inTable }) addView(
                 Ui.row(this@SupporterActivity, 11).apply {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1.54: every dialog wears the app's own panel (Theme.BrawlZone.Dialog), not the
+<!-- 1.53: every dialog wears the app's own panel (Theme.BrawlZone.Dialog), not the
      system's grey sheet, which turned white on phones in light mode. -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:insetLeft="18dp"

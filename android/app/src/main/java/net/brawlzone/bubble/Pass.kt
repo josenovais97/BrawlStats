@@ -96,7 +96,7 @@ object Pass {
         val tier: Int,
         val legendary: Rings.Ring,
         val streak: Int,
-        /** 1.54: the week's XP had every finished quest counted double, as a Supporter's are. */
+        /** 1.53: the week's XP had every finished quest counted double, as a Supporter's are. */
         val asSupporter: Int = xp,
     ) {
         val left get() = quests.count { !it.done }

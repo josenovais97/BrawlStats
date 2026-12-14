@@ -127,7 +127,7 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- 1.53: the way to Bubble Supporter on Home (gold); 1.54: a Supporter's perks (blue). -->
+        <!-- 1.53: the way to Bubble Supporter on Home (gold); 1.53: a Supporter's perks (blue). -->
         <ImageView
             android:id="@+id/top_supporter"
             android:layout_width="44dp"
