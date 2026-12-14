@@ -77,7 +77,8 @@ class YearActivity : AppCompatActivity() {
         stage = Ui.column(this, 14).apply { gravity = Gravity.CENTER }
         column.addView(stage, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         column.addView(Ui.text(this, getString(R.string.year_tap), 12.5f, Ui.MUTED).apply { gravity = Gravity.CENTER })
-        root.addView(column)
+        // Full screen, so the stage takes the whole height and every tap on it turns the page.
+        root.addView(column, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         setContentView(root)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
@@ -139,7 +140,8 @@ class YearActivity : AppCompatActivity() {
     )
 
     private fun intro() {
-        title(getString(R.string.year_home_title, data.year))
+        // The header already says "Your 2026 in Brawl Stars": the page opens on the year itself.
+        stage.addView(Ui.text(this, data.year.toString(), 88f, Ui.GOLD, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
         line(getString(R.string.year_from, day(data.from)))
         big(whole(data.games), getString(R.string.year_games))
         line(getString(R.string.year_days, data.days))
