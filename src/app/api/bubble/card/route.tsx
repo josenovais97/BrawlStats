@@ -37,7 +37,9 @@ import type { BABrawler } from '@/types/brawlapi';
  *   ?kind=year&tag=…&lang=…&year=2026&from=…&g&w&days&stars&streak&peak&top
  *                               "2026 Wrapped" (1.53, YearReview): the year as the
  *                               app counted it from its own games, laid out as
- *                               the season card; the date it counts from shown
+ *                               the season card; the date it counts from shown.
+ *                               With &month=1-12, a month's story the same way
+ *                               ("NOVEMBER 2026 / WRAPPED", 1.53 monthly)
  *   ?kind=versus&tag=…&lang=…   "Season N vs Season N-1" (1.42): peak, games,
  *                                win rate and best brawler side by side, from
  *                                what the app merged (/api/bubble/seasons plus
@@ -352,6 +354,11 @@ export async function GET(request: NextRequest) {
     const isYear = kind === 'year';
     const year = int(q.get('year'));
     const yearFrom = isYear && DATE.test(q.get('from') ?? '') ? q.get('from')! : null;
+    const month = isYear ? int(q.get('month')) : null;
+    const monthName =
+      year && month && month >= 1 && month <= 12
+        ? `${new Date(Date.UTC(year, month - 1, 15)).toLocaleDateString(locale, { month: 'long', timeZone: 'UTC' }).toLocaleUpperCase(locale)} ${year}`
+        : null;
     const from = q.get('from') ?? span?.from ?? null;
     const to = q.get('to') ?? span?.to ?? null;
     const dated = !isYear && from && to && DATE.test(from) && DATE.test(to) ? { from, to } : null;
@@ -444,8 +451,8 @@ export async function GET(request: NextRequest) {
 
     body = (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, marginTop: 26, width: '100%' }}>
-        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 92, color: BRAND, lineHeight: 1 }}>
-          {isYear ? String(year ?? '') : seasonNo ? t('SEASON {n}', { n: seasonNo }) : t('MY SEASON')}
+        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: monthName ? 72 : 92, color: BRAND, lineHeight: 1 }}>
+          {monthName ?? (isYear ? String(year ?? '') : seasonNo ? t('SEASON {n}', { n: seasonNo }) : t('MY SEASON'))}
         </div>
         <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 92, color: FG, lineHeight: 1 }}>{running && !isYear ? t('SO FAR') : t('WRAPPED')}</div>
         {yearFrom ? (
