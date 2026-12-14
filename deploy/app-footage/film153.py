@@ -435,7 +435,12 @@ def free_look():
     story('fw')
 
 
-for name, f in (('home', home_full), ('story', story), ('settings', settings_look), ('free', free_look)):
+def profile_tab():
+    nav('profile', wait=6)
+    shot('p0_profile_tab')
+
+
+for name, f in (('home', home_full), ('profile', profile_tab)):
     step(name, f)
 sh('input keyevent 3')
 
