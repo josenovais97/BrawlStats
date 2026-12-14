@@ -322,22 +322,21 @@ def free():
 def year(k='y'):
     """The year in review: Home's card, then every page of the story."""
     stop(); front(12); nav('home', wait=6)
-    for i in range(6):
-        if find(has='in Brawl Stars') or find(has='Brawl Stars’ta') or find(has='Brawl Stars في'):
-            break
-        swipe(1800, 1000, 700)
-    shot(f'{k}0_home_card')
+    shot(f'{k}0_home0')
+    for i in range(1, 3):
+        swipe(1700, 1000, 700)
+        shot(f'{k}0_home{i}')
     sh(f'am start -n {PKG}/{APP}.YearActivity'); time.sleep(6)
     for i in range(9):
         shot(f'{k}1_page{i}')
         x = 160 if k.startswith('ar') else 900
-        tap_xy(x, 1300, wait=2.5)
+        tap_xy(x, 1600, wait=2.5)
     back()
 
 
 def stats(k='s'):
     front(); nav('feed', wait=10)
-    tap_xy(539, 799, wait=6)
+    tap(has='Stats', wait=6, xy=(539, 726))
     shot(f'{k}0_stats')
     down(f'{k}1_stats_down', 2)
     top()
