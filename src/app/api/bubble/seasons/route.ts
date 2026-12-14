@@ -100,6 +100,17 @@ export async function GET(request: NextRequest) {
     hidden || year === null ? Promise.resolve(null) : getPlayerPeakElo(tag, `${year}-01-01`, `${year + 1}-01-01`),
   ]);
   const yearPeak = year === null || hidden ? null : Math.max(yearRead ?? -1, year === thisYear ? high : -1);
+  // The game's all-time best, under the rank name it had then (the elo floors
+  // moved since: 6150 was Mythic III), shown beside the year's best.
+  const bestElo = player?.highestAllTimeRankedElo ?? -1;
+  const allTime =
+    hidden || bestElo < 0
+      ? null
+      : {
+          elo: bestElo,
+          rank: localRank(titleRank(player?.highestAllTimeRankedRankName), name),
+          icon: absolute(rankedTierIconUrl(player?.highestAllTimeRankedRank)),
+        };
   // The season graph (1.42): daily readings, the app adds its own hourly ones.
   return okResponse(
     {
@@ -107,9 +118,19 @@ export async function GET(request: NextRequest) {
       now: now ? { ...now, series: series.map((r) => [r.day, r.elo]) } : null,
       last,
       ...(yearPeak !== null && yearPeak >= 0 ? { yearPeak } : {}),
+      ...(allTime ? { allTime } : {}),
     },
     900,
   );
+}
+
+/** "MYTHIC III" -> "Mythic III", the way localRank takes it. */
+function titleRank(rank: string | null | undefined): string | null {
+  if (!rank) return null;
+  return rank
+    .split(' ')
+    .map((w) => (/^[IV]+$/.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase()))
+    .join(' ');
 }
 
 function absolute(url: string | null): string | null {
