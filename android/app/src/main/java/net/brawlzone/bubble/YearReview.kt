@@ -174,7 +174,7 @@ internal fun MainActivity.paintHomeYear() {
     gameType(box)
 }
 
-private object HomeYear {
+internal object HomeYear {
     @Volatile var data: Pair<YearReview.Data?, String>? = null
     @Volatile var at = 0L
     @Volatile var saved = -1

@@ -92,6 +92,10 @@ internal object Tabs {
     const val ACTION_OPEN_SQUAD = "net.brawlzone.bubble.OPEN_SQUAD"
     /** 1.50: the recap after a session opens the games it is about. */
     const val ACTION_OPEN_BATTLES = "net.brawlzone.bubble.OPEN_BATTLES"
+    /** 1.54: the Supporter page's perks open what they are about. */
+    const val ACTION_OPEN_BESTS = "net.brawlzone.bubble.OPEN_BESTS"
+    const val ACTION_OPEN_PROFILE = "net.brawlzone.bubble.OPEN_PROFILE"
+    const val ACTION_OPEN_GIVEAWAY = "net.brawlzone.bubble.OPEN_GIVEAWAY"
 
     /** The tab an OPEN_* action asks for, or null for any other intent. */
     fun forAction(action: String?): Int? = when (action) {
@@ -99,6 +103,9 @@ internal object Tabs {
         ACTION_OPEN_SEASON -> SEASON
         ACTION_OPEN_SQUAD -> SQUAD
         ACTION_OPEN_BATTLES -> FEED
+        ACTION_OPEN_BESTS -> FEED.also { BattleHistory.view = BattleHistory.STATS }
+        ACTION_OPEN_PROFILE -> PROFILE
+        ACTION_OPEN_GIVEAWAY -> GIVEAWAY
         else -> null
     }
     const val KEY_PIN_DONE = "pin_done"

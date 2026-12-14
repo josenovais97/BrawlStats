@@ -108,6 +108,16 @@ class PassActivity : AppCompatActivity() {
         )
         // 1.47: a rewarded video for 2x XP, or how long the one watched has left.
         PassBoost.paint(this, findViewById(R.id.pass_boost), "pass") { paint(animate = false) }
+        // 1.54: what the same week would be as a Supporter, when it would be a tier higher.
+        val nudge = findViewById<TextView>(R.id.pass_supporter)
+        val asTier = (week.asSupporter / Pass.XP_PER_TIER).coerceAtMost(Pass.TIERS)
+        if (Ads.SOLD && !Supporter.active(this) && asTier > week.tier) {
+            nudge.visibility = View.VISIBLE
+            nudge.text = Icons.rich(this, "⭐ " + getString(R.string.pass_as_supporter, asTier), nudge.textSize)
+            nudge.setOnClickListener { SupporterActivity.open(this, "pass_xp", getString(R.string.pass_as_supporter, asTier)) }
+        } else {
+            nudge.visibility = View.GONE
+        }
         findViewById<TextView>(R.id.pass_resets).text = getString(R.string.pass_resets, Pass.resetsOn(this, week))
         val streak = findViewById<TextView>(R.id.pass_streak)
         streak.visibility = if (week.streak > 0) View.VISIBLE else View.GONE

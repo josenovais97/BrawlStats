@@ -143,11 +143,169 @@ class SupporterActivity : AppCompatActivity() {
                 }.below(10),
             )
         }
+        // 1.54 (owner 2026-12-14: "users need to realize it makes sense to buy it"):
+        // a Supporter sees their perks at work, anyone else what is already waiting
+        // for them and the free app beside the Supporter one.
+        if (active) hub() else {
+            waiting()
+            compare()
+        }
         rings()
         themes()
         effects()
         rest()
         paintFooter()
+    }
+
+    // ------------------------------------------------------------- what it is worth
+
+    private fun locale() = AppLang.locale(AppLang.current(this))
+
+    private fun whole(n: Int) = java.text.NumberFormat.getIntegerInstance(locale()).format(n)
+
+    private fun day(at: Long) = java.time.Instant.ofEpochMilli(at).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+        .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale()))
+
+    /** A line of the hub or of what is waiting: a picture, the words, and where a tap goes. */
+    private fun perkRow(icon: Int, text: CharSequence, lit: Boolean, onTap: (() -> Unit)?): View = Ui.row(this, 12).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = Ui.px(this@SupporterActivity, 48)
+        addView(Ui.iconTile(this@SupporterActivity, icon, 40, if (lit) 0xFF6B4A12.toInt() else getColor(R.color.surface_3)))
+        addView(Ui.text(this@SupporterActivity, text, 14f, if (lit) 0xFFFFE6A8.toInt() else BattleUi.INK, bold = lit, lines = 3).grow())
+        if (onTap != null) {
+            addView(Ui.icon(this@SupporterActivity, R.drawable.ic_next, 18, Ui.MUTED))
+            isClickable = true
+            isFocusable = true
+            setBackgroundResource(android.R.drawable.list_selector_background)
+            setOnClickListener { onTap() }
+        }
+    }
+
+    /** The app screen on one of its tabs (Tabs.ACTION_OPEN_*). */
+    private fun openTab(action: String) {
+        Stats.event(this, "app_sup_hub", mapOf("to" to action.substringAfterLast('_').lowercase()))
+        startActivity(Intent(this, MainActivity::class.java).setAction(action).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        finish()
+    }
+
+    /**
+     * A Supporter's perks at work (1.54): how many games are kept, the next
+     * draw they are in, their profile's week, their story, room for friends.
+     * Each line opens the thing it is about.
+     */
+    private fun hub() {
+        val card = Ui.card(this, 4)
+        card.addView(Ui.heading(this, R.drawable.fk_supporter, getString(R.string.sup_hub)))
+        val kept = Kept.count(this)
+        val since = Kept.since(this)
+        card.addView(
+            perkRow(
+                R.drawable.fk_battles,
+                if (kept > 0 && since != null) getString(R.string.kept_since, whole(kept), day(since)) else getString(R.string.kept_on),
+                kept > 0,
+            ) { openTab(Tabs.ACTION_OPEN_BATTLES) },
+        )
+        card.addView(perkRow(R.drawable.fk_podium, getString(R.string.sup_records), false) { openTab(Tabs.ACTION_OPEN_BESTS) })
+        Giveaway.last(this)?.let { g ->
+            val line = if (g.live) g.next?.let { getString(R.string.giveaway_in_next, Giveaway.until(this, it)) } ?: getString(R.string.giveaway_in) else getString(R.string.hub_giveaway_next)
+            card.addView(perkRow(R.drawable.fk_gift, line, g.live) { openTab(Tabs.ACTION_OPEN_GIVEAWAY) })
+        }
+        Me.last(this)?.views?.let { v ->
+            val kudos = Me.last(this)?.kudos?.week ?: 0
+            card.addView(perkRow(R.drawable.fk_eyes, getString(R.string.hub_views, whole(v.week), whole(kudos)), v.week > 0) { openTab(Tabs.ACTION_OPEN_PROFILE) })
+        }
+        HomeYear.data?.first?.let { y ->
+            card.addView(perkRow(R.drawable.fk_calendar, YearActivity.title(this, y), true) { YearActivity.open(this, month = y.month != 0) })
+        }
+        card.addView(
+            perkRow(R.drawable.fk_club, getString(R.string.hub_friends, Friends.tags(this).size, Friends.MAX_SUPPORTER), false) { openTab(Tabs.ACTION_OPEN_SQUAD) },
+        )
+        content.addView(card.below(12))
+    }
+
+    /**
+     * What a purchase would open today, from the player's own phone (1.54):
+     * only lines that are true for them, so it reads as theirs, never as an ad.
+     * The games are counted off the main thread and added when ready.
+     */
+    private fun waiting() {
+        val tag = Account.tag(this)
+        if (tag.isEmpty()) return
+        val card = Ui.card(this, 4)
+        card.addView(Ui.heading(this, R.drawable.fk_gift, getString(R.string.sup_waiting)))
+        val rows = Ui.column(this, 4)
+        card.addView(rows)
+        HomeYear.data?.first?.let { y ->
+            rows.addView(perkRow(R.drawable.fk_calendar, getString(R.string.sup_wait_story, YearActivity.title(this, y), whole(y.games)), true, null))
+        }
+        Season.archived(this, tag).size.takeIf { it > 0 }?.let {
+            rows.addView(perkRow(R.drawable.fk_podium, getString(R.string.sup_wait_seasons, it), true, null))
+        }
+        Me.last(this)?.views?.takeIf { it.week > 0 }?.let {
+            rows.addView(perkRow(R.drawable.fk_eyes, getString(R.string.sup_wait_views), true, null))
+        }
+        Giveaway.last(this)?.takeIf { it.live }?.next?.let {
+            rows.addView(perkRow(R.drawable.fk_gift, getString(R.string.sup_wait_giveaway, Giveaway.until(this, it)), true, null))
+        }
+        content.addView(card.below(12))
+        card.visibility = if (rows.childCount > 0) View.VISIBLE else View.GONE
+        val app = applicationContext
+        Thread {
+            val games = runCatching { Battles.of(app, tag).size }.getOrDefault(0)
+            runOnUiThread {
+                if (isFinishing || isDestroyed || games < 10 || card.parent == null) return@runOnUiThread
+                rows.addView(perkRow(R.drawable.fk_battles, getString(R.string.sup_wait_games, whole(games)), true, null), 0)
+                card.visibility = View.VISIBLE
+                FeedView.gameType(this, card)
+            }
+        }.start()
+    }
+
+    /** The free app beside the Supporter one (1.54), a line per difference. */
+    private fun compare() {
+        val card = Ui.card(this, 0)
+        card.addView(Ui.heading(this, R.drawable.fk_supporter, getString(R.string.cmp_title)))
+        val gold = 0x26FFC53D
+        fun line(label: String, free: String, sup: String, head: Boolean = false) = card.addView(
+            Ui.row(this).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                val pad = Ui.px(this@SupporterActivity, if (head) 6 else 9)
+                addView(
+                    Ui.text(this@SupporterActivity, label, if (head) 12f else 13.5f, if (head) Ui.MUTED else BattleUi.INK, bold = !head, lines = 2).apply {
+                        setPadding(0, pad, Ui.px(this@SupporterActivity, 6), pad)
+                    }.grow(1.25f),
+                )
+                addView(
+                    Ui.text(this@SupporterActivity, free, if (head) 12f else 13f, Ui.MUTED, bold = head, lines = 2).apply {
+                        gravity = Gravity.CENTER
+                        setPadding(Ui.px(this@SupporterActivity, 4), pad, Ui.px(this@SupporterActivity, 4), pad)
+                    }.grow(),
+                )
+                addView(
+                    Ui.text(this@SupporterActivity, sup, if (head) 12f else 13.5f, Ui.GOLD, bold = true, lines = 2).apply {
+                        gravity = Gravity.CENTER
+                        setBackgroundColor(gold)
+                        setPadding(Ui.px(this@SupporterActivity, 4), pad, Ui.px(this@SupporterActivity, 4), pad)
+                    }.grow(),
+                )
+            },
+        )
+        line("", getString(R.string.cmp_free), getString(R.string.cmp_sup), head = true)
+        val rows = listOf(
+            Triple(getString(R.string.cmp_ads), getString(R.string.cmp_ads_free), getString(R.string.cmp_ads_sup)),
+            Triple(getString(R.string.cmp_games), getString(R.string.cmp_games_free), getString(R.string.cmp_games_sup)),
+            Triple(getString(R.string.cmp_giveaway), getString(R.string.cmp_giveaway_free), getString(R.string.cmp_giveaway_sup)),
+            Triple(getString(R.string.cmp_story), getString(R.string.cmp_story_free), getString(R.string.cmp_story_sup)),
+            Triple(getString(R.string.cmp_friends), whole(Friends.MAX), whole(Friends.MAX_SUPPORTER)),
+            Triple(getString(R.string.cmp_xp), "1×", "2×"),
+            Triple(getString(R.string.cmp_rings), getString(R.string.cmp_rings_free), getString(R.string.cmp_rings_sup, Rings.SUPPORTERS.size)),
+            Triple(getString(R.string.cmp_profile), getString(R.string.cmp_profile_free), getString(R.string.cmp_profile_sup)),
+        )
+        for ((label, free, sup) in rows) {
+            card.addView(Ui.line(this))
+            line(label, free, sup)
+        }
+        content.addView(card.below(12))
     }
 
     // ------------------------------------------------------------------- the bubble
@@ -303,7 +461,7 @@ class SupporterActivity : AppCompatActivity() {
 
     /** Everything that is not worn. */
     private fun rest() {
-        group(R.string.sup_more, null) {
+        group(if (active) R.string.sup_all_yours else R.string.sup_more, null) {
             val rows = listOf(
                 R.drawable.fk_shield to R.string.sup_no_ads,
                 // 1.53 (owner 2026-12-14).
@@ -320,7 +478,9 @@ class SupporterActivity : AppCompatActivity() {
                 R.drawable.fk_skins to R.string.sup_icons,
                 R.drawable.pin_goat to R.string.sup_reactions,
             )
-            for ((icon, text) in rows) addView(
+            // 1.54: the table above already has ads, games, giveaway, stories and XP.
+            val inTable = setOf(R.string.sup_no_ads, R.string.sup_kept, R.string.sup_giveaway, R.string.sup_year, R.string.sup_month, R.string.sup_xp)
+            for ((icon, text) in rows.filter { active || it.second !in inTable }) addView(
                 Ui.row(this@SupporterActivity, 11).apply {
                     addView(Ui.icon(this@SupporterActivity, icon, 28))
                     addView(Ui.text(this@SupporterActivity, if (text == R.string.sup_friends_see) getString(text, Friends.MAX_SUPPORTER) else getString(text), 14f).grow())
@@ -340,6 +500,6 @@ class SupporterActivity : AppCompatActivity() {
                 Ads.buy(this)
             },
         )
-        footer.addView(Ui.text(this, getString(R.string.sup_once), 12f, Ui.MUTED).apply { gravity = Gravity.CENTER })
+        footer.addView(Ui.text(this, getString(R.string.sup_once) + " " + getString(R.string.sup_any_phone), 12f, Ui.MUTED).apply { gravity = Gravity.CENTER })
     }
 }
