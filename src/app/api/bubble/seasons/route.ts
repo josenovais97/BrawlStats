@@ -87,13 +87,29 @@ export async function GET(request: NextRequest) {
 
   // The game's own "highest this season" (reset with the season) belongs to the running one.
   const high = Math.max(player?.highestSeasonRankedElo ?? -1, player?.rankedElo ?? -1);
-  const [now, last, series] = await Promise.all([
+  // The year in review's highest elo (app 1.53): the daily readings of that year
+  // and, for the year that is running, the game's own high. `y` is the year the
+  // app's story is about (in January, the one before).
+  const thisYear = new Date().getUTCFullYear();
+  const asked = Number(params.get('y'));
+  const year = Number.isInteger(asked) && asked >= thisYear - 1 && asked <= thisYear ? asked : null;
+  const [now, last, series, yearRead] = await Promise.all([
     side(pair.now, high >= 0 ? high : null, ''),
     side(pair.last, null, 'l'),
     hidden ? Promise.resolve([]) : getPlayerEloSeries(tag, firstSureDay(pair.now.from), pair.now.to),
+    hidden || year === null ? Promise.resolve(null) : getPlayerPeakElo(tag, `${year}-01-01`, `${year + 1}-01-01`),
   ]);
+  const yearPeak = year === null || hidden ? null : Math.max(yearRead ?? -1, year === thisYear ? high : -1);
   // The season graph (1.42): daily readings, the app adds its own hourly ones.
-  return okResponse({ tag, now: now ? { ...now, series: series.map((r) => [r.day, r.elo]) } : null, last }, 900);
+  return okResponse(
+    {
+      tag,
+      now: now ? { ...now, series: series.map((r) => [r.day, r.elo]) } : null,
+      last,
+      ...(yearPeak !== null && yearPeak >= 0 ? { yearPeak } : {}),
+    },
+    900,
+  );
 }
 
 function absolute(url: string | null): string | null {
