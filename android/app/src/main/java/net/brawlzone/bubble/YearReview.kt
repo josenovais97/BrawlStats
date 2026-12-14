@@ -77,7 +77,12 @@ internal object YearReview {
         if (tag.isEmpty()) return null
         val zone = ZoneId.systemDefault()
         val year = yearOn(LocalDate.now(zone)) ?: return null
-        return build(Battles.of(context, tag), year, zone, Records.get(context, tag).elo)
+        // 1.53 (owner: "my top elo was Mythic III, it shows Mythic I"): the phone
+        // only knows the elo it saw since the app came; the site's readings of
+        // the year come in too. Asked for here (Home's thread, never the main
+        // one) when the hourly check has not yet.
+        if (Versus.last(context) == null && android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) runCatching { Versus.fetch(context) }
+        return build(Battles.of(context, tag), year, zone, maxOf(Records.get(context, tag).elo, Versus.yearPeak(context)))
     }
 
     /** The review from a list of games. Pure, so it is tested. */
