@@ -534,6 +534,12 @@ class YearActivity : AppCompatActivity() {
         }.start()
         huge(data.peakElo, color)
         line("Elo", 18f, bold = true)
+        // 1.53 (owner: "my top elo was Mythic III"): the game's all-time best, when higher.
+        val rank = data.allTimeRank
+        if (data.allTimeElo > data.peakElo && rank != null) {
+            gap(14)
+            line(getString(R.string.year_all_time, rank, whole(data.allTimeElo)), 16f)
+        }
     }
 
     private fun summary() {

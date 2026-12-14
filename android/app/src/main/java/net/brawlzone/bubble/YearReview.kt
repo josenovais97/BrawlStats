@@ -41,10 +41,13 @@ internal object YearReview {
         val mate: Pair<String, Int>?,
         /** The enemy brawler beaten least often (six games or more). */
         val nemesis: Pair<Int, BattleSums.Rate>?,
-        /** The highest elo the app has seen, 0 unknown. */
+        /** The year's highest elo: what the app saw and the site's readings of the year (1.53); 0 unknown. */
         val peakElo: Int,
         /** 1-12: a month's story (1.53) rather than the year's; 0 the year. */
         val month: Int = 0,
+        /** The game's all-time best (1.53), under the rank name it had then; 0 unknown. */
+        val allTimeElo: Int = 0,
+        val allTimeRank: String? = null,
     )
 
     /** Which year's review is out on [today], or null outside December 10 to January 31. */
@@ -82,7 +85,9 @@ internal object YearReview {
         // the year come in too. Asked for here (Home's thread, never the main
         // one) when the hourly check has not yet.
         if (Versus.last(context) == null && android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) runCatching { Versus.fetch(context) }
+        val best = Versus.allTime(context)
         return build(Battles.of(context, tag), year, zone, maxOf(Records.get(context, tag).elo, Versus.yearPeak(context)))
+            ?.copy(allTimeElo = best?.first ?: 0, allTimeRank = best?.second)
     }
 
     /** The review from a list of games. Pure, so it is tested. */

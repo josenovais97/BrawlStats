@@ -985,4 +985,5 @@
     <string name="news_gold">En doré : ce que reçoivent les Soutiens de Bubble</string>
     <string name="news_see_supporter">Voir ce que reçoivent les Soutiens</string>
     <string name="news_ok">Compris</string>
+    <string name="year_all_time">Record absolu : %1$s · %2$s Elo</string>
 </resources>

@@ -985,4 +985,5 @@
     <string name="news_gold">בזהב: מה שתומכי Bubble מקבלים</string>
     <string name="news_see_supporter">לראות מה תומכים מקבלים</string>
     <string name="news_ok">הבנתי</string>
+    <string name="year_all_time">השיא בכל הזמנים: %1$s · %2$s Elo</string>
 </resources>

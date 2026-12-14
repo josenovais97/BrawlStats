@@ -985,4 +985,5 @@
     <string name="news_gold">In goud: wat Bubble-Supporters krijgen</string>
     <string name="news_see_supporter">Bekijk wat Supporters krijgen</string>
     <string name="news_ok">Begrepen</string>
+    <string name="year_all_time">Beste ooit: %1$s · %2$s Elo</string>
 </resources>

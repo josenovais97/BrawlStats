@@ -985,4 +985,5 @@
     <string name="news_gold">金色：Bubble 支持者的專屬內容</string>
     <string name="news_see_supporter">看看支持者能得到什麼</string>
     <string name="news_ok">知道了</string>
+    <string name="year_all_time">歷史最佳：%1$s · %2$s Elo</string>
 </resources>

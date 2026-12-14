@@ -985,4 +985,5 @@
     <string name="news_gold">Altın renkte: Bubble Destekçilerinin aldıkları</string>
     <string name="news_see_supporter">Destekçilerin aldıklarını gör</string>
     <string name="news_ok">Anladım</string>
+    <string name="year_all_time">Tüm zamanların en iyisi: %1$s · %2$s Elo</string>
 </resources>

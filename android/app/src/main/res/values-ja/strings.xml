@@ -985,4 +985,5 @@
     <string name="news_gold">金色：Bubble サポーターの特典</string>
     <string name="news_see_supporter">サポーターの特典を見る</string>
     <string name="news_ok">OK</string>
+    <string name="year_all_time">自己最高: %1$s・%2$s Elo</string>
 </resources>

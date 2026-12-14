@@ -985,4 +985,5 @@
     <string name="news_gold">สีทอง: สิ่งที่ผู้สนับสนุน Bubble ได้รับ</string>
     <string name="news_see_supporter">ดูสิ่งที่ผู้สนับสนุนได้รับ</string>
     <string name="news_ok">เข้าใจแล้ว</string>
+    <string name="year_all_time">ดีที่สุดตลอดกาล: %1$s · %2$s Elo</string>
 </resources>

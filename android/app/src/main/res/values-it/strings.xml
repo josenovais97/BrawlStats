@@ -985,4 +985,5 @@
     <string name="news_gold">In oro: cosa ricevono i Sostenitori di Bubble</string>
     <string name="news_see_supporter">Scopri cosa ricevono i Sostenitori</string>
     <string name="news_ok">Ho capito</string>
+    <string name="year_all_time">Record assoluto: %1$s · %2$s Elo</string>
 </resources>

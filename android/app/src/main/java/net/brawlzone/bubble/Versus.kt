@@ -114,6 +114,15 @@ object Versus {
         return p.getString(KEY, null)?.let { runCatching { JSONObject(it).optInt("yearPeak", -1) }.getOrNull() } ?: -1
     }
 
+    /** The game's all-time best elo and its rank's name then (1.53), or null. */
+    fun allTime(context: Context): Pair<Int, String?>? {
+        val p = prefs(context)
+        if (p.getString(KEY_TAG, null) != Account.tag(context)) return null
+        val o = p.getString(KEY, null)?.let { runCatching { JSONObject(it).optJSONObject("allTime") }.getOrNull() } ?: return null
+        val elo = o.optInt("elo", -1).takeIf { it > 0 } ?: return null
+        return elo to (if (o.isNull("rank")) null else o.optString("rank").takeIf { it.isNotEmpty() })
+    }
+
     /** Whether there is anything to compare: a last season with games or a rank. */
     fun worthShowing(d: Data?): Boolean = d?.last != null && (d.last.games > 0 || d.last.peak >= 0)
 

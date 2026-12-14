@@ -993,4 +993,5 @@
     <string name="news_gold">In gold: what Bubble Supporters get</string>
     <string name="news_see_supporter">See what Supporters get</string>
     <string name="news_ok">Got it</string>
+    <string name="year_all_time">All-time best: %1$s · %2$s Elo</string>
 </resources>

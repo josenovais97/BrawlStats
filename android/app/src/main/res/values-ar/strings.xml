@@ -985,4 +985,5 @@
     <string name="news_gold">بالذهبي: ما يحصل عليه داعمو Bubble</string>
     <string name="news_see_supporter">شاهد ما يحصل عليه الداعمون</string>
     <string name="news_ok">فهمت</string>
+    <string name="year_all_time">الأفضل على الإطلاق: %1$s · %2$s إيلو</string>
 </resources>

@@ -985,4 +985,5 @@
     <string name="news_gold">Warna emas: apa yang Penyokong Bubble dapat</string>
     <string name="news_see_supporter">Lihat apa yang Penyokong dapat</string>
     <string name="news_ok">Faham</string>
+    <string name="year_all_time">Terbaik sepanjang masa: %1$s · %2$s Elo</string>
 </resources>
