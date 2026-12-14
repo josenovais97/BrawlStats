@@ -890,4 +890,13 @@
     <string name="fx_snow">Śnieg</string>
     <string name="sup_kept">Każdy mecz zapisany, na zawsze, na każdym telefonie</string>
     <string name="sup_giveaway">Los w każdym losowaniu, bez zapisywania się</string>
+    <string name="records_title">Twoje rekordy</string>
+    <string name="records_streak">Najdłuższa seria zwycięstw</string>
+    <string name="records_wins">Zwycięstwa: %1$d</string>
+    <string name="records_best_day">Najlepszy dzień</string>
+    <string name="records_busiest">Najwięcej meczów w jeden dzień</string>
+    <string name="records_best_brawler">Najlepszy: %1$s</string>
+    <string name="records_locked">Wspierający widzą swoje rekordy ze wszystkich zapisanych meczów.</string>
+    <string name="records_offer">Bubble Supporter zapisuje każdy mecz i pokazuje twoje rekordy: najdłuższą serię zwycięstw, najlepszy dzień i najlepszego brawlera.</string>
+    <string name="sup_records">Twoje rekordy: najdłuższa seria, najlepszy dzień, najlepszy brawler</string>
 </resources>

@@ -890,4 +890,13 @@
     <string name="fx_snow">雪</string>
     <string name="sup_kept">全試合をずっと保存、どのスマホでも</string>
     <string name="sup_giveaway">応募なしで毎回の抽選に参加</string>
+    <string name="records_title">あなたの記録</string>
+    <string name="records_streak">最長連勝</string>
+    <string name="records_wins">%1$d連勝</string>
+    <string name="records_best_day">ベストな日</string>
+    <string name="records_busiest">1日の最多試合</string>
+    <string name="records_best_brawler">ベスト：%1$s</string>
+    <string name="records_locked">サポーターは保存した全試合から記録を見られます。</string>
+    <string name="records_offer">Bubble Supporter は全試合を保存し、最長連勝・ベストな日・ベストキャラなどの記録を表示します。</string>
+    <string name="sup_records">あなたの記録：最長連勝、ベストな日、ベストキャラ</string>
 </resources>

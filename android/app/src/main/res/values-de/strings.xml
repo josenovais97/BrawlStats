@@ -890,4 +890,13 @@
     <string name="fx_snow">Schnee</string>
     <string name="sup_kept">Jedes Spiel gespeichert, für immer, auf jedem Handy</string>
     <string name="sup_giveaway">Ein Los in jeder Verlosung, ohne Anmeldung</string>
+    <string name="records_title">Deine Rekorde</string>
+    <string name="records_streak">Längste Siegesserie</string>
+    <string name="records_wins">%1$d Siege</string>
+    <string name="records_best_day">Bester Tag</string>
+    <string name="records_busiest">Meiste Spiele an einem Tag</string>
+    <string name="records_best_brawler">Bester: %1$s</string>
+    <string name="records_locked">Unterstützer sehen ihre Rekorde aus jedem gespeicherten Spiel.</string>
+    <string name="records_offer">Bubble Supporter speichert jedes Spiel, das du spielst, und zeigt deine Rekorde: längste Siegesserie, bester Tag und bester Brawler.</string>
+    <string name="sup_records">Deine Rekorde: längste Serie, bester Tag, bester Brawler</string>
 </resources>

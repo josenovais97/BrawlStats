@@ -890,4 +890,13 @@
     <string name="fx_snow">Neige</string>
     <string name="sup_kept">Toutes tes parties gardées, pour toujours, sur n’importe quel téléphone</string>
     <string name="sup_giveaway">Un ticket à chaque tirage, sans t’inscrire</string>
+    <string name="records_title">Tes records</string>
+    <string name="records_streak">Plus longue série de victoires</string>
+    <string name="records_wins">%1$d victoires</string>
+    <string name="records_best_day">Meilleur jour</string>
+    <string name="records_busiest">Le plus de parties en un jour</string>
+    <string name="records_best_brawler">Meilleur : %1$s</string>
+    <string name="records_locked">Les Soutiens voient leurs records sur toutes les parties gardées.</string>
+    <string name="records_offer">Bubble Supporter garde toutes les parties que tu joues et montre tes records : plus longue série de victoires, meilleur jour et meilleur brawler.</string>
+    <string name="sup_records">Tes records : plus longue série, meilleur jour, meilleur brawler</string>
 </resources>

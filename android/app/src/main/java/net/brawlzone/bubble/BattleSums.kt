@@ -75,4 +75,45 @@ internal object BattleSums {
             }
         }
     }
+
+    /**
+     * A Supporter's records (1.53): over every game kept, the longest run of
+     * wins, the day with the most games, the best day (five games or more)
+     * and the best brawler (fifteen games or more). Draws neither make nor
+     * break a run. Days in [zone].
+     */
+    class Records(
+        val streak: Int,
+        val streakEnd: Long?,
+        val busiest: Pair<java.time.LocalDate, Rate>?,
+        val bestDay: Pair<java.time.LocalDate, Rate>?,
+        val bestBrawler: Pair<Int, Rate>?,
+    ) {
+        val any get() = streak >= 2 || busiest != null || bestDay != null || bestBrawler != null
+    }
+
+    fun records(list: List<Battles.Game>, zone: java.time.ZoneId): Records {
+        var run = 0
+        var best = 0
+        var bestEnd: Long? = null
+        for (g in list.sortedBy { it.at }) {
+            when (g.win) {
+                true -> if (++run > best) {
+                    best = run
+                    bestEnd = g.at
+                }
+                false -> run = 0
+                null -> Unit
+            }
+        }
+        val days = LinkedHashMap<java.time.LocalDate, Rate>()
+        for (g in list) days.getOrPut(java.time.Instant.ofEpochMilli(g.at).atZone(zone).toLocalDate()) { Rate() }.add(g)
+        val rate = { r: Rate -> r.wins.toDouble() / maxOf(1, r.games) }
+        val busiest = days.entries.filter { it.value.games >= 2 }.maxWithOrNull(compareBy({ it.value.games }, { it.key }))?.toPair()
+        val bestDay = days.entries.filter { it.value.games >= 5 }.maxWithOrNull(compareBy({ rate(it.value) }, { it.value.games }, { it.key }))?.toPair()
+        val brawlers = HashMap<Int, Rate>()
+        for (g in list) g.you?.brawler?.takeIf { it > 0 }?.let { brawlers.getOrPut(it) { Rate() }.add(g) }
+        val bestBrawler = brawlers.entries.filter { it.value.games >= 15 }.maxWithOrNull(compareBy({ rate(it.value) }, { it.value.games }))?.toPair()
+        return Records(best, bestEnd, busiest, bestDay, bestBrawler)
+    }
 }

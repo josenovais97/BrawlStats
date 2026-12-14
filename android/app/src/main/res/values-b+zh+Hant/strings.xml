@@ -890,4 +890,13 @@
     <string name="fx_snow">雪花</string>
     <string name="sup_kept">永久保存所有對戰，任何手機都能看</string>
     <string name="sup_giveaway">不用報名，每次抽獎自動參加</string>
+    <string name="records_title">你的紀錄</string>
+    <string name="records_streak">最長連勝</string>
+    <string name="records_wins">%1$d 連勝</string>
+    <string name="records_best_day">最佳一天</string>
+    <string name="records_busiest">單日最多對戰</string>
+    <string name="records_best_brawler">最佳：%1$s</string>
+    <string name="records_locked">支持者可以看到所有已保存對戰的紀錄。</string>
+    <string name="records_offer">Bubble Supporter 保存你打的每一場，並顯示你的紀錄：最長連勝、最佳一天和最佳英雄。</string>
+    <string name="sup_records">你的紀錄：最長連勝、最佳一天、最佳英雄</string>
 </resources>

@@ -890,4 +890,13 @@
     <string name="fx_snow">Salji</string>
     <string name="sup_kept">Setiap perlawanan disimpan, selama-lamanya, pada mana-mana telefon</string>
     <string name="sup_giveaway">Satu tiket dalam setiap cabutan, tanpa mendaftar</string>
+    <string name="records_title">Rekod anda</string>
+    <string name="records_streak">Rentetan menang terpanjang</string>
+    <string name="records_wins">%1$d menang</string>
+    <string name="records_best_day">Hari terbaik</string>
+    <string name="records_busiest">Paling banyak perlawanan sehari</string>
+    <string name="records_best_brawler">Terbaik: %1$s</string>
+    <string name="records_locked">Penyokong melihat rekod mereka daripada setiap perlawanan yang disimpan.</string>
+    <string name="records_offer">Bubble Supporter menyimpan setiap perlawanan anda dan menunjukkan rekod anda: rentetan menang terpanjang, hari terbaik dan brawler terbaik.</string>
+    <string name="sup_records">Rekod anda: rentetan terpanjang, hari terbaik, brawler terbaik</string>
 </resources>

@@ -890,4 +890,13 @@
     <string name="fx_snow">Tuyết</string>
     <string name="sup_kept">Lưu mọi trận, mãi mãi, trên mọi điện thoại</string>
     <string name="sup_giveaway">Một vé trong mỗi lần quay, không cần đăng ký</string>
+    <string name="records_title">Kỷ lục của bạn</string>
+    <string name="records_streak">Chuỗi thắng dài nhất</string>
+    <string name="records_wins">%1$d trận thắng</string>
+    <string name="records_best_day">Ngày tốt nhất</string>
+    <string name="records_busiest">Nhiều trận nhất trong một ngày</string>
+    <string name="records_best_brawler">Tốt nhất: %1$s</string>
+    <string name="records_locked">Người ủng hộ xem kỷ lục từ mọi trận đã lưu.</string>
+    <string name="records_offer">Bubble Supporter lưu mọi trận bạn chơi và hiện kỷ lục của bạn: chuỗi thắng dài nhất, ngày tốt nhất và brawler tốt nhất.</string>
+    <string name="sup_records">Kỷ lục của bạn: chuỗi dài nhất, ngày tốt nhất, brawler tốt nhất</string>
 </resources>

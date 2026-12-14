@@ -890,4 +890,13 @@
     <string name="fx_snow">หิมะ</string>
     <string name="sup_kept">เก็บทุกแมตช์ไว้ตลอดไป ในมือถือเครื่องไหนก็ได้</string>
     <string name="sup_giveaway">ได้สิทธิ์ในทุกการจับรางวัล โดยไม่ต้องสมัคร</string>
+    <string name="records_title">สถิติของคุณ</string>
+    <string name="records_streak">ชนะติดต่อกันนานที่สุด</string>
+    <string name="records_wins">ชนะ %1$d ครั้ง</string>
+    <string name="records_best_day">วันที่ดีที่สุด</string>
+    <string name="records_busiest">เล่นมากที่สุดในวันเดียว</string>
+    <string name="records_best_brawler">ดีที่สุด: %1$s</string>
+    <string name="records_locked">ผู้สนับสนุนดูสถิติจากทุกแมตช์ที่เก็บไว้ได้</string>
+    <string name="records_offer">Bubble Supporter เก็บทุกแมตช์ที่คุณเล่นและแสดงสถิติของคุณ: ชนะติดต่อกันนานที่สุด วันที่ดีที่สุด และบรอว์เลอร์ที่ดีที่สุด</string>
+    <string name="sup_records">สถิติของคุณ: ชนะติดยาวสุด วันที่ดีที่สุด บรอว์เลอร์ที่ดีที่สุด</string>
 </resources>

@@ -890,4 +890,13 @@
     <string name="fx_snow">Lumi</string>
     <string name="sup_kept">Jokainen peli tallessa, pysyvästi, missä tahansa puhelimessa</string>
     <string name="sup_giveaway">Arpa jokaisessa arvonnassa ilman ilmoittautumista</string>
+    <string name="records_title">Ennätyksesi</string>
+    <string name="records_streak">Pisin voittoputki</string>
+    <string name="records_wins">%1$d voittoa</string>
+    <string name="records_best_day">Paras päivä</string>
+    <string name="records_busiest">Eniten pelejä päivässä</string>
+    <string name="records_best_brawler">Paras: %1$s</string>
+    <string name="records_locked">Tukijat näkevät ennätyksensä kaikista tallessa olevista peleistä.</string>
+    <string name="records_offer">Bubble Supporter tallentaa jokaisen pelaamasi pelin ja näyttää ennätyksesi: pisimmän voittoputken, parhaan päivän ja parhaan brawlerin.</string>
+    <string name="sup_records">Ennätyksesi: pisin putki, paras päivä, paras brawler</string>
 </resources>

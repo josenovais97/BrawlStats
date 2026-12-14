@@ -890,4 +890,13 @@
     <string name="fx_snow">Kar</string>
     <string name="sup_kept">Her maç sonsuza kadar saklanır, her telefonda</string>
     <string name="sup_giveaway">Katılmadan her çekilişte bir bilet</string>
+    <string name="records_title">Rekorların</string>
+    <string name="records_streak">En uzun galibiyet serisi</string>
+    <string name="records_wins">%1$d galibiyet</string>
+    <string name="records_best_day">En iyi gün</string>
+    <string name="records_busiest">Bir günde en çok maç</string>
+    <string name="records_best_brawler">En iyi: %1$s</string>
+    <string name="records_locked">Destekçiler saklanan tüm maçlardan rekorlarını görür.</string>
+    <string name="records_offer">Bubble Supporter oynadığın her maçı saklar ve rekorlarını gösterir: en uzun galibiyet serisi, en iyi gün ve en iyi savaşçı.</string>
+    <string name="sup_records">Rekorların: en uzun seri, en iyi gün, en iyi savaşçı</string>
 </resources>

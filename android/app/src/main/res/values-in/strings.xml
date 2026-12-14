@@ -890,4 +890,13 @@
     <string name="fx_snow">Salju</string>
     <string name="sup_kept">Semua pertandingan tersimpan, selamanya, di HP mana pun</string>
     <string name="sup_giveaway">Satu tiket di setiap undian, tanpa mendaftar</string>
+    <string name="records_title">Rekormu</string>
+    <string name="records_streak">Rentetan menang terpanjang</string>
+    <string name="records_wins">%1$d menang</string>
+    <string name="records_best_day">Hari terbaik</string>
+    <string name="records_busiest">Paling banyak main dalam sehari</string>
+    <string name="records_best_brawler">Terbaik: %1$s</string>
+    <string name="records_locked">Pendukung melihat rekor mereka dari semua pertandingan yang tersimpan.</string>
+    <string name="records_offer">Bubble Supporter menyimpan setiap pertandingan yang kamu mainkan dan menunjukkan rekormu: rentetan menang terpanjang, hari terbaik, dan brawler terbaik.</string>
+    <string name="sup_records">Rekormu: rentetan terpanjang, hari terbaik, brawler terbaik</string>
 </resources>

@@ -890,4 +890,13 @@
     <string name="fx_snow">눈</string>
     <string name="sup_kept">모든 경기를 영구 저장, 어떤 폰에서든</string>
     <string name="sup_giveaway">응모 없이 모든 추첨에 참가</string>
+    <string name="records_title">내 기록</string>
+    <string name="records_streak">최장 연승</string>
+    <string name="records_wins">%1$d연승</string>
+    <string name="records_best_day">최고의 날</string>
+    <string name="records_busiest">하루 최다 경기</string>
+    <string name="records_best_brawler">최고: %1$s</string>
+    <string name="records_locked">서포터는 저장된 모든 경기의 기록을 볼 수 있어요.</string>
+    <string name="records_offer">Bubble Supporter는 모든 경기를 저장하고 최장 연승, 최고의 날, 최고의 브롤러 기록을 보여 줘요.</string>
+    <string name="sup_records">내 기록: 최장 연승, 최고의 날, 최고의 브롤러</string>
 </resources>

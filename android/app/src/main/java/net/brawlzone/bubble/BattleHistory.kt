@@ -606,6 +606,8 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
         }.below(10),
     )
 
+    if (Ads.SOLD && BattleHistory.who == null) recordsCard(list, m, games)
+
     table(list, R.string.by_mode, sum.modes, { BattleUi.modeIcon(this, m.meta, it) }, { BattleUi.mode(this, m.meta, it) ?: "–" }, round = false, max = 8)
     table(list, R.string.season_page_brawlers, sum.brawlers, { BattleUi.faceUrl(m.meta, it) }, { BattleUi.brawler(this, m.meta, it) }, round = true, max = 8)
     if (sum.maps.size > 1) table(list, R.string.battles_maps, sum.maps, { null }, { BattleUi.map(m.meta, it) ?: "–" }, round = false, max = 8)
@@ -640,6 +642,61 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
                     rate(v.first)
                 },
             )
+        }.below(12),
+    )
+}
+
+/**
+ * Records (1.53), a Supporter perk: over every game kept, the longest run of
+ * wins, the busiest and the best day, the best brawler. Everyone else sees
+ * the same card with the numbers hidden, and a tap to the Supporter page.
+ */
+private fun MainActivity.recordsCard(list: LinearLayout, m: BattleHistory.Model, games: List<Battles.Game>) {
+    val on = Supporter.active(this)
+    val r = BattleSums.records(games, java.time.ZoneId.systemDefault())
+    if (on && !r.any) return
+    val locale = AppLang.locale(AppLang.current(this))
+    val dayFormat = java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale)
+    fun line(rate: BattleSums.Rate) = "${rate.wins}–${rate.games - rate.wins}"
+    val rows = listOf(
+        Triple(R.drawable.fk_streak, getString(R.string.records_streak), if (r.streak >= 2) getString(R.string.records_wins, r.streak) else null),
+        Triple(R.drawable.fk_podium, getString(R.string.records_best_day), r.bestDay?.let { (d, rate) -> "${d.format(dayFormat)} · ${line(rate)}" }),
+        Triple(R.drawable.fk_calendar, getString(R.string.records_busiest), r.busiest?.let { (d, rate) -> "${d.format(dayFormat)} · ${getString(R.string.games_n, rate.games)}" }),
+    )
+    list.addView(
+        Ui.card(this, 2).apply {
+            addView(Ui.heading(this@recordsCard, R.drawable.fk_crown, getString(R.string.records_title)))
+            for ((icon, label, value) in rows) {
+                if (on && value == null) continue
+                addView(
+                    Ui.row(this@recordsCard, 10).apply {
+                        gravity = Gravity.CENTER_VERTICAL
+                        minimumHeight = Ui.px(this@recordsCard, 40)
+                        addView(Ui.icon(this@recordsCard, icon, 26))
+                        addView(Ui.text(this@recordsCard, label, 14f, Ui.MUTED, lines = 1).grow())
+                        addView(Ui.text(this@recordsCard, if (on) value!! else "• • •", 14.5f, Ui.GOLD, bold = true, lines = 1))
+                    },
+                )
+            }
+            val best = r.bestBrawler
+            if (on && best != null) addView(
+                Ui.row(this@recordsCard, 10).apply {
+                    gravity = Gravity.CENTER_VERTICAL
+                    minimumHeight = Ui.px(this@recordsCard, 44)
+                    addView(BattleUi.face(this@recordsCard, m.meta, best.first, 30))
+                    addView(Ui.text(this@recordsCard, getString(R.string.records_best_brawler, BattleUi.brawler(this@recordsCard, m.meta, best.first)), 14f, Ui.MUTED, lines = 1).grow())
+                    addView(Ui.text(this@recordsCard, "${BattleUi.percent(this@recordsCard, best.second.wins.toDouble() / best.second.games)} · ${line(best.second)}", 14.5f, Ui.GOLD, bold = true, lines = 1))
+                },
+            )
+            if (!on) {
+                addView(Ui.text(this@recordsCard, getString(R.string.records_locked), 13f, Ui.MUTED).below(4))
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    Stats.event(this@recordsCard, "app_records_offer")
+                    supporterOffer("records", getString(R.string.records_offer))
+                }
+            }
         }.below(12),
     )
 }
