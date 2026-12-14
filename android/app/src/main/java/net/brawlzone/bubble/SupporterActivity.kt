@@ -225,7 +225,7 @@ class SupporterActivity : AppCompatActivity() {
             val kudos = Me.last(this)?.kudos?.week ?: 0
             card.addView(perkRow(R.drawable.fk_eyes, getString(R.string.hub_views, whole(v.week), whole(kudos)), v.week > 0) { openTab(Tabs.ACTION_OPEN_PROFILE) })
         }
-        HomeYear.data?.first?.let { y ->
+        HomeYear.data?.takeIf { it.second == Account.tag(this) }?.first?.let { y ->
             card.addView(perkRow(R.drawable.fk_calendar, YearActivity.title(this, y), true) { YearActivity.open(this, month = y.month != 0) })
         }
         card.addView(
@@ -246,7 +246,7 @@ class SupporterActivity : AppCompatActivity() {
         card.addView(Ui.heading(this, R.drawable.fk_gift, getString(R.string.sup_waiting)))
         val rows = Ui.column(this, 4)
         card.addView(rows)
-        HomeYear.data?.first?.let { y ->
+        HomeYear.data?.takeIf { it.second == tag }?.first?.let { y ->
             rows.addView(perkRow(R.drawable.fk_calendar, getString(R.string.sup_wait_story, YearActivity.title(this, y), whole(y.games)), true, null))
         }
         Season.archived(this, tag).size.takeIf { it > 0 }?.let {

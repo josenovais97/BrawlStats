@@ -24,6 +24,9 @@ object News {
     private const val PREFS = "brawlzone-news"
     private const val KEY_SEEN = "seen_code"
 
+    /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
+    private const val WRITTEN_FOR = 67
+
     /** The lines of this version: a picture, the words, and whether it is a Supporter's. */
     private fun lines(context: Context): List<Triple<Int, String, Boolean>> = listOf(
         Triple(R.drawable.fk_battles, context.getString(R.string.sup_kept), true),
@@ -37,7 +40,7 @@ object News {
     fun maybeShow(activity: MainActivity) {
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val code = BuildConfig.VERSION_CODE
-        if (p.getInt(KEY_SEEN, 0) >= code) return
+        if (code != WRITTEN_FOR || p.getInt(KEY_SEEN, 0) >= code) return
         val info = runCatching { activity.packageManager.getPackageInfo(activity.packageName, 0) }.getOrNull() ?: return
         // A new install: nothing is new to them. Remembered, so it never shows later either.
         if (info.firstInstallTime == info.lastUpdateTime || Account.tag(activity).isEmpty()) {
