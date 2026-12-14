@@ -982,4 +982,8 @@
     <string name="sup_all_yours">Everything you have</string>
     <string name="sup_any_phone">Comes back on any phone with your Google account.</string>
     <string name="pass_as_supporter">As a Supporter you’d be on tier %1$d this week</string>
+    <string name="battles_all_brawlers">All brawlers</string>
+    <string name="battles_brawler_hint">Tap a brawler for its own matches, maps and rivals</string>
+    <string name="sup_welcome">Welcome, Supporter!</string>
+    <string name="sup_welcome_body">Everything below is yours now. Tap a ring, a theme or an effect to put it on.</string>
 </resources>

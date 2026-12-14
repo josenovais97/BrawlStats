@@ -47,6 +47,8 @@ class SupporterActivity : AppCompatActivity() {
     private var ring: Rings.Ring = Rings.SUPPORTER
     private var theme: BubbleLook.Theme? = null
     private var active = false
+    /** Bought while this page was open (1.54): the hero says welcome. */
+    private var welcome = false
     private val handler = Handler(Looper.getMainLooper())
 
     /** The things to try on, each with whether it is the one worn now, so a tap moves the mark and rebuilds nothing. */
@@ -109,10 +111,19 @@ class SupporterActivity : AppCompatActivity() {
             if (isFinishing || isDestroyed) return
             val now = Supporter.active(this@SupporterActivity)
             if (now != active || price != Ads.price()) {
+                // 1.54: bought on this page: a welcome, with confetti on their bubble.
+                val bought = now && !active
                 active = now
                 price = Ads.price()
+                if (bought) welcome = true
                 paint()
                 FeedView.gameType(this@SupporterActivity, findViewById(android.R.id.content))
+                if (bought) {
+                    Stats.event(this@SupporterActivity, "app_sup_welcome", mapOf("from" to from))
+                    (content.parent as ScrollView).smoothScrollTo(0, 0)
+                    stage.postDelayed({ if (!isFinishing && !isDestroyed) burst("confetti") }, 400)
+                    stage.postDelayed({ if (!isFinishing && !isDestroyed) burst("crowns") }, 2200)
+                }
             }
             if (--left > 0) handler.postDelayed(this, 1000)
         }
@@ -323,7 +334,8 @@ class SupporterActivity : AppCompatActivity() {
         body.addView(stage, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this, 168)))
         val name = Me.last(this)?.name ?: getString(R.string.you)
         body.addView(Ui.text(this, name, 21f, Ui.GOLD, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
-        body.addView(Ui.text(this, getString(if (active) R.string.ads_removed_sub else R.string.sup_try), 13f, 0xFFFFE9C2.toInt()).apply { gravity = Gravity.CENTER })
+        if (welcome) body.addView(Ui.text(this, getString(R.string.sup_welcome), 19f, 0xFFFFFFFF.toInt(), bold = true).apply { gravity = Gravity.CENTER })
+        body.addView(Ui.text(this, getString(if (welcome) R.string.sup_welcome_body else if (active) R.string.ads_removed_sub else R.string.sup_try), 13f, 0xFFFFE9C2.toInt()).apply { gravity = Gravity.CENTER })
         content.addView(frame)
         dress()
     }

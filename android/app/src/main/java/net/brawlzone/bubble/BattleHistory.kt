@@ -34,6 +34,11 @@ internal object BattleHistory {
     var kind: Int? = null
     /** One mode of those, or null for all of them. */
     var mode: String? = null
+    /**
+     * One brawler of the player's (1.54): a tap on a brawler in Stats shows the
+     * whole tab for it, the matches, maps, teammates, rivals and the coach.
+     */
+    var brawler: Int? = null
     /** What the page shows: the matches, what they add up to, or the coach (1.51). */
     var view = LIST
     const val LIST = 0
@@ -95,7 +100,10 @@ internal object BattleHistory {
         for ((_, games) in some) for (g in games) g.mode?.let { seen[it] = (seen[it] ?: 0) + 1 }
         // A mode these games do not have would leave an empty page and no chip to take it off.
         if (mode !in seen) mode = null
-        val entries = some.flatMap { (p, games) -> Battles.matches(games.filter { mode == null || it.mode == mode }).map { Entry(p, it) } }.toMutableList()
+        val one = brawler
+        val entries = some.flatMap { (p, games) ->
+            Battles.matches(games.filter { (mode == null || it.mode == mode) && (one == null || it.you?.brawler == one) }).map { Entry(p, it) }
+        }.toMutableList()
         entries.sortByDescending { it.match.last.at }
         return Model(people, seen.entries.sortedByDescending { it.value }.map { it.key }.take(10), sessions(entries), entries, meta, !any, picked.associate { it.tag to Coach.of(context, it.tag) }, kind)
     }
@@ -254,6 +262,28 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
             )
         }.below(12),
     )
+
+    // 1.54: one brawler picked in Stats, and the way back to all of them.
+    BattleHistory.brawler?.let { id ->
+        list.addView(
+            Ui.row(this, 10).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                background = Ui.rounded(this@drawBattles, 0x33FFC53D, 14, 2, Ui.GOLD)
+                val p = Ui.px(this@drawBattles, 8)
+                setPadding(p, p, Ui.px(this@drawBattles, 12), p)
+                addView(BattleUi.face(this@drawBattles, m.meta, id, 36))
+                addView(Ui.text(this@drawBattles, BattleUi.brawler(this@drawBattles, m.meta, id), 16f, Ui.GOLD, bold = true, lines = 1).grow())
+                addView(Ui.icon(this@drawBattles, R.drawable.ic_close, 22, BattleUi.INK))
+                contentDescription = getString(R.string.battles_all_brawlers)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    BattleHistory.brawler = null
+                    again()
+                }
+            }.below(10),
+        )
+    }
 
     keptLine()?.let { list.addView(it.below(10)) }
 
@@ -609,7 +639,14 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
     if (Ads.SOLD && BattleHistory.who == null) recordsCard(list, m, games)
 
     table(list, R.string.by_mode, sum.modes, { BattleUi.modeIcon(this, m.meta, it) }, { BattleUi.mode(this, m.meta, it) ?: "–" }, round = false, max = 8)
-    table(list, R.string.season_page_brawlers, sum.brawlers, { BattleUi.faceUrl(m.meta, it) }, { BattleUi.brawler(this, m.meta, it) }, round = true, max = 8)
+    // 1.54: a tap on a brawler shows the whole tab for that brawler.
+    if (BattleHistory.brawler == null) table(list, R.string.season_page_brawlers, sum.brawlers, { BattleUi.faceUrl(m.meta, it) }, { BattleUi.brawler(this, m.meta, it) }, round = true, max = 10) { id ->
+        BattleHistory.brawler = id
+        BattleHistory.shown = BattleHistory.PAGE
+        Stats.event(this, "app_battles_brawler")
+        (findViewById<View>(R.id.scroll_feed) as? android.widget.ScrollView)?.smoothScrollTo(0, 0)
+        paintBattles(list)
+    }
     if (sum.maps.size > 1) table(list, R.string.battles_maps, sum.maps, { null }, { BattleUi.map(m.meta, it) ?: "–" }, round = false, max = 8)
 
     // Who it goes wrong against, and who it does not.
@@ -712,17 +749,24 @@ private fun LinearLayout.rate(r: BattleSums.Rate) {
 }
 
 /** Games, record bar, K/D and win rate for each mode, brawler or map, most played first. */
-private fun <K> MainActivity.table(list: LinearLayout, title: Int, rows: Map<K, BattleSums.Rate>, icon: (K) -> String?, name: (K) -> String, round: Boolean, max: Int) {
+private fun <K> MainActivity.table(list: LinearLayout, title: Int, rows: Map<K, BattleSums.Rate>, icon: (K) -> String?, name: (K) -> String, round: Boolean, max: Int, onTap: ((K) -> Unit)? = null) {
     val shown = rows.entries.filter { it.value.games > 0 }.sortedByDescending { it.value.games }.take(max)
     if (shown.isEmpty()) return
     list.addView(
         Ui.card(this, 0).apply {
             addView(Ui.text(this@table, getString(title), 17f, bold = true).apply { setPadding(0, 0, 0, Ui.px(this@table, 4)) })
+            if (onTap != null) addView(Ui.text(this@table, getString(R.string.battles_brawler_hint), 12.5f, Ui.MUTED).apply { setPadding(0, 0, 0, Ui.px(this@table, 4)) })
             for ((i, e) in shown.withIndex()) {
                 if (i > 0) addView(Ui.line(this@table))
                 addView(
                     Ui.row(this@table, 10).apply {
                         minimumHeight = Ui.px(this@table, if (round) 54 else 48)
+                        if (onTap != null) {
+                            isClickable = true
+                            isFocusable = true
+                            setBackgroundResource(android.R.drawable.list_selector_background)
+                            setOnClickListener { onTap(e.key) }
+                        }
                         icon(e.key)?.let { url ->
                             val view = Ui.image(this@table, if (round) 38 else 24, if (round) 10 else 0).apply { if (!round) scaleType = android.widget.ImageView.ScaleType.FIT_CENTER }
                             addView(view)

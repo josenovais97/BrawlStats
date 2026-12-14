@@ -489,6 +489,19 @@ private fun MainActivity.paintBrawlers(box: LinearLayout, data: SeasonData.Data?
 
 private fun MainActivity.brawlerRow(b: SeasonData.Row): View = Ui.row(this, 12).apply {
     setBackgroundResource(R.drawable.card_surface)
+    // 1.54: a brawler opens Battle History on that brawler's own games.
+    isClickable = true
+    isFocusable = true
+    foreground = getDrawable(android.util.TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }.resourceId)
+    setOnClickListener {
+        BattleHistory.who = null
+        BattleHistory.brawler = b.id
+        BattleHistory.view = BattleHistory.STATS
+        BattleHistory.shown = BattleHistory.PAGE
+        Stats.event(this@brawlerRow, "app_season_brawler")
+        (findViewById<View>(R.id.scroll_feed) as? android.widget.ScrollView)?.scrollTo(0, 0)
+        selectTab(Tabs.FEED)
+    }
     val p = Ui.px(this@brawlerRow, 9)
     setPadding(p, p, Ui.px(this@brawlerRow, 14), p)
     val face = Ui.image(this@brawlerRow, 48, 13)
