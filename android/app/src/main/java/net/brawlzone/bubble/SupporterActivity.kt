@@ -298,6 +298,7 @@ class SupporterActivity : AppCompatActivity() {
                 // 1.53 (owner 2026-12-14).
                 R.drawable.fk_battles to R.string.sup_kept,
                 R.drawable.fk_podium to R.string.sup_records,
+                R.drawable.fk_calendar to R.string.sup_year,
                 R.drawable.fk_gift to R.string.sup_giveaway,
                 R.drawable.fk_club to R.string.sup_friends_see,
                 R.drawable.fk_player to R.string.sup_profile,

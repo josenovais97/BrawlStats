@@ -1,0 +1,153 @@
+package net.brawlzone.bubble
+
+import android.content.Context
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+/**
+ * The year in review (1.53, owner 2026-12-14: "make their money real
+ * worth"): what the player's year adds up to, from every game on the phone.
+ * A Supporter's phone holds every game kept; anyone else's the last hundred
+ * days, so the review says from which day it counts.
+ *
+ * Shown from December 10 to the end of January (the year just gone, once
+ * January comes). Everyone sees the first page; the rest and the card to
+ * share are a Supporter's (YearActivity).
+ */
+internal object YearReview {
+    const val MIN_GAMES = 20
+
+    data class Top(val brawler: Int, val games: Int, val wins: Int)
+
+    data class Data(
+        val year: Int,
+        /** The first game counted, in ms. */
+        val from: Long,
+        val games: Int,
+        val wins: Int,
+        val losses: Int,
+        val days: Int,
+        val top: List<Top>,
+        val bestMap: Pair<String, BattleSums.Rate>?,
+        val streak: Int,
+        val bestDay: Pair<LocalDate, BattleSums.Rate>?,
+        val stars: Int,
+        val kills: Int,
+        /** The team-mate played with most: name and games. */
+        val mate: Pair<String, Int>?,
+        /** The enemy brawler beaten least often (six games or more). */
+        val nemesis: Pair<Int, BattleSums.Rate>?,
+        /** The highest elo the app has seen, 0 unknown. */
+        val peakElo: Int,
+    )
+
+    /** Which year's review is out on [today], or null outside December 10 to January 31. */
+    fun yearOn(today: LocalDate): Int? = when {
+        today.monthValue == 12 && today.dayOfMonth >= 10 -> today.year
+        today.monthValue == 1 -> today.year - 1
+        else -> null
+    }
+
+    fun of(context: Context, tag: String = Account.tag(context)): Data? {
+        if (tag.isEmpty()) return null
+        val zone = ZoneId.systemDefault()
+        val year = yearOn(LocalDate.now(zone)) ?: return null
+        return build(Battles.of(context, tag), year, zone, Records.get(context, tag).elo)
+    }
+
+    /** The review from a list of games. Pure, so it is tested. */
+    fun build(all: List<Battles.Game>, year: Int, zone: ZoneId, peakElo: Int = 0): Data? {
+        val day = { at: Long -> Instant.ofEpochMilli(at).atZone(zone).toLocalDate() }
+        val list = all.filter { day(it.at).year == year }
+        if (list.size < MIN_GAMES) return null
+        val sum = BattleSums.of(list)
+        val records = BattleSums.records(list, zone)
+        val rate = { r: BattleSums.Rate -> r.wins.toDouble() / maxOf(1, r.games) }
+        val top = sum.brawlers.entries.sortedWith(compareByDescending<Map.Entry<Int, BattleSums.Rate>> { it.value.games }.thenByDescending { it.value.wins })
+            .take(3).map { Top(it.key, it.value.games, it.value.wins) }
+        val mate = sum.mates.values.filter { it.first.games >= 3 }.maxByOrNull { it.first.games }?.let { it.second to it.first.games }
+        val nemesis = sum.foes.entries.filter { it.value.games >= 6 }
+            .minWithOrNull(compareBy<Map.Entry<Int, BattleSums.Rate>> { rate(it.value) }.thenByDescending { it.value.games })?.toPair()
+        return Data(
+            year = year,
+            from = list.minOf { it.at },
+            games = list.size,
+            wins = sum.wins,
+            losses = sum.losses,
+            days = list.mapTo(HashSet()) { day(it.at) }.size,
+            top = top,
+            bestMap = records.bestMap,
+            streak = records.streak,
+            bestDay = records.bestDay,
+            stars = sum.stars,
+            kills = sum.kills,
+            mate = mate,
+            nemesis = nemesis,
+            peakElo = peakElo,
+        )
+    }
+}
+
+/**
+ * Home's card for the year in review: counted off the main thread (the games
+ * file can be long), kept for ten minutes, painted when ready.
+ */
+internal fun MainActivity.paintHomeYear() {
+    val box = findViewById<android.widget.LinearLayout>(R.id.home_year) ?: return
+    val ready = HomeYear.data
+    if (ready == null || System.currentTimeMillis() - HomeYear.at > 10 * 60 * 1000L || ready.second != Account.tag(this)) {
+        if (HomeYear.busy) return
+        HomeYear.busy = true
+        val app = applicationContext
+        val tag = Account.tag(this)
+        Thread {
+            val y = runCatching { YearReview.of(app, tag) }.getOrNull()
+            HomeYear.data = y to tag
+            HomeYear.at = System.currentTimeMillis()
+            HomeYear.busy = false
+            runOnUiThread { if (!isFinishing && !isDestroyed) paintHomeYear() }
+        }.start()
+        if (ready == null || ready.second != Account.tag(this)) return
+    }
+    val y = ready.first
+    box.removeAllViews()
+    if (y == null) {
+        box.visibility = android.view.View.GONE
+        return
+    }
+    box.visibility = android.view.View.VISIBLE
+    val card = Ui.row(this, 12).apply {
+        gravity = android.view.Gravity.CENTER_VERTICAL
+        background = android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+            intArrayOf(0x557A4CFF, 0x30FFC53D),
+        ).apply {
+            cornerRadius = Ui.px(this@paintHomeYear, 18).toFloat()
+            setStroke(Ui.px(this@paintHomeYear, 2), 0x99B38AFF.toInt())
+        }
+        val p = Ui.px(this@paintHomeYear, 14)
+        setPadding(p, Ui.px(this@paintHomeYear, 12), Ui.px(this@paintHomeYear, 12), Ui.px(this@paintHomeYear, 12))
+        isClickable = true
+        isFocusable = true
+        setOnClickListener { YearActivity.open(this@paintHomeYear) }
+    }
+    card.addView(Ui.icon(this, R.drawable.fk_podium, 46))
+    val words = Ui.column(this, 2)
+    words.addView(Ui.text(this, getString(R.string.year_home_title, y.year), 17f, bold = true, lines = 2))
+    words.addView(Ui.text(this, getString(R.string.year_home_body, java.text.NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this))).format(y.games)), 13f, Ui.MUTED, lines = 3))
+    card.addView(words, android.widget.LinearLayout.LayoutParams(0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+    card.addView(Ui.button(this, getString(R.string.year_open)) { YearActivity.open(this) }.apply {
+        minHeight = Ui.px(this@paintHomeYear, 42)
+        textSize = 14f
+    })
+    box.addView(card)
+    gameType(box)
+}
+
+private object HomeYear {
+    @Volatile var data: Pair<YearReview.Data?, String>? = null
+    @Volatile var at = 0L
+    @Volatile var busy = false
+}
+

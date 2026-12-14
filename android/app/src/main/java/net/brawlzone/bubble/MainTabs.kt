@@ -127,6 +127,7 @@ internal fun MainActivity.paintHome() {
     paintTopBar()
     paintHomeHero(me, tag)
     paintHomePrize()
+    paintHomeYear()
     paintStart()
     paintHomeStreak()
     paintHomeTiles()

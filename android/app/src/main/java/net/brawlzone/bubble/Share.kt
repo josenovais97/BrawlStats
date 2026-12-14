@@ -88,6 +88,37 @@ object Share {
         card(activity, url, "win-streak", R.string.streak_share, onBusy)
     }
 
+    /**
+     * The year in review (1.53, YearReview): the site draws it from what the
+     * phone counted, as for a season, with the top brawlers by name in the
+     * app's language (the season card's `top`).
+     */
+    fun year(activity: Activity, y: YearReview.Data, onBusy: (Boolean) -> Unit = {}) {
+        val tag = Account.tag(activity).ifEmpty { return }
+        val meta = Battles.meta(activity)
+        val top = org.json.JSONArray().apply {
+            for (t in y.top) put(org.json.JSONArray().put(BattleUi.brawler(activity, meta, t.brawler)).put(t.games).put(t.wins))
+        }
+        val from = java.time.Instant.ofEpochMilli(y.from).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toString()
+        val url = Uri.parse("${Http.SITE}/api/bubble/card").buildUpon()
+            .appendQueryParameter("kind", "year")
+            .appendQueryParameter("tag", tag)
+            .appendQueryParameter("lang", AppLang.current(activity))
+            .appendQueryParameter("year", y.year.toString())
+            .appendQueryParameter("from", from)
+            .appendQueryParameter("g", (y.wins + y.losses).toString())
+            .appendQueryParameter("w", y.wins.toString())
+            .appendQueryParameter("days", y.days.toString())
+            .appendQueryParameter("stars", y.stars.toString())
+            .appendQueryParameter("top", top.toString())
+            .apply {
+                if (y.streak > 0) appendQueryParameter("streak", y.streak.toString())
+                if (y.peakElo > 0) appendQueryParameter("peak", Ranks.index(y.peakElo).toString())
+            }
+            .build().toString()
+        card(activity, url, "my-year", R.string.year_share, onBusy)
+    }
+
     fun prefetch(context: Context) {
         val tag = Account.tag(context)
         if (tag.isEmpty() || !Account.isValid(tag)) return
