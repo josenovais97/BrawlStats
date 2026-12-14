@@ -975,9 +975,13 @@ class HomeActivity : AppCompatActivity() {
                 setTextColor(getColor(if (noTag) R.color.brand_ink else R.color.foreground))
             }
         }
+        // 1.53 (owner: "Squad · 7 is awful, show a notification"): a red count over the picture instead.
         val fresh = if (tab == Tabs.SQUAD) 0 else Feed.unseen(this)
-        findViewById<TextView>(R.id.nav_squad_label).text =
-            if (fresh > 0) "${getString(R.string.tab_squad)} · $fresh" else getString(R.string.tab_squad)
+        findViewById<TextView>(R.id.nav_squad_label).text = getString(R.string.tab_squad)
+        findViewById<TextView>(R.id.nav_squad_badge).apply {
+            visibility = if (fresh > 0) View.VISIBLE else View.GONE
+            text = if (fresh > 9) "9+" else fresh.toString()
+        }
     }
 
     internal fun paintFriends() {

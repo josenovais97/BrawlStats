@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.53: the squad's red count on the bottom bar, ringed in the bar's colour so it sits clear of the art. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFE5384F" />
+    <corners android:radius="9dp" />
+    <stroke android:width="2dp" android:color="#FF101A45" />
+</shape>

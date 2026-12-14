@@ -3,7 +3,6 @@ package net.brawlzone.bubble
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
@@ -77,6 +76,9 @@ internal object Tabs {
         Bar(PROFILE, R.id.nav_profile, R.id.nav_profile_icon, R.id.nav_profile_label),
     )
 
+    /** A tab not open: its picture with most of the colour taken out. */
+    val DIM = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix().apply { setSaturation(0.3f) })
+
     const val PREFS = "brawlzone-home"
 
     /*
@@ -111,7 +113,13 @@ internal fun MainActivity.paintTabs(selected: Int) {
     for (b in Tabs.BAR) {
         val on = b.page == selected
         val color = getColor(if (on) R.color.brand else R.color.muted)
-        findViewById<ImageView>(b.icon).imageTintList = ColorStateList.valueOf(color)
+        // 1.53 (owner: "switch those for fan art"): Fan Kit pictures, in full colour on the open tab, dimmed on the rest.
+        findViewById<ImageView>(b.icon).apply {
+            imageTintList = null
+            colorFilter = if (on) null else Tabs.DIM
+            imageAlpha = if (on) 255 else 190
+            animate().scaleX(if (on) 1.12f else 1f).scaleY(if (on) 1.12f else 1f).setDuration(160).start()
+        }
         findViewById<TextView>(b.label).setTextColor(color)
         findViewById<View>(b.button).isSelected = on
     }
