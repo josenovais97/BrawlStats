@@ -81,6 +81,6 @@ object Giveaway {
             d > 0 -> context.getString(R.string.giveaway_days_hours, d, h)
             h > 0 -> context.getString(R.string.giveaway_hours_minutes, h, m)
             else -> context.getString(R.string.giveaway_minutes, m.coerceAtLeast(1))
-        }
+        }.replace(' ', '\u00A0') // 1.54: "3 d 6 h" never breaks across two lines
     }
 }
