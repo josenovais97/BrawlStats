@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Eclips</string>
     <string name="sup_try">Tik hieronder iets aan om het te proberen</string>
     <string name="sup_rings">Ringen</string>
-    <string name="sup_rings_body">Acht speciaal voor Supporters, plus de legendarische van de week (%1$s) vanaf maandag.</string>
+    <string name="sup_rings_body">Gemaakt voor Supporters, elke maand een nieuwe, plus de legendarische van de week (%1$s) vanaf maandag.</string>
     <string name="sup_themes">Bubble-thema’s</string>
     <string name="sup_more">En dit allemaal</string>
     <string name="sup_no_ads">Nooit meer advertenties</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Bekijk Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter laat je hele jaar zien: brawler van het jaar, beste map, duo, aartsvijand, hoogste elo en een gouden kaart om te delen.</string>
     <string name="sup_year">Je jaaroverzicht, met een kaart om te delen</string>
+    <string name="ring_glacier">Gletsjer</string>
+    <string name="ring_rose">Roos</string>
+    <string name="ring_jade">Jade</string>
+    <string name="ring_next">Volgende Supporter-ring: %1$s, op %2$s</string>
 </resources>

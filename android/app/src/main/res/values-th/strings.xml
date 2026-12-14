@@ -855,7 +855,7 @@
     <string name="ring_eclipse">สุริยุปราคา</string>
     <string name="sup_try">แตะด้านล่างเพื่อลองใส่</string>
     <string name="sup_rings">วงแหวน</string>
-    <string name="sup_rings_body">8 วงสำหรับผู้สนับสนุนเท่านั้น พร้อมวงแหวนตำนานประจำสัปดาห์ (%1$s) ตั้งแต่วันจันทร์</string>
+    <string name="sup_rings_body">สำหรับผู้สนับสนุนเท่านั้น มีวงใหม่ทุกเดือน พร้อมวงแหวนตำนานประจำสัปดาห์ (%1$s) ตั้งแต่วันจันทร์</string>
     <string name="sup_themes">ธีมบับเบิล</string>
     <string name="sup_more">และทั้งหมดนี้</string>
     <string name="sup_no_ads">ไม่มีโฆษณาตลอดไป</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">ดู Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter แสดงทั้งปีของคุณ: บรอว์เลอร์แห่งปี แผนที่ที่ดีที่สุด คู่หู คู่ปรับ elo สูงสุด และการ์ดทองสำหรับแชร์</string>
     <string name="sup_year">สรุปปีของคุณ พร้อมการ์ดสำหรับแชร์</string>
+    <string name="ring_glacier">ธารน้ำแข็ง</string>
+    <string name="ring_rose">กุหลาบ</string>
+    <string name="ring_jade">หยก</string>
+    <string name="ring_next">วงแหวนผู้สนับสนุนวงถัดไป: %1$s วันที่ %2$s</string>
 </resources>

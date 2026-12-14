@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Tutulma</string>
     <string name="sup_try">Denemek için aşağıdan birine dokun</string>
     <string name="sup_rings">Halkalar</string>
-    <string name="sup_rings_body">Destekçilere özel sekiz halka, ayrıca haftanın efsanevisi (%1$s) pazartesiden itibaren.</string>
+    <string name="sup_rings_body">Destekçilere özel, her ay yenisi, ayrıca haftanın efsanevisi (%1$s) pazartesiden itibaren.</string>
     <string name="sup_themes">Baloncuk temaları</string>
     <string name="sup_more">Ve hepsi bu da</string>
     <string name="sup_no_ads">Asla reklam yok</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Bubble Supporter’ı gör</string>
     <string name="year_offer">Bubble Supporter tüm yılını gösterir: yılın savaşçısı, en iyi harita, ikili, baş düşman, en yüksek elo ve paylaşılacak altın bir kart.</string>
     <string name="sup_year">Paylaşılacak kartıyla yıl özetin</string>
+    <string name="ring_glacier">Buzul</string>
+    <string name="ring_rose">Gül</string>
+    <string name="ring_jade">Yeşim</string>
+    <string name="ring_next">Sonraki Destekçi halkası: %1$s, %2$s</string>
 </resources>

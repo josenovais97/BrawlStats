@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Затмение</string>
     <string name="sup_try">Нажми на что-нибудь ниже, чтобы примерить</string>
     <string name="sup_rings">Кольца</string>
-    <string name="sup_rings_body">Восемь только для спонсоров и легендарное кольцо недели (%1$s) уже с понедельника.</string>
+    <string name="sup_rings_body">Только для спонсоров, каждый месяц новое, и легендарное кольцо недели (%1$s) уже с понедельника.</string>
     <string name="sup_themes">Темы пузыря</string>
     <string name="sup_more">И всё это</string>
     <string name="sup_no_ads">Никакой рекламы</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Открыть Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter покажет весь твой год: бойца года, лучшую карту, напарника, заклятого врага, высший рейтинг и золотую карточку, чтобы поделиться.</string>
     <string name="sup_year">Итоги года с карточкой, чтобы поделиться</string>
+    <string name="ring_glacier">Ледник</string>
+    <string name="ring_rose">Роза</string>
+    <string name="ring_jade">Нефрит</string>
+    <string name="ring_next">Следующее кольцо спонсоров: %1$s, %2$s</string>
 </resources>

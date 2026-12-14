@@ -855,7 +855,7 @@
     <string name="ring_eclipse">ליקוי חמה</string>
     <string name="sup_try">הקישו על משהו למטה כדי לנסות</string>
     <string name="sup_rings">טבעות</string>
-    <string name="sup_rings_body">שמונה רק לתומכים, וגם האגדית של השבוע (%1$s) כבר מיום שני.</string>
+    <string name="sup_rings_body">רק לתומכים, חדשה בכל חודש, וגם האגדית של השבוע (%1$s) כבר מיום שני.</string>
     <string name="sup_themes">ערכות נושא לבועה</string>
     <string name="sup_more">וגם כל זה</string>
     <string name="sup_no_ads">בלי פרסומות לתמיד</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">לראות את Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter מראה את כל השנה שלכם: הבראולר של השנה, המפה הטובה, הצמד, האויב המר, ה־elo הגבוה וכרטיס זהב לשיתוף.</string>
     <string name="sup_year">סיכום השנה שלכם, עם כרטיס לשיתוף</string>
+    <string name="ring_glacier">קרחון</string>
+    <string name="ring_rose">ורד</string>
+    <string name="ring_jade">ירקן</string>
+    <string name="ring_next">טבעת התומכים הבאה: %1$s, ב־%2$s</string>
 </resources>

@@ -573,6 +573,27 @@ object RingArt {
             gems(18000, 5, 0.44f, 0.5f, listOf(ints(0xFFE0B8FF, 0xFF9B4DFF, 0xFF4A1F8F), ints(0xFFFFB8E6, 0xFFE04DB3, 0xFF8F1F6B)), -0.16f),
             glint(3000),
         )
+
+        // A new one each month (1.53, Rings.MONTHLY): January's ice, February's roses, March's jade.
+        "glacier" -> listOf(
+            halo(0x9BE8FF, 0xB3, 2400), crystals(16000),
+            band(12000, ints(0xFFCFF6FF, 0xFF6FD3FF, 0xFFFFFFFF, 0xFF3FA8E0, 0xFFCFF6FF), slim = true), edges(slim = true),
+            glint(2400), stars(-7000, 4, 0.8f, 0xCCE0FAFF.toInt()),
+        )
+        "rose" -> listOf(
+            halo(0xFF5C7A, 0xA6, 1800),
+            blossoms(16000, 6, 0xFFFF7A95.toInt(), 0xFFB8143A.toInt()),
+            band(14000, ints(0xFFFF5C7A, 0xFFFFB3C6, 0xFFB8143A, 0xFFFF8AA6, 0xFFFF5C7A), slim = true), edges(slim = true),
+            gems(16000, 6, 0.44f, 0.5f, listOf(ints(0xFFFF8AA6, 0xFFE0234A, 0xFF8F0F2A)), -0.16f),
+            petals(-10000, 10, 29, ints(0xF2FF8AA6, 0xF2FFD6E0, 0xF2E0234A)),
+        )
+        "jade" -> listOf(
+            halo(0x3DFFA0, 0x99, 2000),
+            band(16000, ints(0xFF0B3D27, 0xFF1F8F5A, 0xFF7CF2B4, 0xFF146B42, 0xFF0B3D27)), edges(),
+            ribbon(10000, 5, 0.4f, 0.32f, ints(0xE6B8FFD9, 0xE63DFFA0, 0xE6FFF3B0, 0xE6B8FFD9), 30f),
+            gems(16000, 4, 0.5f, 0.6f, listOf(ints(0xFFB8FFD9, 0xFF3DD68A, 0xFF0B6B3A), ints(0xFFFFF3B0, 0xFFFFC53D, 0xFF9A6A00)), 0.1f),
+            glint(2600),
+        )
         else -> null
     }
 }

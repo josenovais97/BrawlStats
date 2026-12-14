@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Gerhana</string>
     <string name="sup_try">Ketuk salah satu di bawah untuk mencobanya</string>
     <string name="sup_rings">Cincin</string>
-    <string name="sup_rings_body">Delapan khusus Pendukung, plus cincin legendaris minggu ini (%1$s) sejak Senin.</string>
+    <string name="sup_rings_body">Khusus Pendukung, yang baru setiap bulan, plus cincin legendaris minggu ini (%1$s) sejak Senin.</string>
     <string name="sup_themes">Tema gelembung</string>
     <string name="sup_more">Dan semua ini</string>
     <string name="sup_no_ads">Tanpa iklan selamanya</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Lihat Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter menunjukkan seluruh tahunmu: brawler tahun ini, peta terbaik, duo, musuh bebuyutan, elo tertinggi, dan kartu emas untuk dibagikan.</string>
     <string name="sup_year">Ringkasan tahunmu, dengan kartu untuk dibagikan</string>
+    <string name="ring_glacier">Gletser</string>
+    <string name="ring_rose">Mawar</string>
+    <string name="ring_jade">Giok</string>
+    <string name="ring_next">Cincin Pendukung berikutnya: %1$s, pada %2$s</string>
 </resources>

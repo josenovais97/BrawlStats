@@ -855,7 +855,7 @@
     <string name="ring_eclipse">日食</string>
     <string name="sup_try">點下面任一個試戴</string>
     <string name="sup_rings">光環</string>
-    <string name="sup_rings_body">八款支持者專屬，再加本週傳奇光環（%1$s），週一就能戴。</string>
+    <string name="sup_rings_body">支持者專屬，每月一款新的，再加本週傳奇光環（%1$s），週一就能戴。</string>
     <string name="sup_themes">泡泡主題</string>
     <string name="sup_more">還有這些</string>
     <string name="sup_no_ads">永久無廣告</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">查看 Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter 展示你的整年：年度英雄、最佳地圖、搭檔、剋星、最高 elo 和金色分享卡片。</string>
     <string name="sup_year">年度回顧，附分享卡片</string>
+    <string name="ring_glacier">冰川</string>
+    <string name="ring_rose">玫瑰</string>
+    <string name="ring_jade">翡翠</string>
+    <string name="ring_next">下一款支持者光環：%1$s，%2$s</string>
 </resources>

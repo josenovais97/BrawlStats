@@ -855,7 +855,7 @@
     <string name="ring_eclipse">일식</string>
     <string name="sup_try">아래를 눌러 착용해 보세요</string>
     <string name="sup_rings">링</string>
-    <string name="sup_rings_body">서포터 전용 8종과 이번 주 전설 링(%1$s)을 월요일부터.</string>
+    <string name="sup_rings_body">서포터 전용, 매달 새로 나와요. 이번 주 전설 링(%1$s)도 월요일부터.</string>
     <string name="sup_themes">버블 테마</string>
     <string name="sup_more">그리고 이것도 전부</string>
     <string name="sup_no_ads">광고는 영원히 없음</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Bubble Supporter 보기</string>
     <string name="year_offer">Bubble Supporter는 한 해 전체를 보여 줘요: 올해의 브롤러, 최고의 맵, 듀오, 천적, 최고 elo와 금색 공유 카드.</string>
     <string name="sup_year">공유 카드가 있는 한 해 돌아보기</string>
+    <string name="ring_glacier">글레이셔</string>
+    <string name="ring_rose">로즈</string>
+    <string name="ring_jade">제이드</string>
+    <string name="ring_next">다음 서포터 링: %1$s, %2$s</string>
 </resources>

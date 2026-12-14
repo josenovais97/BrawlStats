@@ -855,7 +855,7 @@
     <string name="ring_eclipse">الكسوف</string>
     <string name="sup_try">اضغط على أي شيء بالأسفل لتجربته</string>
     <string name="sup_rings">الحلقات</string>
-    <string name="sup_rings_body">ثماني حلقات للداعمين فقط، مع حلقة الأسبوع الأسطورية (%1$s) من يوم الاثنين.</string>
+    <string name="sup_rings_body">للداعمين فقط، حلقة جديدة كل شهر، مع حلقة الأسبوع الأسطورية (%1$s) من يوم الاثنين.</string>
     <string name="sup_themes">مظاهر الفقاعة</string>
     <string name="sup_more">وكل هذا أيضًا</string>
     <string name="sup_no_ads">بلا إعلانات للأبد</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">اطّلع على Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter يعرض عامك كله: مقاتل العام وأفضل خريطة والثنائي والخصم اللدود وأعلى elo وبطاقة ذهبية للمشاركة.</string>
     <string name="sup_year">ملخص عامك مع بطاقة للمشاركة</string>
+    <string name="ring_glacier">الجليد</string>
+    <string name="ring_rose">الوردة</string>
+    <string name="ring_jade">اليشم</string>
+    <string name="ring_next">حلقة الداعمين التالية: %1$s، في %2$s</string>
 </resources>

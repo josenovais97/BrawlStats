@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Finsternis</string>
     <string name="sup_try">Tipp unten etwas an und probier es aus</string>
     <string name="sup_rings">Ringe</string>
-    <string name="sup_rings_body">Acht nur für Unterstützer, dazu der legendäre Ring der Woche (%1$s) ab Montag.</string>
+    <string name="sup_rings_body">Für Unterstützer gemacht, jeden Monat ein neuer, dazu der legendäre Ring der Woche (%1$s) ab Montag.</string>
     <string name="sup_themes">Bubble-Designs</string>
     <string name="sup_more">Und das alles</string>
     <string name="sup_no_ads">Nie wieder Werbung</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Bubble Supporter ansehen</string>
     <string name="year_offer">Bubble Supporter zeigt dein ganzes Jahr: Brawler des Jahres, beste Map, Duo, Erzfeind, höchste Elo und eine goldene Karte zum Teilen.</string>
     <string name="sup_year">Dein Jahresrückblick, mit einer Karte zum Teilen</string>
+    <string name="ring_glacier">Gletscher</string>
+    <string name="ring_rose">Rose</string>
+    <string name="ring_jade">Jade</string>
+    <string name="ring_next">Nächster Unterstützer-Ring: %1$s, am %2$s</string>
 </resources>

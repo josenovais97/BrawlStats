@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Pimennys</string>
     <string name="sup_try">Kokeile napauttamalla jotain alta</string>
     <string name="sup_rings">Renkaat</string>
-    <string name="sup_rings_body">Kahdeksan vain tukijoille ja viikon legendaarinen (%1$s) jo maanantaista.</string>
+    <string name="sup_rings_body">Tehty tukijoille, uusi joka kuukausi, ja viikon legendaarinen (%1$s) jo maanantaista.</string>
     <string name="sup_themes">Kuplan teemat</string>
     <string name="sup_more">Ja tämä kaikki</string>
     <string name="sup_no_ads">Ei mainoksia koskaan</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Katso Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter näyttää koko vuotesi: vuoden brawlerin, parhaan kartan, duon, arkkivihollisen, korkeimman elon ja kultaisen jaettavan kortin.</string>
     <string name="sup_year">Vuosikatsauksesi ja jaettava kortti</string>
+    <string name="ring_glacier">Jäätikkö</string>
+    <string name="ring_rose">Ruusu</string>
+    <string name="ring_jade">Jade</string>
+    <string name="ring_next">Seuraava tukijarengas: %1$s, %2$s</string>
 </resources>

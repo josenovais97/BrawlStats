@@ -239,6 +239,17 @@ class SupporterActivity : AppCompatActivity() {
                     )
                 },
             )
+            // 1.53: a new Supporter ring each month, and which one comes next.
+            Rings.next()?.let { (r, day) ->
+                val date = day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(AppLang.locale(AppLang.current(this@SupporterActivity))))
+                addView(
+                    Ui.row(this@SupporterActivity, 10).apply {
+                        gravity = Gravity.CENTER_VERTICAL
+                        addView(Rings.preview(this@SupporterActivity, r, Ui.px(this@SupporterActivity, 30), spin = true, locked = true))
+                        addView(Ui.text(this@SupporterActivity, getString(R.string.ring_next, getString(r.name), date), 13.5f, Ui.MUTED).grow())
+                    }.below(10),
+                )
+            }
         }
     }
 

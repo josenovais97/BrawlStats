@@ -32,6 +32,8 @@ object Rings {
         val video: Boolean = false,
         /** 1.48: the Sunrise ring, kept for good after daily gifts seven days in a row (Gifts). */
         val calendar: Boolean = false,
+        /** 1.53: a monthly Supporter ring, out from this day (ISO date); null is out already. */
+        val from: String? = null,
     )
 
     /**
@@ -109,7 +111,7 @@ object Rings {
      * dark sun; 1.53 (owner: "more cool rings supporters only"): cherry
      * blossoms, gold lightning, the deep sea and a dark crown.
      */
-    val SUPPORTERS = listOf(
+    private val SUPPORTER_RINGS = listOf(
         SUPPORTER,
         Ring("phoenix", R.string.ring_phoenix, intArrayOf(0xFFFF6A1F.toInt(), 0xFFFFE27A.toInt(), 0xFFD4211F.toInt(), 0xFFFF6A1F.toInt()), legendary = true, supporter = true),
         Ring("diamond", R.string.theme_diamond, intArrayOf(0xFFA8F0FF.toInt(), 0xFFFFFFFF.toInt(), 0xFF4FC8F5.toInt(), 0xFFA8F0FF.toInt()), legendary = true, supporter = true),
@@ -120,12 +122,36 @@ object Rings {
         Ring("shadow", R.string.ring_shadow, intArrayOf(0xFF1E1233.toInt(), 0xFF7B4DD6.toInt(), 0xFFB38AFF.toInt(), 0xFF1E1233.toInt()), legendary = true, supporter = true),
     )
 
-    val ALL = SUPPORTERS + listOf(PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE
+    /**
+     * A new Supporter ring every month (1.53, owner 2026-12-14: "make their
+     * money real worth"): made ahead, each out on the first of its month.
+     * Before that it is only the "next ring" line on the Supporter page.
+     */
+    private val MONTHLY = listOf(
+        Ring("glacier", R.string.ring_glacier, intArrayOf(0xFFCFF6FF.toInt(), 0xFF6FD3FF.toInt(), 0xFFFFFFFF.toInt(), 0xFFCFF6FF.toInt()), legendary = true, supporter = true, from = "2027-01-01"),
+        Ring("rose", R.string.ring_rose, intArrayOf(0xFFFF5C7A.toInt(), 0xFFFFB3C6.toInt(), 0xFFB8143A.toInt(), 0xFFFF5C7A.toInt()), legendary = true, supporter = true, from = "2027-02-01"),
+        Ring("jade", R.string.ring_jade, intArrayOf(0xFF1F8F5A.toInt(), 0xFF7CF2B4.toInt(), 0xFF0B3D27.toInt(), 0xFF1F8F5A.toInt()), legendary = true, supporter = true, from = "2027-03-01"),
+    )
+
+    private fun out(r: Ring, today: java.time.LocalDate = java.time.LocalDate.now()) =
+        r.from == null || !today.isBefore(java.time.LocalDate.parse(r.from))
+
+    /** Every Supporter ring out today. */
+    val SUPPORTERS: List<Ring> get() = SUPPORTER_RINGS + MONTHLY.filter { out(it) }
+
+    /** The next monthly ring and the day it comes, or null when none is waiting. */
+    fun next(today: java.time.LocalDate = java.time.LocalDate.now()): Pair<Ring, java.time.LocalDate>? =
+        MONTHLY.firstOrNull { !out(it, today) }?.let { it to java.time.LocalDate.parse(it.from) }
+
+    val ALL: List<Ring> get() = SUPPORTERS + listOf(PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE
+
+    /** Every ring there is, out or not, so a ring worn by id always resolves. */
+    private val KNOWN = SUPPORTER_RINGS + MONTHLY + listOf(PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE
 
     /** The tier each common ring comes from. */
     val COMMON_TIER = mapOf("spark" to 2, "ember" to 4, "frost" to 6, "toxic" to 8)
 
-    fun byId(id: String?): Ring? = ALL.firstOrNull { it.id == id }
+    fun byId(id: String?): Ring? = KNOWN.firstOrNull { it.id == id }
 
     /** The view that draws a ring, a [Spinner]: the Supporter ring has its own (1.46), the rest are RingArt's. */
     fun view(context: Context, ring: Ring, band: Float): View =

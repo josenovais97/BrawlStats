@@ -863,7 +863,7 @@
     <string name="ring_eclipse">Eclipse</string>
     <string name="sup_try">Tap anything below to try it on</string>
     <string name="sup_rings">Rings</string>
-    <string name="sup_rings_body">Eight made for Supporters, plus this week’s legendary (%1$s) from Monday.</string>
+    <string name="sup_rings_body">Made for Supporters, a new one every month, plus this week’s legendary (%1$s) from Monday.</string>
     <string name="sup_themes">Bubble themes</string>
     <string name="sup_more">And all of this</string>
     <string name="sup_no_ads">No ads, ever</string>
@@ -932,4 +932,8 @@
     <string name="year_locked_button">See Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter shows your whole year: brawler of the year, best map, duo, nemesis, highest elo and a gold card to share.</string>
     <string name="sup_year">Your year in review, with a card to share</string>
+    <string name="ring_glacier">Glacier</string>
+    <string name="ring_rose">Rose</string>
+    <string name="ring_jade">Jade</string>
+    <string name="ring_next">Next Supporter ring: %1$s, on %2$s</string>
 </resources>

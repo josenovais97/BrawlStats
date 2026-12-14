@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Eclissi</string>
     <string name="sup_try">Tocca qualcosa qui sotto per provarlo</string>
     <string name="sup_rings">Anelli</string>
-    <string name="sup_rings_body">Otto fatti per i Sostenitori, più il leggendario della settimana (%1$s) già da lunedì.</string>
+    <string name="sup_rings_body">Fatti per i Sostenitori, uno nuovo ogni mese, più il leggendario della settimana (%1$s) già da lunedì.</string>
     <string name="sup_themes">Temi della bolla</string>
     <string name="sup_more">E tutto questo</string>
     <string name="sup_no_ads">Niente pubblicità, mai</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Scopri Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter ti mostra tutto il tuo anno: brawler dell’anno, mappa migliore, duo, nemesi, elo più alto e una card dorata da condividere.</string>
     <string name="sup_year">Il tuo anno in sintesi, con una card da condividere</string>
+    <string name="ring_glacier">Ghiacciaio</string>
+    <string name="ring_rose">Rosa</string>
+    <string name="ring_jade">Giada</string>
+    <string name="ring_next">Prossimo anello da Sostenitore: %1$s, il %2$s</string>
 </resources>

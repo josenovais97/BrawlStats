@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Eclipse</string>
     <string name="sup_try">Toque em algo abaixo para experimentar</string>
     <string name="sup_rings">Anéis</string>
-    <string name="sup_rings_body">Oito feitos para Apoiadores, mais o lendário da semana (%1$s) desde segunda.</string>
+    <string name="sup_rings_body">Feitos para Apoiadores, um novo todo mês, mais o lendário da semana (%1$s) desde segunda.</string>
     <string name="sup_themes">Temas da bolha</string>
     <string name="sup_more">E tudo isto</string>
     <string name="sup_no_ads">Sem anúncios, para sempre</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Ver o Bubble Supporter</string>
     <string name="year_offer">O Bubble Supporter mostra o seu ano inteiro: brawler do ano, melhor mapa, dupla, nêmesis, maior elo e um card dourado para compartilhar.</string>
     <string name="sup_year">Seu ano em resumo, com um card para compartilhar</string>
+    <string name="ring_glacier">Geleira</string>
+    <string name="ring_rose">Rosa</string>
+    <string name="ring_jade">Jade</string>
+    <string name="ring_next">Próximo anel de Apoiador: %1$s, em %2$s</string>
 </resources>

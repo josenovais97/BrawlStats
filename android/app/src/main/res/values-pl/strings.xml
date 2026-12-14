@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Zaćmienie</string>
     <string name="sup_try">Dotknij czegoś poniżej, żeby przymierzyć</string>
     <string name="sup_rings">Pierścienie</string>
-    <string name="sup_rings_body">Osiem tylko dla Wspierających i legendarny tygodnia (%1$s) już od poniedziałku.</string>
+    <string name="sup_rings_body">Tylko dla Wspierających, co miesiąc nowy, i legendarny tygodnia (%1$s) już od poniedziałku.</string>
     <string name="sup_themes">Motywy bąbla</string>
     <string name="sup_more">I to wszystko</string>
     <string name="sup_no_ads">Bez reklam na zawsze</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Zobacz Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter pokazuje cały twój rok: brawlera roku, najlepszą mapę, duet, wroga, najwyższe elo i złotą kartę do udostępnienia.</string>
     <string name="sup_year">Podsumowanie roku z kartą do udostępnienia</string>
+    <string name="ring_glacier">Lodowiec</string>
+    <string name="ring_rose">Róża</string>
+    <string name="ring_jade">Jadeit</string>
+    <string name="ring_next">Następny pierścień Wspierających: %1$s, %2$s</string>
 </resources>

@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Nhật thực</string>
     <string name="sup_try">Chạm vào mục bên dưới để thử</string>
     <string name="sup_rings">Vòng</string>
-    <string name="sup_rings_body">Tám vòng riêng cho Người ủng hộ, cùng vòng huyền thoại của tuần (%1$s) ngay từ thứ Hai.</string>
+    <string name="sup_rings_body">Dành riêng cho Người ủng hộ, mỗi tháng một vòng mới, cùng vòng huyền thoại của tuần (%1$s) ngay từ thứ Hai.</string>
     <string name="sup_themes">Giao diện bong bóng</string>
     <string name="sup_more">Và tất cả những thứ này</string>
     <string name="sup_no_ads">Không quảng cáo, mãi mãi</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Xem Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter cho bạn xem cả năm: brawler của năm, bản đồ tốt nhất, bộ đôi, khắc tinh, elo cao nhất và một thẻ vàng để chia sẻ.</string>
     <string name="sup_year">Tổng kết năm, kèm thẻ để chia sẻ</string>
+    <string name="ring_glacier">Băng Hà</string>
+    <string name="ring_rose">Hoa Hồng</string>
+    <string name="ring_jade">Ngọc Bích</string>
+    <string name="ring_next">Vòng Người ủng hộ tiếp theo: %1$s, ngày %2$s</string>
 </resources>

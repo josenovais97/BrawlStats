@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Eclipse</string>
     <string name="sup_try">Toca algo de abajo para probarlo</string>
     <string name="sup_rings">Anillos</string>
-    <string name="sup_rings_body">Ocho hechos para Colaboradores, más el legendario de la semana (%1$s) desde el lunes.</string>
+    <string name="sup_rings_body">Hechos para Colaboradores, uno nuevo cada mes, más el legendario de la semana (%1$s) desde el lunes.</string>
     <string name="sup_themes">Temas de la burbuja</string>
     <string name="sup_more">Y todo esto</string>
     <string name="sup_no_ads">Sin anuncios, nunca</string>
@@ -924,4 +924,8 @@
     <string name="year_locked_button">Ver Bubble Supporter</string>
     <string name="year_offer">Bubble Supporter te muestra todo tu año: brawler del año, mejor mapa, dúo, némesis, elo más alto y una tarjeta dorada para compartir.</string>
     <string name="sup_year">Tu año en resumen, con una tarjeta para compartir</string>
+    <string name="ring_glacier">Glaciar</string>
+    <string name="ring_rose">Rosa</string>
+    <string name="ring_jade">Jade</string>
+    <string name="ring_next">Próximo anillo de Colaborador: %1$s, el %2$s</string>
 </resources>
