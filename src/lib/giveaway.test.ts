@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { GIVEAWAY, PRIZES, PRIZE_COUNT, doneWinning, drawsLeft, entriesFor, isCode, isOpen, newCode, nextDraw, normaliseEmail, prizeNames, prizesIn, prizesLeft, rank } from '@/lib/giveaway';
-import { drawWinner, drawWinners, ticketsFor } from '@/lib/giveaway-draw';
+import { drawWinner, drawWinners, supporterEntries, ticketsFor } from '@/lib/giveaway-draw';
 import { parseGiveawayDraws, parseGiveawayResult } from '@/lib/giveaway-result';
 
 test('points: 1 to enter, +2 for Discord, +1 per friend with no cap', () => {
@@ -191,4 +191,22 @@ test('the videos and Stories follow the same draws as the site', () => {
   );
   const sh = readFileSync('deploy/bin/brawlzone-ig-story', 'utf8').match(/GIVEAWAY_DRAWS="([^"]+)"/)![1];
   assert.deepEqual(sh.split(' '), GIVEAWAY.draws.map((d) => `${d.at.slice(0, 10)}:${d.prize}:${d.winners}`));
+});
+
+test('Bubble Supporters are in with one ticket, never more, and an entry of their own wins over it', () => {
+  const total = (d: boolean, r: number, f: number, days: number) => entriesFor(d, r, f, days).total;
+  const auto = supporterEntries(
+    [
+      { tag: '#AAA', name: 'Entered too' },
+      { tag: '#SUP', name: 'Supporter' },
+      { tag: '#SUP', name: 'Twice' },
+    ],
+    new Set(['#AAA']),
+  );
+  assert.deepEqual(auto.map((a) => [a.code, a.playerTag, a.playerName, a.email, a.supporter]), [['S-SUP', '#SUP', 'Supporter', '', true]]);
+  assert.equal(isCode(auto[0].code), false, 'no real entry code can look like a Supporter one');
+  const tickets = ticketsFor([...auto], new Set(), new Set(), total);
+  assert.deepEqual(tickets.map((t) => t.entries), [1]);
+  // A winner of that skin leaves later draws like anyone else.
+  assert.equal(ticketsFor([...auto], new Set(), new Set(['#SUP']), total).length, 0);
 });

@@ -10,6 +10,8 @@ which says what skin it is for (PRIZES: Whale Watch Nita, and Tabby Kit since
      redone here independently from the proof before anything goes out;
   2. each winner gets one of the owner's voucher links for that skin (VOUCHERS
      below, `givenTo` marks it) by email, sent through the Gmail relay msmtp uses;
+     a Bubble Supporter who was in automatically has no email, so theirs waits
+     for their app in giveaway_prizes (2026-12-14);
   3. the owner gets a summary (brawlzone-alert);
   4. the replay video is rendered and posted (brawlzone-viral gwdraw);
   5. the draw goes on brawlzone.net/giveaway: winners and the video
@@ -198,6 +200,34 @@ def send(msg, to):
         raise RuntimeError(p.stderr.decode(errors='replace')[-300:])
 
 
+CLAIM_DAYS = 14  # the rules: a skin not claimed in 14 days is drawn again
+
+
+def leave_in_app(gid, n, draw, tag, prize, url, valid_until):
+    """A Bubble Supporter who was in the draw automatically left no email: the
+    skin waits for their app (POST /api/bubble/prize), which shows it only to
+    the purchase that entered them, until the claim window ends. The link is
+    passed on stdin, never in an argument or a log."""
+    until = min(when(draw['at']) + dt.timedelta(days=CLAIM_DAYS), when(valid_until) if valid_until else when(draw['at']) + dt.timedelta(days=CLAIM_DAYS))
+    checks = [(tag, r'#[0-9A-Z]{3,15}'), (prize, r"[A-Za-z0-9 .'-]{1,60}"), (url, r'https://[A-Za-z0-9./?=&_:%#-]{10,300}'), (gid, r'[a-z0-9-]{1,20}')]
+    for value, shape in checks:
+        if not re.fullmatch(shape, value or ''):
+            die(f'a Supporter prize for {tag} did not look right; nothing was stored')
+    q = lambda v: "'" + v.replace("'", "''") + "'"
+    sql = (
+        'INSERT INTO giveaway_prizes (giveaway, draw, tag, prize, url, token_hash, until) '
+        f"SELECT {q(gid)}, {int(n)}, {q(tag)}, {q(prize)}, {q(url)}, "
+        f"COALESCE((SELECT token_hash FROM kept_players WHERE tag = {q(tag)}), (SELECT token_hash FROM bubble_supporters WHERE tag = {q(tag)})), "
+        f"{q(until.strftime('%Y-%m-%dT%H:%M:%SZ'))}::timestamptz "
+        'ON CONFLICT (giveaway, draw, tag) DO NOTHING;\n'
+    )
+    p = subprocess.run(['docker', 'compose', 'exec', '-T', 'db', 'psql', '-U', 'brawlzone', '-d', 'brawlzone', '-v', 'ON_ERROR_STOP=1', '-q'],
+                       cwd=REPO, input=sql, capture_output=True, text=True, timeout=120)
+    if p.returncode != 0:
+        die(f"the skin for {tag} could not be left for their app: {p.stderr[-300:]}")
+    return until
+
+
 def give_and_mail(gid, n, draw, winners, state, save, test):
     path, v = vouchers(draw)
     links = v['links']
@@ -219,6 +249,14 @@ def give_and_mail(gid, n, draw, winners, state, save, test):
                 links[number]['givenTo'] = {'giveaway': gid, 'draw': n, 'tag': w['tag'], 'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
                 write_json(path, v)
             url, to = links[number]['url'], w['email']
+        if w.get('supporter') and not w.get('email'):
+            # In automatically as a Bubble Supporter: no email, the app shows it.
+            if not test:
+                w['until'] = leave_in_app(gid, n, draw, w['tag'], v['prize'], url, v.get('validUntil')).strftime('%b %d')
+            w['voucher'] = number + 1
+            state['mailed'].append(w['tag'])
+            save()
+            continue
         try:
             send(winner_mail(to, w['name'], v['prize'], draw['at'], url, v['validUntil'], test), to)
         except Exception as e:
@@ -348,7 +386,9 @@ def main():
     # 3. the owner
     if not state.get('told'):
         lines = '\n'.join(
-            f"- {w['name']} ({w['tag']}), {w['tickets']} ticket{'s' if w['tickets'] != 1 else ''}: {w['email']}"
+            f"- {w['name']} ({w['tag']}), {w['tickets']} ticket{'s' if w['tickets'] != 1 else ''}: "
+            + (f"Bubble Supporter, in automatically: no email, the skin waits in their app until {w.get('until', '(test: not stored)')}"
+               if w.get('supporter') and not w.get('email') else w['email'])
             + ('' if test else f" ({prize} voucher {w.get('voucher')} of {len(links['links'])})")
             + (' [privacy-excluded: not named in the video or on the page]' if w.get('hidden') else '')
             for w in state['winners'])

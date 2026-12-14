@@ -88,3 +88,38 @@ export function ticketsFor(rows: EntryRow[], removed: Set<string>, won: Set<stri
       entries: entries(Boolean(r.discordUserId), referrals.get(r.code) ?? 0, followCount(r), r.dailyDays),
     }));
 }
+
+/** A Bubble Supporter in the draw automatically: one ticket, as if they had entered, and no email. */
+export interface SupporterEntry extends EntryRow {
+  playerName: string;
+  email: '';
+  supporter: true;
+}
+
+/**
+ * Bubble Supporters are in every draw (owner, 2026-12-14) with one ticket,
+ * the same as entering by hand, never more: a paid chance would make the
+ * draw a paid lottery. One who also entered keeps that entry instead, with
+ * its points. Their code starts with "S-", which no real code does (codes are
+ * eight letters and digits), so they sort into the line like anyone else.
+ */
+export function supporterEntries(supporters: readonly { tag: string; name: string }[], entered: ReadonlySet<string>): SupporterEntry[] {
+  const seen = new Set<string>();
+  return supporters
+    .filter((s) => !entered.has(s.tag) && !seen.has(s.tag) && seen.add(s.tag))
+    .map((s) => ({
+      code: `S-${s.tag.replace(/^#/, '')}`,
+      playerTag: s.tag,
+      playerName: s.name,
+      email: '',
+      supporter: true,
+      referredBy: null,
+      discordUserId: null,
+      dailyDays: 0,
+      followedInstagram: false,
+      followedTiktok: false,
+      followedYoutube: false,
+      followedTelegram: false,
+      followedWhatsapp: false,
+    }));
+}

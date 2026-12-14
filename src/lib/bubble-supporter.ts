@@ -40,7 +40,8 @@ export function isSupporterToken(value: unknown): value is string {
   return typeof value === 'string' && TOKEN.test(value);
 }
 
-function hash(token: string): string {
+/** What is kept of a purchase token: its SHA-256, never the token. */
+export function tokenHash(token: string): string {
   return createHash('sha256').update(token).digest('hex');
 }
 
@@ -64,13 +65,13 @@ export async function setSupporter(
   const prisma = getPrisma();
   if (!prisma || !isSupporterToken(token)) return 'bad';
   if (isOptedOut(tag)) return 'bad';
-  const tokenHash = hash(token);
+  const tokenHashed = tokenHash(token);
   if (on) {
     await prisma.bubbleSupporter.upsert({
       where: { tag },
-      create: { tag, tokenHash, status: status ?? null, cover: cover ?? null, theme: theme ?? null, ring: ring ?? null },
+      create: { tag, tokenHash: tokenHashed, status: status ?? null, cover: cover ?? null, theme: theme ?? null, ring: ring ?? null },
       update: {
-        tokenHash,
+        tokenHash: tokenHashed,
         ...(status === undefined ? {} : { status }),
         ...(cover === undefined ? {} : { cover }),
         ...(theme === undefined ? {} : { theme }),
@@ -81,7 +82,7 @@ export async function setSupporter(
   }
   const row = await prisma.bubbleSupporter.findUnique({ where: { tag } });
   if (!row) return 'ok';
-  if (row.tokenHash !== tokenHash) return 'denied';
+  if (row.tokenHash !== tokenHashed) return 'denied';
   await prisma.bubbleSupporter.delete({ where: { tag } }).catch(() => undefined);
   return 'ok';
 }

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Every game kept for Bubble Supporters (2026-12-14): asks the site to read
+# each kept Supporter's battle log into their archive (src/lib/kept-games.ts).
+# The log holds the last 25 battles, so twenty minutes loses nothing to even
+# the longest session. Run by brawlzone-keep-games.timer.
+set -uo pipefail
+
+ENV_FILE=/home/ubuntu/brawlstats/.env.production
+CRON_SECRET="$(sed -n 's/^CRON_SECRET=//p' "$ENV_FILE" | head -1 | sed 's/^["'"'"']//; s/["'"'"']$//')"
+[ -n "$CRON_SECRET" ] || { echo "::error::no CRON_SECRET in $ENV_FILE" >&2; exit 1; }
+
+out=$(curl -s --max-time 280 -w '\n%{http_code}' -X POST \
+  -H "Authorization: Bearer $CRON_SECRET" https://brawlzone.net/api/cron/keep-games)
+code=${out##*$'\n'}
+body=${out%$'\n'*}
+echo "keep-games: HTTP $code $body"
+# A deploy restarts the app now and then: a miss is made up twenty minutes later.
+[ "$code" = 200 ] || [ "$code" = 502 ] || [ "$code" = 503 ] || exit 1

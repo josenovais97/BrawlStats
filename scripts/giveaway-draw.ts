@@ -21,12 +21,18 @@
  *   PUBLIC   what goes on brawlzone.net: the list as tags and points, the round, each pick
  * Privacy-excluded players (lib/opted-out) are drawn like anyone else but never named.
  *
+ * Bubble Supporters who did not enter are in with one ticket each (2026-12-14,
+ * lib/giveaway-draw supporterEntries): the apps kept for games in the last 45
+ * days and the Supporter badges, both from before the draw time. They have no
+ * email, so WINNERS marks them `supporter` and the wrapper leaves the skin
+ * for their app (giveaway_prizes) instead of mailing it.
+ *
  * --rehearsal runs it all on the newest randomness already out, before the
  * draw time, and names nobody. --test does the same but prints everything,
  * for the wrapper's dress rehearsal (emails to the owner, video not posted).
  */
 import { GIVEAWAY, PRIZES, entriesFor } from '@/lib/giveaway';
-import { drawWinners, ticketsFor } from '@/lib/giveaway-draw';
+import { drawWinners, supporterEntries, ticketsFor } from '@/lib/giveaway-draw';
 import { isOptedOut } from '@/lib/opted-out';
 import { getPrisma } from '@/lib/prisma';
 
@@ -68,7 +74,27 @@ async function main(): Promise<void> {
   const prisma = getPrisma();
   if (!prisma) throw new Error('no DATABASE_URL');
   const cutoff = early ? Math.min(at, Date.now()) : at;
-  const rows = await prisma.giveawayEntry.findMany({ where: { giveaway: GIVEAWAY.id, createdAt: { lt: new Date(cutoff) } } });
+  const entered = await prisma.giveawayEntry.findMany({ where: { giveaway: GIVEAWAY.id, createdAt: { lt: new Date(cutoff) } } });
+  const before = new Date(cutoff);
+  const [keptApps, badges] = await Promise.all([
+    prisma.keptPlayer.findMany({
+      where: { createdAt: { lt: before }, seenAt: { gte: new Date(cutoff - 45 * 86_400_000) } },
+      select: { tag: true, name: true },
+    }),
+    prisma.bubbleSupporter.findMany({ where: { createdAt: { lt: before } }, select: { tag: true } }),
+  ]);
+  const autoTags = [...new Set([...keptApps.map((k) => k.tag), ...badges.map((b) => b.tag)])];
+  const known = new Map((await prisma.playerName.findMany({ where: { tag: { in: autoTags } }, select: { tag: true, name: true } })).map((p) => [p.tag, p.name]));
+  const keptName = new Map(keptApps.map((k) => [k.tag, k.name]));
+  // A tag with no name anywhere is not a player the game knows (Google's review phone bought one on 2026-12-10).
+  const auto = supporterEntries(
+    autoTags.flatMap((tag) => {
+      const name = keptName.get(tag) || known.get(tag);
+      return name ? [{ tag, name }] : [];
+    }),
+    new Set(entered.map((r) => r.playerTag)),
+  );
+  const rows = [...entered.map((r) => ({ ...r, supporter: false as const })), ...auto];
   const tickets = ticketsFor(rows, removed, won, (d, r, f, days) => entriesFor(d, r, f, days).total);
 
   const info = (await (await fetch(`${DRAND}/info`)).json()) as { period: number; genesis_time: number };
@@ -112,7 +138,7 @@ async function main(): Promise<void> {
   }
 
   if (rehearsal) {
-    console.log(`REHEARSAL ok: draw ${draw}, entrants ${tickets.length}, tickets ${picks[0].total}, ${picks.length} picked on round ${round} and the replay matches.`);
+    console.log(`REHEARSAL ok: draw ${draw}, entrants ${tickets.length} (${auto.length} Supporters in automatically), tickets ${picks[0].total}, ${picks.length} picked on round ${round} and the replay matches.`);
     return;
   }
   console.log(`entrants ${tickets.length}, tickets ${picks[0].total}, drand round ${round}`);
@@ -121,7 +147,7 @@ async function main(): Promise<void> {
       JSON.stringify(
         picks.map((p) => {
           const r = byCode.get(p.winner.code)!;
-          return { tag: r.playerTag, name: r.playerName, email: r.email, tickets: p.winner.entries, hidden: hidden(r.playerTag) };
+          return { tag: r.playerTag, name: r.playerName, email: r.email, supporter: r.supporter, tickets: p.winner.entries, hidden: hidden(r.playerTag) };
         }),
       ),
   );

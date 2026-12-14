@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep Bubble Supporters' games every twenty minutes
+
+[Timer]
+# The battle log holds a player's last 25 battles and nothing older, so a
+# Supporter's long session must be read before it scrolls off.
+OnCalendar=*-*-* *:05/20:00
+Persistent=false
+Unit=brawlzone-keep-games.service
+
+[Install]
+WantedBy=timers.target

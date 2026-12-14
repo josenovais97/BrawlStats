@@ -178,7 +178,8 @@ export default async function GiveawayPage() {
         </ul>
         <p className="text-sm text-muted">
           {t('Every point is a ticket in the draw: someone with 10 points is 10 times as likely to win as someone with 1.')}{' '}
-          {t('You can win each skin once: after that you stay in the draws for the other.')}
+          {t('You can win each skin once: after that you stay in the draws for the other.')}{' '}
+          {t('Bubble Supporters are in every draw automatically, with 1 point.')}
         </p>
       </section>
 

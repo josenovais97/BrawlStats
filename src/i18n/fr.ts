@@ -5848,4 +5848,10 @@ export const FR: Record<string, string> = {
     "Une alerte à chaque nouvelle récompense",
   "BrawlZone Bubble is a free Android app. It tells you when a new reward is out, and shows the best picks for your map while you play.":
     "BrawlZone Bubble est une appli Android gratuite. Elle te prévient quand une nouvelle récompense sort et montre les meilleurs picks pour ta map pendant que tu joues.",
+  "Bubble Supporters are in every draw automatically, with 1 point.":
+    "Les Bubble Supporters participent automatiquement à chaque tirage, avec 1 point.",
+  "Bubble Supporters":
+    "Bubble Supporters",
+  "Bubble Supporters are in every draw automatically with 1 point, the same as entering here. Paying never adds points or chances. A Supporter who also enters here gets that entry's points instead. A Supporter who wins without an email gets their link in the Bubble app.":
+    "Les Bubble Supporters participent automatiquement à chaque tirage avec 1 point, comme en participant ici. Payer n'ajoute jamais de points ni de chances. Un Supporter qui participe aussi ici garde les points de cette participation. Un Supporter qui gagne sans email reçoit son lien dans l'app Bubble.",
 };

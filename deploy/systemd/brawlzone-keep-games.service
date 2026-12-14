@@ -1,0 +1,10 @@
+[Unit]
+Description=BrawlZone: keep every game of Bubble Supporters
+After=docker.service network-online.target
+OnFailure=brawlzone-alert@%n.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+TimeoutStartSec=300
+ExecStart=/usr/local/bin/brawlzone-run keep-games /usr/local/bin/brawlzone-keep-games

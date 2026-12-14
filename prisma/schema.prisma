@@ -946,6 +946,59 @@ model BubbleSupporter {
 }
 
 /// Profile views per tag and day (2026-12-02), see lib/profile-views.
+/// Bubble Supporters whose games the server keeps (2026-12-14, owner: "every
+/// game kept"). The app registers with its Play purchase token, badge or no
+/// badge; only the token's SHA-256 is kept (lib/kept-games).
+model KeptPlayer {
+  tag       String    @id
+  tokenHash String    @map("token_hash")
+  /// The in-game name the app last sent, for an automatic giveaway entry.
+  name      String?
+  createdAt DateTime  @default(now()) @map("created_at")
+  /// The app's last word. Games stop being read 45 days after it.
+  seenAt    DateTime  @default(now()) @map("seen_at")
+  /// When the server last read their battle log.
+  readAt    DateTime? @map("read_at")
+
+  @@map("kept_players")
+}
+
+/// Every Ranked and trophy game of a kept player, in Battle History's shape
+/// (lib/bubble-battles BattleGame), for good.
+model KeptBattle {
+  tag  String
+  /// The battle log's own time, "20261210T095636.000Z": the game's key.
+  t    String
+  at   DateTime
+  game Json
+
+  @@id([tag, t])
+  @@index([tag, at(sort: Desc)])
+  @@map("kept_battles")
+}
+
+/// A giveaway skin won by a Bubble Supporter who was in the draw
+/// automatically, so with no email: their app shows it (2026-12-14). Only the
+/// app holding the purchase token that entered them is given the link, and
+/// the row goes once the claim window is over.
+model GiveawayPrize {
+  id        Int       @id @default(autoincrement())
+  giveaway  String
+  draw      Int
+  tag       String
+  prize     String
+  url       String
+  tokenHash String    @map("token_hash")
+  until     DateTime
+  createdAt DateTime  @default(now()) @map("created_at")
+  /// When the winner's app first showed it.
+  seenAt    DateTime? @map("seen_at")
+
+  @@unique([giveaway, draw, tag])
+  @@index([tag])
+  @@map("giveaway_prizes")
+}
+
 model ProfileView {
   tag   String
   day   DateTime @db.Date
