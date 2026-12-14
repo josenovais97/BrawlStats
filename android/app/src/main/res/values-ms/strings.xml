@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Penyokong</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Bayar %1$s sekali: tiada iklan, 4 cincin dan 4 tema khas untuk Penyokong, kesan kemenangan, nama emas dan cincin yang rakan anda nampak, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
-    <string name="ads_offer_body_noprice">Bayar sekali: tiada iklan, 4 cincin dan 4 tema khas untuk Penyokong, kesan kemenangan, nama emas dan cincin yang rakan anda nampak, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
+    <string name="ads_offer_body">Bayar %1$s sekali: tiada iklan, setiap perlawanan disimpan, satu tiket dalam setiap cabutan, 8 cincin dan 4 tema khas untuk Penyokong, kesan kemenangan, nama emas dan cincin yang rakan anda nampak, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
+    <string name="ads_offer_body_noprice">Bayar sekali: tiada iklan, setiap perlawanan disimpan, satu tiket dalam setiap cabutan, 8 cincin dan 4 tema khas untuk Penyokong, kesan kemenangan, nama emas dan cincin yang rakan anda nampak, XP Bubble Pass berganda dan ruang untuk 15 rakan. Bukan langganan.</string>
     <string name="ads_offer_buy">Dapatkan</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Laporan perlawanan sedia</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Gerhana</string>
     <string name="sup_try">Ketik mana-mana di bawah untuk mencubanya</string>
     <string name="sup_rings">Cincin</string>
-    <string name="sup_rings_body">Empat khas untuk Penyokong, serta cincin legenda minggu ini (%1$s) dari Isnin.</string>
+    <string name="sup_rings_body">Lapan khas untuk Penyokong, serta cincin legenda minggu ini (%1$s) dari Isnin.</string>
     <string name="sup_themes">Tema gelembung</string>
     <string name="sup_more">Dan semua ini</string>
     <string name="sup_no_ads">Tiada iklan selamanya</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Dapatkan dengan %1$s</string>
     <string name="sup_once">Bayar sekali. Bukan langganan.</string>
     <string name="sup_open">Cincin, tema dan kesan kemenangan anda</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Setiap perlawanan disimpan sejak %2$s: %1$s perlawanan</string>
+    <string name="kept_on">Mulai sekarang setiap perlawanan disimpan, pada mana-mana telefon</string>
+    <string name="kept_locked">Perlawanan lebih lama daripada 100 hari akan hilang. Penyokong menyimpan setiap perlawanan, pada mana-mana telefon.</string>
+    <string name="kept_offer">Bubble Supporter menyimpan setiap perlawanan yang anda main, selama-lamanya dan pada mana-mana telefon, supaya sejarah dan statistik anda tidak pernah terputus.</string>
+    <string name="prize_note_title">Anda menang skin!</string>
+    <string name="prize_note_text">%1$s milik anda. Buka aplikasi untuk menuntutnya.</string>
+    <string name="prize_title">Anda menang %1$s!</string>
+    <string name="prize_body">Daripada cabutan, sebagai Penyokong Bubble. Tuntut dalam Brawl Stars sebelum %1$s.</string>
+    <string name="prize_claim">Tuntut</string>
+    <string name="giveaway_in_next">Anda sudah masuk. Cabutan seterusnya dalam %1$s</string>
+    <string name="giveaway_in">Anda masuk setiap cabutan</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Volt</string>
+    <string name="ring_abyss">Jurang</string>
+    <string name="ring_shadow">Raja Bayang</string>
+    <string name="fx_bolts">Kilat</string>
+    <string name="fx_crowns">Mahkota</string>
+    <string name="fx_snow">Salji</string>
+    <string name="sup_kept">Setiap perlawanan disimpan, selama-lamanya, pada mana-mana telefon</string>
+    <string name="sup_giveaway">Satu tiket dalam setiap cabutan, tanpa mendaftar</string>
 </resources>

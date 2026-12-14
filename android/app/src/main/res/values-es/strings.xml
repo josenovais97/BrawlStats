@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Colaboradores</string>
     <string name="theme_obsidian">Obsidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios, 4 anillos y 4 temas solo para Colaboradores, efectos de victoria, un nombre dorado y un anillo que ven tus amigos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
-    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios, 4 anillos y 4 temas solo para Colaboradores, efectos de victoria, un nombre dorado y un anillo que ven tus amigos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body">Paga %1$s una vez: sin anuncios, todas tus partidas guardadas, un boleto en cada sorteo, 8 anillos y 4 temas solo para Colaboradores, efectos de victoria, un nombre dorado y un anillo que ven tus amigos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
+    <string name="ads_offer_body_noprice">Paga una vez: sin anuncios, todas tus partidas guardadas, un boleto en cada sorteo, 8 anillos y 4 temas solo para Colaboradores, efectos de victoria, un nombre dorado y un anillo que ven tus amigos, el doble de XP en el Bubble Pass y espacio para 15 amigos. Sin suscripción.</string>
     <string name="ads_offer_buy">Lo quiero</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Informe de la partida listo</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Eclipse</string>
     <string name="sup_try">Toca algo de abajo para probarlo</string>
     <string name="sup_rings">Anillos</string>
-    <string name="sup_rings_body">Cuatro hechos para Colaboradores, más el legendario de la semana (%1$s) desde el lunes.</string>
+    <string name="sup_rings_body">Ocho hechos para Colaboradores, más el legendario de la semana (%1$s) desde el lunes.</string>
     <string name="sup_themes">Temas de la burbuja</string>
     <string name="sup_more">Y todo esto</string>
     <string name="sup_no_ads">Sin anuncios, nunca</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Lo quiero por %1$s</string>
     <string name="sup_once">Se paga una vez. Sin suscripción.</string>
     <string name="sup_open">Tus anillos, temas y efectos de victoria</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Todas tus partidas guardadas desde el %2$s: %1$s partidas</string>
+    <string name="kept_on">Todas tus partidas guardadas desde ahora, en cualquier móvil</string>
+    <string name="kept_locked">Las partidas de hace más de 100 días se pierden. Los Colaboradores guardan todas, en cualquier móvil.</string>
+    <string name="kept_offer">Bubble Supporter guarda todas las partidas que juegas, para siempre y en cualquier móvil, para que tu historial y tus estadísticas nunca se corten.</string>
+    <string name="prize_note_title">¡Ganaste un aspecto!</string>
+    <string name="prize_note_text">%1$s es tuyo. Abre la app para reclamarlo.</string>
+    <string name="prize_title">¡Ganaste %1$s!</string>
+    <string name="prize_body">Del sorteo, como Colaborador de Bubble. Reclámalo en Brawl Stars antes del %1$s.</string>
+    <string name="prize_claim">Reclamar</string>
+    <string name="giveaway_in_next">Ya participas. Próximo sorteo en %1$s</string>
+    <string name="giveaway_in">Participas en todos los sorteos</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Voltio</string>
+    <string name="ring_abyss">Abismo</string>
+    <string name="ring_shadow">Rey de las Sombras</string>
+    <string name="fx_bolts">Rayos</string>
+    <string name="fx_crowns">Coronas</string>
+    <string name="fx_snow">Nieve</string>
+    <string name="sup_kept">Todas tus partidas guardadas, para siempre, en cualquier móvil</string>
+    <string name="sup_giveaway">Un boleto en cada sorteo, sin inscribirte</string>
 </resources>

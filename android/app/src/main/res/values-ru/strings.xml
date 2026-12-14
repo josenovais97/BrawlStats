@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Для спонсоров</string>
     <string name="theme_obsidian">Обсидиан</string>
     <string name="theme_holo">Голо</string>
-    <string name="ads_offer_body">Заплати %1$s один раз: без рекламы, 4 кольца и 4 темы только для спонсоров, эффекты победы, золотое имя и кольцо, которые видят друзья, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
-    <string name="ads_offer_body_noprice">Заплати один раз: без рекламы, 4 кольца и 4 темы только для спонсоров, эффекты победы, золотое имя и кольцо, которые видят друзья, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body">Заплати %1$s один раз: без рекламы, все бои сохраняются, билет в каждом розыгрыше, 8 колец и 4 темы только для спонсоров, эффекты победы, золотое имя и кольцо, которые видят друзья, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
+    <string name="ads_offer_body_noprice">Заплати один раз: без рекламы, все бои сохраняются, билет в каждом розыгрыше, 8 колец и 4 темы только для спонсоров, эффекты победы, золотое имя и кольцо, которые видят друзья, двойной опыт в Bubble Pass и место для 15 друзей. Без подписки.</string>
     <string name="ads_offer_buy">Хочу</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Отчёт о матче готов</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Затмение</string>
     <string name="sup_try">Нажми на что-нибудь ниже, чтобы примерить</string>
     <string name="sup_rings">Кольца</string>
-    <string name="sup_rings_body">Четыре только для спонсоров и легендарное кольцо недели (%1$s) уже с понедельника.</string>
+    <string name="sup_rings_body">Восемь только для спонсоров и легендарное кольцо недели (%1$s) уже с понедельника.</string>
     <string name="sup_themes">Темы пузыря</string>
     <string name="sup_more">И всё это</string>
     <string name="sup_no_ads">Никакой рекламы</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Взять за %1$s</string>
     <string name="sup_once">Платишь один раз. Без подписки.</string>
     <string name="sup_open">Твои кольца, темы и эффекты победы</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Сохранено боёв: %1$s, с %2$s</string>
+    <string name="kept_on">С этого момента каждый бой сохраняется, на любом телефоне</string>
+    <string name="kept_locked">Бои старше 100 дней теряются. Спонсоры сохраняют каждый бой, на любом телефоне.</string>
+    <string name="kept_offer">Bubble Supporter сохраняет каждый твой бой — навсегда и на любом телефоне, так что история и статистика никогда не обрываются.</string>
+    <string name="prize_note_title">Тебе достался скин!</string>
+    <string name="prize_note_text">%1$s — твой. Открой приложение, чтобы забрать его.</string>
+    <string name="prize_title">Тебе достался скин: %1$s!</string>
+    <string name="prize_body">Из розыгрыша, как спонсору Bubble. Забери его в Brawl Stars до %1$s.</string>
+    <string name="prize_claim">Забрать</string>
+    <string name="giveaway_in_next">Ты участвуешь. Следующий розыгрыш через %1$s</string>
+    <string name="giveaway_in">Ты участвуешь в каждом розыгрыше</string>
+    <string name="ring_sakura">Сакура</string>
+    <string name="ring_volt">Вольт</string>
+    <string name="ring_abyss">Бездна</string>
+    <string name="ring_shadow">Король теней</string>
+    <string name="fx_bolts">Молнии</string>
+    <string name="fx_crowns">Короны</string>
+    <string name="fx_snow">Снег</string>
+    <string name="sup_kept">Каждый бой сохраняется навсегда, на любом телефоне</string>
+    <string name="sup_giveaway">Билет в каждом розыгрыше, без регистрации</string>
 </resources>

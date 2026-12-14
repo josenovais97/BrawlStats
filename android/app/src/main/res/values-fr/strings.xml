@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Soutiens</string>
     <string name="theme_obsidian">Obsidienne</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paie %1$s une fois : plus de pubs, 4 anneaux et 4 thèmes réservés aux Soutiens, des effets de victoire, un nom en or et un anneau que tes amis voient, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
-    <string name="ads_offer_body_noprice">Paie une fois : plus de pubs, 4 anneaux et 4 thèmes réservés aux Soutiens, des effets de victoire, un nom en or et un anneau que tes amis voient, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
+    <string name="ads_offer_body">Paie %1$s une fois : plus de pubs, toutes tes parties gardées, un ticket à chaque tirage, 8 anneaux et 4 thèmes réservés aux Soutiens, des effets de victoire, un nom en or et un anneau que tes amis voient, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
+    <string name="ads_offer_body_noprice">Paie une fois : plus de pubs, toutes tes parties gardées, un ticket à chaque tirage, 8 anneaux et 4 thèmes réservés aux Soutiens, des effets de victoire, un nom en or et un anneau que tes amis voient, le double d’XP dans le Bubble Pass et de la place pour 15 amis. Sans abonnement.</string>
     <string name="ads_offer_buy">Je le veux</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Rapport de partie prêt</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Éclipse</string>
     <string name="sup_try">Touche ce que tu veux essayer</string>
     <string name="sup_rings">Anneaux</string>
-    <string name="sup_rings_body">Quatre faits pour les Soutiens, plus le légendaire de la semaine (%1$s) dès lundi.</string>
+    <string name="sup_rings_body">Huit faits pour les Soutiens, plus le légendaire de la semaine (%1$s) dès lundi.</string>
     <string name="sup_themes">Thèmes de la bulle</string>
     <string name="sup_more">Et tout ça</string>
     <string name="sup_no_ads">Plus jamais de pubs</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Le prendre pour %1$s</string>
     <string name="sup_once">Payé une fois. Sans abonnement.</string>
     <string name="sup_open">Tes anneaux, thèmes et effets de victoire</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Toutes tes parties gardées depuis le %2$s : %1$s parties</string>
+    <string name="kept_on">Toutes tes parties gardées à partir de maintenant, sur n’importe quel téléphone</string>
+    <string name="kept_locked">Les parties de plus de 100 jours sont perdues. Les Soutiens gardent toutes leurs parties, sur n’importe quel téléphone.</string>
+    <string name="kept_offer">Bubble Supporter garde toutes les parties que tu joues, pour toujours et sur n’importe quel téléphone : ton historique et tes stats ne s’arrêtent jamais.</string>
+    <string name="prize_note_title">Tu as gagné un skin !</string>
+    <string name="prize_note_text">%1$s est à toi. Ouvre l’app pour le récupérer.</string>
+    <string name="prize_title">Tu as gagné %1$s !</string>
+    <string name="prize_body">Grâce au tirage, en tant que Soutien Bubble. Récupère-le dans Brawl Stars avant le %1$s.</string>
+    <string name="prize_claim">Récupérer</string>
+    <string name="giveaway_in_next">Tu participes. Prochain tirage dans %1$s</string>
+    <string name="giveaway_in">Tu participes à chaque tirage</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Volt</string>
+    <string name="ring_abyss">Abysses</string>
+    <string name="ring_shadow">Roi des Ombres</string>
+    <string name="fx_bolts">Éclairs</string>
+    <string name="fx_crowns">Couronnes</string>
+    <string name="fx_snow">Neige</string>
+    <string name="sup_kept">Toutes tes parties gardées, pour toujours, sur n’importe quel téléphone</string>
+    <string name="sup_giveaway">Un ticket à chaque tirage, sans t’inscrire</string>
 </resources>

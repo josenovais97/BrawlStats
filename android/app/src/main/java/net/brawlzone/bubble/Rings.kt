@@ -104,12 +104,20 @@ object Rings {
         calendar = true,
     )
 
-    /** Bubble Supporter's other rings (1.51): cut diamonds, wings of fire, a dark sun. */
+    /**
+     * Bubble Supporter's other rings (1.51): cut diamonds, wings of fire, a
+     * dark sun; 1.53 (owner: "more cool rings supporters only"): cherry
+     * blossoms, gold lightning, the deep sea and a dark crown.
+     */
     val SUPPORTERS = listOf(
         SUPPORTER,
         Ring("phoenix", R.string.ring_phoenix, intArrayOf(0xFFFF6A1F.toInt(), 0xFFFFE27A.toInt(), 0xFFD4211F.toInt(), 0xFFFF6A1F.toInt()), legendary = true, supporter = true),
         Ring("diamond", R.string.theme_diamond, intArrayOf(0xFFA8F0FF.toInt(), 0xFFFFFFFF.toInt(), 0xFF4FC8F5.toInt(), 0xFFA8F0FF.toInt()), legendary = true, supporter = true),
         Ring("eclipse", R.string.ring_eclipse, intArrayOf(0xFF2C2150.toInt(), 0xFFFFE6BF.toInt(), 0xFF0C0916.toInt(), 0xFF2C2150.toInt()), legendary = true, supporter = true),
+        Ring("sakura", R.string.ring_sakura, intArrayOf(0xFFFFD6EA.toInt(), 0xFFFF8AC0.toInt(), 0xFFFFFFFF.toInt(), 0xFFFFD6EA.toInt()), legendary = true, supporter = true),
+        Ring("volt", R.string.ring_volt, intArrayOf(0xFF2A2410.toInt(), 0xFFFFD23D.toInt(), 0xFFFFEB8A.toInt(), 0xFF2A2410.toInt()), legendary = true, supporter = true),
+        Ring("abyss", R.string.ring_abyss, intArrayOf(0xFF06303A.toInt(), 0xFF1FA5A5.toInt(), 0xFF3DFFE0.toInt(), 0xFF06303A.toInt()), legendary = true, supporter = true),
+        Ring("shadow", R.string.ring_shadow, intArrayOf(0xFF1E1233.toInt(), 0xFF7B4DD6.toInt(), 0xFFB38AFF.toInt(), 0xFF1E1233.toInt()), legendary = true, supporter = true),
     )
 
     val ALL = SUPPORTERS + listOf(PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE

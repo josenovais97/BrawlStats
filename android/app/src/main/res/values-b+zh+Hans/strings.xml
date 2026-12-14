@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">支持者专属</string>
     <string name="theme_obsidian">黑曜石</string>
     <string name="theme_holo">幻彩</string>
-    <string name="ads_offer_body">付一次 %1$s：无广告、支持者专属的 4 款光环和 4 款主题、胜利特效、好友可见的金色名字和光环、Bubble Pass 双倍经验和 15 个好友位。不是订阅。</string>
-    <string name="ads_offer_body_noprice">付一次：无广告、支持者专属的 4 款光环和 4 款主题、胜利特效、好友可见的金色名字和光环、Bubble Pass 双倍经验和 15 个好友位。不是订阅。</string>
+    <string name="ads_offer_body">付一次 %1$s：无广告、所有对局永久保存、每次抽奖自动参加、支持者专属的 8 款光环和 4 款主题、胜利特效、好友可见的金色名字和光环、Bubble Pass 双倍经验和 15 个好友位。不是订阅。</string>
+    <string name="ads_offer_body_noprice">付一次：无广告、所有对局永久保存、每次抽奖自动参加、支持者专属的 8 款光环和 4 款主题、胜利特效、好友可见的金色名字和光环、Bubble Pass 双倍经验和 15 个好友位。不是订阅。</string>
     <string name="ads_offer_buy">立即获取</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">对局报告已就绪</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">日食</string>
     <string name="sup_try">点下面任意一个试戴</string>
     <string name="sup_rings">光环</string>
-    <string name="sup_rings_body">四款支持者专属，再加本周传奇光环（%1$s），周一就能戴。</string>
+    <string name="sup_rings_body">八款支持者专属，再加本周传奇光环（%1$s），周一就能戴。</string>
     <string name="sup_themes">气泡主题</string>
     <string name="sup_more">还有这些</string>
     <string name="sup_no_ads">永久无广告</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">%1$s 获取</string>
     <string name="sup_once">付一次，不是订阅。</string>
     <string name="sup_open">你的光环、主题和胜利特效</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">自 %2$s 起所有对局已保存：%1$s 局</string>
+    <string name="kept_on">从现在起保存所有对局，任何手机都能看</string>
+    <string name="kept_locked">超过 100 天的对局会丢失。支持者可在任何手机上保留所有对局。</string>
+    <string name="kept_offer">Bubble Supporter 永久保存你打的每一局，任何手机都能看，历史和数据永不中断。</string>
+    <string name="prize_note_title">你抽中了皮肤！</string>
+    <string name="prize_note_text">%1$s 是你的了。打开应用领取。</string>
+    <string name="prize_title">你抽中了 %1$s！</string>
+    <string name="prize_body">作为 Bubble 支持者在抽奖中获得。请在 %1$s 前到 Brawl Stars 领取。</string>
+    <string name="prize_claim">领取</string>
+    <string name="giveaway_in_next">已参加。距下次开奖 %1$s</string>
+    <string name="giveaway_in">每次抽奖都已参加</string>
+    <string name="ring_sakura">樱花</string>
+    <string name="ring_volt">伏特</string>
+    <string name="ring_abyss">深渊</string>
+    <string name="ring_shadow">暗影之王</string>
+    <string name="fx_bolts">闪电</string>
+    <string name="fx_crowns">皇冠</string>
+    <string name="fx_snow">雪花</string>
+    <string name="sup_kept">永久保存所有对局，任何手机都能看</string>
+    <string name="sup_giveaway">无需报名，每次抽奖自动参加</string>
 </resources>

@@ -195,6 +195,12 @@ object Notify {
         )
     }
 
+    /** 1.53: a giveaway skin a Supporter won (Prize). Opens Home, whose card has the link. */
+    fun prize(context: Context, prize: String, id: Int) {
+        val local = AppLang.wrap(context)
+        post(context, CH_REWARDS, 7700 + id, local.getString(R.string.prize_note_title), local.getString(R.string.prize_note_text, prize), null)
+    }
+
     private fun post(context: Context, channel: String, id: Int, title: String, text: String, action: String?) {
         if (manager(context)?.areNotificationsEnabled() != true) return
         channels(context)

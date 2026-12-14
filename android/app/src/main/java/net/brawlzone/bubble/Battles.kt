@@ -17,6 +17,8 @@ import java.util.concurrent.ConcurrentHashMap
  * answer is added to what the phone already has and the history grows from
  * there, up to [MAX] games a player. Games only the older, smaller list knows
  * (Tally: the result, the brawler, kills and deaths) fill in before that.
+ * A Bubble Supporter's own games (1.53, Kept) also come from the site's
+ * archive and stay with no time limit, up to [MAX_KEPT].
  *
  * One file per player under files/battles, and one with the names and
  * pictures (brawlers, modes, maps, ranks) in the app's language.
@@ -85,6 +87,8 @@ internal object Battles {
 
     private const val MAX = 400
     private const val KEEP_MS = 100L * 24 * 60 * 60 * 1000
+    /** A Bubble Supporter's games on the phone (1.53, Kept): no time limit, and the site keeps the rest. */
+    const val MAX_KEPT = 5000
     /** The most players one request answers for (the site's own limit). */
     private const val BATCH = 6
     private const val FRESH_MS = 60 * 1000L
@@ -217,7 +221,11 @@ internal object Battles {
         return answered
     }
 
+    /** Games from the Supporters' archive (1.53, Kept), added like any answer's. */
+    fun add(context: Context, tag: String, games: JSONArray) = merge(context, tag, games)
+
     /** Adds an answer's games to the file. Of two copies of one game, the one with the players' names stays. */
+    @Synchronized
     private fun merge(context: Context, tag: String, fresh: JSONArray) {
         val known = runCatching { JSONArray(file(context, tag).readText()) }.getOrDefault(JSONArray())
         val by = HashMap<String, JSONObject>()
@@ -227,8 +235,10 @@ internal object Battles {
             val old = by[g.optString("t")]
             if (old == null || named(g) || !named(old)) by[g.optString("t")] = g
         }
-        val since = System.currentTimeMillis() - KEEP_MS
-        val keep = by.entries.filter { (Tally.time(it.key) ?: 0L) >= since }.sortedByDescending { it.key }.take(MAX).map { it.value }
+        // 1.53: a Supporter's own games stay for good (Kept); a friend's, and everyone else's, a hundred days.
+        val kept = tag == Account.tag(context) && Kept.on(context)
+        val since = if (kept) 0L else System.currentTimeMillis() - KEEP_MS
+        val keep = by.entries.filter { (Tally.time(it.key) ?: 0L) >= since }.sortedByDescending { it.key }.take(if (kept) MAX_KEPT else MAX).map { it.value }
         val text = JSONArray(keep).toString()
         val part = File(dir(context), "$tag.part")
         runCatching {

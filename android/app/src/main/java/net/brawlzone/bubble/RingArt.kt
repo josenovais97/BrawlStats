@@ -252,12 +252,41 @@ object RingArt {
         }
     }
 
-    private fun crown(turn: Long, n: Int) = Layer(turn) {
+    private fun crown(turn: Long, n: Int, light: Int = 0xFFFFF0B0.toInt(), dark: Int = 0xFFE0971A.toInt(), pearl: Int = 0xFFFFF6D8.toInt()) = Layer(turn) {
         for (i in 0 until n) put(360f * i / n - 90f, r + b * 0.18f) {
             val h = b * 1.04f
-            spike(h * 0.86f, b * 0.52f, 0xFFFFF0B0.toInt(), 0xFFE0971A.toInt())
+            spike(h * 0.86f, b * 0.52f, light, dark)
             dot(0f, -h * 0.92f, b * 0.25f, EDGE)
-            dot(0f, -h * 0.92f, b * 0.17f, 0xFFFFF6D8.toInt())
+            dot(0f, -h * 0.92f, b * 0.17f, pearl)
+        }
+    }
+
+    /** Five-petal blossoms standing on the band, each with a gold heart. */
+    private fun blossoms(turn: Long, n: Int, petal: Int, deep: Int) = Layer(turn) {
+        for (i in 0 until n) put(360f * i / n + 22f, r + b * 0.15f) {
+            val s = b * 0.62f
+            val k = if (i % 2 == 1) 0.78f else 1f
+            for (edge in listOf(true, false)) for (j in 0 until 5) {
+                val a = Math.toRadians((72.0 * j - 90)).toFloat()
+                val x = s * 0.62f * k * cos(a)
+                val y = s * 0.62f * k * sin(a)
+                if (edge) dot(x, y, s * 0.5f * k + b * 0.1f, EDGE)
+                else dot(x, y, s * 0.5f * k, shader = glow(x, y, s * 0.5f * k, intArrayOf(WHITE, petal, deep), floatArrayOf(0f, 0.45f, 1f)))
+            }
+            dot(0f, 0f, s * 0.26f * k, 0xFFFFD24A.toInt())
+        }
+    }
+
+    /** Petals drifting round the ring: small leaning ovals. */
+    private fun petals(turn: Long, n: Int, seed: Long, colors: IntArray) = Layer(turn) {
+        val q = Dice(seed)
+        for (i in 0 until n) {
+            val deg = q.roll() * 360f
+            put(deg, r + b * (0.75f + q.roll() * 0.7f)) {
+                c.rotate(q.roll() * 180f)
+                val w = b * (0.16f + q.roll() * 0.1f)
+                path(colors[i % colors.size]) { addOval(android.graphics.RectF(-w, -w * 1.8f, w, w * 1.8f), Path.Direction.CW) }
+            }
         }
     }
 
@@ -319,7 +348,7 @@ object RingArt {
         trace(path, b * w, WHITE, sweep(colors))
     }
 
-    private fun bolts(turn: Long, seed: Long, off: Float, breath: Long) = Layer(turn, breath) {
+    private fun bolts(turn: Long, seed: Long, off: Float, breath: Long, glow: Int = 0x554FA8FF, core: Int = 0xFF9FD4FF.toInt()) = Layer(turn, breath) {
         val q = Dice(seed)
         val along = floatArrayOf(0f, 0.3f, 0.38f, 0.66f, 0.74f, 1f)
         val lift = floatArrayOf(0.1f, 0.75f, -0.5f, 0.62f, -0.62f, 0.05f)
@@ -330,8 +359,8 @@ object RingArt {
                 val out = r + b * (lift[k] + (q.roll() - 0.5f) * 0.2f)
                 if (k == 0) path.moveTo(x(deg, out), y(deg, out)) else path.lineTo(x(deg, out), y(deg, out))
             }
-            trace(path, b * 0.62f, 0x554FA8FF)
-            trace(path, b * 0.3f, 0xFF9FD4FF.toInt())
+            trace(path, b * 0.62f, glow)
+            trace(path, b * 0.3f, core)
             trace(path, b * 0.14f, WHITE)
         }
     }
@@ -516,6 +545,33 @@ object RingArt {
                 dot(x, y, b * 1.1f, shader = glow(x, y, b * 1.1f, ints(0xFFFFFFFF, 0x99FFE0B0, 0x00FFB35C), floatArrayOf(0f, 0.35f, 1f)))
                 star(x, y, b * 0.9f)
             },
+        )
+
+        // Bubble Supporter's new rings (1.53, owner 2026-12-14: "more cool rings supporters only").
+        "sakura" -> listOf(
+            halo(0xFF8AC8, 0x99, 2200),
+            band(14000, ints(0xFFFFD6EA, 0xFFFF8AC0, 0xFFFFFFFF, 0xFFFFA8D2, 0xFFFFD6EA), slim = true), edges(slim = true),
+            blossoms(16000, 8, 0xFFFFB3D9.toInt(), 0xFFFF5C9E.toInt()),
+            petals(-9000, 12, 17, ints(0xF2FFC2E0, 0xF2FFFFFF, 0xF2FF8AC0)),
+        )
+        "volt" -> listOf(
+            halo(0xFFD23D, 0xA6, 600),
+            band(12000, ints(0xFF2A2410, 0xFFFFD23D, 0xFF141006, 0xFFFFEB8A, 0xFF2A2410)), edges(),
+            bolts(6000, 4, 0f, 300, 0x66FFC53D, 0xFFFFE27A.toInt()), bolts(-8000, 13, 60f, 420, 0x66FFC53D, 0xFFFFE27A.toInt()),
+            glint(2000), embers(-5000, 10, ints(0xFFFFFFFF, 0xFFFFE27A), 6, 0.7f, 1.3f, 0.13f),
+        )
+        "abyss" -> listOf(
+            halo(0x2FE0D0, 0x8C, 2400),
+            band(16000, ints(0xFF06303A, 0xFF0F6E7A, 0xFF041C24, 0xFF1FA5A5, 0xFF06303A)), edges(),
+            ribbon(9000, 6, 0.4f, 0.3f, ints(0xE63DFFE0, 0xE61FA8FF, 0xE6B0FFF4, 0xE63DFFE0), 0f),
+            bubbles(-11000, 10, 21, 0xFFE0FFFF.toInt(), 0xFF3DC8E0.toInt()),
+        )
+        "shadow" -> listOf(
+            halo(0x9B4DFF, 0xB3, 1300),
+            crown(18000, 10, 0xFF6A4D9E.toInt(), 0xFF24163D.toInt(), 0xFFD9B8FF.toInt()),
+            band(18000, ints(0xFF1E1233, 0xFF7B4DD6, 0xFF0C0716, 0xFFB38AFF, 0xFF1E1233), slim = true), edges(slim = true),
+            gems(18000, 5, 0.44f, 0.5f, listOf(ints(0xFFE0B8FF, 0xFF9B4DFF, 0xFF4A1F8F), ints(0xFFFFB8E6, 0xFFE04DB3, 0xFF8F1F6B)), -0.16f),
+            glint(3000),
         )
         else -> null
     }

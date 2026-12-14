@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Sostenitori</string>
     <string name="theme_obsidian">Ossidiana</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Paga %1$s una volta: niente pubblicità, 4 anelli e 4 temi solo per i Sostenitori, effetti vittoria, un nome in oro e un anello che vedono i tuoi amici, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
-    <string name="ads_offer_body_noprice">Paga una volta: niente pubblicità, 4 anelli e 4 temi solo per i Sostenitori, effetti vittoria, un nome in oro e un anello che vedono i tuoi amici, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
+    <string name="ads_offer_body">Paga %1$s una volta: niente pubblicità, tutte le partite salvate, un biglietto in ogni estrazione, 8 anelli e 4 temi solo per i Sostenitori, effetti vittoria, un nome in oro e un anello che vedono i tuoi amici, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
+    <string name="ads_offer_body_noprice">Paga una volta: niente pubblicità, tutte le partite salvate, un biglietto in ogni estrazione, 8 anelli e 4 temi solo per i Sostenitori, effetti vittoria, un nome in oro e un anello che vedono i tuoi amici, XP doppi nel Bubble Pass e posto per 15 amici. Nessun abbonamento.</string>
     <string name="ads_offer_buy">Lo voglio</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Report della partita pronto</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Eclissi</string>
     <string name="sup_try">Tocca qualcosa qui sotto per provarlo</string>
     <string name="sup_rings">Anelli</string>
-    <string name="sup_rings_body">Quattro fatti per i Sostenitori, più il leggendario della settimana (%1$s) già da lunedì.</string>
+    <string name="sup_rings_body">Otto fatti per i Sostenitori, più il leggendario della settimana (%1$s) già da lunedì.</string>
     <string name="sup_themes">Temi della bolla</string>
     <string name="sup_more">E tutto questo</string>
     <string name="sup_no_ads">Niente pubblicità, mai</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Prendilo per %1$s</string>
     <string name="sup_once">Si paga una volta. Nessun abbonamento.</string>
     <string name="sup_open">I tuoi anelli, temi ed effetti vittoria</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Tutte le partite salvate dal %2$s: %1$s partite</string>
+    <string name="kept_on">Tutte le partite salvate da ora in poi, su qualsiasi telefono</string>
+    <string name="kept_locked">Le partite di oltre 100 giorni fa vanno perse. I Sostenitori tengono tutte le partite, su qualsiasi telefono.</string>
+    <string name="kept_offer">Bubble Supporter salva ogni partita che giochi, per sempre e su qualsiasi telefono, così la tua cronologia e le tue statistiche non si fermano mai.</string>
+    <string name="prize_note_title">Hai vinto una skin!</string>
+    <string name="prize_note_text">%1$s è tua. Apri l’app per riscattarla.</string>
+    <string name="prize_title">Hai vinto %1$s!</string>
+    <string name="prize_body">Dall’estrazione, come Sostenitore di Bubble. Riscattala in Brawl Stars entro il %1$s.</string>
+    <string name="prize_claim">Riscatta</string>
+    <string name="giveaway_in_next">Partecipi già. Prossima estrazione tra %1$s</string>
+    <string name="giveaway_in">Partecipi a ogni estrazione</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Volt</string>
+    <string name="ring_abyss">Abisso</string>
+    <string name="ring_shadow">Re delle Ombre</string>
+    <string name="fx_bolts">Fulmini</string>
+    <string name="fx_crowns">Corone</string>
+    <string name="fx_snow">Neve</string>
+    <string name="sup_kept">Tutte le partite salvate, per sempre, su qualsiasi telefono</string>
+    <string name="sup_giveaway">Un biglietto in ogni estrazione, senza iscriverti</string>
 </resources>

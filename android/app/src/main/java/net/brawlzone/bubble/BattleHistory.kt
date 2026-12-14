@@ -139,7 +139,9 @@ internal fun MainActivity.paintBattles(list: LinearLayout, ask: Boolean = false,
             BattleHistory.loading = false
             BattleHistory.failed = !got
         }
-        val next = if (fetch) runCatching { BattleHistory.model(app) }.getOrNull() else null
+        // 1.53: a Supporter's archive from the site (Kept), a few pages a look.
+        val restored = runCatching { Kept.restore(app) }.getOrDefault(false)
+        val next = if (fetch || restored) runCatching { BattleHistory.model(app) }.getOrNull() else null
         runOnUiThread {
             if (isFinishing || isDestroyed) return@runOnUiThread
             if (next != null) drawBattles(list, next)
@@ -253,6 +255,8 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
         }.below(12),
     )
 
+    keptLine()?.let { list.addView(it.below(10)) }
+
     if (m.entries.isEmpty()) {
         if (m.empty && BattleHistory.loading) list.addView(Ui.skeleton(this, listOf(96, 180, 180)).below(14))
         else list.addView(
@@ -275,6 +279,44 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
         else -> battleList(list, m)
     }
     gameType(list)
+}
+
+/**
+ * Every game kept (1.53, Kept), on the player's own games: how many the site
+ * keeps and since when, for a Supporter; for everyone else, what they lose
+ * and a tap to the Supporter page.
+ */
+private fun MainActivity.keptLine(): View? {
+    if (!Ads.SOLD || BattleHistory.who != null) return null
+    val on = Supporter.active(this)
+    val n = Kept.count(this)
+    val since = Kept.since(this)
+    val text = when {
+        !on -> getString(R.string.kept_locked)
+        n > 0 && since != null -> {
+            val locale = AppLang.locale(AppLang.current(this))
+            val day = java.time.Instant.ofEpochMilli(since).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+                .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale))
+            getString(R.string.kept_since, BattleUi.whole(this, n), day)
+        }
+        else -> getString(R.string.kept_on)
+    }
+    return Ui.row(this, 10).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        background = Ui.rounded(this@keptLine, Ui.TRACK, 14)
+        val p = Ui.px(this@keptLine, 12)
+        setPadding(p, p * 2 / 3, p, p * 2 / 3)
+        addView(Ui.icon(this@keptLine, if (on) R.drawable.fk_crown else R.drawable.ic_lock, 22, if (on) null else Ui.GOLD))
+        addView(Ui.text(this@keptLine, text, 13.5f, if (on) Ui.GOLD else Ui.MUTED, bold = on).grow())
+        if (!on) {
+            isClickable = true
+            isFocusable = true
+            setOnClickListener {
+                Stats.event(this@keptLine, "app_kept_offer")
+                supporterOffer("kept_games", getString(R.string.kept_offer))
+            }
+        }
+    }
 }
 
 /** The strip reaches past the page's own margins, so it does not look cut off. */

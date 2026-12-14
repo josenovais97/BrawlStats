@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">للداعمين</string>
     <string name="theme_obsidian">سبج</string>
     <string name="theme_holo">هولو</string>
-    <string name="ads_offer_body">ادفع %1$s مرة واحدة: بلا إعلانات، و4 حلقات و4 مظاهر للداعمين فقط، ومؤثرات الفوز، واسم ذهبي وحلقة يراهما أصدقاؤك، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
-    <string name="ads_offer_body_noprice">ادفع مرة واحدة: بلا إعلانات، و4 حلقات و4 مظاهر للداعمين فقط، ومؤثرات الفوز، واسم ذهبي وحلقة يراهما أصدقاؤك، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
+    <string name="ads_offer_body">ادفع %1$s مرة واحدة: بلا إعلانات، وكل مبارياتك محفوظة، وتذكرة في كل سحب، و8 حلقات و4 مظاهر للداعمين فقط، ومؤثرات الفوز، واسم ذهبي وحلقة يراهما أصدقاؤك، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
+    <string name="ads_offer_body_noprice">ادفع مرة واحدة: بلا إعلانات، وكل مبارياتك محفوظة، وتذكرة في كل سحب، و8 حلقات و4 مظاهر للداعمين فقط، ومؤثرات الفوز، واسم ذهبي وحلقة يراهما أصدقاؤك، وضعف XP في Bubble Pass، ومكان لـ 15 صديقًا. بلا اشتراك.</string>
     <string name="ads_offer_buy">احصل عليه</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">تقرير المباراة جاهز</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">الكسوف</string>
     <string name="sup_try">اضغط على أي شيء بالأسفل لتجربته</string>
     <string name="sup_rings">الحلقات</string>
-    <string name="sup_rings_body">أربع حلقات للداعمين فقط، مع حلقة الأسبوع الأسطورية (%1$s) من يوم الاثنين.</string>
+    <string name="sup_rings_body">ثماني حلقات للداعمين فقط، مع حلقة الأسبوع الأسطورية (%1$s) من يوم الاثنين.</string>
     <string name="sup_themes">مظاهر الفقاعة</string>
     <string name="sup_more">وكل هذا أيضًا</string>
     <string name="sup_no_ads">بلا إعلانات للأبد</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">احصل عليه مقابل %1$s</string>
     <string name="sup_once">تدفع مرة واحدة. بلا اشتراك.</string>
     <string name="sup_open">حلقاتك ومظاهرك ومؤثرات الفوز</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">كل مبارياتك محفوظة منذ %2$s: %1$s مباراة</string>
+    <string name="kept_on">كل مباراة محفوظة من الآن، على أي هاتف</string>
+    <string name="kept_locked">المباريات الأقدم من 100 يوم تضيع. الداعمون يحتفظون بكل مباراة، على أي هاتف.</string>
+    <string name="kept_offer">Bubble Supporter يحفظ كل مباراة تلعبها، للأبد وعلى أي هاتف، فلا يتوقف سجلك وإحصاءاتك أبدًا.</string>
+    <string name="prize_note_title">ربحت مظهرًا!</string>
+    <string name="prize_note_text">%1$s لك. افتح التطبيق لتستلمه.</string>
+    <string name="prize_title">ربحت %1$s!</string>
+    <string name="prize_body">من السحب، كداعم في Bubble. استلمه في Brawl Stars قبل %1$s.</string>
+    <string name="prize_claim">استلم</string>
+    <string name="giveaway_in_next">أنت مشارك. السحب التالي بعد %1$s</string>
+    <string name="giveaway_in">أنت مشارك في كل سحب</string>
+    <string name="ring_sakura">ساكورا</string>
+    <string name="ring_volt">فولت</string>
+    <string name="ring_abyss">الهاوية</string>
+    <string name="ring_shadow">ملك الظلال</string>
+    <string name="fx_bolts">برق</string>
+    <string name="fx_crowns">تيجان</string>
+    <string name="fx_snow">ثلج</string>
+    <string name="sup_kept">كل مباراة محفوظة، للأبد، على أي هاتف</string>
+    <string name="sup_giveaway">تذكرة في كل سحب، بلا تسجيل</string>
 </resources>

@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Dla wspierających</string>
     <string name="theme_obsidian">Obsydian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Zapłać %1$s raz: bez reklam, 4 pierścienie i 4 motywy tylko dla Wspierających, efekty zwycięstwa, złota nazwa i pierścień widoczne dla znajomych, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
-    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam, 4 pierścienie i 4 motywy tylko dla Wspierających, efekty zwycięstwa, złota nazwa i pierścień widoczne dla znajomych, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body">Zapłać %1$s raz: bez reklam, każdy mecz zapisany, los w każdym losowaniu, 8 pierścieni i 4 motywy tylko dla Wspierających, efekty zwycięstwa, złota nazwa i pierścień widoczne dla znajomych, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
+    <string name="ads_offer_body_noprice">Zapłać raz: bez reklam, każdy mecz zapisany, los w każdym losowaniu, 8 pierścieni i 4 motywy tylko dla Wspierających, efekty zwycięstwa, złota nazwa i pierścień widoczne dla znajomych, podwójne XP w Bubble Pass i miejsce na 15 znajomych. Bez subskrypcji.</string>
     <string name="ads_offer_buy">Biorę</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Raport z meczu gotowy</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Zaćmienie</string>
     <string name="sup_try">Dotknij czegoś poniżej, żeby przymierzyć</string>
     <string name="sup_rings">Pierścienie</string>
-    <string name="sup_rings_body">Cztery tylko dla Wspierających i legendarny tygodnia (%1$s) już od poniedziałku.</string>
+    <string name="sup_rings_body">Osiem tylko dla Wspierających i legendarny tygodnia (%1$s) już od poniedziałku.</string>
     <string name="sup_themes">Motywy bąbla</string>
     <string name="sup_more">I to wszystko</string>
     <string name="sup_no_ads">Bez reklam na zawsze</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Kup za %1$s</string>
     <string name="sup_once">Płacisz raz. Bez subskrypcji.</string>
     <string name="sup_open">Twoje pierścienie, motywy i efekty zwycięstwa</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Każdy mecz zapisany od %2$s: %1$s meczów</string>
+    <string name="kept_on">Od teraz każdy mecz jest zapisywany, na każdym telefonie</string>
+    <string name="kept_locked">Mecze starsze niż 100 dni przepadają. Wspierający zachowują każdy mecz, na każdym telefonie.</string>
+    <string name="kept_offer">Bubble Supporter zapisuje każdy rozegrany mecz, na zawsze i na każdym telefonie, więc historia i statystyki nigdy się nie urywają.</string>
+    <string name="prize_note_title">Masz nową skórkę!</string>
+    <string name="prize_note_text">%1$s jest twoja. Otwórz aplikację, aby ją odebrać.</string>
+    <string name="prize_title">Wygrana: %1$s!</string>
+    <string name="prize_body">Z losowania, jako Wspierający Bubble. Odbierz ją w Brawl Stars do %1$s.</string>
+    <string name="prize_claim">Odbierz</string>
+    <string name="giveaway_in_next">Bierzesz udział. Następne losowanie za %1$s</string>
+    <string name="giveaway_in">Bierzesz udział w każdym losowaniu</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Volt</string>
+    <string name="ring_abyss">Otchłań</string>
+    <string name="ring_shadow">Król Cieni</string>
+    <string name="fx_bolts">Błyskawice</string>
+    <string name="fx_crowns">Korony</string>
+    <string name="fx_snow">Śnieg</string>
+    <string name="sup_kept">Każdy mecz zapisany, na zawsze, na każdym telefonie</string>
+    <string name="sup_giveaway">Los w każdym losowaniu, bez zapisywania się</string>
 </resources>

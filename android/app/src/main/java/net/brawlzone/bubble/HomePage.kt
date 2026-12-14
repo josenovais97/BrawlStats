@@ -125,7 +125,12 @@ internal fun MainActivity.paintHomeTiles() {
     Giveaway.last(this)?.takeIf { it.live || it.winners.isNotEmpty() || it.past.any { p -> p.second.isNotEmpty() } }?.let { g ->
         tiles += HomeTile(
             getString(R.string.giveaway_title),
-            if (g.live) g.next?.let { getString(R.string.giveaway_next, Giveaway.until(this, it)) } ?: getString(R.string.giveaway_enter) else getString(R.string.giveaway_see),
+            when {
+                // 1.53: Supporters are in every draw by themselves.
+                g.live && Supporter.active(this) -> g.next?.let { getString(R.string.giveaway_in_next, Giveaway.until(this, it)) } ?: getString(R.string.giveaway_in)
+                g.live -> g.next?.let { getString(R.string.giveaway_next, Giveaway.until(this, it)) } ?: getString(R.string.giveaway_enter)
+                else -> getString(R.string.giveaway_see)
+            },
             R.drawable.fk_starrdrop, 0xFF6B2FB3.toInt(), lit = g.live, url = g.art.takeIf { g.live },
         ) {
             Stats.event(this, "app_giveaway_open", mapOf("live" to g.live))

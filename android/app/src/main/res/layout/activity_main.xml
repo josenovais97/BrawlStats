@@ -369,6 +369,15 @@
                 </LinearLayout>
 
 
+                <!-- 1.53: a giveaway skin a Supporter won (Prize), with its Claim button. -->
+                <LinearLayout
+                    android:id="@+id/home_prize"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <!-- 1.47: the first days' checklist (Start): three things, the Rookie ring. -->
                 <LinearLayout
                     android:id="@+id/home_start"

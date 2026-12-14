@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">สำหรับผู้สนับสนุน</string>
     <string name="theme_obsidian">ออบซิเดียน</string>
     <string name="theme_holo">โฮโล</string>
-    <string name="ads_offer_body">จ่าย %1$s ครั้งเดียว: ไม่มีโฆษณา 4 วงแหวนและ 4 ธีมเฉพาะผู้สนับสนุน เอฟเฟกต์ชัยชนะ ชื่อสีทองและวงแหวนที่เพื่อนเห็น XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
-    <string name="ads_offer_body_noprice">จ่ายครั้งเดียว: ไม่มีโฆษณา 4 วงแหวนและ 4 ธีมเฉพาะผู้สนับสนุน เอฟเฟกต์ชัยชนะ ชื่อสีทองและวงแหวนที่เพื่อนเห็น XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
+    <string name="ads_offer_body">จ่าย %1$s ครั้งเดียว: ไม่มีโฆษณา เก็บทุกแมตช์ไว้ ได้สิทธิ์ในทุกการจับรางวัล 8 วงแหวนและ 4 ธีมเฉพาะผู้สนับสนุน เอฟเฟกต์ชัยชนะ ชื่อสีทองและวงแหวนที่เพื่อนเห็น XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
+    <string name="ads_offer_body_noprice">จ่ายครั้งเดียว: ไม่มีโฆษณา เก็บทุกแมตช์ไว้ ได้สิทธิ์ในทุกการจับรางวัล 8 วงแหวนและ 4 ธีมเฉพาะผู้สนับสนุน เอฟเฟกต์ชัยชนะ ชื่อสีทองและวงแหวนที่เพื่อนเห็น XP Bubble Pass 2 เท่า และที่สำหรับเพื่อน 15 คน ไม่ใช่การสมัครสมาชิก</string>
     <string name="ads_offer_buy">รับเลย</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">รายงานแมตช์พร้อมแล้ว</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">สุริยุปราคา</string>
     <string name="sup_try">แตะด้านล่างเพื่อลองใส่</string>
     <string name="sup_rings">วงแหวน</string>
-    <string name="sup_rings_body">4 วงสำหรับผู้สนับสนุนเท่านั้น พร้อมวงแหวนตำนานประจำสัปดาห์ (%1$s) ตั้งแต่วันจันทร์</string>
+    <string name="sup_rings_body">8 วงสำหรับผู้สนับสนุนเท่านั้น พร้อมวงแหวนตำนานประจำสัปดาห์ (%1$s) ตั้งแต่วันจันทร์</string>
     <string name="sup_themes">ธีมบับเบิล</string>
     <string name="sup_more">และทั้งหมดนี้</string>
     <string name="sup_no_ads">ไม่มีโฆษณาตลอดไป</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">รับในราคา %1$s</string>
     <string name="sup_once">จ่ายครั้งเดียว ไม่ใช่การสมัครสมาชิก</string>
     <string name="sup_open">วงแหวน ธีม และเอฟเฟกต์ชัยชนะของคุณ</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">เก็บทุกแมตช์ไว้ตั้งแต่ %2$s: %1$s แมตช์</string>
+    <string name="kept_on">เก็บทุกแมตช์ตั้งแต่นี้ไป ในมือถือเครื่องไหนก็ได้</string>
+    <string name="kept_locked">แมตช์ที่เก่ากว่า 100 วันจะหายไป ผู้สนับสนุนเก็บทุกแมตช์ไว้ได้ ในมือถือเครื่องไหนก็ได้</string>
+    <string name="kept_offer">Bubble Supporter เก็บทุกแมตช์ที่คุณเล่นไว้ตลอดไป ในมือถือเครื่องไหนก็ได้ ประวัติและสถิติจึงไม่ขาดตอน</string>
+    <string name="prize_note_title">คุณได้สกิน!</string>
+    <string name="prize_note_text">%1$s เป็นของคุณแล้ว เปิดแอปเพื่อรับ</string>
+    <string name="prize_title">คุณได้ %1$s!</string>
+    <string name="prize_body">จากการจับรางวัล ในฐานะผู้สนับสนุน Bubble รับใน Brawl Stars ภายใน %1$s</string>
+    <string name="prize_claim">รับ</string>
+    <string name="giveaway_in_next">คุณมีสิทธิ์แล้ว จับรางวัลครั้งถัดไปในอีก %1$s</string>
+    <string name="giveaway_in">คุณมีสิทธิ์ในทุกการจับรางวัล</string>
+    <string name="ring_sakura">ซากุระ</string>
+    <string name="ring_volt">โวลต์</string>
+    <string name="ring_abyss">ห้วงลึก</string>
+    <string name="ring_shadow">ราชาเงา</string>
+    <string name="fx_bolts">สายฟ้า</string>
+    <string name="fx_crowns">มงกุฎ</string>
+    <string name="fx_snow">หิมะ</string>
+    <string name="sup_kept">เก็บทุกแมตช์ไว้ตลอดไป ในมือถือเครื่องไหนก็ได้</string>
+    <string name="sup_giveaway">ได้สิทธิ์ในทุกการจับรางวัล โดยไม่ต้องสมัคร</string>
 </resources>

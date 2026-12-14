@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">서포터 전용</string>
     <string name="theme_obsidian">흑요석</string>
     <string name="theme_holo">홀로</string>
-    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고 없음, 서포터 전용 링 4종과 테마 4종, 승리 효과, 친구에게 보이는 금색 이름과 링, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
-    <string name="ads_offer_body_noprice">한 번만 결제하면 광고 없음, 서포터 전용 링 4종과 테마 4종, 승리 효과, 친구에게 보이는 금색 이름과 링, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body">%1$s 한 번만 결제하면 광고 없음, 모든 경기 저장, 모든 추첨 자동 참가, 서포터 전용 링 8종과 테마 4종, 승리 효과, 친구에게 보이는 금색 이름과 링, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
+    <string name="ads_offer_body_noprice">한 번만 결제하면 광고 없음, 모든 경기 저장, 모든 추첨 자동 참가, 서포터 전용 링 8종과 테마 4종, 승리 효과, 친구에게 보이는 금색 이름과 링, Bubble Pass XP 2배, 친구 15명까지 받아요. 구독 아님.</string>
     <string name="ads_offer_buy">받기</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">경기 리포트 준비 완료</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">일식</string>
     <string name="sup_try">아래를 눌러 착용해 보세요</string>
     <string name="sup_rings">링</string>
-    <string name="sup_rings_body">서포터 전용 4종과 이번 주 전설 링(%1$s)을 월요일부터.</string>
+    <string name="sup_rings_body">서포터 전용 8종과 이번 주 전설 링(%1$s)을 월요일부터.</string>
     <string name="sup_themes">버블 테마</string>
     <string name="sup_more">그리고 이것도 전부</string>
     <string name="sup_no_ads">광고는 영원히 없음</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">%1$s에 받기</string>
     <string name="sup_once">한 번만 결제. 구독 아님.</string>
     <string name="sup_open">내 링, 테마, 승리 효과</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">%2$s부터 모든 경기 저장: %1$s경기</string>
+    <string name="kept_on">이제부터 모든 경기를 어떤 폰에서든 저장</string>
+    <string name="kept_locked">100일이 지난 경기는 사라져요. 서포터는 모든 경기를 어떤 폰에서든 보관해요.</string>
+    <string name="kept_offer">Bubble Supporter는 플레이한 모든 경기를 영구히, 어떤 폰에서든 저장해서 기록과 통계가 끊기지 않아요.</string>
+    <string name="prize_note_title">스킨에 당첨됐어요!</string>
+    <string name="prize_note_text">%1$s 당첨! 앱을 열어 받으세요.</string>
+    <string name="prize_title">%1$s 당첨!</string>
+    <string name="prize_body">Bubble 서포터로 추첨에 당첨됐어요. %1$s까지 Brawl Stars에서 받으세요.</string>
+    <string name="prize_claim">받기</string>
+    <string name="giveaway_in_next">참가 중. 다음 추첨까지 %1$s</string>
+    <string name="giveaway_in">모든 추첨에 참가 중</string>
+    <string name="ring_sakura">사쿠라</string>
+    <string name="ring_volt">볼트</string>
+    <string name="ring_abyss">심연</string>
+    <string name="ring_shadow">그림자 왕</string>
+    <string name="fx_bolts">번개</string>
+    <string name="fx_crowns">왕관</string>
+    <string name="fx_snow">눈</string>
+    <string name="sup_kept">모든 경기를 영구 저장, 어떤 폰에서든</string>
+    <string name="sup_giveaway">응모 없이 모든 추첨에 참가</string>
 </resources>

@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Destekçilere</string>
     <string name="theme_obsidian">Obsidyen</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Bir kez %1$s öde: reklamsız, sadece Destekçilere özel 4 halka ve 4 tema, galibiyet efektleri, arkadaşlarının gördüğü altın isim ve halka, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
-    <string name="ads_offer_body_noprice">Bir kez öde: reklamsız, sadece Destekçilere özel 4 halka ve 4 tema, galibiyet efektleri, arkadaşlarının gördüğü altın isim ve halka, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body">Bir kez %1$s öde: reklamsız, her maç saklanır, her çekilişte bir bilet, sadece Destekçilere özel 8 halka ve 4 tema, galibiyet efektleri, arkadaşlarının gördüğü altın isim ve halka, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
+    <string name="ads_offer_body_noprice">Bir kez öde: reklamsız, her maç saklanır, her çekilişte bir bilet, sadece Destekçilere özel 8 halka ve 4 tema, galibiyet efektleri, arkadaşlarının gördüğü altın isim ve halka, Bubble Pass’te çift XP ve 15 arkadaşlık yer. Abonelik yok.</string>
     <string name="ads_offer_buy">Al</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Maç raporu hazır</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Tutulma</string>
     <string name="sup_try">Denemek için aşağıdan birine dokun</string>
     <string name="sup_rings">Halkalar</string>
-    <string name="sup_rings_body">Destekçilere özel dört halka, ayrıca haftanın efsanevisi (%1$s) pazartesiden itibaren.</string>
+    <string name="sup_rings_body">Destekçilere özel sekiz halka, ayrıca haftanın efsanevisi (%1$s) pazartesiden itibaren.</string>
     <string name="sup_themes">Baloncuk temaları</string>
     <string name="sup_more">Ve hepsi bu da</string>
     <string name="sup_no_ads">Asla reklam yok</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">%1$s karşılığında al</string>
     <string name="sup_once">Bir kez ödenir. Abonelik yok.</string>
     <string name="sup_open">Halkaların, temaların ve galibiyet efektlerin</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">%2$s tarihinden beri her maç saklandı: %1$s maç</string>
+    <string name="kept_on">Bundan sonra her maç saklanır, her telefonda</string>
+    <string name="kept_locked">100 günden eski maçlar kaybolur. Destekçiler her maçı saklar, her telefonda.</string>
+    <string name="kept_offer">Bubble Supporter oynadığın her maçı sonsuza kadar ve her telefonda saklar; geçmişin ve istatistiklerin hiç kesilmez.</string>
+    <string name="prize_note_title">Bir kostüm kazandın!</string>
+    <string name="prize_note_text">%1$s senin. Almak için uygulamayı aç.</string>
+    <string name="prize_title">%1$s kazandın!</string>
+    <string name="prize_body">Çekilişten, Bubble Destekçisi olarak. %1$s tarihine kadar Brawl Stars’ta al.</string>
+    <string name="prize_claim">Al</string>
+    <string name="giveaway_in_next">Katıldın. Sonraki çekiliş %1$s sonra</string>
+    <string name="giveaway_in">Her çekilişe katılıyorsun</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Volt</string>
+    <string name="ring_abyss">Uçurum</string>
+    <string name="ring_shadow">Gölge Kral</string>
+    <string name="fx_bolts">Şimşek</string>
+    <string name="fx_crowns">Taçlar</string>
+    <string name="fx_snow">Kar</string>
+    <string name="sup_kept">Her maç sonsuza kadar saklanır, her telefonda</string>
+    <string name="sup_giveaway">Katılmadan her çekilişte bir bilet</string>
 </resources>

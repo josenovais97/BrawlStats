@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">サポーター限定</string>
     <string name="theme_obsidian">オブシディアン</string>
     <string name="theme_holo">ホロ</string>
-    <string name="ads_offer_body">%1$sを一度払うだけ：広告なし、サポーター限定のリング4種とテーマ4種、勝利エフェクト、フレンドに見える金色の名前とリング、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
-    <string name="ads_offer_body_noprice">一度払うだけ：広告なし、サポーター限定のリング4種とテーマ4種、勝利エフェクト、フレンドに見える金色の名前とリング、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
+    <string name="ads_offer_body">%1$sを一度払うだけ：広告なし、全試合を保存、毎回の抽選に自動参加、サポーター限定のリング8種とテーマ4種、勝利エフェクト、フレンドに見える金色の名前とリング、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
+    <string name="ads_offer_body_noprice">一度払うだけ：広告なし、全試合を保存、毎回の抽選に自動参加、サポーター限定のリング8種とテーマ4種、勝利エフェクト、フレンドに見える金色の名前とリング、Bubble Pass のXP2倍、フレンド15人まで。サブスクではありません。</string>
     <string name="ads_offer_buy">手に入れる</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">試合レポートができました</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">日食</string>
     <string name="sup_try">下をタップして試してみよう</string>
     <string name="sup_rings">リング</string>
-    <string name="sup_rings_body">サポーター限定4種と、今週のレジェンド（%1$s）を月曜から。</string>
+    <string name="sup_rings_body">サポーター限定8種と、今週のレジェンド（%1$s）を月曜から。</string>
     <string name="sup_themes">バブルのテーマ</string>
     <string name="sup_more">さらにこれも</string>
     <string name="sup_no_ads">広告はずっとなし</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">%1$sで手に入れる</string>
     <string name="sup_once">買い切り。サブスクではありません。</string>
     <string name="sup_open">リング、テーマ、勝利エフェクト</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">%2$sから全試合を保存中：%1$s試合</string>
+    <string name="kept_on">これからの全試合を保存、どのスマホでも</string>
+    <string name="kept_locked">100日より前の試合は消えます。サポーターは全試合をどのスマホでも保存できます。</string>
+    <string name="kept_offer">Bubble Supporter はプレイした全試合をずっと、どのスマホでも保存。履歴と統計が途切れません。</string>
+    <string name="prize_note_title">スキンが当たりました！</string>
+    <string name="prize_note_text">%1$sはあなたのものです。アプリを開いて受け取ってください。</string>
+    <string name="prize_title">%1$sが当たりました！</string>
+    <string name="prize_body">Bubble サポーターとして抽選で当選。%1$sまでに Brawl Stars で受け取ってください。</string>
+    <string name="prize_claim">受け取る</string>
+    <string name="giveaway_in_next">参加中。次の抽選まで%1$s</string>
+    <string name="giveaway_in">毎回の抽選に参加中</string>
+    <string name="ring_sakura">サクラ</string>
+    <string name="ring_volt">ボルト</string>
+    <string name="ring_abyss">アビス</string>
+    <string name="ring_shadow">影の王</string>
+    <string name="fx_bolts">稲妻</string>
+    <string name="fx_crowns">王冠</string>
+    <string name="fx_snow">雪</string>
+    <string name="sup_kept">全試合をずっと保存、どのスマホでも</string>
+    <string name="sup_giveaway">応募なしで毎回の抽選に参加</string>
 </resources>

@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Unterstützer</string>
     <string name="theme_obsidian">Obsidian</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Einmal %1$s zahlen: keine Werbung, 4 Ringe und 4 Designs nur für Unterstützer, Sieg-Effekte, ein goldener Name und ein Ring, den deine Freunde sehen, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
-    <string name="ads_offer_body_noprice">Einmal zahlen: keine Werbung, 4 Ringe und 4 Designs nur für Unterstützer, Sieg-Effekte, ein goldener Name und ein Ring, den deine Freunde sehen, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
+    <string name="ads_offer_body">Einmal %1$s zahlen: keine Werbung, jedes Spiel gespeichert, ein Los in jeder Verlosung, 8 Ringe und 4 Designs nur für Unterstützer, Sieg-Effekte, ein goldener Name und ein Ring, den deine Freunde sehen, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
+    <string name="ads_offer_body_noprice">Einmal zahlen: keine Werbung, jedes Spiel gespeichert, ein Los in jeder Verlosung, 8 Ringe und 4 Designs nur für Unterstützer, Sieg-Effekte, ein goldener Name und ein Ring, den deine Freunde sehen, doppelte Bubble-Pass-XP und Platz für 15 Freunde. Kein Abo.</string>
     <string name="ads_offer_buy">Holen</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Spielbericht ist fertig</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Finsternis</string>
     <string name="sup_try">Tipp unten etwas an und probier es aus</string>
     <string name="sup_rings">Ringe</string>
-    <string name="sup_rings_body">Vier nur für Unterstützer, dazu der legendäre Ring der Woche (%1$s) ab Montag.</string>
+    <string name="sup_rings_body">Acht nur für Unterstützer, dazu der legendäre Ring der Woche (%1$s) ab Montag.</string>
     <string name="sup_themes">Bubble-Designs</string>
     <string name="sup_more">Und das alles</string>
     <string name="sup_no_ads">Nie wieder Werbung</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Für %1$s holen</string>
     <string name="sup_once">Einmal zahlen. Kein Abo.</string>
     <string name="sup_open">Deine Ringe, Designs und Sieg-Effekte</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Jedes Spiel gespeichert seit %2$s: %1$s Spiele</string>
+    <string name="kept_on">Ab jetzt wird jedes Spiel gespeichert, auf jedem Handy</string>
+    <string name="kept_locked">Spiele, die älter als 100 Tage sind, gehen verloren. Unterstützer behalten jedes Spiel, auf jedem Handy.</string>
+    <string name="kept_offer">Bubble Supporter speichert jedes Spiel, das du spielst, für immer und auf jedem Handy, damit dein Verlauf und deine Statistiken nie abreißen.</string>
+    <string name="prize_note_title">Du hast einen Skin gewonnen!</string>
+    <string name="prize_note_text">%1$s gehört dir. Öffne die App, um ihn abzuholen.</string>
+    <string name="prize_title">Du hast %1$s gewonnen!</string>
+    <string name="prize_body">Aus der Verlosung, als Bubble-Unterstützer. Hol ihn dir in Brawl Stars bis %1$s.</string>
+    <string name="prize_claim">Abholen</string>
+    <string name="giveaway_in_next">Du bist dabei. Nächste Ziehung in %1$s</string>
+    <string name="giveaway_in">Du bist bei jeder Ziehung dabei</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Volt</string>
+    <string name="ring_abyss">Abgrund</string>
+    <string name="ring_shadow">Schattenkönig</string>
+    <string name="fx_bolts">Blitze</string>
+    <string name="fx_crowns">Kronen</string>
+    <string name="fx_snow">Schnee</string>
+    <string name="sup_kept">Jedes Spiel gespeichert, für immer, auf jedem Handy</string>
+    <string name="sup_giveaway">Ein Los in jeder Verlosung, ohne Anmeldung</string>
 </resources>

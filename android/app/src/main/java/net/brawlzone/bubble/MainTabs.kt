@@ -126,6 +126,7 @@ internal fun MainActivity.paintHome() {
     findViewById<View>(R.id.first_run).visibility = if (Welcome.wasBubbleUsed(this)) View.GONE else View.VISIBLE
     paintTopBar()
     paintHomeHero(me, tag)
+    paintHomePrize()
     paintStart()
     paintHomeStreak()
     paintHomeTiles()

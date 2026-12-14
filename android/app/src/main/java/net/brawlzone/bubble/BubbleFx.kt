@@ -263,8 +263,8 @@ class BubbleFx(
                     // A flake turning over: its height shrinks and grows.
                     canvas.drawRect(-b.w / 2, -b.h * flip / 2, b.w / 2, b.h * flip / 2, paint)
                 } else {
-                    // Gems and stars turn and glitter; hearts stay upright and sway.
-                    canvas.rotate(if (style == "hearts") 18f * sin(tt * 0.006f + b.spin * 9) else tt * b.spin * 0.5f)
+                    // Gems and stars turn and glitter; hearts and crowns stay upright and sway.
+                    canvas.rotate(if (style == "hearts" || style == "crowns") 18f * sin(tt * 0.006f + b.spin * 9) else tt * b.spin * 0.5f)
                     canvas.scale(b.w, b.w)
                     canvas.drawPath(shape, paint)
                     paint.color = Color.WHITE
@@ -350,12 +350,19 @@ class BubbleFx(
             "gems" to R.string.count_gems,
             "stars" to R.string.count_stars,
             "hearts" to R.string.fx_hearts,
+            // 1.53 (owner: "more stuff" for Supporters).
+            "bolts" to R.string.fx_bolts,
+            "crowns" to R.string.fx_crowns,
+            "snow" to R.string.fx_snow,
         )
 
         internal fun colors(style: String): IntArray = when (style) {
             "gems" -> intArrayOf(0xFFB44DFF.toInt(), 0xFF6FE3FF.toInt(), 0xFF35D07F.toInt(), 0xFFFF5C7A.toInt(), 0xFFFFC53D.toInt())
             "stars" -> intArrayOf(0xFFFFC53D.toInt(), 0xFFFFE79A.toInt(), 0xFFFFA91F.toInt(), Color.WHITE)
             "hearts" -> intArrayOf(0xFFFF4F7B.toInt(), 0xFFFF8AC0.toInt(), 0xFFE0234A.toInt(), 0xFFFFB3D1.toInt())
+            "bolts" -> intArrayOf(0xFFFFE27A.toInt(), 0xFFFFC53D.toInt(), 0xFF9FD4FF.toInt(), Color.WHITE)
+            "crowns" -> intArrayOf(0xFFFFC53D.toInt(), 0xFFFFE79A.toInt(), 0xFFE0971A.toInt(), 0xFFFFF6D8.toInt())
+            "snow" -> intArrayOf(Color.WHITE, 0xFFD6F3FF.toInt(), 0xFF9BE8FF.toInt(), 0xFFEAF8FF.toInt())
             else -> intArrayOf(0xFFFFC53D.toInt(), 0xFFFFE79A.toInt(), 0xFF35D07F.toInt(), 0xFFFF6FB5.toInt(), 0xFF6FE3FF.toInt(), Color.WHITE)
         }
 
@@ -383,6 +390,34 @@ class BubbleFx(
                 cubicTo(-0.15f, -0.85f, 0f, -0.6f, 0f, -0.45f)
                 cubicTo(0f, -0.6f, 0.15f, -0.85f, 0.45f, -0.95f)
                 cubicTo(1.05f, -1.15f, 1.5f, -0.1f, 0f, 1f)
+                close()
+            }
+            "bolts" -> android.graphics.Path().apply {
+                moveTo(0.25f, -1.2f)
+                lineTo(-0.7f, 0.15f)
+                lineTo(-0.05f, 0.15f)
+                lineTo(-0.3f, 1.2f)
+                lineTo(0.75f, -0.25f)
+                lineTo(0.08f, -0.25f)
+                close()
+            }
+            "crowns" -> android.graphics.Path().apply {
+                moveTo(-1f, 0.75f)
+                lineTo(-1.1f, -0.7f)
+                lineTo(-0.5f, -0.05f)
+                lineTo(0f, -0.95f)
+                lineTo(0.5f, -0.05f)
+                lineTo(1.1f, -0.7f)
+                lineTo(1f, 0.75f)
+                close()
+            }
+            // Six thin arms: a star with twelve points, the inner ones close in.
+            "snow" -> android.graphics.Path().apply {
+                for (i in 0 until 12) {
+                    val r = if (i % 2 == 0) 1.2f else 0.32f
+                    val a = Math.toRadians(30.0 * i - 90)
+                    if (i == 0) moveTo((r * cos(a)).toFloat(), (r * sin(a)).toFloat()) else lineTo((r * cos(a)).toFloat(), (r * sin(a)).toFloat())
+                }
                 close()
             }
             else -> null

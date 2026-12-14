@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">支持者專屬</string>
     <string name="theme_obsidian">黑曜石</string>
     <string name="theme_holo">幻彩</string>
-    <string name="ads_offer_body">付一次 %1$s：無廣告、支持者專屬的 4 款光環和 4 款主題、勝利特效、好友看得到的金色名字和光環、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
-    <string name="ads_offer_body_noprice">付一次：無廣告、支持者專屬的 4 款光環和 4 款主題、勝利特效、好友看得到的金色名字和光環、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
+    <string name="ads_offer_body">付一次 %1$s：無廣告、所有對戰永久保存、每次抽獎自動參加、支持者專屬的 8 款光環和 4 款主題、勝利特效、好友看得到的金色名字和光環、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
+    <string name="ads_offer_body_noprice">付一次：無廣告、所有對戰永久保存、每次抽獎自動參加、支持者專屬的 8 款光環和 4 款主題、勝利特效、好友看得到的金色名字和光環、Bubble Pass 雙倍經驗和 15 個好友位。不是訂閱。</string>
     <string name="ads_offer_buy">立即取得</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">對戰報告已就緒</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">日食</string>
     <string name="sup_try">點下面任一個試戴</string>
     <string name="sup_rings">光環</string>
-    <string name="sup_rings_body">四款支持者專屬，再加本週傳奇光環（%1$s），週一就能戴。</string>
+    <string name="sup_rings_body">八款支持者專屬，再加本週傳奇光環（%1$s），週一就能戴。</string>
     <string name="sup_themes">泡泡主題</string>
     <string name="sup_more">還有這些</string>
     <string name="sup_no_ads">永久無廣告</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">%1$s 取得</string>
     <string name="sup_once">付一次，不是訂閱。</string>
     <string name="sup_open">你的光環、主題和勝利特效</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">自 %2$s 起所有對戰已保存：%1$s 場</string>
+    <string name="kept_on">從現在起保存所有對戰，任何手機都能看</string>
+    <string name="kept_locked">超過 100 天的對戰會消失。支持者可在任何手機上保留所有對戰。</string>
+    <string name="kept_offer">Bubble Supporter 永久保存你打的每一場，任何手機都能看，紀錄和數據永不中斷。</string>
+    <string name="prize_note_title">你抽中了造型！</string>
+    <string name="prize_note_text">%1$s 是你的了。打開 App 領取。</string>
+    <string name="prize_title">你抽中了 %1$s！</string>
+    <string name="prize_body">以 Bubble 支持者身分在抽獎中獲得。請在 %1$s 前到 Brawl Stars 領取。</string>
+    <string name="prize_claim">領取</string>
+    <string name="giveaway_in_next">已參加。距下次開獎 %1$s</string>
+    <string name="giveaway_in">每次抽獎都已參加</string>
+    <string name="ring_sakura">櫻花</string>
+    <string name="ring_volt">伏特</string>
+    <string name="ring_abyss">深淵</string>
+    <string name="ring_shadow">暗影之王</string>
+    <string name="fx_bolts">閃電</string>
+    <string name="fx_crowns">皇冠</string>
+    <string name="fx_snow">雪花</string>
+    <string name="sup_kept">永久保存所有對戰，任何手機都能看</string>
+    <string name="sup_giveaway">不用報名，每次抽獎自動參加</string>
 </resources>

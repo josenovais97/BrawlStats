@@ -268,9 +268,10 @@ class SupporterActivity : AppCompatActivity() {
 
     private fun effects() {
         group(R.string.fx_title, getString(R.string.fx_body)) {
-            addView(
+            // 1.53: seven effects, four to a row.
+            for (line in BubbleFx.STYLES.chunked(4)) addView(
                 Ui.row(this@SupporterActivity, 8).apply {
-                    for ((id, label) in BubbleFx.STYLES) addView(
+                    for ((id, label) in line) addView(
                         cell({ active && BubbleLook.fxStyle(this@SupporterActivity) == id }, getString(label), BubbleFx.sample(this@SupporterActivity, id), 0) {
                             if (active) {
                                 BubbleLook.setFxStyle(this@SupporterActivity, id)
@@ -282,6 +283,8 @@ class SupporterActivity : AppCompatActivity() {
                             stage.postDelayed({ if (!isFinishing && !isDestroyed) burst(id) }, 280)
                         }.grow(),
                     )
+                    // The last row keeps the same widths.
+                    repeat(4 - line.size) { addView(View(this@SupporterActivity).grow()) }
                 },
             )
         }
@@ -292,6 +295,9 @@ class SupporterActivity : AppCompatActivity() {
         group(R.string.sup_more, null) {
             val rows = listOf(
                 R.drawable.fk_shield to R.string.sup_no_ads,
+                // 1.53 (owner 2026-12-14).
+                R.drawable.fk_battles to R.string.sup_kept,
+                R.drawable.fk_gift to R.string.sup_giveaway,
                 R.drawable.fk_club to R.string.sup_friends_see,
                 R.drawable.fk_player to R.string.sup_profile,
                 R.drawable.fk_eyes to R.string.sup_views,

@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">לתומכים</string>
     <string name="theme_obsidian">אובסידיאן</string>
     <string name="theme_holo">הולו</string>
-    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות, 4 טבעות ו־4 ערכות נושא רק לתומכים, אפקטים של ניצחון, שם בזהב וטבעת שהחברים רואים, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
-    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות, 4 טבעות ו־4 ערכות נושא רק לתומכים, אפקטים של ניצחון, שם בזהב וטבעת שהחברים רואים, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body">משלמים %1$s פעם אחת: בלי פרסומות, כל משחק נשמר, כרטיס בכל הגרלה, 8 טבעות ו־4 ערכות נושא רק לתומכים, אפקטים של ניצחון, שם בזהב וטבעת שהחברים רואים, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
+    <string name="ads_offer_body_noprice">משלמים פעם אחת: בלי פרסומות, כל משחק נשמר, כרטיס בכל הגרלה, 8 טבעות ו־4 ערכות נושא רק לתומכים, אפקטים של ניצחון, שם בזהב וטבעת שהחברים רואים, XP כפול ב־Bubble Pass ומקום ל־15 חברים. בלי מנוי.</string>
     <string name="ads_offer_buy">קבלו</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">דוח המשחק מוכן</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">ליקוי חמה</string>
     <string name="sup_try">הקישו על משהו למטה כדי לנסות</string>
     <string name="sup_rings">טבעות</string>
-    <string name="sup_rings_body">ארבע רק לתומכים, וגם האגדית של השבוע (%1$s) כבר מיום שני.</string>
+    <string name="sup_rings_body">שמונה רק לתומכים, וגם האגדית של השבוע (%1$s) כבר מיום שני.</string>
     <string name="sup_themes">ערכות נושא לבועה</string>
     <string name="sup_more">וגם כל זה</string>
     <string name="sup_no_ads">בלי פרסומות לתמיד</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">קבלו ב־%1$s</string>
     <string name="sup_once">משלמים פעם אחת. בלי מנוי.</string>
     <string name="sup_open">הטבעות, ערכות הנושא ואפקטי הניצחון שלכם</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">כל משחק נשמר מאז %2$s: %1$s משחקים</string>
+    <string name="kept_on">מעכשיו כל משחק נשמר, בכל טלפון</string>
+    <string name="kept_locked">משחקים בני יותר מ־100 יום הולכים לאיבוד. תומכים שומרים כל משחק, בכל טלפון.</string>
+    <string name="kept_offer">Bubble Supporter שומר כל משחק שאתם משחקים, לתמיד ובכל טלפון, כך שההיסטוריה והסטטיסטיקות שלכם לא נקטעות.</string>
+    <string name="prize_note_title">זכיתם בסקין!</string>
+    <string name="prize_note_text">%1$s שלכם. פתחו את האפליקציה כדי לקבל אותו.</string>
+    <string name="prize_title">זכיתם ב־%1$s!</string>
+    <string name="prize_body">מההגרלה, כתומכי Bubble. קבלו אותו ב־Brawl Stars עד %1$s.</string>
+    <string name="prize_claim">לקבל</string>
+    <string name="giveaway_in_next">אתם בפנים. ההגרלה הבאה בעוד %1$s</string>
+    <string name="giveaway_in">אתם בכל הגרלה</string>
+    <string name="ring_sakura">סאקורה</string>
+    <string name="ring_volt">וולט</string>
+    <string name="ring_abyss">תהום</string>
+    <string name="ring_shadow">מלך הצללים</string>
+    <string name="fx_bolts">ברקים</string>
+    <string name="fx_crowns">כתרים</string>
+    <string name="fx_snow">שלג</string>
+    <string name="sup_kept">כל משחק נשמר, לתמיד, בכל טלפון</string>
+    <string name="sup_giveaway">כרטיס בכל הגרלה, בלי להירשם</string>
 </resources>

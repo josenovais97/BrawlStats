@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Supporters</string>
     <string name="theme_obsidian">Obsidiaan</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Betaal één keer %1$s: geen advertenties, 4 ringen en 4 thema’s alleen voor Supporters, overwinningseffecten, een gouden naam en een ring die je vrienden zien, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
-    <string name="ads_offer_body_noprice">Betaal één keer: geen advertenties, 4 ringen en 4 thema’s alleen voor Supporters, overwinningseffecten, een gouden naam en een ring die je vrienden zien, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
+    <string name="ads_offer_body">Betaal één keer %1$s: geen advertenties, elke game bewaard, een lot in elke trekking, 8 ringen en 4 thema’s alleen voor Supporters, overwinningseffecten, een gouden naam en een ring die je vrienden zien, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
+    <string name="ads_offer_body_noprice">Betaal één keer: geen advertenties, elke game bewaard, een lot in elke trekking, 8 ringen en 4 thema’s alleen voor Supporters, overwinningseffecten, een gouden naam en een ring die je vrienden zien, dubbele Bubble Pass-XP en plek voor 15 vrienden. Geen abonnement.</string>
     <string name="ads_offer_buy">Nemen</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Wedstrijdverslag klaar</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Eclips</string>
     <string name="sup_try">Tik hieronder iets aan om het te proberen</string>
     <string name="sup_rings">Ringen</string>
-    <string name="sup_rings_body">Vier speciaal voor Supporters, plus de legendarische van de week (%1$s) vanaf maandag.</string>
+    <string name="sup_rings_body">Acht speciaal voor Supporters, plus de legendarische van de week (%1$s) vanaf maandag.</string>
     <string name="sup_themes">Bubble-thema’s</string>
     <string name="sup_more">En dit allemaal</string>
     <string name="sup_no_ads">Nooit meer advertenties</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Neem het voor %1$s</string>
     <string name="sup_once">Eenmalig betalen. Geen abonnement.</string>
     <string name="sup_open">Je ringen, thema’s en overwinningseffecten</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Elke game bewaard sinds %2$s: %1$s games</string>
+    <string name="kept_on">Vanaf nu wordt elke game bewaard, op elke telefoon</string>
+    <string name="kept_locked">Games ouder dan 100 dagen gaan verloren. Supporters bewaren elke game, op elke telefoon.</string>
+    <string name="kept_offer">Bubble Supporter bewaart elke game die je speelt, voor altijd en op elke telefoon, zodat je geschiedenis en statistieken nooit ophouden.</string>
+    <string name="prize_note_title">Je hebt een skin gewonnen!</string>
+    <string name="prize_note_text">%1$s is van jou. Open de app om hem te claimen.</string>
+    <string name="prize_title">Je hebt %1$s gewonnen!</string>
+    <string name="prize_body">Uit de giveaway, als Bubble Supporter. Claim hem in Brawl Stars vóór %1$s.</string>
+    <string name="prize_claim">Claimen</string>
+    <string name="giveaway_in_next">Je doet mee. Volgende trekking over %1$s</string>
+    <string name="giveaway_in">Je doet mee aan elke trekking</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Volt</string>
+    <string name="ring_abyss">Afgrond</string>
+    <string name="ring_shadow">Schaduwkoning</string>
+    <string name="fx_bolts">Bliksem</string>
+    <string name="fx_crowns">Kronen</string>
+    <string name="fx_snow">Sneeuw</string>
+    <string name="sup_kept">Elke game bewaard, voor altijd, op elke telefoon</string>
+    <string name="sup_giveaway">Een lot in elke trekking, zonder in te schrijven</string>
 </resources>

@@ -587,8 +587,8 @@
     <string name="ring_supporters_only">Cho người ủng hộ</string>
     <string name="theme_obsidian">Hắc diện thạch</string>
     <string name="theme_holo">Holo</string>
-    <string name="ads_offer_body">Trả %1$s một lần: không quảng cáo, 4 vòng và 4 giao diện chỉ dành cho Người ủng hộ, hiệu ứng chiến thắng, tên vàng và vòng mà bạn bè nhìn thấy, gấp đôi XP Bubble Pass và chỗ cho 15 bạn. Không phải gói đăng ký.</string>
-    <string name="ads_offer_body_noprice">Trả một lần: không quảng cáo, 4 vòng và 4 giao diện chỉ dành cho Người ủng hộ, hiệu ứng chiến thắng, tên vàng và vòng mà bạn bè nhìn thấy, gấp đôi XP Bubble Pass và chỗ cho 15 bạn. Không phải gói đăng ký.</string>
+    <string name="ads_offer_body">Trả %1$s một lần: không quảng cáo, lưu mọi trận đấu, một vé trong mỗi lần quay thưởng, 8 vòng và 4 giao diện chỉ dành cho Người ủng hộ, hiệu ứng chiến thắng, tên vàng và vòng mà bạn bè nhìn thấy, gấp đôi XP Bubble Pass và chỗ cho 15 bạn. Không phải gói đăng ký.</string>
+    <string name="ads_offer_body_noprice">Trả một lần: không quảng cáo, lưu mọi trận đấu, một vé trong mỗi lần quay thưởng, 8 vòng và 4 giao diện chỉ dành cho Người ủng hộ, hiệu ứng chiến thắng, tên vàng và vòng mà bạn bè nhìn thấy, gấp đôi XP Bubble Pass và chỗ cho 15 bạn. Không phải gói đăng ký.</string>
     <string name="ads_offer_buy">Nhận ngay</string>
     <!-- 1.47: game report note, Bubble Supporter win effects, app icons, badge. -->
     <string name="report_ready">Báo cáo trận đấu đã sẵn sàng</string>
@@ -855,7 +855,7 @@
     <string name="ring_eclipse">Nhật thực</string>
     <string name="sup_try">Chạm vào mục bên dưới để thử</string>
     <string name="sup_rings">Vòng</string>
-    <string name="sup_rings_body">Bốn vòng riêng cho Người ủng hộ, cùng vòng huyền thoại của tuần (%1$s) ngay từ thứ Hai.</string>
+    <string name="sup_rings_body">Tám vòng riêng cho Người ủng hộ, cùng vòng huyền thoại của tuần (%1$s) ngay từ thứ Hai.</string>
     <string name="sup_themes">Giao diện bong bóng</string>
     <string name="sup_more">Và tất cả những thứ này</string>
     <string name="sup_no_ads">Không quảng cáo, mãi mãi</string>
@@ -869,4 +869,25 @@
     <string name="sup_buy">Nhận với giá %1$s</string>
     <string name="sup_once">Trả một lần. Không phải gói đăng ký.</string>
     <string name="sup_open">Vòng, giao diện và hiệu ứng chiến thắng của bạn</string>
+    <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
+    <string name="kept_since">Lưu mọi trận từ %2$s: %1$s trận</string>
+    <string name="kept_on">Từ giờ mọi trận đều được lưu, trên mọi điện thoại</string>
+    <string name="kept_locked">Trận cũ hơn 100 ngày sẽ mất. Người ủng hộ giữ mọi trận, trên mọi điện thoại.</string>
+    <string name="kept_offer">Bubble Supporter lưu mọi trận bạn chơi, mãi mãi và trên mọi điện thoại, để lịch sử và thống kê của bạn không bao giờ bị đứt.</string>
+    <string name="prize_note_title">Bạn trúng một trang phục!</string>
+    <string name="prize_note_text">%1$s là của bạn. Mở ứng dụng để nhận.</string>
+    <string name="prize_title">Bạn trúng %1$s!</string>
+    <string name="prize_body">Từ lần quay thưởng, với tư cách Người ủng hộ Bubble. Nhận trong Brawl Stars trước %1$s.</string>
+    <string name="prize_claim">Nhận</string>
+    <string name="giveaway_in_next">Bạn đã tham gia. Lần quay tiếp theo sau %1$s</string>
+    <string name="giveaway_in">Bạn tham gia mọi lần quay</string>
+    <string name="ring_sakura">Sakura</string>
+    <string name="ring_volt">Volt</string>
+    <string name="ring_abyss">Vực Thẳm</string>
+    <string name="ring_shadow">Vua Bóng Tối</string>
+    <string name="fx_bolts">Sét</string>
+    <string name="fx_crowns">Vương miện</string>
+    <string name="fx_snow">Tuyết</string>
+    <string name="sup_kept">Lưu mọi trận, mãi mãi, trên mọi điện thoại</string>
+    <string name="sup_giveaway">Một vé trong mỗi lần quay, không cần đăng ký</string>
 </resources>
