@@ -325,7 +325,8 @@ class YearActivity : AppCompatActivity() {
     private fun huge(to: Int, color: Int = ink, shown: (Int) -> String = { whole(it) }): TextView {
         val text = shown(to)
         val room = Ui.room(this).toFloat()
-        val size = (if (text.length <= 3) 132f else if (text.length <= 5) 108f else 84f) * min(1f, room / 400f)
+        // Long ones ("3.16 مليون", "3,16 Mio.") a size down, so they keep clear of the edges.
+        val size = (if (text.length <= 3) 132f else if (text.length <= 5) 108f else if (text.length <= 7) 84f else 66f) * min(1f, room / 400f)
         val view = Ui.text(this, shown(0), size, color, bold = true, lines = 1).apply {
             gravity = Gravity.CENTER
             includeFontPadding = false
