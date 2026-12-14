@@ -96,6 +96,10 @@ internal object Battles {
     private const val PREFS = "brawlzone-battles"
 
     private val games = ConcurrentHashMap<String, List<Game>>()
+
+    /** Goes up each time games are saved, so a count made from them knows it is out of date (YearReview's Home card). */
+    @Volatile var saved = 0
+        private set
     @Volatile private var meta: Pair<String, Meta>? = null
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -246,6 +250,7 @@ internal object Battles {
             part.renameTo(file(context, tag))
         }
         games[tag] = keep.mapNotNull { parse(it) }
+        saved++
     }
 
     private fun named(g: JSONObject): Boolean {

@@ -167,8 +167,9 @@ class YearActivity : AppCompatActivity() {
                     Ui.column(this@YearActivity, 4).apply {
                         gravity = Gravity.CENTER_HORIZONTAL
                         addView(BattleUi.face(this@YearActivity, meta, t.brawler, 58))
-                        addView(Ui.text(this@YearActivity, getString(R.string.games_n, t.games), 13f, Ui.MUTED, lines = 1))
+                        addView(Ui.text(this@YearActivity, getString(R.string.games_n, t.games), 13f, Ui.MUTED, lines = 1).apply { gravity = Gravity.CENTER })
                     },
+                    LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT),
                 )
             }.below(8),
         )

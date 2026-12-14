@@ -96,14 +96,17 @@ internal object YearReview {
 internal fun MainActivity.paintHomeYear() {
     val box = findViewById<android.widget.LinearLayout>(R.id.home_year) ?: return
     val ready = HomeYear.data
-    if (ready == null || System.currentTimeMillis() - HomeYear.at > 10 * 60 * 1000L || ready.second != Account.tag(this)) {
+    // Counted again when games were saved since (a new phone has none at first), or after ten minutes.
+    if (ready == null || System.currentTimeMillis() - HomeYear.at > 10 * 60 * 1000L || ready.second != Account.tag(this) || HomeYear.saved != Battles.saved) {
         if (HomeYear.busy) return
         HomeYear.busy = true
         val app = applicationContext
         val tag = Account.tag(this)
         Thread {
+            val saved = Battles.saved
             val y = runCatching { YearReview.of(app, tag) }.getOrNull()
             HomeYear.data = y to tag
+            HomeYear.saved = saved
             HomeYear.at = System.currentTimeMillis()
             HomeYear.busy = false
             runOnUiThread { if (!isFinishing && !isDestroyed) paintHomeYear() }
@@ -148,6 +151,7 @@ internal fun MainActivity.paintHomeYear() {
 private object HomeYear {
     @Volatile var data: Pair<YearReview.Data?, String>? = null
     @Volatile var at = 0L
+    @Volatile var saved = -1
     @Volatile var busy = false
 }
 
