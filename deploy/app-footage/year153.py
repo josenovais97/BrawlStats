@@ -311,14 +311,15 @@ def story(k, month=False, pages=16):
     extra = '--ez month true' if month else ''
     sh(f"am start -n {PKG}/{APP}.YearActivity {extra}"); time.sleep(4.5)
     for i in range(pages):
-        shot(f'{k}{i:02d}'); texts(f'{k}{i:02d}')
-        tap_xy(540, 1300, wait=3.8)
+        # Under the 6.5 s auto-advance, so no page is skipped.
+        shot(f'{k}{i:02d}')
+        tap_xy(540, 1300, wait=2.6)
     back(); back()
 
 
-for code in ('en', 'de', 'ar'):
+for code in ('en', 'ar'):
     stop(); lang(code); supporter_mode(True)
-    step(code + ' year', lambda: (games_in(), story(f'{code}_s_year')))
+    step(code + ' year', lambda: (games_in(), story(f'{code}_s_year', pages=15)))
     if code == 'en':
         stop(); supporter_mode(False)
         step('free year', lambda: (games_in(), story('en_f_year', pages=6)))
