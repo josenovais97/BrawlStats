@@ -302,6 +302,11 @@ def lang(code):
     prefs('brawlzone-lang', f'<string name="lang">{code}</string>')
 
 
+def games_in():
+    # The story reads the games on the phone: open Battles first so the film's games are saved.
+    front(10); nav('feed', wait=12); nav('home', wait=6); shot('home_year')
+
+
 def story(k, month=False, pages=16):
     extra = '--ez month true' if month else ''
     sh(f"am start -n {PKG}/{APP}.YearActivity {extra}"); time.sleep(4.5)
@@ -313,11 +318,10 @@ def story(k, month=False, pages=16):
 
 for code in ('en', 'de', 'ar'):
     stop(); lang(code); supporter_mode(True)
-    step(code + ' year', lambda: (front(10), story(f'{code}_s_year')))
+    step(code + ' year', lambda: (games_in(), story(f'{code}_s_year')))
     if code == 'en':
-        stop(); step('month', lambda: (front(10), story('en_s_month', month=True)))
         stop(); supporter_mode(False)
-        step('free year', lambda: (front(10), story('en_f_year', pages=6)))
+        step('free year', lambda: (games_in(), story('en_f_year', pages=6)))
 lang('en')
 sh('input keyevent 3')
 
