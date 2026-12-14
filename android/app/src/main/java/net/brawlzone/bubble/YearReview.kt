@@ -76,15 +76,21 @@ internal object YearReview {
     fun monthName(context: Context, month: Int): String =
         java.time.Month.of(month).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, AppLang.locale(AppLang.current(context)))
 
+    @Volatile
+    private var versusAsked = false
+
     fun of(context: Context, tag: String = Account.tag(context)): Data? {
         if (tag.isEmpty()) return null
         val zone = ZoneId.systemDefault()
         val year = yearOn(LocalDate.now(zone)) ?: return null
         // 1.53 (owner: "my top elo was Mythic III, it shows Mythic I"): the phone
         // only knows the elo it saw since the app came; the site's readings of
-        // the year come in too. Asked for here (Home's thread, never the main
-        // one) when the hourly check has not yet.
-        if (Versus.last(context) == null && android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) runCatching { Versus.fetch(context) }
+        // the year come in too. Asked for once a run (Home's thread, never the
+        // main one), so an answer kept from before this came is not used.
+        if (!versusAsked && android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+            versusAsked = true
+            runCatching { Versus.fetch(context) }
+        }
         val best = Versus.allTime(context)
         return build(Battles.of(context, tag), year, zone, maxOf(Records.get(context, tag).elo, Versus.yearPeak(context)))
             ?.copy(allTimeElo = best?.first ?: 0, allTimeRank = best?.second)
