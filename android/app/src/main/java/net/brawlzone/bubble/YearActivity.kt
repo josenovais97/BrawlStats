@@ -185,7 +185,8 @@ class YearActivity : AppCompatActivity() {
             stage.addView(Ui.line(this).below(10))
             title(getString(R.string.records_best_day))
             line(d.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale)), Ui.GOLD)
-            line(getString(R.string.year_record, r.wins, r.games - r.wins))
+            // A day's record the way Battle History writes it (8–1): no "1 losses".
+            line("${r.wins}–${r.games - r.wins} · ${getString(R.string.year_top_line, r.games, pct(r.wins, r.games)).substringAfter(" · ")}")
         }
     }
 
