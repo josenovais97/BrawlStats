@@ -68,6 +68,30 @@ internal object Prize {
         return list.filter { it.key !in claimed && it.until > System.currentTimeMillis() }
     }
 
+    @Volatile private var tried = 0L
+
+    /**
+     * The hourly job runs only for phones with the bubble or the widget on,
+     * so Home asks too (at most once a minute; [check] keeps to once an
+     * hour), and signs the phone up for every game kept on the way. Repaints
+     * when a skin came in.
+     */
+    fun refresh(activity: MainActivity) {
+        if (!Supporter.active(activity)) return
+        val now = System.currentTimeMillis()
+        if (now - tried < 60_000L) return
+        tried = now
+        val app = activity.applicationContext
+        Thread {
+            runCatching { Kept.register(app) }
+            val before = open(app).map { it.key }
+            runCatching { check(app, post = false) }
+            if (open(app).map { it.key } != before) activity.runOnUiThread {
+                if (!activity.isFinishing && !activity.isDestroyed) activity.paintHomePrize()
+            }
+        }.start()
+    }
+
     fun claimed(context: Context, w: Won) {
         val p = prefs(context)
         p.edit().putStringSet(KEY_CLAIMED, p.getStringSet(KEY_CLAIMED, emptySet()).orEmpty() + w.key).apply()
@@ -77,6 +101,7 @@ internal object Prize {
 /** Home's card for a won skin: what, until when, and Claim, which opens the game's own link. */
 internal fun MainActivity.paintHomePrize() {
     val box = findViewById<LinearLayout>(R.id.home_prize) ?: return
+    Prize.refresh(this)
     val won = Prize.open(this).firstOrNull()
     box.removeAllViews()
     if (won == null) {
