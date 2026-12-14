@@ -394,13 +394,48 @@ def daily_tab():
     record('h5_daily_clip', 20, lambda: (time.sleep(1), [swipe(1800, 700, 500) for _ in range(4)], [swipe(700, 1800, 500) for _ in range(4)]))
 
 
-def home_full():
+def home_full(k='k'):
     stop(); front(12); nav('home', wait=6)
-    shot('k0_home')
-    down('k0_home_down', 5)
+    shot(f'{k}0_home')
+    down(f'{k}0_home_down', 3)
 
 
-for name, f in (('home', home_full), ('settings', settings_pages), ('daily', daily_tab)):
+def story(k='w'):
+    """The Wrapped-style story: each page twice (while it moves, then settled), then a clip of it turning by itself."""
+    stop(); front(10)
+    sh(f'am start -n {PKG}/{APP}.YearActivity'); time.sleep(1.2)
+    for i in range(9):
+        shot(f'{k}{i}_a')
+        time.sleep(1.8)
+        shot(f'{k}{i}_b')
+        tap_xy(900, 1600, wait=0.8)
+    back()
+    sh(f'am start -n {PKG}/{APP}.YearActivity'); time.sleep(0.5)
+    record(f'{k}_clip', 28, lambda: time.sleep(27))
+    back()
+
+
+def settings_look(k='g'):
+    stop(); front(12); nav('home', wait=5)
+    tap(id='home_settings', wait=4, xy=(980, 215))
+    shot(f'{k}0_settings'); down(f'{k}0_settings_down', 2); top()
+    for i, (name, xy) in enumerate((('account', (540, 490)), ('alerts', (290, 800)), ('look', (790, 800)), ('widgets', (290, 1120)), ('app', (790, 1120)))):
+        tap_xy(*xy, wait=3)
+        shot(f'{k}{i + 1}_{name}'); down(f'{k}{i + 1}_{name}_down', 2)
+        back()
+    back()
+
+
+def free_look():
+    stop()
+    prefs('brawlzone-lang', '<string name="lang">en</string>')
+    prefs('brawlzone-ads', '<boolean name="removed" value="false" />\n<int name="ad_days" value="1" />')
+    home_full('fk')
+    settings_look('fg')
+    story('fw')
+
+
+for name, f in (('home', home_full), ('story', story), ('settings', settings_look), ('free', free_look)):
     step(name, f)
 sh('input keyevent 3')
 
