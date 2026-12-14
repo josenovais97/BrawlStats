@@ -974,4 +974,15 @@
     <string name="sup_all_yours">כל מה שיש לכם</string>
     <string name="sup_any_phone">חוזר בכל טלפון עם חשבון Google שלכם.</string>
     <string name="pass_as_supporter">כתומכים הייתם השבוע בשלב %1$d</string>
+    <string name="battles_all_brawlers">כל הבראולרים</string>
+    <string name="battles_brawler_hint">הקישו על בראולר כדי לראות את המשחקים, המפות והיריבים שלו</string>
+    <string name="sup_welcome">ברוכים הבאים, תומכים!</string>
+    <string name="sup_welcome_body">כל מה שלמטה שלכם עכשיו. הקישו על טבעת, ערכת נושא או אפקט כדי לענוד.</string>
+    <string name="news_title">חדש בגרסה %1$s</string>
+    <string name="news_rings">4 טבעות חדשות ו־3 אפקטים של ניצחון, רק לתומכים</string>
+    <string name="news_brawler">היסטוריית קרבות לפי בראולר: הקישו על אחד בנתונים כדי לראות משחקים, מפות ויריבים</string>
+    <string name="news_look">סרגל תחתון חדש, הגדרות טובות יותר ותיקונים בכל האפליקציה</string>
+    <string name="news_gold">בזהב: מה שתומכי Bubble מקבלים</string>
+    <string name="news_see_supporter">לראות מה תומכים מקבלים</string>
+    <string name="news_ok">הבנתי</string>
 </resources>

@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Todo lo que tienes</string>
     <string name="sup_any_phone">Vuelve en cualquier móvil con tu cuenta de Google.</string>
     <string name="pass_as_supporter">Como Colaborador estarías en el nivel %1$d esta semana</string>
+    <string name="battles_all_brawlers">Todos los brawlers</string>
+    <string name="battles_brawler_hint">Toca un brawler para ver sus partidas, mapas y rivales</string>
+    <string name="sup_welcome">¡Bienvenido, Colaborador!</string>
+    <string name="sup_welcome_body">Todo lo de abajo ya es tuyo. Toca un anillo, un tema o un efecto para ponértelo.</string>
+    <string name="news_title">Novedades de la %1$s</string>
+    <string name="news_rings">4 anillos y 3 efectos de victoria nuevos, solo para Colaboradores</string>
+    <string name="news_brawler">Historial de batallas por brawler: toca uno en Datos para ver sus partidas, mapas y rivales</string>
+    <string name="news_look">Nueva barra inferior, mejores Ajustes y arreglos en toda la app</string>
+    <string name="news_gold">En dorado: lo que tienen los Colaboradores de Bubble</string>
+    <string name="news_see_supporter">Ver qué tienen los Colaboradores</string>
+    <string name="news_ok">Entendido</string>
 </resources>

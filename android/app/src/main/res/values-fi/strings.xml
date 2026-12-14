@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Kaikki, mitä sinulla on</string>
     <string name="sup_any_phone">Palaa missä tahansa puhelimessa Google-tililläsi.</string>
     <string name="pass_as_supporter">Tukijana olisit tällä viikolla tasolla %1$d</string>
+    <string name="battles_all_brawlers">Kaikki brawlerit</string>
+    <string name="battles_brawler_hint">Napauta brawleria nähdäksesi sen pelit, kartat ja vastustajat</string>
+    <string name="sup_welcome">Tervetuloa, tukija!</string>
+    <string name="sup_welcome_body">Kaikki alla oleva on nyt sinun. Napauta rengasta, teemaa tai efektiä ottaaksesi sen käyttöön.</string>
+    <string name="news_title">Uutta versiossa %1$s</string>
+    <string name="news_rings">4 uutta rengasta ja 3 voittoefektiä vain tukijoille</string>
+    <string name="news_brawler">Taisteluhistoria brawlereittain: napauta yhtä tilastoissa nähdäksesi sen pelit, kartat ja vastustajat</string>
+    <string name="news_look">Uusi alapalkki, paremmat asetukset ja korjauksia kaikkialla</string>
+    <string name="news_gold">Kullalla: mitä Bubble-tukijat saavat</string>
+    <string name="news_see_supporter">Katso, mitä tukijat saavat</string>
+    <string name="news_ok">Selvä</string>
 </resources>

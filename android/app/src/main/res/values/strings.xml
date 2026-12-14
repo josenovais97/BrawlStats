@@ -986,4 +986,11 @@
     <string name="battles_brawler_hint">Tap a brawler for its own matches, maps and rivals</string>
     <string name="sup_welcome">Welcome, Supporter!</string>
     <string name="sup_welcome_body">Everything below is yours now. Tap a ring, a theme or an effect to put it on.</string>
+    <string name="news_title">New in %1$s</string>
+    <string name="news_rings">4 new rings and 3 win effects, only for Supporters</string>
+    <string name="news_brawler">Battle History by brawler: tap one in Stats for its matches, maps and rivals</string>
+    <string name="news_look">A new bottom bar, a better Settings page and fixes all over the app</string>
+    <string name="news_gold">In gold: what Bubble Supporters get</string>
+    <string name="news_see_supporter">See what Supporters get</string>
+    <string name="news_ok">Got it</string>
 </resources>

@@ -974,4 +974,15 @@
     <string name="sup_all_yours">あなたの特典すべて</string>
     <string name="sup_any_phone">同じGoogleアカウントならどのスマホでも復元されます。</string>
     <string name="pass_as_supporter">サポーターなら今週はティア%1$dです</string>
+    <string name="battles_all_brawlers">すべてのキャラ</string>
+    <string name="battles_brawler_hint">キャラをタップすると、その試合・マップ・ライバルが見られます</string>
+    <string name="sup_welcome">ようこそ、サポーター！</string>
+    <string name="sup_welcome_body">下のものはすべてあなたのもの。リング、テーマ、エフェクトをタップして装着しよう。</string>
+    <string name="news_title">%1$s の新機能</string>
+    <string name="news_rings">サポーター限定の新リング4種と勝利エフェクト3種</string>
+    <string name="news_brawler">キャラ別のバトル履歴：成績でキャラをタップすると、その試合・マップ・ライバルが見られます</string>
+    <string name="news_look">新しい下部バー、使いやすくなった設定、アプリ全体の修正</string>
+    <string name="news_gold">金色：Bubble サポーターの特典</string>
+    <string name="news_see_supporter">サポーターの特典を見る</string>
+    <string name="news_ok">OK</string>
 </resources>

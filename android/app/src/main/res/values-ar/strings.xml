@@ -974,4 +974,15 @@
     <string name="sup_all_yours">كل ما لديك</string>
     <string name="sup_any_phone">يعود على أي هاتف بحساب Google الخاص بك.</string>
     <string name="pass_as_supporter">كداعم كنت ستكون في المستوى %1$d هذا الأسبوع</string>
+    <string name="battles_all_brawlers">كل المقاتلين</string>
+    <string name="battles_brawler_hint">اضغط على مقاتل لترى مبارياته وخرائطه وخصومه</string>
+    <string name="sup_welcome">أهلًا بك أيها الداعم!</string>
+    <string name="sup_welcome_body">كل ما بالأسفل أصبح لك. اضغط على حلقة أو مظهر أو تأثير لتستخدمه.</string>
+    <string name="news_title">الجديد في %1$s</string>
+    <string name="news_rings">4 حلقات جديدة و3 تأثيرات فوز، للداعمين فقط</string>
+    <string name="news_brawler">سجل المعارك حسب المقاتل: اضغط على مقاتل في الإحصائيات لترى مبارياته وخرائطه وخصومه</string>
+    <string name="news_look">شريط سفلي جديد وإعدادات أفضل وإصلاحات في كل التطبيق</string>
+    <string name="news_gold">بالذهبي: ما يحصل عليه داعمو Bubble</string>
+    <string name="news_see_supporter">شاهد ما يحصل عليه الداعمون</string>
+    <string name="news_ok">فهمت</string>
 </resources>

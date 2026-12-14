@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Sahip olduğun her şey</string>
     <string name="sup_any_phone">Google hesabınla her telefonda geri gelir.</string>
     <string name="pass_as_supporter">Destekçi olsan bu hafta %1$d. seviyede olurdun</string>
+    <string name="battles_all_brawlers">Tüm savaşçılar</string>
+    <string name="battles_brawler_hint">Maçlarını, haritalarını ve rakiplerini görmek için bir savaşçıya dokun</string>
+    <string name="sup_welcome">Hoş geldin, Destekçi!</string>
+    <string name="sup_welcome_body">Aşağıdaki her şey artık senin. Takmak için bir halkaya, temaya ya da efekte dokun.</string>
+    <string name="news_title">%1$s sürümünde yeni</string>
+    <string name="news_rings">Yalnızca Destekçilere 4 yeni halka ve 3 zafer efekti</string>
+    <string name="news_brawler">Savaşçıya göre savaş geçmişi: maçları, haritaları ve rakipleri için İstatistikler’de birine dokun</string>
+    <string name="news_look">Yeni alt çubuk, daha iyi Ayarlar ve uygulamanın her yerinde düzeltmeler</string>
+    <string name="news_gold">Altın renkte: Bubble Destekçilerinin aldıkları</string>
+    <string name="news_see_supporter">Destekçilerin aldıklarını gör</string>
+    <string name="news_ok">Anladım</string>
 </resources>

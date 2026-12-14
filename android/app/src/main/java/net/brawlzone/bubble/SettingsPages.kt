@@ -156,7 +156,23 @@ private fun MainActivity.supporterCard(): View {
             if (supporter) addView(Ui.icon(this@supporterCard, R.drawable.ic_next, 20))
         },
     )
-    if (supporter) return card
+    if (supporter) {
+        // 1.53: what it is doing for them, in their own numbers.
+        val kept = Kept.count(this)
+        val since = Kept.since(this)
+        if (kept > 0 && since != null) {
+            val day = java.time.Instant.ofEpochMilli(since).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+                .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(AppLang.locale(AppLang.current(this))))
+            card.addView(
+                Ui.row(this, 12).apply {
+                    gravity = android.view.Gravity.CENTER_VERTICAL
+                    addView(Ui.icon(this@supporterCard, R.drawable.fk_battles, 26))
+                    addView(Ui.text(this@supporterCard, getString(R.string.kept_since, BattleUi.whole(this@supporterCard, kept), day), 13.5f, 0xFFFFE9B8.toInt(), lines = 2).grow())
+                },
+            )
+        }
+        return card
+    }
     val perks = listOfNotNull(
         (R.drawable.fk_podium to getString(R.string.sup_year)).takeIf { YearReview.yearOn(java.time.LocalDate.now()) != null },
         R.drawable.fk_battles to getString(R.string.sup_kept),

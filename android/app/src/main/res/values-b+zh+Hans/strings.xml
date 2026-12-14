@@ -974,4 +974,15 @@
     <string name="sup_all_yours">你拥有的一切</string>
     <string name="sup_any_phone">用同一个 Google 账号，换任何手机都能恢复。</string>
     <string name="pass_as_supporter">作为支持者，你本周将达到第 %1$d 级</string>
+    <string name="battles_all_brawlers">全部英雄</string>
+    <string name="battles_brawler_hint">点击英雄，查看它的对局、地图和对手</string>
+    <string name="sup_welcome">欢迎，支持者！</string>
+    <string name="sup_welcome_body">下面的一切现在都是你的。点击光环、主题或特效即可使用。</string>
+    <string name="news_title">%1$s 新内容</string>
+    <string name="news_rings">4 个新光环和 3 种胜利特效，仅限支持者</string>
+    <string name="news_brawler">按英雄查看战斗记录：在数据中点击英雄，查看它的对局、地图和对手</string>
+    <string name="news_look">新的底部栏、更好用的设置，以及全应用的修复</string>
+    <string name="news_gold">金色：Bubble 支持者的专属内容</string>
+    <string name="news_see_supporter">看看支持者能得到什么</string>
+    <string name="news_ok">知道了</string>
 </resources>

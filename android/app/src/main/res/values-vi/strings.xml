@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Mọi thứ bạn có</string>
     <string name="sup_any_phone">Quay lại trên mọi điện thoại với tài khoản Google của bạn.</string>
     <string name="pass_as_supporter">Nếu là Người ủng hộ, tuần này bạn ở bậc %1$d</string>
+    <string name="battles_all_brawlers">Tất cả brawler</string>
+    <string name="battles_brawler_hint">Chạm vào một brawler để xem trận, bản đồ và đối thủ của nó</string>
+    <string name="sup_welcome">Chào mừng, Người ủng hộ!</string>
+    <string name="sup_welcome_body">Mọi thứ bên dưới giờ là của bạn. Chạm vào vòng, giao diện hoặc hiệu ứng để dùng.</string>
+    <string name="news_title">Có gì mới trong %1$s</string>
+    <string name="news_rings">4 vòng mới và 3 hiệu ứng chiến thắng, chỉ dành cho Người ủng hộ</string>
+    <string name="news_brawler">Lịch sử trận đấu theo brawler: chạm vào một brawler trong Thống kê để xem trận, bản đồ và đối thủ</string>
+    <string name="news_look">Thanh dưới mới, Cài đặt tốt hơn và sửa lỗi khắp ứng dụng</string>
+    <string name="news_gold">Màu vàng: những gì Người ủng hộ Bubble nhận được</string>
+    <string name="news_see_supporter">Xem Người ủng hộ nhận được gì</string>
+    <string name="news_ok">Đã hiểu</string>
 </resources>

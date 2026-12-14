@@ -469,6 +469,8 @@ class HomeActivity : AppCompatActivity() {
         Gifts.resumed(this)
         refreshStanding()
         askInvite()
+        // 1.53: what is new in this version, once, after an update.
+        News.maybeShow(this)
         val granted = paintStatus()
         restricted.visibility = if (!granted && asked) View.VISIBLE else View.GONE
         paintWidgets()

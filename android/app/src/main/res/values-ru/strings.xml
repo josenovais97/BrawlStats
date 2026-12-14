@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Всё, что у тебя есть</string>
     <string name="sup_any_phone">Вернётся на любом телефоне с твоим аккаунтом Google.</string>
     <string name="pass_as_supporter">Спонсором ты был бы на этой неделе на уровне %1$d</string>
+    <string name="battles_all_brawlers">Все бойцы</string>
+    <string name="battles_brawler_hint">Нажми на бойца, чтобы увидеть его бои, карты и соперников</string>
+    <string name="sup_welcome">Добро пожаловать, спонсор!</string>
+    <string name="sup_welcome_body">Всё, что ниже, теперь твоё. Нажми на кольцо, тему или эффект, чтобы надеть.</string>
+    <string name="news_title">Новое в %1$s</string>
+    <string name="news_rings">4 новых кольца и 3 эффекта победы, только для спонсоров</string>
+    <string name="news_brawler">История боёв по бойцам: нажми на бойца в статистике, чтобы увидеть его бои, карты и соперников</string>
+    <string name="news_look">Новая нижняя панель, удобные настройки и исправления по всему приложению</string>
+    <string name="news_gold">Золотом: что получают спонсоры Bubble</string>
+    <string name="news_see_supporter">Что получают спонсоры</string>
+    <string name="news_ok">Понятно</string>
 </resources>

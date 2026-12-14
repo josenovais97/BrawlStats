@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Tout ce que tu as</string>
     <string name="sup_any_phone">Revient sur n’importe quel téléphone avec ton compte Google.</string>
     <string name="pass_as_supporter">En Soutien, tu serais au palier %1$d cette semaine</string>
+    <string name="battles_all_brawlers">Tous les brawlers</string>
+    <string name="battles_brawler_hint">Touche un brawler pour ses parties, ses maps et ses rivaux</string>
+    <string name="sup_welcome">Bienvenue, Soutien !</string>
+    <string name="sup_welcome_body">Tout ce qui suit est à toi. Touche un anneau, un thème ou un effet pour le mettre.</string>
+    <string name="news_title">Nouveau dans la %1$s</string>
+    <string name="news_rings">4 nouveaux anneaux et 3 effets de victoire, rien que pour les Soutiens</string>
+    <string name="news_brawler">Historique des combats par brawler : touche-en un dans les Stats pour ses parties, maps et rivaux</string>
+    <string name="news_look">Nouvelle barre du bas, meilleurs Réglages et corrections partout</string>
+    <string name="news_gold">En doré : ce que reçoivent les Soutiens de Bubble</string>
+    <string name="news_see_supporter">Voir ce que reçoivent les Soutiens</string>
+    <string name="news_ok">Compris</string>
 </resources>

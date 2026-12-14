@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Tutto quello che hai</string>
     <string name="sup_any_phone">Torna su qualsiasi telefono con il tuo account Google.</string>
     <string name="pass_as_supporter">Da Sostenitore saresti al livello %1$d questa settimana</string>
+    <string name="battles_all_brawlers">Tutti i brawler</string>
+    <string name="battles_brawler_hint">Tocca un brawler per le sue partite, mappe e rivali</string>
+    <string name="sup_welcome">Benvenuto, Sostenitore!</string>
+    <string name="sup_welcome_body">Tutto qui sotto ora è tuo. Tocca un anello, un tema o un effetto per indossarlo.</string>
+    <string name="news_title">Novità della %1$s</string>
+    <string name="news_rings">4 nuovi anelli e 3 effetti vittoria, solo per i Sostenitori</string>
+    <string name="news_brawler">Storico battaglie per brawler: toccane uno in Statistiche per partite, mappe e rivali</string>
+    <string name="news_look">Nuova barra in basso, Impostazioni migliori e correzioni in tutta l’app</string>
+    <string name="news_gold">In oro: cosa ricevono i Sostenitori di Bubble</string>
+    <string name="news_see_supporter">Scopri cosa ricevono i Sostenitori</string>
+    <string name="news_ok">Ho capito</string>
 </resources>

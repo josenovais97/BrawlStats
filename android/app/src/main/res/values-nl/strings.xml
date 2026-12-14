@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Alles wat je hebt</string>
     <string name="sup_any_phone">Komt terug op elke telefoon met je Google-account.</string>
     <string name="pass_as_supporter">Als Supporter zat je deze week op niveau %1$d</string>
+    <string name="battles_all_brawlers">Alle brawlers</string>
+    <string name="battles_brawler_hint">Tik op een brawler voor zijn games, maps en rivalen</string>
+    <string name="sup_welcome">Welkom, Supporter!</string>
+    <string name="sup_welcome_body">Alles hieronder is nu van jou. Tik op een ring, thema of effect om het te dragen.</string>
+    <string name="news_title">Nieuw in %1$s</string>
+    <string name="news_rings">4 nieuwe ringen en 3 overwinningseffecten, alleen voor Supporters</string>
+    <string name="news_brawler">Gevechtsgeschiedenis per brawler: tik er een aan bij Stats voor zijn games, maps en rivalen</string>
+    <string name="news_look">Een nieuwe onderbalk, betere Instellingen en fixes in de hele app</string>
+    <string name="news_gold">In goud: wat Bubble-Supporters krijgen</string>
+    <string name="news_see_supporter">Bekijk wat Supporters krijgen</string>
+    <string name="news_ok">Begrepen</string>
 </resources>

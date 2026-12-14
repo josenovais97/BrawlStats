@@ -974,4 +974,15 @@
     <string name="sup_all_yours">ทุกอย่างที่คุณมี</string>
     <string name="sup_any_phone">กลับมาได้ในทุกมือถือด้วยบัญชี Google ของคุณ</string>
     <string name="pass_as_supporter">ถ้าเป็นผู้สนับสนุน สัปดาห์นี้คุณจะอยู่ขั้น %1$d</string>
+    <string name="battles_all_brawlers">บรอว์เลอร์ทั้งหมด</string>
+    <string name="battles_brawler_hint">แตะบรอว์เลอร์เพื่อดูแมตช์ แผนที่ และคู่แข่งของตัวนั้น</string>
+    <string name="sup_welcome">ยินดีต้อนรับ ผู้สนับสนุน!</string>
+    <string name="sup_welcome_body">ทุกอย่างด้านล่างเป็นของคุณแล้ว แตะวงแหวน ธีม หรือเอฟเฟกต์เพื่อใช้งาน</string>
+    <string name="news_title">มีอะไรใหม่ใน %1$s</string>
+    <string name="news_rings">วงแหวนใหม่ 4 แบบและเอฟเฟกต์ชนะ 3 แบบ สำหรับผู้สนับสนุนเท่านั้น</string>
+    <string name="news_brawler">ประวัติการต่อสู้ตามบรอว์เลอร์: แตะบรอว์เลอร์ในสถิติเพื่อดูแมตช์ แผนที่ และคู่แข่ง</string>
+    <string name="news_look">แถบด้านล่างใหม่ การตั้งค่าที่ดีขึ้น และการแก้ไขทั่วทั้งแอป</string>
+    <string name="news_gold">สีทอง: สิ่งที่ผู้สนับสนุน Bubble ได้รับ</string>
+    <string name="news_see_supporter">ดูสิ่งที่ผู้สนับสนุนได้รับ</string>
+    <string name="news_ok">เข้าใจแล้ว</string>
 </resources>

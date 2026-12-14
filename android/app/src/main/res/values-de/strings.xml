@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Alles, was du hast</string>
     <string name="sup_any_phone">Kommt auf jedem Handy mit deinem Google-Konto zurück.</string>
     <string name="pass_as_supporter">Als Unterstützer wärst du diese Woche auf Stufe %1$d</string>
+    <string name="battles_all_brawlers">Alle Brawler</string>
+    <string name="battles_brawler_hint">Tippe auf einen Brawler für seine Spiele, Maps und Gegner</string>
+    <string name="sup_welcome">Willkommen, Unterstützer!</string>
+    <string name="sup_welcome_body">Alles hier unten gehört jetzt dir. Tippe auf einen Ring, ein Theme oder einen Effekt, um ihn anzulegen.</string>
+    <string name="news_title">Neu in %1$s</string>
+    <string name="news_rings">4 neue Ringe und 3 Siegeseffekte, nur für Unterstützer</string>
+    <string name="news_brawler">Kampfverlauf nach Brawler: Tippe in der Statistik auf einen für seine Spiele, Maps und Gegner</string>
+    <string name="news_look">Neue untere Leiste, bessere Einstellungen und Fehlerbehebungen in der ganzen App</string>
+    <string name="news_gold">In Gold: was Bubble-Unterstützer bekommen</string>
+    <string name="news_see_supporter">Ansehen, was Unterstützer bekommen</string>
+    <string name="news_ok">Verstanden</string>
 </resources>

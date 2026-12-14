@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Semua yang anda ada</string>
     <string name="sup_any_phone">Kembali pada mana-mana telefon dengan akaun Google anda.</string>
     <string name="pass_as_supporter">Sebagai Penyokong anda di tahap %1$d minggu ini</string>
+    <string name="battles_all_brawlers">Semua brawler</string>
+    <string name="battles_brawler_hint">Ketik brawler untuk perlawanan, peta dan pesaingnya</string>
+    <string name="sup_welcome">Selamat datang, Penyokong!</string>
+    <string name="sup_welcome_body">Semua di bawah kini milik anda. Ketik cincin, tema atau kesan untuk memakainya.</string>
+    <string name="news_title">Baharu dalam %1$s</string>
+    <string name="news_rings">4 cincin baharu dan 3 kesan kemenangan, khas untuk Penyokong</string>
+    <string name="news_brawler">Sejarah pertarungan ikut brawler: ketik satu dalam Statistik untuk perlawanan, peta dan pesaingnya</string>
+    <string name="news_look">Bar bawah baharu, Tetapan yang lebih baik dan pembaikan di seluruh aplikasi</string>
+    <string name="news_gold">Warna emas: apa yang Penyokong Bubble dapat</string>
+    <string name="news_see_supporter">Lihat apa yang Penyokong dapat</string>
+    <string name="news_ok">Faham</string>
 </resources>

@@ -974,4 +974,15 @@
     <string name="sup_all_yours">가진 모든 것</string>
     <string name="sup_any_phone">같은 Google 계정이면 어떤 폰에서도 복원돼요.</string>
     <string name="pass_as_supporter">서포터라면 이번 주 티어 %1$d예요</string>
+    <string name="battles_all_brawlers">모든 브롤러</string>
+    <string name="battles_brawler_hint">브롤러를 탭하면 그 브롤러의 경기, 맵, 라이벌을 볼 수 있어요</string>
+    <string name="sup_welcome">서포터가 된 걸 환영해요!</string>
+    <string name="sup_welcome_body">아래의 모든 게 이제 당신 거예요. 링, 테마, 효과를 탭해서 장착하세요.</string>
+    <string name="news_title">%1$s의 새 기능</string>
+    <string name="news_rings">서포터 전용 새 링 4개와 승리 효과 3개</string>
+    <string name="news_brawler">브롤러별 전투 기록: 기록에서 브롤러를 탭하면 경기, 맵, 라이벌을 볼 수 있어요</string>
+    <string name="news_look">새 하단 바, 더 좋아진 설정, 앱 전체 수정</string>
+    <string name="news_gold">금색: Bubble 서포터 혜택</string>
+    <string name="news_see_supporter">서포터 혜택 보기</string>
+    <string name="news_ok">확인</string>
 </resources>

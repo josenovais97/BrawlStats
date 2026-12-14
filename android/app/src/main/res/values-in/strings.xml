@@ -974,4 +974,15 @@
     <string name="sup_all_yours">Semua yang kamu punya</string>
     <string name="sup_any_phone">Kembali di HP mana pun dengan akun Google-mu.</string>
     <string name="pass_as_supporter">Sebagai Pendukung kamu di tingkat %1$d minggu ini</string>
+    <string name="battles_all_brawlers">Semua brawler</string>
+    <string name="battles_brawler_hint">Ketuk brawler untuk melihat pertandingan, peta, dan rivalnya</string>
+    <string name="sup_welcome">Selamat datang, Pendukung!</string>
+    <string name="sup_welcome_body">Semua di bawah ini sekarang milikmu. Ketuk cincin, tema, atau efek untuk memakainya.</string>
+    <string name="news_title">Baru di %1$s</string>
+    <string name="news_rings">4 cincin baru dan 3 efek kemenangan, khusus Pendukung</string>
+    <string name="news_brawler">Riwayat Laga per brawler: ketuk satu di Statistik untuk pertandingan, peta, dan rivalnya</string>
+    <string name="news_look">Bilah bawah baru, Pengaturan yang lebih baik, dan perbaikan di seluruh aplikasi</string>
+    <string name="news_gold">Warna emas: yang didapat Pendukung Bubble</string>
+    <string name="news_see_supporter">Lihat yang didapat Pendukung</string>
+    <string name="news_ok">Mengerti</string>
 </resources>
