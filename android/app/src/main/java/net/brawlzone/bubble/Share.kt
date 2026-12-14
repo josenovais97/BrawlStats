@@ -93,7 +93,7 @@ object Share {
      * phone counted, as for a season, with the top brawlers by name in the
      * app's language (the season card's `top`).
      */
-    fun year(activity: Activity, y: YearReview.Data, onBusy: (Boolean) -> Unit = {}) {
+    internal fun year(activity: Activity, y: YearReview.Data, onBusy: (Boolean) -> Unit = {}) {
         val tag = Account.tag(activity).ifEmpty { return }
         val meta = Battles.meta(activity)
         val top = org.json.JSONArray().apply {
