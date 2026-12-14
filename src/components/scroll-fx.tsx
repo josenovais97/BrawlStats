@@ -44,6 +44,12 @@ export function ScrollFx() {
 
   useEffect(() => {
     if (/^\/(?:es\/|pt\/)?bubble\/(?:panel|test)/.test(path)) return;
+    // Nor on the app's own pages (/daily-challenge/app, /giveaway/app,
+    // /player/<tag>/app) or anywhere the Bubble app shows the site
+    // (2026-12-14, owner: Classic and Shadow "don't load, it's just the bg").
+    // In the app's WebView the observer never reported those two boards in
+    // view, so they stayed hidden under fx-ready; an app screen just shows.
+    if (/\/app\/?$/.test(path) || 'BrawlZoneTab' in window) return;
     if (!('IntersectionObserver' in window)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // Nor for crawlers, which snapshot without scrolling (see isAutomated).
