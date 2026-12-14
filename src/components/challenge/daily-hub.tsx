@@ -19,6 +19,7 @@ import {
   recordPlay,
 } from '@/lib/brawldle-stats';
 import { type DayTally, TALLY_MIN_PLAYERS } from '@/lib/brawldle-tally';
+import { appShare, copyText } from '@/lib/app-share';
 
 /**
  * Three puzzles a day (2026-10-22): the classic clue board, Shadow and Zoom.
@@ -268,6 +269,8 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
 
   async function share() {
     const text = shareText();
+    // Inside the Bubble app: its own share sheet (the WebView has none).
+    if (appShare(text)) return;
     // The phone's own share sheet first: that is WhatsApp, in one tap.
     if (typeof navigator !== 'undefined' && navigator.share && /Mobi|Android/i.test(navigator.userAgent)) {
       try {
@@ -277,13 +280,11 @@ export function DailyHub({ date: renderedDate, picker }: { date: string; picker:
         /* Dismissed: fall through to the clipboard. */
       }
     }
-    navigator.clipboard?.writeText(text).then(
-      () => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      },
-      () => {},
-    );
+    void copyText(text).then((done) => {
+      if (!done) return;
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
   }
 
   return (

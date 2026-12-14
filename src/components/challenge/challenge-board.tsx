@@ -20,6 +20,7 @@ import {
 import { TIER_COLOR } from '@/lib/tiers';
 import type { Tier } from '@/types/stats';
 import { useT } from '@/components/i18n/use-t';
+import { appShare, copyText } from '@/lib/app-share';
 
 /**
  * The board.
@@ -518,13 +519,15 @@ export function ChallengeBoard({
       ...rows,
       'brawlzone.net/daily-challenge',
     ].join('\n');
-    navigator.clipboard?.writeText(text).then(
-      () => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      },
-      () => setError(t('Could not copy. Select the grid and copy it by hand.')),
-    );
+    if (appShare(text)) return;
+    void copyText(text).then((done) => {
+      if (!done) {
+        setError(t('Could not copy. Select the grid and copy it by hand.'));
+        return;
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
   }
 
   // Nothing until localStorage has been read, or a solved board flashes as

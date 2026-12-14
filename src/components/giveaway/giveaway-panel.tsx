@@ -14,6 +14,7 @@ import { readRecentSearches, serverRecentSearches, subscribeRecentSearches } fro
 import { isValidTag, normalizeTag } from '@/lib/tags';
 import { haptic } from '@/lib/haptics';
 import { TELEGRAM_URL, WHATSAPP_URL } from '@/lib/site';
+import { appShare, copyText } from '@/lib/app-share';
 
 /**
  * The giveaway's interactive half (2026-10-27): the entry form, then the
@@ -372,7 +373,14 @@ function MyEntries({ status, onChange }: { status: Status; onChange: () => Promi
   const share = encodeURIComponent(t('Free Brawl Stars skins to win: {skins}. Enter here:', { skins: prizeNames(prizesLeft()) }) + ' ' + link);
 
   function copy(text: string, what: string) {
-    navigator.clipboard?.writeText(text).then(() => setCopied(what)).catch(() => {});
+    // Inside the Bubble app: its share sheet, which has Copy too.
+    if (appShare(text)) {
+      setCopied(what);
+      return;
+    }
+    void copyText(text).then((done) => {
+      if (done) setCopied(what);
+    });
   }
 
   return (
