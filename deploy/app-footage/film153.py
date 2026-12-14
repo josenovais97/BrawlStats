@@ -363,7 +363,44 @@ def arabic_year():
     prefs('brawlzone-lang', '<string name="lang">en</string>')
 
 
-for name, f in (('year', year), ('stats', stats), ('rings', rings_line), ('ar', arabic_year), ('free', free_year)):
+def settings_pages():
+    """Settings: the list, then each group."""
+    stop(); front(12); nav('home', wait=5)
+    tap(id='home_settings', wait=4, xy=(980, 215))
+    shot('g0_settings'); down('g0_settings_down', 2); top()
+    for i, name in enumerate(('Account', 'Alerts', 'Look', 'Widgets', 'App')):
+        if tap(has=name, wait=3):
+            shot(f'g{i + 1}_{name.lower()}'); down(f'g{i + 1}_{name.lower()}_down', 2)
+            back()
+    back()
+
+
+def daily_tab():
+    """The daily challenge as the app shows it: open, type, guess, the other puzzles."""
+    stop(); front(12); nav('home', wait=5)
+    tap(has='Daily challenge', wait=10, xy=(290, 1760))
+    shot('h0_daily'); down('h0_daily_down', 3)
+    top()
+    tap(has='Tap a face', wait=2, xy=(540, 1580))
+    sh('input text Sh'); time.sleep(2)
+    shot('h1_typing')
+    sh('input keyevent 66'); time.sleep(3)
+    shot('h2_guess')
+    back(); time.sleep(1)
+    shot('h3_after_back')
+    for i in range(3):
+        swipe(1700, 900, 600)
+        shot(f'h4_scroll{i}')
+    record('h5_daily_clip', 20, lambda: (time.sleep(1), [swipe(1800, 700, 500) for _ in range(4)], [swipe(700, 1800, 500) for _ in range(4)]))
+
+
+def home_full():
+    stop(); front(12); nav('home', wait=6)
+    shot('k0_home')
+    down('k0_home_down', 5)
+
+
+for name, f in (('home', home_full), ('settings', settings_pages), ('daily', daily_tab)):
     step(name, f)
 sh('input keyevent 3')
 
