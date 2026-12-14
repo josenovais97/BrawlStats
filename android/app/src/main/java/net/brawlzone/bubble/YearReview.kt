@@ -15,7 +15,7 @@ import java.time.ZoneId
  * January comes). Everyone sees the first page; the rest and the card to
  * share are a Supporter's (YearActivity).
  */
-internal object YearReview {
+object YearReview {
     const val MIN_GAMES = 20
 
     data class Top(val brawler: Int, val games: Int, val wins: Int)
