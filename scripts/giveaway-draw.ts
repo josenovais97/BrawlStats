@@ -23,7 +23,9 @@
  *
  * Bubble Supporters who did not enter are in with one ticket each (2026-12-14,
  * lib/giveaway-draw supporterEntries): the apps kept for games in the last 45
- * days and the Supporter badges, both from before the draw time. They have no
+ * days and the Supporter badges, both from before the draw time, and only
+ * purchases Google confirmed as paid or promo (lib/play-purchase; badges from
+ * before 2026-12-15 count as confirmed: the three known then were real). They have no
  * email, so WINNERS marks them `supporter` and the wrapper leaves the skin
  * for their app (giveaway_prizes) instead of mailing it.
  *
@@ -33,6 +35,10 @@
  */
 import { GIVEAWAY, PRIZES, entriesFor } from '@/lib/giveaway';
 import { drawWinners, supporterEntries, ticketsFor } from '@/lib/giveaway-draw';
+import { GOOD_STATES } from '@/lib/play-purchase';
+
+/** Badges from before Google checked purchases (2026-12-14: all three known, none fake) count as checked. */
+const CHECKED_FROM = new Date('2026-12-15T00:00:00Z');
 import { isOptedOut } from '@/lib/opted-out';
 import { getPrisma } from '@/lib/prisma';
 
@@ -76,13 +82,19 @@ async function main(): Promise<void> {
   const cutoff = early ? Math.min(at, Date.now()) : at;
   const entered = await prisma.giveawayEntry.findMany({ where: { giveaway: GIVEAWAY.id, createdAt: { lt: new Date(cutoff) } } });
   const before = new Date(cutoff);
-  const [keptApps, badges] = await Promise.all([
+  const [keptAll, badgesAll, checked] = await Promise.all([
     prisma.keptPlayer.findMany({
       where: { createdAt: { lt: before }, seenAt: { gte: new Date(cutoff - 45 * 86_400_000) } },
-      select: { tag: true, name: true },
+      select: { tag: true, name: true, tokenHash: true, createdAt: true },
     }),
-    prisma.bubbleSupporter.findMany({ where: { createdAt: { lt: before } }, select: { tag: true } }),
+    prisma.bubbleSupporter.findMany({ where: { createdAt: { lt: before } }, select: { tag: true, tokenHash: true, createdAt: true } }),
+    prisma.playPurchase.findMany({ where: { state: { in: [...GOOD_STATES] } }, select: { tokenHash: true } }),
   ]);
+  // Only purchases Google confirmed (lib/play-purchase), or badges from before the check existed.
+  const paid = new Set(checked.map((c) => c.tokenHash));
+  const real = (r: { tokenHash: string; createdAt: Date }) => paid.has(r.tokenHash) || r.createdAt < CHECKED_FROM;
+  const keptApps = keptAll.filter(real);
+  const badges = badgesAll.filter(real);
   const autoTags = [...new Set([...keptApps.map((k) => k.tag), ...badges.map((b) => b.tag)])];
   const known = new Map((await prisma.playerName.findMany({ where: { tag: { in: autoTags } }, select: { tag: true, name: true } })).map((p) => [p.tag, p.name]));
   const keptName = new Map(keptApps.map((k) => [k.tag, k.name]));

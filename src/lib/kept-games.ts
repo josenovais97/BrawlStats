@@ -2,6 +2,7 @@ import { getBattleLog } from '@/lib/bs-api';
 import { type BattleGame, battleFromLog } from '@/lib/bubble-battles';
 import { isSupporterToken, tokenHash } from '@/lib/bubble-supporter';
 import { isOptedOut } from '@/lib/opted-out';
+import { BAD_STATES, purchaseVerdict } from '@/lib/play-purchase';
 import { getPrisma } from '@/lib/prisma';
 import { getStoredBattles } from '@/lib/stats';
 
@@ -62,6 +63,12 @@ export async function registerKept(tag: string, token: unknown, name?: string | 
   const row = await prisma.keptPlayer.findUnique({ where: { tag } });
   const quiet = Date.now() - QUIET_DAYS * 86_400_000;
   if (row && row.tokenHash !== hash && row.seenAt.getTime() > quiet) return 'denied';
+  // Only a purchase Google does not refuse (lib/play-purchase; no key, no check).
+  const verdict = await purchaseVerdict(token);
+  if (verdict && BAD_STATES.includes(verdict)) {
+    await prisma.keptPlayer.deleteMany({ where: { tag, tokenHash: hash } }).catch(() => undefined);
+    return 'denied';
+  }
   await prisma.keptPlayer.upsert({
     where: { tag },
     create: { tag, tokenHash: hash, name: cleanName ?? null },

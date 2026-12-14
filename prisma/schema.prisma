@@ -945,6 +945,17 @@ model BubbleSupporter {
   @@map("bubble_supporters")
 }
 
+/// What Google Play says about a Supporter purchase (2026-12-14, lib/play-purchase).
+/// Keyed by the token's SHA-256, like every other table; the token itself is
+/// never kept. state: paid | promo | test | refunded | pending | refused.
+model PlayPurchase {
+  tokenHash String   @id @map("token_hash")
+  state     String
+  checkedAt DateTime @default(now()) @map("checked_at")
+
+  @@map("play_purchases")
+}
+
 /// Profile views per tag and day (2026-12-02), see lib/profile-views.
 /// Bubble Supporters whose games the server keeps (2026-12-14, owner: "every
 /// game kept"). The app registers with its Play purchase token, badge or no

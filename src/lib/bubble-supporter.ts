@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { playerIconUrl } from '@/lib/brawlapi';
 import { getPlayer } from '@/lib/bs-api';
 import { isOptedOut } from '@/lib/opted-out';
+import { BAD_STATES, purchaseVerdict } from '@/lib/play-purchase';
 import { getPrisma } from '@/lib/prisma';
 import { slugBase, slugCandidate } from '@/lib/profile-slug';
 import { SITE_URL } from '@/lib/site';
@@ -67,6 +68,13 @@ export async function setSupporter(
   if (isOptedOut(tag)) return 'bad';
   const tokenHashed = tokenHash(token);
   if (on) {
+    // Google's word on the purchase, once the key is set (lib/play-purchase):
+    // a made-up, refunded or unpaid one puts no badge up, and takes its own down.
+    const verdict = await purchaseVerdict(token);
+    if (verdict && BAD_STATES.includes(verdict)) {
+      await prisma.bubbleSupporter.deleteMany({ where: { tag, tokenHash: tokenHashed } }).catch(() => undefined);
+      return 'denied';
+    }
     await prisma.bubbleSupporter.upsert({
       where: { tag },
       create: { tag, tokenHash: tokenHashed, status: status ?? null, cover: cover ?? null, theme: theme ?? null, ring: ring ?? null },
