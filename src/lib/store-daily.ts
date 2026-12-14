@@ -32,18 +32,21 @@ export function timeLeft(ms: number): { h: number; m: number } {
   return { h: Math.floor(minutes / 60), m: minutes % 60 };
 }
 
-/** The week the daily reward is also announced (owner's trial): the same dates as deploy/bin/brawlzone-daily-gift. */
-export const DAILY_ALERT_DAYS = { from: '2026-11-25', to: '2026-12-01' };
+/**
+ * When the daily reward is also announced: a one-week trial (2026-11-25 to
+ * 2026-12-01), then on for good from 2026-12-14 (owner). The same dates as
+ * deploy/bin/brawlzone-daily-gift; `to: null` means no end.
+ */
+export const DAILY_ALERT_DAYS: { from: string; to: string | null } = { from: '2026-12-14', to: null };
 
 /**
- * Whether the Bubble app is told about today's reward at `ms`: in the trial
- * week, from 15:00 UTC (08:00 is the middle of the night in America) until two
+ * Whether the Bubble app is told about today's reward at `ms`: from 15:00 UTC (08:00 is the middle of the night in America) until two
  * hours before it changes, so a phone that checks late is not sent to a reward
  * about to go.
  */
 export function dailyAlertOn(ms: number): boolean {
   const day = storeDay(ms);
-  if (day < DAILY_ALERT_DAYS.from || day > DAILY_ALERT_DAYS.to) return false;
+  if (day < DAILY_ALERT_DAYS.from || (DAILY_ALERT_DAYS.to !== null && day > DAILY_ALERT_DAYS.to)) return false;
   const left = nextStoreReset(ms) - ms;
   return left <= 17 * HOUR && left >= 2 * HOUR;
 }

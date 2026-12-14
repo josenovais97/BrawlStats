@@ -33,27 +33,26 @@ test("the card links only to Supercell's own store", () => {
   }
 });
 
-test('the app is told from 15:00 UTC until two hours before the change, in the trial week only', () => {
+test('the app is told from 15:00 UTC until two hours before the change, from the day it was turned on', () => {
   for (const [when, on] of [
-    ['2026-11-24T16:00:00Z', false], // the day before it starts
-    ['2026-11-25T08:30:00Z', false],
-    ['2026-11-25T14:59:00Z', false],
-    ['2026-11-25T15:00:00Z', true],
-    ['2026-11-26T05:59:00Z', true], // still the 25th's reward
-    ['2026-11-26T06:01:00Z', false],
-    ['2026-11-26T08:01:00Z', false],
-    ['2026-12-01T20:00:00Z', true],
-    ['2026-12-02T05:00:00Z', true], // the last day's reward
-    ['2026-12-02T15:00:00Z', false],
+    ['2026-12-01T20:00:00Z', false], // the trial week is over
+    ['2026-12-13T16:00:00Z', false], // the day before it is back
+    ['2026-12-14T08:30:00Z', false],
+    ['2026-12-14T14:59:00Z', false],
+    ['2026-12-14T15:00:00Z', true],
+    ['2026-12-15T05:59:00Z', true], // still the 14th's reward
+    ['2026-12-15T06:01:00Z', false],
+    ['2026-12-15T08:01:00Z', false],
+    ['2027-06-01T20:00:00Z', true], // no end
   ] as const) {
     assert.equal(dailyAlertOn(at(when)), on, when);
   }
 });
 
-test('the server script and the app use the same trial week', () => {
+test('the server script and the app use the same dates', () => {
   const script = readFileSync('deploy/bin/brawlzone-daily-gift', 'utf8');
-  assert.match(script, new RegExp(`^TRIAL_START=${DAILY_ALERT_DAYS.from}$`, 'm'));
-  assert.match(script, new RegExp(`^TRIAL_END=${DAILY_ALERT_DAYS.to}$`, 'm'));
+  assert.match(script, new RegExp(`^ALERTS_FROM=${DAILY_ALERT_DAYS.from}$`, 'm'));
+  assert.match(script, new RegExp(`^ALERTS_TO=${DAILY_ALERT_DAYS.to ?? ''}$`, 'm'));
 });
 
 test('the Black Friday note goes away by itself', () => {

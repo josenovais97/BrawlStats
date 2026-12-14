@@ -10,18 +10,19 @@
 # 1. feeds, as soon as it is known: the Discord servers that took it with
 #    /rewards-feed, and our Telegram channels. They asked for it, and both are
 #    silent.
-# 2. alerts, a one-week trial (owner), 2026-11-25 to 2026-12-01, then it stops
-#    by itself: after 15:00 UTC, a push to browsers that asked for reward
+# 2. alerts: a one-week trial (2026-11-25 to 2026-12-01, 32 taps from the
+#    pushes, subscribers 69 -> 93), then on for good from 2026-12-14 (owner).
+#    After 15:00 UTC, a push to browsers that asked for reward
 #    alerts and one line in our Discord's general, no ping. 15:00 and not
 #    08:00, when the reward changes: that is the middle of the night in
 #    America, and a reward with 17 hours left needs no hurry. The Bubble app
 #    announces it too, by itself, from /api/bubble/alerts
-#    (src/lib/store-daily.ts has the same week). No videos: the same one every
+#    (src/lib/store-daily.ts has the same dates; an empty ALERTS_TO = no end). No videos: the same one every
 #    day would be repetitive, and the upload limits are already nearly used up.
 set -uo pipefail
 
-TRIAL_START=2026-11-25
-TRIAL_END=2026-12-01
+ALERTS_FROM=2026-12-14
+ALERTS_TO=
 SEND_AFTER_HOUR=15
 
 REPO=/home/ubuntu/brawlstats
@@ -34,7 +35,7 @@ dry=0
 [ "${1:-}" = "--dry-run" ] && dry=1
 
 # "day<TAB>name<TAB>url<TAB>parts due" when there is something to send, nothing otherwise.
-todo=$(python3 - "$DAILY" "$MARK" "$TRIAL_START" "$TRIAL_END" "$SEND_AFTER_HOUR" "$dry" <<'PY'
+todo=$(python3 - "$DAILY" "$MARK" "$ALERTS_FROM" "$ALERTS_TO" "$SEND_AFTER_HOUR" "$dry" <<'PY'
 import datetime, json, sys
 daily_path, mark_path, start, end, hour, dry = sys.argv[1:7]
 now = datetime.datetime.now(datetime.timezone.utc)
@@ -56,7 +57,7 @@ parts = []
 if dry == '1' or now.strftime('%Y-%m-%d') == day:
     if due('feeds'):
         parts.append('feeds')
-    if due('alerts') and (dry == '1' or (start <= day <= end and now.hour >= int(hour))):
+    if due('alerts') and (dry == '1' or (start <= day and (not end or day <= end) and now.hour >= int(hour))):
         parts.append('alerts')
 if parts:
     print(day, d['name'], d.get('url') or 'https://store.supercell.com/brawlstars', ','.join(parts), sep='\t')
