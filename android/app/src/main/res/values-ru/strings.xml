@@ -890,13 +890,11 @@
     <string name="fx_snow">Снег</string>
     <string name="sup_kept">Каждый бой сохраняется навсегда, на любом телефоне</string>
     <string name="sup_giveaway">Билет в каждом розыгрыше, без регистрации</string>
-    <string name="records_title">Твои рекорды</string>
-    <string name="records_streak">Самая длинная серия побед</string>
-    <string name="records_wins">Побед: %1$d</string>
+    <string name="records_title">Твои лучшие</string>
     <string name="records_best_day">Лучший день</string>
-    <string name="records_busiest">Больше всего боёв за день</string>
     <string name="records_best_brawler">Лучший: %1$s</string>
-    <string name="records_locked">Спонсоры видят свои рекорды по всем сохранённым боям.</string>
-    <string name="records_offer">Bubble Supporter сохраняет каждый твой бой и показывает рекорды: самую длинную серию побед, лучший день и лучшего бойца.</string>
-    <string name="sup_records">Твои рекорды: самая длинная серия, лучший день, лучший боец</string>
+    <string name="records_locked">Спонсоры видят свои лучшие результаты по всем сохранённым боям.</string>
+    <string name="records_offer">Bubble Supporter сохраняет каждый твой бой и показывает лучшие результаты: лучший день, лучшего бойца и лучшую карту.</string>
+    <string name="sup_records">Твои лучшие: день, боец и карта</string>
+    <string name="records_best_map">Лучшая карта: %1$s</string>
 </resources>

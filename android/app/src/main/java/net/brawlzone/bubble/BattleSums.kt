@@ -77,10 +77,12 @@ internal object BattleSums {
     }
 
     /**
-     * A Supporter's records (1.53): over every game kept, the longest run of
-     * wins, the day with the most games, the best day (five games or more)
-     * and the best brawler (fifteen games or more). Draws neither make nor
-     * break a run. Days in [zone].
+     * A Supporter's all-time bests (1.53): over every game kept, the best day
+     * (five games or more), the best brawler (fifteen games or more) and the
+     * best map (ten games or more). The longest run of wins and the busiest
+     * day are worked out too, but the free Records (Records.kt, My season)
+     * already show those, so the card leaves them out. Draws neither make
+     * nor break a run. Days in [zone].
      */
     class Records(
         val streak: Int,
@@ -88,8 +90,9 @@ internal object BattleSums {
         val busiest: Pair<java.time.LocalDate, Rate>?,
         val bestDay: Pair<java.time.LocalDate, Rate>?,
         val bestBrawler: Pair<Int, Rate>?,
+        val bestMap: Pair<String, Rate>?,
     ) {
-        val any get() = streak >= 2 || busiest != null || bestDay != null || bestBrawler != null
+        val any get() = bestDay != null || bestBrawler != null || bestMap != null
     }
 
     fun records(list: List<Battles.Game>, zone: java.time.ZoneId): Records {
@@ -114,6 +117,9 @@ internal object BattleSums {
         val brawlers = HashMap<Int, Rate>()
         for (g in list) g.you?.brawler?.takeIf { it > 0 }?.let { brawlers.getOrPut(it) { Rate() }.add(g) }
         val bestBrawler = brawlers.entries.filter { it.value.games >= 15 }.maxWithOrNull(compareBy({ rate(it.value) }, { it.value.games }))?.toPair()
-        return Records(best, bestEnd, busiest, bestDay, bestBrawler)
+        val maps = HashMap<String, Rate>()
+        for (g in list) g.map?.let { maps.getOrPut(it) { Rate() }.add(g) }
+        val bestMap = maps.entries.filter { it.value.games >= 10 }.maxWithOrNull(compareBy({ rate(it.value) }, { it.value.games }, { it.key }))?.toPair()
+        return Records(best, bestEnd, busiest, bestDay, bestBrawler, bestMap)
     }
 }

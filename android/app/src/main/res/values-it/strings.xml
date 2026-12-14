@@ -890,13 +890,11 @@
     <string name="fx_snow">Neve</string>
     <string name="sup_kept">Tutte le partite salvate, per sempre, su qualsiasi telefono</string>
     <string name="sup_giveaway">Un biglietto in ogni estrazione, senza iscriverti</string>
-    <string name="records_title">I tuoi record</string>
-    <string name="records_streak">Serie di vittorie più lunga</string>
-    <string name="records_wins">%1$d vittorie</string>
+    <string name="records_title">I tuoi migliori</string>
     <string name="records_best_day">Giorno migliore</string>
-    <string name="records_busiest">Più partite in un giorno</string>
     <string name="records_best_brawler">Migliore: %1$s</string>
-    <string name="records_locked">I Sostenitori vedono i loro record da tutte le partite salvate.</string>
-    <string name="records_offer">Bubble Supporter salva ogni partita che giochi e mostra i tuoi record: serie di vittorie più lunga, giorno migliore e brawler migliore.</string>
-    <string name="sup_records">I tuoi record: serie più lunga, giorno migliore, brawler migliore</string>
+    <string name="records_locked">I Sostenitori vedono i loro migliori risultati da tutte le partite salvate.</string>
+    <string name="records_offer">Bubble Supporter salva ogni partita che giochi e mostra i tuoi migliori risultati: giorno, brawler e mappa migliori.</string>
+    <string name="sup_records">I tuoi migliori: giorno, brawler e mappa</string>
+    <string name="records_best_map">Mappa migliore: %1$s</string>
 </resources>

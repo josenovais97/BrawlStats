@@ -890,13 +890,11 @@
     <string name="fx_snow">Sneeuw</string>
     <string name="sup_kept">Elke game bewaard, voor altijd, op elke telefoon</string>
     <string name="sup_giveaway">Een lot in elke trekking, zonder in te schrijven</string>
-    <string name="records_title">Jouw records</string>
-    <string name="records_streak">Langste winreeks</string>
-    <string name="records_wins">%1$d overwinningen</string>
+    <string name="records_title">Je beste resultaten</string>
     <string name="records_best_day">Beste dag</string>
-    <string name="records_busiest">Meeste games op één dag</string>
     <string name="records_best_brawler">Beste: %1$s</string>
-    <string name="records_locked">Supporters zien hun records uit elke bewaarde game.</string>
-    <string name="records_offer">Bubble Supporter bewaart elke game die je speelt en toont je records: langste winreeks, beste dag en beste brawler.</string>
-    <string name="sup_records">Jouw records: langste reeks, beste dag, beste brawler</string>
+    <string name="records_locked">Supporters zien hun beste resultaten uit elke bewaarde game.</string>
+    <string name="records_offer">Bubble Supporter bewaart elke game die je speelt en toont je beste resultaten: beste dag, beste brawler en beste map.</string>
+    <string name="sup_records">Je beste resultaten: dag, brawler en map</string>
+    <string name="records_best_map">Beste map: %1$s</string>
 </resources>

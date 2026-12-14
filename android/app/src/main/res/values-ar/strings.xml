@@ -890,13 +890,11 @@
     <string name="fx_snow">ثلج</string>
     <string name="sup_kept">كل مباراة محفوظة، للأبد، على أي هاتف</string>
     <string name="sup_giveaway">تذكرة في كل سحب، بلا تسجيل</string>
-    <string name="records_title">أرقامك القياسية</string>
-    <string name="records_streak">أطول سلسلة انتصارات</string>
-    <string name="records_wins">%1$d انتصارات</string>
+    <string name="records_title">أفضل نتائجك</string>
     <string name="records_best_day">أفضل يوم</string>
-    <string name="records_busiest">أكثر مباريات في يوم</string>
     <string name="records_best_brawler">الأفضل: %1$s</string>
-    <string name="records_locked">يرى الداعمون أرقامهم القياسية من كل المباريات المحفوظة.</string>
-    <string name="records_offer">Bubble Supporter يحفظ كل مباراة تلعبها ويعرض أرقامك القياسية: أطول سلسلة انتصارات وأفضل يوم وأفضل مقاتل.</string>
-    <string name="sup_records">أرقامك القياسية: أطول سلسلة، أفضل يوم، أفضل مقاتل</string>
+    <string name="records_locked">يرى الداعمون أفضل نتائجهم من كل المباريات المحفوظة.</string>
+    <string name="records_offer">Bubble Supporter يحفظ كل مباراة تلعبها ويعرض أفضل نتائجك: أفضل يوم وأفضل مقاتل وأفضل خريطة.</string>
+    <string name="sup_records">أفضل نتائجك: اليوم والمقاتل والخريطة</string>
+    <string name="records_best_map">أفضل خريطة: %1$s</string>
 </resources>

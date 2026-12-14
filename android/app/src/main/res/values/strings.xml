@@ -898,13 +898,11 @@
     <string name="fx_snow">Snow</string>
     <string name="sup_kept">Every game kept, for good, on any phone</string>
     <string name="sup_giveaway">A ticket in every giveaway draw, without entering</string>
-    <string name="records_title">Your records</string>
-    <string name="records_streak">Longest win streak</string>
-    <string name="records_wins">%1$d wins</string>
+    <string name="records_title">All-time bests</string>
     <string name="records_best_day">Best day</string>
-    <string name="records_busiest">Most games in a day</string>
     <string name="records_best_brawler">Best: %1$s</string>
-    <string name="records_locked">Supporters see their records from every game kept.</string>
-    <string name="records_offer">Bubble Supporter keeps every game you play and shows your records: longest win streak, best day and best brawler.</string>
-    <string name="sup_records">Your records: longest win streak, best day, best brawler</string>
+    <string name="records_locked">Supporters see their all-time bests from every game kept.</string>
+    <string name="records_offer">Bubble Supporter keeps every game you play and shows your all-time bests: best day, best brawler and best map.</string>
+    <string name="sup_records">All-time bests: best day, brawler and map</string>
+    <string name="records_best_map">Best map: %1$s</string>
 </resources>

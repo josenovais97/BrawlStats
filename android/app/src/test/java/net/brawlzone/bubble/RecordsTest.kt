@@ -37,6 +37,9 @@ class RecordsTest {
         assertEquals(LocalDate.of(2026, 12, 1), r.bestDay?.first)
         assertEquals(7, r.bestBrawler?.first)
         assertEquals(15, r.bestBrawler?.second?.games)
+        // Every game here is on map "m": 30 games, 15 wins.
+        assertEquals("m", r.bestMap?.first)
+        assertEquals(15, r.bestMap?.second?.wins)
     }
 
     @Test

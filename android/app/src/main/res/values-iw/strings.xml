@@ -890,13 +890,11 @@
     <string name="fx_snow">שלג</string>
     <string name="sup_kept">כל משחק נשמר, לתמיד, בכל טלפון</string>
     <string name="sup_giveaway">כרטיס בכל הגרלה, בלי להירשם</string>
-    <string name="records_title">השיאים שלכם</string>
-    <string name="records_streak">רצף הניצחונות הארוך ביותר</string>
-    <string name="records_wins">%1$d ניצחונות</string>
+    <string name="records_title">הטובים ביותר שלכם</string>
     <string name="records_best_day">היום הטוב ביותר</string>
-    <string name="records_busiest">הכי הרבה משחקים ביום</string>
     <string name="records_best_brawler">הטוב ביותר: %1$s</string>
-    <string name="records_locked">תומכים רואים את השיאים שלהם מכל המשחקים השמורים.</string>
-    <string name="records_offer">Bubble Supporter שומר כל משחק שאתם משחקים ומראה את השיאים שלכם: רצף הניצחונות הארוך ביותר, היום הטוב ביותר והבראולר הטוב ביותר.</string>
-    <string name="sup_records">השיאים שלכם: הרצף הארוך, היום הטוב, הבראולר הטוב</string>
+    <string name="records_locked">תומכים רואים את התוצאות הטובות ביותר שלהם מכל המשחקים השמורים.</string>
+    <string name="records_offer">Bubble Supporter שומר כל משחק שאתם משחקים ומראה את הטובים ביותר שלכם: היום, הבראולר והמפה.</string>
+    <string name="sup_records">הטובים ביותר שלכם: יום, בראולר ומפה</string>
+    <string name="records_best_map">המפה הטובה ביותר: %1$s</string>
 </resources>

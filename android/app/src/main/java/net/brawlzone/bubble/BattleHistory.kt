@@ -647,9 +647,9 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
 }
 
 /**
- * Records (1.53), a Supporter perk: over every game kept, the longest run of
- * wins, the busiest and the best day, the best brawler. Everyone else sees
- * the same card with the numbers hidden, and a tap to the Supporter page.
+ * All-time bests (1.53), a Supporter perk: over every game kept, the best
+ * day, brawler and map (BattleSums.records). Everyone else sees the same card
+ * with the numbers hidden, and a tap to the Supporter page.
  */
 private fun MainActivity.recordsCard(list: LinearLayout, m: BattleHistory.Model, games: List<Battles.Game>) {
     val on = Supporter.active(this)
@@ -659,9 +659,9 @@ private fun MainActivity.recordsCard(list: LinearLayout, m: BattleHistory.Model,
     val dayFormat = java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale)
     fun line(rate: BattleSums.Rate) = "${rate.wins}–${rate.games - rate.wins}"
     val rows = listOf(
-        Triple(R.drawable.fk_streak, getString(R.string.records_streak), if (r.streak >= 2) getString(R.string.records_wins, r.streak) else null),
         Triple(R.drawable.fk_podium, getString(R.string.records_best_day), r.bestDay?.let { (d, rate) -> "${d.format(dayFormat)} · ${line(rate)}" }),
-        Triple(R.drawable.fk_calendar, getString(R.string.records_busiest), r.busiest?.let { (d, rate) -> "${d.format(dayFormat)} · ${getString(R.string.games_n, rate.games)}" }),
+        Triple(R.drawable.fk_map, r.bestMap?.let { getString(R.string.records_best_map, BattleUi.map(m.meta, it.first) ?: it.first) } ?: getString(R.string.records_best_map, "…"),
+            r.bestMap?.let { (_, rate) -> "${BattleUi.percent(this, rate.wins.toDouble() / rate.games)} · ${line(rate)}" }),
     )
     list.addView(
         Ui.card(this, 2).apply {

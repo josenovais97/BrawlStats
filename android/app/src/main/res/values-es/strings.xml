@@ -890,13 +890,11 @@
     <string name="fx_snow">Nieve</string>
     <string name="sup_kept">Todas tus partidas guardadas, para siempre, en cualquier móvil</string>
     <string name="sup_giveaway">Un boleto en cada sorteo, sin inscribirte</string>
-    <string name="records_title">Tus récords</string>
-    <string name="records_streak">Racha de victorias más larga</string>
-    <string name="records_wins">%1$d victorias</string>
+    <string name="records_title">Tus mejores marcas</string>
     <string name="records_best_day">Mejor día</string>
-    <string name="records_busiest">Más partidas en un día</string>
     <string name="records_best_brawler">Mejor: %1$s</string>
-    <string name="records_locked">Los Colaboradores ven sus récords de todas las partidas guardadas.</string>
-    <string name="records_offer">Bubble Supporter guarda todas las partidas que juegas y muestra tus récords: racha de victorias más larga, mejor día y mejor brawler.</string>
-    <string name="sup_records">Tus récords: racha más larga, mejor día, mejor brawler</string>
+    <string name="records_locked">Los Colaboradores ven sus mejores marcas de todas las partidas guardadas.</string>
+    <string name="records_offer">Bubble Supporter guarda todas las partidas que juegas y muestra tus mejores marcas: mejor día, mejor brawler y mejor mapa.</string>
+    <string name="sup_records">Tus mejores marcas: mejor día, brawler y mapa</string>
+    <string name="records_best_map">Mejor mapa: %1$s</string>
 </resources>
