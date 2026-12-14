@@ -176,6 +176,11 @@
             android:name=".BattleActivity"
             android:exported="false" />
 
+        <!-- The year in review (1.53): a story, its first page for everyone, the rest for Supporters. -->
+        <activity
+            android:name=".YearActivity"
+            android:exported="false" />
+
         <!-- The squad feed (1.42): posts about the player and their friends, with reactions. -->
         <activity
             android:name=".FeedActivity"

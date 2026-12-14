@@ -3,7 +3,6 @@ package net.brawlzone.bubble
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
@@ -77,6 +76,9 @@ internal object Tabs {
         Bar(PROFILE, R.id.nav_profile, R.id.nav_profile_icon, R.id.nav_profile_label),
     )
 
+    /** A tab not open: its picture with most of the colour taken out. */
+    val DIM = android.graphics.ColorMatrixColorFilter(android.graphics.ColorMatrix().apply { setSaturation(0.3f) })
+
     const val PREFS = "brawlzone-home"
 
     /*
@@ -90,6 +92,10 @@ internal object Tabs {
     const val ACTION_OPEN_SQUAD = "net.brawlzone.bubble.OPEN_SQUAD"
     /** 1.50: the recap after a session opens the games it is about. */
     const val ACTION_OPEN_BATTLES = "net.brawlzone.bubble.OPEN_BATTLES"
+    /** 1.53: the Supporter page's perks open what they are about. */
+    const val ACTION_OPEN_BESTS = "net.brawlzone.bubble.OPEN_BESTS"
+    const val ACTION_OPEN_PROFILE = "net.brawlzone.bubble.OPEN_PROFILE"
+    const val ACTION_OPEN_GIVEAWAY = "net.brawlzone.bubble.OPEN_GIVEAWAY"
 
     /** The tab an OPEN_* action asks for, or null for any other intent. */
     fun forAction(action: String?): Int? = when (action) {
@@ -97,6 +103,9 @@ internal object Tabs {
         ACTION_OPEN_SEASON -> SEASON
         ACTION_OPEN_SQUAD -> SQUAD
         ACTION_OPEN_BATTLES -> FEED
+        ACTION_OPEN_BESTS -> FEED.also { BattleHistory.view = BattleHistory.STATS }
+        ACTION_OPEN_PROFILE -> PROFILE
+        ACTION_OPEN_GIVEAWAY -> GIVEAWAY
         else -> null
     }
     const val KEY_PIN_DONE = "pin_done"
@@ -111,11 +120,47 @@ internal fun MainActivity.paintTabs(selected: Int) {
     for (b in Tabs.BAR) {
         val on = b.page == selected
         val color = getColor(if (on) R.color.brand else R.color.muted)
-        findViewById<ImageView>(b.icon).imageTintList = ColorStateList.valueOf(color)
+        // 1.53 (owner: "switch those for fan art"): Fan Kit pictures, in full colour on the open tab, dimmed on the rest.
+        findViewById<ImageView>(b.icon).apply {
+            imageTintList = null
+            colorFilter = if (on) null else Tabs.DIM
+            imageAlpha = if (on) 255 else 190
+            animate().scaleX(if (on) 1.12f else 1f).scaleY(if (on) 1.12f else 1f).setDuration(160).start()
+        }
         findViewById<TextView>(b.label).setTextColor(color)
         findViewById<View>(b.button).isSelected = on
     }
     paintTopBar()
+}
+
+/**
+ * The Profile tab wears the player's own icon, round (1.53, owner: "the home
+ * and profile icons on the bottom menu are square"), with a gold rim while it
+ * is open; a round Fan Kit skull until the app knows whose phone it is.
+ */
+internal fun MainActivity.paintProfileTab(on: Boolean) {
+    val view = findViewById<ImageView>(R.id.nav_profile_icon) ?: return
+    val url = Me.last(this)?.iconUrl?.takeIf { Account.tag(this).isNotEmpty() }
+    if (url == null) {
+        view.clipToOutline = false
+        view.foreground = null
+        view.scaleType = ImageView.ScaleType.FIT_CENTER
+        if (view.tag != null) {
+            view.tag = null
+            view.setImageResource(R.drawable.fk_nav_profile)
+        }
+        return
+    }
+    view.scaleType = ImageView.ScaleType.CENTER_CROP
+    view.outlineProvider = object : android.view.ViewOutlineProvider() {
+        override fun getOutline(v: View, outline: android.graphics.Outline) = outline.setOval(0, 0, v.width, v.height)
+    }
+    view.clipToOutline = true
+    view.foreground = android.graphics.drawable.GradientDrawable().apply {
+        shape = android.graphics.drawable.GradientDrawable.OVAL
+        setStroke(Ui.px(this@paintProfileTab, 2), if (on) Ui.GOLD else 0xFF5A6A9E.toInt())
+    }
+    if (view.tag != url) Ui.load(this, view, url)
 }
 
 // ------------------------------------------------------------------ Home
@@ -126,6 +171,8 @@ internal fun MainActivity.paintHome() {
     findViewById<View>(R.id.first_run).visibility = if (Welcome.wasBubbleUsed(this)) View.GONE else View.VISIBLE
     paintTopBar()
     paintHomeHero(me, tag)
+    paintHomePrize()
+    paintHomeYear()
     paintStart()
     paintHomeStreak()
     paintHomeTiles()
@@ -241,11 +288,42 @@ internal fun MainActivity.paintAdsOffer() {
     if (holder.childCount == 0) {
         holder.addView(Rings.preview(this, Rings.SUPPORTER, (40 * resources.displayMetrics.density).toInt(), spin = true))
     }
+    // 1.53: one perk at a time, a different one each day, over the price; the
+    // whole list was one long sentence nobody read to the end.
     val price = Ads.price()
-    findViewById<TextView>(R.id.ads_offer_body).text =
-        if (price != null) getString(R.string.ads_offer_body, price) else getString(R.string.ads_offer_body_noprice)
+    val today = java.time.LocalDate.now()
+    val perks = listOfNotNull(
+        getString(R.string.sup_year).takeIf { YearReview.yearOn(today) != null },
+        getString(R.string.sup_kept),
+        getString(R.string.sup_giveaway),
+        Rings.next(today)?.let { (r, day) ->
+            getString(R.string.ring_next, getString(r.name), day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(AppLang.locale(AppLang.current(this)))))
+        },
+        getString(R.string.sup_no_ads),
+        getString(R.string.sup_records),
+        getString(R.string.sup_profile),
+        getString(R.string.sup_xp),
+    )
+    // 1.53: what is already waiting for this player comes first, on alternate days.
+    val tag = Account.tag(this)
+    val mine = listOfNotNull(
+        HomeYear.data?.takeIf { it.second == tag }?.first?.let { y ->
+            getString(R.string.sup_wait_story, YearActivity.title(this, y), java.text.NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this))).format(y.games))
+        },
+        tag.takeIf { it.isNotEmpty() }?.let { Season.archived(this, it).size }?.takeIf { it > 0 }?.let { getString(R.string.sup_wait_seasons, it) },
+    )
+    val perk = if (mine.isNotEmpty() && today.toEpochDay() % 2 == 0L) mine[((today.toEpochDay() / 2) % mine.size).toInt()]
+        else perks[(today.toEpochDay() % perks.size).toInt()]
+    val gold = android.text.SpannableString(perk).apply {
+        setSpan(android.text.style.ForegroundColorSpan(Ui.GOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    }
+    findViewById<TextView>(R.id.ads_offer_body).text = android.text.SpannableStringBuilder(gold).append("\n").append(
+        if (price != null) "$price · ${getString(R.string.sup_once)}" else getString(R.string.sup_once),
+    )
     findViewById<View>(R.id.ads_offer_later).setOnClickListener {
-        prefs.edit().putLong(Tabs.KEY_ADS_OFFER_UNTIL, System.currentTimeMillis() + 14L * 24 * 60 * 60 * 1000).apply()
+        // 1.53: back after 5 days (was 14), owner: "show it more often".
+        prefs.edit().putLong(Tabs.KEY_ADS_OFFER_UNTIL, System.currentTimeMillis() + 5L * 24 * 60 * 60 * 1000).apply()
         card.visibility = View.GONE
     }
     findViewById<View>(R.id.ads_offer_buy).setOnClickListener { SupporterActivity.open(this, "home_card") }

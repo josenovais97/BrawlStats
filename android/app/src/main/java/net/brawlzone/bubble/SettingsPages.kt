@@ -114,8 +114,92 @@ internal fun MainActivity.paintSettingsPages() {
             },
         ).below(12),
     )
-    if (Ads.SOLD) menu.addView(adsCard())
+    if (Ads.SOLD) {
+        menu.addView(supporterCard().below(12))
+        menu.addView(adsCard())
+    }
     gameType(menu)
+}
+
+/**
+ * Bubble Supporter at the top of Settings (1.53, owner: "settings page should
+ * be improved, it's kinda meh"), in gold, where it was a plain row under the
+ * tiles. Not one yet: what it gives, a perk to a line, and the price on the
+ * button. A Supporter: their ring and the way to everything it opens.
+ */
+private fun MainActivity.supporterCard(): View {
+    val supporter = Ads.removed(this)
+    val card = Ui.column(this, 10).apply {
+        background = android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+            intArrayOf(0xFF5C3B00.toInt(), 0xFF2B1850.toInt()),
+        ).apply {
+            cornerRadius = Ui.px(this@supporterCard, 22).toFloat()
+            setStroke(Ui.px(this@supporterCard, 3), Ui.GOLD)
+        }
+        val p = Ui.px(this@supporterCard, 16)
+        setPadding(p, p, p, p)
+        isClickable = true
+        isFocusable = true
+        setOnClickListener { SupporterActivity.open(this@supporterCard, if (supporter) "settings" else "settings_card") }
+    }
+    card.addView(
+        Ui.row(this, 14).apply {
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            addView(Rings.preview(this@supporterCard, if (supporter) Rings.own(this@supporterCard) ?: Rings.SUPPORTER else Rings.SUPPORTER, Ui.px(this@supporterCard, 54), spin = true))
+            addView(
+                Ui.column(this@supporterCard, 2).apply {
+                    addView(Ui.text(this@supporterCard, getString(if (supporter) R.string.ads_removed_title else R.string.ads_remove_title), 19f, Ui.GOLD, bold = true, lines = 2))
+                    addView(Ui.text(this@supporterCard, getString(if (supporter) R.string.sup_open else R.string.sup_once), 13f, 0xFFFFE9B8.toInt(), lines = 2))
+                }.grow(),
+            )
+            if (supporter) addView(Ui.icon(this@supporterCard, R.drawable.ic_next, 20))
+        },
+    )
+    if (supporter) {
+        // 1.53: what it is doing for them, in their own numbers.
+        val kept = Kept.count(this)
+        val since = Kept.since(this)
+        if (kept > 0 && since != null) {
+            val day = java.time.Instant.ofEpochMilli(since).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+                .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(AppLang.locale(AppLang.current(this))))
+            card.addView(
+                Ui.row(this, 12).apply {
+                    gravity = android.view.Gravity.CENTER_VERTICAL
+                    addView(Ui.icon(this@supporterCard, R.drawable.fk_battles, 26))
+                    addView(Ui.text(this@supporterCard, getString(R.string.kept_since, BattleUi.whole(this@supporterCard, kept), day), 13.5f, 0xFFFFE9B8.toInt(), lines = 2).grow())
+                },
+            )
+        }
+        return card
+    }
+    val perks = listOfNotNull(
+        (R.drawable.fk_podium to getString(R.string.sup_year)).takeIf { YearReview.yearOn(java.time.LocalDate.now()) != null },
+        R.drawable.fk_battles to getString(R.string.sup_kept),
+        R.drawable.fk_gift to getString(R.string.sup_giveaway),
+        Rings.next()?.let { (r, day) ->
+            R.drawable.fk_crown to getString(
+                R.string.ring_next,
+                getString(r.name),
+                day.format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.LONG).withLocale(AppLang.locale(AppLang.current(this)))),
+            )
+        },
+        R.drawable.fk_shield to getString(R.string.sup_no_ads),
+    )
+    for ((icon, text) in perks) card.addView(
+        Ui.row(this, 12).apply {
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            addView(Ui.icon(this@supporterCard, icon, 28))
+            addView(Ui.text(this@supporterCard, text, 14f, 0xFFFFFFFF.toInt(), lines = 2).grow())
+        },
+    )
+    val price = Ads.price()
+    card.addView(
+        Ui.button(this, if (price != null) getString(R.string.sup_buy, price) else getString(R.string.ads_offer_buy)) {
+            SupporterActivity.open(this, "settings_card")
+        }.below(4),
+    )
+    return card
 }
 
 /** The bar's title on this page: the open group, or Settings. */
@@ -160,7 +244,6 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
     (layoutParams as LinearLayout.LayoutParams).topMargin = Ui.px(this@adsCard, 12)
     val rows = mutableListOf<View>()
     if (Ads.removed(this@adsCard)) {
-        rows += plainRow(R.drawable.fk_supporter, getString(R.string.ads_removed_title), getString(R.string.sup_open)) { SupporterActivity.open(this@adsCard, "settings") }
         // 1.47: whether friends see the badge (a gold name) and can get supporter reactions.
         rows += switchRow(
             R.drawable.fk_crown,
@@ -196,12 +279,6 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
             }
         }
     } else {
-        val price = Ads.price()
-        rows += plainRow(
-            R.drawable.fk_supporter,
-            getString(R.string.ads_remove_title),
-            if (price != null) getString(R.string.ads_remove_price, price) else getString(R.string.ads_remove_once),
-        ) { SupporterActivity.open(this@adsCard, "settings") }
         rows += plainRow(R.drawable.fk_reload, getString(R.string.ads_restore), "") { Ads.restore(this@adsCard) }
     }
     rows += plainRow(R.drawable.fk_podium, getString(R.string.wall_title), getString(R.string.wall_sub)) { openSupporterWall() }
@@ -296,7 +373,7 @@ private fun MainActivity.plainRow(icon: Int, title: String, sub: String, onTap: 
     addView(
         Ui.column(this@plainRow, 1).apply {
             addView(Ui.text(this@plainRow, title, 15f, bold = true, lines = 2))
-            if (sub.isNotEmpty()) addView(Ui.text(this@plainRow, sub, 12.5f, Ui.MUTED, lines = 2))
+            if (sub.isNotEmpty()) addView(Ui.text(this@plainRow, sub, 12.5f, Ui.MUTED, lines = 4))
         }.grow(),
     )
     if (onTap != null) addView(Ui.icon(this@plainRow, R.drawable.ic_next, 18))

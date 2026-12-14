@@ -96,6 +96,8 @@ object Pass {
         val tier: Int,
         val legendary: Rings.Ring,
         val streak: Int,
+        /** 1.53: the week's XP had every finished quest counted double, as a Supporter's are. */
+        val asSupporter: Int = xp,
     ) {
         val left get() = quests.count { !it.done }
         val xpInTier get() = if (tier >= TIERS) XP_PER_TIER else xp - tier * XP_PER_TIER
@@ -264,7 +266,11 @@ object Pass {
         if (grew) p.edit().putString(KEY_BOOSTED_WEEK, id).putStringSet(KEY_BOOSTED, boosted).apply()
         val xp = quests.filter { it.done }.sumOf { it.xp } + bonusXp(context)
         val tier = (xp / XP_PER_TIER).coerceAtMost(TIERS)
-        return Week(start, quests, xp, tier, Rings.legendaryFor(start.toLocalDate().toEpochDay()), prefs(context).getInt(KEY_STREAK, 0))
+        val doubled = quests.withIndex().filter { it.value.done }.sumOf { (i, q) ->
+            val key = picked[i].first.key + ":" + (picked[i].second ?: "")
+            if (supporter || key in boosted) q.xp else q.xp * 2
+        } + bonusXp(context)
+        return Week(start, quests, xp, tier, Rings.legendaryFor(start.toLocalDate().toEpochDay()), prefs(context).getInt(KEY_STREAK, 0), doubled)
     }
 
     fun owned(context: Context): Set<String> = prefs(context).getStringSet(KEY_OWNED, null) ?: emptySet()

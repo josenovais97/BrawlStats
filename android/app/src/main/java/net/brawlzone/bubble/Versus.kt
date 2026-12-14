@@ -48,6 +48,8 @@ object Versus {
         }
         add("", Season.current(context, tag))
         add("l", Season.previous(context, tag))
+        // 1.53: the year the story is about, for its highest elo.
+        YearReview.yearOn(java.time.LocalDate.now())?.let { b.appendQueryParameter("y", it.toString()) }
         return b.build().toString()
     }
 
@@ -99,6 +101,26 @@ object Versus {
             val row = a.optJSONArray(i) ?: return@mapNotNull null
             row.optString(0).takeIf { it.isNotEmpty() }?.let { it to row.optInt(1) }
         }
+    }
+
+    /**
+     * The highest elo of the year the story is about (1.53), from the site:
+     * its daily readings that year and the game's own high this season. -1
+     * when it has none (a player its sampler does not follow).
+     */
+    fun yearPeak(context: Context): Int {
+        val p = prefs(context)
+        if (p.getString(KEY_TAG, null) != Account.tag(context)) return -1
+        return p.getString(KEY, null)?.let { runCatching { JSONObject(it).optInt("yearPeak", -1) }.getOrNull() } ?: -1
+    }
+
+    /** The game's all-time best elo and its rank's name then (1.53), or null. */
+    fun allTime(context: Context): Pair<Int, String?>? {
+        val p = prefs(context)
+        if (p.getString(KEY_TAG, null) != Account.tag(context)) return null
+        val o = p.getString(KEY, null)?.let { runCatching { JSONObject(it).optJSONObject("allTime") }.getOrNull() } ?: return null
+        val elo = o.optInt("elo", -1).takeIf { it > 0 } ?: return null
+        return elo to (if (o.isNull("rank")) null else o.optString("rank").takeIf { it.isNotEmpty() })
     }
 
     /** Whether there is anything to compare: a last season with games or a rank. */
