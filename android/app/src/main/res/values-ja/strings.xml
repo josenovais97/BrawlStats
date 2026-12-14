@@ -928,4 +928,14 @@
     <string name="ring_rose">ローズ</string>
     <string name="ring_jade">ジェイド</string>
     <string name="ring_next">次のサポーターリング：%1$s（%2$s）</string>
+    <string name="month_home_title">あなたの%1$s · Brawl Stars</string>
+    <string name="month_home_body">%1$s試合。今月のキャラ、ベストマップなど。</string>
+    <string name="month_top">今月のキャラ</string>
+    <string name="month_mate">今月の相棒</string>
+    <string name="month_share_title">あなたの1か月を1枚に</string>
+    <string name="month_share">1か月をシェア</string>
+    <string name="month_locked_title">続きはサポーター限定</string>
+    <string name="month_locked_body">今月のキャラ、ベストマップ、相棒、天敵、シェア用カード。</string>
+    <string name="month_offer">Bubble Supporterなら1か月まるごと：今月のキャラ、ベストマップ、相棒、天敵、金のシェアカード。</string>
+    <string name="sup_month">毎月、その月のストーリー</string>
 </resources>

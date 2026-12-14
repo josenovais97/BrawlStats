@@ -928,4 +928,14 @@
     <string name="ring_rose">ורד</string>
     <string name="ring_jade">ירקן</string>
     <string name="ring_next">טבעת התומכים הבאה: %1$s, ב־%2$s</string>
+    <string name="month_home_title">ה%1$s שלכם ב־Brawl Stars</string>
+    <string name="month_home_body">%1$s משחקים. הבראולר של החודש, המפה הטובה ועוד.</string>
+    <string name="month_top">הבראולר של החודש</string>
+    <string name="month_mate">הצמד של החודש</string>
+    <string name="month_share_title">החודש שלכם בכרטיס אחד</string>
+    <string name="month_share">לשתף את החודש שלי</string>
+    <string name="month_locked_title">שאר החודש שלכם לתומכים</string>
+    <string name="month_locked_body">הבראולר של החודש, המפה הטובה, הצמד, האויב וכרטיס לשיתוף.</string>
+    <string name="month_offer">Bubble Supporter מראה את כל החודש שלכם: הבראולר של החודש, המפה הטובה, הצמד, האויב המר וכרטיס זהב לשיתוף.</string>
+    <string name="sup_month">סיפור החודש שלכם, כל חודש</string>
 </resources>

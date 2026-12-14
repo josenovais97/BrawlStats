@@ -48,4 +48,27 @@ class YearReviewTest {
         assertEquals(2026, YearReview.yearOn(LocalDate.of(2027, 1, 31)))
         assertNull(YearReview.yearOn(LocalDate.of(2027, 2, 1)))
     }
+
+    @Test
+    fun theMonthsStory() {
+        // 12 games on December 1 and 9 in November (hours before the 1st): only December counts.
+        val games = (0 until 12).map { g(it.toLong(), it % 3 != 0, 1, 40) } + (1..9).map { g(-it.toLong(), true, 2, 40) }
+        val m = YearReview.build(games, 2026, ZoneOffset.UTC, month = 12)!!
+        assertEquals(12, m.games)
+        assertEquals(12, m.month)
+        assertEquals(listOf(1), m.top.map { it.brawler })
+        // Nine November games are too few for its story.
+        assertNull(YearReview.build(games, 2026, ZoneOffset.UTC, month = 11))
+    }
+
+    @Test
+    fun monthOutOnTheFirstTwoWeeksButNotBesideTheYear() {
+        assertEquals(java.time.YearMonth.of(2027, 2), YearReview.monthOn(LocalDate.of(2027, 3, 1)))
+        assertEquals(java.time.YearMonth.of(2027, 2), YearReview.monthOn(LocalDate.of(2027, 3, 14)))
+        assertNull(YearReview.monthOn(LocalDate.of(2027, 3, 15)))
+        assertEquals(java.time.YearMonth.of(2026, 11), YearReview.monthOn(LocalDate.of(2026, 12, 9)))
+        // The year's review is out: no month beside it.
+        assertNull(YearReview.monthOn(LocalDate.of(2026, 12, 10)))
+        assertNull(YearReview.monthOn(LocalDate.of(2027, 1, 5)))
+    }
 }

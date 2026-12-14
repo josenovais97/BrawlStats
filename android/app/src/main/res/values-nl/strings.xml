@@ -928,4 +928,14 @@
     <string name="ring_rose">Roos</string>
     <string name="ring_jade">Jade</string>
     <string name="ring_next">Volgende Supporter-ring: %1$s, op %2$s</string>
+    <string name="month_home_title">Jouw %1$s in Brawl Stars</string>
+    <string name="month_home_body">%1$s games. Je brawler van de maand, beste map en meer.</string>
+    <string name="month_top">Brawler van de maand</string>
+    <string name="month_mate">Duo van de maand</string>
+    <string name="month_share_title">Je maand op één kaart</string>
+    <string name="month_share">Mijn maand delen</string>
+    <string name="month_locked_title">De rest van je maand is voor Supporters</string>
+    <string name="month_locked_body">Brawler van de maand, beste map, duo, aartsvijand en een kaart om te delen.</string>
+    <string name="month_offer">Bubble Supporter laat je hele maand zien: brawler van de maand, beste map, duo, aartsvijand en een gouden kaart om te delen.</string>
+    <string name="sup_month">Elke maand het verhaal van je maand</string>
 </resources>

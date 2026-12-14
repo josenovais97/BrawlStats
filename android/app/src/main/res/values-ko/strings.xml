@@ -928,4 +928,14 @@
     <string name="ring_rose">로즈</string>
     <string name="ring_jade">제이드</string>
     <string name="ring_next">다음 서포터 링: %1$s, %2$s</string>
+    <string name="month_home_title">나의 %1$s 브롤스타즈</string>
+    <string name="month_home_body">%1$s경기. 이달의 브롤러, 최고의 맵 등.</string>
+    <string name="month_top">이달의 브롤러</string>
+    <string name="month_mate">이달의 듀오</string>
+    <string name="month_share_title">나의 한 달을 카드 한 장에</string>
+    <string name="month_share">한 달 공유하기</string>
+    <string name="month_locked_title">나머지는 서포터 전용이에요</string>
+    <string name="month_locked_body">이달의 브롤러, 최고의 맵, 듀오, 천적과 공유 카드.</string>
+    <string name="month_offer">Bubble Supporter는 한 달 전체를 보여 줘요: 이달의 브롤러, 최고의 맵, 듀오, 천적과 금색 공유 카드.</string>
+    <string name="sup_month">매달 나의 한 달 스토리</string>
 </resources>

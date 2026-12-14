@@ -928,4 +928,14 @@
     <string name="ring_rose">Mawar</string>
     <string name="ring_jade">Jed</string>
     <string name="ring_next">Cincin Penyokong seterusnya: %1$s, pada %2$s</string>
+    <string name="month_home_title">%1$s anda dalam Brawl Stars</string>
+    <string name="month_home_body">%1$s perlawanan. Brawler bulan ini, peta terbaik dan banyak lagi.</string>
+    <string name="month_top">Brawler bulan ini</string>
+    <string name="month_mate">Duo bulan ini</string>
+    <string name="month_share_title">Bulan anda dalam satu kad</string>
+    <string name="month_share">Kongsi bulan saya</string>
+    <string name="month_locked_title">Selebihnya bulan anda untuk Penyokong</string>
+    <string name="month_locked_body">Brawler bulan ini, peta terbaik, duo, musuh ketat dan kad untuk dikongsi.</string>
+    <string name="month_offer">Bubble Supporter menunjukkan seluruh bulan anda: brawler bulan ini, peta terbaik, duo, musuh ketat dan kad emas untuk dikongsi.</string>
+    <string name="sup_month">Cerita bulan anda, setiap bulan</string>
 </resources>

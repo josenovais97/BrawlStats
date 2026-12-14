@@ -928,4 +928,14 @@
     <string name="ring_rose">Hoa Hồng</string>
     <string name="ring_jade">Ngọc Bích</string>
     <string name="ring_next">Vòng Người ủng hộ tiếp theo: %1$s, ngày %2$s</string>
+    <string name="month_home_title">%1$s của bạn trong Brawl Stars</string>
+    <string name="month_home_body">%1$s trận. Brawler của tháng, bản đồ tốt nhất và hơn nữa.</string>
+    <string name="month_top">Brawler của tháng</string>
+    <string name="month_mate">Bộ đôi của tháng</string>
+    <string name="month_share_title">Tháng của bạn trong một thẻ</string>
+    <string name="month_share">Chia sẻ tháng của tôi</string>
+    <string name="month_locked_title">Phần còn lại dành cho Người ủng hộ</string>
+    <string name="month_locked_body">Brawler của tháng, bản đồ tốt nhất, bộ đôi, khắc tinh và một thẻ để chia sẻ.</string>
+    <string name="month_offer">Bubble Supporter cho bạn xem cả tháng: brawler của tháng, bản đồ tốt nhất, bộ đôi, khắc tinh và một thẻ vàng để chia sẻ.</string>
+    <string name="sup_month">Câu chuyện tháng của bạn, mỗi tháng</string>
 </resources>

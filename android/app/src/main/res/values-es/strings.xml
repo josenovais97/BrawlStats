@@ -928,4 +928,14 @@
     <string name="ring_rose">Rosa</string>
     <string name="ring_jade">Jade</string>
     <string name="ring_next">Próximo anillo de Colaborador: %1$s, el %2$s</string>
+    <string name="month_home_title">Tu %1$s en Brawl Stars</string>
+    <string name="month_home_body">%1$s partidas. Tu brawler del mes, tu mejor mapa y más.</string>
+    <string name="month_top">Brawler del mes</string>
+    <string name="month_mate">Dúo del mes</string>
+    <string name="month_share_title">Tu mes en una tarjeta</string>
+    <string name="month_share">Compartir mi mes</string>
+    <string name="month_locked_title">El resto de tu mes es para Colaboradores</string>
+    <string name="month_locked_body">Brawler del mes, mejor mapa, dúo, némesis y una tarjeta para compartir.</string>
+    <string name="month_offer">Bubble Supporter te muestra todo tu mes: brawler del mes, mejor mapa, dúo, némesis y una tarjeta dorada para compartir.</string>
+    <string name="sup_month">La historia de tu mes, cada mes</string>
 </resources>

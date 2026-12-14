@@ -928,4 +928,14 @@
     <string name="ring_rose">Ruusu</string>
     <string name="ring_jade">Jade</string>
     <string name="ring_next">Seuraava tukijarengas: %1$s, %2$s</string>
+    <string name="month_home_title">%1$s Brawl Starsissa</string>
+    <string name="month_home_body">%1$s peliä. Kuukauden brawlerisi, paras karttasi ja muuta.</string>
+    <string name="month_top">Kuukauden brawler</string>
+    <string name="month_mate">Kuukauden duo</string>
+    <string name="month_share_title">Kuukautesi yhdellä kortilla</string>
+    <string name="month_share">Jaa kuukauteni</string>
+    <string name="month_locked_title">Loput kuukaudestasi on tukijoille</string>
+    <string name="month_locked_body">Kuukauden brawler, paras kartta, duo, arkkivihollinen ja jaettava kortti.</string>
+    <string name="month_offer">Bubble Supporter näyttää koko kuukautesi: kuukauden brawlerin, parhaan kartan, duon, arkkivihollisen ja kultaisen jaettavan kortin.</string>
+    <string name="sup_month">Kuukautesi tarina, joka kuukausi</string>
 </resources>

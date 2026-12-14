@@ -114,9 +114,11 @@ object Share {
             .apply {
                 if (y.streak > 0) appendQueryParameter("streak", y.streak.toString())
                 if (y.peakElo > 0) appendQueryParameter("peak", Ranks.index(y.peakElo).toString())
+                if (y.month != 0) appendQueryParameter("month", y.month.toString())
             }
             .build().toString()
-        card(activity, url, "my-year", R.string.year_share, onBusy)
+        if (y.month != 0) card(activity, url, "my-month", R.string.month_share, onBusy)
+        else card(activity, url, "my-year", R.string.year_share, onBusy)
     }
 
     fun prefetch(context: Context) {

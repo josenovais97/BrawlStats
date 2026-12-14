@@ -928,4 +928,14 @@
     <string name="ring_rose">玫瑰</string>
     <string name="ring_jade">翡翠</string>
     <string name="ring_next">下一款支持者光環：%1$s，%2$s</string>
+    <string name="month_home_title">你的%1$s · 荒野亂鬥</string>
+    <string name="month_home_body">%1$s 場。本月英雄、最佳地圖等。</string>
+    <string name="month_top">本月英雄</string>
+    <string name="month_mate">本月搭檔</string>
+    <string name="month_share_title">一張卡片看你的一個月</string>
+    <string name="month_share">分享我的一個月</string>
+    <string name="month_locked_title">後面的內容僅限支持者</string>
+    <string name="month_locked_body">本月英雄、最佳地圖、搭檔、剋星和分享卡片。</string>
+    <string name="month_offer">Bubble Supporter 展示你的整個月：本月英雄、最佳地圖、搭檔、剋星和金色分享卡片。</string>
+    <string name="sup_month">每個月，都有你的月度故事</string>
 </resources>

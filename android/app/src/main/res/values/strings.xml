@@ -936,4 +936,14 @@
     <string name="ring_rose">Rose</string>
     <string name="ring_jade">Jade</string>
     <string name="ring_next">Next Supporter ring: %1$s, on %2$s</string>
+    <string name="month_home_title">Your %1$s in Brawl Stars</string>
+    <string name="month_home_body">%1$s games. Your brawler of the month, best map and more.</string>
+    <string name="month_top">Brawler of the month</string>
+    <string name="month_mate">Duo of the month</string>
+    <string name="month_share_title">Your month on one card</string>
+    <string name="month_share">Share my month</string>
+    <string name="month_locked_title">The rest of your month is for Supporters</string>
+    <string name="month_locked_body">Brawler of the month, best map, duo, nemesis and a card to share.</string>
+    <string name="month_offer">Bubble Supporter shows your whole month: brawler of the month, best map, duo, nemesis and a gold card to share.</string>
+    <string name="sup_month">A story of your month, every month</string>
 </resources>

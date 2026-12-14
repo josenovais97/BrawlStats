@@ -51,12 +51,24 @@ import kotlin.math.sin
  * summary card to share (the site's `/api/bubble/card?kind=year`).
  *
  * Everyone sees the opening and their games; a Supporter sees the rest, the
- * others the brawler of the year in shadow and the offer.
+ * others the brawler of the year in shadow and the offer. The same story
+ * tells a month (1.53, YearReview.monthOf): the first two weeks of each
+ * month, the one just gone, without the peak elo (the app's all-time one).
  */
 class YearActivity : AppCompatActivity() {
 
     companion object {
-        fun open(context: Context) = context.startActivity(Intent(context, YearActivity::class.java))
+        private const val EXTRA_MONTH = "month"
+
+        /** The year's review, or with [month] the month's story (1.53). */
+        fun open(context: Context, month: Boolean = false) =
+            context.startActivity(Intent(context, YearActivity::class.java).putExtra(EXTRA_MONTH, month))
+
+        /** "Your 2026 in Brawl Stars", or "Your November in Brawl Stars". */
+        internal fun title(context: Context, data: YearReview.Data): String =
+            if (data.month == 0) context.getString(R.string.year_home_title, data.year)
+            else context.getString(R.string.month_home_title, YearReview.monthName(context, data.month))
+                .replaceFirstChar { it.titlecase(AppLang.locale(AppLang.current(context))) }
 
         private const val PAGE_MS = 6500L
         private const val INK = 0xFF1C1030.toInt()
@@ -90,7 +102,8 @@ class YearActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        data = YearReview.of(this) ?: run {
+        val monthly = intent.getBooleanExtra(EXTRA_MONTH, false)
+        data = (if (monthly) YearReview.monthOf(this) else YearReview.of(this)) ?: run {
             finish()
             return
         }
@@ -113,7 +126,7 @@ class YearActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER_VERTICAL
                 addView(Ui.icon(context, R.drawable.fk_podium, 26))
                 addView(
-                    Ui.text(context, getString(R.string.year_home_title, data.year), 14f, WHITE, bold = true, lines = 1).apply { alpha = 0.9f },
+                    Ui.text(context, title(context, data), 14f, WHITE, bold = true, lines = 1).apply { alpha = 0.9f },
                     LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f),
                 )
                 addView(
@@ -174,7 +187,7 @@ class YearActivity : AppCompatActivity() {
             Page(::mapAndDay, intArrayOf(0xFF2F6BFF.toInt(), 0xFF0D2A8A.toInt(), 0xFF5C8CFF.toInt(), 0xFF5CE1FF.toInt()), 0).takeIf { data.bestMap != null || data.bestDay != null },
             Page(::stars, intArrayOf(0xFFFFC53D.toInt(), 0xFFFF8A1F.toInt(), 0xFFFFE08A.toInt(), WHITE), 1, ink = INK),
             Page(::people, intArrayOf(0xFF7A3CFF.toInt(), 0xFF2A0E66.toInt(), 0xFFB07CFF.toInt(), 0xFFFF6BB5.toInt()), 2).takeIf { data.mate != null || data.nemesis != null },
-            Page(::peak, intArrayOf(0xFF0B0D1F.toInt(), 0xFF1E1A4A.toInt(), (peakColor and 0x00FFFFFF) or 0x55000000, peakColor), 3).takeIf { data.peakElo > 0 },
+            Page(::peak, intArrayOf(0xFF0B0D1F.toInt(), 0xFF1E1A4A.toInt(), (peakColor and 0x00FFFFFF) or 0x55000000, peakColor), 3).takeIf { data.peakElo > 0 && !monthly },
             Page(::summary, intArrayOf(0xFF1A0B3D.toInt(), 0xFF5B2BD6.toInt(), 0xFFFF3D8B.toInt(), 0xFFFFC53D.toInt()), 0, auto = false),
         ) else listOf(
             Page(::intro, intArrayOf(0xFF2B0F5C.toInt(), 0xFFFF3D8B.toInt(), 0xFF5B2BD6.toInt(), 0xFFFFC53D.toInt()), 0),
@@ -182,7 +195,7 @@ class YearActivity : AppCompatActivity() {
             Page(::locked, intArrayOf(0xFF140A2E.toInt(), 0xFF3A1D8A.toInt(), 0xFFFF7A1A.toInt(), 0xFFFFC53D.toInt()), 3, auto = false),
         )
         for (i in pages.indices) bars.addView(Bar(this), LinearLayout.LayoutParams(0, Ui.px(this, 4), 1f))
-        Stats.event(this, "app_year_open", mapOf("supporter" to supporter))
+        Stats.event(this, "app_year_open", mapOf("supporter" to supporter, "month" to monthly))
         if (bodies == null) {
             val app = applicationContext
             Thread {
@@ -264,6 +277,10 @@ class YearActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ pieces
 
     private val locale get() = AppLang.locale(AppLang.current(this))
+    private val monthly get() = data.month != 0
+
+    /** The year's words, or the month's. */
+    private fun say(year: Int, month: Int) = getString(if (monthly) month else year)
     private fun whole(n: Int) = java.text.NumberFormat.getIntegerInstance(locale).format(n)
     private fun pct(wins: Int, games: Int) = BattleUi.percent(this, wins.toDouble() / maxOf(1, games))
     private fun day(ms: Long) = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale))
@@ -354,8 +371,14 @@ class YearActivity : AppCompatActivity() {
     // ------------------------------------------------------------------ the pages
 
     private fun intro() {
-        kicker(getString(R.string.year_home_title, data.year), 20f)
-        huge(data.year, CREAM) { it.toString() }
+        kicker(title(this, data), 20f)
+        if (monthly) {
+            val name = YearReview.monthName(this, data.month).replaceFirstChar { it.titlecase(locale) }
+            add(Ui.text(this, name, if (name.length > 8) 64f else 84f, CREAM, bold = true, lines = 1).apply { gravity = Gravity.CENTER; includeFontPadding = false }).also { pop(it, next(420)) }
+            line(data.year.toString(), 26f, bold = true)
+        } else {
+            huge(data.year, CREAM) { it.toString() }
+        }
         line(getString(R.string.year_from, day(data.from)), 16f)
         add(Ui.text(this, getString(R.string.year_tap), 13f, ink, lines = 1).apply { gravity = Gravity.CENTER; alpha = 0.7f }.below(28)).also { enter(it, next()) }
         shower(R.drawable.ic_sparkle, 10)
@@ -400,7 +423,7 @@ class YearActivity : AppCompatActivity() {
     private fun brawler() {
         val meta = Battles.meta(this)
         val first = data.top.first()
-        kicker(getString(R.string.year_top), 26f)
+        kicker(say(R.string.year_top, R.string.month_top), 26f)
         // The Fan Kit figure when the site has one; the face until it comes.
         val art = FrameLayout(this).apply { clipChildren = false }
         val glow = View(this).apply {
@@ -471,7 +494,7 @@ class YearActivity : AppCompatActivity() {
 
     private fun people() {
         data.mate?.let { (name, games) ->
-            kicker(getString(R.string.year_mate), 22f)
+            kicker(say(R.string.year_mate, R.string.month_mate), 22f)
             add(Ui.text(this, name, 46f, 0xFFFFE27A.toInt(), bold = true, lines = 1).apply { gravity = Gravity.CENTER }).also { pop(it, next(380)) }
             line(getString(R.string.year_mate_line, games), 17f, bold = true)
         }
@@ -511,7 +534,7 @@ class YearActivity : AppCompatActivity() {
     }
 
     private fun summary() {
-        kicker(getString(R.string.year_share_title), 24f)
+        kicker(say(R.string.year_share_title, R.string.month_share_title), 24f)
         val meta = Battles.meta(this)
         val card = Ui.column(this, 10).apply {
             gravity = Gravity.CENTER_HORIZONTAL
@@ -522,7 +545,8 @@ class YearActivity : AppCompatActivity() {
             val p = Ui.px(context, 18)
             setPadding(p, p, p, p)
         }
-        card.addView(Ui.text(this, data.year.toString(), 40f, 0xFFFFC53D.toInt(), bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+        val head = if (monthly) "${YearReview.monthName(this, data.month).replaceFirstChar { it.titlecase(locale) }} ${data.year}" else data.year.toString()
+        card.addView(Ui.text(this, head, if (monthly) 32f else 40f, 0xFFFFC53D.toInt(), bold = true, lines = 1).apply { gravity = Gravity.CENTER })
         data.top.firstOrNull()?.let { t ->
             card.addView(
                 Ui.row(this, 12).apply {
@@ -530,7 +554,7 @@ class YearActivity : AppCompatActivity() {
                     addView(face(t.brawler, 64, 0xFFFFC53D.toInt()))
                     addView(
                         Ui.column(this@YearActivity, 0).apply {
-                            addView(Ui.text(this@YearActivity, getString(R.string.year_top), 12.5f, Ui.MUTED, lines = 1))
+                            addView(Ui.text(this@YearActivity, say(R.string.year_top, R.string.month_top), 12.5f, Ui.MUTED, lines = 1))
                             addView(Ui.text(this@YearActivity, BattleUi.brawler(this@YearActivity, meta, t.brawler), 24f, WHITE, bold = true, lines = 1))
                         },
                     )
@@ -573,9 +597,9 @@ class YearActivity : AppCompatActivity() {
         }
         add(card, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         pop(card, next(420))
-        val button = Ui.button(this, getString(R.string.year_share)) {}
+        val button = Ui.button(this, say(R.string.year_share, R.string.month_share)) {}
         button.setOnClickListener {
-            Stats.event(this, "app_year_share")
+            Stats.event(this, "app_year_share", mapOf("month" to monthly))
             Share.year(this, data) { busy -> button.isEnabled = !busy; button.alpha = if (busy) 0.6f else 1f }
         }
         add(button.below(8)).also { enter(it, next()) }
@@ -599,14 +623,14 @@ class YearActivity : AppCompatActivity() {
             Ui.load(this, body, bodies?.get(first.brawler) ?: BattleUi.faceUrl(Battles.meta(this), first.brawler), large = true)
             add(art, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this, 200)))
             pop(art, next(380))
-            kicker(getString(R.string.year_top), 20f)
+            kicker(say(R.string.year_top, R.string.month_top), 20f)
         }
-        add(Ui.text(this, getString(R.string.year_locked_title), 30f, ink, bold = true, lines = 3).apply { gravity = Gravity.CENTER }).also { enter(it, next()) }
-        line(getString(R.string.year_locked_body), 16f)
+        add(Ui.text(this, say(R.string.year_locked_title, R.string.month_locked_title), 30f, ink, bold = true, lines = 3).apply { gravity = Gravity.CENTER }).also { enter(it, next()) }
+        line(say(R.string.year_locked_body, R.string.month_locked_body), 16f)
         add(
             Ui.button(this, getString(R.string.year_locked_button)) {
-                Stats.event(this, "app_year_offer")
-                SupporterActivity.open(this, "year", getString(R.string.year_offer))
+                Stats.event(this, "app_year_offer", mapOf("month" to monthly))
+                SupporterActivity.open(this, if (monthly) "month" else "year", say(R.string.year_offer, R.string.month_offer))
             }.below(10),
         ).also { pop(it, next()) }
     }

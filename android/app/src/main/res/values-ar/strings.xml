@@ -928,4 +928,14 @@
     <string name="ring_rose">الوردة</string>
     <string name="ring_jade">اليشم</string>
     <string name="ring_next">حلقة الداعمين التالية: %1$s، في %2$s</string>
+    <string name="month_home_title">%1$s الخاص بك في Brawl Stars</string>
+    <string name="month_home_body">%1$s مباراة. مقاتل الشهر وأفضل خريطة والمزيد.</string>
+    <string name="month_top">مقاتل الشهر</string>
+    <string name="month_mate">ثنائي الشهر</string>
+    <string name="month_share_title">شهرك في بطاقة واحدة</string>
+    <string name="month_share">شارك شهري</string>
+    <string name="month_locked_title">بقية شهرك للداعمين</string>
+    <string name="month_locked_body">مقاتل الشهر وأفضل خريطة والثنائي والخصم وبطاقة للمشاركة.</string>
+    <string name="month_offer">Bubble Supporter يعرض شهرك كله: مقاتل الشهر وأفضل خريطة والثنائي والخصم اللدود وبطاقة ذهبية للمشاركة.</string>
+    <string name="sup_month">قصة شهرك، كل شهر</string>
 </resources>

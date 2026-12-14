@@ -18,6 +18,9 @@ import java.time.ZoneId
 internal object YearReview {
     const val MIN_GAMES = 20
 
+    /** The month's story (1.53): fewer games make one. */
+    const val MIN_MONTH_GAMES = 10
+
     data class Top(val brawler: Int, val games: Int, val wins: Int)
 
     data class Data(
@@ -40,6 +43,8 @@ internal object YearReview {
         val nemesis: Pair<Int, BattleSums.Rate>?,
         /** The highest elo the app has seen, 0 unknown. */
         val peakElo: Int,
+        /** 1-12: a month's story (1.53) rather than the year's; 0 the year. */
+        val month: Int = 0,
     )
 
     /** Which year's review is out on [today], or null outside December 10 to January 31. */
@@ -49,6 +54,25 @@ internal object YearReview {
         else -> null
     }
 
+    /**
+     * The month whose story is out on [today] (1.53, owner: "more ways to make
+     * people become a supporter"): the month just gone, on the first fourteen
+     * days of the next, except while the year's review is out.
+     */
+    fun monthOn(today: LocalDate): java.time.YearMonth? =
+        if (today.dayOfMonth <= 14 && yearOn(today) == null) java.time.YearMonth.from(today).minusMonths(1) else null
+
+    fun monthOf(context: Context, tag: String = Account.tag(context)): Data? {
+        if (tag.isEmpty()) return null
+        val zone = ZoneId.systemDefault()
+        val month = monthOn(LocalDate.now(zone)) ?: return null
+        return build(Battles.of(context, tag), month.year, zone, month = month.monthValue)
+    }
+
+    /** The month's name on its own ("November"), in the app's language. */
+    fun monthName(context: Context, month: Int): String =
+        java.time.Month.of(month).getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, AppLang.locale(AppLang.current(context)))
+
     fun of(context: Context, tag: String = Account.tag(context)): Data? {
         if (tag.isEmpty()) return null
         val zone = ZoneId.systemDefault()
@@ -57,10 +81,10 @@ internal object YearReview {
     }
 
     /** The review from a list of games. Pure, so it is tested. */
-    fun build(all: List<Battles.Game>, year: Int, zone: ZoneId, peakElo: Int = 0): Data? {
+    fun build(all: List<Battles.Game>, year: Int, zone: ZoneId, peakElo: Int = 0, month: Int = 0): Data? {
         val day = { at: Long -> Instant.ofEpochMilli(at).atZone(zone).toLocalDate() }
-        val list = all.filter { day(it.at).year == year }
-        if (list.size < MIN_GAMES) return null
+        val list = all.filter { day(it.at).let { d -> d.year == year && (month == 0 || d.monthValue == month) } }
+        if (list.size < (if (month == 0) MIN_GAMES else MIN_MONTH_GAMES)) return null
         val sum = BattleSums.of(list)
         val records = BattleSums.records(list, zone)
         val rate = { r: BattleSums.Rate -> r.wins.toDouble() / maxOf(1, r.games) }
@@ -85,6 +109,7 @@ internal object YearReview {
             mate = mate,
             nemesis = nemesis,
             peakElo = peakElo,
+            month = month,
         )
     }
 }
@@ -104,7 +129,7 @@ internal fun MainActivity.paintHomeYear() {
         val tag = Account.tag(this)
         Thread {
             val saved = Battles.saved
-            val y = runCatching { YearReview.of(app, tag) }.getOrNull()
+            val y = runCatching { YearReview.of(app, tag) ?: YearReview.monthOf(app, tag) }.getOrNull()
             HomeYear.data = y to tag
             HomeYear.saved = saved
             HomeYear.at = System.currentTimeMillis()
@@ -133,14 +158,15 @@ internal fun MainActivity.paintHomeYear() {
         setPadding(p, Ui.px(this@paintHomeYear, 12), Ui.px(this@paintHomeYear, 12), Ui.px(this@paintHomeYear, 12))
         isClickable = true
         isFocusable = true
-        setOnClickListener { YearActivity.open(this@paintHomeYear) }
+        setOnClickListener { YearActivity.open(this@paintHomeYear, month = y.month != 0) }
     }
     card.addView(Ui.icon(this, R.drawable.fk_podium, 46))
     val words = Ui.column(this, 2)
-    words.addView(Ui.text(this, getString(R.string.year_home_title, y.year), 17f, bold = true, lines = 2))
-    words.addView(Ui.text(this, getString(R.string.year_home_body, java.text.NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this))).format(y.games)), 13f, Ui.MUTED, lines = 3))
+    val games = java.text.NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this))).format(y.games)
+    words.addView(Ui.text(this, YearActivity.title(this, y), 17f, bold = true, lines = 2))
+    words.addView(Ui.text(this, getString(if (y.month != 0) R.string.month_home_body else R.string.year_home_body, games), 13f, Ui.MUTED, lines = 3))
     card.addView(words, android.widget.LinearLayout.LayoutParams(0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-    card.addView(Ui.button(this, getString(R.string.year_open)) { YearActivity.open(this) }.apply {
+    card.addView(Ui.button(this, getString(R.string.year_open)) { YearActivity.open(this, month = y.month != 0) }.apply {
         minHeight = Ui.px(this@paintHomeYear, 42)
         textSize = 14f
     })

@@ -928,4 +928,14 @@
     <string name="ring_rose">Роза</string>
     <string name="ring_jade">Нефрит</string>
     <string name="ring_next">Следующее кольцо спонсоров: %1$s, %2$s</string>
+    <string name="month_home_title">Твой %1$s в Brawl Stars</string>
+    <string name="month_home_body">Боёв: %1$s. Боец месяца, лучшая карта и не только.</string>
+    <string name="month_top">Боец месяца</string>
+    <string name="month_mate">Напарник месяца</string>
+    <string name="month_share_title">Твой месяц на одной карточке</string>
+    <string name="month_share">Поделиться месяцем</string>
+    <string name="month_locked_title">Остальная часть месяца — для спонсоров</string>
+    <string name="month_locked_body">Боец месяца, лучшая карта, напарник, заклятый враг и карточка, чтобы поделиться.</string>
+    <string name="month_offer">Bubble Supporter покажет весь твой месяц: бойца месяца, лучшую карту, напарника, заклятого врага и золотую карточку, чтобы поделиться.</string>
+    <string name="sup_month">История твоего месяца, каждый месяц</string>
 </resources>

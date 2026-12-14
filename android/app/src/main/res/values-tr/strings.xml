@@ -928,4 +928,14 @@
     <string name="ring_rose">Gül</string>
     <string name="ring_jade">Yeşim</string>
     <string name="ring_next">Sonraki Destekçi halkası: %1$s, %2$s</string>
+    <string name="month_home_title">Brawl Stars’ta %1$s ayın</string>
+    <string name="month_home_body">%1$s maç. Ayın savaşçısı, en iyi haritan ve dahası.</string>
+    <string name="month_top">Ayın savaşçısı</string>
+    <string name="month_mate">Ayın ikilisi</string>
+    <string name="month_share_title">Ayın tek kartta</string>
+    <string name="month_share">Ayımı paylaş</string>
+    <string name="month_locked_title">Ayının geri kalanı Destekçiler için</string>
+    <string name="month_locked_body">Ayın savaşçısı, en iyi harita, ikili, baş düşman ve paylaşılacak bir kart.</string>
+    <string name="month_offer">Bubble Supporter tüm ayını gösterir: ayın savaşçısı, en iyi harita, ikili, baş düşman ve paylaşılacak altın bir kart.</string>
+    <string name="sup_month">Her ay, ayının hikâyesi</string>
 </resources>
