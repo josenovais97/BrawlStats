@@ -5854,4 +5854,10 @@ export const FR: Record<string, string> = {
     "Bubble Supporters",
   "Bubble Supporters are in every draw automatically with 1 point, the same as entering here. Paying never adds points or chances. A Supporter who also enters here gets that entry's points instead. A Supporter who wins without an email gets their link in the Bubble app.":
     "Les Bubble Supporters participent automatiquement à chaque tirage avec 1 point, comme en participant ici. Payer n'ajoute jamais de points ni de chances. Un Supporter qui participe aussi ici garde les points de cette participation. Un Supporter qui gagne sans email reçoit son lien dans l'app Bubble.",
+  "Games played":
+    "Parties jouées",
+  "Star Player":
+    "Joueur star",
+  "Counted from {date}":
+    "Depuis le {date}",
 };

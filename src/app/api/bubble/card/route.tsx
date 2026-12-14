@@ -34,6 +34,10 @@ import type { BABrawler } from '@/types/brawlapi';
  *                               flame (blue-white from eight, as the bubble's
  *                               fire), the rank, and the brawlers the app saw
  *                               the run won with (b, oldest first, at most 12)
+ *   ?kind=year&tag=…&lang=…&year=2026&from=…&g&w&days&stars&streak&peak&top
+ *                               "2026 Wrapped" (1.53, YearReview): the year as the
+ *                               app counted it from its own games, laid out as
+ *                               the season card; the date it counts from shown
  *   ?kind=versus&tag=…&lang=…   "Season N vs Season N-1" (1.42): peak, games,
  *                                win rate and best brawler side by side, from
  *                                what the app merged (/api/bubble/seasons plus
@@ -95,7 +99,7 @@ export async function GET(request: NextRequest) {
   const locale: Locale = isIntlLocale(base) ? base : 'en';
   const t = (text: string, vars?: Record<string, string | number>) => translate(locale, text, vars);
   const asked = q.get('kind');
-  const kind = asked === 'season' || asked === 'versus' || asked === 'streak' ? asked : 'rank';
+  const kind = asked === 'season' || asked === 'versus' || asked === 'streak' || asked === 'year' ? asked : 'rank';
 
   // Arabic and Hebrew cannot be drawn here: those cards use the English names.
   const [fonts, player, localName, name, rates, pair, logo, supporter] = await Promise.all([
@@ -344,9 +348,13 @@ export async function GET(request: NextRequest) {
       </div>
     );
   } else {
+    // The year (1.53) is the season card on the app's own numbers: no database, no season dates.
+    const isYear = kind === 'year';
+    const year = int(q.get('year'));
+    const yearFrom = isYear && DATE.test(q.get('from') ?? '') ? q.get('from')! : null;
     const from = q.get('from') ?? span?.from ?? null;
     const to = q.get('to') ?? span?.to ?? null;
-    const dated = from && to && DATE.test(from) && DATE.test(to) ? { from, to } : null;
+    const dated = !isYear && from && to && DATE.test(from) && DATE.test(to) ? { from, to } : null;
     const db = dated ? await getPlayerSeasonStats(tag, dated.from, dated.to) : null;
     // Kills and deaths (2026-11-25), for players the sampler follows.
     const fought = dated ? await getPlayerCombat(tag, dated.from, dated.to) : null;
@@ -398,13 +406,18 @@ export async function GET(request: NextRequest) {
     // The game's "highest this season" and today's rank are the running season's:
     // a season that is over has only what we read during it, or the app's own.
     const readPeak = !running && dated ? await getPlayerPeakElo(tag, firstSureDay(dated.from), dated.to) : null;
-    const peakIndex = running
+    const askedPeak = int(q.get('peak'));
+    const peakIndex = isYear
+      ? askedPeak !== null && askedPeak >= 0 && askedPeak < RANK_ELO_FLOORS.length ? askedPeak : -1
+      : running
       ? Math.max(indexOf(player.highestSeasonRankedRankName ?? null), int(q.get('peak')) ?? -1, rankIndex)
       : Math.max(readPeak !== null ? indexOf(rankProgress(readPeak)?.rank) : -1, int(q.get('peak')) ?? -1);
     const peakName = peakIndex >= 0 ? localRank(rankProgress(RANK_ELO_FLOORS[peakIndex][1])?.rank, name) : null;
     const peakBadge = peakIndex >= 0 ? await loadIcon(rankedTierIconUrl(peakIndex + 1) ?? '', 200) : null;
     const gain = int(q.get('gain'));
     const streak = int(q.get('streak'));
+    const days = int(q.get('days'));
+    const stars = int(q.get('stars'));
     const tile = (value: string, label: string) => (
       <div
         style={{
@@ -432,9 +445,14 @@ export async function GET(request: NextRequest) {
     body = (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, marginTop: 26, width: '100%' }}>
         <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 92, color: BRAND, lineHeight: 1 }}>
-          {seasonNo ? t('SEASON {n}', { n: seasonNo }) : t('MY SEASON')}
+          {isYear ? String(year ?? '') : seasonNo ? t('SEASON {n}', { n: seasonNo }) : t('MY SEASON')}
         </div>
-        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 92, color: FG, lineHeight: 1 }}>{running ? t('SO FAR') : t('WRAPPED')}</div>
+        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 92, color: FG, lineHeight: 1 }}>{running && !isYear ? t('SO FAR') : t('WRAPPED')}</div>
+        {yearFrom ? (
+          <div style={{ display: 'flex', fontSize: 32, color: DIM }}>
+            {t('Counted from {date}', { date: new Date(`${yearFrom}T12:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }) })}
+          </div>
+        ) : null}
 
         {/* Who, and the best rank of the season, in one row. */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 24, marginTop: 8 }}>
@@ -452,17 +470,21 @@ export async function GET(request: NextRequest) {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 22, width: 900, marginTop: 6 }}>
-          {tile(games.toLocaleString(locale), t('Ranked games'))}
+          {tile(games.toLocaleString(locale), isYear ? t('Games played') : t('Ranked games'))}
           {tile(games > 0 ? `${Math.round((wins / games) * 100)}%` : '–', t('Win rate'))}
+          {isYear && days !== null && days > 0 ? tile(days.toLocaleString(locale), t('Days played')) : null}
+          {isYear && stars !== null && stars > 0 ? tile(stars.toLocaleString(locale), t('Star Player')) : null}
           {/* Elo gained is only known when the app counted from the season's start; otherwise today's elo. */}
-          {gain !== null
+          {isYear
+            ? null
+            : gain !== null
             ? tile(`${gain > 0 ? '+' : gain < 0 ? '−' : '±'}${Math.abs(gain).toLocaleString(locale)}`, t('Elo this season'))
             : running && player.rankedElo
               ? tile(player.rankedElo.toLocaleString(locale), 'Elo')
               : null}
           {streak !== null && streak > 0 ? tile(String(streak), t('Longest win streak')) : null}
-          {!running && gain === null && games > 0 ? tile(wins.toLocaleString(locale), t('Wins')) : null}
-          {!running && gain === null && games > 0 ? tile((games - wins).toLocaleString(locale), t('Losses')) : null}
+          {!isYear && !running && gain === null && games > 0 ? tile(wins.toLocaleString(locale), t('Wins')) : null}
+          {!isYear && !running && gain === null && games > 0 ? tile((games - wins).toLocaleString(locale), t('Losses')) : null}
           {combat ? tile(combat.kd.toFixed(2), t('K/D')) : null}
           {combat ? tile(combat.deaths.toFixed(2), t('Deaths a game')) : null}
           {combat && (streak === null || streak <= 0) ? tile(Math.round(combat.damage).toLocaleString(locale), t('Damage a second')) : null}

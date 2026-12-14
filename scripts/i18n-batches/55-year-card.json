@@ -1,0 +1,5 @@
+{
+  "Games played": { "es": "Partidas jugadas", "pt": "Partidas jogadas", "tr": "Oynanan maç", "de": "Gespielte Spiele", "ru": "Сыграно боёв", "fr": "Parties jouées" },
+  "Star Player": { "es": "Jugador estrella", "pt": "Jogador estrela", "tr": "Yıldız Oyuncu", "de": "Star-Spieler", "ru": "Звёздный игрок", "fr": "Joueur star" },
+  "Counted from {date}": { "es": "Desde el {date}", "pt": "Desde {date}", "tr": "{date} tarihinden beri", "de": "Seit {date}", "ru": "С {date}", "fr": "Depuis le {date}" }
+}

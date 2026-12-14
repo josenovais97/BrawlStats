@@ -5854,4 +5854,10 @@ export const RU: Record<string, string> = {
     "Bubble Supporters",
   "Bubble Supporters are in every draw automatically with 1 point, the same as entering here. Paying never adds points or chances. A Supporter who also enters here gets that entry's points instead. A Supporter who wins without an email gets their link in the Bubble app.":
     "Bubble Supporters автоматически участвуют в каждом розыгрыше с 1 очком — так же, как при участии здесь. Оплата никогда не добавляет очков или шансов. Supporter, который также участвует здесь, получает очки этой заявки. Supporter, который выиграл без email, получает ссылку в приложении Bubble.",
+  "Games played":
+    "Сыграно боёв",
+  "Star Player":
+    "Звёздный игрок",
+  "Counted from {date}":
+    "С {date}",
 };
