@@ -74,6 +74,7 @@ class YearActivity : AppCompatActivity() {
         private const val INK = 0xFF1C1030.toInt()
         private const val WHITE = 0xFFFFFFFF.toInt()
         private const val CREAM = 0xFFFFF1C2.toInt()
+        private val TIME_COLORS = intArrayOf(0xFF0B8FA3.toInt(), 0xFF053A4A.toInt(), 0xFF2FD3E0.toInt(), 0xFFFFE27A.toInt())
 
         /** Full figures by brawler id (the site's `/api/bubble/brawlers` `body`), fetched once a run. */
         @Volatile private var bodies: Map<Int, String>? = null
@@ -182,16 +183,23 @@ class YearActivity : AppCompatActivity() {
         pages = if (supporter) listOfNotNull(
             Page(::intro, intArrayOf(0xFF2B0F5C.toInt(), 0xFFFF3D8B.toInt(), 0xFF5B2BD6.toInt(), 0xFFFFC53D.toInt()), 0),
             Page(::games, intArrayOf(0xFFFF2E7E.toInt(), 0xFF3B0A57.toInt(), 0xFFFF8AB8.toInt(), CREAM), 1),
-            Page(::results, intArrayOf(0xFF0E9F6E.toInt(), 0xFF07563B.toInt(), 0xFF2FD18E.toInt(), 0xFFD8FF5C.toInt()), 2),
-            Page(::brawler, intArrayOf(0xFFFF7A1A.toInt(), 0xFF8A2B00.toInt(), 0xFFFFA64D.toInt(), 0xFFFFE27A.toInt()), 3).takeIf { data.top.isNotEmpty() },
-            Page(::mapAndDay, intArrayOf(0xFF2F6BFF.toInt(), 0xFF0D2A8A.toInt(), 0xFF5C8CFF.toInt(), 0xFF5CE1FF.toInt()), 0).takeIf { data.bestMap != null || data.bestDay != null },
+            // 1.53 (owner: "time played, average damage compared to other players ... improve it a lot").
+            Page(::time, TIME_COLORS, 2).takeIf { data.seconds > 0 },
+            Page(::results, intArrayOf(0xFF0E9F6E.toInt(), 0xFF07563B.toInt(), 0xFF2FD18E.toInt(), 0xFFD8FF5C.toInt()), 3),
+            Page(::brawler, intArrayOf(0xFFFF7A1A.toInt(), 0xFF8A2B00.toInt(), 0xFFFFA64D.toInt(), 0xFFFFE27A.toInt()), 0).takeIf { data.top.isNotEmpty() },
+            Page(::mode, intArrayOf(0xFF5B2BD6.toInt(), 0xFF1E0B5C.toInt(), 0xFF8C5CFF.toInt(), 0xFF5CE1FF.toInt()), 1).takeIf { data.mode != null },
+            Page(::mapAndDay, intArrayOf(0xFF2F6BFF.toInt(), 0xFF0D2A8A.toInt(), 0xFF5C8CFF.toInt(), 0xFF5CE1FF.toInt()), 2).takeIf { data.bestMap != null || data.bestDay != null },
+            Page(::damage, intArrayOf(0xFFE0262E.toInt(), 0xFF5A0A12.toInt(), 0xFFFF6A3D.toInt(), 0xFFFFD23F.toInt()), 3).takeIf { data.damage > 0 },
+            Page(::lobby, intArrayOf(0xFF101A3D.toInt(), 0xFF1F3A8A.toInt(), 0xFF0E9F6E.toInt(), 0xFFD8FF5C.toInt()), 0).takeIf { data.lobby != null },
             Page(::stars, intArrayOf(0xFFFFC53D.toInt(), 0xFFFF8A1F.toInt(), 0xFFFFE08A.toInt(), WHITE), 1, ink = INK),
             Page(::people, intArrayOf(0xFF7A3CFF.toInt(), 0xFF2A0E66.toInt(), 0xFFB07CFF.toInt(), 0xFFFF6BB5.toInt()), 2).takeIf { data.mate != null || data.nemesis != null },
             Page(::peak, intArrayOf(0xFF0B0D1F.toInt(), 0xFF1E1A4A.toInt(), (peakColor and 0x00FFFFFF) or 0x55000000, peakColor), 3).takeIf { data.peakElo > 0 && !monthly },
             Page(::summary, intArrayOf(0xFF1A0B3D.toInt(), 0xFF5B2BD6.toInt(), 0xFFFF3D8B.toInt(), 0xFFFFC53D.toInt()), 0, auto = false),
-        ) else listOf(
+        ) else listOfNotNull(
             Page(::intro, intArrayOf(0xFF2B0F5C.toInt(), 0xFFFF3D8B.toInt(), 0xFF5B2BD6.toInt(), 0xFFFFC53D.toInt()), 0),
             Page(::games, intArrayOf(0xFFFF2E7E.toInt(), 0xFF3B0A57.toInt(), 0xFFFF8AB8.toInt(), CREAM), 1),
+            // The time in battles for everyone: the page people screenshot, and a taste of the rest.
+            Page(::time, TIME_COLORS, 2).takeIf { data.seconds > 0 },
             Page(::locked, intArrayOf(0xFF140A2E.toInt(), 0xFF3A1D8A.toInt(), 0xFFFF7A1A.toInt(), 0xFFFFC53D.toInt()), 3, auto = false),
         )
         for (i in pages.indices) bars.addView(Bar(this), LinearLayout.LayoutParams(0, Ui.px(this, 4), 1f))
@@ -495,6 +503,122 @@ class YearActivity : AppCompatActivity() {
         shower(R.drawable.ic_star, 16)
     }
 
+    // ------------------------------------------------------------------ 1.53: time, mode, damage, the lobby
+
+    private fun duration(ms: Long): String {
+        val minutes = ms / 60_000
+        val f = android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.SHORT)
+        return if (minutes >= 60) {
+            f.formatMeasures(android.icu.util.Measure(minutes / 60, android.icu.util.MeasureUnit.HOUR), android.icu.util.Measure(minutes % 60, android.icu.util.MeasureUnit.MINUTE))
+        } else {
+            f.format(android.icu.util.Measure(maxOf(1, minutes), android.icu.util.MeasureUnit.MINUTE))
+        }
+    }
+
+    /** 12.4M, 76.6K: the way the locale shortens big numbers. */
+    private fun compact(n: Long): String = android.icu.text.CompactDecimalFormat.getInstance(locale, android.icu.text.CompactDecimalFormat.CompactStyle.SHORT)
+        .apply { maximumSignificantDigits = 3 }.format(n)
+
+    private fun time() {
+        kicker(getString(R.string.year_time), 26f)
+        val hours = data.seconds / 3600
+        if (hours >= 1) {
+            huge(hours.toInt().coerceAtMost(99_999), 0xFFFFE27A.toInt())
+            line(getString(R.string.year_hours), 22f, bold = true)
+        } else {
+            huge((data.seconds / 60).toInt(), 0xFFFFE27A.toInt())
+            line(getString(R.string.year_minutes), 22f, bold = true)
+        }
+        val each = data.seconds / maxOf(1, data.games)
+        val numeric = android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.NUMERIC)
+            .formatMeasures(android.icu.util.Measure(each / 60, android.icu.util.MeasureUnit.MINUTE), android.icu.util.Measure(each % 60, android.icu.util.MeasureUnit.SECOND))
+        line(getString(R.string.year_per_game, numeric), 16f)
+        data.session?.let { (ms, games) ->
+            gap(22)
+            val row = Ui.row(this, 12).apply { gravity = Gravity.CENTER }
+            row.addView(Ui.icon(this, R.drawable.fk_streak, 52))
+            row.addView(
+                Ui.column(this, 0).apply {
+                    addView(Ui.text(this@YearActivity, getString(R.string.year_session), 14f, ink, lines = 1))
+                    addView(Ui.text(this@YearActivity, duration(ms), 28f, 0xFFFFE27A.toInt(), bold = true, lines = 1))
+                    addView(Ui.text(this@YearActivity, getString(R.string.games_n, games), 14f, ink, lines = 1))
+                },
+            )
+            add(row).also { pop(it, next(320)) }
+        }
+        data.hour?.let { h ->
+            gap(14)
+            val at = java.time.LocalTime.of(h, 0).format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale))
+            line(getString(R.string.year_hour, at), 17f, bold = true)
+        }
+        shower(R.drawable.fk_clock, 8)
+    }
+
+    private fun mode() {
+        val (key, r) = data.mode ?: return
+        val meta = Battles.meta(this)
+        kicker(getString(R.string.year_mode), 26f)
+        val icon = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+        add(icon, LinearLayout.LayoutParams(Ui.px(this, 150), Ui.px(this, 150)).apply { gravity = Gravity.CENTER_HORIZONTAL }).also { pop(it, next(380)) }
+        BattleUi.modeIcon(this, meta, key)?.let { Ui.load(this, icon, it, large = true) }
+        add(Ui.text(this, BattleUi.mode(this, meta, key) ?: key, 44f, ink, bold = true, lines = 2).apply { gravity = Gravity.CENTER }).also { enter(it, next()) }
+        line(getString(R.string.year_top_line, r.games, pct(r.wins, r.games)), 18f, bold = true)
+        if (r.fought > 0) line("${getString(R.string.kd)} ${Combat.ratio(r.kills.toDouble() / maxOf(1, r.deaths))}", 16f)
+    }
+
+    private fun damage() {
+        kicker(getString(R.string.year_damage), 26f)
+        val total = data.damage
+        // Counts up in whole thousands so the short form ticks like a meter.
+        huge((total / 1000).toInt().coerceAtLeast(1), 0xFFFFE27A.toInt()) { compact(it * 1000L) }
+        data.lobby?.let { l ->
+            line(getString(R.string.year_damage_game, compact(l.damage.toLong())), 20f, bold = true)
+            gap(20)
+            val share = l.topDamage.toDouble() / maxOf(1, l.games)
+            val row = Ui.row(this, 12).apply { gravity = Gravity.CENTER }
+            row.addView(Ui.icon(this, R.drawable.fk_boom, 56))
+            row.addView(
+                Ui.column(this, 0).apply {
+                    addView(Ui.text(this@YearActivity, BattleUi.percent(this@YearActivity, share), 40f, 0xFFFFE27A.toInt(), bold = true, lines = 1))
+                    addView(Ui.text(this@YearActivity, getString(R.string.year_top_damage), 15f, ink, lines = 2))
+                },
+            )
+            add(row).also { pop(it, next(320)) }
+        }
+        shower(R.drawable.fk_boom, 10)
+    }
+
+    private fun lobby() {
+        val l = data.lobby ?: return
+        kicker(getString(R.string.year_vs), 22f)
+        val diff = l.damage / maxOf(1.0, l.othersDamage) - 1
+        val sign = if (diff >= 0) "+" else "−"
+        val points = (kotlin.math.abs(diff) * 100).toInt()
+        huge(points, if (diff >= 0) 0xFFD8FF5C.toInt() else 0xFFFF8A8A.toInt()) { "$sign$it%" }
+        line(getString(R.string.year_vs_damage), 18f, bold = true)
+        gap(18)
+        val table = Ui.column(this, 10).apply {
+            background = Ui.rounded(context, 0x33000000, 20, 0)
+            val p = Ui.px(context, 16)
+            setPadding(p, p, p, p)
+        }
+        fun row(label: String, you: String, them: String, good: Boolean?, head: Boolean = false) = table.addView(
+            Ui.row(this, 8).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(Ui.text(this@YearActivity, label, if (head) 12.5f else 15f, ink, bold = !head, lines = 1).apply { alpha = if (head) 0.75f else 1f }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.5f))
+                val mine = when (good) { true -> 0xFFD8FF5C.toInt(); false -> 0xFFFF8A8A.toInt(); null -> ink }
+                addView(Ui.text(this@YearActivity, you, if (head) 12.5f else 20f, if (head) ink else mine, bold = true, lines = 1).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                addView(Ui.text(this@YearActivity, them, if (head) 12.5f else 18f, ink, bold = head, lines = 1).apply { gravity = Gravity.CENTER; alpha = 0.75f }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            },
+        )
+        row("", getString(R.string.you), getString(R.string.others), null, head = true)
+        row(getString(R.string.stat_damage_game), Combat.short(l.damage.toInt()), Combat.short(l.othersDamage.toInt()), l.damage >= l.othersDamage)
+        row(getString(R.string.stat_kills), Combat.one(l.kills), Combat.one(l.othersKills), l.kills >= l.othersKills)
+        row(getString(R.string.stat_deaths), Combat.one(l.deaths), Combat.one(l.othersDeaths), l.deaths <= l.othersDeaths)
+        add(table, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)).also { enter(it, next()) }
+        add(Ui.text(this, getString(R.string.year_vs_from, l.games), 12.5f, ink, lines = 2).apply { gravity = Gravity.CENTER; alpha = 0.7f }.below(10)).also { enter(it, next()) }
+    }
+
     private fun people() {
         data.mate?.let { (name, games) ->
             kicker(say(R.string.year_mate, R.string.month_mate), 22f)
@@ -570,11 +694,14 @@ class YearActivity : AppCompatActivity() {
                 },
             )
         }
-        val grid = listOf(
+        val grid = listOfNotNull(
             whole(data.games) to getString(R.string.year_games),
             pct(data.wins, data.wins + data.losses) to getString(R.string.squad_rate),
             whole(data.streak) to getString(R.string.year_streak),
             whole(data.stars) to getString(R.string.year_stars),
+            // 1.53: the time and the damage, when known.
+            (if (data.seconds >= 3600) whole((data.seconds / 3600).toInt()) to getString(R.string.year_hours) else null),
+            data.lobby?.let { Combat.short(it.damage.toInt()) to getString(R.string.stat_damage_game) },
         )
         for (pair in grid.chunked(2)) card.addView(
             Ui.row(this, 10).apply {

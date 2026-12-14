@@ -920,9 +920,9 @@
     <string name="year_share_body">Hikâyen için, Destekçi çerçevende.</string>
     <string name="year_share">Yılımı paylaş</string>
     <string name="year_locked_title">Yılının geri kalanı Destekçiler için</string>
-    <string name="year_locked_body">Yılın savaşçısı, en iyi harita, ikili, baş düşman, en yüksek elo ve paylaşılacak bir kart.</string>
+    <string name="year_locked_body">Yılın savaşçısı, en iyi harita, ikili, baş düşman, diğer oyunculara karşı hasarın, en yüksek elo ve paylaşılacak bir kart.</string>
     <string name="year_locked_button">Bubble Supporter’ı gör</string>
-    <string name="year_offer">Bubble Supporter tüm yılını gösterir: yılın savaşçısı, en iyi harita, ikili, baş düşman, en yüksek elo ve paylaşılacak altın bir kart.</string>
+    <string name="year_offer">Bubble Supporter tüm yılını gösterir: yılın savaşçısı, en iyi harita, ikili, baş düşman, diğer oyunculara karşı hasarın, en yüksek elo ve paylaşılacak altın bir kart.</string>
     <string name="sup_year">Paylaşılacak kartıyla yıl özetin</string>
     <string name="ring_glacier">Buzul</string>
     <string name="ring_rose">Gül</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Ayın tek kartta</string>
     <string name="month_share">Ayımı paylaş</string>
     <string name="month_locked_title">Ayının geri kalanı Destekçiler için</string>
-    <string name="month_locked_body">Ayın savaşçısı, en iyi harita, ikili, baş düşman ve paylaşılacak bir kart.</string>
-    <string name="month_offer">Bubble Supporter tüm ayını gösterir: ayın savaşçısı, en iyi harita, ikili, baş düşman ve paylaşılacak altın bir kart.</string>
+    <string name="month_locked_body">Ayın savaşçısı, en iyi harita, ikili, baş düşman, diğer oyunculara karşı hasarın ve paylaşılacak bir kart.</string>
+    <string name="month_offer">Bubble Supporter tüm ayını gösterir: ayın savaşçısı, en iyi harita, ikili, baş düşman, diğer oyunculara karşı hasarın ve paylaşılacak altın bir kart.</string>
     <string name="sup_month">Her ay, ayının hikâyesi</string>
     <string name="sup_hub">Avantajların iş başında</string>
     <string name="hub_giveaway_next">Bir sonraki çekilişe kendiliğinden katılırsın</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Destekçilerin aldıklarını gör</string>
     <string name="news_ok">Anladım</string>
     <string name="year_all_time">Tüm zamanların en iyisi: %1$s · %2$s Elo</string>
+    <string name="year_time">Savaşlarda geçen süre</string>
+    <string name="year_hours">saat</string>
+    <string name="year_minutes">dakika</string>
+    <string name="year_per_game">Maç başına yaklaşık %1$s</string>
+    <string name="year_session">En uzun oturum</string>
+    <string name="year_hour">En çok %1$s civarı oynuyorsun</string>
+    <string name="year_mode">Senin modun</string>
+    <string name="year_damage">Verilen hasar</string>
+    <string name="year_damage_game">Maç başına %1$s</string>
+    <string name="year_top_damage">takımında en çok hasarı verdiğin maçlar</string>
+    <string name="year_vs">Sen ve karşılaştığın oyuncular</string>
+    <string name="year_vs_damage">Maçlarındaki diğer oyunculara göre hasar</string>
+    <string name="year_vs_from">Tüm verileri olan %1$d maçtan</string>
 </resources>

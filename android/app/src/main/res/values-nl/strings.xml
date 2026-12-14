@@ -920,9 +920,9 @@
     <string name="year_share_body">Voor je story, in je Supporter-lijst.</string>
     <string name="year_share">Mijn jaar delen</string>
     <string name="year_locked_title">De rest van je jaar is voor Supporters</string>
-    <string name="year_locked_body">Brawler van het jaar, beste map, duo, aartsvijand, hoogste elo en een kaart om te delen.</string>
+    <string name="year_locked_body">Brawler van het jaar, beste map, duo, aartsvijand, je schade tegenover andere spelers, hoogste elo en een kaart om te delen.</string>
     <string name="year_locked_button">Bekijk Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter laat je hele jaar zien: brawler van het jaar, beste map, duo, aartsvijand, hoogste elo en een gouden kaart om te delen.</string>
+    <string name="year_offer">Bubble Supporter laat je hele jaar zien: brawler van het jaar, beste map, duo, aartsvijand, je schade tegenover andere spelers, hoogste elo en een gouden kaart om te delen.</string>
     <string name="sup_year">Je jaaroverzicht, met een kaart om te delen</string>
     <string name="ring_glacier">Gletsjer</string>
     <string name="ring_rose">Roos</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Je maand op één kaart</string>
     <string name="month_share">Mijn maand delen</string>
     <string name="month_locked_title">De rest van je maand is voor Supporters</string>
-    <string name="month_locked_body">Brawler van de maand, beste map, duo, aartsvijand en een kaart om te delen.</string>
-    <string name="month_offer">Bubble Supporter laat je hele maand zien: brawler van de maand, beste map, duo, aartsvijand en een gouden kaart om te delen.</string>
+    <string name="month_locked_body">Brawler van de maand, beste map, duo, aartsvijand, je schade tegenover andere spelers en een kaart om te delen.</string>
+    <string name="month_offer">Bubble Supporter laat je hele maand zien: brawler van de maand, beste map, duo, aartsvijand, je schade tegenover andere spelers en een gouden kaart om te delen.</string>
     <string name="sup_month">Elke maand het verhaal van je maand</string>
     <string name="sup_hub">Je voordelen aan het werk</string>
     <string name="hub_giveaway_next">Je doet vanzelf mee aan de volgende giveaway</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Bekijk wat Supporters krijgen</string>
     <string name="news_ok">Begrepen</string>
     <string name="year_all_time">Beste ooit: %1$s · %2$s Elo</string>
+    <string name="year_time">Tijd in gevechten</string>
+    <string name="year_hours">uur</string>
+    <string name="year_minutes">minuten</string>
+    <string name="year_per_game">Ongeveer %1$s per potje</string>
+    <string name="year_session">Langste sessie</string>
+    <string name="year_hour">Je speelt het meest rond %1$s</string>
+    <string name="year_mode">Jouw modus</string>
+    <string name="year_damage">Schade gedaan</string>
+    <string name="year_damage_game">%1$s per potje</string>
+    <string name="year_top_damage">van de potjes met de meeste schade in je team</string>
+    <string name="year_vs">Jij tegen de spelers die je tegenkwam</string>
+    <string name="year_vs_damage">Schade vergeleken met de anderen in je potjes</string>
+    <string name="year_vs_from">Uit %1$d potjes met alle cijfers</string>
 </resources>

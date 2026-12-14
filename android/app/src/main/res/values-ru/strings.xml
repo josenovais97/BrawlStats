@@ -920,9 +920,9 @@
     <string name="year_share_body">Для твоих сторис, в рамке спонсора.</string>
     <string name="year_share">Поделиться годом</string>
     <string name="year_locked_title">Остальная часть года — для спонсоров</string>
-    <string name="year_locked_body">Боец года, лучшая карта, напарник, заклятый враг, высший рейтинг и карточка, чтобы поделиться.</string>
+    <string name="year_locked_body">Боец года, лучшая карта, напарник, заклятый враг, твой урон против других игроков, высший рейтинг и карточка, чтобы поделиться.</string>
     <string name="year_locked_button">Открыть Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter покажет весь твой год: бойца года, лучшую карту, напарника, заклятого врага, высший рейтинг и золотую карточку, чтобы поделиться.</string>
+    <string name="year_offer">Bubble Supporter покажет весь твой год: бойца года, лучшую карту, напарника, заклятого врага, твой урон против других игроков, высший рейтинг и золотую карточку, чтобы поделиться.</string>
     <string name="sup_year">Итоги года с карточкой, чтобы поделиться</string>
     <string name="ring_glacier">Ледник</string>
     <string name="ring_rose">Роза</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Твой месяц на одной карточке</string>
     <string name="month_share">Поделиться месяцем</string>
     <string name="month_locked_title">Остальная часть месяца — для спонсоров</string>
-    <string name="month_locked_body">Боец месяца, лучшая карта, напарник, заклятый враг и карточка, чтобы поделиться.</string>
-    <string name="month_offer">Bubble Supporter покажет весь твой месяц: бойца месяца, лучшую карту, напарника, заклятого врага и золотую карточку, чтобы поделиться.</string>
+    <string name="month_locked_body">Боец месяца, лучшая карта, напарник, заклятый враг, твой урон против других игроков и карточка, чтобы поделиться.</string>
+    <string name="month_offer">Bubble Supporter покажет весь твой месяц: бойца месяца, лучшую карту, напарника, заклятого врага, твой урон против других игроков и золотую карточку, чтобы поделиться.</string>
     <string name="sup_month">История твоего месяца, каждый месяц</string>
     <string name="sup_hub">Твои бонусы в деле</string>
     <string name="hub_giveaway_next">В следующий розыгрыш ты попадёшь сам</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Что получают спонсоры</string>
     <string name="news_ok">Понятно</string>
     <string name="year_all_time">Рекорд за всё время: %1$s · %2$s Эло</string>
+    <string name="year_time">Время в боях</string>
+    <string name="year_hours">часов</string>
+    <string name="year_minutes">минут</string>
+    <string name="year_per_game">Около %1$s на бой</string>
+    <string name="year_session">Самая долгая сессия</string>
+    <string name="year_hour">Чаще всего играешь около %1$s</string>
+    <string name="year_mode">Твой режим</string>
+    <string name="year_damage">Нанесённый урон</string>
+    <string name="year_damage_game">%1$s за бой</string>
+    <string name="year_top_damage">боёв, где у тебя больше всех урона в команде</string>
+    <string name="year_vs">Ты против игроков, которых встретил</string>
+    <string name="year_vs_damage">Урон по сравнению с другими в твоих боях</string>
+    <string name="year_vs_from">По %1$d боям с полной статистикой</string>
 </resources>

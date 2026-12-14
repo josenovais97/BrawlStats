@@ -920,9 +920,9 @@
     <string name="year_share_body">Do twojej relacji, w ramce Wspierającego.</string>
     <string name="year_share">Udostępnij mój rok</string>
     <string name="year_locked_title">Reszta twojego roku jest dla Wspierających</string>
-    <string name="year_locked_body">Brawler roku, najlepsza mapa, duet, wróg, najwyższe elo i karta do udostępnienia.</string>
+    <string name="year_locked_body">Brawler roku, najlepsza mapa, duet, wróg, twoje obrażenia na tle innych graczy, najwyższe elo i karta do udostępnienia.</string>
     <string name="year_locked_button">Zobacz Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter pokazuje cały twój rok: brawlera roku, najlepszą mapę, duet, wroga, najwyższe elo i złotą kartę do udostępnienia.</string>
+    <string name="year_offer">Bubble Supporter pokazuje cały twój rok: brawlera roku, najlepszą mapę, duet, wroga, twoje obrażenia na tle innych graczy, najwyższe elo i złotą kartę do udostępnienia.</string>
     <string name="sup_year">Podsumowanie roku z kartą do udostępnienia</string>
     <string name="ring_glacier">Lodowiec</string>
     <string name="ring_rose">Róża</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Twój miesiąc na jednej karcie</string>
     <string name="month_share">Udostępnij mój miesiąc</string>
     <string name="month_locked_title">Reszta twojego miesiąca jest dla Wspierających</string>
-    <string name="month_locked_body">Brawler miesiąca, najlepsza mapa, duet, wróg i karta do udostępnienia.</string>
-    <string name="month_offer">Bubble Supporter pokazuje cały twój miesiąc: brawlera miesiąca, najlepszą mapę, duet, wroga i złotą kartę do udostępnienia.</string>
+    <string name="month_locked_body">Brawler miesiąca, najlepsza mapa, duet, wróg, twoje obrażenia na tle innych graczy i karta do udostępnienia.</string>
+    <string name="month_offer">Bubble Supporter pokazuje cały twój miesiąc: brawlera miesiąca, najlepszą mapę, duet, wroga, twoje obrażenia na tle innych graczy i złotą kartę do udostępnienia.</string>
     <string name="sup_month">Historia twojego miesiąca, co miesiąc</string>
     <string name="sup_hub">Twoje korzyści w akcji</string>
     <string name="hub_giveaway_next">W następnym losowaniu bierzesz udział automatycznie</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Zobacz, co dostają Wspierający</string>
     <string name="news_ok">Rozumiem</string>
     <string name="year_all_time">Najlepszy wynik: %1$s · %2$s Elo</string>
+    <string name="year_time">Czas w bitwach</string>
+    <string name="year_hours">godz.</string>
+    <string name="year_minutes">min</string>
+    <string name="year_per_game">Około %1$s na mecz</string>
+    <string name="year_session">Najdłuższa sesja</string>
+    <string name="year_hour">Grasz najczęściej około %1$s</string>
+    <string name="year_mode">Twój tryb</string>
+    <string name="year_damage">Zadane obrażenia</string>
+    <string name="year_damage_game">%1$s na mecz</string>
+    <string name="year_top_damage">meczów z największymi obrażeniami w drużynie</string>
+    <string name="year_vs">Ty kontra gracze, których spotkałeś</string>
+    <string name="year_vs_damage">Obrażenia na tle innych w twoich meczach</string>
+    <string name="year_vs_from">Z %1$d meczów z pełnymi danymi</string>
 </resources>

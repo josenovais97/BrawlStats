@@ -920,9 +920,9 @@
     <string name="year_share_body">ストーリー用、サポーター枠つき。</string>
     <string name="year_share">1年をシェア</string>
     <string name="year_locked_title">続きはサポーター限定</string>
-    <string name="year_locked_body">今年のキャラ、ベストマップ、相棒、天敵、最高elo、シェア用カード。</string>
+    <string name="year_locked_body">今年のキャラ、ベストマップ、相棒、天敵、他プレイヤーとのダメージ比較、最高elo、シェア用カード。</string>
     <string name="year_locked_button">Bubble Supporterを見る</string>
-    <string name="year_offer">Bubble Supporterなら1年まるごと：今年のキャラ、ベストマップ、相棒、天敵、最高elo、金のシェアカード。</string>
+    <string name="year_offer">Bubble Supporterなら1年まるごと：今年のキャラ、ベストマップ、相棒、天敵、他プレイヤーとのダメージ比較、最高elo、金のシェアカード。</string>
     <string name="sup_year">1年のまとめとシェア用カード</string>
     <string name="ring_glacier">グレイシャー</string>
     <string name="ring_rose">ローズ</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">あなたの1か月を1枚に</string>
     <string name="month_share">1か月をシェア</string>
     <string name="month_locked_title">続きはサポーター限定</string>
-    <string name="month_locked_body">今月のキャラ、ベストマップ、相棒、天敵、シェア用カード。</string>
-    <string name="month_offer">Bubble Supporterなら1か月まるごと：今月のキャラ、ベストマップ、相棒、天敵、金のシェアカード。</string>
+    <string name="month_locked_body">今月のキャラ、ベストマップ、相棒、天敵、他プレイヤーとのダメージ比較、シェア用カード。</string>
+    <string name="month_offer">Bubble Supporterなら1か月まるごと：今月のキャラ、ベストマップ、相棒、天敵、他プレイヤーとのダメージ比較、金のシェアカード。</string>
     <string name="sup_month">毎月、その月のストーリー</string>
     <string name="sup_hub">特典の活躍ぶり</string>
     <string name="hub_giveaway_next">次の抽選にも自動で参加します</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">サポーターの特典を見る</string>
     <string name="news_ok">OK</string>
     <string name="year_all_time">自己最高: %1$s・%2$s Elo</string>
+    <string name="year_time">バトルに使った時間</string>
+    <string name="year_hours">時間</string>
+    <string name="year_minutes">分</string>
+    <string name="year_per_game">1試合あたり約%1$s</string>
+    <string name="year_session">最長セッション</string>
+    <string name="year_hour">いちばん遊ぶ時間帯は%1$sごろ</string>
+    <string name="year_mode">あなたのモード</string>
+    <string name="year_damage">与えたダメージ</string>
+    <string name="year_damage_game">1試合あたり%1$s</string>
+    <string name="year_top_damage">チームで最多ダメージだった試合</string>
+    <string name="year_vs">あなた vs 対戦したプレイヤー</string>
+    <string name="year_vs_damage">試合の他プレイヤーと比べたダメージ</string>
+    <string name="year_vs_from">全データがある%1$d試合から</string>
 </resources>

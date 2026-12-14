@@ -928,9 +928,9 @@
     <string name="year_share_body">Made for your story, in your Supporter frame.</string>
     <string name="year_share">Share my year</string>
     <string name="year_locked_title">The rest of your year is for Supporters</string>
-    <string name="year_locked_body">Brawler of the year, best map, duo, nemesis, highest elo and a card to share.</string>
+    <string name="year_locked_body">Brawler of the year, best map, duo, nemesis, damage vs other players, highest elo and a card to share.</string>
     <string name="year_locked_button">See Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter shows your whole year: brawler of the year, best map, duo, nemesis, highest elo and a gold card to share.</string>
+    <string name="year_offer">Bubble Supporter shows your whole year: brawler of the year, best map, duo, nemesis, damage vs other players, highest elo and a gold card to share.</string>
     <string name="sup_year">Your year in review, with a card to share</string>
     <string name="ring_glacier">Glacier</string>
     <string name="ring_rose">Rose</string>
@@ -943,8 +943,8 @@
     <string name="month_share_title">Your month on one card</string>
     <string name="month_share">Share my month</string>
     <string name="month_locked_title">The rest of your month is for Supporters</string>
-    <string name="month_locked_body">Brawler of the month, best map, duo, nemesis and a card to share.</string>
-    <string name="month_offer">Bubble Supporter shows your whole month: brawler of the month, best map, duo, nemesis and a gold card to share.</string>
+    <string name="month_locked_body">Brawler of the month, best map, duo, nemesis, damage vs other players and a card to share.</string>
+    <string name="month_offer">Bubble Supporter shows your whole month: brawler of the month, best map, duo, nemesis, damage vs other players and a gold card to share.</string>
     <string name="sup_month">A story of your month, every month</string>
     <string name="sup_hub">Your perks at work</string>
     <string name="hub_giveaway_next">You’ll be in the next giveaway by yourself</string>
@@ -994,4 +994,17 @@
     <string name="news_see_supporter">See what Supporters get</string>
     <string name="news_ok">Got it</string>
     <string name="year_all_time">All-time best: %1$s · %2$s Elo</string>
+    <string name="year_time">Time in battles</string>
+    <string name="year_hours">hours</string>
+    <string name="year_minutes">minutes</string>
+    <string name="year_per_game">About %1$s a game</string>
+    <string name="year_session">Longest session</string>
+    <string name="year_hour">You play most around %1$s</string>
+    <string name="year_mode">Your mode</string>
+    <string name="year_damage">Damage dealt</string>
+    <string name="year_damage_game">%1$s a game</string>
+    <string name="year_top_damage">of games with the most damage in your team</string>
+    <string name="year_vs">You vs the players you met</string>
+    <string name="year_vs_damage">Damage compared with the others in your games</string>
+    <string name="year_vs_from">From %1$d games with full stats</string>
 </resources>

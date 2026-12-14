@@ -920,9 +920,9 @@
     <string name="year_share_body">스토리용, 서포터 프레임으로.</string>
     <string name="year_share">한 해 공유하기</string>
     <string name="year_locked_title">나머지는 서포터 전용이에요</string>
-    <string name="year_locked_body">올해의 브롤러, 최고의 맵, 듀오, 천적, 최고 elo와 공유 카드.</string>
+    <string name="year_locked_body">올해의 브롤러, 최고의 맵, 듀오, 천적, 다른 플레이어와 비교한 피해량, 최고 elo와 공유 카드.</string>
     <string name="year_locked_button">Bubble Supporter 보기</string>
-    <string name="year_offer">Bubble Supporter는 한 해 전체를 보여 줘요: 올해의 브롤러, 최고의 맵, 듀오, 천적, 최고 elo와 금색 공유 카드.</string>
+    <string name="year_offer">Bubble Supporter는 한 해 전체를 보여 줘요: 올해의 브롤러, 최고의 맵, 듀오, 천적, 다른 플레이어와 비교한 피해량, 최고 elo와 금색 공유 카드.</string>
     <string name="sup_year">공유 카드가 있는 한 해 돌아보기</string>
     <string name="ring_glacier">글레이셔</string>
     <string name="ring_rose">로즈</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">나의 한 달을 카드 한 장에</string>
     <string name="month_share">한 달 공유하기</string>
     <string name="month_locked_title">나머지는 서포터 전용이에요</string>
-    <string name="month_locked_body">이달의 브롤러, 최고의 맵, 듀오, 천적과 공유 카드.</string>
-    <string name="month_offer">Bubble Supporter는 한 달 전체를 보여 줘요: 이달의 브롤러, 최고의 맵, 듀오, 천적과 금색 공유 카드.</string>
+    <string name="month_locked_body">이달의 브롤러, 최고의 맵, 듀오, 천적, 다른 플레이어와 비교한 피해량과 공유 카드.</string>
+    <string name="month_offer">Bubble Supporter는 한 달 전체를 보여 줘요: 이달의 브롤러, 최고의 맵, 듀오, 천적, 다른 플레이어와 비교한 피해량과 금색 공유 카드.</string>
     <string name="sup_month">매달 나의 한 달 스토리</string>
     <string name="sup_hub">지금 작동 중인 혜택</string>
     <string name="hub_giveaway_next">다음 추첨에 자동으로 참가해요</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">서포터 혜택 보기</string>
     <string name="news_ok">확인</string>
     <string name="year_all_time">역대 최고: %1$s · %2$s Elo</string>
+    <string name="year_time">전투에 쓴 시간</string>
+    <string name="year_hours">시간</string>
+    <string name="year_minutes">분</string>
+    <string name="year_per_game">게임당 약 %1$s</string>
+    <string name="year_session">가장 긴 세션</string>
+    <string name="year_hour">주로 %1$s쯤 플레이해요</string>
+    <string name="year_mode">나의 모드</string>
+    <string name="year_damage">입힌 피해량</string>
+    <string name="year_damage_game">게임당 %1$s</string>
+    <string name="year_top_damage">팀에서 피해량 1위였던 게임</string>
+    <string name="year_vs">나 vs 만난 플레이어</string>
+    <string name="year_vs_damage">내 게임의 다른 플레이어와 비교한 피해량</string>
+    <string name="year_vs_from">전체 기록이 있는 게임 %1$d개 기준</string>
 </resources>

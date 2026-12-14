@@ -920,9 +920,9 @@
     <string name="year_share_body">לסטורי שלכם, במסגרת התומכים.</string>
     <string name="year_share">לשתף את השנה שלי</string>
     <string name="year_locked_title">שאר השנה שלכם לתומכים</string>
-    <string name="year_locked_body">הבראולר של השנה, המפה הטובה, הצמד, האויב, ה־elo הגבוה וכרטיס לשיתוף.</string>
+    <string name="year_locked_body">הבראולר של השנה, המפה הטובה, הצמד, האויב, הנזק שלכם מול שחקנים אחרים, ה־elo הגבוה וכרטיס לשיתוף.</string>
     <string name="year_locked_button">לראות את Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter מראה את כל השנה שלכם: הבראולר של השנה, המפה הטובה, הצמד, האויב המר, ה־elo הגבוה וכרטיס זהב לשיתוף.</string>
+    <string name="year_offer">Bubble Supporter מראה את כל השנה שלכם: הבראולר של השנה, המפה הטובה, הצמד, האויב המר, הנזק שלכם מול שחקנים אחרים, ה־elo הגבוה וכרטיס זהב לשיתוף.</string>
     <string name="sup_year">סיכום השנה שלכם, עם כרטיס לשיתוף</string>
     <string name="ring_glacier">קרחון</string>
     <string name="ring_rose">ורד</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">החודש שלכם בכרטיס אחד</string>
     <string name="month_share">לשתף את החודש שלי</string>
     <string name="month_locked_title">שאר החודש שלכם לתומכים</string>
-    <string name="month_locked_body">הבראולר של החודש, המפה הטובה, הצמד, האויב וכרטיס לשיתוף.</string>
-    <string name="month_offer">Bubble Supporter מראה את כל החודש שלכם: הבראולר של החודש, המפה הטובה, הצמד, האויב המר וכרטיס זהב לשיתוף.</string>
+    <string name="month_locked_body">הבראולר של החודש, המפה הטובה, הצמד, האויב, הנזק שלכם מול שחקנים אחרים וכרטיס לשיתוף.</string>
+    <string name="month_offer">Bubble Supporter מראה את כל החודש שלכם: הבראולר של החודש, המפה הטובה, הצמד, האויב המר, הנזק שלכם מול שחקנים אחרים וכרטיס זהב לשיתוף.</string>
     <string name="sup_month">סיפור החודש שלכם, כל חודש</string>
     <string name="sup_hub">ההטבות שלכם בפעולה</string>
     <string name="hub_giveaway_next">תהיו בהגרלה הבאה בלי לעשות כלום</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">לראות מה תומכים מקבלים</string>
     <string name="news_ok">הבנתי</string>
     <string name="year_all_time">השיא בכל הזמנים: %1$s · %2$s Elo</string>
+    <string name="year_time">זמן בקרבות</string>
+    <string name="year_hours">שעות</string>
+    <string name="year_minutes">דקות</string>
+    <string name="year_per_game">בערך %1$s למשחק</string>
+    <string name="year_session">הסשן הארוך ביותר</string>
+    <string name="year_hour">אתם משחקים בעיקר בסביבות %1$s</string>
+    <string name="year_mode">המצב שלכם</string>
+    <string name="year_damage">נזק שגרמתם</string>
+    <string name="year_damage_game">%1$s למשחק</string>
+    <string name="year_top_damage">מהמשחקים עם הכי הרבה נזק בקבוצה</string>
+    <string name="year_vs">אתם מול השחקנים שפגשתם</string>
+    <string name="year_vs_damage">נזק לעומת האחרים במשחקים שלכם</string>
+    <string name="year_vs_from">מתוך %1$d משחקים עם נתונים מלאים</string>
 </resources>

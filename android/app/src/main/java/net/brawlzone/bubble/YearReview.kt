@@ -48,7 +48,69 @@ internal object YearReview {
         /** The game's all-time best (1.53), under the rank name it had then; 0 unknown. */
         val allTimeElo: Int = 0,
         val allTimeRank: String? = null,
+        /** Seconds in battles: each game's own length, its mode's usual one where the log has none. */
+        val seconds: Long = 0,
+        /** The longest run of games under half an hour apart: how long it lasted and its games. */
+        val session: Pair<Long, Int>? = null,
+        /** The hour of the day (0-23) most games were played in. */
+        val hour: Int? = null,
+        /** Damage dealt, all games together. */
+        val damage: Long = 0,
+        /** The mode played most (five games or more) and how it went. */
+        val mode: Pair<String, BattleSums.Rate>? = null,
+        /** The player beside everyone else in the same team games (ten games or more). */
+        val lobby: Lobby? = null,
     )
+
+    /**
+     * A game's numbers against the other five players in it (1.53, owner:
+     * "average damage compared to other players"): every number is a game's
+     * average over [games] team games with both teams' numbers in.
+     */
+    data class Lobby(
+        val games: Int,
+        val damage: Double,
+        val othersDamage: Double,
+        val kills: Double,
+        val othersKills: Double,
+        val deaths: Double,
+        val othersDeaths: Double,
+        /** Games with the most damage of the player's team. */
+        val topDamage: Int,
+    )
+
+    private const val SESSION_GAP_MS = 30 * 60 * 1000L
+
+    /** A game's length the log gave, when it is a plausible one. */
+    private fun timed(g: Battles.Game) = g.seconds in 20..600
+
+    private fun lobby(list: List<Battles.Game>): Lobby? {
+        var games = 0
+        var damage = 0.0
+        var othersDamage = 0.0
+        var kills = 0.0
+        var othersKills = 0.0
+        var deaths = 0.0
+        var othersDeaths = 0.0
+        var top = 0
+        for (g in list) {
+            if (g.thin || !g.scored || g.all.size !in 4..6) continue
+            val you = g.mine.firstOrNull { it.you } ?: continue
+            val others = g.all.filter { !it.you }
+            // A game whose damage the log left out says nothing about damage.
+            if (you.damage <= 0 || others.none { it.damage > 0 }) continue
+            games++
+            damage += you.damage
+            othersDamage += others.sumOf { it.damage }.toDouble() / others.size
+            kills += you.kills
+            othersKills += others.sumOf { it.kills }.toDouble() / others.size
+            deaths += you.deaths
+            othersDeaths += others.sumOf { it.deaths }.toDouble() / others.size
+            if (g.mine.all { it.you || it.damage <= you.damage }) top++
+        }
+        if (games < 10) return null
+        return Lobby(games, damage / games, othersDamage / games, kills / games, othersKills / games, deaths / games, othersDeaths / games, top)
+    }
 
     /** Which year's review is out on [today], or null outside December 10 to January 31. */
     fun yearOn(today: LocalDate): Int? = when {
@@ -109,6 +171,27 @@ internal object YearReview {
         val mate = sum.mates.values.filter { it.first.games >= 3 }.maxByOrNull { it.first.games }?.let { it.second to it.first.games }
         val nemesis = sum.foes.entries.filter { it.value.games >= 6 }
             .minWithOrNull(compareBy<Map.Entry<Int, BattleSums.Rate>> { rate(it.value) }.thenByDescending { it.value.games })?.toPair()
+        // Time: the log's length of each game, or the usual length of its mode.
+        val known = list.filter(::timed)
+        val usual = if (known.isEmpty()) 150.0 else known.sumOf { it.seconds }.toDouble() / known.size
+        val byMode = known.groupBy { it.mode }.mapValues { (_, l) -> l.sumOf { it.seconds }.toDouble() / l.size }
+        val length = { g: Battles.Game -> if (timed(g)) g.seconds.toLong() else (byMode[g.mode] ?: usual).toLong() }
+        var session: Pair<Long, Int>? = null
+        var from = 0L
+        var last = 0L
+        var count = 0
+        for (g in list.sortedBy { it.at }) {
+            val began = g.at - length(g) * 1000
+            if (count == 0 || began - last > SESSION_GAP_MS) {
+                from = began
+                count = 0
+            }
+            count++
+            last = g.at
+            if (count >= 3 && (session == null || last - from > session.first)) session = (last - from) to count
+        }
+        val hour = list.groupingBy { Instant.ofEpochMilli(it.at).atZone(zone).hour }.eachCount().maxByOrNull { it.value }?.key
+        val mode = sum.modes.entries.filter { it.value.games >= 5 }.maxWithOrNull(compareBy({ it.value.games }, { it.value.wins }))?.toPair()
         return Data(
             year = year,
             from = list.minOf { it.at },
@@ -126,6 +209,12 @@ internal object YearReview {
             nemesis = nemesis,
             peakElo = peakElo,
             month = month,
+            seconds = list.sumOf(length),
+            session = session,
+            hour = hour,
+            damage = sum.damage,
+            mode = mode,
+            lobby = lobby(list),
         )
     }
 }

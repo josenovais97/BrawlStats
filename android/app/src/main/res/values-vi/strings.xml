@@ -920,9 +920,9 @@
     <string name="year_share_body">Cho story của bạn, trong khung Người ủng hộ.</string>
     <string name="year_share">Chia sẻ năm của tôi</string>
     <string name="year_locked_title">Phần còn lại dành cho Người ủng hộ</string>
-    <string name="year_locked_body">Brawler của năm, bản đồ tốt nhất, bộ đôi, khắc tinh, elo cao nhất và một thẻ để chia sẻ.</string>
+    <string name="year_locked_body">Brawler của năm, bản đồ tốt nhất, bộ đôi, khắc tinh, sát thương so với người chơi khác, elo cao nhất và một thẻ để chia sẻ.</string>
     <string name="year_locked_button">Xem Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter cho bạn xem cả năm: brawler của năm, bản đồ tốt nhất, bộ đôi, khắc tinh, elo cao nhất và một thẻ vàng để chia sẻ.</string>
+    <string name="year_offer">Bubble Supporter cho bạn xem cả năm: brawler của năm, bản đồ tốt nhất, bộ đôi, khắc tinh, sát thương so với người chơi khác, elo cao nhất và một thẻ vàng để chia sẻ.</string>
     <string name="sup_year">Tổng kết năm, kèm thẻ để chia sẻ</string>
     <string name="ring_glacier">Băng Hà</string>
     <string name="ring_rose">Hoa Hồng</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Tháng của bạn trong một thẻ</string>
     <string name="month_share">Chia sẻ tháng của tôi</string>
     <string name="month_locked_title">Phần còn lại dành cho Người ủng hộ</string>
-    <string name="month_locked_body">Brawler của tháng, bản đồ tốt nhất, bộ đôi, khắc tinh và một thẻ để chia sẻ.</string>
-    <string name="month_offer">Bubble Supporter cho bạn xem cả tháng: brawler của tháng, bản đồ tốt nhất, bộ đôi, khắc tinh và một thẻ vàng để chia sẻ.</string>
+    <string name="month_locked_body">Brawler của tháng, bản đồ tốt nhất, bộ đôi, khắc tinh, sát thương so với người chơi khác và một thẻ để chia sẻ.</string>
+    <string name="month_offer">Bubble Supporter cho bạn xem cả tháng: brawler của tháng, bản đồ tốt nhất, bộ đôi, khắc tinh, sát thương so với người chơi khác và một thẻ vàng để chia sẻ.</string>
     <string name="sup_month">Câu chuyện tháng của bạn, mỗi tháng</string>
     <string name="sup_hub">Đặc quyền của bạn đang hoạt động</string>
     <string name="hub_giveaway_next">Bạn tự động có mặt trong lần quay tới</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Xem Người ủng hộ nhận được gì</string>
     <string name="news_ok">Đã hiểu</string>
     <string name="year_all_time">Cao nhất mọi thời đại: %1$s · %2$s Elo</string>
+    <string name="year_time">Thời gian chiến đấu</string>
+    <string name="year_hours">giờ</string>
+    <string name="year_minutes">phút</string>
+    <string name="year_per_game">Khoảng %1$s mỗi trận</string>
+    <string name="year_session">Phiên chơi dài nhất</string>
+    <string name="year_hour">Bạn hay chơi nhất vào khoảng %1$s</string>
+    <string name="year_mode">Chế độ của bạn</string>
+    <string name="year_damage">Sát thương gây ra</string>
+    <string name="year_damage_game">%1$s mỗi trận</string>
+    <string name="year_top_damage">số trận bạn gây sát thương cao nhất đội</string>
+    <string name="year_vs">Bạn so với người chơi đã gặp</string>
+    <string name="year_vs_damage">Sát thương so với người khác trong trận của bạn</string>
+    <string name="year_vs_from">Từ %1$d trận có đủ số liệu</string>
 </resources>

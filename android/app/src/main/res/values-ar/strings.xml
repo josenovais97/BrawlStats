@@ -920,9 +920,9 @@
     <string name="year_share_body">لقصتك، في إطار الداعمين.</string>
     <string name="year_share">شارك عامي</string>
     <string name="year_locked_title">بقية عامك للداعمين</string>
-    <string name="year_locked_body">مقاتل العام وأفضل خريطة والثنائي والخصم وأعلى elo وبطاقة للمشاركة.</string>
+    <string name="year_locked_body">مقاتل العام وأفضل خريطة والثنائي والخصم وضررك مقارنة باللاعبين الآخرين وأعلى elo وبطاقة للمشاركة.</string>
     <string name="year_locked_button">اطّلع على Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter يعرض عامك كله: مقاتل العام وأفضل خريطة والثنائي والخصم اللدود وأعلى elo وبطاقة ذهبية للمشاركة.</string>
+    <string name="year_offer">Bubble Supporter يعرض عامك كله: مقاتل العام وأفضل خريطة والثنائي والخصم اللدود وضررك مقارنة باللاعبين الآخرين وأعلى elo وبطاقة ذهبية للمشاركة.</string>
     <string name="sup_year">ملخص عامك مع بطاقة للمشاركة</string>
     <string name="ring_glacier">الجليد</string>
     <string name="ring_rose">الوردة</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">شهرك في بطاقة واحدة</string>
     <string name="month_share">شارك شهري</string>
     <string name="month_locked_title">بقية شهرك للداعمين</string>
-    <string name="month_locked_body">مقاتل الشهر وأفضل خريطة والثنائي والخصم وبطاقة للمشاركة.</string>
-    <string name="month_offer">Bubble Supporter يعرض شهرك كله: مقاتل الشهر وأفضل خريطة والثنائي والخصم اللدود وبطاقة ذهبية للمشاركة.</string>
+    <string name="month_locked_body">مقاتل الشهر وأفضل خريطة والثنائي والخصم وضررك مقارنة باللاعبين الآخرين وبطاقة للمشاركة.</string>
+    <string name="month_offer">Bubble Supporter يعرض شهرك كله: مقاتل الشهر وأفضل خريطة والثنائي والخصم اللدود وضررك مقارنة باللاعبين الآخرين وبطاقة ذهبية للمشاركة.</string>
     <string name="sup_month">قصة شهرك، كل شهر</string>
     <string name="sup_hub">مزاياك تعمل الآن</string>
     <string name="hub_giveaway_next">ستكون في السحب القادم تلقائيًا</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">شاهد ما يحصل عليه الداعمون</string>
     <string name="news_ok">فهمت</string>
     <string name="year_all_time">الأفضل على الإطلاق: %1$s · %2$s إيلو</string>
+    <string name="year_time">الوقت في المعارك</string>
+    <string name="year_hours">ساعة</string>
+    <string name="year_minutes">دقيقة</string>
+    <string name="year_per_game">نحو %1$s لكل مباراة</string>
+    <string name="year_session">أطول جلسة</string>
+    <string name="year_hour">تلعب غالبًا حوالي %1$s</string>
+    <string name="year_mode">وضعك</string>
+    <string name="year_damage">الضرر الذي أحدثته</string>
+    <string name="year_damage_game">%1$s لكل مباراة</string>
+    <string name="year_top_damage">من المباريات كنت فيها الأعلى ضررًا في فريقك</string>
+    <string name="year_vs">أنت مقابل اللاعبين الذين قابلتهم</string>
+    <string name="year_vs_damage">ضررك مقارنة بالآخرين في مبارياتك</string>
+    <string name="year_vs_from">من %1$d مباراة ببيانات كاملة</string>
 </resources>

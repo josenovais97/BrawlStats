@@ -920,9 +920,9 @@
     <string name="year_share_body">适合发快拍，带支持者边框。</string>
     <string name="year_share">分享我的一年</string>
     <string name="year_locked_title">后面的内容仅限支持者</string>
-    <string name="year_locked_body">年度英雄、最佳地图、搭档、克星、最高 elo 和分享卡片。</string>
+    <string name="year_locked_body">年度英雄、最佳地图、搭档、克星、与其他玩家的伤害对比、最高 elo 和分享卡片。</string>
     <string name="year_locked_button">查看 Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter 展示你的整年：年度英雄、最佳地图、搭档、克星、最高 elo 和金色分享卡片。</string>
+    <string name="year_offer">Bubble Supporter 展示你的整年：年度英雄、最佳地图、搭档、克星、与其他玩家的伤害对比、最高 elo 和金色分享卡片。</string>
     <string name="sup_year">年度回顾，附分享卡片</string>
     <string name="ring_glacier">冰川</string>
     <string name="ring_rose">玫瑰</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">一张卡片看你的一个月</string>
     <string name="month_share">分享我的一个月</string>
     <string name="month_locked_title">后面的内容仅限支持者</string>
-    <string name="month_locked_body">本月英雄、最佳地图、搭档、克星和分享卡片。</string>
-    <string name="month_offer">Bubble Supporter 展示你的整个月：本月英雄、最佳地图、搭档、克星和金色分享卡片。</string>
+    <string name="month_locked_body">本月英雄、最佳地图、搭档、克星、与其他玩家的伤害对比和分享卡片。</string>
+    <string name="month_offer">Bubble Supporter 展示你的整个月：本月英雄、最佳地图、搭档、克星、与其他玩家的伤害对比和金色分享卡片。</string>
     <string name="sup_month">每个月，都有你的月度故事</string>
     <string name="sup_hub">你的特权正在生效</string>
     <string name="hub_giveaway_next">下次抽奖自动参加</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">看看支持者能得到什么</string>
     <string name="news_ok">知道了</string>
     <string name="year_all_time">历史最佳：%1$s · %2$s Elo</string>
+    <string name="year_time">战斗时长</string>
+    <string name="year_hours">小时</string>
+    <string name="year_minutes">分钟</string>
+    <string name="year_per_game">每局约 %1$s</string>
+    <string name="year_session">最长连续游戏</string>
+    <string name="year_hour">你最常在 %1$s 左右玩</string>
+    <string name="year_mode">你的模式</string>
+    <string name="year_damage">造成伤害</string>
+    <string name="year_damage_game">每局 %1$s</string>
+    <string name="year_top_damage">的对局中你是队内伤害最高</string>
+    <string name="year_vs">你 vs 遇到的玩家</string>
+    <string name="year_vs_damage">与对局中其他玩家的伤害对比</string>
+    <string name="year_vs_from">基于 %1$d 场数据完整的对局</string>
 </resources>

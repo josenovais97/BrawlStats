@@ -920,9 +920,9 @@
     <string name="year_share_body">สำหรับสตอรี่ ในกรอบผู้สนับสนุน</string>
     <string name="year_share">แชร์ปีของฉัน</string>
     <string name="year_locked_title">ส่วนที่เหลือสำหรับผู้สนับสนุน</string>
-    <string name="year_locked_body">บรอว์เลอร์แห่งปี แผนที่ที่ดีที่สุด คู่หู คู่ปรับ elo สูงสุด และการ์ดสำหรับแชร์</string>
+    <string name="year_locked_body">บรอว์เลอร์แห่งปี แผนที่ที่ดีที่สุด คู่หู คู่ปรับ ดาเมจเทียบกับผู้เล่นอื่น elo สูงสุด และการ์ดสำหรับแชร์</string>
     <string name="year_locked_button">ดู Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter แสดงทั้งปีของคุณ: บรอว์เลอร์แห่งปี แผนที่ที่ดีที่สุด คู่หู คู่ปรับ elo สูงสุด และการ์ดทองสำหรับแชร์</string>
+    <string name="year_offer">Bubble Supporter แสดงทั้งปีของคุณ: บรอว์เลอร์แห่งปี แผนที่ที่ดีที่สุด คู่หู คู่ปรับ ดาเมจเทียบกับผู้เล่นอื่น elo สูงสุด และการ์ดทองสำหรับแชร์</string>
     <string name="sup_year">สรุปปีของคุณ พร้อมการ์ดสำหรับแชร์</string>
     <string name="ring_glacier">ธารน้ำแข็ง</string>
     <string name="ring_rose">กุหลาบ</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">เดือนของคุณในการ์ดเดียว</string>
     <string name="month_share">แชร์เดือนของฉัน</string>
     <string name="month_locked_title">ส่วนที่เหลือสำหรับผู้สนับสนุน</string>
-    <string name="month_locked_body">บรอว์เลอร์แห่งเดือน แผนที่ที่ดีที่สุด คู่หู คู่ปรับ และการ์ดสำหรับแชร์</string>
-    <string name="month_offer">Bubble Supporter แสดงทั้งเดือนของคุณ: บรอว์เลอร์แห่งเดือน แผนที่ที่ดีที่สุด คู่หู คู่ปรับ และการ์ดทองสำหรับแชร์</string>
+    <string name="month_locked_body">บรอว์เลอร์แห่งเดือน แผนที่ที่ดีที่สุด คู่หู คู่ปรับ ดาเมจเทียบกับผู้เล่นอื่น และการ์ดสำหรับแชร์</string>
+    <string name="month_offer">Bubble Supporter แสดงทั้งเดือนของคุณ: บรอว์เลอร์แห่งเดือน แผนที่ที่ดีที่สุด คู่หู คู่ปรับ ดาเมจเทียบกับผู้เล่นอื่น และการ์ดทองสำหรับแชร์</string>
     <string name="sup_month">เรื่องราวเดือนของคุณ ทุกเดือน</string>
     <string name="sup_hub">สิทธิพิเศษของคุณกำลังทำงาน</string>
     <string name="hub_giveaway_next">คุณได้ร่วมจับรางวัลครั้งถัดไปโดยอัตโนมัติ</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">ดูสิ่งที่ผู้สนับสนุนได้รับ</string>
     <string name="news_ok">เข้าใจแล้ว</string>
     <string name="year_all_time">ดีที่สุดตลอดกาล: %1$s · %2$s Elo</string>
+    <string name="year_time">เวลาในการต่อสู้</string>
+    <string name="year_hours">ชั่วโมง</string>
+    <string name="year_minutes">นาที</string>
+    <string name="year_per_game">ประมาณ %1$s ต่อเกม</string>
+    <string name="year_session">เซสชันที่ยาวที่สุด</string>
+    <string name="year_hour">คุณเล่นบ่อยที่สุดราว %1$s</string>
+    <string name="year_mode">โหมดของคุณ</string>
+    <string name="year_damage">ดาเมจที่ทำได้</string>
+    <string name="year_damage_game">%1$s ต่อเกม</string>
+    <string name="year_top_damage">ของเกมที่คุณทำดาเมจสูงสุดในทีม</string>
+    <string name="year_vs">คุณ vs ผู้เล่นที่เจอ</string>
+    <string name="year_vs_damage">ดาเมจเทียบกับคนอื่นในเกมของคุณ</string>
+    <string name="year_vs_from">จาก %1$d เกมที่มีข้อมูลครบ</string>
 </resources>

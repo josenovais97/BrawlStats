@@ -920,9 +920,9 @@
     <string name="year_share_body">Untuk story-mu, dengan bingkai Pendukung.</string>
     <string name="year_share">Bagikan tahunku</string>
     <string name="year_locked_title">Sisa tahunmu untuk Pendukung</string>
-    <string name="year_locked_body">Brawler tahun ini, peta terbaik, duo, musuh bebuyutan, elo tertinggi, dan kartu untuk dibagikan.</string>
+    <string name="year_locked_body">Brawler tahun ini, peta terbaik, duo, musuh bebuyutan, damage-mu dibanding pemain lain, elo tertinggi, dan kartu untuk dibagikan.</string>
     <string name="year_locked_button">Lihat Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter menunjukkan seluruh tahunmu: brawler tahun ini, peta terbaik, duo, musuh bebuyutan, elo tertinggi, dan kartu emas untuk dibagikan.</string>
+    <string name="year_offer">Bubble Supporter menunjukkan seluruh tahunmu: brawler tahun ini, peta terbaik, duo, musuh bebuyutan, damage-mu dibanding pemain lain, elo tertinggi, dan kartu emas untuk dibagikan.</string>
     <string name="sup_year">Ringkasan tahunmu, dengan kartu untuk dibagikan</string>
     <string name="ring_glacier">Gletser</string>
     <string name="ring_rose">Mawar</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Bulanmu dalam satu kartu</string>
     <string name="month_share">Bagikan bulanku</string>
     <string name="month_locked_title">Sisa bulanmu untuk Pendukung</string>
-    <string name="month_locked_body">Brawler bulan ini, peta terbaik, duo, musuh bebuyutan, dan kartu untuk dibagikan.</string>
-    <string name="month_offer">Bubble Supporter menunjukkan seluruh bulanmu: brawler bulan ini, peta terbaik, duo, musuh bebuyutan, dan kartu emas untuk dibagikan.</string>
+    <string name="month_locked_body">Brawler bulan ini, peta terbaik, duo, musuh bebuyutan, damage-mu dibanding pemain lain, dan kartu untuk dibagikan.</string>
+    <string name="month_offer">Bubble Supporter menunjukkan seluruh bulanmu: brawler bulan ini, peta terbaik, duo, musuh bebuyutan, damage-mu dibanding pemain lain, dan kartu emas untuk dibagikan.</string>
     <string name="sup_month">Cerita bulanmu, setiap bulan</string>
     <string name="sup_hub">Keuntunganmu sedang bekerja</string>
     <string name="hub_giveaway_next">Kamu otomatis ikut giveaway berikutnya</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Lihat yang didapat Pendukung</string>
     <string name="news_ok">Mengerti</string>
     <string name="year_all_time">Terbaik sepanjang masa: %1$s · %2$s Elo</string>
+    <string name="year_time">Waktu bertarung</string>
+    <string name="year_hours">jam</string>
+    <string name="year_minutes">menit</string>
+    <string name="year_per_game">Sekitar %1$s per game</string>
+    <string name="year_session">Sesi terlama</string>
+    <string name="year_hour">Kamu paling sering main sekitar %1$s</string>
+    <string name="year_mode">Mode kamu</string>
+    <string name="year_damage">Damage diberikan</string>
+    <string name="year_damage_game">%1$s per game</string>
+    <string name="year_top_damage">game dengan damage tertinggi di timmu</string>
+    <string name="year_vs">Kamu vs pemain yang kamu temui</string>
+    <string name="year_vs_damage">Damage dibanding pemain lain di game-mu</string>
+    <string name="year_vs_from">Dari %1$d game dengan data lengkap</string>
 </resources>

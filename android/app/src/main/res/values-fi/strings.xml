@@ -920,9 +920,9 @@
     <string name="year_share_body">Tarinaasi varten, tukijan kehyksessä.</string>
     <string name="year_share">Jaa vuoteni</string>
     <string name="year_locked_title">Loput vuodestasi on tukijoille</string>
-    <string name="year_locked_body">Vuoden brawler, paras kartta, duo, arkkivihollinen, korkein elo ja jaettava kortti.</string>
+    <string name="year_locked_body">Vuoden brawler, paras kartta, duo, arkkivihollinen, vahinkosi muihin pelaajiin verrattuna, korkein elo ja jaettava kortti.</string>
     <string name="year_locked_button">Katso Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter näyttää koko vuotesi: vuoden brawlerin, parhaan kartan, duon, arkkivihollisen, korkeimman elon ja kultaisen jaettavan kortin.</string>
+    <string name="year_offer">Bubble Supporter näyttää koko vuotesi: vuoden brawlerin, parhaan kartan, duon, arkkivihollisen, vahinkosi muihin pelaajiin verrattuna, korkeimman elon ja kultaisen jaettavan kortin.</string>
     <string name="sup_year">Vuosikatsauksesi ja jaettava kortti</string>
     <string name="ring_glacier">Jäätikkö</string>
     <string name="ring_rose">Ruusu</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Kuukautesi yhdellä kortilla</string>
     <string name="month_share">Jaa kuukauteni</string>
     <string name="month_locked_title">Loput kuukaudestasi on tukijoille</string>
-    <string name="month_locked_body">Kuukauden brawler, paras kartta, duo, arkkivihollinen ja jaettava kortti.</string>
-    <string name="month_offer">Bubble Supporter näyttää koko kuukautesi: kuukauden brawlerin, parhaan kartan, duon, arkkivihollisen ja kultaisen jaettavan kortin.</string>
+    <string name="month_locked_body">Kuukauden brawler, paras kartta, duo, arkkivihollinen, vahinkosi muihin pelaajiin verrattuna ja jaettava kortti.</string>
+    <string name="month_offer">Bubble Supporter näyttää koko kuukautesi: kuukauden brawlerin, parhaan kartan, duon, arkkivihollisen, vahinkosi muihin pelaajiin verrattuna ja kultaisen jaettavan kortin.</string>
     <string name="sup_month">Kuukautesi tarina, joka kuukausi</string>
     <string name="sup_hub">Etusi käytössä</string>
     <string name="hub_giveaway_next">Olet seuraavassa arvonnassa automaattisesti</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Katso, mitä tukijat saavat</string>
     <string name="news_ok">Selvä</string>
     <string name="year_all_time">Kaikkien aikojen paras: %1$s · %2$s Elo</string>
+    <string name="year_time">Aika taisteluissa</string>
+    <string name="year_hours">tuntia</string>
+    <string name="year_minutes">minuuttia</string>
+    <string name="year_per_game">Noin %1$s peliä kohden</string>
+    <string name="year_session">Pisin sessio</string>
+    <string name="year_hour">Pelaat eniten noin klo %1$s</string>
+    <string name="year_mode">Sinun pelimuotosi</string>
+    <string name="year_damage">Tehty vahinko</string>
+    <string name="year_damage_game">%1$s peliä kohden</string>
+    <string name="year_top_damage">peleistä, joissa teit tiimisi eniten vahinkoa</string>
+    <string name="year_vs">Sinä vastaan kohtaamasi pelaajat</string>
+    <string name="year_vs_damage">Vahinko verrattuna muihin peleissäsi</string>
+    <string name="year_vs_from">%1$d pelistä, joista on kaikki tiedot</string>
 </resources>

@@ -920,9 +920,9 @@
     <string name="year_share_body">Pour ta story, dans ton cadre de Soutien.</string>
     <string name="year_share">Partager mon année</string>
     <string name="year_locked_title">La suite de ton année est pour les Soutiens</string>
-    <string name="year_locked_body">Brawler de l’année, meilleure map, duo, bête noire, meilleur elo et une carte à partager.</string>
+    <string name="year_locked_body">Brawler de l’année, meilleure map, duo, bête noire, tes dégâts face aux autres joueurs, meilleur elo et une carte à partager.</string>
     <string name="year_locked_button">Voir Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter montre toute ton année : brawler de l’année, meilleure map, duo, bête noire, meilleur elo et une carte dorée à partager.</string>
+    <string name="year_offer">Bubble Supporter montre toute ton année : brawler de l’année, meilleure map, duo, bête noire, tes dégâts face aux autres joueurs, meilleur elo et une carte dorée à partager.</string>
     <string name="sup_year">Ton année en résumé, avec une carte à partager</string>
     <string name="ring_glacier">Glacier</string>
     <string name="ring_rose">Rose</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Ton mois sur une carte</string>
     <string name="month_share">Partager mon mois</string>
     <string name="month_locked_title">La suite de ton mois est pour les Soutiens</string>
-    <string name="month_locked_body">Brawler du mois, meilleure map, duo, bête noire et une carte à partager.</string>
-    <string name="month_offer">Bubble Supporter montre tout ton mois : brawler du mois, meilleure map, duo, bête noire et une carte dorée à partager.</string>
+    <string name="month_locked_body">Brawler du mois, meilleure map, duo, bête noire, tes dégâts face aux autres joueurs et une carte à partager.</string>
+    <string name="month_offer">Bubble Supporter montre tout ton mois : brawler du mois, meilleure map, duo, bête noire, tes dégâts face aux autres joueurs et une carte dorée à partager.</string>
     <string name="sup_month">L’histoire de ton mois, chaque mois</string>
     <string name="sup_hub">Tes avantages en action</string>
     <string name="hub_giveaway_next">Tu seras au prochain tirage sans rien faire</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Voir ce que reçoivent les Soutiens</string>
     <string name="news_ok">Compris</string>
     <string name="year_all_time">Record absolu : %1$s · %2$s Elo</string>
+    <string name="year_time">Temps en combat</string>
+    <string name="year_hours">heures</string>
+    <string name="year_minutes">minutes</string>
+    <string name="year_per_game">Environ %1$s par partie</string>
+    <string name="year_session">Plus longue session</string>
+    <string name="year_hour">Tu joues surtout vers %1$s</string>
+    <string name="year_mode">Ton mode</string>
+    <string name="year_damage">Dégâts infligés</string>
+    <string name="year_damage_game">%1$s par partie</string>
+    <string name="year_top_damage">des parties avec le plus de dégâts de ton équipe</string>
+    <string name="year_vs">Toi contre les joueurs croisés</string>
+    <string name="year_vs_damage">Dégâts comparés aux autres joueurs de tes parties</string>
+    <string name="year_vs_from">Sur %1$d parties avec toutes les stats</string>
 </resources>

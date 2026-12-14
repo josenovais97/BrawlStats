@@ -36,6 +36,50 @@ class YearReviewTest {
         assertEquals(LocalDate.of(2026, 12, 1), java.time.Instant.ofEpochMilli(y.from).atZone(ZoneOffset.UTC).toLocalDate())
     }
 
+    private fun pl(brawler: Int, you: Boolean, kills: Int, deaths: Int, damage: Int) =
+        Battles.Player(brawler, "P$brawler", "#P$brawler", 0, 0, kills, deaths, damage, 0, 0, 0, you, false)
+
+    /** A 3v3 at [minute] past the start: you hit [mine], your mates 4000, the foes 5000. */
+    private fun full(minute: Long, mine: Int, seconds: Int = 120, mode: String = "gemGrab") = Battles.Game(
+        t = "f$minute", at = start + minute * 60_000, ranked = true, win = true, place = 0, mode = mode, map = "m",
+        seconds = seconds, trophies = null, counts = null,
+        mine = listOf(pl(1, true, 6, 2, mine), pl(2, false, 3, 3, 4000), pl(3, false, 3, 3, 4000)),
+        foes = listOf(pl(4, false, 2, 4, 5000), pl(5, false, 2, 4, 5000), pl(6, false, 2, 4, 5000)),
+        bansMine = emptyList(), bansFoes = emptyList(), bansBoth = emptyList(),
+    )
+
+    @Test
+    fun timeSessionsAndTheLobby() {
+        // Session one: 12 games, one every 3 minutes from minute 0. Session two, hours later: 8 games.
+        val first = (0 until 12).map { full(it * 3L, if (it < 9) 9000 else 3000) }
+        val second = (0 until 8).map { full(600 + it * 3L, 6000) }
+        // A game with no usable length counts as its mode's usual 120 s.
+        val odd = full(1200, 6000, seconds = 0)
+        val y = YearReview.build(first + second + odd, 2026, ZoneOffset.UTC)!!
+        assertEquals(21L * 120, y.seconds)
+        // The longest run: the first 12 games, from the first one's start to the last one's end.
+        assertEquals((33 * 60 + 120) * 1000L, y.session?.first)
+        assertEquals(12, y.session?.second)
+        assertEquals(0, y.hour)
+        assertEquals("gemGrab", y.mode?.first)
+        val l = y.lobby!!
+        assertEquals(21, l.games)
+        // You: (9×9000 + 3×3000 + 9×6000) / 21; the others: (2×4000 + 3×5000) / 5 = 4600 every game.
+        assertEquals((9 * 9000 + 3 * 3000 + 9 * 6000) / 21.0, l.damage, 0.01)
+        assertEquals(4600.0, l.othersDamage, 0.01)
+        assertEquals(6.0, l.kills, 0.01)
+        assertEquals((2 * 3 + 3 * 2) / 5.0, l.othersKills, 0.01)
+        // Top damage in your team every game but the three at 3000.
+        assertEquals(18, l.topDamage)
+    }
+
+    @Test
+    fun noLobbyWithoutEnoughFullGames() {
+        // The games in [g] carry no damage at all: nothing to compare.
+        val games = (0 until 30).map { g(it.toLong(), true, 1, 40) }
+        assertNull(YearReview.build(games, 2026, ZoneOffset.UTC)!!.lobby)
+    }
+
     @Test
     fun tooFewGamesNoReview() {
         assertNull(YearReview.build((0 until 5).map { g(it.toLong(), true, 1, 40) }, 2026, ZoneOffset.UTC))

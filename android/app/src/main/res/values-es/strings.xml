@@ -920,9 +920,9 @@
     <string name="year_share_body">Para tu historia, con tu marco de Colaborador.</string>
     <string name="year_share">Compartir mi año</string>
     <string name="year_locked_title">El resto de tu año es para Colaboradores</string>
-    <string name="year_locked_body">Brawler del año, mejor mapa, dúo, némesis, elo más alto y una tarjeta para compartir.</string>
+    <string name="year_locked_body">Brawler del año, mejor mapa, dúo, némesis, tu daño frente a otros jugadores, elo más alto y una tarjeta para compartir.</string>
     <string name="year_locked_button">Ver Bubble Supporter</string>
-    <string name="year_offer">Bubble Supporter te muestra todo tu año: brawler del año, mejor mapa, dúo, némesis, elo más alto y una tarjeta dorada para compartir.</string>
+    <string name="year_offer">Bubble Supporter te muestra todo tu año: brawler del año, mejor mapa, dúo, némesis, tu daño frente a otros jugadores, elo más alto y una tarjeta dorada para compartir.</string>
     <string name="sup_year">Tu año en resumen, con una tarjeta para compartir</string>
     <string name="ring_glacier">Glaciar</string>
     <string name="ring_rose">Rosa</string>
@@ -935,8 +935,8 @@
     <string name="month_share_title">Tu mes en una tarjeta</string>
     <string name="month_share">Compartir mi mes</string>
     <string name="month_locked_title">El resto de tu mes es para Colaboradores</string>
-    <string name="month_locked_body">Brawler del mes, mejor mapa, dúo, némesis y una tarjeta para compartir.</string>
-    <string name="month_offer">Bubble Supporter te muestra todo tu mes: brawler del mes, mejor mapa, dúo, némesis y una tarjeta dorada para compartir.</string>
+    <string name="month_locked_body">Brawler del mes, mejor mapa, dúo, némesis, tu daño frente a otros jugadores y una tarjeta para compartir.</string>
+    <string name="month_offer">Bubble Supporter te muestra todo tu mes: brawler del mes, mejor mapa, dúo, némesis, tu daño frente a otros jugadores y una tarjeta dorada para compartir.</string>
     <string name="sup_month">La historia de tu mes, cada mes</string>
     <string name="sup_hub">Tus ventajas en acción</string>
     <string name="hub_giveaway_next">Entrarás solo en el próximo sorteo</string>
@@ -986,4 +986,17 @@
     <string name="news_see_supporter">Ver qué tienen los Colaboradores</string>
     <string name="news_ok">Entendido</string>
     <string name="year_all_time">Mejor de siempre: %1$s · %2$s Elo</string>
+    <string name="year_time">Tiempo en batallas</string>
+    <string name="year_hours">horas</string>
+    <string name="year_minutes">minutos</string>
+    <string name="year_per_game">Unos %1$s por partida</string>
+    <string name="year_session">Sesión más larga</string>
+    <string name="year_hour">Juegas sobre todo hacia las %1$s</string>
+    <string name="year_mode">Tu modo</string>
+    <string name="year_damage">Daño infligido</string>
+    <string name="year_damage_game">%1$s por partida</string>
+    <string name="year_top_damage">de las partidas con el mayor daño de tu equipo</string>
+    <string name="year_vs">Tú contra los jugadores que te cruzaste</string>
+    <string name="year_vs_damage">Daño comparado con los demás en tus partidas</string>
+    <string name="year_vs_from">De %1$d partidas con datos completos</string>
 </resources>
