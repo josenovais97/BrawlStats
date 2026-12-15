@@ -514,8 +514,10 @@ body::before {
     #0a1233;
 }
 
+/* The app's colours (2.0) reach these through the four --bz-s-* names, set by
+   the app on the pages it opens; nobody else has them and the blues stand. */
 @utility bz-panel {
-  background: linear-gradient(180deg, #22337a 0%, #1a2759 100%);
+  background: linear-gradient(180deg, var(--bz-s-panel-a, #22337a) 0%, var(--bz-s-panel-b, #1a2759) 100%);
   border: 2px solid #050a1f;
   border-radius: 14px;
   box-shadow:
@@ -524,7 +526,7 @@ body::before {
 }
 
 @utility bz-panel-gold {
-  background: linear-gradient(180deg, #34407a 0%, #24306a 100%);
+  background: linear-gradient(180deg, var(--bz-s-chip-b, #34407a) 0%, var(--bz-s-panel-a, #24306a) 100%);
   border: 2px solid #050a1f;
   border-radius: 14px;
   box-shadow:
@@ -540,7 +542,7 @@ body::before {
   letter-spacing: 0.02em;
   color: #cdd6f7;
   text-shadow: 0 1px 0 rgb(0 0 0 / 0.45);
-  background: linear-gradient(180deg, #3a50a6 0%, #283a82 100%);
+  background: linear-gradient(180deg, var(--bz-s-chip-a, #3a50a6) 0%, var(--bz-s-chip-b, #283a82) 100%);
   border: 2px solid #050a1f;
   border-radius: 10px;
   box-shadow:

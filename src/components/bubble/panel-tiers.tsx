@@ -113,6 +113,8 @@ const SHOWN_PER_TIER = 8;
  * everyone else a longer scroll in a panel floating over the game.
  */
 const SHOWN_MAP_PICKS = 10;
+/** A map's picks or bans: two to a row with the phone on its side, one when it is upright. */
+const GRID = 'mx-1 grid grid-cols-1 gap-1.5 @min-[25rem]:grid-cols-2';
 
 /** A brawler banned in at least this share of games wears it on its portrait. */
 const BAN_BADGE = 0.1;
@@ -385,14 +387,6 @@ export function PanelTiers({
         }}
       />
 
-      {currentMap && bracket && activeBracket ? (
-        <p className="mx-1 mb-1.5 text-[10px] leading-snug text-muted">
-          {shownMap !== currentMap
-            ? t('bracket.mapsAdjusted', { rank: bracketLabel(activeBracket) })
-            : t('bracket.mapsAllRanks')}
-        </p>
-      ) : null}
-
       {shownMap ? (
         <MapPicks
           key={`${shownMap.mapName}|${bracket ?? 'all'}`}
@@ -406,6 +400,13 @@ export function PanelTiers({
           bans={bans?.maps[shownMap.mapName]?.bans ?? null}
           bansWide={bans?.maps[shownMap.mapName]?.wide ?? false}
           everyone={everyone}
+          note={
+            currentMap && bracket && activeBracket
+              ? shownMap !== currentMap
+                ? t('bracket.mapsAdjusted', { rank: bracketLabel(activeBracket) })
+                : t('bracket.mapsAllRanks')
+              : null
+          }
         />
       ) : entries.length === 0 ? (
         <p className="px-2 py-6 text-center text-xs text-muted">
@@ -617,6 +618,7 @@ function MapPicks({
   bans,
   bansWide,
   everyone,
+  note,
 }: {
   map: PanelMap;
   /** The rank a per-rank list is for; its battle counts say both numbers. */
@@ -633,6 +635,8 @@ function MapPicks({
   /** The map's bans come from more ranks than the one chosen. */
   bansWide: boolean;
   everyone: Map<number, PanelEntry>;
+  /** What the list counts, said under it: above, it cost a row of picks. */
+  note: string | null;
 }) {
   const [expanded, setExpanded] = useState(false);
   /*
@@ -688,7 +692,7 @@ function MapPicks({
     {/* Two questions, not two views of one. Picks answers "what do I take",
         which depends on your roster; Bans answers "what do I take away",
         which depends on theirs. */}
-    <div className="mb-1.5 flex gap-1">
+    <div className="mx-1 mb-2 flex items-center gap-1.5">
       {(['picks', 'bans'] as const).map((key) => (
         <button
           key={key}
@@ -698,49 +702,46 @@ function MapPicks({
             setExpanded(false);
           }}
           aria-pressed={tab === key}
-          className={`flex-1 rounded-lg px-2 py-1 text-[11px] font-bold transition-colors ${
-            tab === key
-              ? 'bg-brand text-[#0b0f1d]'
-              : 'bg-surface-2 text-muted hover:text-foreground'
-          }`}
+          className={`shrink-0 px-3 py-1 text-[12px] leading-tight ${tab === key ? 'bz-chip-on' : 'bz-chip'}`}
         >
           {key === 'bans' ? t('meta.ban') : t('meta.pick')}
         </button>
       ))}
+      {/* Beside the two, not on rows of their own (2026-12-15): the window is
+          ~290 px tall on a phone held sideways, and the list is the answer. */}
+      {tab === 'bans' ? (
+        <p className="line-clamp-2 min-w-0 flex-1 text-[10px] font-semibold leading-tight text-muted">
+          {t(banRows ? 'meta.banRates' : 'meta.banExplain')}
+          {banRows && bansWide ? ` · ${t('bracket.all')}` : ''}
+        </p>
+      ) : filtering ? (
+        <p className="line-clamp-2 min-w-0 flex-1 ps-1 text-[11px] font-semibold leading-tight text-muted">
+          {best ? (
+            <>
+              {t('meta.yourBest')}{' '}
+              <span className="font-black text-brand">{name(best.brawlerName)}</span>
+            </>
+          ) : (
+            t('meta.noneMatch')
+          )}
+        </p>
+      ) : null}
     </div>
 
-    {tab === 'bans' ? (
-      <p className="mb-1.5 px-1 text-[10px] font-semibold leading-tight text-muted">
-        {t(banRows ? 'meta.banRates' : 'meta.banExplain')}
-        {banRows && bansWide ? ` · ${t('bracket.all')}` : ''}
-      </p>
-    ) : null}
-
-    {filtering && tab === 'picks' ? (
-      <p className="mb-1.5 px-1 text-[10px] font-semibold leading-tight text-muted">
-        {best ? (
-          <>
-            {t('meta.yourBest')}{' '}
-            <span className="font-black text-brand">{name(best.brawlerName)}</span>
-          </>
-        ) : (
-          t('meta.noneMatch')
-        )}
-      </p>
-    ) : null}
     {tab === 'bans' && banRows ? (
-      <ol className="bz-panel divide-y divide-border overflow-hidden">
+      <div className="@container">
+      <ol className={GRID}>
         {(expanded ? banRows : banRows.slice(0, SHOWN_MAP_PICKS)).map((row, index) => {
           const entry = everyone.get(row.id);
           const label = row.pick?.brawlerName ?? entry?.brawlerName ?? '';
           const art = row.pick?.imageUrl ?? entry?.imageUrl ?? '';
           return (
-            <li key={row.id}>
+            <li key={row.id} className="bz-panel">
               <button
                 type="button"
                 onClick={() => onPick({ brawlerId: row.id, brawlerName: label, metaScore: entry?.metaScore ?? null, tier: entry?.tier ?? 'S', imageUrl: art })}
                 aria-pressed={openId === row.id}
-                className="flex w-full items-center gap-2 px-2 py-1.5 text-start"
+                className="flex w-full items-center gap-1.5 px-1.5 py-1 text-start"
               >
                 <span
                   aria-hidden
@@ -765,8 +766,8 @@ function MapPicks({
                     <span className="block h-full rounded-full bg-defeat" style={{ width: `${Math.max(2, Math.round(row.rate * 100))}%` }} />
                   </span>
                 </span>
-                <span className="w-24 shrink-0 text-end">
-                  <span className="block text-[11px] font-black tabular-nums leading-tight text-defeat">{(row.rate * 100).toFixed(1)}%</span>
+                <span className="shrink-0 text-end">
+                  <span className="block text-[12px] font-black tabular-nums leading-tight text-defeat">{(row.rate * 100).toFixed(1)}%</span>
                   <span className="block text-[10px] tabular-nums leading-tight text-muted">
                     {row.pick ? `${(row.pick.score * 100).toFixed(1)}% ${t('history.win').toLowerCase()}` : '–'}
                   </span>
@@ -776,13 +777,15 @@ function MapPicks({
           );
         })}
       </ol>
+      </div>
     ) : (
-    <ol className="bz-panel divide-y divide-border overflow-hidden">
+    <div className="@container">
+    <ol className={GRID}>
       {shown.map((pick, index) => {
         const edge = pick.score - pick.overallScore;
         const own = tab === 'bans' || fieldable(pick.brawlerId);
         return (
-          <li key={pick.brawlerId} className={own ? '' : 'opacity-40'}>
+          <li key={pick.brawlerId} className={`bz-panel ${own ? '' : 'opacity-40'}`}>
             <button
               type="button"
               onClick={() =>
@@ -795,7 +798,7 @@ function MapPicks({
                 })
               }
               aria-pressed={openId === pick.brawlerId}
-              className="flex w-full items-center gap-2 px-2 py-1.5 text-start"
+              className="flex w-full items-center gap-1.5 px-1.5 py-1 text-start"
             >
               <span
                 aria-hidden
@@ -834,7 +837,7 @@ function MapPicks({
                     They answer the two different questions the tabs ask: "can
                     I trust this number" when choosing, and "will it even be
                     there" when banning. */}
-                <span className="block text-[10px] tabular-nums leading-tight text-muted">
+                <span className="block truncate text-[10px] tabular-nums leading-tight text-muted">
                   {tab === 'bans'
                     ? t('meta.pickedHere', { n: (pick.pickRate * 100).toFixed(1) })
                     : rankLabel && pick.allBattles !== undefined
@@ -844,7 +847,7 @@ function MapPicks({
               </span>
 
               <span className="shrink-0 text-end">
-                <span className="block text-[11px] font-black tabular-nums leading-tight text-victory">
+                <span className="block text-[12px] font-black tabular-nums leading-tight text-victory">
                   {(pick.score * 100).toFixed(1)}%
                 </span>
                 <span
@@ -862,6 +865,7 @@ function MapPicks({
         );
       })}
     </ol>
+    </div>
     )}
 
     {hidden > 0 ? (
@@ -873,6 +877,7 @@ function MapPicks({
         {t('meta.showMore', { n: hidden })}
       </button>
     ) : null}
+    {note ? <p className="px-1 pt-2 text-[10px] leading-snug text-muted">{note}</p> : null}
     </>
   );
 }

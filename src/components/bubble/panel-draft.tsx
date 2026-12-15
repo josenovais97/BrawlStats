@@ -512,7 +512,7 @@ export function PanelDraft({
           ) : null}
           <span className="font-bold text-accent-2">{name(map.mapName)}</span>
           <span className="text-muted">· {currentMode ? modeName(currentMode) : ''}</span>
-          <span className="ms-auto rounded border border-border px-1.5 py-0.5 font-bold text-muted">
+          <span className="bz-chip ms-auto shrink-0 px-2 py-0.5">
             {t('chips.change')}
           </span>
         </button>
