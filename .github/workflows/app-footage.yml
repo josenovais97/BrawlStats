@@ -21,6 +21,12 @@ jobs:
   shoot:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: google_apis, script: check210.py, tag: app-footage }
+          - { image: google_apis_playstore, script: play210.py, tag: app-footage-play }
     steps:
       - uses: actions/checkout@v5
 
@@ -49,8 +55,8 @@ jobs:
             mkdir -p "$ANDROID_AVD_HOME"
             for v in ANDROID_HOME ANDROID_SDK_ROOT ANDROID_USER_HOME ANDROID_AVD_HOME; do echo "$v=${!v}" >> "$GITHUB_ENV"; done
             (yes || true) | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "emulator" "platforms;android-34" "system-images;android-34;google_apis;x86_64" | tail -3
-            echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -f -n phone -k "system-images;android-34;google_apis;x86_64" -d pixel_7
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "emulator" "platforms;android-34" "system-images;android-34;${{ matrix.image }};x86_64" | tail -3
+            echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -f -n phone -k "system-images;android-34;${{ matrix.image }};x86_64" -d pixel_7
             ls -la "$ANDROID_AVD_HOME"
             printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
             nohup "$SDK/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swangle_indirect -cores 4 -memory 4096 > out/emulator.log 2>&1 &
@@ -68,7 +74,7 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk"
           mkdir -p out
-          python3 -u deploy/app-footage/check210.py 2>&1 | tee out/log.txt
+          python3 -u deploy/app-footage/${{ matrix.script }} 2>&1 | tee out/log.txt
 
       - name: Machine log
         if: always()
@@ -83,9 +89,9 @@ jobs:
           date > out/when.txt
           (cd out && zip -qr ../footage.zip .)
           for try in 1 2 3; do
-            gh release delete app-footage --cleanup-tag --yes || true
+            gh release delete ${{ matrix.tag }} --cleanup-tag --yes || true
             sleep 4
-            gh release create app-footage footage.zip --target main --prerelease --title "App footage" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
+            gh release create ${{ matrix.tag }} footage.zip --target main --prerelease --title "App footage" --notes "The Bubble test build filmed with made-up players (film mode): screens, clips and logs." && exit 0
             sleep 15
           done
           exit 1

@@ -149,10 +149,10 @@ def demo_bar():
 
 # ------------------------------------------------------------------ setup
 STORE = """<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.vending" android:versionCode="84000000" android:versionName="40.0.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="test.store" android:versionCode="84000000" android:versionName="40.0.0">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
   <application android:hasCode="false" android:label="Store">
-    <activity android:name="com.android.vending.Store" android:exported="true">
+    <activity android:name="test.store.Store" android:exported="true">
       <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="market"/></intent-filter>
       <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https" android:host="play.google.com"/></intent-filter>
     </activity>
@@ -489,7 +489,7 @@ def ads(k, full=True):
     if not full:
         return
     top()
-    tap_xy(540, 480, wait=6); shot(f'{k}_stats')
+    tap_xy(540, 484, wait=4); tap_xy(540, 546, wait=4); shot(f'{k}_stats')
     for i in range(2):
         swipe(1900, 900, 700); shot(f'{k}_stats{i}')
     nav('squad', wait=5); shot(f'{k}_squad')
