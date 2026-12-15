@@ -246,6 +246,7 @@ export function PanelShell({
     name: account.tag ? (account.name ?? `#${account.tag}`) : t('account.noTagShort'),
     line: barLine,
     over: review !== null || askOpen || customOpen || historyOpen,
+    labels: { ask: t('ask.title'), more: t('more.title'), close: t('review.close') },
     onCard: () => {
       setMoreOpen(false);
       setCardOpen((v) => !v);

@@ -27,6 +27,7 @@ export function useHostBar({
   name,
   line,
   over,
+  labels,
   onCard,
   onMore,
 }: {
@@ -35,6 +36,8 @@ export function useHostBar({
   line: readonly BarPart[];
   /** A full-panel page (review, Ask, history) is up: the bar keeps only its close. */
   over: boolean;
+  /** What a screen reader says for the bar's buttons, in the panel's language. */
+  labels: { ask: string; more: string; close: string };
   onCard: () => void;
   onMore: () => void;
 }): boolean {
@@ -44,7 +47,7 @@ export function useHostBar({
     setHosted(readHostBar(window.location.hash));
   }, []);
 
-  const json = JSON.stringify({ name, line, over });
+  const json = JSON.stringify({ name, line, over, labels });
   useEffect(() => {
     if (!hosted) return;
     try {
