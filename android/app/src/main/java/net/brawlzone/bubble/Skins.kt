@@ -17,8 +17,8 @@ import android.widget.LinearLayout
  * picks a resource folder by the phone's configuration, and the one part of it
  * nothing here uses is the mobile country code: a skin is a folder for a code
  * no network has (values-mcc991 to 995), and [wrap] gives an activity a context
- * with that code. Only the app's screens are wrapped: widgets, notifications
- * and the bubble over the game keep their own looks.
+ * with that code. The app's screens and the panel over the game (PanelBar) are
+ * wrapped; widgets, notifications and the bubble keep their own looks.
  */
 internal object Skins {
     class Skin(val id: String, val label: Int, val code: Int, val supporter: Boolean, /** Top, card and accent, for its swatch. */ val swatch: IntArray)

@@ -105,6 +105,7 @@ class BubbleService : Service() {
                     BubbleLook.KEY_THEME -> {
                         rebuildBubble()
                         panelWeb?.evaluateJavascript("window.__bzTheme&&window.__bzTheme('${BubbleLook.theme(this).id}')", null)
+                        if (panelRoot != null) dressPanel()
                     }
                     BubbleLook.KEY_IDLE, BubbleLook.KEY_TUCK -> {
                         wakeBubble(animate = false)
@@ -168,6 +169,7 @@ class BubbleService : Service() {
      */
     private var panelRoot: PanelFrame? = null
     private var panelWeb: WebView? = null
+    private var panelBar: PanelBar? = null
     private var panelSpinner: ProgressBar? = null
     private var panelRetry: TextView? = null
     private var panelOffline: TextView? = null
@@ -1418,6 +1420,7 @@ class BubbleService : Service() {
             }
         }
         panelWeb = null
+        panelBar = null
         panelRoot = null
         panelSpinner = null
         panelRetry = null
@@ -1499,7 +1502,7 @@ class BubbleService : Service() {
      */
     private fun accountKey(): String =
         Account.tag(this) + "|" + Account.filter(this) + "|" + Account.hide(this) +
-            "|" + AppLang.chosen(this)
+            "|" + AppLang.chosen(this) + "|" + Skins.current(this).id
 
     /**
      * The panel's views, built once and reused for every open.
@@ -1519,7 +1522,6 @@ class BubbleService : Service() {
         panelRoot?.let { return it }
 
         val root = PanelFrame(this).apply {
-            setBackgroundResource(R.drawable.panel_background)
             clipToOutline = true
             elevation = dp(12).toFloat()
         }
@@ -1527,74 +1529,21 @@ class BubbleService : Service() {
         val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
         /*
-         * The grab area: a handle and the title row together.
-         *
-         * The handle is there to be seen rather than used — a bar at the top of
-         * a floating window is the one shape people already read as "drag me",
-         * and without it the panel looked fixed in place. The whole strip is the
-         * touch target, so the affordance is smaller than the thing it advertises.
+         * One bar (2.0): the handle, who is playing, Ask, more and close. All
+         * of it but the buttons is the grab area, so the touch target is far
+         * larger than the handle that advertises it.
          */
-        val grab = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-
-        grab.addView(View(this).apply {
-            setBackgroundResource(R.drawable.drag_handle)
-        }, LinearLayout.LayoutParams(dp(36), dp(4)).apply {
-            gravity = Gravity.CENTER_HORIZONTAL
-            topMargin = dp(8)
-        })
-
-        val header = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(8), dp(8), dp(12))
-        }
-        // The same face as the bubble that opened it, so the two read as one.
-        val headerIcon = Face.bitmap(this)
-        header.addView(ImageView(this).apply {
-            background = BubbleLook.badge(this@BubbleService)
-            if (headerIcon != null) {
-                setImageDrawable(
-                    androidx.core.graphics.drawable.RoundedBitmapDrawableFactory
-                        .create(resources, headerIcon)
-                        .apply { isCircular = true },
-                )
-                scaleType = ImageView.ScaleType.CENTER_CROP
-                val ring = dp(2)
-                setPadding(ring, ring, ring, ring)
-            } else {
-                setImageResource(R.drawable.bubble_glyph)
-                val inset = dp(5)
-                setPadding(inset, inset, inset, inset)
-            }
-        }, LinearLayout.LayoutParams(dp(26), dp(26)))
-
-        header.addView(TextView(this).apply {
-            text = "BrawlZone"
-            textSize = 15f
-            setTextColor(Color.parseColor("#F2F5FF"))
-            setPadding(dp(10), 0, 0, 0)
-        }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-
-        header.addView(ImageView(this).apply {
-            setImageResource(R.drawable.ic_close)
-            imageAlpha = 150
-            val inset = dp(10)
-            setPadding(inset, inset, inset, inset)
-            setOnClickListener { collapsePanel() }
-        }, LinearLayout.LayoutParams(dp(42), dp(42)))
-
-        grab.addView(header, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-        ))
+        val grab = PanelBar(
+            this,
+            onCard = { panelCall("__bzCard") },
+            onAsk = { panelWeb?.evaluateJavascript("window.__bzOpenTab&&window.__bzOpenTab('ask')", null) },
+            onMore = { panelCall("__bzMore") },
+            onClose = { collapsePanel() },
+        )
         column.addView(grab, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT,
+            dp(PanelBar.HEIGHT),
         ))
-
-        column.addView(View(this).apply {
-            setBackgroundColor(Color.parseColor("#22304A"))
-        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1)))
 
         /*
          * Said when the list on screen is the saved copy rather than a fresh
@@ -1636,19 +1585,21 @@ class BubbleService : Service() {
         }
         val web = PanelWebView(this).apply {
             alpha = 0f
-            setBackgroundColor(Color.parseColor("#0B0F1D"))
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                     super.onPageStarted(view, url, favicon)
                     view?.evaluateJavascript(Account.bootstrapScript(this@BubbleService), null)
+                    view?.evaluateJavascript("document.documentElement.setAttribute('data-hd','1')", null)
+                    wearSkin()
                 }
 
                 override fun onPageFinished(view: WebView?, url: String?) {
                     spinner.visibility = View.GONE
                     if (panelFailed) return
                     panelLoaded = true
+                    wearSkin()
                     applyPendingTab()
                     applyPendingReview()
                     applyPendingHeard()
@@ -1770,7 +1721,7 @@ class BubbleService : Service() {
                     if (moving) {
                         panelX = params.x
                         panelY = params.y
-                    }
+                    } else if (event.actionMasked == MotionEvent.ACTION_UP) grab.performClick()
                     true
                 }
 
@@ -1797,12 +1748,40 @@ class BubbleService : Service() {
 
         panelRoot = root
         panelWeb = web
+        panelBar = grab
         panelSpinner = spinner
         panelRetry = retry
         panelOffline = offline
 
+        dressPanel()
         loadPanel()
         return root
+    }
+
+    /** The panel in the app's colours (2.0) and the bubble's theme; looked at again on every open. */
+    private fun dressPanel() {
+        val skin = Skins.wrap(this)
+        val round = dp(22).toFloat()
+        panelRoot?.background = GradientDrawable().apply {
+            setColor(skin.getColor(R.color.background))
+            cornerRadius = round
+        }
+        // Over the page, not under it: the rim has to survive what it frames.
+        panelRoot?.foreground = GradientDrawable().apply {
+            cornerRadius = round
+            setStroke(dp(2), BubbleLook.theme(this@BubbleService).bottom)
+        }
+        panelWeb?.setBackgroundColor(skin.getColor(R.color.background))
+        panelBar?.dress(skin)
+    }
+
+    private fun wearSkin() {
+        Skins.script(Skins.wrap(this)).takeIf { it.isNotEmpty() }?.let { panelWeb?.evaluateJavascript(it, null) }
+    }
+
+    /** One of the page's own hooks, when the page has it. */
+    private fun panelCall(hook: String) {
+        panelWeb?.evaluateJavascript("window.$hook&&window.$hook()", null)
     }
 
     /** (Re)loads the page into the kept WebView, behind whatever it shows now. */
@@ -1826,7 +1805,8 @@ class BubbleService : Service() {
         web.settings.cacheMode =
             if (panelFromCache) WebSettings.LOAD_CACHE_ELSE_NETWORK else WebSettings.LOAD_DEFAULT
         // 1.42: the bubble's theme rides in the hash too, so the panel opens in it.
-        web.loadUrl(PANEL_URL + "&th=" + BubbleLook.theme(this).id)
+        // 2.0: hd=1, the app draws the header (PanelBar) and the page leaves its own out.
+        web.loadUrl(PANEL_URL + "&hd=1&th=" + BubbleLook.theme(this).id)
     }
 
     /**
@@ -1884,6 +1864,7 @@ class BubbleService : Service() {
             runCatching { windows.removeView(root) }
         }
 
+        dressPanel()
         val reloading = panelNeedsRefresh()
         if (reloading) {
             if (!panelLoaded) {
@@ -2236,6 +2217,13 @@ class BubbleService : Service() {
         @JavascriptInterface
         fun haptic(kind: String) {
             handler.post { buzz(panelWeb, kind) }
+        }
+
+        /** The page's words for the bar over it (2.0). */
+        @JavascriptInterface
+        fun head(json: String) {
+            if (json.length > 2000) return
+            handler.post { panelBar?.say(json) }
         }
 
         /** The panel put the post-game review on screen (1.40): the badge can go. */
