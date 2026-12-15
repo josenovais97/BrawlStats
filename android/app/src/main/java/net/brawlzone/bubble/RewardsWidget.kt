@@ -62,3 +62,6 @@ class RankWidget : BubbleWidget(Widgets.Kind.RANK)
 class FriendsWidget : BubbleWidget(Widgets.Kind.FRIENDS)
 class TrophiesWidget : BubbleWidget(Widgets.Kind.TROPHIES)
 class GoalWidget : BubbleWidget(Widgets.Kind.GOAL)
+
+/** The Player Card (2.0), in the finish it wears; face down until it has been opened in the app. */
+class CardWidget : BubbleWidget(Widgets.Kind.CARD)

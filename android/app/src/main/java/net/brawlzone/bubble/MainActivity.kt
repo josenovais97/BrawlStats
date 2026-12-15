@@ -458,6 +458,8 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // A skin being looked at belongs to the Supporter page.
+        Skins.trying = null
         if (drawnIn != null && (drawnIn != AppLang.current(this) || drawnSkin != Skins.current(this).id)) {
             recreate()
             return

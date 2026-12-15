@@ -135,6 +135,17 @@ internal class PlayerCardView(context: Context, private val compact: Boolean = f
         drifts()
     }
 
+    /** Drawn once from pictures already at hand (the widget), without an activity. */
+    fun still(d: Rating.Data?, finish: CardFinish, art: Bitmap?, badge: Bitmap?) {
+        data = d
+        this.finish = finish
+        this.art = art
+        this.badge = badge
+        if (!compact) for (k in Rating.STATS) icons[k.key] = Icons.bitmap(context, k.icon, 40)
+        tiltX = 0.16f
+        tiltY = 0.1f
+    }
+
     /** The pictures already loaded, for a copy that is drawn once (the shared picture). */
     fun copyFrom(other: PlayerCardView) {
         data = other.data
@@ -154,7 +165,7 @@ internal class PlayerCardView(context: Context, private val compact: Boolean = f
     }
 
     private fun drifts() {
-        val on = alive && finish.foil != null && isAttachedToWindow
+        val on = alive && finish.foil != null && isAttachedToWindow && seen
         if (on == (drifting != null)) return
         drifting?.cancel()
         drifting = null
@@ -163,11 +174,26 @@ internal class PlayerCardView(context: Context, private val compact: Boolean = f
             repeatCount = ValueAnimator.INFINITE
             interpolator = LinearInterpolator()
             addUpdateListener {
+                // Every other frame is plenty for something this slow, and none while scrolled away.
+                val now = android.os.SystemClock.uptimeMillis()
+                if (now - drawnAt < 30 || !getLocalVisibleRect(seenRect)) return@addUpdateListener
+                drawnAt = now
                 drift = it.animatedValue as Float
                 invalidate()
             }
             start()
         }
+    }
+
+    private var drawnAt = 0L
+    private val seenRect = android.graphics.Rect()
+    /** On a tab or a page that is showing: nothing moves behind the others. */
+    private var seen = false
+
+    override fun onVisibilityAggregated(isVisible: Boolean) {
+        super.onVisibilityAggregated(isVisible)
+        seen = isVisible
+        drifts()
     }
 
     override fun onAttachedToWindow() {
@@ -207,9 +233,58 @@ internal class PlayerCardView(context: Context, private val compact: Boolean = f
     override fun onDraw(canvas: Canvas) {
         val s = width / W
         if (s <= 0f) return
+        still(s)?.let { canvas.drawBitmap(it, 0f, 0f, plain) }
         canvas.save()
         canvas.scale(s, s)
-        // The outline, the metal, then the face inside it.
+        canvas.clipPath(INNER)
+        if (faceUp) face(canvas) else back(canvas)
+        canvas.restore()
+    }
+
+    private val plain = Paint(Paint.FILTER_BITMAP_FLAG)
+    private var kept: Bitmap? = null
+    private var keptFor: Any? = null
+    /** The foil's stars on two sheets that light up in turn: two pictures a frame instead of 46 shapes. */
+    private var sheets: List<Bitmap> = emptyList()
+
+    /** What never moves, drawn once: the frame, the light behind the brawler and its rays, the stars. */
+    private fun still(s: Float): Bitmap? {
+        val now = Triple(width, finish, faceUp)
+        if (keptFor == now) return kept
+        keptFor = now
+        kept = runCatching {
+            Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
+                val c = Canvas(it)
+                c.scale(s, s)
+                frame(c)
+                c.clipPath(INNER)
+                if (faceUp) behind(c)
+            }
+        }.getOrNull()
+        sheets = if (finish.foil == null || !faceUp) emptyList() else runCatching {
+            List(2) { n ->
+                // Half the size is enough for points of light.
+                Bitmap.createBitmap(width / 2 + 1, height / 2 + 1, Bitmap.Config.ARGB_8888).also {
+                    val c = Canvas(it)
+                    c.scale(s / 2, s / 2)
+                    val p = Paint(Paint.ANTI_ALIAS_FLAG)
+                    val colors = finish.foil!!
+                    for ((i, at) in STARS.withIndex()) if (i % 2 == n) {
+                        p.color = BattleUi.mix(colors[i % colors.size], 0xFFFFFFFF.toInt(), 0.35f)
+                        c.save()
+                        c.translate(at[0], at[1])
+                        c.scale(at[2], at[2])
+                        c.drawPath(STAR, p)
+                        c.restore()
+                    }
+                }
+            }
+        }.getOrDefault(emptyList())
+        return kept
+    }
+
+    private fun frame(canvas: Canvas) {
+        // The outline, the metal, then the dark edge of the face inside it.
         fill.reset(0xFF050A1F.toInt())
         canvas.drawPath(OUTER, fill)
         canvas.save()
@@ -222,11 +297,6 @@ internal class PlayerCardView(context: Context, private val compact: Boolean = f
         canvas.scale(0.928f, 0.948f, W / 2, H / 2)
         canvas.drawPath(OUTER, fill)
         canvas.restore()
-        canvas.save()
-        canvas.clipPath(INNER)
-        if (faceUp) face(canvas) else back(canvas)
-        canvas.restore()
-        canvas.restore()
     }
 
     private fun Paint.reset(color: Int) {
@@ -235,15 +305,18 @@ internal class PlayerCardView(context: Context, private val compact: Boolean = f
         this.color = color
     }
 
-    private fun face(canvas: Canvas) {
-        val d = data
-        // The light behind the brawler, and the rays it comes in.
+    /** The light behind the brawler, and the rays it comes in. */
+    private fun behind(canvas: Canvas) {
         fill.reset(finish.deep)
         canvas.drawRect(0f, 0f, W, H, fill)
         fill.shader = RadialGradient(190f, 160f, 260f, intArrayOf(BattleUi.mix(finish.glow, 0xFFFFFFFF.toInt(), 0.28f), finish.glow, finish.deep), floatArrayOf(0f, 0.36f, 1f), Shader.TileMode.CLAMP)
         canvas.drawRect(0f, 0f, W, H, fill)
         fill.reset(0x1FFFFFFF)
-        for (k in 0 until 14) if (k % 2 == 0) canvas.drawPath(ray(k, 14, 190f + tiltX * 8, 170f), fill)
+        for (k in 0 until 14) if (k % 2 == 0) canvas.drawPath(ray(k, 14, 190f, 170f), fill)
+    }
+
+    private fun face(canvas: Canvas) {
+        val d = data
         finish.foil?.let { foil(canvas, it) }
 
         // The brawler, a little in front of the rest.
@@ -372,14 +445,12 @@ internal class PlayerCardView(context: Context, private val compact: Boolean = f
         light.shader = band
         light.alpha = 120
         canvas.drawRect(0f, 0f, W, H, light)
-        for ((i, p) in STARS.withIndex()) {
-            val lit = (sin(phase() * 2 * PI + i * 0.83) + 1) / 2
-            light.alpha = (40 + 215 * lit * lit).toInt()
-            canvas.save()
-            canvas.translate(p[0], p[1])
-            canvas.scale(p[2], p[2])
-            canvas.drawPath(STAR, light)
-            canvas.restore()
+        light.shader = null
+        for ((n, sheet) in sheets.withIndex()) {
+            val lit = (sin(phase() * 2 * PI + n * PI) + 1) / 2
+            light.alpha = (35 + 220 * lit * lit).toInt()
+            box.set(0f, 0f, W, H)
+            canvas.drawBitmap(sheet, null, box, light)
         }
         light.alpha = 255
     }

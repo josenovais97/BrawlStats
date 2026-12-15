@@ -290,6 +290,19 @@
                 android:resource="@xml/widget_goal_info" />
         </receiver>
 
+        <!-- The Player Card (2.0). -->
+        <receiver
+            android:name=".CardWidget"
+            android:exported="false"
+            android:label="@string/card_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_card_info" />
+        </receiver>
+
         <!-- Share cards (1.40): the drawn PNG, handed to the share sheet from the cache. -->
         <provider
             android:name="androidx.core.content.FileProvider"

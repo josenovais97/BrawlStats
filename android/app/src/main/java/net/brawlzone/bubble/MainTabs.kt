@@ -574,6 +574,7 @@ internal fun MainActivity.paintWidgets() {
     val density = resources.displayMetrics.density
     fun px(dp: Int) = (dp * density).toInt()
     val list = listOf(
+        Triple(R.string.card_title, CardWidget::class.java, R.drawable.ic_brawlers),
         Triple(R.string.widget_rank_name, RankWidget::class.java, R.drawable.ic_ranked),
         Triple(R.string.widget_goal_name, GoalWidget::class.java, R.drawable.fk_aim),
         Triple(R.string.widget_meta_name, MetaWidget::class.java, R.drawable.ic_tier_list),

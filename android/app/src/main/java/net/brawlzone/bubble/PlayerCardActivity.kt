@@ -625,6 +625,9 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
     override fun onPause() {
         gyro?.unregisterListener(this)
         super.onPause()
+        if (!mine) return
+        val app = applicationContext
+        Thread { runCatching { Widgets.updateCards(app) } }.start()
     }
 
     /** How far the phone leans from how it is being held, which is taken as level and followed slowly. */
@@ -651,6 +654,8 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
     /** The card on a story-sized picture, drawn here on the phone. */
     private fun share() {
         val d = data?.takeIf { it.ready } ?: return
+        // Not before it has been seen.
+        if (!card.faceUp) return reveal()
         Stats.event(this, "app_card_share", mapOf("overall" to d.overall, "you" to mine))
         val view = PlayerCardView(this).apply {
             copyFrom(card)
@@ -703,7 +708,7 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
             }.getOrNull()
             runOnUiThread {
                 if (file == null || isFinishing || isDestroyed) return@runOnUiThread
-                Share.sendFile(this, file, "player-card", getString(R.string.card_share_text, d.overall))
+                Share.sendFile(this, file, "player-card", if (mine) getString(R.string.card_share_text, d.overall) else "${d.name}: ${d.overall}. ${getString(R.string.card_get)}, brawlzone.net/bubble")
             }
         }.start()
     }
