@@ -162,7 +162,7 @@ def device():
 
 
 EMU = None
-GPUS = ['swiftshader_indirect', 'swangle_indirect', 'swiftshader_indirect']
+GPUS = ['swangle_indirect', 'swangle_indirect']
 
 
 def alive():
@@ -257,6 +257,30 @@ coach_files()
 private_file(f'{HERE}/film_backdrop.png', 'backdrop.png')
 private_file(f'{HERE}/film_icon.png', 'player_icon.png')
 
+
+def pictures():
+    """Cloudflare stops most of the emulator's picture requests: the site's own art goes in beforehand, under the names Widgets.file gives it."""
+    import hashlib, shutil, tarfile
+    pub = os.path.abspath(f'{HERE}/../../public')
+    shutil.rmtree('pics', ignore_errors=True); os.makedirs('pics')
+    n = 0
+    for folder in ('icon', 'rank', 'player', 'skin'):
+        for f in os.listdir(f'{pub}/fankit/{folder}'):
+            url = f'https://brawlzone.net/fankit/{folder}/{f}'
+            for key in ([url, 'big:' + url] if folder == 'skin' else [url]):
+                if folder == 'skin' and not any(f in v for v in ART.values()):
+                    continue
+                shutil.copy(f'{pub}/fankit/{folder}/{f}', 'pics/' + hashlib.sha1(('v2:' + key).encode()).hexdigest() + '.png'); n += 1
+    with tarfile.open('pics.tar', 'w') as t:
+        t.add('pics', arcname='widget-images')
+    adb('push', 'pics.tar', '/data/local/tmp/pics.tar')
+    d = f'/data/data/{PKG}/files'
+    sh(f"u=$(stat -c %u /data/data/{PKG}); tar -xf /data/local/tmp/pics.tar -C {d}; chown -R $u:$u {d}/widget-images; chmod 771 {d}/widget-images; restorecon -R {d}")
+    say('pictures', n)
+
+
+pictures()
+
 yesterday = time.strftime('%Y-%m-%d', time.localtime(time.time() - 86400))
 prefs('brawlzone-account', f'<string name="tag">{own}</string>')
 prefs('brawlzone-friends', '<string name="tags">' + html.escape(json.dumps(friends)) + '</string>')
@@ -279,9 +303,14 @@ NAV_Y = 2252
 NAV = {'home': 88, 'season': 268, 'builds': 448, 'feed': 628, 'squad': 808, 'profile': 988}
 
 
+RTL = False
+
+
 def nav(name, wait=3.5):
     ensure()
-    tap_xy(NAV[name], NAV_Y, wait=wait)
+    x = NAV[name]
+    # Arabic turns the bar around.
+    tap_xy(1080 - x if RTL else x, NAV_Y, wait=wait)
 
 
 def front(wait=3):
@@ -351,7 +380,7 @@ def card_page(k, first):
     if first:
         record('reveal', 14, lambda: (tap_xy(880, 620, wait=3.2), shot(f'{k}_facedown'), tap_xy(540, 900, wait=6)))
     else:
-        tap_xy(880, 620, wait=4)
+        tap_xy(200 if RTL else 880, 620, wait=4)
     time.sleep(2); shot(f'{k}_card0'); texts(k)
     down(f'{k}_card', 5)
     back()
@@ -365,18 +394,18 @@ def climb(k):
 
 def battles(k, deep):
     nav('feed', wait=8)
-    tap(has='Stats' if k != 'ar' else 'x', wait=6, xy=(539, 726) if k != 'ar' else (539, 726)); shot(f'{k}_heat')
+    tap_xy(539, 800, wait=6); shot(f'{k}_heat')
     if not deep:
         return
     swipe(1700, 900, 600); shot(f'{k}_heat2')
     top()
     step('day', lambda: (tap_xy(620, 1500, wait=4), shot(f'{k}_day')))
-    step('match', lambda: (tap_xy(540, 1500, wait=5), shot(f'{k}_match'), down(f'{k}_match', 3), back()))
+    step('match', lambda: (nav('feed', wait=4), top(), tap_xy(260, 800, wait=4), tap_xy(540, 1640, wait=5), shot(f'{k}_match'), down(f'{k}_match', 3), back()))
 
 
 def squad(k):
     nav('squad', wait=8); shot(f'{k}_squad')
-    tap_xy(440, 900, wait=5); shot(f'{k}_friendcard'); down(f'{k}_friendcard', 2); back()
+    tap_xy(520 if RTL else 560, 620, wait=5); shot(f'{k}_friendcard'); down(f'{k}_friendcard', 2); back()
 
 
 def supporter_page(k):
@@ -401,6 +430,16 @@ def widget(k):
     tap(has='Add', wait=4); shot(f'{k}_widget_ask')
     tap(has='Add automatically', wait=3) or tap(has='Add to', wait=3)
     sh('input keyevent 3'); time.sleep(4); shot(f'{k}_widget'); front(4); back(); back()
+
+
+def panel(k):
+    """The panel over a home screen, phone on its side. Cloudflare keeps its page away: this is about the bar and the frame."""
+    sh(f'am start-foreground-service -n {SVC}'); time.sleep(4)
+    sh('input keyevent 3'); time.sleep(2)
+    sh('settings put system user_rotation 1'); time.sleep(4)
+    sh(f'am startservice -n {SVC} -a {APP}.OPEN_PANEL --es tab meta'); time.sleep(9); shot(f'{k}_panel')
+    sh('settings put system user_rotation 0'); time.sleep(4); shot(f'{k}_panel_up')
+    sh(f'am stopservice {SVC}'); time.sleep(2)
 
 
 # A Supporter, first look, English. The second install makes the news sheet show.
@@ -435,6 +474,7 @@ step('battles', lambda: battles('s', True))
 step('squad', lambda: squad('s'))
 step('look', lambda: settings_look('s'))
 step('widget', lambda: widget('s'))
+step('panel', lambda: panel('s'))
 
 # The colours, page by page.
 for id in ('obsidian', 'galaxy', 'ruby', 'emerald', 'gold'):
@@ -442,6 +482,8 @@ for id in ('obsidian', 'galaxy', 'ruby', 'emerald', 'gold'):
     step(id, lambda: (nav('home', wait=4), shot(f'k_{id}_home')))
     if id in ('ruby', 'galaxy'):
         step(id + ' more', lambda: (nav('season', wait=5), shot(f'k_{id}_season'), nav('feed', wait=5), shot(f'k_{id}_feed'), nav('squad', wait=5), shot(f'k_{id}_squad'), nav('builds', wait=9), shot(f'k_{id}_builds')))
+
+stop(); skin('ruby'); front(9); step('ruby panel', lambda: panel('k_ruby'))
 
 # Without Supporter: the colours fall back, the finishes are a preview.
 stop(); supporter_mode(False); card_days(True); front(12)
@@ -451,8 +493,12 @@ step('free look', lambda: (settings_look('f')))
 # Right to left, and the longest words.
 for code in ('ar', 'de'):
     stop(); lang(code); skin(''); supporter_mode(True); front(12)
+    RTL = code == 'ar'
     step(code, lambda: (card_page(code, False), climb(code), battles(code, False), squad(code)))
 lang('en')
+
+
+RTL = False
 
 
 # Setup on a new phone, with the card at the end of step two.
