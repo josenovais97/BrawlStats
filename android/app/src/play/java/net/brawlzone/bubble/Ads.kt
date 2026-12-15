@@ -276,12 +276,14 @@ object Ads {
                     nextCard?.destroy()
                     nextCard = ad
                     nextCardAt = clock()
+                    android.util.Log.i("BubbleAds", "card ready")
                 }
             }
             .withAdListener(object : AdListener() {
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     cardLoading = false
                     cardFailedAt = clock()
+                    android.util.Log.w("BubbleAds", "card: ${error.code} ${error.message}")
                 }
             })
             .build()
