@@ -5656,6 +5656,18 @@ export const TR: Record<string, string> = {
   "BrawlZone Bubble is a free Android app that floats over Brawl Stars with the tier list at your rank, counters and every brawler's build. Tap it during the draft.":
     "BrawlZone Bubble, Brawl Stars'ın üzerinde yüzen ücretsiz bir Android uygulaması: rütbene göre tier listesi, counter'lar ve her savaşçının dizilimi. Draft sırasında dokun.",
   // Bubble 1.46 changelog (live on Play 2026-12-01).
+  "Player Card: how good you are in six numbers, next to your friends' cards.":
+    "Oyuncu Kartı: ne kadar iyisin, altı sayıda, arkadaşlarının kartlarının yanında.",
+  "The Climb: the road of ranks with your squad on it.":
+    "Tırmanış: ekibinle birlikte rütbe yolu.",
+  "More picks and bans on screen when you open the bubble in a draft.":
+    "Draftta baloncuğu açınca ekranda daha çok seçim ve yasak.",
+  "A calendar of every day you played, and matches show who you've met before.":
+    "Oynadığın her günün takvimi; maçlar daha önce kiminle karşılaştığını gösterir.",
+  "New app icon, app colors and a card widget.":
+    "Yeni simge, uygulama renkleri ve kart widget'ı.",
+  "Bubble Supporter keeps every game, with moving card foils, 4 more app colors and 7 more icons.":
+    "Bubble Supporter her maçı saklar; parlak kartlar, 4 renk ve 7 simge daha.",
   "Battle History: your Ranked and trophy matches with full stats, and your friends' too.":
     "Savaş Geçmişi: Aşamalı ve kupa maçların tüm istatistikleriyle, arkadaşlarınınki de.",
   "Coach: lost a 3v3? See which of your brawlers was the better pick, and why.":
