@@ -17,6 +17,7 @@ import {AppFilm} from './AppFilm';
 import {AppNew} from './AppNew';
 import {BubblePromo} from './BubblePromo';
 import {HiddenOp, HigherLower, MapTier, PickRow, RankTier, WinRace} from './Arena';
+import {OutDraft} from './OutDraft';
 import {Plan, loadFonts} from './theme';
 
 loadFonts();
@@ -27,6 +28,7 @@ const meta = ({props}: {props: {plan: Plan}}) => ({durationInFrames: Math.max(1,
 export const Root: React.FC = () => (
   <>
     <Composition id="Quiz" component={Quiz} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
+    <Composition id="OutDraft" component={OutDraft} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="Countdown" component={Countdown} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="Modes" component={Modes} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="Ranks" component={Ranks} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
