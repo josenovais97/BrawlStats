@@ -607,6 +607,8 @@ function TierStrip({
  * that is strong everywhere is not a map pick; one that is better *here* than
  * it usually is, is.
  */
+const signed = (edge: number) => `${edge >= 0.005 ? '+' : edge <= -0.005 ? '−' : '±'}${Math.abs(edge * 100).toFixed(1)}`;
+
 function MapPicks({
   map,
   rankLabel,
@@ -692,6 +694,7 @@ function MapPicks({
     {/* Two questions, not two views of one. Picks answers "what do I take",
         which depends on your roster; Bans answers "what do I take away",
         which depends on theirs. */}
+    <div className="@container">
     <div className="mx-1 mb-2 flex items-center gap-1.5">
       {(['picks', 'bans'] as const).map((key) => (
         <button
@@ -726,6 +729,11 @@ function MapPicks({
           )}
         </p>
       ) : null}
+      {/* What the second number is, once, where the rows only have room for the number. */}
+      {tab === 'picks' ? (
+        <span className="ms-auto hidden shrink-0 text-[10px] text-muted @min-[25rem]:inline">{t('meta.vsUsual', { n: '±' })}</span>
+      ) : null}
+    </div>
     </div>
 
     {tab === 'bans' && banRows ? (
@@ -838,11 +846,19 @@ function MapPicks({
                     I trust this number" when choosing, and "will it even be
                     there" when banning. */}
                 <span className="block truncate text-[10px] tabular-nums leading-tight text-muted">
-                  {tab === 'bans'
-                    ? t('meta.pickedHere', { n: (pick.pickRate * 100).toFixed(1) })
-                    : rankLabel && pick.allBattles !== undefined
-                      ? t('meta.battlesAtRank', { n: pick.battles, rank: rankLabel, all: pick.allBattles })
-                      : t('meta.battlesHere', { n: pick.battles })}
+                  {tab === 'bans' ? (
+                    t('meta.pickedHere', { n: (pick.pickRate * 100).toFixed(1) })
+                  ) : rankLabel && pick.allBattles !== undefined ? (
+                    // Two to a row there is room for one count: the rank's own.
+                    <>
+                      <span className="@min-[25rem]:hidden">
+                        {t('meta.battlesAtRank', { n: pick.battles, rank: rankLabel, all: pick.allBattles })}
+                      </span>
+                      <span className="hidden @min-[25rem]:inline">{t('meta.battlesHere', { n: pick.battles })}</span>
+                    </>
+                  ) : (
+                    t('meta.battlesHere', { n: pick.battles })
+                  )}
                 </span>
               </span>
 
@@ -855,9 +871,8 @@ function MapPicks({
                     edge >= 0.005 ? 'text-victory/80' : 'text-muted'
                   }`}
                 >
-                  {t('meta.vsUsual', {
-                    n: `${edge >= 0.005 ? '+' : edge <= -0.005 ? '−' : '±'}${Math.abs(edge * 100).toFixed(1)}`,
-                  })}
+                  <span className="@min-[25rem]:hidden">{t('meta.vsUsual', { n: signed(edge) })}</span>
+                  <span className="hidden @min-[25rem]:inline">{signed(edge)}</span>
                 </span>
               </span>
             </button>
