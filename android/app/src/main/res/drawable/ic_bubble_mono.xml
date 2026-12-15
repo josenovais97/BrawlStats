@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app's mark as a one-colour silhouette (1.42): the speech bubble with its
-     tail and the three dots cut out, like the launcher icon. For the places
-     Android paints an icon in a single colour from its alpha: the Quick
-     Settings tile and the status-bar notification icon. bubble_glyph (the dots
-     alone) stays for the places that draw it on the gold badge. -->
+<!-- The app's mark as a one-colour silhouette (1.42; the 2.0 shape): the speech
+     bubble with the star cut out, like the launcher icon. For the places Android
+     paints an icon in a single colour from its alpha: the Quick Settings tile and
+     the status-bar notification icon. bubble_glyph (the star alone) is for the
+     places that draw it on the gold badge. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M10.56,18.47A8.3,8.3 0 1,0 4.81,14.45L5.2,21.9Z
-            M7.1,10.3a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z
-            M10.6,10.3a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z
-            M14.1,10.3a1.4,1.4 0 1,0 2.8,0a1.4,1.4 0 1,0 -2.8,0Z" />
+    <group android:scaleX="0.455" android:scaleY="0.455" android:translateX="-13" android:translateY="-12.3">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M 51.08 73.66 A 22.6 22.6 0 1 0 34.05 59.87 C 36.29 65.43 35.14 69.29 32.84 74.39 Q 32.04 77.19 34.74 76.69 C 41.14 75.19 44.18 72.44 51.08 73.66 Z M55.00,36.80L59.64,45.81L69.65,47.44L62.51,54.64L64.05,64.66L55.00,60.10L45.95,64.66L47.49,54.64L40.35,47.44L50.36,45.81Z" />
+    </group>
 </vector>

@@ -176,6 +176,7 @@ class SupporterActivity : AppCompatActivity() {
         }
         cards()
         skins()
+        icons()
         rings()
         themes()
         effects()
@@ -326,6 +327,7 @@ class SupporterActivity : AppCompatActivity() {
             Triple(getString(R.string.cmp_xp), "1×", "2×"),
             Triple(getString(R.string.card_title), getString(R.string.cmp_card_free), getString(R.string.cmp_card_sup, CardFinish.FOILS.size)),
             Triple(getString(R.string.skin_title), whole(Skins.ALL.count { !it.supporter }), whole(Skins.ALL.size)),
+            Triple(getString(R.string.look_icon), whole(AppIcons.ALL.count { !it.supporter }), whole(AppIcons.ALL.size)),
             Triple(getString(R.string.cmp_rings), getString(R.string.cmp_rings_free), getString(R.string.cmp_rings_sup, Rings.SUPPORTERS.size)),
             Triple(getString(R.string.cmp_profile), getString(R.string.cmp_profile_free), getString(R.string.cmp_profile_sup)),
         )
@@ -453,6 +455,36 @@ class SupporterActivity : AppCompatActivity() {
                             } else Skins.trying = s.id
                             at = (content.parent as ScrollView).scrollY
                             recreate()
+                        },
+                    )
+                },
+            )
+        }
+    }
+
+    /** The icon on the home screen (2.0: seven for Supporters). */
+    private fun icons() {
+        var tried = ""
+        group(R.string.look_icon, null) {
+            addView(
+                Ui.strip(this@SupporterActivity, 8) {
+                    for (icon in AppIcons.ALL.filter { it.supporter }) addView(
+                        cell(
+                            { if (active) AppIcons.current(this@SupporterActivity).id == icon.id else tried == icon.id }, getString(icon.label),
+                            android.widget.ImageView(this@SupporterActivity).apply {
+                                setImageResource(icon.icon)
+                                layoutParams = LinearLayout.LayoutParams(Ui.px(this@SupporterActivity, 60), Ui.px(this@SupporterActivity, 60))
+                            },
+                            86,
+                        ) {
+                            tried = icon.id
+                            Stats.event(this@SupporterActivity, "app_icon", mapOf("icon" to icon.id, "locked" to !active, "from" to "supporter"))
+                            if (active && AppIcons.set(this@SupporterActivity, icon.id)) {
+                                android.widget.Toast.makeText(this@SupporterActivity, R.string.icon_changed, android.widget.Toast.LENGTH_LONG).show()
+                                // The app shortcuts belong to the launcher entry: published again on the new one.
+                                stage.postDelayed({ Shortcuts.publish(applicationContext) }, 1500)
+                            }
+                            remark()
                         },
                     )
                 },

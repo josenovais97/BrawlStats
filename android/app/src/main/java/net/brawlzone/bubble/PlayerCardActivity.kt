@@ -118,7 +118,9 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
             clipToPadding = false
         }
         rays = Rays(this)
-        stage.addView(rays, FrameLayout.LayoutParams(tall + Ui.px(this, 220), tall + Ui.px(this, 220), Gravity.CENTER))
+        // Drawn at half its size (Rays.SCALE): it is all soft edges, and a quarter of the picture to keep.
+        val glow = ((tall + Ui.px(this, 220)) / Rays.SCALE).toInt()
+        stage.addView(rays, FrameLayout.LayoutParams(glow, glow, Gravity.CENTER))
         card = PlayerCardView(this).apply {
             alive = true
             cameraDistance = 11000f * metrics.density / 2
@@ -729,6 +731,8 @@ internal class Rays(context: Context) : View(context) {
         // One picture, turned by the GPU.
         setLayerType(LAYER_TYPE_HARDWARE, null)
         alpha = 0.75f
+        scaleX = SCALE
+        scaleY = SCALE
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
     }
 
@@ -750,8 +754,8 @@ internal class Rays(context: Context) : View(context) {
 
     /** Brighter and bigger for a moment: a card is being opened. */
     fun burst() {
-        animate().scaleX(1.35f).scaleY(1.35f).alpha(1f).setDuration(1000).setInterpolator(DecelerateInterpolator()).withEndAction {
-            animate().scaleX(1f).scaleY(1f).alpha(0.75f).setDuration(1600).start()
+        animate().scaleX(SCALE * 1.35f).scaleY(SCALE * 1.35f).alpha(1f).setDuration(1000).setInterpolator(DecelerateInterpolator()).withEndAction {
+            animate().scaleX(SCALE).scaleY(SCALE).alpha(0.75f).setDuration(1600).start()
         }.start()
     }
 
@@ -768,6 +772,8 @@ internal class Rays(context: Context) : View(context) {
     }
 
     companion object {
+        const val SCALE = 2f
+
         /** Twelve rays from the middle. */
         fun path(r: Float): Path = Path().apply {
             for (k in 0 until 24 step 2) {

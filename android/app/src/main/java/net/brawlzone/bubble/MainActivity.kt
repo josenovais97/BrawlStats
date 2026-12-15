@@ -1747,7 +1747,7 @@ class HomeActivity : AppCompatActivity() {
             val chosen = AppIcons.current(this)
             iconLabel.text = getString(R.string.look_icon_named, getString(chosen.label))
             for (icon in AppIcons.ALL) {
-                val locked = icon.id != "classic" && !Supporter.active(this)
+                val locked = !AppIcons.canUse(this, icon)
                 val on = icon.id == chosen.id
                 val tile = android.widget.ImageView(this).apply {
                     setImageResource(icon.icon)
@@ -1763,7 +1763,7 @@ class HomeActivity : AppCompatActivity() {
                 }
                 val cell = android.widget.FrameLayout(this).apply {
                     addView(tile, android.widget.FrameLayout.LayoutParams(px(60), px(60)))
-                    if (icon.id != "classic") addView(
+                    if (icon.supporter) addView(
                         Ui.icon(this@HomeActivity, R.drawable.ic_star, 17),
                         android.widget.FrameLayout.LayoutParams(
                             px(17),
