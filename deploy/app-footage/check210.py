@@ -148,8 +148,39 @@ def demo_bar():
 
 
 # ------------------------------------------------------------------ setup
+STORE = """<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.android.vending" android:versionCode="84000000" android:versionName="40.0.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+  <application android:hasCode="false" android:label="Store">
+    <activity android:name="com.android.vending.Store" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="market"/></intent-filter>
+      <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="https" android:host="play.google.com"/></intent-filter>
+    </activity>
+  </application>
+</manifest>
+"""
+
+
+def store():
+    """The rooted emulator has no Play Store, and Google refuses a native ad whose click has nowhere to go
+    ("Click actions were not properly specified"): an empty app that answers to market:// stands in for it."""
+    say('store there:', sh('pm path com.android.vending').strip() or 'no')
+    os.makedirs('st', exist_ok=True)
+    open('st/AndroidManifest.xml', 'w').write(STORE)
+    home = os.environ['ANDROID_HOME']
+    r = subprocess.run(f"""set -e; B=$(ls -d {home}/build-tools/* | sort -V | tail -1); echo $B
+[ -f st/s.apk ] || {{ $B/aapt2 link --manifest st/AndroidManifest.xml -I {home}/platforms/android-34/android.jar -o st/u.apk
+$B/zipalign -f 4 st/u.apk st/s.apk
+keytool -genkeypair -keystore st/k.jks -storepass android -keypass android -alias k -keyalg RSA -validity 999 -dname CN=test
+$B/apksigner sign --ks st/k.jks --ks-pass pass:android st/s.apk; }}""", shell=True, executable='/bin/bash', capture_output=True, text=True)
+    say('store built', r.returncode, (r.stdout + r.stderr).strip()[-400:])
+    say('store in:', adb('install', '-r', 'st/s.apk', t=90).strip()[-300:])
+    say(sh("cmd package resolve-activity --brief -a android.intent.action.VIEW -d 'market://details?id=a.b'").strip())
+
+
 def device():
     adb('root'); time.sleep(3); adb('wait-for-device')
+    store()
     say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
     sh('settings put system firebase.test.lab true')  # no usage counts from here
     sh(f'appops set {PKG} SYSTEM_ALERT_WINDOW allow')
@@ -476,6 +507,7 @@ def rings(k):
 supporter_mode(False); card_days(True)
 prefs('brawlzone-news', '<int name="seen_code" value="69" />')
 front(30)
+say('card:', [l.split('BubbleAds')[1][:120] for l in open(f'{OUT}/live.txt', errors='replace') if 'BubbleAds' in l])
 step('free', lambda: ads('f'))
 step('again', lambda: (time.sleep(95), nav('feed', wait=8), swipe(1900, 900, 700), shot('f2_feed0'), swipe(1900, 900, 700), shot('f2_feed1')))
 step('rings', lambda: rings('f'))
