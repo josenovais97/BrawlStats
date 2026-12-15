@@ -584,6 +584,7 @@ class HomeActivity : AppCompatActivity() {
         if (next == Tabs.SETTINGS) paintSettingsPages() else if (SettingsPages.open >= 0) SettingsPages.open = -1
         paintTopBar()
         if (next == Tabs.SEASON) refreshSeasonData()
+        paintAdCard()
         // 2.0: the app's own pages rise into place; the web ones draw themselves.
         if (changed) ((findViewById<View>(Tabs.PAGES[next]) as? android.widget.ScrollView)?.getChildAt(0) as? android.view.ViewGroup)?.let { Ui.enter(it) }
         // 1.48: a tab the player switched to is a pause: the daily gift may offer itself (once a day).

@@ -36,8 +36,8 @@ android {
      * to edge (see MainActivity.fitSystemBars).
      */
     targetSdk = 36
-    versionCode = 68
-    versionName = "2.0"
+    versionCode = 69
+    versionName = "2.1"
 
     // The launcher name. The test build (qa, below) overrides it so it can sit
     // next to the real app on the same phone without looking identical.
@@ -65,6 +65,8 @@ android {
     buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-3940256099942544/5224354917\"")
     // The daily gift's rewarded interstitial (1.48, Gifts): Google's sample unit outside a release.
     buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-3940256099942544/5354046379\"")
+    // The ad card inside Games and Season (2.1, NativeCard): Google's sample unit outside a release.
+    buildConfigField("String", "NATIVE_UNIT", "\"ca-app-pub-3940256099942544/2247696110\"")
   }
 
   /*
@@ -149,6 +151,9 @@ android {
       // Empty = the automatic offer stays off and the Home gift card plays the
       // rewarded unit above instead.
       buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-9381565116085110/3824641340\"")
+      // The ad card in Games and Season (2.1): a native advanced unit the owner
+      // still has to make. Empty = no card, and the banner stays everywhere.
+      buildConfigField("String", "NATIVE_UNIT", "\"\"")
     }
     /*
      * "Bubble Test" (1.40): a release build under its own package and name,
@@ -169,6 +174,7 @@ android {
       buildConfigField("String", "BANNER_UNIT", "\"ca-app-pub-3940256099942544/9214589741\"")
       buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-3940256099942544/5224354917\"")
       buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-3940256099942544/5354046379\"")
+      buildConfigField("String", "NATIVE_UNIT", "\"ca-app-pub-3940256099942544/2247696110\"")
     }
   }
   /*

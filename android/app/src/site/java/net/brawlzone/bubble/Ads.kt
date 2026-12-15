@@ -3,6 +3,7 @@ package net.brawlzone.bubble
 import android.app.Activity
 import android.content.Context
 import android.widget.FrameLayout
+import android.widget.LinearLayout
 
 /**
  * The site build's half of Ads (1.46): nothing. Ads and their removal are in
@@ -42,6 +43,13 @@ object Ads {
 
     @Suppress("UNUSED_PARAMETER")
     fun restore(activity: Activity) = Unit
+
+    /** No ad card either (2.1). */
+    @Suppress("UNUSED_PARAMETER")
+    fun placeCard(activity: Activity, box: LinearLayout?, index: Int) = Unit
+
+    @Suppress("UNUSED_PARAMETER")
+    fun whyNoVideo(context: Context): String = "none"
 
     /** No rewarded video either (1.47). */
     val REWARDED: Boolean get() = false

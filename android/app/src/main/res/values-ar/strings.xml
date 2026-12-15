@@ -1057,4 +1057,5 @@
     <string name="cmp_card_sup">%1$d مظاهر لامعة</string>
     <string name="news_panel">أبطال أكثر على الشاشة عند فتح الفقاعة</string>
     <string name="news_icons">أيقونة جديدة للتطبيق وأخرى للاختيار</string>
+    <string name="ad_label">إعلان</string>
 </resources>

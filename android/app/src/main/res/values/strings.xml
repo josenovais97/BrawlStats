@@ -1065,4 +1065,5 @@
     <string name="cmp_card_sup">%1$d foils</string>
     <string name="news_panel">More brawlers on screen when you open the bubble</string>
     <string name="news_icons">A new app icon, and another to choose from</string>
+    <string name="ad_label">Ad</string>
 </resources>

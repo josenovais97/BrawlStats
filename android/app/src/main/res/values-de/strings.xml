@@ -1057,4 +1057,5 @@
     <string name="cmp_card_sup">%1$d Folien</string>
     <string name="news_panel">Mehr Brawler auf dem Bildschirm, wenn du die Bubble öffnest</string>
     <string name="news_icons">Ein neues App-Symbol und ein zweites zur Auswahl</string>
+    <string name="ad_label">Anzeige</string>
 </resources>

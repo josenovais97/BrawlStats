@@ -145,6 +145,7 @@ internal fun MainActivity.paintSeasonPages() {
     paintSeasonArchive()
     findViewById<View>(R.id.season_insights).visibility = if (SeasonPages.page == SeasonPages.STATS && !last) View.VISIBLE else View.GONE
     gameType(top)
+    paintAdCard()
 }
 
 /** One of the three page names, a bar under the open one. */

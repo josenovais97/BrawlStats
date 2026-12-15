@@ -48,6 +48,9 @@ internal object BattleHistory {
     const val COACH = 2
     /** Matches on screen; "Show more" adds to it. */
     var shown = PAGE
+    /** The ad card's place in the list (2.1, paintAdCard): under this many matches; -1 while there are fewer. */
+    const val AD_AFTER = 4
+    var adAt = -1
     const val PAGE = 25
 
     /** The site did not answer the last look and there is nothing kept. */
@@ -202,6 +205,7 @@ private fun restoreStrips(list: LinearLayout, at: List<Int>) {
 private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model) {
     val strips = strips(list)
     list.removeAllViews()
+    BattleHistory.adAt = -1
     fun again() {
         BattleHistory.shown = BattleHistory.PAGE
         paintBattles(list)
@@ -327,6 +331,7 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
             }.below(14),
         )
         gameType(list)
+        paintAdCard()
         return
     }
     when (BattleHistory.view) {
@@ -335,6 +340,7 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
         else -> battleList(list, m)
     }
     gameType(list)
+    paintAdCard()
 }
 
 /**
@@ -442,6 +448,7 @@ private fun MainActivity.battleList(list: LinearLayout, m: BattleHistory.Model) 
     val games = m.entries.take(60).flatMap { it.match.games }.sortedByDescending { it.at }.take(20)
     list.addView(formCard(m, games).below(14))
     var left = BattleHistory.shown
+    var rows = 0
     var day: java.time.LocalDate? = null
     for (s in m.sessions) {
         if (left <= 0) break
@@ -463,6 +470,7 @@ private fun MainActivity.battleList(list: LinearLayout, m: BattleHistory.Model) 
             if (left-- <= 0) break
             val read = if (match.win == false) m.reads[s.who.tag]?.get(match.first.t) else null
             list.addView(matchRow(s.who, match, m.meta, read).below(8))
+            if (++rows == BattleHistory.AD_AFTER) BattleHistory.adAt = list.childCount
         }
     }
     if (m.entries.size > BattleHistory.shown) list.addView(

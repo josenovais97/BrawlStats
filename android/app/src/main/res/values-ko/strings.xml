@@ -1057,4 +1057,5 @@
     <string name="cmp_card_sup">광택 %1$d종</string>
     <string name="news_panel">버블을 열면 한 화면에 더 많은 브롤러가 보여요</string>
     <string name="news_icons">새로운 앱 아이콘과 고를 수 있는 아이콘 하나 더</string>
+    <string name="ad_label">광고</string>
 </resources>

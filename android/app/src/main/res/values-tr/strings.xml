@@ -1057,4 +1057,5 @@
     <string name="cmp_card_sup">%1$d kaplama</string>
     <string name="news_panel">Baloncuğu açınca ekranda daha çok savaşçı</string>
     <string name="news_icons">Yeni uygulama simgesi ve seçebileceğin bir tane daha</string>
+    <string name="ad_label">Reklam</string>
 </resources>
