@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Tüm uygulama galaksi, yakut, zümrüt veya altın renginde</string>
     <string name="cmp_card_free">Rütbe kaplaması</string>
     <string name="cmp_card_sup">%1$d kaplama</string>
+    <string name="news_panel">Baloncuğu açınca ekranda daha çok savaşçı</string>
+    <string name="news_icons">Yeni uygulama simgesi ve seçebileceğin bir tane daha</string>
 </resources>

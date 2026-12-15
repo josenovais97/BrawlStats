@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Cả ứng dụng trong màu thiên hà, hồng ngọc, ngọc lục bảo hoặc vàng</string>
     <string name="cmp_card_free">Lớp phủ theo hạng</string>
     <string name="cmp_card_sup">%1$d lớp ánh kim</string>
+    <string name="news_panel">Nhiều brawler hơn trên màn hình khi mở bong bóng</string>
+    <string name="news_icons">Biểu tượng ứng dụng mới và thêm một biểu tượng để chọn</string>
 </resources>

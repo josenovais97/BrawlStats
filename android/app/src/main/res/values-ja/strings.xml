@@ -1055,4 +1055,6 @@
     <string name="sup_skins">アプリ全体をギャラクシー、ルビー、エメラルド、ゴールドに</string>
     <string name="cmp_card_free">ランクの仕上げ</string>
     <string name="cmp_card_sup">光沢%1$d種類</string>
+    <string name="news_panel">バブルを開くと一度に見えるキャラが増えました</string>
+    <string name="news_icons">新しいアプリアイコンと、選べるもう1種類</string>
 </resources>

@@ -1055,4 +1055,6 @@
     <string name="sup_skins">ทั้งแอปในสีกาแล็กซี ทับทิม มรกต หรือทอง</string>
     <string name="cmp_card_free">ผิวตามแรงก์</string>
     <string name="cmp_card_sup">ฟอยล์ %1$d แบบ</string>
+    <string name="news_panel">เห็นบรอว์เลอร์บนหน้าจอมากขึ้นเมื่อเปิดบับเบิล</string>
+    <string name="news_icons">ไอคอนแอปใหม่ และอีกแบบให้เลือก</string>
 </resources>

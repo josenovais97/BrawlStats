@@ -1055,4 +1055,6 @@
     <string name="sup_skins">O app inteiro em galáxia, rubi, esmeralda ou ouro</string>
     <string name="cmp_card_free">Acabamento do rank</string>
     <string name="cmp_card_sup">%1$d brilhos</string>
+    <string name="news_panel">Mais brawlers na tela ao abrir a bolha</string>
+    <string name="news_icons">Um novo ícone do app e outro para escolher</string>
 </resources>

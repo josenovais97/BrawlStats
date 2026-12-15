@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Toute l’app en galaxie, rubis, émeraude ou or</string>
     <string name="cmp_card_free">Finition du rang</string>
     <string name="cmp_card_sup">%1$d reflets</string>
+    <string name="news_panel">Plus de brawlers à l’écran quand tu ouvres la bulle</string>
+    <string name="news_icons">Une nouvelle icône d’app, et une autre au choix</string>
 </resources>

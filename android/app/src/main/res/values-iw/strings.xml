@@ -1055,4 +1055,6 @@
     <string name="sup_skins">כל האפליקציה בצבעי גלקסיה, אודם, אזמרגד או זהב</string>
     <string name="cmp_card_free">גימור לפי דרגה</string>
     <string name="cmp_card_sup">%1$d גימורי ברק</string>
+    <string name="news_panel">יותר ברולרים על המסך כשפותחים את הבועה</string>
+    <string name="news_icons">סמל חדש לאפליקציה, ועוד אחד לבחירה</string>
 </resources>

@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Cała aplikacja w galaktyce, rubinie, szmaragdzie lub złocie</string>
     <string name="cmp_card_free">Wykończenie rangi</string>
     <string name="cmp_card_sup">Folie: %1$d</string>
+    <string name="news_panel">Więcej brawlerów na ekranie po otwarciu bańki</string>
+    <string name="news_icons">Nowa ikona aplikacji i druga do wyboru</string>
 </resources>

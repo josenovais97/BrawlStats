@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Toda la app en galaxia, rubí, esmeralda u oro</string>
     <string name="cmp_card_free">Acabado de rango</string>
     <string name="cmp_card_sup">%1$d brillos</string>
+    <string name="news_panel">Más brawlers en pantalla al abrir la burbuja</string>
+    <string name="news_icons">Un nuevo icono de la app y otro para elegir</string>
 </resources>

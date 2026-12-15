@@ -1055,4 +1055,6 @@
     <string name="sup_skins">整個應用程式換成星河、紅寶石、翡翠或黃金</string>
     <string name="cmp_card_free">段位卡面</string>
     <string name="cmp_card_sup">%1$d 種閃光</string>
+    <string name="news_panel">打開懸浮球時，螢幕上能看到更多英雄</string>
+    <string name="news_icons">全新應用程式圖示，還有另一款可選</string>
 </resources>

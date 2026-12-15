@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Всё приложение в цветах галактики, рубина, изумруда или золота</string>
     <string name="cmp_card_free">По рангу</string>
     <string name="cmp_card_sup">Фольга: %1$d</string>
+    <string name="news_panel">Больше бойцов на экране, когда открываешь пузырь</string>
+    <string name="news_icons">Новая иконка приложения и ещё одна на выбор</string>
 </resources>

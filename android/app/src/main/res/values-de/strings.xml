@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Die ganze App in Galaxie, Rubin, Smaragd oder Gold</string>
     <string name="cmp_card_free">Rang-Finish</string>
     <string name="cmp_card_sup">%1$d Folien</string>
+    <string name="news_panel">Mehr Brawler auf dem Bildschirm, wenn du die Bubble öffnest</string>
+    <string name="news_icons">Ein neues App-Symbol und ein zweites zur Auswahl</string>
 </resources>

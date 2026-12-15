@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Koko sovellus galaksin, rubiinin, smaragdin tai kullan väreissä</string>
     <string name="cmp_card_free">Tason pinta</string>
     <string name="cmp_card_sup">%1$d foliota</string>
+    <string name="news_panel">Enemmän brawlereita näkyvissä, kun avaat kuplan</string>
+    <string name="news_icons">Uusi sovelluskuvake ja toinen valittavaksi</string>
 </resources>

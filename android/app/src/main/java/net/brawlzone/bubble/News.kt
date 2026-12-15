@@ -30,9 +30,11 @@ object News {
     /** The lines of this version: a picture, the words, and whether it is a Supporter's. */
     private fun lines(context: Context): List<Triple<Int, String, Boolean>> = listOf(
         Triple(R.drawable.ic_brawlers, context.getString(R.string.news_card), false),
+        Triple(R.drawable.fk_battles, context.getString(R.string.news_panel), false),
         Triple(R.drawable.fk_map, context.getString(R.string.news_climb), false),
         Triple(R.drawable.fk_calendar, context.getString(R.string.news_calendar), false),
         Triple(R.drawable.fk_eyes, context.getString(R.string.news_met), false),
+        Triple(R.mipmap.ic_launcher, context.getString(R.string.news_icons), false),
         Triple(R.drawable.fk_supporter, context.getString(R.string.sup_card), true),
         Triple(R.drawable.fk_design, context.getString(R.string.sup_skins), true),
     )

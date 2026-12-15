@@ -1055,4 +1055,6 @@
     <string name="sup_skins">Tutta l’app in galassia, rubino, smeraldo od oro</string>
     <string name="cmp_card_free">Finitura del grado</string>
     <string name="cmp_card_sup">%1$d riflessi</string>
+    <string name="news_panel">Più brawler sullo schermo quando apri la bolla</string>
+    <string name="news_icons">Una nuova icona dell’app e un’altra a scelta</string>
 </resources>

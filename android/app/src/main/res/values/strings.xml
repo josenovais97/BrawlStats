@@ -1063,4 +1063,6 @@
     <string name="sup_skins">The whole app in galaxy, ruby, emerald or gold</string>
     <string name="cmp_card_free">Rank finish</string>
     <string name="cmp_card_sup">%1$d foils</string>
+    <string name="news_panel">More brawlers on screen when you open the bubble</string>
+    <string name="news_icons">A new app icon, and another to choose from</string>
 </resources>
