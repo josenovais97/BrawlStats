@@ -24,6 +24,8 @@ import java.text.NumberFormat
 internal object HomePage {
     /** The mode whose picks are open on Home; null is every mode. */
     var mode: String? = null
+    /** The player's card is on its way. */
+    var asking = false
 }
 
 /** The rank, and the way to everything behind it. */
@@ -35,8 +37,10 @@ internal fun MainActivity.paintHomeHero(me: Me.Data?, tag: String) {
         return
     }
     box.visibility = View.VISIBLE
+    val card = Rating.last(this, tag)?.takeIf { it.ready }
+    refreshCard(tag)
     box.addView(
-        rankHero(me).apply {
+        rankHero(me, card = card).apply {
             isClickable = true
             isFocusable = true
             setOnClickListener {
@@ -54,11 +58,11 @@ internal fun MainActivity.paintHomeHero(me: Me.Data?, tag: String) {
  * name, the elo, how far the next one is and when it comes at this pace, with
  * the season's most played brawler beside it.
  */
-internal fun MainActivity.rankHero(me: Me.Data, badgeSize: Int = 64): FrameLayout {
+internal fun MainActivity.rankHero(me: Me.Data, badgeSize: Int = 64, card: Rating.Data? = null): FrameLayout {
     val fmt = NumberFormat.getIntegerInstance(BattleUi.locale(this))
     val (frame, body) = Ui.hero(this, Ui.rankColor(me.rankIndex))
-    frame.minimumHeight = Ui.px(this, 172)
-    Ui.heroArt(this, frame, SeasonData.last(this, SeasonPages.NOW)?.hero, 168)
+    frame.minimumHeight = Ui.px(this, if (card != null) 190 else 172)
+    if (card != null) heroCard(frame, card) else Ui.heroArt(this, frame, SeasonData.last(this, SeasonPages.NOW)?.hero, 168)
     body.addView(
         Ui.row(this, 12).apply {
             val tight = Ui.room(this@rankHero) < 350
@@ -89,6 +93,67 @@ internal fun MainActivity.rankHero(me: Me.Data, badgeSize: Int = 64): FrameLayou
         body.addView(Ui.text(this, Icons.plain(getString(R.string.forecast_line, it.rank, Rivals.dayLabel(this, it.day))), 12.5f, 0xFFE4EAFF.toInt(), lines = 2))
     }
     return frame
+}
+
+/** The player's own card, asked for again when the one on the phone is half an hour old. */
+private fun MainActivity.refreshCard(tag: String) {
+    if (HomePage.asking || !Rating.stale(this, tag)) return
+    HomePage.asking = true
+    val app = applicationContext
+    Thread {
+        val before = Rating.last(app, tag)
+        val got = runCatching { Rating.fetch(app, tag) }.getOrNull()
+        runOnUiThread {
+            HomePage.asking = false
+            if (got != null && got != before && !isFinishing && !isDestroyed) paintHomeHero(Me.last(this), Account.tag(this))
+        }
+    }.start()
+}
+
+/**
+ * The Player Card at the side of Home's rank (2.0), where the season's
+ * brawler stood. Face down and knocking until it has been opened once.
+ */
+private fun MainActivity.heroCard(frame: FrameLayout, card: Rating.Data) {
+    val room = Ui.room(this)
+    val wide = if (room < 340) 92 else if (room < 380) 106 else 118
+    val opened = Rating.opened(this, card.tag)
+    val view = PlayerCardView(this, compact = true).apply {
+        show(this@heroCard, card, Rating.finish(this@heroCard, card))
+        faceUp = opened
+        alive = true
+        rotation = 4f
+        tilt(0.25f, 0.15f)
+        isClickable = true
+        isFocusable = true
+        contentDescription = getString(R.string.card_title)
+        setOnClickListener { PlayerCardActivity.open(this@heroCard, card.tag, "home") }
+    }
+    val box = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER
+        clipChildren = false
+        addView(view, LinearLayout.LayoutParams(Ui.px(this@heroCard, wide), Ui.px(this@heroCard, wide * PlayerCardView.H / PlayerCardView.W)))
+    }
+    frame.addView(
+        box, 0,
+        FrameLayout.LayoutParams(Ui.px(this, wide + 20), FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL or Gravity.END).apply { marginEnd = Ui.px(this@heroCard, 4) },
+    )
+    (frame.getChildAt(frame.childCount - 1) as? LinearLayout)?.let {
+        it.setPaddingRelative(it.paddingStart, it.paddingTop, Ui.px(this, wide + 24), it.paddingBottom)
+        // The words are above the card in the frame: without this their empty side took the card's taps.
+        it.isClickable = false
+    }
+    if (opened) return
+    val knock = android.animation.ObjectAnimator.ofFloat(view, View.ROTATION, 4f, 10f, -3f, 8f, 1f, 4f).apply {
+        duration = 800
+        startDelay = 900
+        repeatCount = 3
+    }
+    view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+        override fun onViewAttachedToWindow(v: View) = knock.start()
+        override fun onViewDetachedFromWindow(v: View) = knock.cancel()
+    })
 }
 
 /** "≈4 wins to Mythic II". */

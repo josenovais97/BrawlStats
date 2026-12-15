@@ -5,8 +5,9 @@ import android.content.Context
 import android.content.pm.PackageManager
 
 /**
- * Bubble Supporter app icons (1.47): the classic icon, or the Supporter ring,
- * Obsidian or Holo, swapped by turning launcher entries on and off.
+ * The app's icon (1.47), swapped by turning launcher entries on and off. Two
+ * are everyone's, the rest are for Supporters; since 2.0 they match the card
+ * foils and app colours. All drawn by android/design/icons.mjs.
  *
  * Each icon is an `<activity-alias>` of HomeActivity in the manifest. The
  * classic one keeps the component name `.MainActivity`, which is what the
@@ -17,14 +18,21 @@ import android.content.pm.PackageManager
  */
 object AppIcons {
 
-    data class Icon(val id: String, val alias: String, val icon: Int, val label: Int)
+    data class Icon(val id: String, val alias: String, val icon: Int, val label: Int, val supporter: Boolean = true)
 
     val ALL = listOf(
-        Icon("classic", "net.brawlzone.bubble.MainActivity", R.mipmap.ic_launcher, R.string.icon_classic),
+        Icon("classic", "net.brawlzone.bubble.MainActivity", R.mipmap.ic_launcher, R.string.icon_classic, supporter = false),
+        Icon("midnight", "net.brawlzone.bubble.IconMidnight", R.mipmap.ic_launcher_midnight, R.string.theme_midnight, supporter = false),
         Icon("supporter", "net.brawlzone.bubble.IconSupporter", R.mipmap.ic_launcher_supporter, R.string.ring_supporter),
         Icon("obsidian", "net.brawlzone.bubble.IconObsidian", R.mipmap.ic_launcher_obsidian, R.string.theme_obsidian),
         Icon("holo", "net.brawlzone.bubble.IconHolo", R.mipmap.ic_launcher_holo, R.string.theme_holo),
+        Icon("galaxy", "net.brawlzone.bubble.IconGalaxy", R.mipmap.ic_launcher_galaxy, R.string.theme_galaxy),
+        Icon("ruby", "net.brawlzone.bubble.IconRuby", R.mipmap.ic_launcher_ruby, R.string.theme_ruby),
+        Icon("emerald", "net.brawlzone.bubble.IconEmerald", R.mipmap.ic_launcher_emerald, R.string.theme_emerald),
+        Icon("diamond", "net.brawlzone.bubble.IconDiamond", R.mipmap.ic_launcher_diamond, R.string.theme_diamond),
     )
+
+    fun canUse(context: Context, icon: Icon) = !icon.supporter || Supporter.active(context)
 
     private fun component(context: Context, icon: Icon) = ComponentName(context.packageName, icon.alias)
 
@@ -46,7 +54,7 @@ object AppIcons {
      */
     fun set(context: Context, id: String): Boolean {
         val target = ALL.firstOrNull { it.id == id } ?: return false
-        if (target.id != "classic" && !Supporter.active(context)) return false
+        if (!canUse(context, target)) return false
         val pm = context.packageManager
         return runCatching {
             pm.setComponentEnabledSetting(
@@ -69,6 +77,6 @@ object AppIcons {
 
     /** No longer a supporter (a refund): the classic icon comes back. */
     fun check(context: Context) {
-        if (!Supporter.active(context) && current(context).id != "classic") set(context, "classic")
+        if (!canUse(context, current(context))) set(context, "classic")
     }
 }

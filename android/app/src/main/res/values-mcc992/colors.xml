@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App colours "galaxy" (2.0): see Skins.kt for why this is an mcc folder. -->
+<resources>
+    <color name="background">#0F0826</color>
+    <color name="surface">#25174F</color>
+    <color name="surface_2">#311F66</color>
+    <color name="surface_3">#422B85</color>
+    <color name="border">#4E3798</color>
+    <color name="border_strong">#7454D0</color>
+    <color name="panel_top">#342070</color>
+    <color name="muted">#C4B5EE</color>
+    <color name="blue_depth">#231055</color>
+    <color name="blue_face">#6238C4</color>
+    <color name="blue_face_top">#8257EE</color>
+    <color name="screen_top">#5A2FB0</color>
+    <color name="screen_mid">#24104F</color>
+    <color name="screen_glow">#33FF6BD0</color>
+    <color name="nav">#180E38</color>
+</resources>

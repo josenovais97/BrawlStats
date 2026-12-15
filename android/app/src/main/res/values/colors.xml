@@ -24,4 +24,9 @@
     <color name="blue_face_top">#4A6AE0</color>
     <color name="panel_top">#22337A</color>
     <color name="highlight">#40FFFFFF</color>
+    <!-- 2.0: the screen's own gradient and the bar under it, so an app skin (Skins.kt) changes them too. -->
+    <color name="screen_top">#2A3F9E</color>
+    <color name="screen_mid">#15215C</color>
+    <color name="screen_glow">#334FC6FF</color>
+    <color name="nav">#101A45</color>
 </resources>

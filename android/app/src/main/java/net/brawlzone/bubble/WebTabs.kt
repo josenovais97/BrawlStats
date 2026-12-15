@@ -252,19 +252,21 @@ internal class WebTabs(private val activity: MainActivity) {
     @SuppressLint("SetJavaScriptEnabled")
     private fun create(page: Page): WebView {
         val web = WebView(activity).apply {
-            setBackgroundColor(Color.parseColor("#0B0F1D"))
+            setBackgroundColor(activity.getColor(R.color.background))
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             webViewClient = object : WebViewClient() {
                 override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                     super.onPageStarted(view, url, favicon)
                     view?.evaluateJavascript(Account.bootstrapScript(activity), null)
+                    Skins.script(activity).takeIf { it.isNotEmpty() }?.let { view?.evaluateJavascript(it, null) }
                     view?.evaluateJavascript(CLICKS, null)
                 }
 
                 override fun onPageFinished(view: WebView?, url: String?) {
                     page.spinner.visibility = View.GONE
                     view?.evaluateJavascript(CLICKS, null)
+                    Skins.script(activity).takeIf { it.isNotEmpty() }?.let { view?.evaluateJavascript(it, null) }
                     if (!page.failed) page.loadedAt = System.currentTimeMillis()
                     page.onLoaded?.invoke()
                     page.onLoaded = null

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App colours "obsidian" (2.0): see Skins.kt for why this is an mcc folder. -->
+<resources>
+    <color name="background">#08080C</color>
+    <color name="surface">#17171F</color>
+    <color name="surface_2">#21212C</color>
+    <color name="surface_3">#2E2E3C</color>
+    <color name="border">#3A3A4A</color>
+    <color name="border_strong">#55556B</color>
+    <color name="panel_top">#22222D</color>
+    <color name="muted">#B4B4C6</color>
+    <color name="blue_depth">#16161E</color>
+    <color name="blue_face">#3C3C4E</color>
+    <color name="blue_face_top">#55556C</color>
+    <color name="screen_top">#2A2A36</color>
+    <color name="screen_mid">#121218</color>
+    <color name="screen_glow">#22FFC53D</color>
+    <color name="nav">#101015</color>
+</resources>

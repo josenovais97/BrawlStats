@@ -26,6 +26,7 @@ internal object SettingsPages {
     val ICONS = intArrayOf(R.drawable.fk_player, R.drawable.fk_megaphone, R.drawable.fk_design, R.drawable.fk_news, R.drawable.fk_settings)
     val COLORS = intArrayOf(0xFF2F4FB8.toInt(), 0xFFB0512A.toInt(), 0xFF7C3FB5.toInt(), 0xFF1F8A78.toInt(), 0xFF3A5A8C.toInt())
     const val ACCOUNT = 0
+    const val LOOK = 2
 
     /** The open group, or -1 for the menu. */
     var open = -1
@@ -104,6 +105,7 @@ internal fun MainActivity.paintSettingsPages() {
         menu.addView(accountCard(link = false))
         gameType(menu)
     }
+    if (open == SettingsPages.LOOK) Skins.paintCard(this, findViewById(R.id.look_skins))
     if (open >= 0) return
     menu.addView(accountCard())
     // The other four as tiles, like Home's: what each is for shows at a glance.

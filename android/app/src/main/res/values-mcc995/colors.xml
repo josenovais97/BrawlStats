@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App colours "gold" (2.0): see Skins.kt for why this is an mcc folder. -->
+<resources>
+    <color name="background">#170E04</color>
+    <color name="surface">#3E2A10</color>
+    <color name="surface_2">#4F3615</color>
+    <color name="surface_3">#68481C</color>
+    <color name="border">#7A5522</color>
+    <color name="border_strong">#B5833A</color>
+    <color name="panel_top">#553A14</color>
+    <color name="muted">#E5CFA5</color>
+    <color name="blue_depth">#3A2608</color>
+    <color name="blue_face">#8A5E1E</color>
+    <color name="blue_face_top">#B8842F</color>
+    <color name="screen_top">#8A5A14</color>
+    <color name="screen_mid">#38230A</color>
+    <color name="screen_glow">#33FFE37A</color>
+    <color name="nav">#21150A</color>
+</resources>

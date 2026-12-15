@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Player Card widget (2.0). Refreshed by the hourly check (AlertJob), so
+     the launcher's own timer is off. No settings: it wears the card's finish. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/news_card"
+    android:initialLayout="@layout/widget_card"
+    android:minWidth="110dp"
+    android:minHeight="160dp"
+    android:minResizeWidth="90dp"
+    android:minResizeHeight="130dp"
+    android:previewImage="@drawable/widget_card_preview"
+    android:previewLayout="@layout/widget_card"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="3"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

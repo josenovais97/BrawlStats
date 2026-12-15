@@ -25,16 +25,18 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 67
+    private const val WRITTEN_FOR = 68
 
     /** The lines of this version: a picture, the words, and whether it is a Supporter's. */
     private fun lines(context: Context): List<Triple<Int, String, Boolean>> = listOf(
-        Triple(R.drawable.fk_battles, context.getString(R.string.sup_kept), true),
-        Triple(R.drawable.fk_gift, context.getString(R.string.sup_giveaway), true),
-        Triple(R.drawable.fk_skins, context.getString(R.string.news_rings), true),
-        Triple(R.drawable.fk_calendar, context.getString(if (YearReview.yearOn(java.time.LocalDate.now()) != null) R.string.sup_year else R.string.sup_month), true),
-        Triple(R.drawable.fk_target, context.getString(R.string.news_brawler), false),
-        Triple(R.drawable.fk_nav_home, context.getString(R.string.news_look), false),
+        Triple(R.drawable.ic_brawlers, context.getString(R.string.news_card), false),
+        Triple(R.drawable.fk_battles, context.getString(R.string.news_panel), false),
+        Triple(R.drawable.fk_map, context.getString(R.string.news_climb), false),
+        Triple(R.drawable.fk_calendar, context.getString(R.string.news_calendar), false),
+        Triple(R.drawable.fk_eyes, context.getString(R.string.news_met), false),
+        Triple(R.mipmap.ic_launcher, context.getString(R.string.news_icons), false),
+        Triple(R.drawable.fk_supporter, context.getString(R.string.sup_card), true),
+        Triple(R.drawable.fk_design, context.getString(R.string.sup_skins), true),
     )
 
     fun maybeShow(activity: MainActivity) {
@@ -77,13 +79,19 @@ object News {
             Ui.text(activity, activity.getString(R.string.news_gold), 12.5f, Ui.MUTED).apply { gravity = Gravity.CENTER },
         )
         if (sold) content.addView(
-            Ui.button(activity, activity.getString(R.string.news_see_supporter)) {
+            Ui.button(activity, activity.getString(R.string.news_see_supporter), gold = false) {
                 dialog.dismiss()
                 SupporterActivity.open(activity, "news")
             }.below(2),
         )
         content.addView(
-            Ui.button(activity, activity.getString(R.string.news_ok), gold = !sold) { dialog.dismiss() },
+            Ui.button(activity, activity.getString(R.string.card_home_open), gold = true) {
+                dialog.dismiss()
+                PlayerCardActivity.open(activity, Account.tag(activity), "news")
+            },
+        )
+        content.addView(
+            Ui.button(activity, activity.getString(R.string.news_ok), gold = false) { dialog.dismiss() },
         )
         val scroll = ScrollView(activity).apply {
             isVerticalScrollBarEnabled = false

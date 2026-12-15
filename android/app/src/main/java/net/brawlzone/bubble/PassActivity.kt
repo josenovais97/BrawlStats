@@ -31,7 +31,7 @@ import androidx.core.view.WindowInsetsCompat
 class PassActivity : AppCompatActivity() {
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLang.wrap(newBase))
+        super.attachBaseContext(Skins.wrap(newBase))
     }
 
     private val density by lazy { resources.displayMetrics.density }

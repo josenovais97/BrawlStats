@@ -98,7 +98,7 @@ class YearActivity : AppCompatActivity() {
     private var ink = WHITE
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLang.wrap(newBase))
+        super.attachBaseContext(Skins.wrap(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

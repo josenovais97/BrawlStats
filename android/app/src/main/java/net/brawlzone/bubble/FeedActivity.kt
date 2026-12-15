@@ -18,7 +18,7 @@ import androidx.core.view.WindowInsetsCompat
 class FeedActivity : AppCompatActivity() {
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLang.wrap(newBase))
+        super.attachBaseContext(Skins.wrap(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

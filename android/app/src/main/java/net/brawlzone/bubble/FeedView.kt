@@ -230,6 +230,7 @@ object FeedView {
     /** The app's display face on bold Latin text, as on the app screen. */
     fun gameType(activity: Activity, root: View) {
         Icons.dress(root)
+        Ui.lively(root)
         if (AppLang.byCode(AppLang.current(activity))?.latin == false) return
         val display = androidx.core.content.res.ResourcesCompat.getFont(activity, R.font.lilita_one) ?: return
         val large = 15f * activity.resources.displayMetrics.scaledDensity

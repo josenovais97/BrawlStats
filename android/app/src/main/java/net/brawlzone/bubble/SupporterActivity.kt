@@ -35,6 +35,8 @@ class SupporterActivity : AppCompatActivity() {
         private const val FROM = "from"
         private const val RING = "ring"
         private const val THEME = "theme"
+        /** Where the page was when a skin was put on it: the page is made again in its colours. */
+        private var at = 0
 
         fun open(context: Context, from: String, lead: String? = null, ring: String? = null, theme: String? = null) {
             context.startActivity(Intent(context, SupporterActivity::class.java).putExtra(FROM, from).putExtra(LEAD, lead).putExtra(RING, ring).putExtra(THEME, theme))
@@ -56,7 +58,7 @@ class SupporterActivity : AppCompatActivity() {
     private val from by lazy { intent.getStringExtra(FROM) ?: "" }
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLang.wrap(newBase))
+        super.attachBaseContext(Skins.wrap(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -101,6 +103,11 @@ class SupporterActivity : AppCompatActivity() {
         Stats.event(this, "app_offer", mapOf("from" to from, "page" to true))
         paint()
         FeedView.gameType(this, root)
+        if (savedInstanceState != null && at > 0) {
+            val y = at
+            content.post { (content.parent as ScrollView).scrollTo(0, y) }
+        }
+        at = 0
     }
 
     /** A purchase is confirmed a moment after Play's sheet closes, and the price can arrive late: looked at for a while. */
@@ -115,7 +122,11 @@ class SupporterActivity : AppCompatActivity() {
                 val bought = now && !active
                 active = now
                 price = Ads.price()
-                if (bought) welcome = true
+                if (bought) {
+                    welcome = true
+                    // The colours being looked at are theirs now.
+                    Skins.trying?.let { Skins.set(this@SupporterActivity, it) }
+                }
                 paint()
                 FeedView.gameType(this@SupporterActivity, findViewById(android.R.id.content))
                 if (bought) {
@@ -139,6 +150,8 @@ class SupporterActivity : AppCompatActivity() {
 
     override fun onPause() {
         handler.removeCallbacks(look)
+        // Looked at, not bought: the app behind this page goes back to its own colours.
+        if (isFinishing) Skins.trying = null
         super.onPause()
     }
 
@@ -161,6 +174,9 @@ class SupporterActivity : AppCompatActivity() {
             waiting()
             compare()
         }
+        cards()
+        skins()
+        icons()
         rings()
         themes()
         effects()
@@ -309,6 +325,9 @@ class SupporterActivity : AppCompatActivity() {
             Triple(getString(R.string.cmp_story), getString(R.string.cmp_story_free), getString(R.string.cmp_story_sup)),
             Triple(getString(R.string.cmp_friends), whole(Friends.MAX), whole(Friends.MAX_SUPPORTER)),
             Triple(getString(R.string.cmp_xp), "1×", "2×"),
+            Triple(getString(R.string.card_title), getString(R.string.cmp_card_free), getString(R.string.cmp_card_sup, CardFinish.FOILS.size)),
+            Triple(getString(R.string.skin_title), whole(Skins.ALL.count { !it.supporter }), whole(Skins.ALL.size)),
+            Triple(getString(R.string.look_icon), whole(AppIcons.ALL.count { !it.supporter }), whole(AppIcons.ALL.size)),
             Triple(getString(R.string.cmp_rings), getString(R.string.cmp_rings_free), getString(R.string.cmp_rings_sup, Rings.SUPPORTERS.size)),
             Triple(getString(R.string.cmp_profile), getString(R.string.cmp_profile_free), getString(R.string.cmp_profile_sup)),
         )
@@ -390,6 +409,88 @@ class SupporterActivity : AppCompatActivity() {
     }
 
     private fun remark() = cells.forEach { (worn, mark) -> mark(worn()) }
+
+    /** The player's own card in each foil (2.0). */
+    private fun cards() {
+        val tag = Account.tag(this).ifEmpty { return }
+        val d = Rating.last(this, tag)?.takeIf { it.ready } ?: return
+        group(R.string.card_finish, getString(R.string.sup_card)) {
+            addView(
+                Ui.strip(this@SupporterActivity, 10) {
+                    for (f in CardFinish.FOILS) {
+                        val small = PlayerCardView(this@SupporterActivity, compact = true).apply {
+                            alive = true
+                            show(this@SupporterActivity, d, f)
+                            layoutParams = LinearLayout.LayoutParams(Ui.px(this@SupporterActivity, 96), Ui.px(this@SupporterActivity, 141))
+                        }
+                        addView(
+                            cell({ active && Supporter.theme(this@SupporterActivity) == f.key }, getString(f.label), small, 110) {
+                                if (active) {
+                                    Supporter.setTheme(this@SupporterActivity, f.key)
+                                    remark()
+                                }
+                                Stats.event(this@SupporterActivity, "app_card_finish", mapOf("finish" to f.key.ifEmpty { "gold" }, "supporter" to active, "from" to "supporter"))
+                                PlayerCardActivity.open(this@SupporterActivity, tag, "supporter", f.key)
+                            },
+                        )
+                    }
+                },
+            )
+        }
+    }
+
+    /** The whole app in other colours (2.0): anyone's tap puts this page in them, a Supporter's keeps them. */
+    private fun skins() {
+        val on = Skins.current(this)
+        group(R.string.skin_title, getString(R.string.sup_skins)) {
+            addView(
+                Ui.strip(this@SupporterActivity, 8) {
+                    for (s in Skins.ALL) addView(
+                        Skins.swatch(this@SupporterActivity, s, s.id == on.id, false) {
+                            if (s.id == on.id) return@swatch
+                            Stats.event(this@SupporterActivity, "app_skin", mapOf("skin" to s.id.ifEmpty { "blue" }, "locked" to !active, "from" to "supporter"))
+                            if (Skins.canUse(this@SupporterActivity, s)) {
+                                Skins.trying = null
+                                Skins.set(this@SupporterActivity, s.id)
+                            } else Skins.trying = s.id
+                            at = (content.parent as ScrollView).scrollY
+                            recreate()
+                        },
+                    )
+                },
+            )
+        }
+    }
+
+    /** The icon on the home screen (2.0: seven for Supporters). */
+    private fun icons() {
+        var tried = ""
+        group(R.string.look_icon, null) {
+            addView(
+                Ui.strip(this@SupporterActivity, 8) {
+                    for (icon in AppIcons.ALL.filter { it.supporter }) addView(
+                        cell(
+                            { if (active) AppIcons.current(this@SupporterActivity).id == icon.id else tried == icon.id }, getString(icon.label),
+                            android.widget.ImageView(this@SupporterActivity).apply {
+                                setImageResource(icon.icon)
+                                layoutParams = LinearLayout.LayoutParams(Ui.px(this@SupporterActivity, 60), Ui.px(this@SupporterActivity, 60))
+                            },
+                            86,
+                        ) {
+                            tried = icon.id
+                            Stats.event(this@SupporterActivity, "app_icon", mapOf("icon" to icon.id, "locked" to !active, "from" to "supporter"))
+                            if (active && AppIcons.set(this@SupporterActivity, icon.id)) {
+                                android.widget.Toast.makeText(this@SupporterActivity, R.string.icon_changed, android.widget.Toast.LENGTH_LONG).show()
+                                // The app shortcuts belong to the launcher entry: published again on the new one.
+                                stage.postDelayed({ Shortcuts.publish(applicationContext) }, 1500)
+                            }
+                            remark()
+                        },
+                    )
+                },
+            )
+        }
+    }
 
     private fun rings() {
         val week = Pass.weekRing()
@@ -482,6 +583,9 @@ class SupporterActivity : AppCompatActivity() {
                 R.drawable.fk_calendar to R.string.sup_year,
                 R.drawable.fk_daily to R.string.sup_month,
                 R.drawable.fk_gift to R.string.sup_giveaway,
+                // 2.0.
+                R.drawable.ic_brawlers to R.string.sup_card,
+                R.drawable.fk_design to R.string.sup_skins,
                 R.drawable.fk_club to R.string.sup_friends_see,
                 R.drawable.fk_player to R.string.sup_profile,
                 R.drawable.fk_eyes to R.string.sup_views,
@@ -491,7 +595,7 @@ class SupporterActivity : AppCompatActivity() {
                 R.drawable.pin_goat to R.string.sup_reactions,
             )
             // 1.53: the table above already has ads, games, giveaway, stories and XP.
-            val inTable = setOf(R.string.sup_no_ads, R.string.sup_kept, R.string.sup_giveaway, R.string.sup_year, R.string.sup_month, R.string.sup_xp)
+            val inTable = setOf(R.string.sup_no_ads, R.string.sup_kept, R.string.sup_giveaway, R.string.sup_year, R.string.sup_month, R.string.sup_xp, R.string.sup_card, R.string.sup_skins)
             for ((icon, text) in rows.filter { active || it.second !in inTable }) addView(
                 Ui.row(this@SupporterActivity, 11).apply {
                     addView(Ui.icon(this@SupporterActivity, icon, 28))

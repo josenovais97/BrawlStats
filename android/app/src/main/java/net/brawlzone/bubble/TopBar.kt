@@ -46,10 +46,12 @@ internal fun MainActivity.paintTopBar() {
             icon.scaleType = ImageView.ScaleType.CENTER_CROP
             Ui.load(this, icon, me.iconUrl)
         } else {
-            val p = Ui.px(this, 7)
+            // No player yet: the app's own icon.
+            val p = Ui.px(this, 2)
             icon.setPadding(p, p, p, p)
             icon.tag = null
-            icon.setImageResource(R.drawable.bubble_glyph)
+            icon.scaleType = ImageView.ScaleType.FIT_CENTER
+            icon.setImageResource(R.mipmap.ic_launcher)
         }
     }
     val title = findViewById<TextView>(R.id.top_title)

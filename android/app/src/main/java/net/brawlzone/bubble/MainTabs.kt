@@ -402,6 +402,7 @@ internal fun MainActivity.paintSquad() {
     findViewById<View>(R.id.squad_no_tag).visibility = if (tag.isEmpty()) View.VISIBLE else View.GONE
     val hasFriends = Friends.tags(this).isNotEmpty()
     findViewById<View>(R.id.squad_empty_head).visibility = if (tag.isNotEmpty() && !hasFriends) View.VISIBLE else View.GONE
+    paintSquadCards()
     paintChallenges()
     paintSquadTable()
     paintSquadNews()
@@ -573,6 +574,7 @@ internal fun MainActivity.paintWidgets() {
     val density = resources.displayMetrics.density
     fun px(dp: Int) = (dp * density).toInt()
     val list = listOf(
+        Triple(R.string.card_title, CardWidget::class.java, R.drawable.ic_brawlers),
         Triple(R.string.widget_rank_name, RankWidget::class.java, R.drawable.ic_ranked),
         Triple(R.string.widget_goal_name, GoalWidget::class.java, R.drawable.fk_aim),
         Triple(R.string.widget_meta_name, MetaWidget::class.java, R.drawable.ic_tier_list),

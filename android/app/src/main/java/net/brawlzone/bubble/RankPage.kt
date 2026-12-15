@@ -15,8 +15,8 @@ import java.time.format.DateTimeFormatter
 /**
  * Season's Rank page (1.50, owner 2026-12-10: "rank page not so much, you can
  * really improve that"): the rank, the season in three numbers, the elo line
- * (EloChart), the ranks reached on the way and when, wins and losses day by
- * day, the daily goal and the records. Last season, the plan and the archive
+ * (EloChart), the road of ranks (ClimbView, 2.0), wins and losses day by day,
+ * the daily goal and the records. Last season, the plan and the archive
  * keep their cards below.
  */
 internal object RankPage {
@@ -27,6 +27,8 @@ internal object RankPage {
     var day: LocalDate? = null
     /** The line draws itself in once; after that it is just there. */
     var shown: String? = null
+    /** The road's gold walks up once; after that it is just there. */
+    var climbed: String? = null
     private var asked = 0L
 
     /** The site's daily readings, asked for straight away when the phone has none yet. */
@@ -55,12 +57,12 @@ internal fun MainActivity.paintRankPage() {
     box.visibility = View.VISIBLE
     foot.visibility = View.VISIBLE
     box.addView(rankHero(me, 76).below(14))
-    seasonTiles(box, me)
-    RankPage.fetchOnce(this)
     val season = Alerts.last(this)?.season?.number ?: Season.current(this, me.tag)?.number
     val points = EloLog.points(this, me.tag, season)
+    climbCard(box, me, points)
+    seasonTiles(box, me)
+    RankPage.fetchOnce(this)
     chartCard(box, me, points)
-    ranksReached(box, points)
     dayBars(box, me.tag)
     goalCard(box, me.tag)
     recordTiles(box, me.tag)
@@ -157,44 +159,58 @@ private fun MainActivity.chartCard(box: LinearLayout, me: Me.Data, all: List<Pai
     )
 }
 
-/** Each rank the first time the season got there, with its day. */
-private fun MainActivity.ranksReached(box: LinearLayout, points: List<Pair<Long, Int>>) {
-    if (points.size < 2) return
-    var best = Ranks.index(points.first().second)
-    val steps = mutableListOf(best to points.first().first)
-    for ((at, elo) in points) {
-        val i = Ranks.index(elo)
-        if (i > best) {
-            steps += i to at
-            best = i
-        }
-    }
-    if (steps.size < 2) return
+/**
+ * The Climb (2.0, ClimbView): the road of ranks with the player and the squad
+ * on it, and the day each rank was reached this season.
+ */
+private fun MainActivity.climbCard(box: LinearLayout, me: Me.Data, points: List<Pair<Long, Int>>) {
+    val elo = me.elo ?: return
     val format = DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(BattleUi.locale(this), "dMMM"), BattleUi.locale(this))
-    box.addView(
-        Ui.card(this, 10).apply {
-            addView(Ui.heading(this@ranksReached, R.drawable.fk_crown, getString(R.string.rank_reached)))
-            val strip = Ui.strip(this@ranksReached, 6) {
-                for ((n, step) in steps.withIndex()) {
-                    val (i, at) = step
-                    if (n > 0) addView(Ui.icon(this@ranksReached, R.drawable.ic_next, 16).apply { alpha = 0.6f })
-                    addView(
-                        Ui.column(this@ranksReached, 2).apply {
-                            gravity = Gravity.CENTER_HORIZONTAL
-                            layoutParams = LinearLayout.LayoutParams(Ui.px(this@ranksReached, 60), LinearLayout.LayoutParams.WRAP_CONTENT)
-                            val badge = Ui.image(this@ranksReached, 48, 0).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
-                            addView(badge)
-                            Ui.load(this@ranksReached, badge, Ranks.badge(i))
-                            addView(Ui.text(this@ranksReached, format.format(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())), 12f, if (n == steps.lastIndex) Ui.GOLD else Ui.MUTED, bold = n == steps.lastIndex, lines = 1).apply { gravity = Gravity.CENTER })
-                        },
-                    )
-                }
-            }
-            addView(strip)
-            // The newest rank is the one to see first.
-            strip.post { strip.fullScroll(if (strip.layoutDirection == View.LAYOUT_DIRECTION_RTL) View.FOCUS_LEFT else View.FOCUS_RIGHT) }
-        }.below(12),
-    )
+    val days = HashMap<Int, String>()
+    var best = -1
+    for ((n, p) in points.withIndex()) {
+        val i = Ranks.index(p.second)
+        // The season's first reading is where it began, not a rank reached.
+        if (i > best && n > 0) days[i] = format.format(Instant.ofEpochMilli(p.first).atZone(ZoneId.systemDefault()))
+        best = maxOf(best, i)
+    }
+    val climbers = Friends.ladder(this).mapNotNull { r ->
+        r.data.elo?.let { ClimbView.Climber(r.data.tag, r.data.iconUrl, if (r.you) elo else it, r.you, r.data.supporter) }
+    }.ifEmpty { listOf(ClimbView.Climber(me.tag, me.iconUrl, elo, true, false)) }
+    val card = Ui.card(this, 10)
+    card.addView(Ui.heading(this, R.drawable.fk_map, getString(R.string.climb_title)))
+    val line = Ui.text(this, toNextRank(me), 14f, Ui.MUTED, bold = true, lines = 2)
+    val view = ClimbView(this).apply {
+        show(climbers, days, maxOf(elo, points.maxOfOrNull { it.second } ?: 0), animate = RankPage.climbed != me.tag)
+        RankPage.climbed = me.tag
+        onRank = { i ->
+            val name = Battles.meta(this@climbCard).ranks[i + 1]?.name
+            val at = whole(Ranks.FLOORS[i])
+            val words = if (elo >= Ranks.FLOORS[i]) getString(R.string.climb_done, at) else getString(R.string.climb_to, at, whole(Ranks.FLOORS[i] - elo))
+            line.text = if (name != null) "$name: $words" else words
+            line.setTextColor(Ui.GOLD)
+        }
+        onFriend = { tag -> Friends.ladder(this@climbCard).firstOrNull { it.data.tag == tag }?.let { friendSheet(it) } }
+    }
+    val strip = android.widget.HorizontalScrollView(this).apply {
+        isHorizontalScrollBarEnabled = false
+        overScrollMode = View.OVER_SCROLL_NEVER
+        // A road goes the same way in every language.
+        layoutDirection = View.LAYOUT_DIRECTION_LTR
+        background = Ui.rounded(this@climbCard, Ui.OUTLINE, 14, 0)
+        clipToOutline = true
+        addView(view, android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, Ui.px(this@climbCard, 232)))
+    }
+    card.addView(strip, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this, 232)))
+    card.addView(line)
+    box.addView(card.below(12))
+    strip.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
+        override fun onLayoutChange(v: View, l: Int, t: Int, r: Int, b: Int, ol: Int, ot: Int, or: Int, ob: Int) {
+            if (r - l <= 0) return
+            v.removeOnLayoutChangeListener(this)
+            strip.post { strip.scrollTo((view.hereX() - (r - l) * 0.45f).toInt(), 0) }
+        }
+    })
 }
 
 /** Two weeks of days: wins up, losses down. A tap spells a day out. */

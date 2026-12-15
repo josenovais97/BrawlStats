@@ -8,7 +8,7 @@
     </item>
     <item android:top="2dp">
         <shape android:shape="rectangle">
-            <solid android:color="#101A45" />
+            <solid android:color="@color/nav" />
         </shape>
     </item>
 </layer-list>

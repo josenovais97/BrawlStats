@@ -41,7 +41,7 @@ object Widgets {
 
     const val ACTION_REFRESH = "net.brawlzone.bubble.WIDGET_REFRESH"
 
-    enum class Kind { SMALL, MEDIUM, LARGE, RANK, FRIENDS, TROPHIES, GOAL }
+    enum class Kind { SMALL, MEDIUM, LARGE, RANK, FRIENDS, TROPHIES, GOAL, CARD }
 
     data class Settings(val mode: String?, val reward: Boolean, val opacity: Int)
 
@@ -57,6 +57,7 @@ object Widgets {
         FriendsWidget::class.java to Kind.FRIENDS,
         TrophiesWidget::class.java to Kind.TROPHIES,
         GoalWidget::class.java to Kind.GOAL,
+        CardWidget::class.java to Kind.CARD,
     )
 
     private val TIER_COLORS = mapOf(
@@ -122,6 +123,7 @@ object Widgets {
             Kind.FRIENDS -> friends(context, id)
             Kind.TROPHIES -> trophies(context, id)
             Kind.GOAL -> goal(context, id, me)
+            Kind.CARD -> card(context, id)
         }
         runCatching { manager.updateAppWidget(id, views) }
     }
@@ -534,6 +536,47 @@ object Widgets {
 
     private fun percent(rate: Double) = String.format(Locale.getDefault(), "%.1f%%", rate * 100)
 
+    /** The player's card as a picture (2.0): the small drawing, or the whole one where there is room for its numbers. */
+    private fun card(context: Context, id: Int): RemoteViews {
+        val v = RemoteViews(context.packageName, R.layout.widget_card)
+        val tag = Account.tag(context)
+        val d = if (tag.isEmpty()) null else Rating.last(context, tag)?.takeIf { it.ready }
+        val wide = AppWidgetManager.getInstance(context)?.getAppWidgetOptions(id)?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) ?: 0
+        val bitmap = runCatching {
+            val view = PlayerCardView(AppLang.wrap(context), compact = wide < 190)
+            view.still(d, if (d != null) Rating.finish(context, d) else CardFinish.rank(-1), picture(context, d?.art), cached(context, d?.rankIcon))
+            view.faceUp = d != null && Rating.opened(context, tag)
+            val w = 480
+            val h = (w * PlayerCardView.H / PlayerCardView.W).toInt()
+            view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+            view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+            Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
+        }.getOrNull()
+        if (bitmap != null) v.setImageViewBitmap(R.id.widget_card, bitmap)
+        v.setContentDescription(R.id.widget_card, AppLang.wrap(context).getString(R.string.card_title))
+        v.setOnClickPendingIntent(
+            R.id.widget_root,
+            if (tag.isEmpty()) openApp(context, id) else PendingIntent.getActivity(
+                context,
+                id * 10 + 4,
+                Intent(context, PlayerCardActivity::class.java).putExtra("from", "widget").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            ),
+        )
+        return v
+    }
+
+    /** The card widgets only, after it was opened or given another finish. Off the main thread. */
+    fun updateCards(context: Context) {
+        val manager = AppWidgetManager.getInstance(context) ?: return
+        val ids = manager.getAppWidgetIds(ComponentName(context, CardWidget::class.java))
+        if (ids.isEmpty()) return
+        val d = Rating.last(context, Account.tag(context))
+        picture(context, d?.art)
+        badge(context, d?.rankIcon)
+        for (id in ids) draw(context, manager, id, Kind.CARD, null, null)
+    }
+
     // ------------------------------------------------------------- intents
 
     private fun openApp(context: Context, id: Int): PendingIntent =
@@ -582,6 +625,10 @@ object Widgets {
                     Kind.SMALL -> Unit
                     Kind.TROPHIES -> Trophy.last(context)?.events.orEmpty().take(4).mapNotNullTo(urls) { (it.yours ?: it.best)?.icon }
                     Kind.GOAL -> me?.rankIcon?.let(badges::add)
+                    Kind.CARD -> Rating.last(context, Account.tag(context))?.let {
+                        picture(context, it.art)
+                        it.rankIcon?.let(badges::add)
+                    }
                 }
             }
         }

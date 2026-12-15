@@ -61,9 +61,24 @@ internal fun MainActivity.friendSheet(row: Friends.Row) {
 
     // Who: the rank badge, the name (gold for a Supporter), rank and elo.
     val head = Ui.row(this, 12)
-    val badge = Ui.image(this, 52, 0)
-    head.addView(badge)
-    Ui.load(this, badge, friend.rankIcon)
+    // 2.0: their Player Card where the rank badge stood, once the phone has it.
+    val card = Rating.last(this, tag)?.takeIf { it.ready }
+    if (card != null) head.addView(
+        PlayerCardView(this, compact = true).apply {
+            show(this@friendSheet, card)
+            layoutParams = LinearLayout.LayoutParams(Ui.px(this@friendSheet, 74), Ui.px(this@friendSheet, 109))
+            isClickable = true
+            isFocusable = true
+            setOnClickListener {
+                dialog.dismiss()
+                PlayerCardActivity.open(this@friendSheet, tag, "friend")
+            }
+        },
+    ) else {
+        val badge = Ui.image(this, 52, 0)
+        head.addView(badge)
+        Ui.load(this, badge, friend.rankIcon)
+    }
     val who = Ui.column(this, 2)
     who.addView(
         Ui.text(this, friend.name, 19f, bold = true, lines = 1).apply {
@@ -145,7 +160,8 @@ internal fun MainActivity.friendSheet(row: Friends.Row) {
             onTap()
         }.below(10),
     )
-    action(getString(R.string.friend_profile), gold = true) {
+    action(getString(R.string.card_title), gold = true) { PlayerCardActivity.open(this, tag, "friend") }
+    action(getString(R.string.friend_profile)) {
         Stats.event(app, "app_friend_profile", emptyMap())
         webTabs.openProfile(tag)
     }

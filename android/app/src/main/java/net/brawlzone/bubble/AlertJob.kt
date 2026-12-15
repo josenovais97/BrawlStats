@@ -143,6 +143,8 @@ class AlertJob : JobService() {
             if (me != null) Versus.fetch(context)
             // 1.50: Battle History keeps games the site's log has forgotten.
             runCatching { Battles.background(context) }
+            // 2.0: the Player Card's point of the day.
+            runCatching { Rating.background(context) }
             // 1.53: a Supporter's games kept on the site, and the archive onto this phone (Kept).
             runCatching { Kept.restore(context) }
             // 1.53: a giveaway skin a Supporter won while in the draw automatically.

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App colours "emerald" (2.0): see Skins.kt for why this is an mcc folder. -->
+<resources>
+    <color name="background">#04170F</color>
+    <color name="surface">#0F3B2A</color>
+    <color name="surface_2">#154B36</color>
+    <color name="surface_3">#1D6247</color>
+    <color name="border">#247456</color>
+    <color name="border_strong">#3EA47C</color>
+    <color name="panel_top">#14503A</color>
+    <color name="muted">#A9DCC6</color>
+    <color name="blue_depth">#0A3526</color>
+    <color name="blue_face">#1E7D59</color>
+    <color name="blue_face_top">#2FA678</color>
+    <color name="screen_top">#157552</color>
+    <color name="screen_mid">#093023</color>
+    <color name="screen_glow">#33C8FF6B</color>
+    <color name="nav">#082318</color>
+</resources>
