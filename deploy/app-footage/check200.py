@@ -237,11 +237,21 @@ NAV = {'home': 88, 'season': 268, 'builds': 448, 'feed': 628, 'squad': 808, 'pro
 
 
 def nav(name, wait=3.5):
-    tap(f'nav_{name}', wait=wait, xy=(NAV[name], NAV_Y))
+    ensure()
+    tap_xy(NAV[name], NAV_Y, wait=wait)
 
 
 def front(wait=3):
     sh(f'am start -n {ACT}'); time.sleep(wait)
+
+
+def ensure():
+    """Back in the app if a tap too many left it, and an end to the run if the emulator is gone."""
+    f = sh('dumpsys window | grep mCurrentFocus', t=40)
+    if not f.strip():
+        raise SystemExit('emulator gone')
+    if f'{PKG}/{APP}.MainActivity' not in f and f'{PKG}/{APP}.HomeActivity' not in f:
+        say('outside:', f.strip()[:140]); back(); front(6)
 
 
 def down(name, n, a=1900, b=650):
@@ -341,17 +351,26 @@ def settings_look(k):
     tap(id='home_settings', wait=4, xy=(980, 215)); tap_xy(790, 800, wait=4); shot(f'{k}_look'); back(); back()
 
 
+def widget(k):
+    """The Player Card on the launcher, through the app's own Add button."""
+    nav('home', wait=4)
+    tap(id='home_settings', wait=4, xy=(980, 215)); tap_xy(290, 1120, wait=4); shot(f'{k}_widgets')
+    tap(has='Add', wait=4); shot(f'{k}_widget_ask')
+    tap(has='Add automatically', wait=3) or tap(has='Add to', wait=3)
+    sh('input keyevent 3'); time.sleep(4); shot(f'{k}_widget'); front(4); back(); back()
+
+
 # A Supporter, first look, English. The second install makes the news sheet show.
 supporter_mode(True); card_days(False)
 say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
-front(10); shot('news'); back(); time.sleep(1)
+front(25); shot('news'); tap(has='Got it', wait=2)
 step('games in', lambda: (nav('feed', wait=12), shot('list')))
 step('card', lambda: card_page('s', True))
 step('climb', lambda: climb('s'))
 step('battles', lambda: battles('s', True))
 step('squad', lambda: squad('s'))
-step('supporter', lambda: supporter_page('s'))
 step('look', lambda: settings_look('s'))
+step('widget', lambda: widget('s'))
 
 # The colours, page by page.
 for id in ('obsidian', 'galaxy', 'ruby', 'emerald', 'gold'):
@@ -363,7 +382,6 @@ for id in ('obsidian', 'galaxy', 'ruby', 'emerald', 'gold'):
 # Without Supporter: the colours fall back, the finishes are a preview.
 stop(); supporter_mode(False); card_days(True); front(12)
 step('free card', lambda: card_page('f', False))
-step('free supporter', lambda: supporter_page('f'))
 step('free look', lambda: (settings_look('f')))
 
 # Right to left, and the longest words.
@@ -371,6 +389,7 @@ for code in ('ar', 'de'):
     stop(); lang(code); skin(''); supporter_mode(True); front(12)
     step(code, lambda: (card_page(code, False), climb(code), battles(code, False), squad(code)))
 lang('en')
+
 
 # Setup on a new phone, with the card at the end of step two.
 def setup():
@@ -381,7 +400,17 @@ def setup():
     swipe(1700, 900, 600)
     tap(id='onb_tag', wait=2); sh(f'input text {own}'); time.sleep(1); sh('input keyevent 4'); time.sleep(1)
     tap(id='onb_save_tag', wait=7); shot('onb1')
+
+
 step('setup', setup)
+# The Supporter page last: the first run lost the emulator on it.
+stop()
+prefs('brawlzone-account', f'<string name="tag">{own}</string>')
+prefs('brawlzone-onboarding', '<boolean name="done" value="true" />')
+card_days(True); supporter_mode(False); front(12); nav('home')
+step('free supporter', lambda: supporter_page('f'))
+stop(); supporter_mode(True); front(12)
+step('supporter', lambda: supporter_page('s'))
 sh('input keyevent 3')
 
 crash = sh('logcat -b crash -d')
