@@ -449,7 +449,7 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
                         Thread {
                             // The site draws the card with it once it knows.
                             Supporter.sync(app)
-                            val got = Rating.fetch(app, tag)
+                            val got = Rating.fetch(app, this@PlayerCardActivity.tag)
                             runOnUiThread { if (got != null && !isFinishing && !isDestroyed) show(got) }
                         }.start()
                     }
