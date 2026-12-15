@@ -514,7 +514,20 @@ body::before {
     #0a1233;
 }
 
-/* The app's colours (2.0) reach these through the four --bz-s-* names, set by
+/* Under the 2.0 app's own bar (48 px, PanelBar in the app) the light starts at
+   the bar's top edge and carries on here; the bar draws the same ellipse. */
+html[data-hd] .bz-screen {
+  background:
+    radial-gradient(
+      120% calc(55% + 48px) at 50% -48px,
+      var(--bz-s-top, #2a3f9e) 0%,
+      var(--bz-s-mid, #15215c) 48%,
+      var(--bz-s-ground, #0a1233) 100%
+    ) fixed,
+    var(--bz-s-ground, #0a1233);
+}
+
+/* The app's colours (2.0) reach these through the --bz-s-* names, set by
    the app on the pages it opens; nobody else has them and the blues stand. */
 @utility bz-panel {
   background: linear-gradient(180deg, var(--bz-s-panel-a, #22337a) 0%, var(--bz-s-panel-b, #1a2759) 100%);

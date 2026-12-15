@@ -43,8 +43,11 @@ export function useHostBar({
 }): boolean {
   const [hosted, setHosted] = useState(false);
   useEffect(() => {
+    const on = readHostBar(window.location.hash);
+    // The app marks the page before it paints; here as well, for an app that was late.
+    if (on) document.documentElement.dataset.hd = '1';
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setHosted(readHostBar(window.location.hash));
+    setHosted(on);
   }, []);
 
   const json = JSON.stringify({ name, line, over, labels });
