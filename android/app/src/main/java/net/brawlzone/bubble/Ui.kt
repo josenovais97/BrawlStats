@@ -26,7 +26,8 @@ internal object Ui {
     const val GOLD = 0xFFFFC53D.toInt()
     const val MUTED = 0xFFC3CDF0.toInt()
     const val OUTLINE = 0xFF050A1F.toInt()
-    const val TRACK = 0xFF0A1233.toInt()
+    /** The groove under a bar: darker than whatever it lies on, in every skin. */
+    const val TRACK = 0x8C02040C.toInt()
     const val OTHER = 0xFF6E82CC.toInt()
 
     private val loader = Executors.newFixedThreadPool(3)
@@ -226,16 +227,17 @@ internal object Ui {
         }
     }
 
-    /** A picture's bitmap, for a view that draws it itself (EloChart): at once when it is in memory. */
-    fun bitmap(activity: Activity, url: String?, done: (android.graphics.Bitmap) -> Unit) {
+    /** A picture's bitmap, for a view that draws it itself (EloChart, the Player Card): at once when it is in memory. */
+    fun bitmap(activity: Activity, url: String?, large: Boolean = false, done: (android.graphics.Bitmap) -> Unit) {
         if (url == null) return
-        memory.get(url)?.let {
+        val key = if (large) "big:$url" else url
+        memory.get(key)?.let {
             done(it)
             return
         }
         val app = activity.applicationContext
         loader.execute {
-            val b = Widgets.badge(app, url)?.also { memory.put(url, it) } ?: return@execute
+            val b = (if (large) Widgets.picture(app, url) else Widgets.badge(app, url))?.also { memory.put(key, it) } ?: return@execute
             activity.runOnUiThread { if (!activity.isDestroyed) done(b) }
         }
     }
@@ -354,6 +356,40 @@ internal object Ui {
             interpolator = android.view.animation.DecelerateInterpolator(1.6f)
             addUpdateListener { a -> view.text = show(from + (to - from) * (a.animatedValue as Float)) }
         }.start()
+    }
+
+    /**
+     * Everything with a surface of its own gives under the finger (2.0): a
+     * card, a tile or a button shrinks a little while pressed and springs back.
+     */
+    fun lively(root: View) {
+        if (root is ViewGroup && root !is android.webkit.WebView) for (i in 0 until root.childCount) lively(root.getChildAt(i))
+        if (!root.isClickable || root.background == null || root is android.widget.EditText || root is android.widget.CompoundButton || root is PlayerCardView) return
+        if (root.getTag(R.id.ui_lively) != null) return
+        root.setTag(R.id.ui_lively, true)
+        fun to(scale: Float, ms: Long, spring: Boolean) = android.animation.AnimatorSet().apply {
+            playTogether(android.animation.ObjectAnimator.ofFloat(root, View.SCALE_X, scale), android.animation.ObjectAnimator.ofFloat(root, View.SCALE_Y, scale))
+            duration = ms
+            if (spring) interpolator = android.view.animation.OvershootInterpolator(3f)
+        }
+        root.stateListAnimator = android.animation.StateListAnimator().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), to(0.965f, 70, false))
+            addState(intArrayOf(), to(1f, 230, true))
+        }
+    }
+
+    /** A page that has just been opened (2.0): its parts rise into place, the first ones first. */
+    fun enter(column: ViewGroup) {
+        column.alpha = 0.25f
+        column.animate().alpha(1f).setDuration(200).start()
+        var n = 0
+        for (i in 0 until column.childCount) {
+            val child = column.getChildAt(i)
+            if (child.visibility != View.VISIBLE || n > 7) continue
+            child.translationY = px(column.context, 16 + n * 12).toFloat()
+            child.animate().translationY(0f).setDuration(260L + n * 35).setInterpolator(android.view.animation.DecelerateInterpolator(2f)).start()
+            n++
+        }
     }
 
     /** The rank's own colour, for the cards that stand on it. */

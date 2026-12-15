@@ -1530,6 +1530,15 @@
                 </LinearLayout>
 
 
+                <!-- 2.0: the squad's Player Cards (SquadCards). -->
+                <LinearLayout
+                    android:id="@+id/squad_cards"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <!-- 1.45: the week as a table (wins, K/D, kills), and you against one friend. -->
                 <LinearLayout
                     android:id="@+id/squad_table"
@@ -2787,6 +2796,14 @@
                     android:textStyle="bold"
                     android:letterSpacing="0.12"
                     android:textColor="@color/muted" />
+
+                <!-- 2.0: the app's own colours (Skins). -->
+                <LinearLayout
+                    android:id="@+id/look_skins"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

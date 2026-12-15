@@ -43,9 +43,11 @@ class BattleActivity : AppCompatActivity() {
     private var match: Battles.Match? = null
     private var meta = Battles.Meta()
     private var open = ALL
+    /** Who in this match was in an earlier one (2.0, Met). */
+    private var met: List<Met.Person> = emptyList()
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLang.wrap(newBase))
+        super.attachBaseContext(Skins.wrap(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,6 +77,7 @@ class BattleActivity : AppCompatActivity() {
             val found = Battles.matches(all.filter { it.t in wanted }).firstOrNull()
             val names = Battles.meta(app)
             val sums = BattleSums.of(all)
+            val seen = if (found == null) emptyList() else Met.of(Battles.matches(all.filter { !it.thin }), found, (Friends.tags(app) + Account.tag(app)).toSet())
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (found == null) {
@@ -83,6 +86,7 @@ class BattleActivity : AppCompatActivity() {
                 }
                 match = found
                 meta = names
+                met = seen
                 open = if (found.games.size > 1) ALL else 0
                 paintBar(bar, found)
                 paint(sums)
@@ -131,8 +135,33 @@ class BattleActivity : AppCompatActivity() {
             duels(games)
             yours(games)
         }
+        metBefore()
         record(m, sums)
         FeedView.gameType(this, content)
+    }
+
+    /** Players of this match from earlier ones: on which side they were, and how it went. */
+    private fun metBefore() {
+        if (met.isEmpty()) return
+        content.addView(
+            Ui.card(this, 9).apply {
+                addView(Ui.heading(this@BattleActivity, R.drawable.fk_eyes, getString(R.string.met_title)))
+                for (p in met.take(5)) {
+                    fun line(r: BattleSums.Rate, words: Int) = if (r.games == 0) null else getString(words, r.games) + " (${r.wins}–${r.games - r.wins})"
+                    addView(
+                        Ui.row(this@BattleActivity, 11).apply {
+                            addView(BattleUi.face(this@BattleActivity, meta, p.brawler, 40))
+                            addView(
+                                Ui.column(this@BattleActivity, 1).apply {
+                                    addView(Ui.text(this@BattleActivity, p.name, 15f, bold = true, lines = 1))
+                                    addView(Ui.text(this@BattleActivity, listOfNotNull(line(p.with, R.string.met_with), line(p.against, R.string.met_against)).joinToString(" · "), 13f, Ui.MUTED, lines = 2))
+                                }.grow(),
+                            )
+                        },
+                    )
+                }
+            }.below(12),
+        )
     }
 
     // ------------------------------------------------------------------- the top

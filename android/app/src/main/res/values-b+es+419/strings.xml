@@ -36,4 +36,8 @@
     <!-- 1.43: Bubble Pass (Pass, PassActivity, Rings) -->
     <string name="pass_needs_tag">Agrega tu ID de jugador en Ajustes para empezar el pase. Las misiones cuentan tus partidas de Competitivo.</string>
     <string name="pass_unlocked_body">Es tuyo para siempre. ¿Se lo pones a tu burbuja?</string>
+
+    <!-- 2.0 -->
+    <string name="card_finish_body">Brillo que se mueve con tu celular. Tus amigos también lo ven.</string>
+    <string name="met_title">Ya se habían cruzado</string>
 </resources>

@@ -29,7 +29,7 @@ import androidx.core.view.WindowInsetsCompat.Type
 class OnboardingActivity : AppCompatActivity() {
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLang.wrap(newBase))
+        super.attachBaseContext(Skins.wrap(newBase))
     }
 
     private var tagSkipped = false
@@ -192,7 +192,37 @@ class OnboardingActivity : AppCompatActivity() {
             clip.visibility = View.GONE
             tagSaved = true
             paint()
+            cardReady(tag)
         }
+    }
+
+    /** 2.0: the new player's card, as soon as the site has made it: something to open in the first minute. */
+    private fun cardReady(tag: String) {
+        val app = applicationContext
+        Thread {
+            val card = runCatching { Rating.fetch(app, tag) }.getOrNull()?.takeIf { it.ready } ?: return@Thread
+            runOnUiThread {
+                if (isFinishing || isDestroyed || Account.tag(this) != tag) return@runOnUiThread
+                val box = findViewById<android.widget.LinearLayout>(R.id.onb_card)
+                box.removeAllViews()
+                box.visibility = View.VISIBLE
+                box.addView(
+                    PlayerCardView(this, compact = true).apply {
+                        show(this@OnboardingActivity, card, Rating.finish(this@OnboardingActivity, card))
+                        faceUp = false
+                    },
+                    android.widget.LinearLayout.LayoutParams(Ui.px(this, 60), Ui.px(this, 88)),
+                )
+                box.addView(
+                    Ui.text(this, getString(R.string.card_ready), 16f, Ui.GOLD, bold = true, lines = 3).apply { setPaddingRelative(Ui.px(this@OnboardingActivity, 14), 0, 0, 0) },
+                    android.widget.LinearLayout.LayoutParams(0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f),
+                )
+                box.setOnClickListener { PlayerCardActivity.open(this, tag, "setup") }
+                GameType.apply(this, box)
+                box.alpha = 0f
+                box.animate().alpha(1f).setDuration(260).start()
+            }
+        }.start()
     }
 
     private fun overlayGranted() =

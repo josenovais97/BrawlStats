@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App colours "ruby" (2.0): see Skins.kt for why this is an mcc folder. -->
+<resources>
+    <color name="background">#1C0610</color>
+    <color name="surface">#43142A</color>
+    <color name="surface_2">#561B37</color>
+    <color name="surface_3">#6F2448</color>
+    <color name="border">#822C55</color>
+    <color name="border_strong">#B94A78</color>
+    <color name="panel_top">#5C1B3A</color>
+    <color name="muted">#EBB6C8</color>
+    <color name="blue_depth">#4A0F29</color>
+    <color name="blue_face">#A8325E</color>
+    <color name="blue_face_top">#D44C7C</color>
+    <color name="screen_top">#8E1F47</color>
+    <color name="screen_mid">#3A0B20</color>
+    <color name="screen_glow">#33FF9B6B</color>
+    <color name="nav">#280A18</color>
+</resources>

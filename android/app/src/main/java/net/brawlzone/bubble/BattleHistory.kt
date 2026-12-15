@@ -39,6 +39,8 @@ internal object BattleHistory {
      * whole tab for it, the matches, maps, teammates, rivals and the coach.
      */
     var brawler: Int? = null
+    /** One day (2.0): a tap on the calendar shows the tab for it. */
+    var day: java.time.LocalDate? = null
     /** What the page shows: the matches, what they add up to, or the coach (1.51). */
     var view = LIST
     const val LIST = 0
@@ -101,8 +103,9 @@ internal object BattleHistory {
         // A mode these games do not have would leave an empty page and no chip to take it off.
         if (mode !in seen) mode = null
         val one = brawler
+        val date = day
         val entries = some.flatMap { (p, games) ->
-            Battles.matches(games.filter { (mode == null || it.mode == mode) && (one == null || it.you?.brawler == one) }).map { Entry(p, it) }
+            Battles.matches(games.filter { (mode == null || it.mode == mode) && (one == null || it.you?.brawler == one) && (date == null || BattleUi.day(it.at) == date) }).map { Entry(p, it) }
         }.toMutableList()
         entries.sortByDescending { it.match.last.at }
         return Model(people, seen.entries.sortedByDescending { it.value }.map { it.key }.take(10), sessions(entries), entries, meta, !any, picked.associate { it.tag to Coach.of(context, it.tag) }, kind)
@@ -279,6 +282,29 @@ private fun MainActivity.drawBattles(list: LinearLayout, m: BattleHistory.Model)
                 isFocusable = true
                 setOnClickListener {
                     BattleHistory.brawler = null
+                    again()
+                }
+            }.below(10),
+        )
+    }
+
+    // 2.0: one day picked in the calendar.
+    BattleHistory.day?.let { day ->
+        list.addView(
+            Ui.row(this, 10).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                background = Ui.rounded(this@drawBattles, 0x33FFC53D, 14, 2, Ui.GOLD)
+                val p = Ui.px(this@drawBattles, 8)
+                setPadding(Ui.px(this@drawBattles, 12), p, Ui.px(this@drawBattles, 12), p)
+                minimumHeight = Ui.px(this@drawBattles, 50)
+                addView(Ui.icon(this@drawBattles, R.drawable.fk_calendar, 28))
+                addView(Ui.text(this@drawBattles, BattleUi.dayName(this@drawBattles, day), 16f, Ui.GOLD, bold = true, lines = 1).grow())
+                addView(Ui.icon(this@drawBattles, R.drawable.ic_close, 22, BattleUi.INK))
+                contentDescription = getString(R.string.battles_all)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    BattleHistory.day = null
                     again()
                 }
             }.below(10),
@@ -607,6 +633,7 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
         tiles += BattleUi.tile(this, R.drawable.fk_tank, BattleUi.percent(this, sum.deathless.toDouble() / sum.fought), getString(R.string.stat_deathless))
     }
     list.addView(BattleUi.tiles(this, tiles).below(14))
+    if (BattleHistory.day == null && BattleHistory.who != BattleHistory.EVERYONE) calendar(list, games)
 
     // The best single games: a tap opens them.
     val best = listOf(
@@ -683,6 +710,44 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
             )
         }.below(12),
     )
+}
+
+/** Every day played (2.0, HeatView): the last hundred days, or all a Supporter has kept. A tap opens the day. */
+private fun MainActivity.calendar(list: LinearLayout, games: List<Battles.Game>) {
+    val days = HeatView.days(games)
+    if (days.size < 2) return
+    val today = java.time.LocalDate.now()
+    val shown = today.minusWeeks(HeatView.WEEKS - 1L)
+    val first = minOf(days.keys.min(), shown)
+    val card = Ui.card(this, 10)
+    card.addView(Ui.heading(this, R.drawable.fk_calendar, getString(R.string.year_days, days.size)))
+    val strip = android.widget.HorizontalScrollView(this).apply {
+        isHorizontalScrollBarEnabled = false
+        overScrollMode = View.OVER_SCROLL_NEVER
+    }
+    card.addView(strip, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    // The card's width less its padding and the page's, shared by fifteen weeks.
+    val cell = (resources.displayMetrics.widthPixels - Ui.px(this, 40 + 28)) / HeatView.WEEKS.toFloat()
+    strip.addView(
+        HeatView(this, days, first, today, cell) { day ->
+            Stats.event(this, "app_battles_day")
+            BattleHistory.day = day
+            BattleHistory.view = BattleHistory.LIST
+            BattleHistory.shown = BattleHistory.PAGE
+            (findViewById<View>(R.id.scroll_feed) as? android.widget.ScrollView)?.smoothScrollTo(0, 0)
+            paintBattles(list)
+        },
+    )
+    strip.post { strip.fullScroll(if (strip.layoutDirection == View.LAYOUT_DIRECTION_RTL) View.FOCUS_LEFT else View.FOCUS_RIGHT) }
+    val best = days.entries.filter { it.value.games >= 4 }.maxWithOrNull(compareBy({ it.value.wins - (it.value.games - it.value.wins) }, { it.key }))
+    card.addView(
+        Ui.text(
+            this,
+            if (best != null && best.value.wins * 2 > best.value.games) getString(R.string.heat_best, HeatView.dayName(this, best.key), "${best.value.wins}–${best.value.games - best.value.wins}") else getString(R.string.heat_tap),
+            13f, Ui.MUTED, lines = 2,
+        ),
+    )
+    list.addView(card.below(12))
 }
 
 /**

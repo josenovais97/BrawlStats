@@ -74,7 +74,7 @@ class HomeActivity : AppCompatActivity() {
 
     /** Every string on this screen in the app's language, not the phone's. */
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLang.wrap(newBase))
+        super.attachBaseContext(Skins.wrap(newBase))
     }
 
     /*
@@ -82,6 +82,8 @@ class HomeActivity : AppCompatActivity() {
      * the screen sat in the background is picked up on return.
      */
     private var drawnIn: String? = null
+    /** And the app colours it was drawn in (2.0, Skins). */
+    private var drawnSkin: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -152,6 +154,7 @@ class HomeActivity : AppCompatActivity() {
         restricted.text = getString(R.string.restricted_title) + "\n\n" +
             getString(R.string.restricted_body)
         drawnIn = AppLang.current(this)
+        drawnSkin = Skins.current(this).id
 
         askForNotifications()
 
@@ -455,7 +458,7 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (drawnIn != null && drawnIn != AppLang.current(this)) {
+        if (drawnIn != null && (drawnIn != AppLang.current(this) || drawnSkin != Skins.current(this).id)) {
             recreate()
             return
         }
@@ -579,6 +582,8 @@ class HomeActivity : AppCompatActivity() {
         if (next == Tabs.SETTINGS) paintSettingsPages() else if (SettingsPages.open >= 0) SettingsPages.open = -1
         paintTopBar()
         if (next == Tabs.SEASON) refreshSeasonData()
+        // 2.0: the app's own pages rise into place; the web ones draw themselves.
+        if (changed) ((findViewById<View>(Tabs.PAGES[next]) as? android.widget.ScrollView)?.getChildAt(0) as? android.view.ViewGroup)?.let { Ui.enter(it) }
         // 1.48: a tab the player switched to is a pause: the daily gift may offer itself (once a day).
         if (track && changed) Gifts.maybeOffer(this) { paintHome() }
     }
@@ -1958,6 +1963,7 @@ class HomeActivity : AppCompatActivity() {
          */
         // 1.50: any emoji in the text as a picture, whatever the script.
         Icons.dress(root)
+        Ui.lively(root)
         if (AppLang.byCode(AppLang.current(this))?.latin == false) return
         val display = androidx.core.content.res.ResourcesCompat.getFont(this, R.font.lilita_one) ?: return
         val metrics = resources.displayMetrics

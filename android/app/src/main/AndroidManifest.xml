@@ -176,6 +176,11 @@
             android:name=".BattleActivity"
             android:exported="false" />
 
+        <!-- A Player Card (2.0): the player's, or a friend's. -->
+        <activity
+            android:name=".PlayerCardActivity"
+            android:exported="false" />
+
         <!-- The year in review (1.53): a story, its first page for everyone, the rest for Supporters. -->
         <activity
             android:name=".YearActivity"

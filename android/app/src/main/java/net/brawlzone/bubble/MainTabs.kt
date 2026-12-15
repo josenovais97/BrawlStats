@@ -402,6 +402,7 @@ internal fun MainActivity.paintSquad() {
     findViewById<View>(R.id.squad_no_tag).visibility = if (tag.isEmpty()) View.VISIBLE else View.GONE
     val hasFriends = Friends.tags(this).isNotEmpty()
     findViewById<View>(R.id.squad_empty_head).visibility = if (tag.isNotEmpty() && !hasFriends) View.VISIBLE else View.GONE
+    paintSquadCards()
     paintChallenges()
     paintSquadTable()
     paintSquadNews()

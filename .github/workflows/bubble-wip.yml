@@ -3,7 +3,7 @@ name: Bubble WIP build
 
 on:
   push:
-    branches: [app-153]
+    branches: [app-153, app-200]
 
 permissions:
   contents: write
