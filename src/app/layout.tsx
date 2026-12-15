@@ -3,7 +3,7 @@ import { Geist_Mono, Lilita_One, Nunito } from 'next/font/google';
 import Script from 'next/script';
 
 import { AdsenseLoader } from '@/components/ads/adsense-loader';
-import { AdsterraNative, SiteAds } from '@/components/ads/site-ads';
+import { AdsterraNative, HouseSlot, SiteAds } from '@/components/ads/site-ads';
 import { ScrollFx } from '@/components/scroll-fx';
 import { GoogleAnalytics } from '@/components/analytics/google-analytics';
 import { InstallPrompt } from '@/components/install-prompt';
@@ -132,6 +132,7 @@ export default function RootLayout({
                 the end, each on only when it has a unit (banners dropped
                 2026-12-08; the one unit moved to the top 2026-12-09, see lib/site-ads). */}
             <AdsterraNative unit="nativeTop" className="-mt-4 mb-4" />
+            <HouseSlot className="-mt-4 mb-4" />
             {children}
             <AdsterraNative className="mt-10" />
           </main>

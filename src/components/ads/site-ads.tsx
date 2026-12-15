@@ -1,15 +1,20 @@
 'use client';
 
+import { Camera, X } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import { useLocale } from '@/components/i18n/use-locale';
+import { PLAY_LIVE, PLAY_TEST } from '@/lib/bubble-app';
 import { localePath, type Locale } from '@/lib/i18n';
 import {
   AD_CHOICE_KEY,
   ADSTERRA,
   adsAllowed,
+  houseCard,
+  HOUSE_REST_MS,
   isAdFree,
   isAppPage,
   looksAutomated,
@@ -18,6 +23,7 @@ import {
   showMessage,
   traceCountry,
   type AdChoice,
+  type HouseCard,
   type NativeUnit,
 } from '@/lib/site-ads';
 
@@ -31,9 +37,15 @@ import {
  */
 const PROD = process.env.NODE_ENV === 'production';
 
-type State = { ready: boolean; ask: boolean; choice: AdChoice | null };
+type State = {
+  ready: boolean;
+  ask: boolean;
+  choice: AdChoice | null;
+  /** The network's script did not load on the last page: an ad blocker. Kept for the visit. */
+  blocked: boolean;
+};
 
-const SERVER: State = { ready: false, ask: true, choice: null };
+const SERVER: State = { ready: false, ask: true, choice: null, blocked: false };
 let state: State = SERVER;
 const listeners = new Set<() => void>();
 
@@ -58,6 +70,25 @@ function readChoice(): AdChoice | null {
   }
 }
 
+const BLOCKED_KEY = 'bz-native-blocked';
+
+function readBlocked(): boolean {
+  try {
+    return sessionStorage.getItem(BLOCKED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setBlocked(blocked: boolean) {
+  if (state.blocked === blocked) return;
+  try {
+    if (blocked) sessionStorage.setItem(BLOCKED_KEY, '1');
+    else sessionStorage.removeItem(BLOCKED_KEY);
+  } catch {}
+  set({ blocked });
+}
+
 let started = false;
 
 /** Reads the stored answer, then the country from Cloudflare (time zone if that fails). */
@@ -66,13 +97,14 @@ function start() {
   started = true;
   if (looksAutomated(navigator.userAgent, navigator.webdriver === true, navigator.maxTouchPoints ?? 0)) return;
   const choice = readChoice();
+  const blocked = readBlocked();
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
   let cached: string | null = null;
   try {
     cached = sessionStorage.getItem('bz-loc');
   } catch {}
   if (cached !== null) {
-    set({ ready: true, ask: needsConsent(cached || null, tz), choice });
+    set({ ready: true, ask: needsConsent(cached || null, tz), choice, blocked });
     return;
   }
   const signal = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(3000) : undefined;
@@ -84,7 +116,7 @@ function start() {
       try {
         sessionStorage.setItem('bz-loc', country ?? '');
       } catch {}
-      set({ ready: true, ask: needsConsent(country, tz), choice });
+      set({ ready: true, ask: needsConsent(country, tz), choice, blocked });
     });
 }
 
@@ -99,10 +131,7 @@ const FILL_CHECK_MS = 8000;
  * accounts. `blocked` = the network's script never loaded (an ad blocker).
  */
 function reportFill(unit: string, result: 'filled' | 'empty' | 'blocked') {
-  (window as Window & { umami?: { track: (e: string, d?: Record<string, unknown>) => void } }).umami?.track('ad_fill', {
-    unit,
-    result,
-  });
+  track('ad_fill', { unit, result });
 }
 
 /** Set once a network's script has run on this page load. */
@@ -130,6 +159,12 @@ export function askAgain() {
 
 function useAdState(): State {
   return useSyncExternalStore(subscribe, () => state, () => SERVER);
+}
+
+type Track = (event: string, data?: Record<string, unknown>) => void;
+
+function track(event: string, data: Record<string, unknown>) {
+  (window as Window & { umami?: { track: Track } }).umami?.track(event, data);
 }
 
 /** Whether ads may load on this page right now. */
@@ -252,7 +287,9 @@ export function AdsterraNative({ unit = 'native', className }: { unit?: NativeUn
     let blocked = false;
     s.onerror = () => {
       blocked = true;
+      setBlocked(true);
     };
+    s.onload = () => setBlocked(false);
     el.append(box, s);
     adsLoaded = true;
     const timer = window.setTimeout(() => {
@@ -267,6 +304,107 @@ export function AdsterraNative({ unit = 'native', className }: { unit?: NativeUn
 
   if (!on) return null;
   return <div ref={host} className={className} />;
+}
+
+const PLAY_URL = `${PLAY_TEST.listingUrl}&referrer=${encodeURIComponent('utm_source=brawlzone.net&utm_medium=top_card')}`;
+const INSTAGRAM_URL = 'https://www.instagram.com/brawlzonenet/';
+
+const HOUSE: Record<Locale, { bubble: string; install: string; instagram: string; follow: string; close: string }> = {
+  en: { bubble: 'Reward alerts and the best picks, free', install: 'Install', instagram: 'Map tier lists and new free rewards', follow: 'Follow', close: 'Close' },
+  es: { bubble: 'Avisos de recompensas y mejores picks, gratis', install: 'Instalar', instagram: 'Tier lists por mapa y nuevas recompensas gratis', follow: 'Seguir', close: 'Cerrar' },
+  pt: { bubble: 'Avisos de recompensas e melhores picks, grátis', install: 'Instalar', instagram: 'Tier lists por mapa e novas recompensas grátis', follow: 'Seguir', close: 'Fechar' },
+  tr: { bubble: 'Ödül bildirimleri ve en iyi seçimler, ücretsiz', install: 'Yükle', instagram: 'Harita tier listeleri ve yeni ücretsiz ödüller', follow: 'Takip et', close: 'Kapat' },
+  de: { bubble: 'Belohnungs-Alarm und beste Picks, kostenlos', install: 'Installieren', instagram: 'Map-Tier-Lists und neue Gratis-Belohnungen', follow: 'Folgen', close: 'Schließen' },
+  ru: { bubble: 'Уведомления о наградах и лучшие пики, бесплатно', install: 'Установить', instagram: 'Тир-листы по картам и новые бесплатные награды', follow: 'Подписаться', close: 'Закрыть' },
+  fr: { bubble: 'Alertes récompenses et meilleurs picks, gratuit', install: 'Installer', instagram: 'Tier lists par map et nouvelles récompenses gratuites', follow: 'Suivre', close: 'Fermer' },
+};
+
+const restKey = (card: HouseCard) => `bz-house-${card}`;
+
+function resting(card: HouseCard): boolean {
+  try {
+    return Date.now() - Number(localStorage.getItem(restKey(card)) || 0) < HOUSE_REST_MS;
+  } catch {
+    return false;
+  }
+}
+
+/** Cards already counted as shown on this page load. */
+const counted = new Set<HouseCard>();
+
+/**
+ * The top slot where no ad can load (see `houseCard`): one line, closable,
+ * and gone for a month once closed or tapped.
+ */
+export function HouseSlot({ className }: { className?: string }) {
+  const path = usePathname() ?? '/';
+  const s = useAdState();
+  if (!PROD || !s.ready || isAdFree(path) || (adsAllowed(s.ask, s.choice) && !s.blocked)) return null;
+  const card = houseCard(path, navigator.userAgent);
+  if (card === 'bubble' && !PLAY_LIVE) return null;
+  return <House key={card} card={card} className={className} />;
+}
+
+function House({ card, className }: { card: HouseCard; className?: string }) {
+  const c = HOUSE[useLocale()];
+  // Only ever mounted in the browser, once the store is ready.
+  const [gone, setGone] = useState(() => resting(card));
+
+  useEffect(() => {
+    if (gone || counted.has(card)) return;
+    counted.add(card);
+    track('house_shown', { card });
+  }, [gone, card]);
+
+  if (gone) return null;
+
+  /** Tapped or closed: not shown again for a month (a tap leaves it up until the next load). */
+  function rest() {
+    try {
+      localStorage.setItem(restKey(card), String(Date.now()));
+    } catch {}
+  }
+
+  const app = card === 'bubble';
+  return (
+    <aside className={className} aria-label={app ? 'BrawlZone Bubble' : 'Instagram'}>
+      <div className="card flex items-center gap-3 p-3">
+        {app ? (
+          <Image src="/bubble/app-icon.png" alt="" width={40} height={40} className="size-10 shrink-0 rounded-xl" />
+        ) : (
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-brand">
+            <Camera aria-hidden className="size-5" />
+          </span>
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold">{app ? 'BrawlZone Bubble' : '@brawlzonenet'}</p>
+          <p className="text-xs leading-snug text-muted">{app ? c.bubble : c.instagram}</p>
+        </div>
+        <a
+          href={app ? PLAY_URL : INSTAGRAM_URL}
+          target={app ? undefined : '_blank'}
+          rel={app ? 'noopener' : 'noreferrer'}
+          onClick={rest}
+          data-umami-event={app ? 'play_store' : 'instagram_open'}
+          data-umami-event-from="top-card"
+          className="btn-game shrink-0 bg-brand px-3 py-2 text-sm text-brand-ink hover:bg-brand-strong"
+        >
+          {app ? c.install : c.follow}
+        </a>
+        <button
+          type="button"
+          onClick={() => {
+            rest();
+            setGone(true);
+          }}
+          aria-label={c.close}
+          className="grid size-8 shrink-0 place-items-center rounded-lg text-muted hover:bg-surface-2"
+        >
+          <X aria-hidden className="size-4" />
+        </button>
+      </div>
+    </aside>
+  );
 }
 
 /** The unit name in Umami's `ad_fill` event; the first slot keeps "native" so its history carries on. */

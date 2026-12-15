@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import {
   ADSTERRA,
   adsAllowed,
+  houseCard,
   isAdFree,
   isAppPage,
   looksAutomated,
@@ -77,4 +78,12 @@ test('no ads for a browser nobody is looking at', () => {
   assert.equal(looksAutomated(phone, false, 5), false);
   assert.equal(looksAutomated(windows, false, 0), false);
   assert.equal(looksAutomated(windows, true, 0), true);
+});
+
+test('our own card: the app on Android, Instagram elsewhere and where the page already leads with the app', () => {
+  const android = 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36';
+  const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
+  for (const p of ['/ranked', '/pt/ranked', '/brawlers/shade', '/maps', '/de/giveaway', '/bubble/test']) assert.equal(houseCard(p, android), 'bubble', p);
+  for (const p of ['/', '/pt', '/rewards', '/fr/rewards', '/bubble', '/ru/bubble']) assert.equal(houseCard(p, android), 'instagram', p);
+  assert.equal(houseCard('/ranked', iphone), 'instagram');
 });

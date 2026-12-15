@@ -106,3 +106,20 @@ export function adsAllowed(ask: boolean, choice: AdChoice | null): boolean {
 export function showMessage(ask: boolean, choice: AdChoice | null): boolean {
   return ask ? choice !== 'yes' && choice !== 'no' : choice === null;
 }
+
+/**
+ * Our own card in the top slot where no ad can load (2026-12-15, owner's OK):
+ * the visitor said no, has not answered yet (Europe), or blocks ads. The
+ * Bubble app on Android, the Instagram account on everything else, and on
+ * Android too where the page already leads with the app.
+ */
+export type HouseCard = 'bubble' | 'instagram';
+
+const LEADS_WITH_APP = /^(?:\/(?:es|pt|tr|de|ru|fr))?(?:\/(?:rewards|bubble)?)?$/;
+
+export function houseCard(path: string, ua: string): HouseCard {
+  return /Android/i.test(ua) && !LEADS_WITH_APP.test(path) ? 'bubble' : 'instagram';
+}
+
+/** A card closed or tapped stays away this long. */
+export const HOUSE_REST_MS = 30 * 86_400_000;
