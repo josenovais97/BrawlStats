@@ -5006,8 +5006,12 @@ export async function getLineupStats(
  * Below this many decided appearances on a map at one rank, a brawler's
  * rank-and-map record is all prior: the map's all-ranks estimate moved by how
  * the brawler does at that rank everywhere.
+ *
+ * 300 since 2026-12-15 (60 before): fitted on 17 and 14 days of every map at
+ * Mythic, Legendary and Masters and checked on the days after, it predicted
+ * them better (error 2.90 against 2.94 points, and 2.29 against 2.34).
  */
-const BRACKET_MAP_PRIOR_BATTLES = 60;
+const BRACKET_MAP_PRIOR_BATTLES = 300;
 
 /**
  * Battles a brawler needs at the rank, on the map, to be listed at all.
@@ -5019,6 +5023,16 @@ const BRACKET_MAP_PRIOR_BATTLES = 60;
  * deep pool) and lets more qualify as the rank's battles accumulate.
  */
 const BRACKET_MAP_MIN_RANK_BATTLES = 20;
+
+/**
+ * And the share of the rank's picks on the map it needs to be recommended
+ * (2026-12-15). A fixed floor of twenty stopped meaning anything once a map
+ * had tens of thousands of games: Bea led Legendary on Center Stage on 404
+ * battles while the tier list had her in B, and Juju led Mythic on 80. In the
+ * same test as the prior above, the picks with this floor won as much in the
+ * following days as the picks without it, and every map kept twelve or more.
+ */
+const BRACKET_MAP_MIN_RANK_SHARE = 0.002;
 
 /**
  * Ranked map picks for one rank bracket, from whole lineups.
@@ -5115,6 +5129,8 @@ async function computeBracketMapPicks(
     for (const [mk, m] of maps) {
       if (m.all < MIN_SAMPLE_FOR_MAP || m.lastSeen < rotationCutoff) continue;
       const useRankShare = m.rank >= 300;
+      // A whole tier list (`everyone`) weighs how often a brawler is played itself.
+      const minBattles = Math.max(BRACKET_MAP_MIN_RANK_BATTLES, everyone ? 0 : m.rank * BRACKET_MAP_MIN_RANK_SHARE);
       const picks: RankedMapPick[] = [];
       for (const [key, all] of mapAll) {
         if (!key.startsWith(`${mk}::`)) continue;
@@ -5124,7 +5140,7 @@ async function computeBracketMapPicks(
         const onMap = shrink(all, prior, MAP_PRIOR_BATTLES);
         const target = clampRate(onMap + (formRank(id) - prior));
         const own = mapRank.get(key);
-        if (!own || own.decided < BRACKET_MAP_MIN_RANK_BATTLES) continue;
+        if (!own || own.decided < minBattles) continue;
         const estimate = shrink(own, target, BRACKET_MAP_PRIOR_BATTLES);
         picks.push({
           brawlerId: id,
