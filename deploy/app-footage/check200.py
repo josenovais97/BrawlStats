@@ -387,7 +387,7 @@ def card_page(k, first):
 
 
 def climb(k):
-    nav('season', wait=6); shot(f'{k}_climb')
+    time.sleep(3); nav('season', wait=3); nav('season', wait=6); shot(f'{k}_climb')
     sh('input swipe 800 900 300 900 300'); time.sleep(1.5); shot(f'{k}_climb2')
     tap_xy(700, 800, wait=1.5); shot(f'{k}_climb3')
 
@@ -445,7 +445,7 @@ def panel(k):
 # A Supporter, first look, English. The second install makes the news sheet show.
 supporter_mode(True); card_days(False)
 say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
-front(25)
+front(25); stop()
 prefs('brawlzone-news', '')
 
 
