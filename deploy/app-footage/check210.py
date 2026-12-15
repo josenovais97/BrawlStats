@@ -189,7 +189,7 @@ def revive(why):
             pass
     time.sleep(8)
     device()
-    live = subprocess.Popen(['adb', 'logcat', '-b', 'main,system,crash', '-v', 'time', '*:W', 'ActivityManager:I'], stdout=open(f'{OUT}/live.txt', 'a'))
+    live = subprocess.Popen(['adb', 'logcat', '-b', 'main,system,crash', '-v', 'time', '*:W', 'ActivityManager:I', 'Ads:I', 'BubbleAds:V'], stdout=open(f'{OUT}/live.txt', 'a'))
     say('emulator back with', gpu)
 
 
@@ -286,7 +286,7 @@ prefs('brawlzone-account', f'<string name="tag">{own}</string>')
 prefs('brawlzone-friends', '<string name="tags">' + html.escape(json.dumps(friends)) + '</string>')
 prefs('brawlzone-ads', f'<boolean name="removed" value="true" />\n<string name="token">qa-test-{own}</string>')
 prefs('brawlzone-bubble-look', '<string name="ring">phoenix</string>\n<string name="size">large</string>')
-prefs('brawlzone-gifts', f'<string name="cal_day">{yesterday}</string>\n<int name="cal_count" value="5" />')
+prefs('brawlzone-gifts', f'<string name="cal_day">{yesterday}</string>\n<int name="cal_count" value="5" />\n<string name="offered">{time.strftime("%Y-%m-%d")}</string>')
 prefs('brawlzone-start', '<boolean name="hidden" value="true" />\n<boolean name="done" value="true" />')
 prefs('brawlzone-onboarding', '<boolean name="done" value="true" />')
 prefs('brawlzone-lang', '<string name="lang">en</string>')
@@ -294,7 +294,7 @@ prefs('brawlzone-welcome', '<boolean name="bubble_used" value="true" />')
 prefs('brawlzone-pass', '<set name="owned">\n<string>sunrise</string>\n<string>galaxy</string>\n'
       '<string>lava</string>\n<string>spark</string>\n<string>ember</string>\n</set>')
 sh('logcat -c; logcat -b crash -c')
-live = subprocess.Popen(['adb', 'logcat', '-b', 'main,system,crash', '-v', 'time', '*:W', 'ActivityManager:I'], stdout=open(f'{OUT}/live.txt', 'w'))
+live = subprocess.Popen(['adb', 'logcat', '-b', 'main,system,crash', '-v', 'time', '*:W', 'ActivityManager:I', 'Ads:I', 'BubbleAds:V'], stdout=open(f'{OUT}/live.txt', 'w'))
 
 
 
@@ -448,7 +448,7 @@ def panel(k):
 
 def ads(k, full=True):
     nav('home', wait=9); shot(f'{k}_home')
-    nav('feed', wait=10); shot(f'{k}_feed'); texts(k)
+    nav('feed', wait=10); shot(f'{k}_feed')
     for i in range(3):
         swipe(1900, 900, 700); shot(f'{k}_feed{i}')
     nav('home', wait=5); shot(f'{k}_home_again')
@@ -458,16 +458,15 @@ def ads(k, full=True):
     if not full:
         return
     top()
-    tap(has='Stats', wait=6); shot(f'{k}_stats')
+    tap_xy(540, 480, wait=6); shot(f'{k}_stats')
     for i in range(2):
         swipe(1900, 900, 700); shot(f'{k}_stats{i}')
-    top(); tap(has='Brawlers', wait=4); shot(f'{k}_brawlers')
     nav('squad', wait=5); shot(f'{k}_squad')
 
 
 def rings(k):
-    sh(f'am start -n {PKG}/{APP}.PassActivity'); time.sleep(3); shot(f'{k}_pass_first')
-    time.sleep(7)
+    sh(f'am start -n {PKG}/{APP}.PassActivity'); time.sleep(4); shot(f'{k}_pass_first'); tap_xy(540, 1840, wait=2); shot(f'{k}_pass_shut')
+    time.sleep(6)
     for i in range(4):
         swipe(1900, 900, 700); shot(f'{k}_pass{i}')
     back()
@@ -480,15 +479,7 @@ front(30)
 step('free', lambda: ads('f'))
 step('again', lambda: (time.sleep(95), nav('feed', wait=8), swipe(1900, 900, 700), shot('f2_feed0'), swipe(1900, 900, 700), shot('f2_feed1')))
 step('rings', lambda: rings('f'))
-for code in ('de', 'ar'):
-    stop(); lang(code); front(20)
-    RTL = code == 'ar'
-    step(code, lambda: ads(code, False))
-RTL = False; stop(); lang('en')
-# A Supporter: no ad anywhere.
-supporter_mode(True); front(20)
-step('supporter', lambda: ads('s', False))
-step('supporter rings', lambda: rings('s'))
+stop(); lang('ar'); RTL = True; front(20); step('ar', lambda: ads('ar', False)); RTL = False; stop(); lang('en')
 sh('input keyevent 3')
 
 crash = sh('logcat -b crash -d')
