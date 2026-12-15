@@ -2955,6 +2955,7 @@ if KIND == 'ranktier':
                        f'The tier list for every rank: https://brawlzone.net/tier-list/ranked{FOOTER}\n{TAGS} #tierlist',
     }
 
+APP_END = '--plan' in sys.argv and os.environ.get('APP_END') == '1'
 if KIND == 'maptier':
     # One Ranked map, its whole tier list at Masters, Legendary and Mythic
     # apart (2026-12-11, owner: "do tier list per map shorts and when u do
@@ -3006,7 +3007,14 @@ if KIND == 'maptier':
     for _i in range(3): tl.add(11, 'mt_board', r=_i)
     tl.add(5, 'mt_safe', b=by_id[MT_SAFE], tiers=_letters(MT_SAFE))
     if len(MT_DIFF) >= 3: tl.add(7, 'mt_diff')
-    tl.add(7, 'mt_outro')
+    # The Bubble app with this map's picks in it, then where to get it
+    # (2026-12-15, owner). brawlzone-viral photographs the panel after this
+    # (app_shots) and puts the old ending back when it cannot.
+    if APP_END:
+        tl.add(7, 'app_draft')
+        tl.add(5, 'app_get', ask=['WHICH MAP NEXT?', 'COMMENT IT'])
+    else:
+        tl.add(7, 'mt_outro')
     _loc = MT.get('names') or {}
     _mn = lambda lang: _loc.get(lang) or MT['map']
     _tops = '\n'.join(f"{r['tag'].title()}: {', '.join(nice(b['n']) for b in r['roster'][:5])}" for r in MT_RANKS)
@@ -3359,6 +3367,17 @@ def export_plan(out):
                 cues += [(t0 + .25 * tl.step, 'impact', .9)] + [(t0 + at * tl.step, 'pop', .6) for at in MT_ROWS_AT[:n]]
             elif k == 'mt_safe': cues += [(t0 + .5 * tl.step, 'impact', .8)] + [(t0 + (2 + i * .7) * tl.step, 'ding', .6) for i in range(3)]
             elif k == 'mt_diff': cues += [(t0 + (1.6 + i * .8) * tl.step, 'pop', .6) for i in range(len(MT_DIFF))]
+            # The same moments as BubbleEnd.tsx, as shares of the scene.
+            elif k == 'app_draft':
+                ln = g['len'] * tl.step
+                cues += [(t0 + .2 * ln, 'tap', .9), (t0 + .22 * ln, 'impact', .8), (t0 + .25 * ln, 'whoosh', .7)] + [(t0 + b * ln, 'pop', .8) for b in (.55, .78)]
+            elif k == 'app_get':
+                ln = g['len'] * tl.step
+                cues += [(t0 + .01 * ln, 'impact', .9), (t0 + .2 * ln, 'ding', .8), (t0 + .38 * ln, 'pop', .6), (t0 + .45 * ln, 'pop', .6)]
+        if APP_END:
+            plan['app'] = {'map': MT['map'], 'mode': MODE_NAME[MT_MODE], 'shots': [
+                {'img': f"app/{r['key']}.png", 'rank': r['key'], 'word': r['word'], 'badge': plan['ranks'][i]['badges'][0], 'color': c}
+                for (i, r), c in zip(enumerate(MT_RANKS), ('#ff8a2a', '#ff4a62', '#b45cff'))]}
         plan['rowsAt'] = MT_ROWS_AT
         sfx.track(cues, tl.dur, f'{out}/sfx.wav')
     if KIND == 'hiddenop':

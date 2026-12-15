@@ -5,6 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {Art, Backdrop, Banner, BrandBug, Burst, Chip, Confetti, Crown, Flare, Halo, Label, RankTag, Ring, SpeedLines, Title} from './fx';
+import {AppDraft, AppGet} from './BubbleEnd';
 import {Ending, Face, StatPill, Stamp, pop} from './Formats';
 import {SceneProps, Stage} from './Stage';
 import {TrendArrow} from './Tier';
@@ -419,7 +420,7 @@ const MtOutro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
 );
 
 export const MapTier: React.FC<{plan: Plan}> = ({plan}) => (
-  <Stage plan={plan} scenes={{mt_intro: MtIntro, mt_board: MtBoard, mt_safe: MtSafe, mt_diff: MtDiff, mt_outro: MtOutro}} swipeInto={['mt_board', 'mt_safe', 'mt_diff', 'mt_outro']} />
+  <Stage plan={plan} scenes={{mt_intro: MtIntro, mt_board: MtBoard, mt_safe: MtSafe, mt_diff: MtDiff, mt_outro: MtOutro, app_draft: AppDraft, app_get: AppGet}} swipeInto={['mt_board', 'mt_safe', 'mt_diff', 'mt_outro', 'app_draft', 'app_get']} />
 );
 
 // ================================================================ higherlower

@@ -497,14 +497,36 @@ motion_ready () {
   [ -x "$SHELL_BIN" ] || docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$MOTION_APP:/app" -w /app "$PLAYWRIGHT_IMAGE" \
     ./node_modules/.bin/remotion browser ensure >> "$CACHE/motion-install.log" 2>&1 || { echo "motion: no headless browser"; return 1; }
 }
-motion_draw () { # kind: 0 drawn into $OUT/silent.mp4, 3 nothing to say today, else failed
-  rm -rf "$OUT/public" "$OUT/plan.json" "$OUT/silent.mp4"
-  docker run --rm --cpus=1.8 --user "$(id -u):$(id -g)" -e ASSETS=/cache -e TRACK="$TRACK" -e WORLDS="${WORLDS:-}" -e NUMBERS="${NUMBERS:-}" -e MAPTIER="${MAPTIER:-}" -e VOICE="${VOICE:-}" -e VOICE_SPEED="${VOICE_SPEED:-}" \
+motion_plan () { # kind, app end (1 or nothing)
+  rm -rf "$OUT/public" "$OUT/plan.json"
+  docker run --rm --cpus=1.8 --user "$(id -u):$(id -g)" -e ASSETS=/cache -e TRACK="$TRACK" -e WORLDS="${WORLDS:-}" -e NUMBERS="${NUMBERS:-}" -e MAPTIER="${MAPTIER:-}" -e VOICE="${VOICE:-}" -e VOICE_SPEED="${VOICE_SPEED:-}" -e APP_END="${2:-}" \
     -v "$REPO/deploy/viral:/code:ro" -v "$CACHE:/cache" -v "$ROOT:/data" -v "$OUT:/out" -w /code \
     "$PYTHON_IMAGE" sh -c "PYTHONPATH=/cache/py python make.py $1 $DATA_IN $PREV /data/state.json /out --plan" \
     > "$CACHE/make-0.log" 2>&1
-  local rc=$?
+}
+# The Bubble app at the end (2026-12-15, owner): the owner's recorded draft and
+# the app's real panel on the video's own map at each rank, photographed now.
+app_shots () {
+  if [ ! -d "$CACHE/pw/node_modules/playwright" ]; then
+    mkdir -p "$CACHE/pw"
+    docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -v "$CACHE/pw:/pw" -w /pw "$NODE_IMAGE" \
+      npm i --no-audit --no-fund --silent playwright@1.49.1 || return 1
+  fi
+  mkdir -p "$OUT/public/app" && cp "$REPO"/deploy/viral/bubble-end/* "$OUT/public/app/" || return 1
+  timeout 180 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$CACHE/pw:/pw:ro" -v "$REPO/deploy/viral:/code:ro" -v "$OUT:/out" \
+    "$PLAYWRIGHT_IMAGE" node /code/bubble-shots.mjs /out
+}
+motion_draw () { # kind: 0 drawn into $OUT/silent.mp4, 3 nothing to say today, else failed
+  rm -f "$OUT/silent.mp4"
+  local rc app=""
+  [ "$1" = maptier ] && [ ! -e "$ROOT/app-end-off" ] && app=1
+  motion_plan "$1" "$app"; rc=$?
   [ "$rc" = 0 ] || return "$rc"
+  if [ -n "$app" ] && ! app_shots > "$CACHE/app-shots.log" 2>&1; then
+    echo "motion: the panel could not be photographed, old ending: $(grep -m1 -i error "$CACHE/app-shots.log" | cut -c1-200)"
+    motion_plan "$1"; rc=$?
+    [ "$rc" = 0 ] || return "$rc"
+  fi
   # The headline font is the Fan Kit's: into this render's folder only, deleted with it.
   mkdir -p "$OUT/public/fonts"
   cp "$CACHE/fonts/Nougat-ExtraBlack-tight.ttf" "$OUT/public/fonts/head.ttf" 2>/dev/null
