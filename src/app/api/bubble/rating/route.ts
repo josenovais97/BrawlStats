@@ -64,7 +64,10 @@ export async function GET(request: NextRequest) {
   // The brawler on the card: a Supporter's own pick, else the most played one
   // here, else the one with the most trophies. Drawn in the skin they wear.
   const top = [...player.brawlers].sort((a, b) => b.trophies - a.trophies)[0]?.id ?? null;
-  const faceId = supporter?.cover ?? mine?.main ?? top;
+  // `b` is the app's own pick for its own player: a Supporter whose badge is
+  // hidden is not known here. Only a brawler the account has.
+  const picked = Number(params.get('b'));
+  const faceId = player.brawlers.find((b) => b.id === picked)?.id ?? supporter?.cover ?? mine?.main ?? top;
   const owned = player.brawlers.find((b) => b.id === faceId);
   const english = owned?.name ?? (faceId !== null ? meta.get(faceId)?.name : null) ?? null;
   const art =
