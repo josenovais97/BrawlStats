@@ -7,7 +7,7 @@ bubble over a game scene in landscape (FilmBackdropActivity, test build
 only): the live streak look, every look in turn, and a few rings.
 Everything lands in out/ for the app film.
 """
-import html, json, random, re, subprocess, time
+import html, json, os, random, re, subprocess, time
 from xml.etree import ElementTree as ET
 
 PKG = 'net.brawlzone.bubble.test'
@@ -34,6 +34,8 @@ def say(*a):
 
 def shot(name):
     png = adb('exec-out', 'screencap', '-p', raw=True)
+    if len(png) < 2000:
+        raise RuntimeError('no picture: ' + name)
     open(f'{OUT}/{name}.png', 'wb').write(png)
     say('shot', name, len(png))
 
@@ -98,10 +100,16 @@ def record(name, seconds, act):
 
 def step(name, f):
     say('---', name)
-    try:
-        f()
-    except Exception as e:
-        say('FAILED', name, repr(e)[:300])
+    for go in (1, 2):
+        try:
+            f()
+        except Exception as e:
+            say('FAILED', name, repr(e)[:300])
+        if alive():
+            return
+        revive(name)
+        if go == 1:
+            front(15)
 
 
 def prefs(name, body):
@@ -140,17 +148,52 @@ def demo_bar():
 
 
 # ------------------------------------------------------------------ setup
-adb('root'); time.sleep(3); adb('wait-for-device')
-say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
-sh('settings put system firebase.test.lab true')  # no usage counts from here
-sh(f'appops set {PKG} SYSTEM_ALERT_WINDOW allow')
-sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
-sh('settings put system accelerometer_rotation 0; settings put system user_rotation 0')
-sh('settings put global stay_on_while_plugged_in 3; input keyevent 82; svc power stayon true')
-sh('cmd uimode night yes')
-sh('settings put secure immersive_mode_confirmations confirmed')
-demo_bar()
+def device():
+    adb('root'); time.sleep(3); adb('wait-for-device')
+    say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
+    sh('settings put system firebase.test.lab true')  # no usage counts from here
+    sh(f'appops set {PKG} SYSTEM_ALERT_WINDOW allow')
+    sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
+    sh('settings put system accelerometer_rotation 0; settings put system user_rotation 0')
+    sh('settings put global stay_on_while_plugged_in 3; input keyevent 82; svc power stayon true')
+    sh('cmd uimode night yes')
+    sh('settings put secure immersive_mode_confirmations confirmed')
+    demo_bar()
 
+
+EMU = None
+GPUS = ['swiftshader_indirect', 'swangle_indirect', 'swiftshader_indirect']
+
+
+def alive():
+    try:
+        return adb('shell', 'echo ok', t=20).strip() == 'ok'
+    except Exception:
+        return False
+
+
+def revive(why):
+    """The emulator's software GPU dies now and then, taking the whole machine: start it again and go on."""
+    global EMU, live
+    say('EMULATOR DIED:', why, 'exit', EMU.poll() if EMU else '?')
+    subprocess.run('pkill -9 -f qemu-system; sleep 3; rm -f ~/.android/avd/phone.avd/*.lock', shell=True)
+    gpu = GPUS.pop(0) if GPUS else 'swiftshader_indirect'
+    EMU = subprocess.Popen([os.environ['ANDROID_HOME'] + '/emulator/emulator', '-avd', 'phone', '-no-window', '-no-audio', '-no-boot-anim', '-no-snapshot',
+                            '-gpu', gpu, '-cores', '4', '-memory', '4096'], stdout=open(f'{OUT}/emulator-{int(time.time())}.log', 'w'), stderr=subprocess.STDOUT)
+    for _ in range(60):
+        time.sleep(4)
+        try:
+            if adb('shell', 'getprop sys.boot_completed', t=15).strip() == '1':
+                break
+        except Exception:
+            pass
+    time.sleep(8)
+    device()
+    live = subprocess.Popen(['adb', 'logcat', '-b', 'main,system,crash', '-v', 'time', '*:W', 'ActivityManager:I'], stdout=open(f'{OUT}/live.txt', 'a'))
+    say('emulator back with', gpu)
+
+
+device()
 sh(f'am start -n {ACT}'); time.sleep(6)  # creates the app's folders
 stop()
 
@@ -249,7 +292,7 @@ def ensure():
     """Back in the app if a tap too many left it, and an end to the run if the emulator is gone."""
     f = sh('dumpsys window | grep mCurrentFocus', t=40)
     if not f.strip():
-        raise SystemExit('emulator gone')
+        raise RuntimeError('emulator gone')
     if f'{PKG}/{APP}.MainActivity' not in f and f'{PKG}/{APP}.HomeActivity' not in f:
         say('outside:', f.strip()[:140]); back(); front(6)
 
@@ -363,7 +406,28 @@ def widget(k):
 # A Supporter, first look, English. The second install makes the news sheet show.
 supporter_mode(True); card_days(False)
 say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
-front(25); shot('news'); tap(has='Got it', wait=2)
+front(25)
+prefs('brawlzone-news', '')
+
+
+def probe(name, f):
+    f(); say('probe', name, 'alive' if alive() else 'DEAD')
+
+
+def probes():
+    nav('home', wait=6)
+    probe('home 8 s', lambda: time.sleep(8))
+    probe('home shots', lambda: [shot(f'p_home{i}') for i in range(3)])
+    probe('home film', lambda: record('p_home', 5, lambda: time.sleep(3)))
+    probe('card face down', lambda: tap_xy(880, 620, wait=6))
+    probe('card shot', lambda: shot('p_facedown'))
+    probe('card open', lambda: tap_xy(540, 900, wait=8))
+    probe('card open shot', lambda: shot('p_card'))
+    back()
+
+
+step('probes', probes)
+card_days(False); stop(); front(12); shot('news'); tap(has='Got it', wait=2)
 step('games in', lambda: (nav('feed', wait=12), shot('list')))
 step('card', lambda: card_page('s', True))
 step('climb', lambda: climb('s'))
