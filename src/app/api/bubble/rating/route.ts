@@ -1,0 +1,105 @@
+import type { NextRequest } from 'next/server';
+
+import { brawlerIconUrl, rankedTierIconUrl } from '@/lib/brawlapi';
+import { brawlerArt, fullBodyArt } from '@/lib/brawler-art';
+import { getBrawlerArtMap } from '@/lib/brawler-catalog';
+import { getPlayer } from '@/lib/bs-api';
+import { appNames, localRank } from '@/lib/bubble-app-l10n';
+import { lastBubble, rememberBubble } from '@/lib/bubble-last';
+import { supporterProfile } from '@/lib/bubble-supporter';
+import { toApiError } from '@/lib/errors';
+import { isOptedOut } from '@/lib/opted-out';
+import { RATING_DAYS, RATING_STATS, rate } from '@/lib/player-rating';
+import { getRatingScale, playerSums } from '@/lib/player-rating-data';
+import { RANK_ELO_FLOORS, rankProgress } from '@/lib/ranked-elo';
+import { okResponse } from '@/lib/route-helpers';
+import { SITE_URL } from '@/lib/site';
+import { normalizeTag } from '@/lib/tags';
+import type { BABrawler } from '@/types/brawlapi';
+
+/**
+ * The Player Card for the Bubble app (2.0): an overall rating, six stats each
+ * placed among every Ranked player with enough games, and what the card is
+ * drawn with (lib/player-rating). Works for any tag, so friends have cards too.
+ *
+ * `card: null` is a player with too few games; the app then says so. A
+ * Supporter's card takes their profile's theme and cover brawler, which the
+ * app already sends (lib/bubble-supporter).
+ */
+
+export const dynamic = 'force-dynamic';
+
+const absolute = (url: string | null) => (!url || url.startsWith('http') ? url : `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`);
+
+export async function GET(request: NextRequest) {
+  const params = request.nextUrl.searchParams;
+  const tag = normalizeTag(params.get('tag'));
+  if (!tag) return Response.json({ error: 'no tag' }, { status: 400 });
+  if (isOptedOut(tag)) return Response.json({ error: 'not found' }, { status: 404 });
+
+  let failure: unknown = null;
+  const [player, stored, name, meta, supporter] = await Promise.all([
+    getPlayer(tag).catch((err) => {
+      failure = err;
+      return null;
+    }),
+    getRatingScale(),
+    appNames(params.get('lang')),
+    getBrawlerArtMap().catch(() => new Map<number, BABrawler>()),
+    supporterProfile(tag).catch(() => null),
+  ]);
+  if (!player || !stored) {
+    const code = failure ? toApiError(failure).code : 'unknown';
+    if (code === 'notFound' || code === 'invalidTag') return Response.json({ error: 'not found' }, { status: 404 });
+    const last = await lastBubble<Record<string, unknown>>('rating', tag);
+    if (last) return Response.json({ ...last, stale: true }, { headers: { 'cache-control': 'no-store' } });
+    return Response.json({ error: 'unavailable' }, { status: 503 });
+  }
+
+  const progress = rankProgress(player.rankedElo ?? null);
+  const rankIndex = progress ? RANK_ELO_FLOORS.findIndex(([n]) => n === progress.rank.toUpperCase()) : -1;
+  const mine = await playerSums(tag, stored.average);
+  const rating = mine ? rate(mine.sums, stored.scale, progress && rankIndex >= 0 ? rankIndex + progress.share : null) : null;
+
+  // The brawler on the card: a Supporter's own pick, else the most played one
+  // here, else the one with the most trophies. Drawn in the skin they wear.
+  const top = [...player.brawlers].sort((a, b) => b.trophies - a.trophies)[0]?.id ?? null;
+  const faceId = supporter?.cover ?? mine?.main ?? top;
+  const owned = player.brawlers.find((b) => b.id === faceId);
+  const english = owned?.name ?? (faceId !== null ? meta.get(faceId)?.name : null) ?? null;
+  const art =
+    faceId === null
+      ? null
+      : owned
+        ? ((await brawlerArt([owned], meta).catch(() => new Map<number, string>())).get(faceId) ?? null)
+        : await fullBodyArt(faceId, english ?? '').catch(() => null);
+
+  const body = {
+    tag,
+    name: player.name,
+    rank: localRank(progress?.rank, name),
+    rankIndex,
+    rankIcon: rankIndex >= 0 ? absolute(rankedTierIconUrl(rankIndex + 1)) : null,
+    brawler: faceId === null ? null : { id: faceId, name: english ? name(english) : null, art: absolute(art), icon: absolute(brawlerIconUrl(faceId)) },
+    supporter: supporter !== null,
+    theme: supporter?.theme ?? null,
+    // How many players the stats are placed among, and how far back they look.
+    players: stored.scale.players,
+    days: RATING_DAYS,
+    card:
+      rating && mine
+        ? {
+            overall: rating.overall,
+            type: rating.type,
+            games: mine.sums.games,
+            basis: mine.basis,
+            // s is the score on the card, t the share of players at or above it ("Top 12%").
+            stats: RATING_STATS.map((k) => ({ k, s: rating.stats[k].score, t: Math.max(1, Math.round((1 - rating.stats[k].place) * 100)) })),
+          }
+        : null,
+  };
+  rememberBubble('rating', tag, body).catch(() => {
+    /* A lost copy only matters during the next outage. */
+  });
+  return okResponse(body, 600);
+}

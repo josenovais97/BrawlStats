@@ -16,7 +16,7 @@ import { getPrisma } from '@/lib/prisma';
  * app version, without an app update.
  */
 
-type Kind = 'roster' | 'me';
+type Kind = 'roster' | 'me' | 'rating';
 
 const MAX_AGE_MS = 30 * 86_400_000;
 

@@ -6440,7 +6440,7 @@ const warnedStale = new Set<string>();
  * when there is none, it is too old, or the table cannot be read -- in which
  * case the caller computes live, exactly as it did before 2026-10-13.
  */
-async function precomputed<T>(key: string): Promise<T | null> {
+export async function precomputed<T>(key: string): Promise<T | null> {
   const prisma = getPrisma();
   if (!prisma) return null;
   try {
@@ -6483,6 +6483,8 @@ export async function precomputeJobs(): Promise<{ key: string; run: () => Promis
     { key: 'team-comps:12', run: async () => (await comps()).team(12) },
     { key: 'indexable-pairs', run: computeStickyIndexablePairs },
     { key: 'account-value-dist', run: computeAccountValueDistribution },
+    // The Player Card's scale (Bubble 2.0). Imported here: that module reads this one.
+    { key: 'player-rating-scale', run: async () => (await import('@/lib/player-rating-data')).computeRatingScale() },
     { key: 'brawler-buffies:7', run: () => computeAllBrawlerBuffies(7) },
     { key: 'brawler-ability-choices:21', run: () => computeAllBrawlerAbilityChoices(21) },
     ...[8, 30].map((limit) => ({ key: rankedCompsKey(limit), run: async () => (await comps()).ranked(0, limit) })),

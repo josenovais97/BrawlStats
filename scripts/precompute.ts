@@ -3,7 +3,7 @@
  * `precomputed_reads` (see `precomputed` in lib/stats). Run after each sampler
  * run by brawlzone-precompute.timer; safe to run by hand.
  *
- *   node --import tsx --conditions=react-server scripts/precompute.ts
+ *   node --import tsx --conditions=react-server scripts/precompute.ts [key]
  *
  * An empty result is not stored: it means the computation failed or found
  * nothing, and the pages should keep computing live rather than read a blank.
@@ -27,7 +27,10 @@ async function main(): Promise<void> {
   // here writes them, so each is computed once per run.
   shareReadsInThisScript();
   let failed = 0;
+  // One job by its key, for a new read that should not wait for the timer.
+  const only = process.argv[2];
   for (const job of await precomputeJobs()) {
+    if (only && job.key !== only) continue;
     const started = Date.now();
     try {
       const value = await job.run();
