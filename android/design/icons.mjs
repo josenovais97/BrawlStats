@@ -1,6 +1,8 @@
 /**
  * The app's launcher icons (2.0), drawn here and written as every bitmap the
- * app needs: `node icons.mjs [preview.png]`, with `sharp` next to it.
+ * app needs: `node icons.mjs`, with `sharp` next to it. `node icons.mjs
+ * preview out.png` draws them side by side, `node icons.mjs play out.png` the
+ * 512 px square for the Google Play listing.
  *
  * Each icon is two 108 dp layers (background, foreground); launchers show the
  * middle 72 and cut them to their own shape, so nothing that matters sits
@@ -224,5 +226,7 @@ async function preview(out) {
   await sharp({ create: { width: i * 214 + 14, height: 524, channels: 3, background: '#c9d2e3' } }).composite(comp).png().toFile(out);
 }
 
-if (process.argv[2]) await preview(process.argv[2]);
+const [what, out] = process.argv.slice(2);
+if (what === 'preview') await preview(out);
+else if (what === 'play') await sharp(layers(ICONS['']).whole()).resize(512, 512).flatten().png().toFile(out);
 else await write();

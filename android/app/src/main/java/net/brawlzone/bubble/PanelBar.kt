@@ -50,6 +50,7 @@ internal class PanelBar(
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG)
     private var light = 0
+    private var middle = 0
     private var ground = 0
 
     init {
@@ -120,6 +121,7 @@ internal class PanelBar(
         face.scaleType = if (icon != null) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.FIT_CENTER
         face.setPadding(ring, ring, ring, ring)
         light = skin.getColor(R.color.screen_top)
+        middle = Skins.middle(skin)
         ground = skin.getColor(R.color.background)
         fun tile(a: Int, b: Int) = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(a, b)).apply {
             cornerRadius = px(10).toFloat()
@@ -181,17 +183,16 @@ internal class PanelBar(
     }
 
     /**
-     * The page's background is an ellipse of light from above its top edge
-     * (70rem by 34rem, centred a tenth of its height up). The same ellipse
-     * here, so no line shows where the bar ends and the page begins.
+     * The panel's light: an ellipse from the bar's top edge, 1.2 widths across
+     * and 55% of the page below plus this bar down. The page draws the same one
+     * (html[data-hd] .bz-screen), so no line shows where the bar ends.
      */
     private fun shade(w: Int) {
         if (w <= 0 || ground == 0) return
-        val page = ((parent as? View)?.height ?: 0) - height
-        val cy = height - page.coerceAtLeast(0) * 0.1f
-        val ry = px(544) * 0.7f
-        paint.shader = RadialGradient(0f, 0f, ry, light, ground, Shader.TileMode.CLAMP).apply {
-            setLocalMatrix(Matrix().apply { setScale(70f / 34f, 1f); postTranslate(w / 2f, cy) })
+        val page = (((parent as? View)?.height ?: 0) - px(HEIGHT)).coerceAtLeast(0)
+        val ry = page * 0.55f + px(HEIGHT)
+        paint.shader = RadialGradient(0f, 0f, ry, intArrayOf(light, middle, ground), floatArrayOf(0f, 0.48f, 1f), Shader.TileMode.CLAMP).apply {
+            setLocalMatrix(Matrix().apply { setScale(w * 1.2f / ry, 1f); postTranslate(w / 2f, 0f) })
         }
     }
 

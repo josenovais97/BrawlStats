@@ -119,14 +119,27 @@ internal object Skins {
         activity.gameType(box)
     }
 
+    private fun mix(a: Int, b: Int, k: Float): Int {
+        fun c(shift: Int) = (((a shr shift) and 0xFF) * (1 - k) + ((b shr shift) and 0xFF) * k).toInt()
+        return (0xFF shl 24) or (c(16) shl 16) or (c(8) shl 8) or c(0)
+    }
+
+    /** Halfway down the panel's light, between its top and its ground (the page's own blue has #15215C there). */
+    fun middle(context: Context): Int = mix(context.getColor(R.color.background), context.getColor(R.color.screen_top), 0.36f)
+
     /** The site's own pages in the app (Builds, Profile, the daily challenge) in the same colours. */
     fun script(context: Context): String {
         if (current(context).code == 0) return ""
-        fun hex(res: Int) = String.format(java.util.Locale.ROOT, "#%06x", context.getColor(res) and 0xFFFFFF)
+        fun hexOf(color: Int) = String.format(java.util.Locale.ROOT, "#%06x", color and 0xFFFFFF)
+        fun hex(res: Int) = hexOf(context.getColor(res))
         val vars = listOf(
             "--background" to R.color.background, "--surface" to R.color.surface, "--surface-2" to R.color.surface_2,
             "--surface-3" to R.color.surface_3, "--border" to R.color.border,
-        ).joinToString("") { (name, res) -> "s.setProperty('$name','${hex(res)}');" }
+            // The bubble's panel and the cards and chips it shares with the site's app pages.
+            "--bz-s-top" to R.color.screen_top, "--bz-s-ground" to R.color.background, "--bz-s-panel-a" to R.color.surface_2,
+            "--bz-s-panel-b" to R.color.surface, "--bz-s-chip-b" to R.color.surface_3,
+        ).joinToString("") { (name, res) -> "s.setProperty('$name','${hex(res)}');" } +
+            "s.setProperty('--bz-s-mid','${hexOf(middle(context))}');s.setProperty('--bz-s-chip-a','${hexOf(mix(context.getColor(R.color.surface_3), -1, 0.16f))}');"
         val body = "body{background:radial-gradient(70rem 34rem at 50% -10%,${hex(R.color.screen_top)} 0%,transparent 70%),${hex(R.color.background)}!important;background-attachment:fixed!important}"
         // The variables at once; the page's own gradient as soon as there is a head to put a style in.
         return "(function(){try{var s=document.documentElement.style;$vars" +
