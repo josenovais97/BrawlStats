@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { PanelComps, type PanelModeComps } from '@/components/bubble/panel-comps';
 import { remember, STORED_MAP, STORED_MODE, useModeLabel } from '@/components/bubble/panel-chips';
@@ -16,8 +16,9 @@ import { useLastRankedGame, useSinceTagRecord, type PanelSeason } from '@/compon
 import { PanelClub } from '@/components/bubble/panel-club';
 import { PanelHistory } from '@/components/bubble/panel-history';
 import { PanelReview, type PostGameReview } from '@/components/bubble/panel-review';
-import { BarChart3, Check, ChevronDown, Hammer, History, LayoutGrid, MoreVertical, Search, Shield, SlidersHorizontal, Sparkles, Trophy, Users, X } from 'lucide-react';
+import { BarChart3, Check, ChevronDown, Flame, Hammer, History, LayoutGrid, MoreVertical, Search, Shield, SlidersHorizontal, Sparkles, Star, Trophy, Users, X } from 'lucide-react';
 import { PanelAsk } from '@/components/bubble/panel-ask';
+import { useHostBar, type BarPart } from '@/components/bubble/panel-host-bar';
 import { PanelCustomize } from '@/components/bubble/panel-customize';
 import { isTab, readShown, STORED_TABS, type Tab } from '@/components/bubble/panel-tabs';
 import { MIN_COMBAT_GAMES, combatRates } from '@/lib/combat';
@@ -54,6 +55,7 @@ export function PanelShell({
   modeArt = {},
   eloRates = {},
   trend = {},
+  footer = null,
 }: {
   modes: PanelMode[];
   roster: DraftBrawler[];
@@ -66,6 +68,8 @@ export function PanelShell({
   eloRates?: Record<string, EloRate>;
   /** The week's biggest risers (1) and fallers (-1) for the Meta arrows. */
   trend?: Record<number, 1 | -1>;
+  /** What the meta score is, under the tabs that show one. */
+  footer?: ReactNode;
 }) {
   /*
    * Nothing until the reader chooses.
@@ -226,6 +230,34 @@ export function PanelShell({
         ? t('filter.hypercharge')
         : t('filter.owned');
 
+  // The app's bar says who is playing and how it goes, in place of the row below (2.0).
+  const barLine: BarPart[] = !account.tag
+    ? []
+    : form && form.games > 0
+      ? [
+          [filterLabel, 'gold'],
+          [t('record.last', { n: form.games })],
+          [`${form.wins}–${form.losses}`, form.wins >= form.losses ? 'win' : 'loss'],
+          [`${Math.round((form.wins / form.games) * 100)}%`, 'strong'],
+          ...(combat ? ([[`${combat.kd.toFixed(2)} ${t('stat.kd')}`, 'strong']] as const) : []),
+        ]
+      : [[filterLabel, 'gold'], [`#${account.tag}`]];
+  const hosted = useHostBar({
+    name: account.tag ? (account.name ?? `#${account.tag}`) : t('account.noTagShort'),
+    line: barLine,
+    over: review !== null || askOpen || customOpen || historyOpen,
+    onCard: () => {
+      setMoreOpen(false);
+      setCardOpen((v) => !v);
+      window.scrollTo({ top: 0 });
+    },
+    onMore: () => {
+      setCardOpen(false);
+      setMoreOpen((v) => !v);
+      window.scrollTo({ top: 0 });
+    },
+  });
+
   if (review) {
     return (
       <div data-panel-overlay>
@@ -336,7 +368,8 @@ export function PanelShell({
         into ⋯ so the answer starts higher in a window ~340dp tall.
       */}
       <div className="relative">
-      <div className="mx-1 mb-1.5 flex items-center gap-1.5">
+      {hosted ? null : (
+      <div data-panel-account className="mx-1 mb-1.5 flex items-center gap-1.5">
         {account.tag ? (
           <>
             {account.iconUrl ? (
@@ -375,13 +408,15 @@ export function PanelShell({
                     </span>
                   ) : null}
                   {form.stars > 0 ? (
-                    <span className="shrink-0 font-bold tabular-nums text-brand" title={t('record.starTitle', { n: form.stars, g: form.games })}>
-                      · ★{form.stars}
+                    <span className="inline-flex shrink-0 items-center gap-0.5 font-bold tabular-nums text-brand" title={t('record.starTitle', { n: form.stars, g: form.games })}>
+                      · <Star className="size-2.5 fill-current" aria-hidden />
+                      {form.stars}
                     </span>
                   ) : null}
                   {form.streak >= 2 ? (
-                    <span className="shrink-0 font-bold tabular-nums text-[#ff9b3d]" title={t('record.streakTitle', { n: form.streak })}>
-                      · 🔥{form.streak}
+                    <span className="inline-flex shrink-0 items-center gap-0.5 font-bold tabular-nums text-[#ff9b3d]" title={t('record.streakTitle', { n: form.streak })}>
+                      · <Flame className="size-2.5 fill-current" aria-hidden />
+                      {form.streak}
                     </span>
                   ) : null}
                 </span>
@@ -418,6 +453,7 @@ export function PanelShell({
           <MoreVertical className="size-4" aria-hidden />
         </button>
       </div>
+      )}
 
       {moreOpen ? (
         <>
@@ -427,7 +463,7 @@ export function PanelShell({
             onClick={() => setMoreOpen(false)}
             className="fixed inset-0 z-40 cursor-default bg-[#050a1f]/40"
           />
-          <div className="bz-panel absolute end-1 top-10 z-50 w-[min(18rem,calc(100%-0.5rem))] space-y-2 p-2">
+          <div className={`bz-panel absolute end-1 z-50 w-[min(18rem,calc(100%-0.5rem))] space-y-2 p-2 ${hosted ? 'top-0' : 'top-10'}`}>
             {seasonLine}
             {account.tag ? (
               <button
@@ -670,6 +706,8 @@ export function PanelShell({
       ) : (
         <PanelDraft modes={modes} roster={roster} />
       )}
+
+      {tab === 'meta' ? footer : null}
     </>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Globe } from 'lucide-react';
 
 import { BUBBLE_LANGS, bubbleLang, detectBubbleLang } from '@/lib/bubble-langs';
 import { fill, UI_EN, type UiKey, type UiStrings } from '@/lib/bubble-ui-en';
@@ -245,7 +246,7 @@ export function LanguagePicker({ variant = 'chip' }: { variant?: 'chip' | 'row' 
           aria-haspopup="dialog"
           className="bz-chip flex w-full items-center gap-2 px-3 py-2 text-start"
         >
-          <span aria-hidden className="text-lg leading-none">🌐</span>
+          <Globe className="size-4 shrink-0" aria-hidden />
           <span className="min-w-0 flex-1 leading-tight">
             <span className="block text-[13px]">{t('lang.title')}</span>
             <span className="block truncate font-sans text-[11px] font-normal text-muted [text-shadow:none]">
@@ -269,7 +270,7 @@ export function LanguagePicker({ variant = 'chip' }: { variant?: 'chip' | 'row' 
             onClick={(e) => e.stopPropagation()}
           >
             <header className="flex items-center gap-2 border-b border-border px-3 py-2">
-              <span aria-hidden className="text-2xl leading-none">🌐</span>
+              <Globe className="size-5 shrink-0 text-brand" aria-hidden />
               <span className="min-w-0 flex-1 leading-tight">
                 <span className="display block text-base uppercase">{t('lang.title')}</span>
                 {/* "Language" in English as well, for the reader who opened

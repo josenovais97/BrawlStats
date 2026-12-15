@@ -272,6 +272,8 @@ export default async function BubblePanelPage() {
       <style>{`
         body > div > header, body > div > footer { display: none !important; }
         body > div > main { padding: 0 !important; max-width: none !important; }
+        /* App 2.0 draws this row itself and says so before the first paint (panel-host-bar). */
+        html[data-hd] [data-panel-account] { display: none !important; }
       `}</style>
 
       {/* The language is applied in the client: this page is one cached URL
@@ -303,6 +305,12 @@ export default async function BubblePanelPage() {
             modeArt={modeArt}
             eloRates={eloRates}
             trend={trend}
+            // Under the Meta list only (2026-12-15): it explains a number the other tabs do not show.
+            footer={
+              <p data-panel-footer className="px-2 pb-2 pt-4 text-center text-[11px] leading-relaxed text-muted">
+                <PanelText k="page.footer" />
+              </p>
+            }
             season={
               running
                 ? {
@@ -317,11 +325,6 @@ export default async function BubblePanelPage() {
 
         {/* Donation ask, site build only (see the component). */}
         <PanelSupport />
-
-
-        <p data-panel-footer className="px-2 pb-2 pt-4 text-center text-[11px] leading-relaxed text-muted">
-          <PanelText k="page.footer" />
-        </p>
       </PanelRoot>
       </PanelI18nProvider>
     </>
