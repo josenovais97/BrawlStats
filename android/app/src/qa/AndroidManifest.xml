@@ -18,6 +18,10 @@
             android:exported="true"
             tools:replace="android:exported" />
         <activity
+            android:name=".SupporterActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
             android:name=".PassActivity"
             android:exported="true"
             tools:replace="android:exported" />

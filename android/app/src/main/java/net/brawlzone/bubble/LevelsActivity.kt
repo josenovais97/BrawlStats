@@ -194,7 +194,12 @@ class LevelsActivity : AppCompatActivity() {
         }
         addView(shown, LinearLayout.LayoutParams(Ui.px(this@LevelsActivity, 62), LinearLayout.LayoutParams.WRAP_CONTENT))
         FrameClock(this).add(shown)
-        addView(Ui.text(this@LevelsActivity, getString(R.string.lvl_sup), 14.5f, 0xFFFFE9B8.toInt(), bold = true, lines = 3).grow())
+        addView(
+            Ui.column(this@LevelsActivity, 1).apply {
+                addView(Ui.text(this@LevelsActivity, getString(R.string.cmp_sup), 12.5f, Ui.GOLD, bold = true, lines = 1))
+                addView(Ui.text(this@LevelsActivity, getString(R.string.lvl_sup), 15f, 0xFFFFF3D6.toInt(), bold = true, lines = 3))
+            }.grow(),
+        )
         addView(Ui.icon(this@LevelsActivity, R.drawable.ic_next, 20))
         isClickable = true
         isFocusable = true

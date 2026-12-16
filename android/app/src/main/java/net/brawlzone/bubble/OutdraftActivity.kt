@@ -187,7 +187,7 @@ class OutdraftActivity : AppCompatActivity() {
         Ui.load(this@OutdraftActivity, art, badge(slug))
         addView(Ui.text(this@OutdraftActivity, name(slug), 14f, if (on) Ui.GOLD else BattleUi.INK, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
         val r = Outdraft.record(this@OutdraftActivity, slug)
-        addView(Ui.text(this@OutdraftActivity, if (r.won + r.lost > 0) "${r.won}–${r.lost}" else "–", 12f, Ui.MUTED, lines = 1).apply { gravity = Gravity.CENTER })
+        if (Outdraft.played(this@OutdraftActivity) > 0) addView(Ui.text(this@OutdraftActivity, "${r.won}–${r.lost}", 12f, Ui.MUTED, lines = 1).apply { gravity = Gravity.CENTER })
         isSelected = on
         isClickable = true
         isFocusable = true
@@ -227,7 +227,26 @@ class OutdraftActivity : AppCompatActivity() {
     }
 
     private fun you(size: Int): View {
-        val icon = Me.last(this)?.iconUrl?.takeIf { Account.tag(this).isNotEmpty() } ?: return Ui.icon(this, R.drawable.fk_player, size)
+        val icon = Me.last(this)?.iconUrl?.takeIf { Account.tag(this).isNotEmpty() }
+            // Before the first answer: the icon kept for the bubble, else the plain player, round all the same.
+            ?: return ImageView(this).apply {
+                val side = Ui.px(this@OutdraftActivity, size)
+                val edge = Ui.px(this@OutdraftActivity, size * 0.06f)
+                layoutParams = LinearLayout.LayoutParams(side, side)
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(Ui.GOLD)
+                }
+                foreground = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setStroke(edge, Ui.GOLD)
+                }
+                clipToOutline = true
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                val kept = Account.savedIcon(this@OutdraftActivity)
+                if (kept != null) setImageBitmap(kept) else setImageResource(R.drawable.fk_player)
+            }
         // Round like the bubble opposite, whatever ring the player wears.
         return Rings.portrait(this, icon, Rings.own(this) ?: Rings.byId("spark"), size - 6, size / 4)
     }
