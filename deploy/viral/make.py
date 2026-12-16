@@ -1568,7 +1568,7 @@ if KIND == 'giveaway':
                                  pl=f'DARMOWE skiny: {SKINS} 🎁 {LEFT} {_pl} do wygrania! #Shorts')},
         'description': f"Win a free Brawl Stars skin: {SKINS}! {LEFT} skins to give away, new winners every week "
                        f"until {_last.strftime('%B')} {_last.day} (next draw: {NEXT_EN} at 20:00 UTC). The skins come from the Supercell "
-                       'Creators program. Free to enter, no login: just your player tag. Enter once and you are in every draw. '
+                       'Creators program. Free to enter, no login: just your player tag and an email. Enter once and you are in every draw. '
                        'More points = more chances: +2 for joining our Discord, +1 a day for the daily puzzle, +1 for '
                        'Telegram, +1 for every friend who enters with your link. Drawn with public '
                        'randomness anyone can check.\n\n'
@@ -1585,7 +1585,7 @@ if KIND == 'giveaway':
                                         pl='DARMOWE skiny + Starr Dropy: zwycięzca KAŻDEGO DNIA, 20-27 grudnia 🎁 #Shorts')}
         META['description'] = (f'A prize every day from December 20 to 27: {SKINS} skins and packs of 5 Super Rare Starr Drops. '
                                f"{LEFT} prizes left to win until {_last.strftime('%B')} {_last.day} (next draw: {NEXT_EN} at 20:00 UTC). The prizes come from the "
-                               'Supercell Creators program. Free to enter, no login: just your player tag. Enter once and you are in every draw. '
+                               'Supercell Creators program. Free to enter, no login: just your player tag and an email. Enter once and you are in every draw. '
                                'More points = more chances: +2 for joining our Discord, +1 a day for the daily puzzle, +1 for '
                                'Telegram, +1 for every friend who enters with your link.\n\n'
                                f'Enter: https://brawlzone.net/giveaway\nRules: https://brawlzone.net/giveaway/rules{FOOTER}\n'
@@ -1947,7 +1947,7 @@ def giveaway_scene(s, t, bt, lt):
         shake, flash = hits(bt, (0, 0.8), 1.4, 0.5)
     elif k == 'g_how':
         slam(canvas, 'HOW TO ENTER', 150, None, W / 2, 380, bt, gold=True)
-        steps = [('1', 'GO TO', 'BRAWLZONE.NET/GIVEAWAY'), ('2', 'TYPE YOUR', 'PLAYER TAG'), ('3', "DONE! IT'S", 'FREE')]
+        steps = [('1', 'GO TO', 'BRAWLZONE.NET/GIVEAWAY'), ('2', 'TYPE YOUR', 'TAG + EMAIL'), ('3', "DONE! IT'S", 'FREE')]
         for i, (num, a, b) in enumerate(steps):
             u = bt - 0.8 - i * 1.6
             if u < 0: continue

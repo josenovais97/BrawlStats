@@ -354,7 +354,7 @@ const GwDays: React.FC<SceneProps> = ({plan, frame, t, spb}) => {
 };
 
 const GwHow: React.FC<SceneProps> = ({frame, t, spb}) => {
-  const steps: [string, string, string][] = [['1', 'GO TO', 'brawlzone.net/giveaway'], ['2', 'TYPE YOUR', 'PLAYER TAG'], ['3', "DONE! IT'S", 'FREE']];
+  const steps: [string, string, string][] = [['1', 'GO TO', 'brawlzone.net/giveaway'], ['2', 'TYPE YOUR', 'TAG + EMAIL'], ['3', "DONE! IT'S", 'FREE']];
   return (
     <AbsoluteFill>
       <Backdrop color={PURPLE} t={t} rays={0.4} />
