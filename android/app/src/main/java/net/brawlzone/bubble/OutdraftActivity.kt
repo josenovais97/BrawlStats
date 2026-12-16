@@ -311,7 +311,7 @@ class OutdraftActivity : AppCompatActivity() {
     private fun header(g: Game): View {
         val mode = g.data.modes[g.board.mode]
         val (frame, body) = Ui.hero(this, BattleUi.mix(mode?.color ?: 0xFF3550B8.toInt(), 0xFF101A46.toInt(), 0.55f))
-        body.setPadding(Ui.px(this, 14), Ui.px(this, 12), Ui.px(this, 96), Ui.px(this, 12))
+        body.setPaddingRelative(Ui.px(this, 14), Ui.px(this, 12), Ui.px(this, 96), Ui.px(this, 12))
         body.addView(
             Ui.row(this, 10).apply {
                 gravity = Gravity.CENTER_VERTICAL
@@ -320,8 +320,9 @@ class OutdraftActivity : AppCompatActivity() {
                 Ui.load(this@OutdraftActivity, icon, mode?.icon)
                 addView(
                     Ui.column(this@OutdraftActivity, 1).apply {
-                        addView(Ui.text(this@OutdraftActivity, g.board.name, 19f, bold = true, lines = 2))
-                        addView(Ui.text(this@OutdraftActivity, listOfNotNull(mode?.name, name(g.rank)).joinToString(" · "), 12.5f, 0xFFE4EAFF.toInt(), lines = 1))
+                        // An English map name still starts beside the icon when the app reads right to left.
+                        addView(Ui.text(this@OutdraftActivity, g.board.name, 19f, bold = true, lines = 2).apply { textAlignment = View.TEXT_ALIGNMENT_VIEW_START })
+                        addView(Ui.text(this@OutdraftActivity, listOfNotNull(mode?.name, name(g.rank)).joinToString(" · "), 12.5f, 0xFFE4EAFF.toInt(), lines = 1).apply { textAlignment = View.TEXT_ALIGNMENT_VIEW_START })
                     }.grow(),
                 )
             },
@@ -329,7 +330,12 @@ class OutdraftActivity : AppCompatActivity() {
         body.minimumHeight = Ui.px(this, 78)
         body.gravity = Gravity.CENTER_VERTICAL
         if (g.board.picture != null) {
-            val map = ImageView(this).apply {
+            val map = object : ImageView(this) {
+                // As tall as the words beside it: a big picture must not stretch the card.
+                override fun onMeasure(w: Int, h: Int) =
+                    if (View.MeasureSpec.getMode(h) == View.MeasureSpec.EXACTLY) super.onMeasure(w, h)
+                    else setMeasuredDimension(View.MeasureSpec.getSize(w), 0)
+            }.apply {
                 scaleType = ImageView.ScaleType.CENTER_CROP
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }
@@ -348,7 +354,8 @@ class OutdraftActivity : AppCompatActivity() {
         val p = Ui.px(this@OutdraftActivity, 9)
         setPadding(p, p, p, p)
         addView(if (you) you(46) else bubble(46, g.rank))
-        val slot = ((width - 32 - 18 - 46 - 3 * 24 - 5 * 8) / 3).coerceIn(40, 66)
+        // The page's and the row's edges, the portrait, three bans and the seven gaps between the eight of them.
+        val slot = ((width - 32 - 18 - 46 - 3 * 24 - 7 * 8) / 3).coerceIn(30, 66)
         val picks = if (you) g.mine else g.theirs
         for (i in 0 until Outdraft.PICKS) {
             val id = picks.getOrNull(i)

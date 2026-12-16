@@ -108,7 +108,7 @@ internal fun MainActivity.paintClub(tag: String) {
                     addView(Ui.iconTile(this@paintClub, R.drawable.fk_club, 44, 0xFF2F4FB8.toInt()))
                     addView(
                         Ui.column(this@paintClub, 1).apply {
-                            addView(Ui.text(this@paintClub, data.name, 18f, bold = true, lines = 1))
+                            addView(Ui.text(this@paintClub, data.name, 18f, bold = true, lines = 1).apply { textAlignment = View.TEXT_ALIGNMENT_VIEW_START })
                             val line = listOfNotNull(getString(R.string.club_title), if (place > 0) "$place/${data.members.size}" else null).joinToString(" · ")
                             addView(Ui.text(this@paintClub, line, 12.5f, Ui.MUTED, lines = 1))
                         }.grow(),
@@ -175,7 +175,7 @@ private fun MainActivity.clubRow(place: Int, m: Club.Member, you: Boolean, best:
     if (m.elo != null) Ui.load(this@clubRow, badge, m.icon)
     addView(
         Ui.column(this@clubRow, 4).apply {
-            addView(Ui.text(this@clubRow, if (you) "${m.name} · ${getString(R.string.you)}" else m.name, 14.5f, if (you) Ui.GOLD else BattleUi.INK, bold = true, lines = 1))
+            addView(Ui.text(this@clubRow, if (you) "${m.name} · ${getString(R.string.you)}" else m.name, 14.5f, if (you) Ui.GOLD else BattleUi.INK, bold = true, lines = 1).apply { textAlignment = View.TEXT_ALIGNMENT_VIEW_START })
             addView(Ui.bar(this@clubRow, (m.elo ?: 0).toDouble() / best, if (you) Ui.GOLD else Ui.OTHER, 5))
         }.grow(),
     )
