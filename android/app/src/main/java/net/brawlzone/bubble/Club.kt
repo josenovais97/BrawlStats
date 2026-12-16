@@ -77,8 +77,9 @@ internal object Club {
 
 internal fun MainActivity.paintClub(tag: String) {
     val box = findViewById<LinearLayout>(R.id.squad_club) ?: return
-    box.removeAllViews()
     if (tag.isEmpty() || Club.hidden(this)) {
+        box.removeAllViews()
+        box.tag = null
         box.visibility = View.GONE
         return
     }
@@ -93,10 +94,17 @@ internal fun MainActivity.paintClub(tag: String) {
     }
     val data = Club.last(this, tag)?.takeIf { it.members.size > 1 }
     if (data == null) {
+        box.removeAllViews()
+        box.tag = null
         box.visibility = View.GONE
         return
     }
     box.visibility = View.VISIBLE
+    // Squad repaints with every answer of the site: the same card stays, so a tap on it is never lost.
+    val shows = Triple(tag, data, Club.all)
+    if (box.tag == shows) return
+    box.tag = shows
+    box.removeAllViews()
     val place = data.members.indexOfFirst { it.key == data.you } + 1
     box.addView(
         Ui.card(this, 0).apply {
