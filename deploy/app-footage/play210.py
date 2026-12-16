@@ -7,6 +7,7 @@ bubble over a game scene in landscape (FilmBackdropActivity, test build
 only): the live streak look, every look in turn, and a few rings.
 Everything lands in out/ for the app film.
 """
+import struct
 import html, json, os, random, re, subprocess, time
 from xml.etree import ElementTree as ET
 
@@ -557,43 +558,76 @@ def levels(k, deep=True):
 
 def club(k):
     nav('squad', wait=7); shot(f'{k}_squad')
-    tap_xy(540, 1929, wait=2); shot(f'{k}_club_all')
-    swipe(1800, 1000, 700); shot(f'{k}_club0'); nav('home', wait=3); nav('squad', wait=4)
     tap_xy(945, 956, wait=3); shot(f'{k}_club_hidden')
-
-
-def club_switch(k):
     nav('home', wait=4); tap_xy(990, 215, wait=4); tap_xy(540, 420, wait=4); shot(f'{k}_set_club')
-    for i in (1, 2):
-        swipe(1800, 900, 700); shot(f'{k}_set_club{i}')
-    back(); back()
+    tap_xy(930, 719, wait=2); shot(f'{k}_set_club1'); back(); back()
+    nav('squad', wait=6); shot(f'{k}_club_back')
 
 
 COL = [114 + 170 * i for i in range(6)]
+ROWS = (1170, 1380, 1590, 1800)
 
 
-def lock():
-    tap_xy(540, 2185, wait=0.7)
+def gold(low=0):
+    """The middle of the first wide gold button on the screen at or under `low`, or None."""
+    raw = adb('exec-out', 'screencap', raw=True)
+    w, h = struct.unpack('<II', raw[:8])
+    px = raw[len(raw) - w * h * 4:]
+    xs = [w * n // 40 for n in range(5, 36)]
+    rows = []
+    for y in range(low, h, 4):
+        n = 0
+        for x in xs:
+            o = (y * w + x) * 4
+            n += px[o] > 225 and 140 < px[o + 1] < 235 and px[o + 2] < 150
+        if n >= len(xs) * 0.8:
+            rows.append(y)
+        elif rows and y - rows[0] > 150:
+            break
+    return (rows[0] + min(rows[-1], rows[0] + 150)) // 2 if rows else None
+
+
+def press(low=0, wait=1.0):
+    y = gold(low)
+    say('gold button', y)
+    if y:
+        tap_xy(540, y, wait=wait)
+    return bool(y)
+
+
+def play(k):
+    """A whole draft: three bans, then whatever is still free, until three are picked."""
+    for c in (0, 2, 4):
+        tap_xy(COL[c], ROWS[0], wait=0.7)
+    if k: shot(f'{k}_od_bans3')
+    press(2000)
+    if k: shot(f'{k}_od_go')
+    free = [(c, y) for y in ROWS[1:] for c in range(6)] + [(c, ROWS[0]) for c in (1, 3, 5)]
+    picked = 0
+    for c, y in free * 2:
+        if picked == 3:
+            break
+        tap_xy(COL[c], y, wait=0.7)
+        if gold(2000):
+            if k: shot(f'{k}_od_pick{picked}')
+            press(2000, wait=0.6); picked += 1
+            if k: shot(f'{k}_od_land{picked}')
+        else:
+            time.sleep(0.6)
+    say('picked', picked)
 
 
 def outdraft(k, deep=True, rank=None):
     inner('OutdraftActivity', '--es from tour', 8); shot(f'{k}_od_lobby')
-    if deep:
-        swipe(1800, 900, 600); shot(f'{k}_od_lobby2'); top()
     if rank is not None:
         tap_xy((200, 540, 880)[rank], 900, wait=5); shot(f'{k}_od_rank')
-    tap_xy(540, 1165, wait=3); shot(f'{k}_od_bans')
+    press(wait=3); shot(f'{k}_od_bans')
     if not deep:
         back(); return
-    for c in (0, 2, 4):
-        tap_xy(COL[c], 1403, wait=0.8)
-    shot(f'{k}_od_bans3'); lock(); shot(f'{k}_od_go'); time.sleep(3.4); shot(f'{k}_od_turn')
-    for i in range(3):
-        for c, y in ((1, 1403), (3, 1619), (5, 1403), (2, 1619), (i, 1187), (i + 1, 1835)):
-            tap_xy(COL[c], y, wait=0.6)
-        shot(f'{k}_od_pick{i}'); lock(); shot(f'{k}_od_land{i}'); time.sleep(3.6)
-    shot(f'{k}_od_end'); time.sleep(2.5); shot(f'{k}_od_result')
-    swipe(1800, 900, 600); shot(f'{k}_od_result2'); tap_xy(540, 2000, wait=3); shot(f'{k}_od_after'); back(); back()
+    play(k)
+    time.sleep(3); shot(f'{k}_od_end'); time.sleep(3); shot(f'{k}_od_result')
+    swipe(1800, 900, 600); shot(f'{k}_od_result2')
+    press(wait=3); shot(f'{k}_od_after'); back(); back()
 
 
 def cards21(k):
@@ -625,17 +659,15 @@ front(30); shot('f_news')
 tap_xy(540, 300, wait=1)
 sh('input keyevent 4'); time.sleep(1); front(4)
 step('outdraft', lambda: outdraft('f'))
-step('levels', lambda: levels('f'))
 step('club', lambda: club('f'))
 supporter_mode(True); front(15)
 step('sup outdraft', lambda: outdraft('s', rank=2))
-step('od clip', lambda: (inner('OutdraftActivity', '--es from tour', 5), tap_xy(540, 1165, wait=2), record('draft', 20, lambda: ([tap_xy(COL[c], 1403, wait=0.4) for c in (0, 2, 4)], lock(), time.sleep(2.6), tap_xy(COL[1], 1403, wait=0.5), tap_xy(COL[3], 1619, wait=0.5), lock(), time.sleep(3))), back()))
-step('sup page', lambda: supporter_page('s'))
+step('od clip', lambda: (inner('OutdraftActivity', '--es from tour', 5), press(wait=1), record('draft', 60, lambda: (play(None), time.sleep(6))), back()))
 stop(); lang('ar'); RTL = True; front(15)
 step('ar outdraft', lambda: outdraft('ar'))
+step('ar squad', lambda: (nav('squad', wait=7), shot('ar_squad')))
 RTL = False
 stop(); lang('en')
-step('winter', lambda: winter('w'))
 sh('input keyevent 3')
 
 crash = sh('logcat -b crash -d')
