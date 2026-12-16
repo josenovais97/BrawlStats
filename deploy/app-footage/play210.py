@@ -151,7 +151,12 @@ def demo_bar():
 
 # ------------------------------------------------------------------ setup
 def device():
-    adb('wait-for-device'); say(sh('pm path com.android.vending').strip())
+    for _ in range(6):
+        try:
+            adb('wait-for-device', t=40); break
+        except subprocess.TimeoutExpired:
+            say('no device yet:', adb('devices').strip()[-80:]); adb('kill-server'); adb('start-server')
+    say(sh('pm path com.android.vending').strip())
     for _ in (1, 2):
         say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
     sh('settings put system firebase.test.lab true')  # no usage counts from here
