@@ -274,7 +274,9 @@ class PassActivity : AppCompatActivity() {
         val cells = listOf<Rings.Ring?>(null) + Rings.ALL.filter {
             (!it.video || Ads.REWARDED || Supporter.active(this)) &&
                 // 1.48: the Sunrise ring where daily gifts can earn it, once owned, or for Supporters.
-                (!it.calendar || Gifts.offered(this) || it.id in owned || Supporter.active(this))
+                (!it.calendar || Gifts.offered(this) || it.id in owned || Supporter.active(this)) &&
+                // 2.1: the winter ring while it is given out, or once owned.
+                (!it.winter || it.id in owned || Winter.season())
         }
         for (chunk in cells.chunked(4)) {
             val row = LinearLayout(this).apply {
@@ -316,6 +318,7 @@ class PassActivity : AppCompatActivity() {
                         ring.supporter -> getString(R.string.ring_supporters_only)
                         ring.starter -> getString(R.string.ring_from_start)
                         ring.calendar -> getString(R.string.ring_from_calendar)
+                        ring.winter -> getString(R.string.ring_from_winter)
                         ring.legendary -> getString(R.string.ring_legendary)
                         else -> getString(R.string.pass_tier, Rings.COMMON_TIER[ring?.id ?: ""] ?: 0)
                     }

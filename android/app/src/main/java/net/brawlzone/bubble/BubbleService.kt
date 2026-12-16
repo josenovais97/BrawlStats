@@ -100,7 +100,7 @@ class BubbleService : Service() {
         android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             handler.post {
                 when (key) {
-                    BubbleLook.KEY_SIZE, BubbleLook.KEY_FACE, BubbleLook.KEY_RING -> rebuildBubble()
+                    BubbleLook.KEY_SIZE, BubbleLook.KEY_FACE, BubbleLook.KEY_RING, Winter.KEY -> rebuildBubble()
                     // 1.42: a new theme repaints the ring and the panel's accent.
                     BubbleLook.KEY_THEME -> {
                         rebuildBubble()
@@ -688,6 +688,14 @@ class BubbleService : Service() {
             )
             if (ring.legendary) (ringView as Spinner).spin()
         }
+        // 2.1: a cap of snow over the holidays (Winter).
+        if (Winter.snows(this)) host.addView(
+            SnowCap(this, badge.toFloat()).apply {
+                elevation = dp(8).toFloat()
+                outlineProvider = null
+            },
+            FrameLayout.LayoutParams(badge + pad * 2, badge + pad * 2).apply { setMargins(-pad, -pad, -pad, -pad) },
+        )
 
         val params = WindowManager.LayoutParams(
             badge + pad * 2,

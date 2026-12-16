@@ -34,6 +34,8 @@ object Rings {
         val calendar: Boolean = false,
         /** 1.53: a monthly Supporter ring, out from this day (ISO date); null is out already. */
         val from: String? = null,
+        /** 2.1: the winter ring, given to everyone who opens the app over the holidays (Winter). */
+        val winter: Boolean = false,
     )
 
     /**
@@ -106,6 +108,15 @@ object Rings {
         calendar = true,
     )
 
+    /** The Snowfall ring (2.1): ice with snowflakes on it. From 18 December to 6 January, kept for good. */
+    val SNOWFALL = Ring(
+        "snowfall",
+        R.string.ring_snowfall,
+        intArrayOf(0xFF9FE0FF.toInt(), 0xFFFFFFFF.toInt(), 0xFF2F7FD0.toInt(), 0xFF9FE0FF.toInt()),
+        legendary = true,
+        winter = true,
+    )
+
     /**
      * Bubble Supporter's other rings (1.51): cut diamonds, wings of fire, a
      * dark sun; 1.53 (owner: "more cool rings supporters only"): cherry
@@ -143,10 +154,10 @@ object Rings {
     fun next(today: java.time.LocalDate = java.time.LocalDate.now()): Pair<Ring, java.time.LocalDate>? =
         MONTHLY.firstOrNull { !out(it, today) }?.let { it to java.time.LocalDate.parse(it.from) }
 
-    val ALL: List<Ring> get() = SUPPORTERS + listOf(PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE
+    val ALL: List<Ring> get() = SUPPORTERS + listOf(PRISM, SUNRISE, SNOWFALL) + COMMON + LEGENDARY + ROOKIE
 
     /** Every ring there is, out or not, so a ring worn by id always resolves. */
-    private val KNOWN = SUPPORTER_RINGS + MONTHLY + listOf(PRISM, SUNRISE) + COMMON + LEGENDARY + ROOKIE
+    private val KNOWN = SUPPORTER_RINGS + MONTHLY + listOf(PRISM, SUNRISE, SNOWFALL) + COMMON + LEGENDARY + ROOKIE
 
     /** The tier each common ring comes from. */
     val COMMON_TIER = mapOf("spark" to 2, "ember" to 4, "frost" to 6, "toxic" to 8)

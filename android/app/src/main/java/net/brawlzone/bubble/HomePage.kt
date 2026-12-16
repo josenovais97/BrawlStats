@@ -221,6 +221,12 @@ internal fun MainActivity.paintHomeTiles() {
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(r.url))) }
         }
     }
+    // 2.1: a draft against the app (Outdraft).
+    tiles += HomeTile(
+        getString(R.string.od_title),
+        Outdraft.best(this).let { if (it > 0) "${getString(R.string.od_best)}: $it" else getString(R.string.od_sub) },
+        R.drawable.fk_draft, 0xFFB0324A.toInt(), lit = Outdraft.played(this) == 0,
+    ) { OutdraftActivity.open(this, "home") }
     box.removeAllViews()
     box.addView(homeGrid(tiles))
     gameType(box)

@@ -25,26 +25,21 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 68
-    /** 2.1 changes nothing to tell about, so someone who skips 2.0 still reads its lines. */
-    private const val STILL_FOR = 69
+    private const val WRITTEN_FOR = 69
 
     /** The lines of this version: a picture, the words, and whether it is a Supporter's. */
-    private fun lines(context: Context): List<Triple<Int, String, Boolean>> = listOf(
-        Triple(R.drawable.ic_brawlers, context.getString(R.string.news_card), false),
-        Triple(R.drawable.fk_battles, context.getString(R.string.news_panel), false),
-        Triple(R.drawable.fk_map, context.getString(R.string.news_climb), false),
-        Triple(R.drawable.fk_calendar, context.getString(R.string.news_calendar), false),
-        Triple(R.drawable.fk_eyes, context.getString(R.string.news_met), false),
-        Triple(R.mipmap.ic_launcher, context.getString(R.string.news_icons), false),
-        Triple(R.drawable.fk_supporter, context.getString(R.string.sup_card), true),
-        Triple(R.drawable.fk_design, context.getString(R.string.sup_skins), true),
+    private fun lines(context: Context): List<Triple<Int, String, Boolean>> = listOfNotNull(
+        Triple(R.drawable.ic_brawlers, context.getString(R.string.news_levels), false),
+        Triple(R.drawable.fk_draft, context.getString(R.string.news_outdraft), false),
+        Triple(R.drawable.fk_club, context.getString(R.string.news_club), false),
+        Triple(R.drawable.fk_frost, context.getString(R.string.news_winter), false).takeIf { Winter.season() },
+        Triple(R.drawable.fk_supporter, context.getString(R.string.lvl_sup), true),
     )
 
     fun maybeShow(activity: MainActivity) {
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val code = BuildConfig.VERSION_CODE
-        if (code !in WRITTEN_FOR..STILL_FOR || p.getInt(KEY_SEEN, 0) >= WRITTEN_FOR) return
+        if (code != WRITTEN_FOR || p.getInt(KEY_SEEN, 0) >= WRITTEN_FOR) return
         val info = runCatching { activity.packageManager.getPackageInfo(activity.packageName, 0) }.getOrNull() ?: return
         // A new install: nothing is new to them. Remembered, so it never shows later either.
         if (info.firstInstallTime == info.lastUpdateTime || Account.tag(activity).isEmpty()) {
@@ -87,9 +82,9 @@ object News {
             }.below(2),
         )
         content.addView(
-            Ui.button(activity, activity.getString(R.string.card_home_open), gold = true) {
+            Ui.button(activity, activity.getString(R.string.news_open_levels), gold = true) {
                 dialog.dismiss()
-                PlayerCardActivity.open(activity, Account.tag(activity), "news")
+                LevelsActivity.open(activity, "news")
             },
         )
         content.addView(

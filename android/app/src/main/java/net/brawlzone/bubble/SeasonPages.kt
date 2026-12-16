@@ -33,6 +33,9 @@ internal object SeasonPages {
     var sort = 0
     var showAll = false
 
+    /** 2.1: the player's brawler levels (Levels), read once for each time the Brawlers page is drawn. */
+    var levels: Map<Int, Int> = emptyMap()
+
     /** The last look found no answer: the open page offers another instead of waiting on. */
     var failed = false
 }
@@ -429,6 +432,28 @@ private fun MainActivity.paintBrawlers(box: LinearLayout, data: SeasonData.Data?
         box.addView(Ui.text(this, getString(R.string.season_no_games), 14f, Ui.MUTED))
         return
     }
+    SeasonPages.levels = Levels.of(this, Account.tag(this)).associate { it.id to it.level }
+    val total = SeasonPages.levels.values.sum()
+    if (total > 0) box.addView(
+        Ui.row(this, 12).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setBackgroundResource(R.drawable.card_surface)
+            val p = Ui.px(this@paintBrawlers, 12)
+            setPadding(p, p, p, p)
+            addView(Ui.icon(this@paintBrawlers, R.drawable.ic_brawlers, 34))
+            addView(
+                Ui.column(this@paintBrawlers, 1).apply {
+                    addView(Ui.text(this@paintBrawlers, getString(R.string.lvl_title), 16.5f, bold = true, lines = 1))
+                    addView(Ui.text(this@paintBrawlers, getString(R.string.lvl_total), 12.5f, Ui.MUTED, lines = 1))
+                }.grow(),
+            )
+            addView(Ui.text(this@paintBrawlers, whole(total), 22f, Ui.GOLD, bold = true, lines = 1))
+            addView(Ui.icon(this@paintBrawlers, R.drawable.ic_next, 18))
+            isClickable = true
+            isFocusable = true
+            setOnClickListener { LevelsActivity.open(this@paintBrawlers, "season") }
+        }.below(0),
+    )
     val labels = listOf(R.string.sort_played, R.string.sort_wins, R.string.sort_kd)
     box.addView(
         Ui.row(this, 8).apply {
@@ -438,7 +463,7 @@ private fun MainActivity.paintBrawlers(box: LinearLayout, data: SeasonData.Data?
                     paintSeasonPages()
                 }.grow(),
             )
-        },
+        }.below(if (total > 0) 12 else 0),
     )
     val list = when (SeasonPages.sort) {
         // Five games before a rate counts, or one lucky game tops the list.
@@ -511,9 +536,11 @@ private fun MainActivity.brawlerRow(b: SeasonData.Row): View = Ui.row(this, 12).
     setOnClickListener { openBrawlerGames(b.id) }
     val p = Ui.px(this@brawlerRow, 9)
     setPadding(p, p, Ui.px(this@brawlerRow, 14), p)
-    val face = Ui.image(this@brawlerRow, 48, 13)
-    addView(face)
-    Ui.load(this@brawlerRow, face, b.icon)
+    // 2.1: in the frame of its level (Levels).
+    addView(
+        LevelFrameView(this@brawlerRow).apply { show(this@brawlerRow, b.icon, SeasonPages.levels[b.id] ?: 0, b.name) },
+        LinearLayout.LayoutParams(Ui.px(this@brawlerRow, 56), LinearLayout.LayoutParams.WRAP_CONTENT),
+    )
     addView(
         Ui.column(this@brawlerRow, 5).apply {
             addView(
