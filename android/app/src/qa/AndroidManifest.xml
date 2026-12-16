@@ -18,6 +18,18 @@
             android:exported="true"
             tools:replace="android:exported" />
         <activity
+            android:name=".WeeklyActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
+            android:name=".RedraftActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
+            android:name=".BattleActivity"
+            android:exported="true"
+            tools:replace="android:exported" />
+        <activity
             android:name=".SupporterActivity"
             android:exported="true"
             tools:replace="android:exported" />
