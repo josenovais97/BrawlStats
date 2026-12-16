@@ -163,7 +163,7 @@ class BattleActivity : AppCompatActivity() {
         addView(Ui.icon(this@BattleActivity, R.drawable.ic_next, 20))
         isClickable = true
         isFocusable = true
-        setOnClickListener { RedraftActivity.open(this@BattleActivity, tag, m.first.t) }
+        setOnClickListener { RedraftActivity.open(this@BattleActivity, this@BattleActivity.tag, m.first.t) }
     }.below(12)
 
     /** Players of this match from earlier ones: on which side they were, and how it went. */
