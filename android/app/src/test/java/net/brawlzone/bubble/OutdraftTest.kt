@@ -37,11 +37,14 @@ class OutdraftTest {
 
     @Test
     fun mastersThinksOfTheAnswer() {
-        // 12 is the strongest here, but 1 is still open and beats it: Masters leaves it alone.
-        val first = Outdraft.pick(data, board, "masters", emptyList(), emptyList(), ids, 3, Random(1))
-        assertEquals(11, first)
-        // With nothing left to answer it, the last pick is simply the best one.
-        assertEquals(12, Outdraft.pick(data, board, "masters", listOf(5, 6), listOf(7, 8, 9), listOf(2, 3, 12), 0, Random(1)))
+        // 12 is the strongest here, but 1 is still open and beats it: Masters leaves it alone, whatever the dice say.
+        for (seed in 1..20) {
+            val first = Outdraft.pick(data, board, "masters", emptyList(), emptyList(), ids, 3, Random(seed))
+            assertTrue("$first", first == 11 || first == 10)
+            // With nothing left to answer it, the last pick is one of the two best.
+            val last = Outdraft.pick(data, board, "masters", listOf(5, 6), listOf(7, 8, 9), listOf(2, 3, 12), 0, Random(seed))
+            assertTrue("$last", last == 12 || last == 3)
+        }
     }
 
     @Test

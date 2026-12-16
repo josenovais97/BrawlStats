@@ -17,7 +17,7 @@ import kotlin.random.Random
  * Everything comes in one answer a rank (`/api/bubble/outdraft`), kept for a
  * day, so a draft is played without the network. The opponent plays with the
  * numbers of the rank chosen: Mythic picks something good, Legendary one of
- * the best, Masters the best after thinking of the answer to it.
+ * the best, Masters one of the two best after thinking of the answer to them.
  */
 internal object Outdraft {
 
@@ -85,11 +85,12 @@ internal object Outdraft {
     fun pick(d: Data, b: Board, rank: String, mine: List<Int>, theirs: List<Int>, open: Collection<Int>, left: Int, random: Random): Int {
         val ranked = open.map { it to chance(d, b, mine + it, theirs) }.sortedByDescending { it.second }
         return when (rank) {
-            "masters" -> {
-                if (left == 0) return ranked.first().first
-                // The best of the good ones after the player's best answer to it.
-                ranked.take(9).maxByOrNull { (id, _) -> open.filter { it != id }.minOf { r -> chance(d, b, mine + id, theirs + r) } }!!.first
-            }
+            // One of the two best, after thinking of the player's best answer to each. Always the very best could
+            // hardly be beaten (played out 2026-12-16: 24% won with perfect picks; this way 45%, a good player 25%).
+            "masters" -> (
+                if (left == 0) ranked
+                else ranked.take(9).sortedByDescending { (id, _) -> open.filter { it != id }.minOfOrNull { r -> chance(d, b, mine + id, theirs + r) } ?: 0.0 }
+            ).take(2).random(random).first
             "legendary" -> ranked.take(3).random(random).first
             else -> ranked.take(8).random(random).first
         }
