@@ -151,9 +151,9 @@ android {
       // Empty = the automatic offer stays off and the Home gift card plays the
       // rewarded unit above instead.
       buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-9381565116085110/3824641340\"")
-      // The ad card in Games and Season (2.1): a native advanced unit the owner
-      // still has to make. Empty = no card, and the banner stays everywhere.
-      buildConfigField("String", "NATIVE_UNIT", "\"\"")
+      // The ad card in Games and Season (2.1): the owner's "Bubble card" unit,
+      // made 2026-12-16. Empty = no card, and the banner stays everywhere.
+      buildConfigField("String", "NATIVE_UNIT", "\"ca-app-pub-9381565116085110/6645478862\"")
     }
     /*
      * "Bubble Test" (1.40): a release build under its own package and name,
@@ -165,6 +165,9 @@ android {
     create("qa") {
       initWith(getByName("release"))
       applicationIdSuffix = ".test"
+      // Only for the emulator check of an app branch (bubble-wip.yml): its made-up
+      // players go in without root, on an image with the real Play Store.
+      isDebuggable = findProperty("bubbleCheck") == "1"
       versionNameSuffix = "-test"
       signingConfig = signingConfigs.getByName("qa")
       manifestPlaceholders["appLabel"] = "Bubble Test"

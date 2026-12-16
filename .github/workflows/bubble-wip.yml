@@ -55,7 +55,7 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace assemblePlayQa testPlayQaUnitTest 2>&1 | tee -a build.log
+          ./gradlew --no-daemon --stacktrace -PbubbleCheck=1 assemblePlayQa testPlayQaUnitTest 2>&1 | tee -a build.log
 
       - name: Publish the build log
         if: always()
