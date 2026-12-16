@@ -1118,4 +1118,8 @@
     <string name="news_club">Seluruh klubmu menurut elo, di Skuad</string>
     <string name="news_winter">Salju di gelembung dan cincin gratis, sampai 6 Januari</string>
     <string name="news_open_levels">Lihat levelku</string>
+    <string name="card_rank_first">Peringkat paling menentukan</string>
+    <string name="card_range">Kartu %1$s: %2$d sampai %3$d</string>
+    <string name="card_range_next">Kartu %1$s mulai dari %2$d</string>
+    <string name="news_card_rank">Kartu Pemain: kini peringkatmu paling menentukan</string>
 </resources>

@@ -1118,4 +1118,8 @@
     <string name="news_club">Seu clube inteiro por elo, em Galera</string>
     <string name="news_winter">Neve na bolha e um anel grátis, até 6 de janeiro</string>
     <string name="news_open_levels">Ver meus níveis</string>
+    <string name="card_rank_first">O rank pesa mais</string>
+    <string name="card_range">Cartas de %1$s: %2$d a %3$d</string>
+    <string name="card_range_next">Cartas de %1$s começam em %2$d</string>
+    <string name="news_card_rank">Cartas de jogador: agora seu rank pesa mais</string>
 </resources>

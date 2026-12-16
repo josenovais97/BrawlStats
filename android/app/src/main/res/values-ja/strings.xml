@@ -1118,4 +1118,8 @@
     <string name="news_club">クラブ全員のeloランキングをチームに</string>
     <string name="news_winter">バブルに雪と無料リング、1月6日まで</string>
     <string name="news_open_levels">自分のレベルを見る</string>
+    <string name="card_rank_first">いちばん大事なのはランク</string>
+    <string name="card_range">%1$sのカード：%2$d～%3$d</string>
+    <string name="card_range_next">%1$sのカードは%2$dから</string>
+    <string name="news_card_rank">プレイヤーカード：ランクがいちばん大事になりました</string>
 </resources>

@@ -1126,4 +1126,8 @@
     <string name="news_club">Your whole club ranked by elo, on Squad</string>
     <string name="news_winter">Snow on the bubble and a free ring, until January 6</string>
     <string name="news_open_levels">See my levels</string>
+    <string name="card_rank_first">Rank counts most</string>
+    <string name="card_range">%1$s cards: %2$d to %3$d</string>
+    <string name="card_range_next">%1$s cards start at %2$d</string>
+    <string name="news_card_rank">Player Cards: your rank counts most now</string>
 </resources>

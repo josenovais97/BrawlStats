@@ -1118,4 +1118,8 @@
     <string name="news_club">כל המועדון שלכם לפי elo, בחבורה</string>
     <string name="news_winter">שלג על הבועה וטבעת בחינם, עד 6 בינואר</string>
     <string name="news_open_levels">לרמות שלי</string>
+    <string name="card_rank_first">הדרגה הכי חשובה</string>
+    <string name="card_range">כרטיסים בדרגת %1$s: מ-%2$d עד %3$d</string>
+    <string name="card_range_next">כרטיסים בדרגת %1$s מתחילים ב-%2$d</string>
+    <string name="news_card_rank">כרטיסי שחקן: עכשיו הדרגה שלכם הכי חשובה</string>
 </resources>

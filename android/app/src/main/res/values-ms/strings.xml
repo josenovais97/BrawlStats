@@ -1118,4 +1118,8 @@
     <string name="news_club">Seluruh kelab anda mengikut elo, di Skuad</string>
     <string name="news_winter">Salji pada gelembung dan cincin percuma, hingga 6 Januari</string>
     <string name="news_open_levels">Lihat tahap saya</string>
+    <string name="card_rank_first">Pangkat paling penting</string>
+    <string name="card_range">Kad %1$s: %2$d hingga %3$d</string>
+    <string name="card_range_next">Kad %1$s bermula dari %2$d</string>
+    <string name="news_card_rank">Kad Pemain: kini pangkat anda paling penting</string>
 </resources>

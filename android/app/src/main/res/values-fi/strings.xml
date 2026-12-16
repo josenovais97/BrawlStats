@@ -1118,4 +1118,8 @@
     <string name="news_club">Koko kerhosi elon mukaan, Porukka-välilehdellä</string>
     <string name="news_winter">Lunta kuplan päällä ja ilmainen rengas 6. tammikuuta asti</string>
     <string name="news_open_levels">Katso tasoni</string>
+    <string name="card_rank_first">Taso painaa eniten</string>
+    <string name="card_range">%1$s-kortit: %2$d–%3$d</string>
+    <string name="card_range_next">%1$s-kortit alkavat luvusta %2$d</string>
+    <string name="news_card_rank">Pelaajakortit: tasosi painaa nyt eniten</string>
 </resources>

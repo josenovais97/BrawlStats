@@ -1118,4 +1118,8 @@
     <string name="news_club">Tout ton club classé par elo, dans Équipe</string>
     <string name="news_winter">De la neige sur la bulle et un anneau gratuit, jusqu\'au 6 janvier</string>
     <string name="news_open_levels">Voir mes niveaux</string>
+    <string name="card_rank_first">Le rang compte le plus</string>
+    <string name="card_range">Cartes %1$s : de %2$d à %3$d</string>
+    <string name="card_range_next">Les cartes %1$s commencent à %2$d</string>
+    <string name="news_card_rank">Cartes de joueur : ton rang compte désormais le plus</string>
 </resources>

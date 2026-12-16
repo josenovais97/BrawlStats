@@ -1118,4 +1118,8 @@
     <string name="news_club">ناديك كله مرتبًا حسب elo، في تبويب الفريق</string>
     <string name="news_winter">ثلج على الفقاعة وحلقة مجانية، حتى 6 يناير</string>
     <string name="news_open_levels">شاهد مستوياتي</string>
+    <string name="card_rank_first">الرتبة هي الأهم</string>
+    <string name="card_range">بطاقات رتبة %1$s: من %2$d إلى %3$d</string>
+    <string name="card_range_next">بطاقات رتبة %1$s تبدأ من %2$d</string>
+    <string name="news_card_rank">بطاقات اللاعب: رتبتك هي الأهم الآن</string>
 </resources>

@@ -1118,4 +1118,8 @@
     <string name="news_club">Tutto il tuo club per elo, in Squadra</string>
     <string name="news_winter">Neve sulla bolla e un anello gratis, fino al 6 gennaio</string>
     <string name="news_open_levels">Vedi i miei livelli</string>
+    <string name="card_rank_first">Il grado conta di più</string>
+    <string name="card_range">Carte %1$s: da %2$d a %3$d</string>
+    <string name="card_range_next">Le carte %1$s partono da %2$d</string>
+    <string name="news_card_rank">Carte giocatore: ora il tuo grado conta di più</string>
 </resources>

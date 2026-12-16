@@ -1118,4 +1118,8 @@
     <string name="news_club">Cały twój klub według elo, w Ekipie</string>
     <string name="news_winter">Śnieg na bańce i darmowy pierścień, do 6 stycznia</string>
     <string name="news_open_levels">Zobacz moje poziomy</string>
+    <string name="card_rank_first">Najbardziej liczy się ranga</string>
+    <string name="card_range">Karty rangi %1$s: od %2$d do %3$d</string>
+    <string name="card_range_next">Karty rangi %1$s zaczynają się od %2$d</string>
+    <string name="news_card_rank">Karty gracza: teraz najbardziej liczy się ranga</string>
 </resources>

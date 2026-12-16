@@ -1118,4 +1118,8 @@
     <string name="news_club">Todo tu club por elo, en Grupo</string>
     <string name="news_winter">Nieve en la burbuja y un anillo gratis, hasta el 6 de enero</string>
     <string name="news_open_levels">Ver mis niveles</string>
+    <string name="card_rank_first">El rango es lo que más cuenta</string>
+    <string name="card_range">Cartas de %1$s: de %2$d a %3$d</string>
+    <string name="card_range_next">Las cartas de %1$s empiezan en %2$d</string>
+    <string name="news_card_rank">Cartas de jugador: ahora tu rango es lo que más cuenta</string>
 </resources>

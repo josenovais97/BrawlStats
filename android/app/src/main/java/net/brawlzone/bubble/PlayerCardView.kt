@@ -345,14 +345,15 @@ internal class PlayerCardView(context: Context, private val compact: Boolean = f
     /** The overall, its rank and name, the kind of player, six numbers. */
     private fun words(canvas: Canvas, d: Rating.Data) {
         big(canvas, if (d.ready) (counting ?: d.overall).toString() else "–", 74f, 96f, 82f)
-        badge(canvas, 74f, 134f, 54f)
+        badge(canvas, 74f, 139f, 68f)
         name(canvas, d.name, 160f, 312f, 33f, 262f)
         type.typeface = words
         type.textAlign = Paint.Align.CENTER
         type.color = finish.metal[1]
         type.textSize = 16.5f
         type.clearShadowLayer()
-        val label = if (d.ready) context.getString(Rating.type(d.type)) else ""
+        // 2.1: the rank in words too, since it counts most.
+        val label = listOfNotNull(d.rank, if (d.ready) context.getString(Rating.type(d.type)) else null).joinToString(" · ")
         fit(type, label, 250f, 11f)
         canvas.drawText(label, 160f, 334f, type)
         for ((i, stat) in d.stats.withIndex()) {

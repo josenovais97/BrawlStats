@@ -1118,4 +1118,8 @@
     <string name="news_club">Bütün kulübün elo sırasıyla, Ekip sekmesinde</string>
     <string name="news_winter">Baloncukta kar ve ücretsiz bir halka, 6 Ocak\'a kadar</string>
     <string name="news_open_levels">Seviyelerimi gör</string>
+    <string name="card_rank_first">En önemlisi rütbe</string>
+    <string name="card_range">%1$s kartları: %2$d ile %3$d arası</string>
+    <string name="card_range_next">%1$s kartları %2$d ile başlar</string>
+    <string name="news_card_rank">Oyuncu Kartları: artık en önemlisi rütben</string>
 </resources>

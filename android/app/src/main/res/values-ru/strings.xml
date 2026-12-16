@@ -1118,4 +1118,8 @@
     <string name="news_club">Весь твой клуб по эло, в «Отряде»</string>
     <string name="news_winter">Снег на пузыре и бесплатное кольцо, до 6 января</string>
     <string name="news_open_levels">Мои уровни</string>
+    <string name="card_rank_first">Важнее всего ранг</string>
+    <string name="card_range">Карты ранга «%1$s»: от %2$d до %3$d</string>
+    <string name="card_range_next">Карты ранга «%1$s» начинаются с %2$d</string>
+    <string name="news_card_rank">Карты игрока: теперь важнее всего ранг</string>
 </resources>

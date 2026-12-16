@@ -1118,4 +1118,8 @@
     <string name="news_club">整個戰隊的 elo 排名，就在「小隊」</string>
     <string name="news_winter">懸浮球上的雪和免費光環，到 1 月 6 日</string>
     <string name="news_open_levels">查看我的等級</string>
+    <string name="card_rank_first">段位最重要</string>
+    <string name="card_range">%1$s卡：%2$d 到 %3$d</string>
+    <string name="card_range_next">%1$s卡從 %2$d 起</string>
+    <string name="news_card_rank">玩家卡：現在段位最重要</string>
 </resources>

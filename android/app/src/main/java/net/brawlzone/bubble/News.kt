@@ -32,6 +32,7 @@ object News {
         Triple(R.drawable.ic_brawlers, context.getString(R.string.news_levels), false),
         Triple(R.drawable.fk_draft, context.getString(R.string.news_outdraft), false),
         Triple(R.drawable.fk_club, context.getString(R.string.news_club), false),
+        Triple(R.drawable.ic_ranked, context.getString(R.string.news_card_rank), false),
         Triple(R.drawable.fk_frost, context.getString(R.string.news_winter), false).takeIf { Winter.season() },
         Triple(R.drawable.fk_supporter, context.getString(R.string.lvl_sup), true),
     )

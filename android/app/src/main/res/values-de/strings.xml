@@ -1118,4 +1118,8 @@
     <string name="news_club">Dein ganzer Club nach Elo, unter Squad</string>
     <string name="news_winter">Schnee auf der Bubble und ein kostenloser Ring, bis 6. Januar</string>
     <string name="news_open_levels">Meine Level ansehen</string>
+    <string name="card_rank_first">Der Rang zählt am meisten</string>
+    <string name="card_range">%1$s-Karten: %2$d bis %3$d</string>
+    <string name="card_range_next">%1$s-Karten beginnen bei %2$d</string>
+    <string name="news_card_rank">Spielerkarten: Dein Rang zählt jetzt am meisten</string>
 </resources>

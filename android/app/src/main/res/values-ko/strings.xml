@@ -1118,4 +1118,8 @@
     <string name="news_club">클럽 전체 elo 순위를 팀 탭에서</string>
     <string name="news_winter">버블 위의 눈과 무료 링, 1월 6일까지</string>
     <string name="news_open_levels">내 레벨 보기</string>
+    <string name="card_rank_first">등급이 가장 중요해요</string>
+    <string name="card_range">%1$s 카드: %2$d~%3$d</string>
+    <string name="card_range_next">%1$s 카드는 %2$d부터</string>
+    <string name="news_card_rank">플레이어 카드: 이제 등급이 가장 중요해요</string>
 </resources>

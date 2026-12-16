@@ -1118,4 +1118,8 @@
     <string name="news_club">Cả câu lạc bộ của bạn xếp theo elo, ở Đội</string>
     <string name="news_winter">Tuyết trên bong bóng và một vòng miễn phí, đến 6 tháng 1</string>
     <string name="news_open_levels">Xem cấp của tôi</string>
+    <string name="card_rank_first">Hạng quan trọng nhất</string>
+    <string name="card_range">Thẻ %1$s: từ %2$d đến %3$d</string>
+    <string name="card_range_next">Thẻ %1$s bắt đầu từ %2$d</string>
+    <string name="news_card_rank">Thẻ người chơi: giờ hạng của bạn quan trọng nhất</string>
 </resources>
