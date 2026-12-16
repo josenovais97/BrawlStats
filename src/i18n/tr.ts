@@ -5881,4 +5881,6 @@ export const TR: Record<string, string> = {
     "Bu seviyeleri paylaş",
   "Win Ranked games with a brawler to level it up. New frames at levels 5, 10 and 15.":
     "Bir savaşçıyla Aşamalı maç kazan, seviyesi yükselsin. 5, 10 ve 15. seviyelerde yeni çerçeveler.",
+  "The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.":
+    "Uygulamadaki Haftalık Outdraft'ta bitirdiğin draftlar (savaşçıların ve puanların) da oyuncu etiketinle gönderilir; böylece arkadaşlarının uygulamaları gösterebilir ve sıran hesaplanabilir. Beş hafta sonra silinir.",
 };

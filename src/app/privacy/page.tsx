@@ -38,7 +38,7 @@ const NOTHING = [
 ];
 
 /** Bump when the policy text changes; shown at the bottom of the page. */
-const UPDATED = '2026-12-03T00:00:00Z';
+const UPDATED = '2026-12-16';
 
 export default function PrivacyPage() {
   const t = getT(requestLocale());
@@ -276,6 +276,8 @@ export default function PrivacyPage() {
               {/* 1.47 (2026-11-30): the Supporter badge friends' apps show; profile and share cards since 2026-12-02. */}
               <p>{t('Since version 1.47, so your friends\' apps, your brawlzone.net profile, your share cards and the app\'s Supporter wall can show your Supporter badge, the app sends brawlzone.net your player tag, the status, cover brawler and theme you pick (if any) and a code that identifies the purchase. We store only a hash of that code. Turn off "Show my Supporter badge" in the app\'s settings and all of it is deleted.')}</p>
               <p>{t("Friend challenges you send or receive in the app, and the daily challenge puzzles you finish there, are sent with your player tag so your friends' apps can show them. Challenges are deleted after 30 days and puzzle results after 14.")}</p>
+              {/* 2.2 (2026-12-16): Weekly Outdraft. */}
+              <p>{t("The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.")}</p>
             </div>
           </div>
         </div>

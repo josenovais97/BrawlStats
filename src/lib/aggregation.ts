@@ -820,6 +820,11 @@ export async function seedSamplePool(): Promise<{ seeded: number; ranked: string
  * against a high-water mark of 25.6 GB: the valve goes back to being an
  * emergency brake. Nightly dumps leave the raw tables out, so they grow from
  * ~0.3 GB to roughly 0.8 GB. storage-pressure.test.ts pins the 24 GB.
+ *
+ * Re-derived 2026-12-16 for RANKED_DAYS_KEPT: every window is full by now and
+ * the database is 17 GB (raw 9.3, snapshots 4.0, player roll-up 2.0 at 45
+ * days = 43 MB a day, a third of it Ranked rows). Keeping those rows 180 days
+ * adds 135 x ~14.5 MB = ~2 GB by May 2027: ~19 GB, under the 24 above.
  */
 const STORAGE_LIMIT_BYTES = 32 * 1024 * 1024 * 1024;
 
@@ -1589,6 +1594,9 @@ export async function pruneOldSamples(): Promise<number> {
     // Bubble friend challenges and daily results (2026-12-02): the app shows days, not months.
     await prisma.$executeRaw`DELETE FROM bubble_challenges WHERE ends_at < now() - interval '30 days'`;
     await prisma.$executeRaw`DELETE FROM bubble_daily WHERE day < current_date - 14`;
+    // Weekly Outdraft: scores of five weeks, and the boards they were drafted on.
+    await prisma.$executeRaw`DELETE FROM bubble_weekly WHERE week < current_date - 35`;
+    await prisma.$executeRaw`DELETE FROM bubble_weekly_boards WHERE week < current_date - 35`;
 
     // Elo per win, per rank and day (2026-11-06): a few rows a day; the panel reads 14 days.
     await prisma.$executeRaw`DELETE FROM ranked_elo_rates WHERE day < current_date - 60`;

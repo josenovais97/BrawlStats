@@ -5,13 +5,12 @@ import { getBrawlerArtMap } from '@/lib/brawler-catalog';
 import { getPlayer } from '@/lib/bs-api';
 import { appNames } from '@/lib/bubble-app-l10n';
 import { type CoachGame, parseCoachGame } from '@/lib/coach';
-import { coachGames } from '@/lib/coach-data';
+import { coachGames, readyFor } from '@/lib/coach-data';
 import { isOptedOut } from '@/lib/opted-out';
 import { okResponse } from '@/lib/route-helpers';
 import { SITE_URL } from '@/lib/site';
 import { normalizeTag } from '@/lib/tags';
 import type { BABrawler } from '@/types/brawlapi';
-import type { BSPlayerBrawler } from '@/types/brawlstars';
 
 /**
  * The coach in the Bubble app's Battle History (1.51, 2026-12-10).
@@ -28,8 +27,6 @@ import type { BSPlayerBrawler } from '@/types/brawlstars';
 export const dynamic = 'force-dynamic';
 
 const MAX_GAMES = 12;
-/** From Mythic a Ranked brawler has to be power 11; anywhere else one nearly there will do. */
-const MYTHIC = 13;
 
 export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams;
@@ -48,9 +45,7 @@ export async function GET(request: NextRequest) {
   // Without the roster any brawler could be named, owned or not, so the app asks again later.
   if (!player) return Response.json({ error: 'player' }, { status: 503 });
 
-  const at = (power: number) => new Set(player.brawlers.filter((b: BSPlayerBrawler) => b.power >= power).map((b) => b.id));
-  const ready = { mythic: at(11), rest: at(9) };
-  const reads = await coachGames(games, (g) => (g.tier >= MYTHIC ? ready.mythic : ready.rest)).catch(() => null);
+  const reads = await coachGames(games, readyFor(player.brawlers)).catch(() => null);
   if (!reads) return Response.json({ error: 'data' }, { status: 503 });
 
   const byGame = new Map(games.map((g, i) => [g, reads[i]]));

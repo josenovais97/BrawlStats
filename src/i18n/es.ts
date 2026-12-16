@@ -5881,4 +5881,6 @@ export const ES: Record<string, string> = {
     "Compartir estos niveles",
   "Win Ranked games with a brawler to level it up. New frames at levels 5, 10 and 15.":
     "Gana partidas de Competitivo con un brawler para subirlo de nivel. Marcos nuevos en los niveles 5, 10 y 15.",
+  "The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.":
+    "Los drafts que terminas en el Outdraft semanal de la app (tus brawlers y tus puntos) también se envían con tu tag de jugador, para que las apps de tus amigos los muestren y se calcule tu puesto. Se borran a las cinco semanas.",
 };

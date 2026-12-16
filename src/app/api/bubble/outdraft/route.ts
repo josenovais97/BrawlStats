@@ -1,14 +1,11 @@
 import type { NextRequest } from 'next/server';
 
-import { brawlerIconUrl, getGameModeMap, getMaps, modeLabel } from '@/lib/brawlapi';
 import { getBrawlerArtMap } from '@/lib/brawler-catalog';
-import { appNames, localRank } from '@/lib/bubble-app-l10n';
 import { OUTDRAFT_RANKS, outdraftEdges, outdraftMap } from '@/lib/outdraft';
-import { bracketIconUrl } from '@/lib/rank-brackets';
+import { outdraftView } from '@/lib/outdraft-view';
 import { okResponse } from '@/lib/route-helpers';
-import { SITE_URL } from '@/lib/site';
 import { getBracketMapPicks, getBracketRoster, getPairingReader } from '@/lib/stats';
-import type { BABrawler, BAGameMode, BAMap } from '@/types/brawlapi';
+import type { BABrawler } from '@/types/brawlapi';
 
 /**
  * GET /api/bubble/outdraft?rank=mythic|legendary|masters&lang= — everything
@@ -18,16 +15,11 @@ import type { BABrawler, BAGameMode, BAMap } from '@/types/brawlapi';
  */
 export const dynamic = 'force-dynamic';
 
-const absolute = (url: string | null | undefined) => (!url ? null : url.startsWith('http') ? url : `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`);
-
 export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams;
   const rank = OUTDRAFT_RANKS.find((r) => r.slug === q.get('rank')) ?? OUTDRAFT_RANKS[0];
-  const [name, modeMeta, art, mapMeta, picks, roster, reader] = await Promise.all([
-    appNames(q.get('lang')),
-    getGameModeMap().catch(() => new Map<string, BAGameMode>()),
+  const [art, picks, roster, reader] = await Promise.all([
     getBrawlerArtMap().catch(() => new Map<number, BABrawler>()),
-    getMaps().catch(() => [] as BAMap[]),
     getBracketMapPicks(rank.id, 60).catch(() => []),
     getBracketRoster(rank.id).catch(() => null),
     getPairingReader('enemy', 21, rank.id).catch(() => null),
@@ -41,24 +33,5 @@ export async function GET(request: NextRequest) {
   const maps = picks.map((m) => outdraftMap(m, overall)).filter((m) => m !== null);
   const ids = [...new Set(maps.flatMap((m) => m.pool))].sort((a, b) => a - b);
 
-  // By letters and digits only: the two sources write "Belle's Rock" with different apostrophes.
-  const key = (n: string) => n.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const pictures = new Map(mapMeta.map((m) => [key(m.name), m.imageUrl]));
-  return okResponse(
-    {
-      rank: rank.slug,
-      // Every opponent, in the app's language, for the screen they are chosen on.
-      ranks: OUTDRAFT_RANKS.map((r) => ({ slug: r.slug, n: localRank(r.icon, name), i: absolute(bracketIconUrl(r)) })),
-      modes: Object.fromEntries(
-        [...new Set(maps.map((m) => m.m))].map((m) => {
-          const meta = modeMeta.get(m.toLowerCase());
-          return [m, { n: name(modeLabel(modeMeta, m)), i: absolute(meta?.imageUrl), c: meta?.color ?? null }];
-        }),
-      ),
-      maps: maps.map((m) => ({ ...m, n: name(m.k), i: absolute(pictures.get(key(m.k))) })),
-      brawlers: ids.map((id) => ({ id, n: name(art.get(id)?.name ?? ''), i: absolute(art.get(id)?.imageUrl ?? brawlerIconUrl(id)) })),
-      vs: outdraftEdges(ids, (id) => reader([id])),
-    },
-    21_600,
-  );
+  return okResponse(await outdraftView({ rank: rank.slug, maps, ids, vs: outdraftEdges(ids, (id) => reader([id])) }, q.get('lang')), 21_600);
 }

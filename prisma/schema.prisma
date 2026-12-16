@@ -1062,3 +1062,28 @@ model BubbleDaily {
   @@index([day])
   @@map("bubble_daily")
 }
+
+/// Weekly Outdraft in the Bubble app (2026-12-16, lib/weekly-draft-data): the
+/// five maps of a week with the numbers they were made with.
+model BubbleWeeklyBoard {
+  week      DateTime @id @db.Date
+  data      Json
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("bubble_weekly_boards")
+}
+
+/// A player's first draft on one map of a week. Points 0-1000, the three
+/// brawlers picked. Deleted after five weeks.
+model BubbleWeekly {
+  tag       String
+  week      DateTime @db.Date
+  map       Int
+  points    Int
+  picks     Int[]
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@id([tag, week, map])
+  @@index([week])
+  @@map("bubble_weekly")
+}

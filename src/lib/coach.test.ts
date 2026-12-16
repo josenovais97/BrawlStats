@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { type CoachGame, coachGame, type CoachReads, parseCoachGame } from '@/lib/coach';
+import { type CoachGame, coachGame, type CoachReads, parseCoachGame, redraftGame } from '@/lib/coach';
 import type { CounterScore } from '@/lib/stats';
 
 const id = (n: number) => 16_000_000 + n;
@@ -90,4 +90,19 @@ test('a game out of the address', () => {
   assert.deepEqual(parseCoachGame('Hideout~0~1,2,3~4,5,6~')?.bans, []);
   for (const bad of ['', 'Hideout', 'Hideout~16~1,2~4,5,6~', 'Hideout~99~1,2,3~4,5,6~', '~16~1,2,3~4,5,6~', 'Hideout~16~1,2,x~4,5,6~', 'H~16~1,2,3~4,5,6~-1'])
     assert.equal(parseCoachGame(bad), null, bad);
+});
+
+test('redraft: every free brawler for each of the three, at the coach’s own number', () => {
+  const numbers = reads({ ...even, 8: 0.6 }, [[9, 4, 12], [9, 5, 6], [4, 9, -12]]);
+  const coach = coachGame(game(), numbers, null)!;
+  const r = redraftGame(game(), numbers, new Set([id(1), id(9)]))!;
+  assert.equal(r.chance, coach.chance);
+  assert.deepEqual(r.slots.map((s) => s.id), game().mine);
+  // The player's own place: only a brawler they own. A team-mate's: any that was free.
+  assert.deepEqual(r.slots[0].tries.map((t) => t.id), [id(9)]);
+  assert.deepEqual(r.slots[1].tries.map((t) => t.id).sort(), [id(8), id(9)]);
+  assert.deepEqual(r.slots[0].tries[0].b, [id(4), id(5)]);
+  // The same swap, the same chance as the coach gives it.
+  assert.equal(r.slots[0].tries[0].c, coach.better.find((p) => p.id === id(9))!.chance);
+  assert.equal(r.slots[1].tries.find((t) => t.id === id(8))!.m, 60);
 });

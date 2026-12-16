@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { coachGame, type CoachGame, type CoachRead } from '@/lib/coach';
+import { coachGame, type CoachGame, type CoachRead, type CoachReads, redraftGame, type RedraftRead } from '@/lib/coach';
 import { bracketForTier } from '@/lib/rank-brackets';
 import {
   getBracketMapPicks,
@@ -37,11 +37,35 @@ async function rankReads(bracket: number | undefined) {
   return { maps, against, beside, overall };
 }
 
+/** From Mythic a Ranked brawler has to be power 11; anywhere else one nearly there will do. */
+const MYTHIC = 13;
+
+/** The brawlers a player could have picked in a game, by how far they are upgraded. */
+export function readyFor(brawlers: readonly { id: number; power: number }[]): (game: CoachGame) => Set<number> {
+  const at = (power: number) => new Set(brawlers.filter((b) => b.power >= power).map((b) => b.id));
+  const ready = { mythic: at(11), rest: at(9) };
+  return (game) => (game.tier >= MYTHIC ? ready.mythic : ready.rest);
+}
+
 export async function coachGames(
   games: CoachGame[],
   /** The brawlers the player could have picked in this game, or null for any. */
   owned: (game: CoachGame) => Set<number> | null,
 ): Promise<(CoachRead | null)[]> {
+  const reads = await gameReads(games);
+  return games.map((game, i) => {
+    const r = reads[i];
+    return r && coachGame(game, r, owned(game));
+  });
+}
+
+/** One lost draft to play with, the coach's numbers for every swap. */
+export async function redraft(game: CoachGame, owned: Set<number> | null): Promise<RedraftRead | null> {
+  const [reads] = await gameReads([game]);
+  return reads && redraftGame(game, reads, owned);
+}
+
+async function gameReads(games: CoachGame[]): Promise<(CoachReads | null)[]> {
   const bracketOf = (g: CoachGame) => bracketForTier(g.tier)?.id;
   const brackets = [...new Set(games.map(bracketOf))];
   const maps = [...new Set(games.map((g) => g.map))];
@@ -64,10 +88,6 @@ export async function coachGames(
       ranked && (game.tier > 0 || trophy.length < 6)
         ? ranked.picks.map((p) => ({ brawlerId: p.brawlerId, battles: p.decidedSampleSize, winRate: p.winRate, adjusted: p.score }))
         : trophy;
-    return coachGame(
-      game,
-      { mapForm: new Map(rows.map((r) => [r.brawlerId, r])), overall: rank.overall, against: rank.against, beside: rank.beside },
-      owned(game),
-    );
+    return { mapForm: new Map(rows.map((r) => [r.brawlerId, r])), overall: rank.overall, against: rank.against, beside: rank.beside };
   });
 }

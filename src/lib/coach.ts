@@ -167,6 +167,71 @@ export function coachGame(game: CoachGame, reads: CoachReads, owned: Set<number>
   };
 }
 
+/** One brawler tried in a lost draft, for the app's Redraft (2.2). */
+export interface RedraftTry {
+  id: number;
+  /** The draft's chance with it in that place, 0-100. */
+  c: number;
+  /** Its win rate on the map, 0-100, or null when the map has too few games of it. */
+  m: number | null;
+  /** The enemy picks it does well against, best first. */
+  b: number[];
+}
+
+export interface RedraftRead {
+  /** The draft as it was, 0-100: the coach's own number. */
+  chance: number;
+  /** For each of the player's three, in the game's order: every brawler that could have stood there. */
+  slots: { id: number; m: number | null; tries: RedraftTry[] }[];
+}
+
+/**
+ * "Redraft a loss" (Bubble 2.2, owner 2026-12-16): the same draft with one of
+ * the player's three swapped, for every brawler that was neither banned nor
+ * taken. The player's own place takes only brawlers they own (`owned`); a
+ * team-mate's could have been anyone's. The numbers are the coach's, so a
+ * swap here reads the same as the coach's advice on it.
+ */
+export function redraftGame(game: CoachGame, reads: CoachReads, owned: Set<number> | null): RedraftRead | null {
+  if (game.mine.length !== 3 || game.theirs.length !== 3) return null;
+  const counters = steady(reads.against(game.theirs));
+  const chanceOf = (myIds: number[]): number | null => {
+    const read = draftChance({ myIds, theirIds: game.theirs, mapForm: reads.mapForm, overall: reads.overall, counters, countered: steady(reads.against(myIds)) });
+    return read ? one(read.chance * 100) : null;
+  };
+  const chance = chanceOf(game.mine);
+  if (chance === null) return null;
+
+  const versus = game.theirs.map((id) => [id, steady(reads.against([id]))] as const);
+  const beats = (id: number) =>
+    versus
+      .map(([other, scores]) => ({ other, edge: (scores.get(id)?.edge ?? 0) * 100 }))
+      .filter((e) => e.edge >= MIN_REASON)
+      .sort((a, b) => b.edge - a.edge)
+      .map((e) => e.other);
+  const onMap = (id: number) => {
+    const form = reads.mapForm.get(id);
+    return form && form.battles >= MIN_MAP_GAMES ? one(form.adjusted * 100) : null;
+  };
+
+  const taken = new Set([...game.mine, ...game.theirs, ...game.bans]);
+  const pool = [...new Set<number>([...reads.mapForm.keys(), ...reads.overall.keys()])].filter((id) => !taken.has(id));
+  return {
+    chance,
+    slots: game.mine.map((was, i) => ({
+      id: was,
+      m: onMap(was),
+      tries: pool
+        .filter((id) => i > 0 || owned === null || owned.has(id))
+        .flatMap((id) => {
+          const c = chanceOf(game.mine.map((x, j) => (j === i ? id : x)));
+          return c === null ? [] : [{ id, c, m: onMap(id), b: beats(id) }];
+        })
+        .sort((a, b) => b.c - a.c || a.id - b.id),
+    })),
+  };
+}
+
 const ID = 16_000_000;
 
 /**
