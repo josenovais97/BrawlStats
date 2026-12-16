@@ -15,6 +15,7 @@ APP = 'net.brawlzone.bubble'
 ACT = f'{PKG}/{APP}.MainActivity'
 SVC = f'{PKG}/{APP}.BubbleService'
 OUT = 'out'
+T0 = time.time()
 # Which parts run: screens, bubble, rings (2026-12-09: the third run only re-shot the rings).
 HERE = 'deploy/app-footage'
 
@@ -40,7 +41,7 @@ def shot(name):
     say('shot', name, len(png))
 
 
-def nodes(tries=3):
+def nodes(tries=2):
     for _ in range(tries):
         sh('rm -f /sdcard/u.xml')  # a screen that never stops moving gives no dump: not the last one's
         sh('uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1', t=25)
@@ -99,7 +100,7 @@ def record(name, seconds, act):
 
 
 def step(name, f):
-    say('---', name)
+    say('---', name, round(time.time() - T0), 's in')
     for go in (1, 2):
         try:
             f()
@@ -228,6 +229,23 @@ bb['players'][own] = bb['players'][own] + older(bb['players'][own])
 kept.update(games=bb['players'][own][:60], more=False, count=2840, since='2026-09-02T18:00:00Z')
 
 
+badge = {}
+for r in film['routes']:
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get('rankIcon') and o.get('rank'):
+                badge[o['rank']] = o['rankIcon']
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(r['body'])
+def badge_of(rank):
+    return badge.get(rank) or OPP.get(rank.split()[0])
+
+
+OPP = {r['n']: r['i'] for r in json.load(open(f'{HERE}/outdraft-mythic.json'))['ranks']}
+
+
 def card(tag, name, rank, ri, b, bn, art, overall, kind, scores, theme=None, sup=False):
     tops = {99: 1, 95: 4, 90: 9, 85: 17, 80: 27, 75: 38, 70: 49, 65: 60, 60: 71, 55: 80, 50: 88}
     return {'path': '/api/bubble/rating', 'q': {'tag': tag}, 'body': {
@@ -240,12 +258,19 @@ def card(tag, name, rank, ri, b, bn, art, overall, kind, scores, theme=None, sup
 
 ART = json.load(open(f'{HERE}/film_art.json'))
 cards = [
-    card(own, 'Nova', 'Mythic III', 14, 16000005, 'Spike', ART['Spike'], 84, 'damage', (86, 93, 81, 72, 84, 66), '', True),
-    card(friends[0], 'Kiro', 'Legendary I', 15, 16000011, 'Mortis', ART['Mortis'], 87, 'kills', (85, 74, 96, 63, 90, 58), 'galaxy', True),
-    card(friends[1], 'Luna', 'Mythic III', 14, 16000015, 'Piper', ART['Piper'], 79, 'survival', (72, 81, 70, 91, 68, 77)),
-    card(friends[2], 'Zed', 'Diamond II', 10, 16000014, 'Bo', ART['Bo'], 67, 'complete', (64, 66, 63, 69, 61, 70)),
-    card(friends[3], 'Mika', 'Masters I', 18, 16000023, 'Leon', ART['Leon'], 91, 'star', (93, 85, 90, 84, 97, 82), 'ruby', True),
+    card(own, 'Nova', 'Mythic III', 14, 16000005, 'Spike', ART['Spike'], 77, 'damage', (83, 90, 80, 72, 82, 70), '', True),
+    card(friends[0], 'Kiro', 'Legendary I', 15, 16000011, 'Mortis', ART['Mortis'], 82, 'kills', (84, 76, 94, 68, 88, 66), 'galaxy', True),
+    card(friends[1], 'Luna', 'Mythic III', 14, 16000015, 'Piper', ART['Piper'], 76, 'survival', (72, 80, 70, 88, 68, 77)),
+    card(friends[2], 'Zed', 'Gold III', 8, 16000014, 'Bo', ART['Bo'], 64, 'kills', (77, 78, 77, 76, 78, 59)),
+    card(friends[3], 'Mika', 'Masters I', 18, 16000023, 'Leon', ART['Leon'], 91, 'star', (93, 88, 92, 86, 98, 84), 'ruby', True),
 ]
+BANDS = [('Bronze', 40, 48), ('Silver', 49, 56), ('Gold', 57, 64), ('Diamond', 65, 71), ('Mythic', 72, 78), ('Legendary', 79, 86), ('Masters', 87, 94), ('Pro', 95, 99)]
+for c in cards:
+    k = min(c['body']['rankIndex'] // 3, 7)
+    n, f, t = BANDS[k]
+    c['body']['players'] = 8971
+    c['body']['rankIcon'] = badge_of(c['body']['rank'])
+    c['body']['card'].update(v=2, band={'from': f, 'to': t, 'rank': n, 'next': None if k == 7 else {'rank': BANDS[k + 1][0], 'from': BANDS[k + 1][1], 'icon': badge_of(BANDS[k + 1][0] + ' I')}})
 PRIZE = {'giveaway': 'gw2', 'draw': 9, 'prize': 'Whale Watch Nita', 'url': 'https://brawlzone.net/giveaway', 'until': '2026-12-31T20:00:00Z'}
 film['routes'] = cards + [r for r in film['routes'] if r['path'] not in ('/api/bubble/keep', '/api/bubble/kept', '/api/bubble/prize')] + [
     {'path': '/api/bubble/keep', 'body': {'ok': True, 'count': 2840, 'since': '2026-09-02T18:00:00Z'}},
@@ -255,20 +280,10 @@ film['routes'] = cards + [r for r in film['routes'] if r['path'] not in ('/api/b
 # 2.1: every brawler, the numbers Outdraft goes by and a made-up club.
 LEAGUE = [('Masters I', 18), ('Legendary III', 17), ('Legendary II', 16), ('Legendary I', 15), ('Mythic III', 14), ('Mythic II', 13), ('Mythic I', 12), ('Diamond III', 11), ('Diamond II', 10), ('Gold III', 8)]
 CLUB = ['Mika', 'Orbit', 'Kiro', 'Sunny', 'Pixel', 'Juno', 'Nova', 'Luna', 'Echo', 'Rook', 'Zed', 'Tango', 'Wisp', 'Comet']
-badge = {}
-for r in film['routes']:
-    def walk(o):
-        if isinstance(o, dict):
-            if o.get('rankIcon') and o.get('rank'):
-                badge[o['rank']] = o['rankIcon']
-            for v in o.values(): walk(v)
-        elif isinstance(o, list):
-            for v in o: walk(v)
-    walk(r['body'])
 say('badges', badge)
 BADGES = ''
 club = {'club': {'name': 'Night Shift', 'members': [
-    {'key': f'm{i}', 'name': n, 'elo': None if i > 12 else 8412 - i * 431, 'rank': None if i > 12 else LEAGUE[min(i * 3 // 4, 9)][0], 'rankIcon': None if i > 12 else badge.get(LEAGUE[min(i * 3 // 4, 9)][0])} for i, n in enumerate(CLUB)]}, 'you': 'm6'}
+    {'key': f'm{i}', 'name': n, 'elo': None if i > 12 else 8412 - i * 431, 'rank': None if i > 12 else LEAGUE[min(i * 3 // 4, 9)][0], 'rankIcon': None if i > 12 else badge_of(LEAGUE[min(i * 3 // 4, 9)][0])} for i, n in enumerate(CLUB)]}, 'you': 'm6'}
 club['club']['you'] = 'm6'
 film['routes'] += [{'path': '/api/bubble/club', 'body': club}, {'path': '/api/bubble/brawlers', 'body': json.load(open(f'{HERE}/brawlers.json'))}]
 film['routes'] += [{'path': '/api/bubble/outdraft', 'q': {'rank': r}, 'body': json.load(open(f'{HERE}/outdraft-{r}.json'))} for r in ('mythic', 'legendary', 'masters')]
@@ -600,6 +615,15 @@ def outdraft(k, deep=True):
     back()
 
 
+def cards21(k):
+    nav('home', wait=4); tap_xy(200 if RTL else 880, 620, wait=5); shot(f'{k}_card0')
+    for i in range(3):
+        swipe(1900, 900, 700); shot(f'{k}_card{i + 1}')
+    back()
+    if not RTL:
+        nav('squad', wait=4); top(); tap_xy(560, 620, wait=5); shot(f'{k}_vs0'); swipe(1900, 1000, 700); shot(f'{k}_vs1'); back()
+
+
 def season(k):
     nav('season', wait=7)
     tap(has='Brawlers', wait=5); shot(f'{k}_season_brawlers'); swipe(1800, 900, 600); shot(f'{k}_season_brawlers2'); top()
@@ -629,6 +653,7 @@ supporter_mode(False); card_days(True); levels_prefs()
 prefs('brawlzone-news', '<int name="seen_code" value="68" />')
 front(28)
 step('news', lambda: (shot('f_news'), tap(has='See my levels', wait=4), shot('f_news_levels'), back()))
+step('card', lambda: cards21('f'))
 step('levels', lambda: levels('f'))
 step('club', lambda: club('f'))
 step('switch', lambda: club_switch('f'))
@@ -637,7 +662,6 @@ step('season', lambda: season('f'))
 supporter_mode(True); levels_prefs(); front(15)
 step('sup levels', lambda: levels('s'))
 step('sup clip', lambda: (nav('home', wait=3), [swipe(1700, 1000, 600) for _ in range(2) if find(has='Brawler levels') is None], tap(has='Brawler levels', wait=3), record('frames', 8, lambda: swipe(1500, 900, 900)), back()))
-step('sup outdraft', lambda: outdraft('s'))
 stop(); lang('ar'); RTL = True; front(15)
 step('ar levels', lambda: levels('ar', False)); step('ar outdraft', lambda: outdraft('ar', False)); step('ar squad', lambda: (nav('squad', wait=6), shot('ar_squad')))
 RTL = False; stop(); lang('en')
