@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%2$dマップ中%1$dマップ</string>
     <string name="lvl_maps_empty">ガチバトルで勝つと、そのマップがここに出ます。</string>
     <string name="lvl_maps_all">すべてのマップで勝ちました。</string>
+    <string name="lvl_maps_sup">輝くマップフレーム</string>
     <string name="lvl_maps_share">ブロスタのマップレベル：brawlzone.net/bubble</string>
     <string name="rd_title">ドラフトやり直し</string>
     <string name="rd_open">この試合のドラフトをやり直す</string>

@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d mappe su %2$d</string>
     <string name="lvl_maps_empty">Vinci una partita in Classificata e la sua mappa comparirà qui.</string>
     <string name="lvl_maps_all">Hai vinto su tutte le mappe.</string>
+    <string name="lvl_maps_sup">Cornici delle mappe che brillano</string>
     <string name="lvl_maps_share">I livelli delle mie mappe su Brawl Stars: brawlzone.net/bubble</string>
     <string name="rd_title">Rifai il draft</string>
     <string name="rd_open">Rifai il draft di questa partita</string>

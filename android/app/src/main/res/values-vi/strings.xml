@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d trên %2$d bản đồ</string>
     <string name="lvl_maps_empty">Thắng một trận Xếp hạng và bản đồ đó sẽ hiện ở đây.</string>
     <string name="lvl_maps_all">Bạn đã thắng trên mọi bản đồ.</string>
+    <string name="lvl_maps_sup">Khung bản đồ tỏa sáng</string>
     <string name="lvl_maps_share">Cấp bản đồ Brawl Stars của tôi: brawlzone.net/bubble</string>
     <string name="rd_title">Chọn lại</string>
     <string name="rd_open">Chọn lại trận này</string>

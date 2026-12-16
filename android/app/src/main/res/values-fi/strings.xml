@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d/%2$d karttaa</string>
     <string name="lvl_maps_empty">Voita rankattu ottelu, niin sen kartta näkyy tässä.</string>
     <string name="lvl_maps_all">Olet voittanut jokaisella kartalla.</string>
+    <string name="lvl_maps_sup">Kiiltävät karttakehykset</string>
     <string name="lvl_maps_share">Karttojeni tasot Brawl Starsissa: brawlzone.net/bubble</string>
     <string name="rd_title">Uusi draft</string>
     <string name="rd_open">Draftaa tämä ottelu uudelleen</string>

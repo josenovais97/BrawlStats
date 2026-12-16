@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d de %2$d mapas</string>
     <string name="lvl_maps_empty">Vença uma partida do Ranqueado e o mapa aparece aqui.</string>
     <string name="lvl_maps_all">Você já venceu em todos os mapas.</string>
+    <string name="lvl_maps_sup">Molduras de mapa que brilham</string>
     <string name="lvl_maps_share">Meus níveis de mapa no Brawl Stars: brawlzone.net/bubble</string>
     <string name="rd_title">Refazer o draft</string>
     <string name="rd_open">Refaça o draft desta partida</string>

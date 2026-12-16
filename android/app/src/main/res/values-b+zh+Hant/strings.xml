@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%2$d 張地圖中的 %1$d 張</string>
     <string name="lvl_maps_empty">贏下一場排位賽，它的地圖就會出現在這裡。</string>
     <string name="lvl_maps_all">每張地圖你都贏過了。</string>
+    <string name="lvl_maps_sup">閃亮的地圖邊框</string>
     <string name="lvl_maps_share">我的荒野亂鬥地圖等級：brawlzone.net/bubble</string>
     <string name="rd_title">重新選角</string>
     <string name="rd_open">重選這一場</string>

@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">맵 %2$d개 중 %1$d개</string>
     <string name="lvl_maps_empty">경쟁전에서 이기면 그 맵이 여기에 나와요.</string>
     <string name="lvl_maps_all">모든 맵에서 이겼어요.</string>
+    <string name="lvl_maps_sup">빛나는 맵 프레임</string>
     <string name="lvl_maps_share">내 브롤스타즈 맵 레벨: brawlzone.net/bubble</string>
     <string name="rd_title">밴픽 다시 하기</string>
     <string name="rd_open">이 경기 밴픽 다시 하기</string>

@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d من %2$d خريطة</string>
     <string name="lvl_maps_empty">افز بمباراة في المصنف لتظهر خريطتها هنا.</string>
     <string name="lvl_maps_all">لقد فزت على كل الخرائط.</string>
+    <string name="lvl_maps_sup">إطارات خرائط لامعة</string>
     <string name="lvl_maps_share">مستويات خرائطي في Brawl Stars: brawlzone.net/bubble</string>
     <string name="rd_title">إعادة الاختيار</string>
     <string name="rd_open">أعد اختيار هذه المباراة</string>

@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d de %2$d mapas</string>
     <string name="lvl_maps_empty">Gana una partida de Competitivo y su mapa aparecerá aquí.</string>
     <string name="lvl_maps_all">Ya has ganado en todos los mapas.</string>
+    <string name="lvl_maps_sup">Marcos de mapa que brillan</string>
     <string name="lvl_maps_share">Mis niveles de mapa en Brawl Stars: brawlzone.net/bubble</string>
     <string name="rd_title">Repetir el draft</string>
     <string name="rd_open">Repite el draft de esta partida</string>

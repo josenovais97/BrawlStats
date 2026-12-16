@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">Карты: %1$d из %2$d</string>
     <string name="lvl_maps_empty">Выиграй ранговый матч, и его карта появится здесь.</string>
     <string name="lvl_maps_all">У тебя есть победа на каждой карте.</string>
+    <string name="lvl_maps_sup">Сияющие рамки карт</string>
     <string name="lvl_maps_share">Мои уровни карт в Brawl Stars: brawlzone.net/bubble</string>
     <string name="rd_title">Новый драфт</string>
     <string name="rd_open">Повтори драфт этого матча</string>

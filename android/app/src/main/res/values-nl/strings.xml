@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d van %2$d maps</string>
     <string name="lvl_maps_empty">Win een potje in de laddermodus en de map staat hier.</string>
     <string name="lvl_maps_all">Je hebt op elke map gewonnen.</string>
+    <string name="lvl_maps_sup">Maplijsten die glanzen</string>
     <string name="lvl_maps_share">Mijn maplevels in Brawl Stars: brawlzone.net/bubble</string>
     <string name="rd_title">Opnieuw draften</string>
     <string name="rd_open">Draft dit potje opnieuw</string>

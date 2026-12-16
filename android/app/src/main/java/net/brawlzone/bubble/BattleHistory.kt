@@ -447,6 +447,13 @@ private fun MainActivity.modeChip(meta: Battles.Meta, key: String, again: () -> 
 private fun MainActivity.battleList(list: LinearLayout, m: BattleHistory.Model) {
     val games = m.entries.take(60).flatMap { it.match.games }.sortedByDescending { it.at }.take(20)
     list.addView(formCard(m, games).below(14))
+    // 2.2: the newest loss of the player's own, straight into its redraft (owner 2026-12-16: "wheres the redraft?").
+    m.entries.firstOrNull { it.who.you && it.match.win == false && Coach.can(it.match.first) }?.let { e ->
+        val g = e.match.first
+        val face = BattleUi.face(this, m.meta, g.you?.brawler ?: 0, 46, rim = BattleUi.LOSE)
+        val title = listOfNotNull(getString(R.string.rd_title), BattleUi.map(m.meta, g.map)).joinToString(" · ")
+        list.addView(RedraftUi.card(this, e.who.tag, g, face, title, "battles").below(12))
+    }
     var left = BattleHistory.shown
     var rows = 0
     var day: java.time.LocalDate? = null

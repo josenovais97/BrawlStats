@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d daripada %2$d peta</string>
     <string name="lvl_maps_empty">Menangi satu perlawanan Berperingkat dan petanya muncul di sini.</string>
     <string name="lvl_maps_all">Anda sudah menang di semua peta.</string>
+    <string name="lvl_maps_sup">Bingkai peta yang bersinar</string>
     <string name="lvl_maps_share">Tahap peta Brawl Stars saya: brawlzone.net/bubble</string>
     <string name="rd_title">Draf semula</string>
     <string name="rd_open">Draf semula perlawanan ini</string>

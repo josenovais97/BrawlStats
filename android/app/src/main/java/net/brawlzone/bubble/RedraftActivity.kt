@@ -1,8 +1,10 @@
 package net.brawlzone.bubble
 
 import android.animation.ValueAnimator
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
@@ -389,5 +391,32 @@ class RedraftActivity : AppCompatActivity() {
         val d = draft ?: return
         Stats.event(this, "app_redraft_share")
         ViewShot.share(this, card, "redraft", getString(R.string.rd_share_text, share(d.chance), share(now?.chance ?: d.chance)))
+    }
+}
+
+/** The way into it, from a lost match and from the top of Battles. */
+internal object RedraftUi {
+    fun card(activity: Activity, tag: String, g: Battles.Game, face: View, title: String, from: String): View = Ui.row(activity, 12).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF1F6FB8.toInt(), 0xFF1B2A6B.toInt())).apply {
+            cornerRadius = Ui.px(activity, 18).toFloat()
+            setStroke(Ui.px(activity, 2), Ui.GOLD)
+        }
+        val p = Ui.px(activity, 12)
+        setPadding(p, p, p, p)
+        addView(face)
+        addView(
+            Ui.column(activity, 1).apply {
+                addView(Ui.text(activity, title, 17f, bold = true, lines = 1))
+                addView(Ui.text(activity, activity.getString(R.string.rd_open_sub), 13.5f, 0xFFDCE9FF.toInt(), lines = 2))
+            }.grow(),
+        )
+        addView(Ui.icon(activity, R.drawable.ic_next, 20))
+        isClickable = true
+        isFocusable = true
+        setOnClickListener {
+            Stats.event(activity, "app_redraft_tap", mapOf("from" to from))
+            RedraftActivity.open(activity, tag, g.t)
+        }
     }
 }

@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d dari %2$d map</string>
     <string name="lvl_maps_empty">Menangkan satu pertandingan Berperingkat dan map-nya muncul di sini.</string>
     <string name="lvl_maps_all">Kamu sudah menang di semua map.</string>
+    <string name="lvl_maps_sup">Bingkai map yang berkilau</string>
     <string name="lvl_maps_share">Level map Brawl Stars-ku: brawlzone.net/bubble</string>
     <string name="rd_title">Draft ulang</string>
     <string name="rd_open">Draft ulang pertandingan ini</string>

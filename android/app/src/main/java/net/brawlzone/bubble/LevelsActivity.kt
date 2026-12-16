@@ -230,13 +230,13 @@ class LevelsActivity : AppCompatActivity() {
         addView(
             Ui.column(this@LevelsActivity, 1).apply {
                 addView(Ui.text(this@LevelsActivity, getString(R.string.cmp_sup), 12.5f, Ui.GOLD, bold = true, lines = 1))
-                addView(Ui.text(this@LevelsActivity, getString(R.string.lvl_sup), 15f, 0xFFFFF3D6.toInt(), bold = true, lines = 3))
+                addView(Ui.text(this@LevelsActivity, getString(if (maps) R.string.lvl_maps_sup else R.string.lvl_sup), 15f, 0xFFFFF3D6.toInt(), bold = true, lines = 3))
             }.grow(),
         )
         addView(Ui.icon(this@LevelsActivity, R.drawable.ic_next, 20))
         isClickable = true
         isFocusable = true
-        setOnClickListener { SupporterActivity.open(this@LevelsActivity, "levels", getString(R.string.lvl_sup)) }
+        setOnClickListener { SupporterActivity.open(this@LevelsActivity, "levels", getString(if (maps) R.string.lvl_maps_sup else R.string.lvl_sup)) }
     }
 
     private fun chips(): View = Ui.row(this, 8).apply {
@@ -534,9 +534,11 @@ internal fun MainActivity.paintHomeLevels(tag: String) {
     val shown = (ups.map { it.standing } + close + list.filter { it.id !in raised && it !in close }).take(4)
     val meta = Battles.meta(this)
     val names = Brawlers.all(this).associateBy { it.id }
-    val clock = if (Supporter.active(this)) FrameClock(box) else null
+    // On the card, not the box: it goes with every repaint, and its clock with it.
+    val card = Ui.card(this, 10)
+    val clock = if (Supporter.active(this)) FrameClock(card) else null
     box.addView(
-        Ui.card(this, 10).apply {
+        card.apply {
             if (ups.isNotEmpty()) background = Ui.rounded(this@paintHomeLevels, getColor(R.color.surface), 18, 3, Ui.GOLD)
             addView(Ui.heading(this@paintHomeLevels, R.drawable.ic_brawlers, getString(R.string.lvl_title), getString(R.string.widget_rewards_link)) { LevelsActivity.open(this@paintHomeLevels, "home") })
             addView(
@@ -569,7 +571,7 @@ internal fun MainActivity.paintHomeLevels(tag: String) {
             // 2.2: the map that moves next, or the one that just did.
             val maps = Levels.maps(this@paintHomeLevels, tag).filter { it.level > 0 }
             val up = Levels.ups(this@paintHomeLevels, tag, maps, maps = true).firstOrNull()?.standing
-            val played = Battles.of(this@paintHomeLevels, tag).asReversed().asSequence().filter { it.ranked }.mapNotNull { it.map }.distinct().take(8).toSet()
+            val played = Battles.of(this@paintHomeLevels, tag).asSequence().filter { it.ranked }.mapNotNull { it.map }.distinct().take(8).toSet()
             (up ?: maps.filter { it.map in played }.minWithOrNull(compareBy<Levels.Standing> { it.left }.thenByDescending { it.level }) ?: maps.firstOrNull())?.let { s ->
                 addView(Ui.line(this@paintHomeLevels))
                 addView(

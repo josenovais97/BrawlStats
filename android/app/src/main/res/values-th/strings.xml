@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d จาก %2$d แผนที่</string>
     <string name="lvl_maps_empty">ชนะโหมดจัดอันดับหนึ่งแมตช์ แล้วแผนที่นั้นจะขึ้นที่นี่</string>
     <string name="lvl_maps_all">คุณชนะครบทุกแผนที่แล้ว</string>
+    <string name="lvl_maps_sup">กรอบแผนที่ที่เปล่งประกาย</string>
     <string name="lvl_maps_share">เลเวลแผนที่ใน Brawl Stars ของฉัน: brawlzone.net/bubble</string>
     <string name="rd_title">แบนพิกใหม่</string>
     <string name="rd_open">แบนพิกแมตช์นี้ใหม่</string>

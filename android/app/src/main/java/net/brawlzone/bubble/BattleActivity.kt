@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -127,7 +126,7 @@ class BattleActivity : AppCompatActivity() {
         val coach = coach(m, sums)
         if (m.win == false && coach != null) {
             content.addView(coach)
-            content.addView(redraft(m))
+            content.addView(RedraftUi.card(this, tag, m.first, Ui.iconTile(this, R.drawable.fk_draft, 46, 0xFF17457F.toInt()), getString(R.string.rd_open), "match").below(12))
         }
         if (games.all { it.thin }) {
             content.addView(Ui.card(this).apply { addView(Ui.text(this@BattleActivity, getString(R.string.battle_thin), 14f, Ui.MUTED)) }.below(12))
@@ -143,28 +142,6 @@ class BattleActivity : AppCompatActivity() {
         record(m, sums)
         FeedView.gameType(this, content)
     }
-
-    /** The way to play with a lost draft (2.2, RedraftActivity). */
-    private fun redraft(m: Battles.Match): View = Ui.row(this, 12).apply {
-        gravity = Gravity.CENTER_VERTICAL
-        background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF1F6FB8.toInt(), 0xFF1B2A6B.toInt())).apply {
-            cornerRadius = Ui.px(this@BattleActivity, 18).toFloat()
-            setStroke(Ui.px(this@BattleActivity, 2), Ui.GOLD)
-        }
-        val p = Ui.px(this@BattleActivity, 12)
-        setPadding(p, p, p, p)
-        addView(Ui.iconTile(this@BattleActivity, R.drawable.fk_draft, 46, 0xFF17457F.toInt()))
-        addView(
-            Ui.column(this@BattleActivity, 1).apply {
-                addView(Ui.text(this@BattleActivity, getString(R.string.rd_open), 17f, bold = true, lines = 1))
-                addView(Ui.text(this@BattleActivity, getString(R.string.rd_open_sub), 13.5f, 0xFFDCE9FF.toInt(), lines = 2))
-            }.grow(),
-        )
-        addView(Ui.icon(this@BattleActivity, R.drawable.ic_next, 20))
-        isClickable = true
-        isFocusable = true
-        setOnClickListener { RedraftActivity.open(this@BattleActivity, this@BattleActivity.tag, m.first.t) }
-    }.below(12)
 
     /** Players of this match from earlier ones: on which side they were, and how it went. */
     private fun metBefore() {

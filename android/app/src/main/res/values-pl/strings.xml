@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">Mapy: %1$d z %2$d</string>
     <string name="lvl_maps_empty">Wygraj mecz rankingowy, a jego mapa pojawi się tutaj.</string>
     <string name="lvl_maps_all">Masz już wygraną na każdej mapie.</string>
+    <string name="lvl_maps_sup">Lśniące ramki map</string>
     <string name="lvl_maps_share">Moje poziomy map w Brawl Stars: brawlzone.net/bubble</string>
     <string name="rd_title">Nowy draft</string>
     <string name="rd_open">Powtórz draft tego meczu</string>

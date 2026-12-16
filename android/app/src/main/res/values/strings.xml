@@ -1136,6 +1136,7 @@
     <string name="lvl_maps_count">%1$d of %2$d maps</string>
     <string name="lvl_maps_empty">Win a Ranked game and its map shows up here.</string>
     <string name="lvl_maps_all">You have won on every map.</string>
+    <string name="lvl_maps_sup">Map frames that shine</string>
     <string name="lvl_maps_share">My Brawl Stars map levels: brawlzone.net/bubble</string>
     <string name="rd_title">Redraft</string>
     <string name="rd_open">Redraft this game</string>

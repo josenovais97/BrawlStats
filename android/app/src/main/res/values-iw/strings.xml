@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d מתוך %2$d מפות</string>
     <string name="lvl_maps_empty">נצחו במשחק מדורג והמפה שלו תופיע כאן.</string>
     <string name="lvl_maps_all">ניצחתם בכל המפות.</string>
+    <string name="lvl_maps_sup">מסגרות מפה נוצצות</string>
     <string name="lvl_maps_share">רמות המפות שלי ב-Brawl Stars: brawlzone.net/bubble</string>
     <string name="rd_title">דראפט מחדש</string>
     <string name="rd_open">עשו דראפט מחדש למשחק הזה</string>

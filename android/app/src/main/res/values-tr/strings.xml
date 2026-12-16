@@ -1128,6 +1128,7 @@
     <string name="lvl_maps_count">%1$d / %2$d harita</string>
     <string name="lvl_maps_empty">Bir Aşamalı maç kazan, haritası burada görünsün.</string>
     <string name="lvl_maps_all">Her haritada kazandın.</string>
+    <string name="lvl_maps_sup">Parlayan harita çerçeveleri</string>
     <string name="lvl_maps_share">Brawl Stars harita seviyelerim: brawlzone.net/bubble</string>
     <string name="rd_title">Yeniden seç</string>
     <string name="rd_open">Bu maçın seçimini yeniden yap</string>
