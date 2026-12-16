@@ -144,9 +144,13 @@ def step(name, f):
             front(15)
 
 
+PUT = {}
+
+
 def put(local, path):
     """A file into the app's own storage without root: the check build is debuggable, so run-as may write there."""
     name = os.path.basename(path)
+    PUT[path] = local
     adb('push', local, f'/data/local/tmp/{name}', t=120)
     out = sh(f'chmod 644 /data/local/tmp/{name}; run-as {PKG} mkdir -p {os.path.dirname(path)}; run-as {PKG} cp /data/local/tmp/{name} {path} && echo in')
     if 'in' not in out.split():
@@ -805,21 +809,6 @@ supporter_mode(False); card_days(True); levels_prefs()
 WEEKS = {monday(-7 * i): {m: [g + 3, g, 1] for m, g in zip(list(kept['maps']), [max(0, 7 - i - j) for j in range(12)])} for i in range(1, 9)}
 made_levels = open('brawlzone-levels.xml').read().split('<map>\n')[1].rsplit('\n</map>')[0]
 prefs('brawlzone-levels', made_levels + f'\n<string name="m_{own}">{html.escape(json.dumps(WEEKS))}</string>\n<string name="mseen_{own}">{html.escape(json.dumps({m: 2 for m in list(kept["maps"])[:9]}))}</string>')
-prefs('brawlzone-news', '<int name="seen_code" value="68" />')
-front(30); shot('f_news'); swipe(1500, 800, 500); shot('f_news2')
-sh('input keyevent 4'); time.sleep(1); front(4)
-settle(120); nav('home', wait=6); shot('f_home0'); swipe(1900, 900, 700); shot('f_home1'); swipe(1900, 900, 700); shot('f_home2'); top()
-step('maps', lambda: maps('f'))
-step('weekly', lambda: weekly('f'))
-step('battles', lambda: (nav('feed', wait=9), shot('f_battles0'), swipe(1500, 1000, 600), shot('f_battles1')))
-step('redraft', lambda: redraft('f'))
-step('lobby', lambda: (inner('OutdraftActivity', '--es from tour', 8), shot('f_lobby'), back()))
-step('friend', lambda: friend_sheet('f'))
-RTL = True
-stop(); lang('ar'); front(8)
-step('ar', lambda: (nav('home', wait=6), shot('ar_home0'), swipe(1900, 900, 700), shot('ar_home1'), top(), maps('ar', False), weekly_page('ar', 'wk', 2), back(), redraft('ar', False)))
-
-
 def cold(n, label):
     """Opens the app from nothing n times: a start that never draws its first screen has frozen."""
     froze, times = 0, []
@@ -838,6 +827,38 @@ def cold(n, label):
             stuck()
         time.sleep(3)
     say(f'cold starts {label}: {froze} of {n} froze, ms', times)
+
+
+def same(apk, label, n=6):
+    """The same account in a fresh install of either version, then opened from nothing."""
+    sh('am force-stop ' + PKG); adb('uninstall', PKG); say(label, adb('install', '-g', apk, t=180).strip()[-20:])
+    sh(f'am start -n {ACT}'); time.sleep(6); stop()
+    for path, local in list(PUT.items()):
+        put(local, path)
+    adb('push', 'pics.tar', '/data/local/tmp/pics.tar'); sh(f'chmod 644 /data/local/tmp/pics.tar; run-as {PKG} tar -xf /data/local/tmp/pics.tar -C files', t=120)
+    sh(f'am start -n {ACT}'); time.sleep(20); shot('cold_' + label.replace('.', '').replace(' ', '_')); cold(n, label)
+
+
+prefs('brawlzone-news', '<int name="seen_code" value="70" />')
+COLD_ONLY = os.path.exists(f'{HERE}/cold-only')
+if COLD_ONLY:
+    for apk, label in (('bubble-test.apk', '2.2 a'), ('old-test.apk', '2.1 a'), ('old-test.apk', '2.1 b'), ('bubble-test.apk', '2.2 b')):
+        same(apk, label)
+    say('freezes', NOTED[0]); open(f'{OUT}/result.txt', 'w').write('crashes of ours: ' + str(len(re.findall(r'Process: ' + re.escape(PKG) + r'\b', sh('logcat -b crash -d')))) + '\n')
+    live.terminate(); sys.exit(0)
+prefs('brawlzone-news', '<int name="seen_code" value="68" />')
+front(30); shot('f_news'); swipe(1500, 800, 500); shot('f_news2')
+sh('input keyevent 4'); time.sleep(1); front(4)
+settle(120); nav('home', wait=6); shot('f_home0'); swipe(1900, 900, 700); shot('f_home1'); swipe(1900, 900, 700); shot('f_home2'); top()
+step('maps', lambda: maps('f'))
+step('weekly', lambda: weekly('f'))
+step('battles', lambda: (nav('feed', wait=9), shot('f_battles0'), swipe(1500, 1000, 600), shot('f_battles1')))
+step('redraft', lambda: redraft('f'))
+step('lobby', lambda: (inner('OutdraftActivity', '--es from tour', 8), shot('f_lobby'), back()))
+step('friend', lambda: friend_sheet('f'))
+RTL = True
+stop(); lang('ar'); front(8)
+step('ar', lambda: (nav('home', wait=6), shot('ar_home0'), swipe(1900, 900, 700), shot('ar_home1'), top(), maps('ar', False), weekly_page('ar', 'wk', 2), back(), redraft('ar', False)))
 
 
 RTL = False
