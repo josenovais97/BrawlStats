@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { RATING_STATS, placeOn, poolSize, rate, ratingScale, ratingValues, scoreOf, type RatingSums } from '@/lib/player-rating';
+import { RATING_STATS, placeOn, poolSize, rate, ratingBand, ratingScale, ratingValues, scoreOf, type RatingSums } from '@/lib/player-rating';
+import { RANK_ELO_FLOORS } from '@/lib/ranked-elo';
 
 /** An average player over `games` games, changed by `over`. */
 const player = (over: Partial<RatingSums> = {}): RatingSums => ({
@@ -16,14 +17,15 @@ const crowd = Array.from({ length: 201 }, (_, i) => {
 const scale = ratingScale(crowd);
 
 test('an average player is in the middle of every stat', () => {
-  const r = rate(player(), scale, 10.5);
-  for (const s of RATING_STATS) assert.ok(Math.abs(r.stats[s].score - 70) <= 2, `${s} ${r.stats[s].score}`);
+  const r = rate(player(), scale, 3750);
+  // The middle of Diamond, 65 to 71.
+  for (const s of RATING_STATS) assert.ok(Math.abs(r.stats[s].score - 68) <= 1, `${s} ${r.stats[s].score}`);
   assert.equal(r.type, 'complete');
 });
 
 test('fewer deaths is more survival, and the stat that stands out names the card', () => {
-  const r = rate(player({ deaths: 200 }), scale, 10);
-  assert.ok(r.stats.survival.score > 90, String(r.stats.survival.score));
+  const r = rate(player({ deaths: 200 }), scale, 3500);
+  assert.ok(r.stats.survival.score > r.stats.kills.score + 10, String(r.stats.survival.score));
   assert.equal(r.type, 'survival');
 });
 
@@ -34,11 +36,42 @@ test('a handful of games stays near the middle', () => {
   assert.ok(few < 1.4 && many > 1.85, `${few} ${many}`);
 });
 
-test('the same form is worth more at a higher rank, and nobody passes 99', () => {
-  assert.ok(rate(player(), scale, 18).overall > rate(player(), scale, 3).overall + 10);
-  const best = rate(player({ kills: 4000, damage: 9_000_000, deaths: 1, stars: 100, won: 100, pool: 60 }), scale, 21);
-  assert.equal(best.overall, 99);
-  assert.ok(rate(player(), scale, null).overall < 70);
+const superb = player({ kills: 4000, damage: 9_000_000, deaths: 1, stars: 100, won: 100, pool: 60 });
+const poor = player({ kills: 10, damage: 1000, deaths: 3000, stars: 0, won: 0, pool: 1 });
+
+test('no card of a lower rank is as good as one of a higher rank', () => {
+  const floors = RANK_ELO_FLOORS.filter((_, i) => i % 3 === 0).map(([, floor]) => floor);
+  for (let r = 1; r < floors.length; r++) {
+    const below = rate(superb, scale, floors[r] - 1).overall;
+    const above = rate(poor, scale, floors[r]).overall;
+    assert.ok(below < above, `${RANK_ELO_FLOORS[r * 3][0]}: ${below} below, ${above} above`);
+  }
+  // The card that started this: a Gold smurf against the weakest Masters.
+  assert.ok(rate(superb, scale, 2900).overall <= 64);
+  assert.ok(rate(poor, scale, 8250).overall >= 87);
+});
+
+test('inside a rank both the climb and the stats move the card', () => {
+  assert.ok(rate(player(), scale, 8000).overall > rate(player(), scale, 6050).overall);
+  assert.ok(rate(superb, scale, 7000).overall > rate(poor, scale, 7000).overall + 2);
+  assert.equal(rate(superb, scale, 12_600).overall, 99);
+  assert.equal(rate(poor, scale, null).overall, 40);
+});
+
+test('the bands cover 40 to 99 without a gap', () => {
+  const bands = RANK_ELO_FLOORS.filter((_, i) => i % 3 === 0).map(([, floor]) => ratingBand(floor));
+  assert.equal(bands[0].from, 40);
+  assert.equal(bands[7].to, 99);
+  for (let i = 1; i < bands.length; i++) assert.equal(bands[i].from, bands[i - 1].to + 1);
+  assert.deepEqual(ratingBand(2250), { rank: 2, from: 57, to: 64, progress: 0.5 });
+});
+
+test('with ranks in the scale, a Gold kill score stands below the same one at Masters', () => {
+  const both = ratingScale(crowd.map((p, i) => ({ ...p, elo: i % 2 ? 2000 : 9000 })));
+  assert.equal(both.players, crowd.length);
+  const gold = rate(player(), both, 2000).stats.kills;
+  const masters = rate(player(), both, 9000).stats.kills;
+  assert.ok(gold.place < 0.5 && masters.place > 0.5, `${gold.place} ${masters.place}`);
 });
 
 test('places and pools', () => {

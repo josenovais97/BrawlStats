@@ -59,7 +59,7 @@ export async function GET(request: NextRequest) {
   const progress = rankProgress(player.rankedElo ?? null);
   const rankIndex = progress ? RANK_ELO_FLOORS.findIndex(([n]) => n === progress.rank.toUpperCase()) : -1;
   const mine = await playerSums(tag, stored.average);
-  const rating = mine ? rate(mine.sums, stored.scale, progress && rankIndex >= 0 ? rankIndex + progress.share : null) : null;
+  const rating = mine ? rate(mine.sums, stored.scale, progress?.elo ?? null) : null;
 
   // The brawler on the card: a Supporter's own pick, else the most played one
   // here, else the one with the most trophies. Drawn in the skin they wear.
@@ -77,6 +77,11 @@ export async function GET(request: NextRequest) {
         ? ((await brawlerArt([owned], meta).catch(() => new Map<number, string>())).get(faceId) ?? null)
         : await fullBodyArt(faceId, english ?? '').catch(() => null);
 
+  // "Gold" from "Gold I", in the reader's language.
+  const rankName = (rank: number) => {
+    const first = RANK_ELO_FLOORS[rank * 3][0].replace(/ I$/, '');
+    return localRank(first.charAt(0) + first.slice(1).toLowerCase(), name);
+  };
   const body = {
     tag,
     name: player.name,
@@ -93,6 +98,15 @@ export async function GET(request: NextRequest) {
       rating && mine
         ? {
             overall: rating.overall,
+            // 2: the rank sets the range (2026-12-16). Overalls from before do not compare, so the app starts its line again.
+            v: 2,
+            band: {
+              from: rating.band.from,
+              to: rating.band.to,
+              rank: rankName(rating.band.rank),
+              // The next rank, and where its cards start.
+              next: rating.band.rank < 7 ? { rank: rankName(rating.band.rank + 1), from: rating.band.to + 1, icon: absolute(rankedTierIconUrl((rating.band.rank + 1) * 3 + 1)) } : null,
+            },
             type: rating.type,
             games: mine.sums.games,
             basis: mine.basis,

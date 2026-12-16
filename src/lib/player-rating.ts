@@ -7,7 +7,14 @@
  * average player does with the same brawlers, so a tank main is not marked down
  * for a sniper's damage. Few games pull a number towards average, or the card
  * would be all extremes on its first day.
+ *
+ * The rank comes first (owner, 2026-12-16: "we cannot have a gold player have a
+ * better card than a master player"): every rank has its own range of overalls
+ * and no range touches the next, so the stats only move a card inside its rank.
+ * The stats follow the rank too, since the same kills are harder at Masters.
  */
+
+import { RANK_ELO_FLOORS } from '@/lib/ranked-elo';
 
 /** In the order the card shows them. */
 export const RATING_STATS = ['wins', 'damage', 'kills', 'survival', 'star', 'pool'] as const;
@@ -38,8 +45,12 @@ export interface RatingSums {
   pool: number;
 }
 
-/** 101 values per stat, the 0th to the 100th percentile. */
-export type RatingScale = Record<RatingStat, number[]> & { players: number };
+/**
+ * 101 values per stat, the 0th to the 100th percentile. `final` is the same for
+ * the scores on the cards, rank included: where a card's number stands ("Top
+ * 12%"). A scale stored before 2026-12-16 has none.
+ */
+export type RatingScale = Record<RatingStat, number[]> & { players: number; final?: Record<RatingStat, number[]> };
 
 /** How many average games each number is mixed with. */
 const PRIOR = { kills: 10, damage: 10, survival: 10, star: 25, wins: 12 };
@@ -70,16 +81,21 @@ export function poolSize(games: number[]): number {
   return Math.exp(-games.filter((g) => g > 0).reduce((h, g) => h + (g / total) * Math.log(g / total), 0));
 }
 
-/** The scale from many players' sums. */
-export function ratingScale(all: RatingSums[]): RatingScale {
+const percentiles = (values: number[]) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  return Array.from({ length: 101 }, (_, p) => Math.round(sorted[Math.min(sorted.length - 1, Math.round((p / 100) * (sorted.length - 1)))] * 10_000) / 10_000);
+};
+
+/** The scale from many players' sums, `elo` where their rank is known. */
+export function ratingScale(all: (RatingSums & { elo?: number | null })[]): RatingScale {
   const out = { players: all.length } as RatingScale;
   const values = all.map(ratingValues);
-  for (const stat of RATING_STATS) {
-    const sorted = values.map((v) => v[stat]).sort((a, b) => a - b);
-    out[stat] = Array.from({ length: 101 }, (_, p) => {
-      const v = sorted[Math.min(sorted.length - 1, Math.round((p / 100) * (sorted.length - 1)))];
-      return Math.round(v * 10_000) / 10_000;
-    });
+  for (const stat of RATING_STATS) out[stat] = percentiles(values.map((v) => v[stat]));
+  const ranked = all.flatMap((p, i) => (typeof p.elo === 'number' ? [{ elo: p.elo, v: values[i] }] : []));
+  if (ranked.length > 0) {
+    out.players = ranked.length;
+    out.final = {} as Record<RatingStat, number[]>;
+    for (const stat of RATING_STATS) out.final[stat] = percentiles(ranked.map((p) => statOf(placeOn(out[stat], p.v[stat]), p.elo)));
   }
   return out;
 }
@@ -99,8 +115,41 @@ export function placeOn(scale: number[], value: number): number {
   return (lo + (span > 0 ? (value - scale[lo]) / span : 0)) / 100;
 }
 
-/** 40 for the last player, 70 for the middle one, 99 for the first. */
+/** 40 for the last player, 70 for the middle one, 99 for the first: a stat among everyone, whatever their rank. */
 export const scoreOf = (place: number) => Math.round(40 + 59 * Math.min(1, Math.max(0, place)));
+
+/** The first overall of each rank, Bronze to Pro. A rank's cards end one below the next. */
+const RANK_FROM = [40, 49, 57, 65, 72, 79, 87, 95];
+/** How much of Pro counts as climbing it: the best players are about this far above its floor. */
+const PRO_SPAN = 1250;
+/** How far a stat can be from the middle of its rank. */
+const STAT_REACH = 15;
+
+export interface RatingBand {
+  /** 0 Bronze to 7 Pro. */
+  rank: number;
+  /** The overalls a card of this rank can have. */
+  from: number;
+  to: number;
+  /** 0 to 1 through the rank, its three divisions together. */
+  progress: number;
+}
+
+/** The overalls open to a player with this elo. No rank is the start of Bronze. */
+export function ratingBand(elo: number | null): RatingBand {
+  const starts = RANK_ELO_FLOORS.filter((_, i) => i % 3 === 0).map(([, floor]) => floor);
+  const mine = Math.max(0, elo ?? 0);
+  const rank = Math.max(0, starts.findLastIndex((floor) => mine >= floor));
+  const end = starts[rank + 1] ?? starts[rank] + PRO_SPAN;
+  return { rank, from: RANK_FROM[rank], to: (RANK_FROM[rank + 1] ?? 100) - 1, progress: Math.min(1, (mine - starts[rank]) / (end - starts[rank])) };
+}
+
+/** A stat on the card, unrounded: the middle of the rank, moved by the place among everyone. */
+function statOf(place: number, elo: number | null): number {
+  const band = ratingBand(elo);
+  const middle = band.from + (band.to - band.from) * band.progress;
+  return middle + (place - 0.5) * 2 * (place > 0.5 ? Math.min(STAT_REACH, 99 - middle) : STAT_REACH);
+}
 
 /** What a player is, from the stat that stands out: none does for an even card. */
 export type RatingType = RatingStat | 'complete';
@@ -108,33 +157,40 @@ export type RatingType = RatingStat | 'complete';
 export interface Rating {
   overall: number;
   type: RatingType;
+  band: RatingBand;
+  /** `place` is the share of players below this score. */
   stats: Record<RatingStat, { score: number; place: number }>;
 }
 
 /**
- * The card. The overall is half the six stats (wins count double) and half the
- * rank, because being better than most at Masters and being better than most
- * at Bronze are not the same thing. `level` is the rank, 0 (Bronze I) to 21
- * (Pro) with the progress inside it, or null for an account without one.
+ * The card. The rank sets the range and the stats the place in it: half of that
+ * is how far through the rank the player is, half the six stats (wins count
+ * double). `elo` is null for an account without a rank.
  */
-export function rate(sums: RatingSums, scale: RatingScale, level: number | null): Rating {
+export function rate(sums: RatingSums, scale: RatingScale, elo: number | null): Rating {
   const values = ratingValues(sums);
+  const band = ratingBand(elo);
+  const raw = {} as Record<RatingStat, number>;
   const stats = {} as Rating['stats'];
   for (const stat of RATING_STATS) {
-    const place = placeOn(scale[stat], values[stat]);
-    stats[stat] = { score: scoreOf(place), place: Math.round(place * 1000) / 1000 };
+    raw[stat] = placeOn(scale[stat], values[stat]);
+    const exact = statOf(raw[stat], elo);
+    const place = scale.final ? placeOn(scale.final[stat], exact) : raw[stat];
+    stats[stat] = { score: Math.round(exact), place: Math.round(place * 1000) / 1000 };
   }
   const weight = (stat: RatingStat) => (stat === 'wins' ? 2 : 1);
   const total = RATING_STATS.reduce((n, s) => n + weight(s), 0);
-  const form = RATING_STATS.reduce((n, s) => n + stats[s].score * weight(s), 0) / total;
-  const rank = level === null ? null : 35 + 64 * Math.min(1, Math.max(0, level) / 21);
-  const overall = Math.round(Math.min(99, rank === null ? form * 0.85 : form * 0.5 + rank * 0.5));
+  const mean = RATING_STATS.reduce((n, s) => n + raw[s] * weight(s), 0) / total;
+  // Nobody is first or last at all six: from the weakest tenth to the strongest one is the whole way.
+  const form = Math.min(1, Math.max(0, (mean - 0.15) / 0.7));
+  const overall = Math.min(band.to, Math.floor(band.from + (band.to + 1 - band.from) * (band.progress + form) * 0.5));
 
   // Anyone who plays a lot plays many brawlers, so that alone names a card only
   // when nothing else comes close (43 of 115 cards tried were named for it).
-  const standing = (stat: RatingStat) => stats[stat].score - (stat === 'pool' ? 14 : 0);
+  // Measured among everyone, so a rank has every kind of player.
+  const standing = (stat: RatingStat) => scoreOf(raw[stat]) - (stat === 'pool' ? 14 : 0);
   const [first] = [...RATING_STATS].sort((a, b) => standing(b) - standing(a));
   const others = RATING_STATS.filter((s) => s !== first && s !== 'pool');
-  const around = others.reduce((n, s) => n + stats[s].score, 0) / others.length;
-  return { overall, stats, type: standing(first) - around >= 9 ? first : 'complete' };
+  const around = others.reduce((n, s) => n + scoreOf(raw[s]), 0) / others.length;
+  return { overall, stats, band, type: standing(first) - around >= 9 ? first : 'complete' };
 }

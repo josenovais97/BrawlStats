@@ -27,6 +27,8 @@ const MIN_BRAWLER_GAMES = 300;
 
 interface SumRow extends Omit<RatingSums, 'pool'> {
   pool: number[];
+  /** The last elo read off their profile; null for a player whose profile was never read. */
+  elo: number | null;
 }
 
 /**
@@ -67,8 +69,9 @@ export async function computeRatingScale(): Promise<StoredScale | null> {
       FROM player_battle_daily WHERE day >= ${since} GROUP BY 1
     )
     SELECT f.games, f.kills, f."xKills", f.deaths, f."xDeaths", f.damage, f."xDamage", f.stars, f."xStars", f.pool,
-           d.decided, d.won
-    FROM fought f JOIN decided d USING (player_tag) WHERE d.decided >= ${MIN_SCALE_GAMES}`;
+           d.decided, d.won, p.ranked_elo AS elo
+    FROM fought f JOIN decided d USING (player_tag) LEFT JOIN sampled_players p ON p.tag = f.player_tag
+    WHERE d.decided >= ${MIN_SCALE_GAMES}`;
   if (rows.length < 500) return null;
   return {
     scale: ratingScale(rows.map((r) => ({ ...r, pool: poolSize(r.pool) }))),
