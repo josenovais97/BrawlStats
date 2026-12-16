@@ -355,7 +355,8 @@ def weekly_routes(done):
 coach = json.load(open(f'coach-{own}.json')) if os.path.exists(f'coach-{own}.json') else {}
 LOST = next((g for g in bb['players'][own] if g.get('win') is False and g['kind'] == 'R' and len(g['mine']) == 3 and g['t'] in coach), None) or next(
     g for g in bb['players'][own] if g.get('win') is False and g['kind'] == 'R' and len(g['mine']) == 3)
-say('lost', LOST['t'], LOST['t'] in coach)
+SET = [g['t'] for g in bb['players'][own] if g['mk'] == LOST['mk'] and [x['t'] for x in g['foes']] == [x['t'] for x in LOST['foes']]]
+say('lost', LOST['t'], LOST['t'] in coach, 'games', len(SET))
 
 
 def tries(g, i):
@@ -778,14 +779,14 @@ def friend_sheet(k):
     """The week with all five drafted, and a friend's picks beside the player's."""
     film_in(True); stop(); front(8)
     weekly_page(k, 'wkdone', 2)
-    tap_xy(540, 1150, wait=3); shot(f'{k}_wk_friend'); swipe(1700, 900, 600); shot(f'{k}_wk_friend2')
+    tap_xy(540, 1305, wait=3); shot(f'{k}_wk_friend'); swipe(1700, 900, 600); shot(f'{k}_wk_friend2')
     back(); back()
 
 
 def redraft(k, deep=True):
     t = LOST['t']
     if deep:
-        inner('BattleActivity', f'--es tag {own} --esa games {t}', 7); shot(f'{k}_lost0')
+        inner('BattleActivity', f'--es tag {own} --esa games {",".join(SET)}', 7); shot(f'{k}_lost0')
         for i in (1, 2):
             swipe(1900, 1000, 700); shot(f'{k}_lost{i}')
         back()
