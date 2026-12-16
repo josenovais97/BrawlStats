@@ -34,7 +34,37 @@ def say(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
+NOTED = [0]
+
+
+def stuck():
+    """A freeze: what every thread of the app is busy with, then the dialog away."""
+    w = sh('dumpsys window windows | grep -c "Application Not Responding"', t=40).strip()
+    if w in ('', '0'):
+        return False
+    NOTED[0] += 1
+    pid = sh(f'pidof {PKG}').split()[:1]
+    say('NOT RESPONDING', NOTED[0], 'load', sh('cat /proc/loadavg').strip())
+    if pid and NOTED[0] <= 6:
+        open(f'{OUT}/top{NOTED[0]}.txt', 'w').write(sh(f'top -H -b -n 2 -d 1 -p {pid[0]}; top -b -n 1 | head -25', t=60))
+        open(f'{OUT}/anr{NOTED[0]}.txt', 'w').write(sh('dumpsys dropbox --print data_app_anr', t=60)[-400000:])
+    sh('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1')
+    tap_xy(540, 1365, wait=2)  # Wait
+    return True
+
+
+def settle(limit=300):
+    """A phone that has just started updates itself for a while: not before that is over."""
+    for _ in range(limit // 10):
+        l = float(sh('cat /proc/loadavg').split()[0])
+        if l < 3:
+            break
+        time.sleep(10)
+    say('settled, load', l)
+
+
 def shot(name):
+    stuck()
     png = adb('exec-out', 'screencap', '-p', raw=True)
     if len(png) < 2000:
         raise RuntimeError('no picture: ' + name)
@@ -769,6 +799,7 @@ def redraft(k, deep=True):
     tap_xy(790, 640, wait=2); shot(f'{k}_rd_slot'); back()
 
 
+settle()
 supporter_mode(False); card_days(True); levels_prefs()
 WEEKS = {monday(-7 * i): {m: [g + 3, g, 1] for m, g in zip(list(kept['maps']), [max(0, 7 - i - j) for j in range(12)])} for i in range(1, 9)}
 made_levels = open('brawlzone-levels.xml').read().split('<map>\n')[1].rsplit('\n</map>')[0]
@@ -776,7 +807,7 @@ prefs('brawlzone-levels', made_levels + f'\n<string name="m_{own}">{html.escape(
 prefs('brawlzone-news', '<int name="seen_code" value="68" />')
 front(30); shot('f_news'); swipe(1500, 800, 500); shot('f_news2')
 sh('input keyevent 4'); time.sleep(1); front(4)
-nav('home', wait=6); shot('f_home0'); swipe(1900, 900, 700); shot('f_home1'); swipe(1900, 900, 700); shot('f_home2'); top()
+settle(120); nav('home', wait=6); shot('f_home0'); swipe(1900, 900, 700); shot('f_home1'); swipe(1900, 900, 700); shot('f_home2'); top()
 step('maps', lambda: maps('f'))
 step('weekly', lambda: weekly('f'))
 step('redraft', lambda: redraft('f'))
@@ -785,6 +816,8 @@ step('friend', lambda: friend_sheet('f'))
 RTL = True
 stop(); lang('ar'); front(8)
 step('ar', lambda: (nav('home', wait=6), shot('ar_home0'), swipe(1900, 900, 700), shot('ar_home1'), top(), maps('ar', False), weekly_page('ar', 'wk', 2), back(), redraft('ar', False)))
+open(f'{OUT}/anr-all.txt', 'w').write(sh('dumpsys dropbox --print data_app_anr', t=60)[-600000:])
+say('freezes', NOTED[0])
 sh('input keyevent 3')
 
 crash = sh('logcat -b crash -d')
