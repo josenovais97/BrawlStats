@@ -72,6 +72,7 @@ jobs:
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip-220/bubble-test.apk"
+          curl -fsSL -o old-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk" || true
           mkdir -p out
           timeout -s INT 2500 python3 -u deploy/app-footage/${{ matrix.script }} 2>&1 | tee out/log.txt
 

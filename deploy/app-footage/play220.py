@@ -810,12 +810,40 @@ sh('input keyevent 4'); time.sleep(1); front(4)
 settle(120); nav('home', wait=6); shot('f_home0'); swipe(1900, 900, 700); shot('f_home1'); swipe(1900, 900, 700); shot('f_home2'); top()
 step('maps', lambda: maps('f'))
 step('weekly', lambda: weekly('f'))
+step('battles', lambda: (nav('feed', wait=9), shot('f_battles0'), swipe(1500, 1000, 600), shot('f_battles1')))
 step('redraft', lambda: redraft('f'))
 step('lobby', lambda: (inner('OutdraftActivity', '--es from tour', 8), shot('f_lobby'), back()))
 step('friend', lambda: friend_sheet('f'))
 RTL = True
 stop(); lang('ar'); front(8)
 step('ar', lambda: (nav('home', wait=6), shot('ar_home0'), swipe(1900, 900, 700), shot('ar_home1'), top(), maps('ar', False), weekly_page('ar', 'wk', 2), back(), redraft('ar', False)))
+
+
+def cold(n, label):
+    """Opens the app from nothing n times: a start that never draws its first screen has frozen."""
+    froze, times = 0, []
+    for i in range(n):
+        sh(f'am force-stop {PKG}'); time.sleep(1.5)
+        try:
+            o = sh(f'timeout 16 am start -W -n {ACT}', t=40)
+        except Exception as e:
+            o = repr(e)[:80]
+        m = re.search(r'TotalTime: (\d+)', o)
+        if 'Status: ok' in o and m:
+            times.append(int(m.group(1)))
+        else:
+            froze += 1
+            say('cold start froze', label, i + 1, ' '.join(o.split())[:160])
+            stuck()
+        time.sleep(3)
+    say(f'cold starts {label}: {froze} of {n} froze, ms', times)
+
+
+RTL = False
+stop(); cold(15, '2.2')
+if os.path.exists('old-test.apk'):
+    sh('am force-stop ' + PKG); adb('uninstall', PKG); say('2.1:', adb('install', '-g', 'old-test.apk', t=120).strip())
+    sh(f'am start -n {ACT}'); time.sleep(20); cold(15, '2.1')
 open(f'{OUT}/anr-all.txt', 'w').write(sh('dumpsys dropbox --print data_app_anr', t=60)[-600000:])
 say('freezes', NOTED[0])
 sh('input keyevent 3')
