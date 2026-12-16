@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 
 import { brawlerIconUrl, getGameModeMap, getMaps, modeLabel } from '@/lib/brawlapi';
 import { getBrawlerArtMap } from '@/lib/brawler-catalog';
-import { appNames } from '@/lib/bubble-app-l10n';
+import { appNames, localRank } from '@/lib/bubble-app-l10n';
 import { OUTDRAFT_RANKS, outdraftEdges, outdraftMap } from '@/lib/outdraft';
 import { bracketIconUrl } from '@/lib/rank-brackets';
 import { okResponse } from '@/lib/route-helpers';
@@ -46,7 +46,9 @@ export async function GET(request: NextRequest) {
   const pictures = new Map(mapMeta.map((m) => [key(m.name), m.imageUrl]));
   return okResponse(
     {
-      rank: { slug: rank.slug, icon: absolute(bracketIconUrl(rank)) },
+      rank: rank.slug,
+      // Every opponent, in the app's language, for the screen they are chosen on.
+      ranks: OUTDRAFT_RANKS.map((r) => ({ slug: r.slug, n: localRank(r.icon, name), i: absolute(bracketIconUrl(r)) })),
       modes: Object.fromEntries(
         [...new Set(maps.map((m) => m.m))].map((m) => {
           const meta = modeMeta.get(m.toLowerCase());
