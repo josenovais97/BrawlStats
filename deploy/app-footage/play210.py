@@ -252,6 +252,26 @@ film['routes'] = cards + [r for r in film['routes'] if r['path'] not in ('/api/b
     {'path': '/api/bubble/kept', 'body': kept},
     {'path': '/api/bubble/prize', 'body': {'prizes': [PRIZE]}},
 ]
+# 2.1: every brawler, the numbers Outdraft goes by and a made-up club.
+LEAGUE = [('Masters I', 18), ('Legendary III', 17), ('Legendary II', 16), ('Legendary I', 15), ('Mythic III', 14), ('Mythic II', 13), ('Mythic I', 12), ('Diamond III', 11), ('Diamond II', 10), ('Gold III', 8)]
+CLUB = ['Mika', 'Orbit', 'Kiro', 'Sunny', 'Pixel', 'Juno', 'Nova', 'Luna', 'Echo', 'Rook', 'Zed', 'Tango', 'Wisp', 'Comet']
+badge = {}
+for r in film['routes']:
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get('rankIcon') and o.get('rank'):
+                badge[o['rank']] = o['rankIcon']
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(r['body'])
+say('badges', badge)
+BADGES = ''
+club = {'club': {'name': 'Night Shift', 'members': [
+    {'key': f'm{i}', 'name': n, 'elo': None if i > 12 else 8412 - i * 431, 'rank': None if i > 12 else LEAGUE[min(i * 3 // 4, 9)][0], 'rankIcon': None if i > 12 else badge.get(LEAGUE[min(i * 3 // 4, 9)][0])} for i, n in enumerate(CLUB)]}, 'you': 'm6'}
+club['club']['you'] = 'm6'
+film['routes'] += [{'path': '/api/bubble/club', 'body': club}, {'path': '/api/bubble/brawlers', 'body': json.load(open(f'{HERE}/brawlers.json'))}]
+film['routes'] += [{'path': '/api/bubble/outdraft', 'q': {'rank': r}, 'body': json.load(open(f'{HERE}/outdraft-{r}.json'))} for r in ('mythic', 'legendary', 'masters')]
 json.dump(film, open('film.json', 'w'))
 private_file('film.json', 'film.json')
 coach_files()
@@ -268,7 +288,7 @@ def pictures():
     for folder in ('icon', 'rank', 'player', 'skin'):
         for f in os.listdir(f'{pub}/fankit/{folder}'):
             url = f'https://brawlzone.net/fankit/{folder}/{f}'
-            for key in ([url, 'big:' + url] if folder == 'skin' else [url]):
+            for key in ([url, 'big:' + url] if folder in ('skin', 'icon') else [url]):
                 if folder == 'skin' and not any(f in v for v in ART.values()):
                     continue
                 shutil.copy(f'{pub}/fankit/{folder}/{f}', 'pics/' + hashlib.sha1(('v2:' + key).encode()).hexdigest() + '.png'); n += 1
@@ -472,21 +492,156 @@ def rings(k):
     back()
 
 
-# Not a Supporter: the banner, the card in Games and Season, and the ring's video.
-supporter_mode(False); card_days(True)
-prefs('brawlzone-news', '<int name="seen_code" value="69" />')
-front(30)
-say('card:', [l.split('BubbleAds')[1][:120] for l in open(f'{OUT}/live.txt', errors='replace') if 'BubbleAds' in l])
-step('free', lambda: ads('f'))
-step('again', lambda: (time.sleep(95), nav('feed', wait=8), swipe(1900, 900, 700), shot('f2_feed0'), swipe(1900, 900, 700), shot('f2_feed1')))
-def film(k, tab, n):
-    """The page scrolled past the card, as a clip."""
-    nav(tab, wait=6)
-    record(k, 9, lambda: [swipe(1700, 1000, 900) for _ in range(n)])
+NAMES21 = [b['name'] for b in json.load(open(f'{HERE}/brawlers.json'))['brawlers']]
 
 
-step('clip', lambda: (time.sleep(60), film('battles', 'feed', 3)))
-stop(); lang('ar'); RTL = True; front(20); step('ar', lambda: ads('ar', False)); RTL = False; stop(); lang('en')
+def levels_prefs(seen=True):
+    """A collection of forty: a diamond or two, some gold, the rest on the way."""
+    ids = [b['id'] for b in json.load(open(f'{HERE}/brawlers.json'))['brawlers']]
+    rnd = random.Random(11); rnd.shuffle(ids)
+    first = [16000005, 16000011, 16000015, 16000023, 16000014, 16000000, 16000001]
+    ids = first + [i for i in ids if i not in first]
+    wins = [141, 97, 79, 52, 37, 31, 29, 26, 22, 19, 17, 16, 14, 12, 11, 10, 9, 8, 7, 7, 6, 5, 5, 4, 4, 3, 3, 2, 2, 2, 1, 1, 1, 1, 0, 0]
+    led = {'2026-02-05': {str(i): [int(w * 1.7) + 2, w, w // 6] for i, w in zip(ids, wins)}}
+    body = f'<string name="l_{own}">{html.escape(json.dumps(led))}</string>\n<boolean name="full_{own}" value="true" />'
+    if seen:
+        steps = [1, 2, 3, 5, 8, 11, 15, 20, 25, 30, 38, 47, 57, 68, 80, 95, 112, 132, 155, 180]
+        lv = {str(i): sum(w >= s for s in steps) for i, w in zip(ids, wins)}
+        for i in (16000015, 16000001, 16000011):
+            lv[str(i)] = max(0, lv[str(i)] - 1)
+        body += f'\n<string name="seen_{own}">{html.escape(json.dumps(lv))}</string>'
+    prefs('brawlzone-levels', body)
+
+
+def bounds(n):
+    return list(map(int, re.findall(r'-?\d+', n.get('bounds'))))
+
+
+def levels(k, deep=True):
+    sh(f'am start -n {PKG}/{APP}.LevelsActivity >/dev/null')  # not exported: only the taps below open it
+    nav('home', wait=5)
+    for _ in range(4):
+        if find(has='Brawler levels') or find(has='مستويات الأبطال'):
+            break
+        swipe(1700, 1000, 600)
+    shot(f'{k}_home_levels')
+    tap(has='مستويات الأبطال' if RTL else 'Brawler levels', wait=4); shot(f'{k}_lv0')
+    if not deep:
+        swipe(1900, 900, 700); shot(f'{k}_lv1'); back(); return
+    time.sleep(3); shot(f'{k}_lv0b')
+    for i in (1, 2, 3):
+        swipe(1900, 900, 700); shot(f'{k}_lv{i}')
+    top(); swipe(1900, 900, 700)
+    tap_xy(200, 1500, wait=3); shot(f'{k}_lv_sheet'); back()
+    ensure_levels = find(has='Almost there')
+    if ensure_levels is not None:
+        tap(has='Almost there', wait=2); shot(f'{k}_lv_next'); tap(has='Not played', wait=2); shot(f'{k}_lv_new')
+    back()
+
+
+def club(k):
+    nav('squad', wait=7); shot(f'{k}_squad')
+    tap(has='See all', wait=2) or tap(has='Show all', wait=2); shot(f'{k}_club_all')
+    for i in range(2):
+        swipe(1800, 900, 700); shot(f'{k}_club{i}')
+    top()
+    for _ in range(3):
+        if find(has='Hide') is not None:
+            break
+        swipe(1600, 1000, 600)
+    tap(has='Hide', wait=2); shot(f'{k}_club_hidden')
+
+
+def club_switch(k):
+    nav('home', wait=4); tap(id='home_settings', wait=4, xy=(980, 215)); shot(f'{k}_set_menu')
+    for i in range(3):
+        if find(has='Your club') is not None:
+            break
+        swipe(1800, 900, 700)
+    shot(f'{k}_set_club'); tap(has='Your club', wait=2); shot(f'{k}_set_club_on'); back(); nav('squad', wait=4); shot(f'{k}_squad_back')
+
+
+def pool_taps(n):
+    """Taps [n] brawlers of the board that are still open, by name."""
+    done = 0
+    seen = [x for x in nodes() if (x.get('text') or '') in NAMES21 and bounds(x)[1] > 1000]
+    random.Random(len(seen) + n).shuffle(seen)
+    for x in seen[:n]:
+        a, b, c, d = bounds(x); tap_xy((a + c) // 2, b - 60, wait=0.9); done += 1
+    return done
+
+
+def outdraft(k, deep=True):
+    nav('home', wait=5)
+    for _ in range(3):
+        if find(has='تغلب على الفقاعة' if RTL else 'Outdraft the Bubble') is not None:
+            break
+        swipe(1600, 1000, 600)
+    shot(f'{k}_home_od')
+    tap(has='تغلب على الفقاعة' if RTL else 'Outdraft the Bubble', wait=5); shot(f'{k}_od_lobby')
+    if deep:
+        swipe(1800, 900, 600); shot(f'{k}_od_lobby2'); top()
+    tap(has='ابدأ الاختيار' if RTL else 'Start the draft', wait=3); shot(f'{k}_od_bans')
+    if not deep:
+        back(); return
+    texts('board'); pool_taps(3); shot(f'{k}_od_bans3')
+    tap_xy(540, 2230, wait=0.6); shot(f'{k}_od_go'); time.sleep(3.2); shot(f'{k}_od_turn')
+    for i in range(3):
+        for _ in range(4):
+            pool_taps(1); shot(f'{k}_od_pick{i}')
+            if find(has='Pick ') is not None:
+                break
+            time.sleep(1.2)
+        tap_xy(540, 2230, wait=0.5); shot(f'{k}_od_land{i}'); time.sleep(3.4)
+    shot(f'{k}_od_end'); time.sleep(2); shot(f'{k}_od_result'); texts('result')
+    swipe(1800, 900, 600); shot(f'{k}_od_result2')
+    if find(has='Play again') is not None:
+        tap(has='Share', wait=5); shot(f'{k}_od_share'); back()
+    back()
+
+
+def season(k):
+    nav('season', wait=7)
+    tap(has='Brawlers', wait=5); shot(f'{k}_season_brawlers'); swipe(1800, 900, 600); shot(f'{k}_season_brawlers2'); top()
+    tap(has='Stats', wait=6)
+    for i in range(3):
+        swipe(1900, 900, 700); shot(f'{k}_stats{i}')
+
+
+def winter(k):
+    """Two weeks on, for the snow. Without root the clock may refuse: the log says."""
+    sh('settings put global auto_time 0')
+    ms = int(time.time() * 1000) + 5 * 86400_000
+    say('clock', sh(f'cmd alarm set-time {ms}').strip()[:200], sh(f'cmd time_detector set_auto_detection_enabled false').strip()[:120], sh('date').strip())
+    stop(); front(12); nav('home', wait=5); shot(f'{k}_snow'); texts('winter'); time.sleep(1); shot(f'{k}_snow1')
+    record('snow', 8, lambda: swipe(1500, 1100, 900))
+    top(); tap(has='Equip', wait=3); shot(f'{k}_snow2')
+    tap(id='home_settings', wait=4, xy=(980, 215)); tap_xy(790, 800, wait=4); shot(f'{k}_snow_look'); swipe(1800, 1000, 600); shot(f'{k}_snow_look2'); back(); back()
+    sh(f'am start-foreground-service -n {SVC}'); time.sleep(5); sh('input keyevent 3'); time.sleep(3); shot(f'{k}_snow_bubble')
+    sh(f'am stopservice {SVC}'); time.sleep(2); front(4)
+    sh(f'am start -n {PKG}/{APP}.PassActivity'); time.sleep(5)
+    for i in range(4):
+        swipe(1900, 900, 700); shot(f'{k}_snow_pass{i}')
+    back()
+
+
+supporter_mode(False); card_days(True); levels_prefs()
+prefs('brawlzone-news', '<int name="seen_code" value="68" />')
+front(28)
+step('news', lambda: (shot('f_news'), tap(has='See my levels', wait=4), shot('f_news_levels'), back()))
+step('levels', lambda: levels('f'))
+step('club', lambda: club('f'))
+step('switch', lambda: club_switch('f'))
+step('outdraft', lambda: outdraft('f'))
+step('season', lambda: season('f'))
+supporter_mode(True); levels_prefs(); front(15)
+step('sup levels', lambda: levels('s'))
+step('sup clip', lambda: (nav('home', wait=3), [swipe(1700, 1000, 600) for _ in range(2) if find(has='Brawler levels') is None], tap(has='Brawler levels', wait=3), record('frames', 8, lambda: swipe(1500, 900, 900)), back()))
+step('sup outdraft', lambda: outdraft('s'))
+stop(); lang('ar'); RTL = True; front(15)
+step('ar levels', lambda: levels('ar', False)); step('ar outdraft', lambda: outdraft('ar', False)); step('ar squad', lambda: (nav('squad', wait=6), shot('ar_squad')))
+RTL = False; stop(); lang('en')
+step('winter', lambda: winter('w'))
 sh('input keyevent 3')
 
 crash = sh('logcat -b crash -d')
