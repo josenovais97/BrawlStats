@@ -99,7 +99,7 @@ internal object Coach {
     }
 
     /** `map~tier~mine~theirs~bans`, the player first, as lib/coach reads it. */
-    private fun line(g: Battles.Game): String {
+    fun line(g: Battles.Game): String {
         fun ids(list: List<Int>) = list.filter { it > ID }.joinToString(",") { (it - ID).toString() }
         val mine = g.mine.sortedByDescending { it.you }
         return listOf(g.map, tier(g), ids(mine.map { it.brawler }), ids(g.foes.map { it.brawler }), ids(g.bans.distinct())).joinToString("~")

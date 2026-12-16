@@ -1,15 +1,15 @@
-# Compile check for work in progress on the app-210 branch; its log is the release bubble-wip-log.
-name: Bubble WIP build
+# Compile check for work in progress on the app-220 branch; its log is the release bubble-wip-220-log.
+name: Bubble 2.2 WIP build
 
 on:
   push:
-    branches: [app-210]
+    branches: [app-220]
 
 permissions:
   contents: write
 
 concurrency:
-  group: bubble-wip
+  group: bubble-wip-220
   cancel-in-progress: true
 
 jobs:
@@ -68,11 +68,11 @@ jobs:
           APK=$(ls app/build/outputs/apk/play/qa/*.apk 2>/dev/null | head -1)
           if [ -n "$APK" ]; then
             cp "$APK" bubble-test.apk
-            gh release delete bubble-wip --cleanup-tag --yes || true
-            gh release create bubble-wip bubble-test.apk --target "$GITHUB_SHA" --prerelease --title "Bubble work in progress" --notes "Not for installing: the app-210 branch, for the emulator check."
+            gh release delete bubble-wip-220 --cleanup-tag --yes || true
+            gh release create bubble-wip-220 bubble-test.apk --target "$GITHUB_SHA" --prerelease --title "Bubble work in progress" --notes "Not for installing: the app-220 branch, for the emulator check."
           fi
-          gh release delete bubble-wip-log --cleanup-tag --yes || true
-          gh release create bubble-wip-log build-log.txt \
+          gh release delete bubble-wip-220-log --cleanup-tag --yes || true
+          gh release create bubble-wip-220-log build-log.txt \
             --target "$GITHUB_SHA" --prerelease \
             --title "Bubble work in progress ($(git rev-parse --short HEAD))" \
-            --notes "Compile log of the app-210 branch."
+            --notes "Compile log of the app-220 branch."

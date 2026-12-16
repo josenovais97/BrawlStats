@@ -33,12 +33,20 @@ class OutdraftActivity : AppCompatActivity() {
         private const val RED = 0xFFE5394F.toInt()
         private const val BLUE = 0xFF2F8BFF.toInt()
 
-        fun open(context: Context, from: String) = context.startActivity(Intent(context, OutdraftActivity::class.java).putExtra(FROM, from))
+        private const val MAP = "weekly_map"
+
+        fun open(context: Context, from: String) = context.startActivity(
+            Intent(context, OutdraftActivity::class.java).putExtra(FROM, from).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        )
+
+        /** One of this week's five maps (2.2, Weekly), straight into the draft. */
+        fun weekly(context: Context, map: Int) = context.startActivity(Intent(context, OutdraftActivity::class.java).putExtra(FROM, "weekly").putExtra(MAP, map))
     }
 
     private enum class Phase { BANS, PICKS, DONE }
 
-    private class Game(val data: Outdraft.Data, val board: Outdraft.Board, val rank: String, youFirst: Boolean) {
+    /** [week] and [map]: a draft of Weekly Outdraft, the week it counts in and which of its maps it is. */
+    private class Game(val data: Outdraft.Data, val board: Outdraft.Board, val rank: String, youFirst: Boolean, val week: String? = null, val map: Int = 0) {
         val order = Outdraft.order(youFirst)
         val pool = board.pool.sortedBy { data.brawlers[it]?.name ?: "" }
         var phase = Phase.BANS
@@ -69,7 +77,8 @@ class OutdraftActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        page = Page(this, getString(R.string.od_title))
+        val weekly = intent.getIntExtra(MAP, -1)
+        page = Page(this, getString(if (weekly >= 0) R.string.wk_title else R.string.od_title))
         // The button that locks a choice in stays in reach, under the board.
         action = FrameLayout(this).apply {
             visibility = View.GONE
@@ -80,9 +89,41 @@ class OutdraftActivity : AppCompatActivity() {
         (page.scroll.parent as LinearLayout).addView(action, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         rank = Outdraft.rank(this)
         Stats.event(this, "app_outdraft_open", mapOf("from" to (intent.getStringExtra(FROM) ?: "")))
+        if (weekly >= 0) {
+            // Turned around mid-draft or opened twice: the week's page says how it stands.
+            if (!start(weekly)) finish()
+            return
+        }
         lobby()
         Ui.enter(page.content)
         load()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Back from the week's page: its card says how far the player is now.
+        if (game == null && page.content.childCount > 0) lobby()
+    }
+
+    /** A weekly map's draft, from the start or from where it was left. False when it is not to be had. */
+    private fun start(map: Int): Boolean {
+        val week = Weekly.board(this) ?: return false
+        val board = week.data.boards.getOrNull(map) ?: return false
+        if (map in Weekly.drafts(this, week.week)) return false
+        val g = Game(week.data, board, week.data.rank, Weekly.youFirst(map), week.week, map)
+        game = g
+        rank = week.data.rank
+        Weekly.open(this, week.week, map)?.let { (bans, picks) ->
+            g.banned = bans
+            g.banning = Weekly.bans(week.week, board, map)
+            g.mine += picks
+            g.theirs += Weekly.play(week.week, week.data, board, map, bans, picks)
+            g.phase = Phase.PICKS
+        }
+        page.scroll.scrollTo(0, 0)
+        if (g.phase == Phase.BANS) draft() else next(g)
+        Ui.enter(page.content)
+        return true
     }
 
     /** The chosen rank's numbers, asked for when the phone has none or yesterday's. */
@@ -110,7 +151,7 @@ class OutdraftActivity : AppCompatActivity() {
         FeedView.gameType(this, page.content)
     }
 
-    private fun name(slug: String): String = Outdraft.RANKS.firstNotNullOfOrNull { Outdraft.last(this, it)?.ranks?.get(slug)?.name }?.takeIf { it.isNotEmpty() } ?: slug.replaceFirstChar { it.uppercase() }
+    private fun name(slug: String): String = game?.data?.ranks?.get(slug)?.name?.takeIf { it.isNotEmpty() } ?: Outdraft.RANKS.firstNotNullOfOrNull { Outdraft.last(this, it)?.ranks?.get(slug)?.name }?.takeIf { it.isNotEmpty() } ?: slug.replaceFirstChar { it.uppercase() }
 
     /** The badge each opponent wears: the first of its league. */
     private fun badge(slug: String): String? = Ranks.badge(when (slug) { "masters" -> 18; "legendary" -> 15; else -> 12 })
@@ -123,6 +164,7 @@ class OutdraftActivity : AppCompatActivity() {
         action.visibility = View.GONE
         val ready = Outdraft.last(this, rank) != null
         show {
+            WeeklyUi.card(this@OutdraftActivity)?.let { addView(it) }
             val (frame, body) = Ui.hero(this@OutdraftActivity, metal(rank))
             body.gravity = Gravity.CENTER_HORIZONTAL
             body.addView(
@@ -143,7 +185,7 @@ class OutdraftActivity : AppCompatActivity() {
                     addView(BattleUi.tile(this@OutdraftActivity, null, BattleUi.whole(this@OutdraftActivity, r.best), getString(R.string.od_best)).grow())
                 }.below(4),
             )
-            addView(frame)
+            addView(frame.below(if (childCount > 0) 12 else 0))
             addView(Ui.caption(this@OutdraftActivity, getString(R.string.od_pick_rank)))
             addView(
                 Ui.row(this@OutdraftActivity, 10).apply {
@@ -475,13 +517,14 @@ class OutdraftActivity : AppCompatActivity() {
         page.root.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
         if (g.phase == Phase.BANS) {
             g.banned = g.chosen.toList()
-            g.banning = Outdraft.ban(g.board, g.rank, Random.Default)
+            g.banning = if (g.week != null) Weekly.bans(g.week, g.board, g.map) else Outdraft.ban(g.board, g.rank, Random.Default)
             g.phase = Phase.PICKS
         } else {
             val id = g.chosen.first()
             g.mine += id
             g.fresh = id
         }
+        if (g.week != null) Weekly.keepOpen(this, g.week, g.map, g.banned, g.mine)
         g.chosen.clear()
         next(g)
     }
@@ -499,7 +542,8 @@ class OutdraftActivity : AppCompatActivity() {
         if (g.yours) return
         page.root.postDelayed({
             if (game !== g || isFinishing || isDestroyed || g.phase != Phase.PICKS || g.yours) return@postDelayed
-            val id = Outdraft.pick(g.data, g.board, g.rank, g.theirs, g.mine, g.open, Outdraft.PICKS - g.mine.size, Random.Default)
+            val id = if (g.week != null) Weekly.pick(g.week, g.data, g.board, g.map, g.theirs, g.mine, g.open)
+            else Outdraft.pick(g.data, g.board, g.rank, g.theirs, g.mine, g.open, Outdraft.PICKS - g.mine.size, Random.Default)
             g.theirs += id
             g.fresh = id
             page.root.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
@@ -512,8 +556,13 @@ class OutdraftActivity : AppCompatActivity() {
     private fun verdict(g: Game) {
         val chance = Outdraft.chance(g.data, g.board, g.mine, g.theirs)
         val won = chance > 0.5
-        val record = Outdraft.keep(this, g.rank, won, (chance * 1000).toInt())
-        Stats.event(this, "app_outdraft", mapOf("rank" to g.rank, "won" to won, "chance" to (chance * 100).toInt(), "run" to record.run))
+        val points = if (g.week != null) Weekly.points(g.data, g.board, g.mine, g.theirs) else null
+        if (points != null) {
+            Weekly.finish(this, g.week!!, g.map, g.banned, g.mine, points)
+            Stats.event(this, "app_weekly", mapOf("map" to g.map, "points" to points))
+        }
+        val record = if (points != null) null else Outdraft.keep(this, g.rank, won, (chance * 1000).toInt())
+        if (record != null) Stats.event(this, "app_outdraft", mapOf("rank" to g.rank, "won" to won, "chance" to (chance * 100).toInt(), "run" to record.run))
         val percent = NumberFormat.getPercentInstance(BattleUi.locale(this)).apply {
             minimumFractionDigits = 1
             maximumFractionDigits = 1
@@ -533,10 +582,14 @@ class OutdraftActivity : AppCompatActivity() {
             android.animation.ValueAnimator.ofFloat(0f, chance.toFloat()).apply {
                 duration = 1100
                 interpolator = android.view.animation.DecelerateInterpolator(2f)
-                addUpdateListener { big.text = percent.format((it.animatedValue as Float).toDouble()) }
+                addUpdateListener { big.text = said(it.animatedValue as Float, points, percent) }
                 start()
             }
-            body.addView(Ui.text(this@OutdraftActivity, getString(R.string.od_chance, g.board.name), 13.5f, 0xFFF1F4FF.toInt(), lines = 2).apply { gravity = Gravity.CENTER })
+            if (points != null) body.addView(Ui.text(this@OutdraftActivity, getString(R.string.wk_points), 15f, Ui.GOLD, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+            body.addView(
+                Ui.text(this@OutdraftActivity, getString(R.string.od_chance, g.board.name) + if (points != null) ": ${percent.format(chance)}" else "", 13.5f, 0xFFF1F4FF.toInt(), lines = 2)
+                    .apply { gravity = Gravity.CENTER },
+            )
             body.addView(
                 Ui.bar(this@OutdraftActivity, chance, BLUE, 14).apply { background = Ui.rounded(this@OutdraftActivity, RED, 14, 0) }.below(2),
             )
@@ -574,22 +627,39 @@ class OutdraftActivity : AppCompatActivity() {
                     )
                 }.below(12),
             )
-            addView(
-                Ui.row(this@OutdraftActivity, 8).apply {
-                    addView(BattleUi.tile(this@OutdraftActivity, R.drawable.fk_fire, BattleUi.whole(this@OutdraftActivity, record.run), getString(R.string.od_run), if (record.run > 0) Ui.GOLD else BattleUi.INK).grow())
-                    addView(BattleUi.tile(this@OutdraftActivity, R.drawable.ic_trophy, BattleUi.whole(this@OutdraftActivity, record.best), getString(R.string.od_best)).grow())
-                    addView(BattleUi.tile(this@OutdraftActivity, R.drawable.fk_battles, "${record.won}–${record.lost}", getString(R.string.stat_record)).grow())
-                }.below(10),
-            )
-            addView(Ui.button(this@OutdraftActivity, getString(R.string.od_again)) { start() }.below(14))
+            if (record != null) {
+                addView(
+                    Ui.row(this@OutdraftActivity, 8).apply {
+                        addView(BattleUi.tile(this@OutdraftActivity, R.drawable.fk_fire, BattleUi.whole(this@OutdraftActivity, record.run), getString(R.string.od_run), if (record.run > 0) Ui.GOLD else BattleUi.INK).grow())
+                        addView(BattleUi.tile(this@OutdraftActivity, R.drawable.ic_trophy, BattleUi.whole(this@OutdraftActivity, record.best), getString(R.string.od_best)).grow())
+                        addView(BattleUi.tile(this@OutdraftActivity, R.drawable.fk_battles, "${record.won}–${record.lost}", getString(R.string.stat_record)).grow())
+                    }.below(10),
+                )
+                addView(Ui.button(this@OutdraftActivity, getString(R.string.od_again)) { start() }.below(14))
+            } else {
+                val drafts = Weekly.drafts(this@OutdraftActivity, g.week!!)
+                val left = (0 until Weekly.MAPS).filter { it !in drafts }
+                addView(
+                    Ui.row(this@OutdraftActivity, 8).apply {
+                        addView(BattleUi.tile(this@OutdraftActivity, R.drawable.ic_trophy, BattleUi.whole(this@OutdraftActivity, drafts.values.sumOf { it.points }), getString(R.string.wk_so_far), Ui.GOLD).grow())
+                        addView(BattleUi.tile(this@OutdraftActivity, R.drawable.fk_map, BattleUi.whole(this@OutdraftActivity, left.size), getString(R.string.wk_left)).grow())
+                    }.below(10),
+                )
+                val next = left.firstOrNull { it > g.map } ?: left.firstOrNull()
+                if (next != null) addView(Ui.button(this@OutdraftActivity, getString(R.string.wk_next)) { start(next) }.below(14))
+                addView(Ui.button(this@OutdraftActivity, getString(R.string.wk_see), gold = next == null) { finish() }.below(if (next == null) 14 else 8))
+            }
             addView(
                 Ui.button(this@OutdraftActivity, getString(R.string.roast_share), gold = false) {
-                    Stats.event(this@OutdraftActivity, "app_outdraft_share", mapOf("won" to won))
-                    big.text = percent.format(chance)
-                    ViewShot.share(this@OutdraftActivity, card, "outdraft", getString(R.string.od_share_text, percent.format(chance)))
+                    Stats.event(this@OutdraftActivity, "app_outdraft_share", mapOf("won" to won, "weekly" to (points != null)))
+                    big.text = said(chance.toFloat(), points, percent)
+                    ViewShot.share(
+                        this@OutdraftActivity, card, "outdraft",
+                        if (points != null) getString(R.string.wk_share_map, BattleUi.whole(this@OutdraftActivity, points), g.board.name) else getString(R.string.od_share_text, percent.format(chance)),
+                    )
                 }.below(8),
             )
-            addView(
+            if (points == null) addView(
                 Ui.text(this@OutdraftActivity, getString(R.string.od_pick_rank), 14f, Ui.MUTED, bold = true, lines = 1).apply {
                     gravity = Gravity.CENTER
                     minHeight = Ui.px(this@OutdraftActivity, 48)
@@ -611,6 +681,10 @@ class OutdraftActivity : AppCompatActivity() {
             fx.start { page.root.removeView(fx) }
         }
     }
+
+    /** The big number: the chance, or a weekly map's points. */
+    private fun said(chance: Float, points: Int?, percent: NumberFormat): String =
+        if (points == null) percent.format(chance.toDouble()) else BattleUi.whole(this, minOf(points, Math.round(chance * 1000)))
 
     /** A line-up with each brawler's win rate on this map against the other three. */
     private fun result(g: Game, team: List<Int>, against: List<Int>, color: Int, who: View, percent: NumberFormat): View = Ui.row(this, 10).apply {

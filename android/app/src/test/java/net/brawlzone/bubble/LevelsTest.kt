@@ -75,4 +75,27 @@ class LevelsTest {
         assertEquals(14, Levels.totals(both)[edgar]!!.wins)
         assertTrue(both[""].isNullOrEmpty())
     }
+
+    @Test
+    fun mapsHaveStepsOfTheirOwn() {
+        assertEquals(5, Levels.Standing(0, Count(12, 6), "Hideout").level)
+        assertEquals(10, Levels.Standing(0, Count(30, 18), "Hideout").level)
+        assertEquals(15, Levels.Standing(0, Count(80, 40), "Hideout").level)
+        assertEquals(21, Levels.Standing(0, Count(200, 95), "Hideout").level)
+        assertEquals(7, Levels.Standing(edgar, Count(30, 18)).level)
+        for (l in 1..40) assertEquals(l, Levels.MAPS.level(Levels.MAPS.winsFor(l)))
+    }
+
+    @Test
+    fun mapsAreCountedWeekByWeekAndNeverForgotten() {
+        fun on(day: String, map: String, wins: Int) = List(wins) { Played(at(day) + it, map, true, false) }
+        val first = on("2026-12-15", "Hideout", 4) + on("2026-12-08", "Hideout", 3)
+        assertEquals(setOf("2026-12-14", "2026-12-07"), Levels.weeks(first.map { it.at }))
+        val one = Levels.count(emptyMap(), Levels.weeks(first.map { it.at }), first, emptyMap())
+        // A week later the phone has only the newest games left.
+        val later = on("2026-12-16", "Hideout", 2) + on("2026-12-22", "Hideout", 5) + on("2026-12-22", "Layer Cake", 1)
+        val two = Levels.count(one, Levels.weeks(later.map { it.at }), later, emptyMap())
+        assertEquals(12, Levels.totals(two)["Hideout"]!!.wins)
+        assertEquals(1, Levels.totals(two)["Layer Cake"]!!.wins)
+    }
 }

@@ -24,19 +24,21 @@ import net.brawlzone.bubble.Ui.grow
  * Brawler levels (2.1, Levels): the whole collection. The three best on top
  * with the total, then every brawler there is in its frame, the ones never
  * played in the dark. A tap opens a brawler; levels gained since the last
- * visit are shown first, one by one.
+ * visit are shown first, one by one. Since 2.2 the same page holds the maps,
+ * behind a switch at the top.
  */
 class LevelsActivity : AppCompatActivity() {
 
     companion object {
         private const val FROM = "from"
         private const val BRAWLER = "brawler"
+        private const val MAPS = "maps"
         const val HIGHEST = 0
         const val NEXT = 1
         const val NEW = 2
 
-        fun open(context: Context, from: String, brawler: Int = 0) =
-            context.startActivity(Intent(context, LevelsActivity::class.java).putExtra(FROM, from).putExtra(BRAWLER, brawler))
+        fun open(context: Context, from: String, brawler: Int = 0, maps: Boolean = false) =
+            context.startActivity(Intent(context, LevelsActivity::class.java).putExtra(FROM, from).putExtra(BRAWLER, brawler).putExtra(MAPS, maps))
     }
 
     private lateinit var page: Page
@@ -45,6 +47,10 @@ class LevelsActivity : AppCompatActivity() {
     private var podium: View? = null
     private var grid: LinearLayout? = null
     private var sort = HIGHEST
+    private var maps = false
+    private var meta = Battles.Meta()
+    /** Every Ranked map with its picture, from the free draft's numbers: the ones never won on are shown too. */
+    private var boards: Map<String, Outdraft.Board> = emptyMap()
     private var list: List<Levels.Standing> = emptyList()
     private var entered = false
     private var revealing = false
@@ -60,32 +66,40 @@ class LevelsActivity : AppCompatActivity() {
             finish()
             return
         }
-        page = Page(this, getString(R.string.lvl_title), Triple(R.drawable.ic_share, getString(R.string.roast_share)) { shareAll() })
+        maps = savedInstanceState?.getBoolean(MAPS) ?: intent.getBooleanExtra(MAPS, false)
+        page = Page(this, getString(R.string.lvl_page), Triple(R.drawable.ic_share, getString(R.string.roast_share)) { shareAll() })
         if (Supporter.active(this)) clock = FrameClock(page.root)
-        Stats.event(this, "app_levels_open", mapOf("from" to (intent.getStringExtra(FROM) ?: "")))
+        Stats.event(this, "app_levels_open", mapOf("from" to (intent.getStringExtra(FROM) ?: ""), "maps" to maps))
         paint()
-        val wanted = intent.getIntExtra(BRAWLER, 0)
-        if (wanted != 0) page.root.post { open(wanted) }
+        val wanted = if (maps || savedInstanceState != null) 0 else intent.getIntExtra(BRAWLER, 0)
+        if (wanted != 0) page.root.post { open(list.firstOrNull { it.id == wanted } ?: Levels.Standing(wanted, Levels.Count())) }
         val app = applicationContext
         Thread {
             val names = if (Brawlers.stale(app)) Brawlers.fetch(app) else false
             val moved = runCatching { Levels.refresh(app, tag) }.getOrDefault(false)
+            val drafts = Outdraft.RANKS.none { Outdraft.last(app, it) != null } && runCatching { Outdraft.fetch(app, Outdraft.RANKS.first()) }.getOrNull() != null
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                if (names || moved) paint()
+                if (names || moved || (drafts && maps)) paint()
                 if (wanted == 0) reveal() else Levels.markSeen(this, tag, list)
             }
         }.start()
     }
 
-    private fun one(id: Int): Brawlers.One {
-        Brawlers.all(this).firstOrNull { it.id == id }?.let { return it }
-        val meta = Battles.meta(this)
-        return Brawlers.One(id, BattleUi.brawler(this, meta, id), BattleUi.faceUrl(meta, id), null)
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(MAPS, maps)
+    }
+
+    /** A brawler's name and picture, or a map's. */
+    private fun one(s: Levels.Standing): Brawlers.One {
+        s.map?.let { key -> return Brawlers.One(0, boards[key]?.name ?: BattleUi.map(meta, key) ?: key, meta.maps[key]?.icon ?: boards[key]?.picture, null) }
+        Brawlers.all(this).firstOrNull { it.id == s.id }?.let { return it }
+        return Brawlers.One(s.id, BattleUi.brawler(this, meta, s.id), BattleUi.faceUrl(meta, s.id), null)
     }
 
     private fun frame(s: Levels.Standing, size: Int? = null): LevelFrameView = LevelFrameView(this).apply {
-        val b = one(s.id)
+        val b = one(s)
         show(this@LevelsActivity, b.icon, s.level, b.name, large = (size ?: 0) > 90)
         val w = size?.let { Ui.px(this@LevelsActivity, it) } ?: LinearLayout.LayoutParams.MATCH_PARENT
         layoutParams = LinearLayout.LayoutParams(w, LinearLayout.LayoutParams.WRAP_CONTENT)
@@ -93,17 +107,20 @@ class LevelsActivity : AppCompatActivity() {
     }
 
     private fun paint() {
-        list = Levels.of(this, tag)
+        meta = Battles.meta(this)
+        if (boards.isEmpty()) boards = Outdraft.RANKS.firstNotNullOfOrNull { Outdraft.last(this, it) }?.boards?.associateBy { it.key }.orEmpty()
+        list = if (maps) Levels.maps(this, tag) else Levels.of(this, tag)
         val content = page.content
         content.removeAllViews()
         clock?.clear()
+        content.addView(kinds())
         val won = list.filter { it.level > 0 }
         if (won.isEmpty()) {
-            content.addView(empty())
+            content.addView(empty().below(10))
         } else {
-            content.addView(hero(won))
+            content.addView(hero(won).below(10))
         }
-        content.addView(Ui.text(this, getString(R.string.lvl_lead), 14f, Ui.MUTED).apply { gravity = Gravity.CENTER }.below(12))
+        content.addView(Ui.text(this, getString(if (maps) R.string.lvl_maps_lead else R.string.lvl_lead), 14f, Ui.MUTED).apply { gravity = Gravity.CENTER }.below(12))
         if (won.isNotEmpty() && Ads.SOLD && !Supporter.active(this)) content.addView(supporterRow(won.first()).below(12))
         content.addView(chips().below(16))
         grid = Ui.column(this).also { content.addView(it.below(10)) }
@@ -115,10 +132,26 @@ class LevelsActivity : AppCompatActivity() {
         }
     }
 
+    /** Brawlers or maps. */
+    private fun kinds(): View = Ui.row(this, 8).apply {
+        for ((key, label) in listOf(false to R.string.season_page_brawlers, true to R.string.battles_maps)) addView(
+            Ui.chip(this@LevelsActivity, getString(label), maps == key) {
+                if (maps != key) {
+                    maps = key
+                    sort = HIGHEST
+                    Stats.event(this@LevelsActivity, "app_levels_kind", mapOf("maps" to key))
+                    paint()
+                    page.scroll.scrollTo(0, 0)
+                    reveal()
+                }
+            }.apply { textSize = 15.5f }.grow(),
+        )
+    }
+
     private fun empty(): View = Ui.card(this, 10).apply {
         gravity = Gravity.CENTER_HORIZONTAL
-        addView(Ui.icon(this@LevelsActivity, R.drawable.ic_brawlers, 64))
-        addView(Ui.text(this@LevelsActivity, getString(R.string.lvl_empty), 15.5f, bold = true).apply { gravity = Gravity.CENTER })
+        addView(Ui.icon(this@LevelsActivity, if (maps) R.drawable.fk_map else R.drawable.ic_brawlers, 64))
+        addView(Ui.text(this@LevelsActivity, getString(if (maps) R.string.lvl_maps_empty else R.string.lvl_empty), 15.5f, bold = true).apply { gravity = Gravity.CENTER })
     }
 
     /** The three best, the total of every level, and how many stand in each metal. */
@@ -139,10 +172,10 @@ class LevelsActivity : AppCompatActivity() {
                             gravity = Gravity.CENTER_HORIZONTAL
                             layoutParams = LinearLayout.LayoutParams(Ui.px(this@LevelsActivity, size), LinearLayout.LayoutParams.WRAP_CONTENT)
                             addView(frame(s, size))
-                            addView(Ui.text(this@LevelsActivity, one(s.id).name, if (place == 0) 15f else 12.5f, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+                            addView(Ui.text(this@LevelsActivity, one(s).name, if (place == 0) 15f else 12.5f, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
                             isClickable = true
                             isFocusable = true
-                            setOnClickListener { open(s.id) }
+                            setOnClickListener { open(s) }
                         },
                     )
                 }
@@ -153,10 +186,10 @@ class LevelsActivity : AppCompatActivity() {
             includeFontPadding = false
         }
         body.addView(total.below(8))
-        Ui.countTo(total, "levels_total", won.sumOf { it.level }.toDouble()) { BattleUi.whole(this, it.toInt()) }
-        val all = maxOf(Brawlers.all(this).size, won.size)
+        Ui.countTo(total, if (maps) "map_levels_total" else "levels_total", won.sumOf { it.level }.toDouble()) { BattleUi.whole(this, it.toInt()) }
+        val all = if (maps) (boards.keys + won.mapNotNull { it.map }).size else maxOf(Brawlers.all(this).size, won.size)
         body.addView(
-            Ui.text(this, "${getString(R.string.lvl_total)} · ${getString(R.string.lvl_count, won.size, all)}", 13.5f, 0xFFE4EAFF.toInt(), lines = 2).apply { gravity = Gravity.CENTER },
+            Ui.text(this, "${getString(R.string.lvl_total)} · ${getString(if (maps) R.string.lvl_maps_count else R.string.lvl_count, won.size, all)}", 13.5f, 0xFFE4EAFF.toInt(), lines = 2).apply { gravity = Gravity.CENTER },
         )
         body.addView(
             Ui.row(this, 6).apply {
@@ -189,7 +222,7 @@ class LevelsActivity : AppCompatActivity() {
         val p = Ui.px(this@LevelsActivity, 12)
         setPadding(p, p, p, p)
         val shown = LevelFrameView(this@LevelsActivity).apply {
-            show(this@LevelsActivity, one(best.id).icon, best.level)
+            show(this@LevelsActivity, one(best).icon, best.level)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         addView(shown, LinearLayout.LayoutParams(Ui.px(this@LevelsActivity, 62), LinearLayout.LayoutParams.WRAP_CONTENT))
@@ -222,15 +255,18 @@ class LevelsActivity : AppCompatActivity() {
 
     private fun paintGrid() {
         val box = grid ?: return
-        val by = list.associateBy { it.id }
-        val everyone = Brawlers.all(this).ifEmpty { list.map { one(it.id) } }
+        val won = list.filter { it.level > 0 }
+        // The ones with no win yet, those tried first.
+        val known = list.mapTo(HashSet()) { it.key }
+        val others = list.filter { it.level == 0 } + if (maps) boards.keys.filter { it !in known }.map { Levels.Standing(0, Levels.Count(), it) }.sortedBy { one(it).name }
+        else Brawlers.all(this).filter { it.id.toString() !in known }.map { Levels.Standing(it.id, Levels.Count()) }
         val rows = when (sort) {
-            NEXT -> list.filter { it.level > 0 }.sortedWith(compareBy<Levels.Standing> { it.left }.thenByDescending { it.share }.thenByDescending { it.level })
-            NEW -> everyone.filter { (by[it.id]?.level ?: 0) == 0 }.map { by[it.id] ?: Levels.Standing(it.id, Levels.Count()) }.sortedByDescending { it.count.games }
-            else -> list.filter { it.level > 0 } + everyone.filter { (by[it.id]?.level ?: 0) == 0 }.map { by[it.id] ?: Levels.Standing(it.id, Levels.Count()) }.sortedByDescending { it.count.games }
+            NEXT -> won.sortedWith(compareBy<Levels.Standing> { it.left }.thenByDescending { it.share }.thenByDescending { it.level })
+            NEW -> others
+            else -> won + others
         }
         if (rows.isEmpty()) {
-            box.addView(Ui.text(this, getString(if (sort == NEW) R.string.lvl_all_played else R.string.lvl_empty), 14.5f, Ui.MUTED).apply { gravity = Gravity.CENTER }.below(16))
+            box.addView(Ui.text(this, getString(if (sort == NEW) (if (maps) R.string.lvl_maps_all else R.string.lvl_all_played) else if (maps) R.string.lvl_maps_empty else R.string.lvl_empty), 14.5f, Ui.MUTED).apply { gravity = Gravity.CENTER }.below(16))
             return
         }
         val across = when {
@@ -252,35 +288,32 @@ class LevelsActivity : AppCompatActivity() {
         gravity = Gravity.CENTER_HORIZONTAL
         isClickable = true
         isFocusable = true
-        setOnClickListener { open(s.id) }
+        setOnClickListener { open(s) }
         addView(frame(s))
-        addView(Ui.text(this@LevelsActivity, one(s.id).name, 12f, if (s.level > 0) BattleUi.INK else Ui.MUTED, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+        addView(Ui.text(this@LevelsActivity, one(s).name, 12f, if (s.level > 0) BattleUi.INK else Ui.MUTED, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
         addView(levelBar(this@LevelsActivity, s, 6))
-        addView(Ui.text(this@LevelsActivity, "${s.count.wins}/${Levels.winsFor(s.level + 1)}", 10.5f, Ui.MUTED, lines = 1).apply { gravity = Gravity.CENTER })
+        addView(Ui.text(this@LevelsActivity, "${s.count.wins}/${s.next}", 10.5f, Ui.MUTED, lines = 1).apply { gravity = Gravity.CENTER })
     }
 
-    // ------------------------------------------------------------- one brawler
+    // ---------------------------------------------------------- one brawler or map
 
-    private fun open(id: Int) {
-        val s = list.firstOrNull { it.id == id } ?: Levels.Standing(id, Levels.Count())
-        LevelSheet.show(this, tag, s, one(id))
-    }
+    private fun open(s: Levels.Standing) = LevelSheet.show(this, tag, s, one(s))
 
     private fun shareAll() {
         val card = podium ?: return
-        Stats.event(this, "app_levels_share", mapOf("what" to "all"))
-        ViewShot.share(this, card, "brawler-levels", getString(R.string.lvl_share_text))
+        Stats.event(this, "app_levels_share", mapOf("what" to if (maps) "maps" else "all"))
+        ViewShot.share(this, card, if (maps) "map-levels" else "brawler-levels", getString(if (maps) R.string.lvl_maps_share else R.string.lvl_share_text))
     }
 
     // ---------------------------------------------------------------- level-ups
 
     private fun reveal() {
         if (revealing) return
-        val ups = Levels.ups(this, tag, list)
-        Levels.markSeen(this, tag, list)
+        val ups = Levels.ups(this, tag, list, maps)
+        Levels.markSeen(this, tag, list, maps)
         if (ups.isEmpty()) return
         revealing = true
-        Stats.event(this, "app_level_up", mapOf("n" to ups.size, "framed" to ups.count { it.framed }))
+        Stats.event(this, "app_level_up", mapOf("n" to ups.size, "framed" to ups.count { it.framed }, "maps" to maps))
         LevelSheet.up(this, ups.take(3), { one(it) }) { revealing = false }
     }
 }
@@ -313,15 +346,15 @@ internal object LevelSheet {
     }
 
     fun show(activity: Activity, tag: String, s: Levels.Standing, b: Brawlers.One) {
-        Stats.event(activity, "app_level_brawler", mapOf("level" to s.level))
-        val games = Battles.of(activity, tag).filter { it.ranked && it.you?.brawler == s.id }
+        Stats.event(activity, if (s.map != null) "app_level_map" else "app_level_brawler", mapOf("level" to s.level))
+        val games = Battles.of(activity, tag).filter { it.ranked && if (s.map != null) it.map == s.map else it.you?.brawler == s.id }
         val fought = games.mapNotNull { it.you }.filter { it.fought }
         val content = Ui.card(activity, 10).apply { clipChildren = false }
         val card = Ui.column(activity, 10).apply { clipChildren = false }
         val frame = LevelFrameView(activity).apply { show(activity, b.icon, s.level, b.name, large = true) }
         card.addView(stage(activity, frame, s.tier, 168))
         if (Supporter.active(activity) && s.level > 0) FrameClock(frame).add(frame)
-        card.addView(Ui.text(activity, b.name, 27f, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+        card.addView(Ui.text(activity, b.name, if (s.map != null) 23f else 27f, bold = true, lines = 2).apply { gravity = Gravity.CENTER })
         if (s.level > 0) card.addView(
             Ui.text(activity, "${activity.getString(s.tier.label)} · ${activity.getString(R.string.lvl_level, s.level)}", 15.5f, if (s.tier == Levels.Tier.BRONZE) s.tier.light else s.tier.mid, bold = true, lines = 1)
                 .apply { gravity = Gravity.CENTER },
@@ -343,8 +376,27 @@ internal object LevelSheet {
             }
             card.addView(BattleUi.tiles(activity, tiles).below(6))
             val meta = Battles.meta(activity)
+            if (s.map != null) {
+                val names = Brawlers.all(activity).associateBy { it.id }
+                val with = games.filter { (it.you?.brawler ?: 0) > 0 }.groupBy { it.you!!.brawler }.map { (id, on) -> Triple(id, on.count { it.won }, on.size) }
+                    .filter { it.second > 0 }.sortedWith(compareByDescending<Triple<Int, Int, Int>> { it.second }.thenBy { it.third }).take(3)
+                if (with.isNotEmpty()) card.addView(
+                    Ui.row(activity, 16).apply {
+                        gravity = Gravity.CENTER
+                        for ((id, won, of) in with) addView(
+                            Ui.column(activity, 3).apply {
+                                gravity = Gravity.CENTER_HORIZONTAL
+                                layoutParams = LinearLayout.LayoutParams(Ui.px(activity, 78), LinearLayout.LayoutParams.WRAP_CONTENT)
+                                addView(WeeklyUi.face(activity, names[id] ?: Brawlers.One(id, BattleUi.brawler(activity, meta, id), BattleUi.faceUrl(meta, id), null), 50))
+                                addView(Ui.text(activity, names[id]?.name ?: BattleUi.brawler(activity, meta, id), 12.5f, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+                                addView(Ui.text(activity, "$won–${of - won}", 12f, Ui.MUTED, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+                            },
+                        )
+                    }.below(6),
+                )
+            }
             // Three games on a map before it is anyone's best.
-            games.filter { it.map != null }.groupBy { it.map!! }.filter { it.value.size >= 3 }
+            else games.filter { it.map != null }.groupBy { it.map!! }.filter { it.value.size >= 3 }
                 .maxWithOrNull(compareBy({ it.value.count { g -> g.won }.toDouble() / it.value.size }, { it.value.size }))
                 ?.takeIf { m -> m.value.any { it.won } }
                 ?.let { (map, on) ->
@@ -359,10 +411,10 @@ internal object LevelSheet {
         if (s.level > 0) content.addView(
             Ui.button(activity, activity.getString(R.string.roast_share)) {
                 Stats.event(activity, "app_levels_share", mapOf("what" to "one"))
-                ViewShot.share(activity, card, "brawler-level", activity.getString(R.string.lvl_share_text))
+                ViewShot.share(activity, card, "brawler-level", activity.getString(if (s.map != null) R.string.lvl_maps_share else R.string.lvl_share_text))
             }.below(6),
         )
-        if (games.isNotEmpty()) content.addView(
+        if (games.isNotEmpty() && s.map == null) content.addView(
             Ui.button(activity, activity.getString(R.string.lvl_see_games), gold = false) {
                 dialog.dismiss()
                 BattleHistory.who = null
@@ -395,10 +447,10 @@ internal object LevelSheet {
     }
 
     /** Level-ups since the last visit, one after the other: the old frame shakes, bursts and is the new one. */
-    fun up(activity: Activity, ups: List<Levels.Up>, name: (Int) -> Brawlers.One, done: () -> Unit) {
+    fun up(activity: Activity, ups: List<Levels.Up>, name: (Levels.Standing) -> Brawlers.One, done: () -> Unit) {
         val up = ups.firstOrNull() ?: return done()
         val s = up.standing
-        val b = name(s.id)
+        val b = name(s)
         val content = Ui.card(activity, 8).apply {
             gravity = Gravity.CENTER_HORIZONTAL
             clipChildren = false
@@ -407,7 +459,7 @@ internal object LevelSheet {
         val frame = LevelFrameView(activity).apply { show(activity, b.icon, up.from, b.name, large = true) }
         val stage = stage(activity, frame, s.tier, 178)
         content.addView(stage)
-        content.addView(Ui.text(activity, b.name, 24f, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+        content.addView(Ui.text(activity, b.name, 24f, bold = true, lines = 2).apply { gravity = Gravity.CENTER })
         val line = if (up.framed) activity.getString(R.string.lvl_frame, activity.getString(s.tier.label)) else activity.getString(R.string.lvl_level, s.level)
         val said: TextView = Ui.text(activity, line, 16f, if (s.tier == Levels.Tier.BRONZE) s.tier.light else s.tier.mid, bold = true, lines = 2).apply {
             gravity = Gravity.CENTER
@@ -418,7 +470,7 @@ internal object LevelSheet {
         content.addView(
             Ui.button(activity, activity.getString(R.string.roast_share), gold = false) {
                 Stats.event(activity, "app_levels_share", mapOf("what" to "up"))
-                ViewShot.share(activity, stage, "brawler-level", activity.getString(R.string.lvl_share_text))
+                ViewShot.share(activity, stage, "brawler-level", activity.getString(if (s.map != null) R.string.lvl_maps_share else R.string.lvl_share_text))
             }.below(8),
         )
         content.addView(Ui.button(activity, activity.getString(R.string.news_ok)) { dialog.dismiss() })
@@ -503,7 +555,7 @@ internal fun MainActivity.paintHomeLevels(tag: String) {
                                 addView(Ui.text(this@paintHomeLevels, getString(R.string.lvl_up), 11.5f, Ui.GOLD, bold = true, lines = 2).apply { gravity = Gravity.CENTER })
                             } else {
                                 addView(levelBar(this@paintHomeLevels, s, 6))
-                                addView(Ui.text(this@paintHomeLevels, "${s.count.wins}/${Levels.winsFor(s.level + 1)}", 10.5f, Ui.MUTED, lines = 1).apply { gravity = Gravity.CENTER })
+                                addView(Ui.text(this@paintHomeLevels, "${s.count.wins}/${s.next}", 10.5f, Ui.MUTED, lines = 1).apply { gravity = Gravity.CENTER })
                             }
                             isClickable = true
                             isFocusable = true
@@ -514,6 +566,34 @@ internal fun MainActivity.paintHomeLevels(tag: String) {
                     for (i in shown.size until 4) addView(View(this@paintHomeLevels).grow())
                 },
             )
+            // 2.2: the map that moves next, or the one that just did.
+            val maps = Levels.maps(this@paintHomeLevels, tag).filter { it.level > 0 }
+            val up = Levels.ups(this@paintHomeLevels, tag, maps, maps = true).firstOrNull()?.standing
+            val played = Battles.of(this@paintHomeLevels, tag).asReversed().asSequence().filter { it.ranked }.mapNotNull { it.map }.distinct().take(8).toSet()
+            (up ?: maps.filter { it.map in played }.minWithOrNull(compareBy<Levels.Standing> { it.left }.thenByDescending { it.level }) ?: maps.firstOrNull())?.let { s ->
+                addView(Ui.line(this@paintHomeLevels))
+                addView(
+                    Ui.row(this@paintHomeLevels, 11).apply {
+                        gravity = Gravity.CENTER_VERTICAL
+                        val name = BattleUi.map(meta, s.map) ?: ""
+                        val frame = LevelFrameView(this@paintHomeLevels).apply { show(this@paintHomeLevels, meta.maps[s.map]?.icon, s.level, name) }
+                        addView(frame, LinearLayout.LayoutParams(Ui.px(this@paintHomeLevels, 52), LinearLayout.LayoutParams.WRAP_CONTENT))
+                        clock?.add(frame)
+                        addView(
+                            Ui.column(this@paintHomeLevels, 4).apply {
+                                addView(Ui.text(this@paintHomeLevels, name, 14.5f, bold = true, lines = 1).apply { textAlignment = View.TEXT_ALIGNMENT_VIEW_START })
+                                if (up != null) addView(Ui.text(this@paintHomeLevels, getString(R.string.lvl_up), 13f, Ui.GOLD, bold = true, lines = 1))
+                                else addView(levelBar(this@paintHomeLevels, s, 7))
+                            }.grow(),
+                        )
+                        if (up == null) addView(Ui.text(this@paintHomeLevels, "${s.count.wins}/${s.next}", 12.5f, Ui.MUTED, bold = true, lines = 1))
+                        addView(Ui.icon(this@paintHomeLevels, R.drawable.ic_next, 16))
+                        isClickable = true
+                        isFocusable = true
+                        setOnClickListener { LevelsActivity.open(this@paintHomeLevels, "home_map", maps = true) }
+                    },
+                )
+            }
         },
     )
     gameType(box)

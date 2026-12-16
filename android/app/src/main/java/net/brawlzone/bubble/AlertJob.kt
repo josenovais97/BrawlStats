@@ -145,6 +145,8 @@ class AlertJob : JobService() {
             runCatching { Battles.background(context) }
             // 2.1: brawler levels, counted while the games are still on the phone.
             if (me != null) runCatching { Levels.refresh(context, me.tag) }
+            // 2.2: a weekly draft finished without a connection.
+            runCatching { Weekly.background(context) }
             // 2.0: the Player Card's point of the day.
             runCatching { Rating.background(context) }
             // 1.53: a Supporter's games kept on the site, and the archive onto this phone (Kept).

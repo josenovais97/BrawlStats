@@ -25,17 +25,24 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 69
+    private const val WRITTEN_FOR = 70
+    /** 2.1's versionCode: whoever comes from before it gets its lines too. */
+    private const val LEVELS_CAME = 69
 
-    /** The lines of this version: a picture, the words, and whether it is a Supporter's. */
-    private fun lines(context: Context): List<Triple<Int, String, Boolean>> = listOfNotNull(
-        Triple(R.drawable.ic_brawlers, context.getString(R.string.news_levels), false),
-        Triple(R.drawable.fk_draft, context.getString(R.string.news_outdraft), false),
-        Triple(R.drawable.fk_club, context.getString(R.string.news_club), false),
-        Triple(R.drawable.ic_ranked, context.getString(R.string.news_card_rank), false),
-        Triple(R.drawable.fk_frost, context.getString(R.string.news_winter), false).takeIf { Winter.season() },
-        Triple(R.drawable.fk_supporter, context.getString(R.string.lvl_sup), true),
-    )
+    /** The lines of this version: a picture, the words, and whether it is a Supporter's. [from] is the version last told about. */
+    private fun lines(context: Context, from: Int): List<Triple<Int, String, Boolean>> {
+        val older = from < LEVELS_CAME
+        return listOfNotNull(
+            Triple(R.drawable.fk_podium, context.getString(R.string.news_weekly), false),
+            Triple(R.drawable.fk_draft, context.getString(R.string.news_redraft), false),
+            Triple(R.drawable.ic_brawlers, context.getString(R.string.news_levels), false).takeIf { older },
+            Triple(R.drawable.fk_map, context.getString(R.string.news_maps), false),
+            Triple(R.drawable.fk_club, context.getString(R.string.news_club), false).takeIf { older },
+            Triple(R.drawable.ic_ranked, context.getString(R.string.news_card_rank), false).takeIf { older },
+            Triple(R.drawable.fk_frost, context.getString(R.string.news_winter), false).takeIf { older && Winter.season() },
+            Triple(R.drawable.fk_supporter, context.getString(R.string.lvl_sup), true).takeIf { older },
+        )
+    }
 
     fun maybeShow(activity: MainActivity) {
         val p = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -48,14 +55,16 @@ object News {
             return
         }
         if (Invite.toAsk(activity) != null) return
+        val from = p.getInt(KEY_SEEN, 0)
         p.edit().putInt(KEY_SEEN, code).apply()
-        show(activity)
+        show(activity, from)
     }
 
-    fun show(activity: MainActivity) {
+    private fun show(activity: MainActivity, from: Int) {
         val sold = Ads.SOLD && !Supporter.active(activity)
         Stats.event(activity, "app_news", mapOf("supporter" to Supporter.active(activity)))
         lateinit var dialog: AlertDialog
+        val lines = lines(activity, from)
         val content = Ui.card(activity, 12)
         content.addView(
             Ui.row(activity, 12).apply {
@@ -66,14 +75,14 @@ object News {
                 )
             },
         )
-        for ((icon, text, gold) in lines(activity)) content.addView(
+        for ((icon, text, gold) in lines) content.addView(
             Ui.row(activity, 12).apply {
                 gravity = Gravity.CENTER_VERTICAL
                 addView(Ui.iconTile(activity, icon, 42, if (gold) 0xFF6B4A12.toInt() else activity.getColor(R.color.surface_3)))
                 addView(Ui.text(activity, text, 14.5f, if (gold) 0xFFFFE6A8.toInt() else BattleUi.INK, bold = gold, lines = 3).grow())
             },
         )
-        content.addView(
+        if (lines.any { it.third }) content.addView(
             Ui.text(activity, activity.getString(R.string.news_gold), 12.5f, Ui.MUTED).apply { gravity = Gravity.CENTER },
         )
         if (sold) content.addView(
@@ -83,9 +92,9 @@ object News {
             }.below(2),
         )
         content.addView(
-            Ui.button(activity, activity.getString(R.string.news_open_levels), gold = true) {
+            Ui.button(activity, activity.getString(R.string.wk_title), gold = true) {
                 dialog.dismiss()
-                LevelsActivity.open(activity, "news")
+                WeeklyActivity.open(activity, "news")
             },
         )
         content.addView(

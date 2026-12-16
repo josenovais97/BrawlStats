@@ -252,6 +252,17 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
             android:exported="false" />
 
+        <!-- Weekly Outdraft (2.2): the week's five maps and the friends' points. -->
+        <activity
+            android:name=".WeeklyActivity"
+            android:exported="false" />
+
+        <!-- Redraft (2.2): a lost draft with one pick swapped. -->
+        <activity
+            android:name=".RedraftActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:exported="false" />
+
         <!-- The year in review (1.53): a story, its first page for everyone, the rest for Supporters. -->
         <activity
             android:name=".YearActivity"
