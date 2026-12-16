@@ -874,7 +874,7 @@
     <string name="kept_on">Todas as partidas guardadas a partir de agora, em qualquer celular</string>
     <string name="kept_locked">Partidas com mais de 100 dias se perdem. Apoiadores guardam todas, em qualquer celular.</string>
     <string name="kept_offer">O Bubble Supporter guarda todas as partidas que você joga, para sempre e em qualquer celular, então seu histórico e suas estatísticas nunca param.</string>
-    <string name="prize_note_title">Você ganhou um visual!</string>
+    <string name="prize_note_title">Você ganhou o sorteio!</string>
     <string name="prize_note_text">%1$s é seu. Abra o app para resgatar.</string>
     <string name="prize_title">Você ganhou %1$s!</string>
     <string name="prize_body">Do sorteio, como Apoiador do Bubble. Resgate no Brawl Stars até %1$s.</string>

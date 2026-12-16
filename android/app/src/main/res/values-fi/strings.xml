@@ -874,7 +874,7 @@
     <string name="kept_on">Tästä lähtien jokainen peli tallessa, missä tahansa puhelimessa</string>
     <string name="kept_locked">Yli 100 päivää vanhat pelit katoavat. Tukijat säilyttävät jokaisen pelin, missä tahansa puhelimessa.</string>
     <string name="kept_offer">Bubble Supporter tallentaa jokaisen pelaamasi pelin, pysyvästi ja missä tahansa puhelimessa, joten historiasi ja tilastosi eivät koskaan katkea.</string>
-    <string name="prize_note_title">Voitit skinin!</string>
+    <string name="prize_note_title">Voitit arvonnassa!</string>
     <string name="prize_note_text">%1$s on sinun. Avaa sovellus lunastaaksesi sen.</string>
     <string name="prize_title">Voitit: %1$s!</string>
     <string name="prize_body">Arvonnasta, Bubble-tukijana. Lunasta se Brawl Starsissa viimeistään %1$s.</string>

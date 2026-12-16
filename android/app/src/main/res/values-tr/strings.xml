@@ -874,7 +874,7 @@
     <string name="kept_on">Bundan sonra her maç saklanır, her telefonda</string>
     <string name="kept_locked">100 günden eski maçlar kaybolur. Destekçiler her maçı saklar, her telefonda.</string>
     <string name="kept_offer">Bubble Supporter oynadığın her maçı sonsuza kadar ve her telefonda saklar; geçmişin ve istatistiklerin hiç kesilmez.</string>
-    <string name="prize_note_title">Bir kostüm kazandın!</string>
+    <string name="prize_note_title">Çekilişi kazandın!</string>
     <string name="prize_note_text">%1$s senin. Almak için uygulamayı aç.</string>
     <string name="prize_title">%1$s kazandın!</string>
     <string name="prize_body">Çekilişten, Bubble Destekçisi olarak. %1$s tarihine kadar Brawl Stars’ta al.</string>

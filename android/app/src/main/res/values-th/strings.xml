@@ -874,7 +874,7 @@
     <string name="kept_on">เก็บทุกแมตช์ตั้งแต่นี้ไป ในมือถือเครื่องไหนก็ได้</string>
     <string name="kept_locked">แมตช์ที่เก่ากว่า 100 วันจะหายไป ผู้สนับสนุนเก็บทุกแมตช์ไว้ได้ ในมือถือเครื่องไหนก็ได้</string>
     <string name="kept_offer">Bubble Supporter เก็บทุกแมตช์ที่คุณเล่นไว้ตลอดไป ในมือถือเครื่องไหนก็ได้ ประวัติและสถิติจึงไม่ขาดตอน</string>
-    <string name="prize_note_title">คุณได้สกิน!</string>
+    <string name="prize_note_title">คุณชนะกิจกรรมแจกของรางวัล!</string>
     <string name="prize_note_text">%1$s เป็นของคุณแล้ว เปิดแอปเพื่อรับ</string>
     <string name="prize_title">คุณได้ %1$s!</string>
     <string name="prize_body">จากการจับรางวัล ในฐานะผู้สนับสนุน Bubble รับใน Brawl Stars ภายใน %1$s</string>

@@ -874,7 +874,7 @@
     <string name="kept_on">كل مباراة محفوظة من الآن، على أي هاتف</string>
     <string name="kept_locked">المباريات الأقدم من 100 يوم تضيع. الداعمون يحتفظون بكل مباراة، على أي هاتف.</string>
     <string name="kept_offer">Bubble Supporter يحفظ كل مباراة تلعبها، للأبد وعلى أي هاتف، فلا يتوقف سجلك وإحصاءاتك أبدًا.</string>
-    <string name="prize_note_title">ربحت مظهرًا!</string>
+    <string name="prize_note_title">فزت في السحب!</string>
     <string name="prize_note_text">%1$s لك. افتح التطبيق لتستلمه.</string>
     <string name="prize_title">ربحت %1$s!</string>
     <string name="prize_body">من السحب، كداعم في Bubble. استلمه في Brawl Stars قبل %1$s.</string>

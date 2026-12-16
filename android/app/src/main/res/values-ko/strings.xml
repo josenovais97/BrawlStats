@@ -874,7 +874,7 @@
     <string name="kept_on">이제부터 모든 경기를 어떤 폰에서든 저장</string>
     <string name="kept_locked">100일이 지난 경기는 사라져요. 서포터는 모든 경기를 어떤 폰에서든 보관해요.</string>
     <string name="kept_offer">Bubble Supporter는 플레이한 모든 경기를 영구히, 어떤 폰에서든 저장해서 기록과 통계가 끊기지 않아요.</string>
-    <string name="prize_note_title">스킨에 당첨됐어요!</string>
+    <string name="prize_note_title">이벤트에 당첨됐어요!</string>
     <string name="prize_note_text">%1$s 당첨! 앱을 열어 받으세요.</string>
     <string name="prize_title">%1$s 당첨!</string>
     <string name="prize_body">Bubble 서포터로 추첨에 당첨됐어요. %1$s까지 Brawl Stars에서 받으세요.</string>

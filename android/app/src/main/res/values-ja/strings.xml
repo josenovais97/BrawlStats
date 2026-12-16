@@ -874,7 +874,7 @@
     <string name="kept_on">これからの全試合を保存、どのスマホでも</string>
     <string name="kept_locked">100日より前の試合は消えます。サポーターは全試合をどのスマホでも保存できます。</string>
     <string name="kept_offer">Bubble Supporter はプレイした全試合をずっと、どのスマホでも保存。履歴と統計が途切れません。</string>
-    <string name="prize_note_title">スキンが当たりました！</string>
+    <string name="prize_note_title">プレゼント企画に当選しました！</string>
     <string name="prize_note_text">%1$sはあなたのものです。アプリを開いて受け取ってください。</string>
     <string name="prize_title">%1$sが当たりました！</string>
     <string name="prize_body">Bubble サポーターとして抽選で当選。%1$sまでに Brawl Stars で受け取ってください。</string>

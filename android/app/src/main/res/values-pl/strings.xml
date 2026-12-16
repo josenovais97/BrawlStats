@@ -874,7 +874,7 @@
     <string name="kept_on">Od teraz każdy mecz jest zapisywany, na każdym telefonie</string>
     <string name="kept_locked">Mecze starsze niż 100 dni przepadają. Wspierający zachowują każdy mecz, na każdym telefonie.</string>
     <string name="kept_offer">Bubble Supporter zapisuje każdy rozegrany mecz, na zawsze i na każdym telefonie, więc historia i statystyki nigdy się nie urywają.</string>
-    <string name="prize_note_title">Masz nową skórkę!</string>
+    <string name="prize_note_title">Wygrana w konkursie!</string>
     <string name="prize_note_text">%1$s jest twoja. Otwórz aplikację, aby ją odebrać.</string>
     <string name="prize_title">Wygrana: %1$s!</string>
     <string name="prize_body">Z losowania, jako Wspierający Bubble. Odbierz ją w Brawl Stars do %1$s.</string>

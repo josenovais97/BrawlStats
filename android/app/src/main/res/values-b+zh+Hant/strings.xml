@@ -874,7 +874,7 @@
     <string name="kept_on">從現在起保存所有對戰，任何手機都能看</string>
     <string name="kept_locked">超過 100 天的對戰會消失。支持者可在任何手機上保留所有對戰。</string>
     <string name="kept_offer">Bubble Supporter 永久保存你打的每一場，任何手機都能看，紀錄和數據永不中斷。</string>
-    <string name="prize_note_title">你抽中了造型！</string>
+    <string name="prize_note_title">你在抽獎中中獎了！</string>
     <string name="prize_note_text">%1$s 是你的了。打開 App 領取。</string>
     <string name="prize_title">你抽中了 %1$s！</string>
     <string name="prize_body">以 Bubble 支持者身分在抽獎中獲得。請在 %1$s 前到 Brawl Stars 領取。</string>

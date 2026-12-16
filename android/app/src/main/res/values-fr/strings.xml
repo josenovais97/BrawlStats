@@ -874,7 +874,7 @@
     <string name="kept_on">Toutes tes parties gardées à partir de maintenant, sur n’importe quel téléphone</string>
     <string name="kept_locked">Les parties de plus de 100 jours sont perdues. Les Soutiens gardent toutes leurs parties, sur n’importe quel téléphone.</string>
     <string name="kept_offer">Bubble Supporter garde toutes les parties que tu joues, pour toujours et sur n’importe quel téléphone : ton historique et tes stats ne s’arrêtent jamais.</string>
-    <string name="prize_note_title">Tu as gagné un skin !</string>
+    <string name="prize_note_title">Tu as gagné le concours !</string>
     <string name="prize_note_text">%1$s est à toi. Ouvre l’app pour le récupérer.</string>
     <string name="prize_title">Tu as gagné %1$s !</string>
     <string name="prize_body">Grâce au tirage, en tant que Soutien Bubble. Récupère-le dans Brawl Stars avant le %1$s.</string>

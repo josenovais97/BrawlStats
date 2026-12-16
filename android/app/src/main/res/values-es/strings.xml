@@ -874,7 +874,7 @@
     <string name="kept_on">Todas tus partidas guardadas desde ahora, en cualquier móvil</string>
     <string name="kept_locked">Las partidas de hace más de 100 días se pierden. Los Colaboradores guardan todas, en cualquier móvil.</string>
     <string name="kept_offer">Bubble Supporter guarda todas las partidas que juegas, para siempre y en cualquier móvil, para que tu historial y tus estadísticas nunca se corten.</string>
-    <string name="prize_note_title">¡Ganaste un aspecto!</string>
+    <string name="prize_note_title">¡Ganaste el sorteo!</string>
     <string name="prize_note_text">%1$s es tuyo. Abre la app para reclamarlo.</string>
     <string name="prize_title">¡Ganaste %1$s!</string>
     <string name="prize_body">Del sorteo, como Colaborador de Bubble. Reclámalo en Brawl Stars antes del %1$s.</string>

@@ -874,7 +874,7 @@
     <string name="kept_on">С этого момента каждый бой сохраняется, на любом телефоне</string>
     <string name="kept_locked">Бои старше 100 дней теряются. Спонсоры сохраняют каждый бой, на любом телефоне.</string>
     <string name="kept_offer">Bubble Supporter сохраняет каждый твой бой — навсегда и на любом телефоне, так что история и статистика никогда не обрываются.</string>
-    <string name="prize_note_title">Тебе достался скин!</string>
+    <string name="prize_note_title">Победа в розыгрыше!</string>
     <string name="prize_note_text">%1$s — твой. Открой приложение, чтобы забрать его.</string>
     <string name="prize_title">Тебе достался скин: %1$s!</string>
     <string name="prize_body">Из розыгрыша, как спонсору Bubble. Забери его в Brawl Stars до %1$s.</string>

@@ -874,7 +874,7 @@
     <string name="kept_on">Ab jetzt wird jedes Spiel gespeichert, auf jedem Handy</string>
     <string name="kept_locked">Spiele, die älter als 100 Tage sind, gehen verloren. Unterstützer behalten jedes Spiel, auf jedem Handy.</string>
     <string name="kept_offer">Bubble Supporter speichert jedes Spiel, das du spielst, für immer und auf jedem Handy, damit dein Verlauf und deine Statistiken nie abreißen.</string>
-    <string name="prize_note_title">Du hast einen Skin gewonnen!</string>
+    <string name="prize_note_title">Du hast beim Gewinnspiel gewonnen!</string>
     <string name="prize_note_text">%1$s gehört dir. Öffne die App, um ihn abzuholen.</string>
     <string name="prize_title">Du hast %1$s gewonnen!</string>
     <string name="prize_body">Aus der Verlosung, als Bubble-Unterstützer. Hol ihn dir in Brawl Stars bis %1$s.</string>
