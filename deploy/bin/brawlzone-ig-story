@@ -41,7 +41,7 @@ FFMPEG_IMAGE="lscr.io/linuxserver/ffmpeg:9.0-cli-ls84"
 # 20:00 UTC; the Story counts down to the next one. The same list as
 # GIVEAWAY.draws (giveaway.test.ts compares them).
 GIVEAWAY_ID=gw2
-GIVEAWAY_DRAWS="2026-12-10:nita:2 2026-12-13:kit:2 2026-12-17:nita:2 2026-12-20:kit:2 2026-12-24:nita:2 2026-12-27:kit:2 2026-12-31:nita:2 2027-01-03:kit:2 2027-01-10:kit:2 2027-01-17:kit:3"
+GIVEAWAY_DRAWS="2026-12-10:nita:2 2026-12-13:kit:2 2026-12-17:nita:2 2026-12-20:kit:2 2026-12-21:drops:1 2026-12-22:drops:1 2026-12-23:drops:1 2026-12-24:nita:2 2026-12-25:drops:1 2026-12-26:drops:1 2026-12-27:kit:2 2026-12-31:nita:2 2027-01-03:kit:2 2027-01-10:kit:2 2027-01-17:kit:3"
 
 die() { echo "$*" >&2; exit 1; }
 

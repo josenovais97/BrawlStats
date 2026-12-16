@@ -8,6 +8,9 @@
  * (owner: "make another giveaway with those as well"; one entry for both),
  * drawn on Sundays to January 17. Entries carry over from draw to draw. A
  * winner leaves the later draws of that skin and stays in for the other.
+ * Since 2026-12-16 five more prizes, each five Super Rare Starr Drops (the
+ * owner's vouchers again), one winner a day on the days between the skins:
+ * a draw every day of Christmas week.
  *
  * A raffle: points for entering (1), for confirming in the
  * Discord server (+2), for following on Instagram, TikTok, Telegram and
@@ -34,8 +37,10 @@
  * This file has no server imports: the form uses it too.
  */
 export interface Prize {
-  /** The skin's name in the game, shown as is in every language. */
+  /** The skin's name in the game, the same in every language; the Starr Drops' is translated with `t`. */
   name: string;
+  /** A skin, or something else: the headline and the share text only promise skins. */
+  skin: boolean;
   /** From the Supercell Fan Kit. */
   art: string;
   width: number;
@@ -49,8 +54,9 @@ export interface Prize {
  * file's text: one prize and one draw a line, in this shape.
  */
 export const PRIZES = {
-  nita: { name: 'Whale Watch Nita', art: '/fankit/skin/16000008-whalewatch-7f9c9721.webp', width: 198, height: 300, validUntil: '2027-02-03T16:18:00Z' },
-  kit: { name: 'Tabby Kit', art: '/fankit/skin/16000076-tabby-3100ca17.webp', width: 200, height: 268, validUntil: '2027-02-09T17:14:00Z' },
+  nita: { name: 'Whale Watch Nita', skin: true, art: '/fankit/skin/16000008-whalewatch-7f9c9721.webp', width: 198, height: 300, validUntil: '2027-02-03T16:18:00Z' },
+  kit: { name: 'Tabby Kit', skin: true, art: '/fankit/skin/16000076-tabby-3100ca17.webp', width: 200, height: 268, validUntil: '2027-02-09T17:14:00Z' },
+  drops: { name: '5 Super Rare Starr Drops', skin: false, art: '/giveaway/starr-drop.webp', width: 251, height: 300, validUntil: '2027-02-09T17:14:00Z' },
 } satisfies Record<string, Prize>;
 export type PrizeKey = keyof typeof PRIZES;
 
@@ -71,7 +77,8 @@ export interface Giveaway {
 export const GIVEAWAY: Giveaway = {
   id: 'gw2',
   // Opens with the deploy of 2026-12-03: Nita on Thursdays until New Year, and
-  // Kit on Sundays from 2026-12-10 (15 vouchers, two given away before).
+  // Kit on Sundays from 2026-12-10 (15 vouchers, two given away before). The
+  // Starr Drops fill the days between from December 20 to 27.
   opensAt: '2026-12-03T16:00:00Z',
   closesAt: '2027-01-17T20:00:00Z',
   draws: [
@@ -79,7 +86,12 @@ export const GIVEAWAY: Giveaway = {
     { at: '2026-12-13T20:00:00Z', prize: 'kit', winners: 2 },
     { at: '2026-12-17T20:00:00Z', prize: 'nita', winners: 2 },
     { at: '2026-12-20T20:00:00Z', prize: 'kit', winners: 2 },
+    { at: '2026-12-21T20:00:00Z', prize: 'drops', winners: 1 },
+    { at: '2026-12-22T20:00:00Z', prize: 'drops', winners: 1 },
+    { at: '2026-12-23T20:00:00Z', prize: 'drops', winners: 1 },
     { at: '2026-12-24T20:00:00Z', prize: 'nita', winners: 2 },
+    { at: '2026-12-25T20:00:00Z', prize: 'drops', winners: 1 },
+    { at: '2026-12-26T20:00:00Z', prize: 'drops', winners: 1 },
     { at: '2026-12-27T20:00:00Z', prize: 'kit', winners: 2 },
     { at: '2026-12-31T20:00:00Z', prize: 'nita', winners: 2 },
     { at: '2027-01-03T20:00:00Z', prize: 'kit', winners: 2 },
@@ -98,10 +110,17 @@ export function nextDraw(now = Date.now(), g = GIVEAWAY): DrawPlan | null {
   return drawsLeft(now, g)[0] ?? null;
 }
 
-export const skinsIn = (draws: DrawPlan[]): number => draws.reduce((n, d) => n + d.winners, 0);
+/**
+ * A draw every day of Christmas week (2026-12-16): the strip and the page say
+ * so until the last of them.
+ */
+export const DAILY_RUN = { from: '2026-12-20T20:00:00Z', to: '2026-12-27T20:00:00Z' };
+export const dailyRunAhead = (now = Date.now()): boolean => now < Date.parse(DAILY_RUN.to);
 
-/** Skins to give away in all. */
-export const PRIZE_COUNT = skinsIn(GIVEAWAY.draws);
+export const prizeCount = (draws: DrawPlan[]): number => draws.reduce((n, d) => n + d.winners, 0);
+
+/** Prizes to give away in all. */
+export const PRIZE_COUNT = prizeCount(GIVEAWAY.draws);
 
 export interface PrizePlan extends Prize {
   key: PrizeKey;
@@ -109,26 +128,29 @@ export interface PrizePlan extends Prize {
   count: number;
 }
 
-/** The skins in `draws`, the one drawn first first, each with its own draws. */
+/** The prizes in `draws`, the one drawn first first, each with its own draws. */
 export function prizesIn(draws: DrawPlan[]): PrizePlan[] {
   return [...new Set(draws.map((d) => d.prize))].map((key) => {
     const own = draws.filter((d) => d.prize === key);
-    return { key, ...PRIZES[key], draws: own, count: skinsIn(own) };
+    return { key, ...PRIZES[key], draws: own, count: prizeCount(own) };
   });
 }
 
-/** The skins still to win; after the last draw, all of them. */
+/** The prizes still to win; after the last draw, all of them. */
 export function prizesLeft(now = Date.now(), g = GIVEAWAY): PrizePlan[] {
   const left = drawsLeft(now, g);
   return prizesIn(left.length ? left : g.draws);
 }
 
-/** "Tabby Kit + Whale Watch Nita": names only, so it reads in any language. */
-export const prizeNames = (prizes: { name: string }[]): string => prizes.map((p) => p.name).join(' + ');
+/** "Tabby Kit + Whale Watch Nita": names only, so it reads in any language; `t` for the prizes that are not a skin. */
+export const prizeNames = (prizes: { name: string }[], t: (text: string) => string = (text) => text): string => prizes.map((p) => t(p.name)).join(' + ');
+
+/** Only the skins of `prizes`. */
+export const skinsOf = <T extends Prize>(prizes: T[]): T[] => prizes.filter((p) => p.skin);
 
 /**
  * Players with nothing left to win, for the points list: they have already
- * won every skin still to be drawn.
+ * won every prize still to be drawn.
  */
 export function doneWinning(drawn: { draw: number; winners: { tag: string | null }[] }[], now = Date.now(), g = GIVEAWAY): Set<string> {
   const left = new Set(drawsLeft(now, g).map((d) => d.prize));

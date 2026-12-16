@@ -296,18 +296,19 @@ export const Stop: React.FC<{plan: Plan}> = ({plan}) => (
 // ================================================================ giveaway
 const PURPLE = '#9a5aff';
 
-/** The skins side by side (2026-12-10, two at once), each with its name under it. */
+/** The prizes side by side (two skins 2026-12-10, Starr Drops too 2026-12-16), each with its name under it. */
 const GwSkins: React.FC<{plan: any; frame: number; t: number; at: number; step: number; y: number; h: number; names?: boolean}> = ({plan, frame, t, at, step, y, h, names}) => (
   <>
     {plan.prizes.map((p: {art: string; name: string}, i: number) => {
-      const x = W / 2 + (i - (plan.prizes.length - 1) / 2) * 470;
+      const three = plan.prizes.length > 2;
+      const x = W / 2 + (i - (plan.prizes.length - 1) / 2) * (three ? 335 : 470);
       const from = at + i * step;
       if (frame <= from) return null;
       return (
         <React.Fragment key={p.name}>
           <div style={{position: 'absolute', left: x, top: y + 12 * Math.sin(t * 3 + i * 2), transform: `translate(-50%,-50%) scale(${pop(frame, from, 12, 1.8)}) rotate(${(i ? 4 : -4) + 3 * Math.sin(t * 2 + i)}deg)`}}>
-            <Img src={staticFile(p.art)} style={{maxWidth: 440, maxHeight: h}} /></div>
-          {names && <div style={{position: 'absolute', left: x, top: y + h / 2 + 60, transform: `translate(-50%,-50%) scale(${pop(frame, from + 4)})`}}><Label text={p.name} size={50} color="#ffe45a" /></div>}
+            <Img src={staticFile(p.art)} style={{maxWidth: three ? 315 : 440, maxHeight: three ? h * 0.8 : h}} /></div>
+          {names && <div style={{position: 'absolute', left: x, top: y + (three ? h * 0.4 : h / 2) + 60, transform: `translate(-50%,-50%) scale(${pop(frame, from + 4)})`}}><Label text={p.name} size={three ? 35 : 50} color="#ffe45a" /></div>}
           <Burst f={frame - from} x={x} y={y} />
         </React.Fragment>
       );

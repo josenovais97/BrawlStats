@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Countdown } from '@/components/giveaway/countdown';
 import { GiveawayPanel } from '@/components/giveaway/giveaway-panel';
 import { GiveawayWinners, PastGiveaways } from '@/components/giveaway/giveaway-winners';
-import { DISCORD_BONUS, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZES, doneWinning, drawsLeft, hasClosed, isOpen, nextDraw, notOpenYet, prizeNames, prizesIn, prizesLeft, skinsIn } from '@/lib/giveaway';
+import { DISCORD_BONUS, GIVEAWAY, GIVEAWAY_PUBLIC, PRIZES, dailyRunAhead, doneWinning, drawsLeft, hasClosed, isOpen, nextDraw, notOpenYet, prizeCount, prizeNames, prizesIn, prizesLeft, skinsOf } from '@/lib/giveaway';
 import { leaderboard } from '@/lib/giveaway-data';
 import { getGiveawayDraws } from '@/lib/giveaway-result';
 import { localePath } from '@/lib/i18n';
@@ -16,7 +16,8 @@ import { DATE_LOCALE } from '@/lib/i18n';
 /**
  * The BrawlZone giveaway. Now the second one (2026-12-03): eight Whale Watch
  * Nita skins drawn on Thursdays until New Year and, since 2026-12-10, thirteen
- * Tabby Kit skins drawn on Sundays to January 17, one entry for both. Tickets
+ * Tabby Kit skins drawn on Sundays to January 17, one entry for both; Starr
+ * Drops on the days between in Christmas week (2026-12-16). Tickets
  * from entering, Discord, follows, friends and the daily challenge. Built to bring visits and followers; see
  * lib/giveaway for the rules as code. The leaderboard is the hook: names and
  * points only, refreshed with the page every five minutes.
@@ -27,7 +28,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/brawlzonenet/';
 
 export function generateMetadata(): Metadata {
   const t = getT(requestLocale());
-  const skins = prizeNames(prizesLeft());
+  const skins = prizeNames(skinsOf(prizesLeft()));
   return {
     alternates: { canonical: '/giveaway' },
     title: t('Brawl Stars giveaway: win free skins ({skins})', { skins }),
@@ -66,25 +67,25 @@ export default async function GiveawayPage() {
     </section>
   );
   const draws = await getGiveawayDraws();
-  // Each skin with how many are left to win; all of them, uncounted, once it is over.
+  // Each prize with how many are left to win; all of them, uncounted, once it is over.
   const prizeArt = (
-    <ul className="relative mx-auto mt-6 flex w-fit items-end justify-center gap-6 sm:gap-14">
+    <ul className={`relative mx-auto mt-6 flex w-fit items-end justify-center ${prizes.length > 2 ? 'gap-5' : 'gap-6'} sm:gap-14`}>
       {prizes.map((p) => (
-        <li key={p.key} className="relative">
+        <li key={p.key} className={`relative ${p.skin ? '' : 'w-24 sm:w-48'}`}>
           {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */}
           <img
             src={p.art}
             alt=""
             width={p.width}
             height={p.height}
-            className="reward-float mx-auto block h-36 w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] sm:h-60"
+            className={`reward-float mx-auto block w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] ${p.skin ? 'h-36 sm:h-60' : 'h-24 sm:h-44'}`}
           />
           {upcoming ? (
             <span className="display absolute -right-5 top-0 rotate-12 rounded-2xl border-[3px] border-[#10142a] bg-brand px-2.5 py-0.5 text-2xl text-brand-ink shadow-[0_4px_0_#10142a] sm:-right-8 sm:text-3xl">
               ×{p.count}
             </span>
           ) : null}
-          <p className="display text-game-stroke mt-2 text-center text-lg leading-tight text-white sm:text-2xl">{p.name}</p>
+          <p className="display text-game-stroke mt-2 text-center text-lg leading-tight text-white sm:text-2xl">{t(p.name)}</p>
         </li>
       ))}
     </ul>
@@ -123,20 +124,25 @@ export default async function GiveawayPage() {
         <p className="inline-flex items-center gap-2 rounded-full bg-black/35 px-3 py-1.5 text-sm font-semibold">
           <span className="live-dot" />
           {t('Next draw in')} <Countdown to={next} />
-          {upcoming ? <span className="hidden text-brand sm:inline">· {PRIZES[upcoming.prize].name}</span> : null}
+          {upcoming ? <span className="hidden text-brand sm:inline">· {t(PRIZES[upcoming.prize].name)}</span> : null}
         </p>
         {prizeArt}
         <h1 className="display text-game-stroke mx-auto mt-4 max-w-2xl text-4xl leading-tight text-white sm:text-6xl">
           {t('Win a free Brawl Stars skin')}
         </h1>
         <p className="mx-auto mt-3 max-w-md text-white/80">
-          {t('{n} skins left to win. Enter once, for free, and you are in every draw. Next draw: {date}.', { n: skinsIn(drawsLeft()), date: nextLabel })}
+          {t('{n} prizes left to win. Enter once, for free, and you are in every draw. Next draw: {date}.', { n: prizeCount(drawsLeft()), date: nextLabel })}
         </p>
-        {/* A line of dates per skin, the next draw lit. */}
+        {dailyRunAhead() ? (
+          <p className="mx-auto mt-4 w-fit rounded-full bg-brand px-4 py-1.5 text-sm font-bold text-brand-ink">
+            {t('Free skins and Starr Drops: a draw every day from December 20 to 27.')}
+          </p>
+        ) : null}
+        {/* A line of dates per prize, the next draw lit. */}
         <dl className="mx-auto mt-5 max-w-2xl space-y-3 text-sm">
           {prizesIn(GIVEAWAY.draws).map((p) => (
             <div key={p.key}>
-              <dt className="font-semibold text-white/80">{p.name}</dt>
+              <dt className="font-semibold text-white/80">{t(p.name)}</dt>
               <dd className="mt-1.5 flex flex-wrap justify-center gap-2">
                 {p.draws.map((d) => {
                   const done = Date.parse(d.at) < Date.parse(next);
@@ -178,7 +184,7 @@ export default async function GiveawayPage() {
         </ul>
         <p className="text-sm text-muted">
           {t('Every point is a ticket in the draw: someone with 10 points is 10 times as likely to win as someone with 1.')}{' '}
-          {t('You can win each skin once: after that you stay in the draws for the other.')}{' '}
+          {t('You can win each prize once: after that you stay in the draws for the others.')}{' '}
           {t('Bubble Supporters are in every draw automatically, with 1 point.')}
         </p>
       </section>
@@ -207,7 +213,7 @@ export default async function GiveawayPage() {
       </section>
 
       <p className="text-xs leading-relaxed text-muted">
-        {t('Run by BrawlZone, an unofficial fan project. The skins come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.')}
+        {t('Run by BrawlZone, an unofficial fan project. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.')}
       </p>
     </div>
   );

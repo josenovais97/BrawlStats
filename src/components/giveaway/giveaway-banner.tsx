@@ -29,7 +29,7 @@ export function GiveawayBanner({ from }: { from: string }) {
           {t('Giveaway: win a free skin')}
         </span>
         <span className="mt-1 block text-sm text-white/80">
-          {t('{skins}. New winners every week, free to enter.', { skins: prizeNames(prizes) })}
+          {t('{skins}. New winners every week, free to enter.', { skins: prizeNames(prizes, t) })}
         </span>
       </span>
       <span className="btn-game hidden shrink-0 bg-[#3ddc63] px-5 py-3 text-lg text-[#0b2a14] [--btn-shadow:#1a7a33] sm:inline-flex">

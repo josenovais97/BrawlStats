@@ -736,4 +736,6 @@ export const CLIENT_FR: Record<string, string> = {
     "L'image n'a pas chargé.",
   "Reward alerts and the best picks, free":
     "Alertes récompenses et meilleurs picks, gratuit",
+  "Free skins and Starr Drops: a draw every day from December 20 to 27.":
+    "Skins et prix Starr gratuits : un tirage chaque jour du 20 au 27 décembre.",
 };

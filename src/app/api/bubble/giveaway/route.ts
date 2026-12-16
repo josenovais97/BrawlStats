@@ -1,4 +1,4 @@
-import { GIVEAWAY, PAST_GIVEAWAYS, PRIZES, hasClosed, isOpen, nextDraw, prizeNames, prizesLeft, skinsIn } from '@/lib/giveaway';
+import { GIVEAWAY, PAST_GIVEAWAYS, PRIZES, hasClosed, isOpen, nextDraw, prizeNames, prizeCount, prizesLeft } from '@/lib/giveaway';
 import { getGiveawayDraws } from '@/lib/giveaway-result';
 import { okResponse } from '@/lib/route-helpers';
 import { SITE_URL } from '@/lib/site';
@@ -31,7 +31,7 @@ export async function GET() {
       live,
       id: GIVEAWAY.id,
       prize: live ? prizeNames(prizes) : shown.name,
-      count: skinsIn(prizes.flatMap((p) => p.draws)),
+      count: prizeCount(prizes.flatMap((p) => p.draws)),
       art: `${SITE_URL}${shown.art}`,
       next: next?.at ?? null,
       closes: GIVEAWAY.closesAt,

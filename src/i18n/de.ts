@@ -5884,4 +5884,22 @@ export const DE: Record<string, string> = {
     "Gewinne Ranglisten-Matches mit einem Brawler, damit er aufsteigt. Neue Rahmen auf Level 5, 10 und 15.",
   "The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.":
     "Auch die Drafts, die du im wöchentlichen Outdraft der App beendest (deine Brawler und deine Punkte), werden mit deinem Spieler-Tag gesendet, damit die Apps deiner Freunde sie zeigen können und dein Platz berechnet werden kann. Sie werden nach fünf Wochen gelöscht.",
+  "{n} prizes left to win. Enter once, for free, and you are in every draw. Next draw: {date}.":
+    "Noch {n} Preise zu gewinnen. Einmal kostenlos teilnehmen und du bist bei jeder Ziehung dabei. Nächste Ziehung: {date}.",
+  "You can win each prize once: after that you stay in the draws for the others.":
+    "Du kannst jeden Preis einmal gewinnen: Danach bleibst du bei den Ziehungen für die anderen dabei.",
+  "Run by BrawlZone, an unofficial fan project. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "Veranstaltet von BrawlZone, einem inoffiziellen Fan-Projekt. Die Preise stammen aus dem Supercell-Creators-Programm; das Gewinnspiel selbst wird nicht von Supercell, Google, Apple, YouTube, TikTok, Instagram oder Discord durchgeführt oder unterstützt.",
+  "BrawlZone (brawlzone.net), an unofficial Brawl Stars fan project. Contact: {email}. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "BrawlZone (brawlzone.net), ein inoffizielles Brawl-Stars-Fanprojekt. Kontakt: {email}. Die Preise stammen aus dem Supercell-Creators-Programm; das Gewinnspiel selbst wird nicht von Supercell, Google, Apple, YouTube, TikTok, Instagram oder Discord durchgeführt oder unterstützt.",
+  "{n} prizes for Brawl Stars, with the last day each can be claimed: {list}. Each winner gets a personal link by email that adds the prize in the game. The prize cannot be swapped for cash.":
+    "{n} Preise für Brawl Stars, mit dem letzten Tag zum Einlösen: {list}. Jeder Gewinner bekommt per E-Mail einen persönlichen Link, der den Preis im Spiel hinzufügt. Der Preis kann nicht gegen Geld getauscht werden.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, and winners are picked at random, weighted by points (each point is one ticket). You can win each prize once: a winner leaves the later draws for that prize and stays in for the others. Winners are announced in a video and on brawlzone.net.":
+    "Die Ziehungen sind um 20:00 UTC an diesen Terminen, mit der Zahl der Gewinner: {dates}. Eine Teilnahme zählt für jede Ziehung. Jede Ziehung nutzt alle Teilnahmen davor, und die Gewinner werden zufällig gezogen, gewichtet nach Punkten (jeder Punkt ist ein Los). Du kannst jeden Preis einmal gewinnen: Wer gewinnt, ist bei den späteren Ziehungen für diesen Preis nicht mehr dabei, bleibt aber für die anderen drin. Die Gewinner werden in einem Video und auf brawlzone.net bekanntgegeben.",
+  "We email each winner their link from {email}. If the prize is not claimed within 14 days, or the winner breaks these rules, a new winner is drawn the same way.":
+    "Wir schicken jedem Gewinner seinen Link von {email}. Wird der Preis nicht innerhalb von 14 Tagen eingelöst oder verstößt der Gewinner gegen diese Bedingungen, wird auf dieselbe Weise ein neuer Gewinner gezogen.",
+  "Free skins and Starr Drops: a draw every day from December 20 to 27.":
+    "Gratis-Skins und Starr-Drops: vom 20. bis 27. Dezember jeden Tag eine Ziehung.",
+  "5 Super Rare Starr Drops":
+    "5 superseltene Starr-Drops",
 };

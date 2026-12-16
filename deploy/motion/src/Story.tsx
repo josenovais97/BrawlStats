@@ -189,13 +189,13 @@ const Give: React.FC<P> = ({plan, frame, t}) => (
   <AbsoluteFill>
     <Backdrop color="#9a5aff" t={t} rays={1} cy={860} />
     <Confetti t={t * 0.7} />
-    <Title text={plan.skin ? `WIN ${plan.skins || ''} SKINS` : 'FREE'} size={plan.skin ? 150 : 190} maxWidth={920} gold frame={frame} y={360} glow="#ff3c8a" />
-    {/* Both skins while both are still to win (2026-12-10), named by brawler to fit. */}
-    <Title text={plan.skin ? (plan.prizes.length > 1 ? plan.prizes.map((p: {name: string}) => p.name.split(' ').pop()).join(' + ') : plan.prizes[0].name) : 'BRAWL PASS'} size={plan.skin ? 120 : 170} maxWidth={920} frame={frame} at={10} y={530} glow="#ff3c8a" />
+    <Title text={plan.skin ? `WIN ${plan.skins || ''} ${plan.what || 'SKINS'}` : 'FREE'} size={plan.skin ? 150 : 190} maxWidth={920} gold frame={frame} y={360} glow="#ff3c8a" />
+    {/* Every prize still to win (two skins 2026-12-10, Starr Drops 2026-12-16), the skins named by brawler to fit. */}
+    <Title text={plan.skin ? (plan.prizes.length > 1 ? plan.prizes.map((p: {name: string; short?: string}) => p.short || p.name.split(' ').pop()).join(' + ') : plan.prizes[0].name) : 'BRAWL PASS'} size={plan.skin ? 120 : 170} maxWidth={920} frame={frame} at={10} y={530} glow="#ff3c8a" />
     <Halo x={W / 2} y={850} r={470} color="#ffd23f" a={0.75} />
     {(plan.prizes as {art: string}[]).map((p, i, all) => (
-      <div key={p.art} style={{position: 'absolute', left: W / 2 + (i - (all.length - 1) / 2) * 420, top: 850 + 14 * Math.sin(t * 3 + i * 2), transform: `translate(-50%,-50%) scale(${pop(frame, 20 + i * 5, 12, 1.8)}) rotate(${(i ? 4 : -4) + 3 * Math.sin(t * 2 + i)}deg)`}}>
-        <Img src={staticFile(p.art)} style={{maxWidth: all.length > 1 ? 400 : 560, maxHeight: 460}} />
+      <div key={p.art} style={{position: 'absolute', left: W / 2 + (i - (all.length - 1) / 2) * (all.length > 2 ? 315 : 420), top: 850 + 14 * Math.sin(t * 3 + i * 2), transform: `translate(-50%,-50%) scale(${pop(frame, 20 + i * 5, 12, 1.8)}) rotate(${(i ? 4 : -4) + 3 * Math.sin(t * 2 + i)}deg)`}}>
+        <Img src={staticFile(p.art)} style={{maxWidth: all.length > 2 ? 290 : all.length > 1 ? 400 : 560, maxHeight: all.length > 2 ? 400 : 460}} />
       </div>
     ))}
     <Burst f={frame - 20} x={W / 2} y={850} />

@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 import { useLp } from '@/components/i18n/use-lp';
 import { useT } from '@/components/i18n/use-t';
-import { GIVEAWAY, GIVEAWAY_PUBLIC, hasClosed } from '@/lib/giveaway';
+import { GIVEAWAY, GIVEAWAY_PUBLIC, dailyRunAhead, hasClosed } from '@/lib/giveaway';
 import { INTL_LOCALES } from '@/lib/i18n';
 
 /**
@@ -19,8 +19,8 @@ import { INTL_LOCALES } from '@/lib/i18n';
  * (the Play listing promises a clean panel, like AdsenseLoader's AD_FREE),
  * nor on the giveaway's own pages. Gone once the giveaway closes.
  */
-/** The X hides it on this browser for a week (owner, 2026-10-28), per giveaway so the next one still shows. */
-const DISMISS_KEY = `bz-giveaway-strip-${GIVEAWAY.id}`;
+/** The X hides it on this browser for a week (owner, 2026-10-28), per giveaway so the next one still shows; "drops" since the Starr Drops joined (2026-12-16). */
+const DISMISS_KEY = `bz-giveaway-strip-${GIVEAWAY.id}-drops`;
 const WEEK = 7 * 86_400_000;
 
 // Also not on /rewards, where the page has its own giveaway banner
@@ -67,7 +67,7 @@ export function GiveawayStrip() {
         data-umami-event-from="strip"
         className="block py-2 pl-4 pr-11 text-center text-sm font-semibold hover:brightness-110"
       >
-        🎁 {t('Win a free Brawl Stars skin: new winners every week.')}{' '}
+        🎁 {dailyRunAhead() ? t('Free skins and Starr Drops: a draw every day from December 20 to 27.') : t('Win a free Brawl Stars skin: new winners every week.')}{' '}
         <span className="font-bold text-brand underline">{t('Enter now')}</span>
       </Link>
       <button

@@ -1,0 +1,74 @@
+{
+  "{n} prizes left to win. Enter once, for free, and you are in every draw. Next draw: {date}.": {
+    "es": "Quedan {n} premios por ganar. Participa una vez, gratis, y entras en todos los sorteos. Próximo sorteo: {date}.",
+    "pt": "Ainda faltam {n} prêmios para ganhar. Participe uma vez, grátis, e você entra em todos os sorteios. Próximo sorteio: {date}.",
+    "tr": "Kazanılacak {n} ödül kaldı. Bir kez ücretsiz katıl, her çekilişte yer al. Sonraki çekiliş: {date}.",
+    "de": "Noch {n} Preise zu gewinnen. Einmal kostenlos teilnehmen und du bist bei jeder Ziehung dabei. Nächste Ziehung: {date}.",
+    "ru": "Осталось разыграть: {n} {n|one:приз|few:приза|many:призов|other:приза}. Участвуй один раз бесплатно — и ты в каждом розыгрыше. Следующий розыгрыш: {date}.",
+    "fr": "Encore {n} prix à gagner. Participe une fois, gratuitement, et tu es dans chaque tirage. Prochain tirage : {date}."
+  },
+  "You can win each prize once: after that you stay in the draws for the others.": {
+    "es": "Puedes ganar cada premio una vez: después sigues en los sorteos de los demás.",
+    "pt": "Você pode ganhar cada prêmio uma vez: depois continua nos sorteios dos outros.",
+    "tr": "Her ödülü bir kez kazanabilirsin: sonra diğerlerinin çekilişlerinde kalırsın.",
+    "de": "Du kannst jeden Preis einmal gewinnen: Danach bleibst du bei den Ziehungen für die anderen dabei.",
+    "ru": "Каждый приз можно выиграть один раз: после этого ты остаёшься в розыгрышах остальных.",
+    "fr": "Tu peux gagner chaque prix une fois : ensuite, tu restes dans les tirages pour les autres."
+  },
+  "Run by BrawlZone, an unofficial fan project. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.": {
+    "es": "Organizado por BrawlZone, un proyecto de fans no oficial. Los premios vienen del programa Supercell Creators; el sorteo en sí no está organizado ni respaldado por Supercell, Google, Apple, YouTube, TikTok, Instagram ni Discord.",
+    "pt": "Organizado pelo BrawlZone, um projeto de fãs não oficial. Os prêmios vêm do programa Supercell Creators; o sorteio em si não é organizado nem apoiado pela Supercell, Google, Apple, YouTube, TikTok, Instagram ou Discord.",
+    "tr": "Resmi olmayan bir hayran projesi olan BrawlZone tarafından düzenlenir. Ödüller Supercell Creators programından geliyor; çekilişin kendisi Supercell, Google, Apple, YouTube, TikTok, Instagram veya Discord tarafından yürütülmez veya onaylanmaz.",
+    "de": "Veranstaltet von BrawlZone, einem inoffiziellen Fan-Projekt. Die Preise stammen aus dem Supercell-Creators-Programm; das Gewinnspiel selbst wird nicht von Supercell, Google, Apple, YouTube, TikTok, Instagram oder Discord durchgeführt oder unterstützt.",
+    "ru": "Проводит BrawlZone, неофициальный фанатский проект. Призы получены по программе Supercell Creators; сам розыгрыш не проводится и не одобряется Supercell, Google, Apple, YouTube, TikTok, Instagram или Discord.",
+    "fr": "Organisé par BrawlZone, un projet de fan non officiel. Les prix viennent du programme Supercell Creators ; le concours lui-même n'est ni organisé ni approuvé par Supercell, Google, Apple, YouTube, TikTok, Instagram ou Discord."
+  },
+  "BrawlZone (brawlzone.net), an unofficial Brawl Stars fan project. Contact: {email}. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.": {
+    "es": "BrawlZone (brawlzone.net), un proyecto de fans de Brawl Stars no oficial. Contacto: {email}. Los premios vienen del programa Supercell Creators; el sorteo en sí no está organizado ni respaldado por Supercell, Google, Apple, YouTube, TikTok, Instagram ni Discord.",
+    "pt": "BrawlZone (brawlzone.net), um projeto de fãs de Brawl Stars não oficial. Contato: {email}. Os prêmios vêm do programa Supercell Creators; o sorteio em si não é organizado nem apoiado pela Supercell, Google, Apple, YouTube, TikTok, Instagram ou Discord.",
+    "tr": "BrawlZone (brawlzone.net), resmi olmayan bir Brawl Stars hayran projesi. İletişim: {email}. Ödüller Supercell Creators programından geliyor; çekilişin kendisi Supercell, Google, Apple, YouTube, TikTok, Instagram veya Discord tarafından yürütülmez veya onaylanmaz.",
+    "de": "BrawlZone (brawlzone.net), ein inoffizielles Brawl-Stars-Fanprojekt. Kontakt: {email}. Die Preise stammen aus dem Supercell-Creators-Programm; das Gewinnspiel selbst wird nicht von Supercell, Google, Apple, YouTube, TikTok, Instagram oder Discord durchgeführt oder unterstützt.",
+    "ru": "BrawlZone (brawlzone.net) — неофициальный фанатский проект по Brawl Stars. Контакт: {email}. Призы получены по программе Supercell Creators; сам розыгрыш не проводится и не одобряется Supercell, Google, Apple, YouTube, TikTok, Instagram или Discord.",
+    "fr": "BrawlZone (brawlzone.net), un projet de fan Brawl Stars non officiel. Contact : {email}. Les prix viennent du programme Supercell Creators ; le concours lui-même n'est ni organisé ni approuvé par Supercell, Google, Apple, YouTube, TikTok, Instagram ou Discord."
+  },
+  "{n} prizes for Brawl Stars, with the last day each can be claimed: {list}. Each winner gets a personal link by email that adds the prize in the game. The prize cannot be swapped for cash.": {
+    "es": "{n} premios para Brawl Stars, con el último día para reclamar cada uno: {list}. Cada ganador recibe por email un enlace personal que añade el premio en el juego. El premio no se puede cambiar por dinero.",
+    "pt": "{n} prêmios para Brawl Stars, com o último dia para resgatar cada um: {list}. Cada vencedor recebe por email um link pessoal que adiciona o prêmio no jogo. O prêmio não pode ser trocado por dinheiro.",
+    "tr": "Brawl Stars için {n} ödül, her birinin alınabileceği son günle birlikte: {list}. Her kazanan, ödülü oyuna ekleyen kişisel bir bağlantıyı e-postayla alır. Ödül nakde çevrilemez.",
+    "de": "{n} Preise für Brawl Stars, mit dem letzten Tag zum Einlösen: {list}. Jeder Gewinner bekommt per E-Mail einen persönlichen Link, der den Preis im Spiel hinzufügt. Der Preis kann nicht gegen Geld getauscht werden.",
+    "ru": "{n} {n|one:приз|few:приза|many:призов|other:приза} для Brawl Stars, в скобках последний день, когда его можно забрать: {list}. Каждый победитель получает по email личную ссылку, которая добавляет приз в игру. Приз нельзя обменять на деньги.",
+    "fr": "{n} prix pour Brawl Stars, avec le dernier jour pour récupérer chacun : {list}. Chaque gagnant reçoit par e-mail un lien personnel qui ajoute le prix dans le jeu. Le prix ne peut pas être échangé contre de l'argent."
+  },
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, and winners are picked at random, weighted by points (each point is one ticket). You can win each prize once: a winner leaves the later draws for that prize and stays in for the others. Winners are announced in a video and on brawlzone.net.": {
+    "es": "Los sorteos son a las 20:00 UTC en estas fechas, con el número de ganadores: {dates}. Una participación cuenta para todos los sorteos. Cada sorteo usa todas las participaciones hechas antes de él, y los ganadores se eligen al azar, según los puntos (cada punto es un boleto). Puedes ganar cada premio una vez: quien gana sale de los sorteos siguientes de ese premio y sigue en los de los demás. Los ganadores se anuncian en un video y en brawlzone.net.",
+    "pt": "Os sorteios são às 20:00 UTC nestas datas, com o número de vencedores: {dates}. Uma participação vale para todos os sorteios. Cada sorteio usa todas as participações feitas antes dele, e os vencedores são escolhidos ao acaso, conforme os pontos (cada ponto é um bilhete). Você pode ganhar cada prêmio uma vez: quem ganha sai dos sorteios seguintes daquele prêmio e continua nos dos outros. Os vencedores são anunciados em um vídeo e no brawlzone.net.",
+    "tr": "Çekilişler şu tarihlerde saat 20:00 UTC'de yapılır, kazanan sayısıyla birlikte: {dates}. Bir katılım tüm çekilişlerde geçerlidir. Her çekiliş, ondan önce yapılan tüm katılımları kullanır ve kazananlar puanlara göre ağırlıklı olarak rastgele seçilir (her puan bir bilet). Her ödülü bir kez kazanabilirsin: kazanan, o ödülün sonraki çekilişlerinden çıkar ve diğerlerinde kalır. Kazananlar bir videoda ve brawlzone.net'te duyurulur.",
+    "de": "Die Ziehungen sind um 20:00 UTC an diesen Terminen, mit der Zahl der Gewinner: {dates}. Eine Teilnahme zählt für jede Ziehung. Jede Ziehung nutzt alle Teilnahmen davor, und die Gewinner werden zufällig gezogen, gewichtet nach Punkten (jeder Punkt ist ein Los). Du kannst jeden Preis einmal gewinnen: Wer gewinnt, ist bei den späteren Ziehungen für diesen Preis nicht mehr dabei, bleibt aber für die anderen drin. Die Gewinner werden in einem Video und auf brawlzone.net bekanntgegeben.",
+    "ru": "Розыгрыши проходят в 20:00 UTC в эти даты (в скобках число победителей): {dates}. Одна заявка участвует во всех розыгрышах. Каждый розыгрыш учитывает все заявки, поданные до него, а победители выбираются случайно с весом по очкам (каждое очко — один билет). Каждый приз можно выиграть один раз: победитель выбывает из следующих розыгрышей этого приза и остаётся в розыгрышах остальных. Победители объявляются в видео и на brawlzone.net.",
+    "fr": "Les tirages ont lieu à 20:00 UTC à ces dates, avec le nombre de gagnants : {dates}. Une participation compte pour tous les tirages. Chaque tirage utilise toutes les participations faites avant lui, et les gagnants sont tirés au sort, pondérés par les points (chaque point est un ticket). Tu peux gagner chaque prix une fois : un gagnant ne participe plus aux tirages suivants pour ce prix et reste dans ceux des autres. Les gagnants sont annoncés dans une vidéo et sur brawlzone.net."
+  },
+  "We email each winner their link from {email}. If the prize is not claimed within 14 days, or the winner breaks these rules, a new winner is drawn the same way.": {
+    "es": "Enviamos a cada ganador su enlace desde {email}. Si el premio no se reclama en 14 días, o si el ganador incumple estas reglas, se sortea un nuevo ganador de la misma forma.",
+    "pt": "Enviamos a cada vencedor o seu link a partir de {email}. Se o prêmio não for resgatado em 14 dias, ou se o vencedor quebrar estas regras, um novo vencedor é sorteado da mesma forma.",
+    "tr": "Her kazanana bağlantısını {email} adresinden e-postayla göndeririz. Ödül 14 gün içinde alınmazsa ya da kazanan bu kuralları ihlal ederse aynı şekilde yeni bir kazanan çekilir.",
+    "de": "Wir schicken jedem Gewinner seinen Link von {email}. Wird der Preis nicht innerhalb von 14 Tagen eingelöst oder verstößt der Gewinner gegen diese Bedingungen, wird auf dieselbe Weise ein neuer Gewinner gezogen.",
+    "ru": "Мы отправим каждому победителю его ссылку с {email}. Если приз не заберут в течение 14 дней или победитель нарушит эти правила, тем же способом выбирается новый победитель.",
+    "fr": "Nous envoyons à chaque gagnant son lien depuis {email}. Si le prix n'est pas récupéré sous 14 jours, ou si le gagnant enfreint ce règlement, un nouveau gagnant est tiré de la même façon."
+  },
+  "Free skins and Starr Drops: a draw every day from December 20 to 27.": {
+    "es": "Aspectos y premios Starr gratis: un sorteo cada día del 20 al 27 de diciembre.",
+    "pt": "Visuais e Sorteios Starr grátis: um sorteio por dia de 20 a 27 de dezembro.",
+    "tr": "Ücretsiz kostümler ve Starr Hediyeleri: 20-27 Aralık arası her gün bir çekiliş.",
+    "de": "Gratis-Skins und Starr-Drops: vom 20. bis 27. Dezember jeden Tag eine Ziehung.",
+    "ru": "Бесплатные скины и призы Старр: розыгрыш каждый день с 20 по 27 декабря.",
+    "fr": "Skins et prix Starr gratuits : un tirage chaque jour du 20 au 27 décembre."
+  },
+  "5 Super Rare Starr Drops": {
+    "es": "5 premios Starr superespeciales",
+    "pt": "5 Sorteios Starr Super-raros",
+    "tr": "5 Süper Ender Starr Hediyesi",
+    "de": "5 superseltene Starr-Drops",
+    "ru": "5 сверхредких призов Старр",
+    "fr": "5 prix Starr super rares"
+  }
+}

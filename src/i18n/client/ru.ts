@@ -736,4 +736,6 @@ export const CLIENT_RU: Record<string, string> = {
     "Картинка не загрузилась.",
   "Reward alerts and the best picks, free":
     "Уведомления о наградах и лучшие пики, бесплатно",
+  "Free skins and Starr Drops: a draw every day from December 20 to 27.":
+    "Бесплатные скины и призы Старр: розыгрыш каждый день с 20 по 27 декабря.",
 };

@@ -1511,16 +1511,20 @@ def stop_scene(s, t, bt, lt):
 # at 20:00 UTC until New Year. Launched with this Short on 2026-12-04, then a
 # reminder on Fridays (brawlzone-viral). The first giveaway (a Brawl Pass
 # gift card) closed 2026-11-30. Thirteen Tabby Kit skins joined on 2026-12-10,
-# drawn on Sundays to 2027-01-17. The same list as lib/giveaway GIVEAWAY.draws
-# (giveaway.test.ts compares them): day, skin, winners.
+# drawn on Sundays to 2027-01-17, and five packs of Starr Drops on 2026-12-16,
+# one a day between the skins: a draw every day from Dec 20 to 27. The same list as lib/giveaway GIVEAWAY.draws
+# (giveaway.test.ts compares them): day, prize, winners.
 GW_DRAWS = [
     ('2026-12-10', 'Whale Watch Nita', 2), ('2026-12-13', 'Tabby Kit', 2), ('2026-12-17', 'Whale Watch Nita', 2),
-    ('2026-12-20', 'Tabby Kit', 2), ('2026-12-24', 'Whale Watch Nita', 2), ('2026-12-27', 'Tabby Kit', 2),
+    ('2026-12-20', 'Tabby Kit', 2), ('2026-12-21', '5 Super Rare Starr Drops', 1), ('2026-12-22', '5 Super Rare Starr Drops', 1),
+    ('2026-12-23', '5 Super Rare Starr Drops', 1), ('2026-12-24', 'Whale Watch Nita', 2), ('2026-12-25', '5 Super Rare Starr Drops', 1),
+    ('2026-12-26', '5 Super Rare Starr Drops', 1), ('2026-12-27', 'Tabby Kit', 2),
     ('2026-12-31', 'Whale Watch Nita', 2), ('2027-01-03', 'Tabby Kit', 2), ('2027-01-10', 'Tabby Kit', 2),
     ('2027-01-17', 'Tabby Kit', 3),
 ]
-# Each skin's art in the cache, fetched from the Fan Kit by brawlzone-viral.
-GW_ART = {'Whale Watch Nita': 'whale-watch-nita.png', 'Tabby Kit': 'tabby-kit.png'}
+GW_DROPS = '5 Super Rare Starr Drops'
+# Each prize's art in the cache, fetched from the Fan Kit by brawlzone-viral.
+GW_ART = {'Whale Watch Nita': 'whale-watch-nita.png', 'Tabby Kit': 'tabby-kit.png', GW_DROPS: 'starr-drop.png'}
 
 if KIND == 'giveaway':
     import datetime
@@ -1532,7 +1536,9 @@ if KIND == 'giveaway':
     DAYS = (NEXT - _today).days
     LEFT = sum(n for _, _, n in _next)
     GW_SKINS = list(dict.fromkeys(s for _, s, _ in _next))  # the next draw's first
-    SKINS = ' + '.join(GW_SKINS)
+    SKINS = ' + '.join(s for s in GW_SKINS if s != GW_DROPS)
+    # A draw every day from Dec 20 to 27, while the Starr Drops are still to come (2026-12-16).
+    GW_DAILY = GW_DROPS in GW_SKINS
     _last = _next[-1][0]
     NEXT_EN = f"{NEXT.strftime('%b')} {NEXT.day}"
     GW_TEXT = {
@@ -1543,6 +1549,9 @@ if KIND == 'giveaway':
         'days_chip2': 'DRAW TONIGHT' if DAYS == 0 else f"NEXT DRAW: {NEXT.strftime('%a').upper()} {NEXT_EN.upper()}",
         'outro_note': 'DRAW TONIGHT, 20:00 UTC' if DAYS == 0 else f"NEXT DRAW: {NEXT.strftime('%a').upper()} {NEXT_EN.upper()}",
     }
+    if GW_DAILY:
+        GW_TEXT.update(chip='SKINS + STARR DROPS', big_label='PRIZES TO WIN', days_chip='A WINNER EVERY DAY')
+        if _today.isoformat() < '2026-12-20': GW_TEXT['days_chip2'] = 'DEC 20 TO DEC 27'
     tl.add(4, 'g_intro')
     tl.add(3, 'g_days')
     tl.add(7, 'g_how')
@@ -1566,6 +1575,21 @@ if KIND == 'giveaway':
                        f'Enter: https://brawlzone.net/giveaway\nRules: https://brawlzone.net/giveaway/rules{FOOTER}\n'
                        '#brawlstars #freeskins #giveaway #brawlstarsgiveaway #brawlzone',
     }
+    if GW_DAILY:
+        META['title'] = f'FREE skins + Starr Drops: a winner EVERY DAY, Dec 20-27 🎁 #Shorts'
+        META['titles'] = {'pt-BR': 'Visuais + Sorteios Starr GRÁTIS: um vencedor POR DIA, 20 a 27 de dezembro 🎁 #Shorts',
+                          'es-419': 'Aspectos + premios Starr GRATIS: un ganador CADA DÍA, del 20 al 27 de diciembre 🎁 #Shorts',
+                          **more_titles(id='Skin + Starr Drop GRATIS: pemenang SETIAP HARI, 20-27 Desember 🎁 #Shorts',
+                                        de='GRATIS Skins + Starr-Drops: JEDEN TAG ein Gewinner, 20.-27. Dezember 🎁 #Shorts',
+                                        tr='ÜCRETSİZ kostüm + Starr Hediyesi: HER GÜN bir kazanan, 20-27 Aralık 🎁 #Shorts',
+                                        pl='DARMOWE skiny + Starr Dropy: zwycięzca KAŻDEGO DNIA, 20-27 grudnia 🎁 #Shorts')}
+        META['description'] = (f'A prize every day from December 20 to 27: {SKINS} skins and packs of 5 Super Rare Starr Drops. '
+                               f"{LEFT} prizes left to win until {_last.strftime('%B')} {_last.day} (next draw: {NEXT_EN} at 20:00 UTC). The prizes come from the "
+                               'Supercell Creators program. Free to enter, no login: just your player tag. Enter once and you are in every draw. '
+                               'More points = more chances: +2 for joining our Discord, +1 a day for the daily puzzle, +1 for '
+                               'Telegram, +1 for every friend who enters with your link.\n\n'
+                               f'Enter: https://brawlzone.net/giveaway\nRules: https://brawlzone.net/giveaway/rules{FOOTER}\n'
+                               '#brawlstars #starrdrops #freeskins #giveaway #brawlstarsgiveaway #brawlzone')
 
 
 # ================================================================ worlds
@@ -1811,6 +1835,7 @@ if KIND == 'gwdraw':
         sys.exit('gwdraw: the line does not add up to the draw')
     # The skin this draw was for; None for the first giveaway's Brawl Pass.
     GD_SKIN = (data.get('prize') or 'Whale Watch Nita') if data.get('picks') else None
+    GD_DROPS = GD_SKIN == GW_DROPS
     GD_N = len(GD_ROUNDS)
     tl.add(4, 'gd_intro')
     for _r in range(GD_N):
@@ -1833,8 +1858,17 @@ if KIND == 'gwdraw':
                            'which used public randomness anyone can check.\n\n'
                            + (f"Next draw: {_next}, 20:00 UTC{' (' + data['nextPrize'] + ')' if data.get('nextPrize') else ''}. Enter free: https://brawlzone.net/giveaway{FOOTER}\n" if _next
                               else f'Free rewards every day: https://brawlzone.net/rewards{FOOTER}\n')
-                           + f'#brawlstars #{GD_SKIN.split()[-1].lower()} #giveaway #brawlstarsgiveaway #brawlzone',
+                           + f'#brawlstars #{"starrdrops" if GD_DROPS else GD_SKIN.split()[-1].lower()} #giveaway #brawlstarsgiveaway #brawlzone',
         }
+        if GD_DROPS:
+            META['title'] = 'Who won 5 Super Rare Starr Drops? 🎁 Giveaway draw #Shorts'
+            META['titles'] = {'pt-BR': 'Quem ganhou 5 Sorteios Starr Super-raros? 🎁 Sorteio #Shorts',
+                              'es-419': '¿Quién ganó 5 premios Starr superespeciales? 🎁 Sorteo #Shorts',
+                              **more_titles(id='Siapa yang menang 5 Starr Drop Super Rare? 🎁 Undian #Shorts',
+                                            de='Wer hat 5 superseltene Starr-Drops gewonnen? 🎁 Auslosung #Shorts',
+                                            tr='5 Süper Ender Starr Hediyesini kim kazandı? 🎁 Çekiliş #Shorts',
+                                            pl='Kto wygrał 5 superrzadkich Starr Dropów? 🎁 Losowanie #Shorts')}
+            META['description'] = META['description'].replace(f'of the {GD_SKIN} skin:', f'of {GD_SKIN}:')
     else:
         META = {
             'title': 'Who won the FREE Brawl Pass? 🎁 Giveaway draw #Shorts',
@@ -3444,7 +3478,7 @@ def export_plan(out):
         plan.update(prize=save(pa, 'c/prize.png') if pa is not None else None, sample=bool(data.get('sample')),
                     entrants=data['entrants'], tickets=r0['tickets'], ticket=r0['ticket'], winner=r0['winner'],
                     names=GD_NAMES, line=r0['line'], pos=r0['pos'], land=r0['land'], rounds=rounds,
-                    skin=GD_SKIN.upper() if GD_SKIN else None, draw=data.get('draw'), draws=data.get('draws'), next=data.get('next'))
+                    skin=GD_SKIN.upper() if GD_SKIN else None, drops=GD_DROPS, draw=data.get('draw'), draws=data.get('draws'), next=data.get('next'))
         at = {k: g['start'] * tl.step for k, g in segs.items()}
         cues += [(at['gd_intro'] + 2.4 * tl.step, 'pop', 0.7), (at['gd_intro'] + 2.9 * tl.step, 'pop', 0.7),
                  (at['gd_win'] - 0.16, 'whoosh', 0.6), (at['gd_win'] + 0.7 * tl.step, 'impact', 0.9),
@@ -3455,7 +3489,7 @@ def export_plan(out):
         pa = prize_art(700)
         arts = [(s, prize_art(700, s)) for s in GW_SKINS]
         plan.update(days=DAYS, prize=save(pa, 'c/prize.png') if pa is not None else None,
-                    prizes=[{'name': s.upper(), 'art': save(a, f"c/{GW_ART[s]}")} for s, a in arts if a is not None], **GW_TEXT)
+                    prizes=[{'name': 'STARR DROPS' if s == GW_DROPS else s.upper(), 'art': save(a, f"c/{GW_ART[s]}")} for s, a in arts if a is not None], **GW_TEXT)
     if KIND == 'drops':
         rars = [o['rarity'] for o in ODDS]
         plan.update(name=NAME, n=DROP_N, chaos=DROP_KEY == 'chaos-drops',

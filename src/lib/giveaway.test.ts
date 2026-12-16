@@ -3,7 +3,7 @@ import { createHash, createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { GIVEAWAY, PRIZES, PRIZE_COUNT, doneWinning, drawsLeft, entriesFor, isCode, isOpen, newCode, nextDraw, normaliseEmail, prizeNames, prizesIn, prizesLeft, rank } from '@/lib/giveaway';
+import { DAILY_RUN, GIVEAWAY, PRIZES, PRIZE_COUNT, dailyRunAhead, doneWinning, drawsLeft, entriesFor, isCode, isOpen, newCode, nextDraw, normaliseEmail, prizeNames, prizesIn, prizesLeft, rank, skinsOf } from '@/lib/giveaway';
 import { drawWinner, drawWinners, supporterEntries, ticketsFor } from '@/lib/giveaway-draw';
 import { parseGiveawayDraws, parseGiveawayResult } from '@/lib/giveaway-result';
 
@@ -98,15 +98,15 @@ test('a result only shows when the list, the ticket and the winner agree', () =>
   assert.equal(parseGiveawayResult(null), null);
 });
 
-test('8 Nita and 13 Kit skins, as many as there are vouchers; the next draw moves on as each one passes', () => {
-  assert.deepEqual(prizesIn(GIVEAWAY.draws).map((p) => [p.name, p.count]), [['Whale Watch Nita', 8], ['Tabby Kit', 13]]);
-  assert.equal(PRIZE_COUNT, 21);
+test('8 Nita and 13 Kit skins and 5 packs of Starr Drops, as many as there are vouchers; the next draw moves on as each one passes', () => {
+  assert.deepEqual(prizesIn(GIVEAWAY.draws).map((p) => [p.name, p.count]), [['Whale Watch Nita', 8], ['Tabby Kit', 13], ['5 Super Rare Starr Drops', 5]]);
+  assert.equal(PRIZE_COUNT, 26);
   assert.equal(GIVEAWAY.draws.at(-1)!.at, GIVEAWAY.closesAt);
   for (let i = 1; i < GIVEAWAY.draws.length; i++) assert.equal(Date.parse(GIVEAWAY.draws[i].at) > Date.parse(GIVEAWAY.draws[i - 1].at), true);
   assert.deepEqual(nextDraw(Date.parse('2026-12-05T00:00:00Z')), { at: '2026-12-10T20:00:00Z', prize: 'nita', winners: 2 });
   assert.deepEqual(nextDraw(Date.parse('2026-12-10T20:00:00Z')), { at: '2026-12-13T20:00:00Z', prize: 'kit', winners: 2 });
   assert.equal(nextDraw(Date.parse('2027-01-17T20:00:00Z')), null);
-  for (const p of Object.values(PRIZES)) assert.equal(p.art.startsWith('/fankit/skin/'), true);
+  for (const p of Object.values(PRIZES)) assert.equal(p.art.startsWith('/fankit/skin/'), p.skin);
 });
 
 test('every winner has 14 days to claim before that skin\'s vouchers stop working', () => {
@@ -115,19 +115,30 @@ test('every winner has 14 days to claim before that skin\'s vouchers stop workin
 
 test('the skins shown are the ones still to win, the next draw\'s first', () => {
   const names = (iso: string) => prizeNames(prizesLeft(Date.parse(iso)));
-  assert.equal(names('2026-12-10T12:00:00Z'), 'Whale Watch Nita + Tabby Kit');
-  assert.equal(names('2026-12-11T12:00:00Z'), 'Tabby Kit + Whale Watch Nita');
+  assert.equal(names('2026-12-10T12:00:00Z'), 'Whale Watch Nita + Tabby Kit + 5 Super Rare Starr Drops');
+  assert.equal(names('2026-12-11T12:00:00Z'), 'Tabby Kit + Whale Watch Nita + 5 Super Rare Starr Drops');
+  assert.equal(names('2026-12-26T21:00:00Z'), 'Tabby Kit + Whale Watch Nita', 'the Starr Drops are gone');
+  assert.equal(prizeNames(skinsOf(prizesLeft(Date.parse('2026-12-22T12:00:00Z')))), 'Whale Watch Nita + Tabby Kit');
   assert.equal(names('2027-01-02T12:00:00Z'), 'Tabby Kit');
-  assert.equal(names('2027-02-01T12:00:00Z'), 'Whale Watch Nita + Tabby Kit', 'all of them once it is over');
+  assert.equal(names('2027-02-01T12:00:00Z'), 'Whale Watch Nita + Tabby Kit + 5 Super Rare Starr Drops', 'all of them once it is over');
   assert.equal(drawsLeft(Date.parse('2027-01-11T00:00:00Z')).length, 1);
 });
 
-test('one of each skin: a winner is done once they have won everything still to be drawn', () => {
+test('a draw every day of Christmas week, as the page says', () => {
+  for (let at = Date.parse(DAILY_RUN.from); at <= Date.parse(DAILY_RUN.to); at += 86_400_000) {
+    assert.equal(GIVEAWAY.draws.filter((d) => Date.parse(d.at) === at).length, 1, new Date(at).toISOString());
+  }
+  assert.equal(dailyRunAhead(Date.parse('2026-12-27T19:59:00Z')), true);
+  assert.equal(dailyRunAhead(Date.parse(DAILY_RUN.to)), false);
+});
+
+test('one of each prize: a winner is done once they have won everything still to be drawn', () => {
   const drawn = [
     { draw: 1, winners: [{ tag: '#NITA' }, { tag: '#BOTH' }, { tag: null }] },
     { draw: 2, winners: [{ tag: '#KIT' }, { tag: '#BOTH' }] },
   ];
-  assert.deepEqual([...doneWinning(drawn, Date.parse('2026-12-14T00:00:00Z'))], ['#BOTH']);
+  assert.deepEqual([...doneWinning(drawn, Date.parse('2026-12-14T00:00:00Z'))], [], 'the Starr Drops are still to win');
+  assert.deepEqual([...doneWinning(drawn, Date.parse('2026-12-27T00:00:00Z'))], ['#BOTH']);
   assert.deepEqual([...doneWinning(drawn, Date.parse('2027-01-01T00:00:00Z'))].sort(), ['#BOTH', '#KIT'], 'no Nita left to draw');
 });
 

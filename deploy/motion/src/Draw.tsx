@@ -7,7 +7,8 @@
 // The second giveaway (2026-12-04) draws two at a time: plan.rounds, one reel
 // each (seg.pick), the second over the line without the first winner. Its last
 // draw has three winners, and since 2026-12-10 there are two skins: plan.skin
-// is the one this draw was for, in capitals.
+// is the one this draw was for, in capitals. Since 2026-12-16 some draws are for
+// Starr Drops (plan.drops) with one winner.
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {Arrow, Backdrop, BrandBug, Burst, Chip, Confetti, Crown, Flare, FollowButton, Halo, Label, SearchBar, SpeedLines, Title} from './fx';
@@ -62,7 +63,7 @@ const Intro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
     <BrandBug />
     {plan.sample && <Note plan={plan} />}
     <Title text="WHO WON THE" size={140} maxWidth={860} frame={frame} y={430} glow="#ff3c8a" />
-    <Title text={plan.skin ? `${String(plan.skin).split(' ').pop()} SKINS?` : 'BRAWL PASS?'} size={190} gold frame={frame} at={spb * 0.8} maxWidth={900} y={630} glow="#ff3c8a" />
+    <Title text={plan.skin ? (plan.drops ? 'STARR DROPS?' : `${String(plan.skin).split(' ').pop()} SKINS?`) : 'BRAWL PASS?'} size={190} gold frame={frame} at={spb * 0.8} maxWidth={900} y={630} glow="#ff3c8a" />
     <Halo x={W / 2} y={1080} r={500} color="#ffd23f" a={0.75} />
     {plan.prize && frame > spb * 1.4 && <div style={{position: 'absolute', left: W / 2, top: 1080 + 14 * Math.sin(t * 3),
       transform: `translate(-50%,-50%) scale(${pop(frame, spb * 1.4, 12, 1.8)}) rotate(${-4 + 3 * Math.sin(t * 2)}deg)`}}>
@@ -71,7 +72,7 @@ const Intro: React.FC<SceneProps> = ({plan, frame, t, spb}) => (
     {frame > spb * 2.4 && <Chip text={`${plan.entrants} PLAYERS`} color="#ff3c64" size={72} x={W / 2} y={1430} rot={-3} scale={pop(frame, spb * 2.4, 9, 2)} />}
     {frame > spb * 2.9 && <Chip text={`${plan.tickets} TICKETS`} color="#3cc878" size={72} x={W / 2} y={1580} rot={2} scale={pop(frame, spb * 2.9, 9, 2)} />}
     {plan.draw && frame > spb * 3.3 && <div style={{position: 'absolute', left: W / 2, top: 1730, transform: `translate(-50%,-50%) scale(${pop(frame, spb * 3.3)})`}}>
-      <Label text={`DRAW ${plan.draw} OF ${plan.draws} · ${(plan.rounds || []).length} WINNERS`} size={50} stroke={7} /></div>}
+      <Label text={`DRAW ${plan.draw} OF ${plan.draws} · ${(plan.rounds || []).length} ${(plan.rounds || []).length === 1 ? 'WINNER' : 'WINNERS'}`} size={50} stroke={7} /></div>}
   </AbsoluteFill>
 );
 
@@ -215,7 +216,7 @@ const Win: React.FC<SceneProps> = (props) => {
       {w.tag && frame > spb * 1.7 && <Chip text={w.tag} color="#283069" size={58} x={W / 2} y={1010} scale={pop(frame, spb * 1.7)} />}
       {plan.prize && frame > spb * 2.1 && <div style={{position: 'absolute', left: W / 2, top: 1255 + 10 * Math.sin(t * 3), transform: `translate(-50%,-50%) scale(${pop(frame, spb * 2.1, 11, 1.8)}) rotate(${3 * Math.sin(t * 2)}deg)`}}>
         <Img src={staticFile(plan.prize)} style={{maxWidth: 430, maxHeight: 430}} /></div>}
-      {frame > spb * 2.6 && <Chip text={plan.skin ? `WINS ${plan.skin}!` : 'WINS THE BRAWL PASS!'} color="#ff3c64" size={74} x={W / 2} y={1500} rot={-2} scale={pop(frame, spb * 2.6, 9, 2)} />}
+      {frame > spb * 2.6 && <Chip text={plan.skin ? `WINS ${plan.skin}!` : 'WINS THE BRAWL PASS!'} color="#ff3c64" size={plan.drops ? 50 : 74} x={W / 2} y={1500} rot={-2} scale={pop(frame, spb * 2.6, 9, 2)} />}
       {frame > spb * 3.4 && <div style={{position: 'absolute', left: W / 2, top: 1625, transform: 'translate(-50%,-50%)'}}>
         <Label text={`TICKET ${plan.ticket} OF ${plan.tickets}, PICKED AT RANDOM`} size={42} stroke={7} /></div>}
     </AbsoluteFill>

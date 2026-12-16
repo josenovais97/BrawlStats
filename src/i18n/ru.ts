@@ -5884,4 +5884,22 @@ export const RU: Record<string, string> = {
     "Побеждай бойцом в ранговых боях, и его уровень будет расти. Новые рамки на уровнях 5, 10 и 15.",
   "The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.":
     "Драфты, которые ты завершаешь в еженедельном Outdraft в приложении (твои бойцы и очки), тоже отправляются с твоим тегом игрока, чтобы приложения друзей могли их показать и чтобы можно было посчитать твоё место. Они удаляются через пять недель.",
+  "{n} prizes left to win. Enter once, for free, and you are in every draw. Next draw: {date}.":
+    "Осталось разыграть: {n} {n|one:приз|few:приза|many:призов|other:приза}. Участвуй один раз бесплатно — и ты в каждом розыгрыше. Следующий розыгрыш: {date}.",
+  "You can win each prize once: after that you stay in the draws for the others.":
+    "Каждый приз можно выиграть один раз: после этого ты остаёшься в розыгрышах остальных.",
+  "Run by BrawlZone, an unofficial fan project. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "Проводит BrawlZone, неофициальный фанатский проект. Призы получены по программе Supercell Creators; сам розыгрыш не проводится и не одобряется Supercell, Google, Apple, YouTube, TikTok, Instagram или Discord.",
+  "BrawlZone (brawlzone.net), an unofficial Brawl Stars fan project. Contact: {email}. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "BrawlZone (brawlzone.net) — неофициальный фанатский проект по Brawl Stars. Контакт: {email}. Призы получены по программе Supercell Creators; сам розыгрыш не проводится и не одобряется Supercell, Google, Apple, YouTube, TikTok, Instagram или Discord.",
+  "{n} prizes for Brawl Stars, with the last day each can be claimed: {list}. Each winner gets a personal link by email that adds the prize in the game. The prize cannot be swapped for cash.":
+    "{n} {n|one:приз|few:приза|many:призов|other:приза} для Brawl Stars, в скобках последний день, когда его можно забрать: {list}. Каждый победитель получает по email личную ссылку, которая добавляет приз в игру. Приз нельзя обменять на деньги.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, and winners are picked at random, weighted by points (each point is one ticket). You can win each prize once: a winner leaves the later draws for that prize and stays in for the others. Winners are announced in a video and on brawlzone.net.":
+    "Розыгрыши проходят в 20:00 UTC в эти даты (в скобках число победителей): {dates}. Одна заявка участвует во всех розыгрышах. Каждый розыгрыш учитывает все заявки, поданные до него, а победители выбираются случайно с весом по очкам (каждое очко — один билет). Каждый приз можно выиграть один раз: победитель выбывает из следующих розыгрышей этого приза и остаётся в розыгрышах остальных. Победители объявляются в видео и на brawlzone.net.",
+  "We email each winner their link from {email}. If the prize is not claimed within 14 days, or the winner breaks these rules, a new winner is drawn the same way.":
+    "Мы отправим каждому победителю его ссылку с {email}. Если приз не заберут в течение 14 дней или победитель нарушит эти правила, тем же способом выбирается новый победитель.",
+  "Free skins and Starr Drops: a draw every day from December 20 to 27.":
+    "Бесплатные скины и призы Старр: розыгрыш каждый день с 20 по 27 декабря.",
+  "5 Super Rare Starr Drops":
+    "5 сверхредких призов Старр",
 };

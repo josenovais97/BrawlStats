@@ -736,4 +736,6 @@ export const CLIENT_TR: Record<string, string> = {
     "Resim yüklenmedi.",
   "Reward alerts and the best picks, free":
     "Ödül bildirimleri ve en iyi seçimler, ücretsiz",
+  "Free skins and Starr Drops: a draw every day from December 20 to 27.":
+    "Ücretsiz kostümler ve Starr Hediyeleri: 20-27 Aralık arası her gün bir çekiliş.",
 };

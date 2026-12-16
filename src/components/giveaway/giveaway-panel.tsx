@@ -8,7 +8,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useLp } from '@/components/i18n/use-lp';
 import { useT } from '@/components/i18n/use-t';
 import { playerIconUrl } from '@/lib/brawlapi';
-import { CODE_KEY, DISCORD_BONUS, FOLLOW_PLATFORMS, isCode, prizeNames, prizesLeft, type FollowPlatform } from '@/lib/giveaway';
+import { CODE_KEY, DISCORD_BONUS, FOLLOW_PLATFORMS, isCode, prizeNames, prizesLeft, skinsOf, type FollowPlatform } from '@/lib/giveaway';
 import type { NameMatch } from '@/lib/player-search';
 import { readRecentSearches, serverRecentSearches, subscribeRecentSearches } from '@/lib/recent-searches';
 import { isValidTag, normalizeTag } from '@/lib/tags';
@@ -370,7 +370,7 @@ function MyEntries({ status, onChange }: { status: Status; onChange: () => Promi
   const [copied, setCopied] = useState<string | null>(null);
   const link = `https://brawlzone.net/giveaway?ref=${status.code}`;
   const { entries } = status;
-  const share = encodeURIComponent(t('Free Brawl Stars skins to win: {skins}. Enter here:', { skins: prizeNames(prizesLeft()) }) + ' ' + link);
+  const share = encodeURIComponent(t('Free Brawl Stars skins to win: {skins}. Enter here:', { skins: prizeNames(skinsOf(prizesLeft())) }) + ' ' + link);
 
   function copy(text: string, what: string) {
     // Inside the Bubble app: its share sheet, which has Copy too.

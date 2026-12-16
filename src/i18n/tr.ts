@@ -5883,4 +5883,22 @@ export const TR: Record<string, string> = {
     "Bir savaşçıyla Aşamalı maç kazan, seviyesi yükselsin. 5, 10 ve 15. seviyelerde yeni çerçeveler.",
   "The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.":
     "Uygulamadaki Haftalık Outdraft'ta bitirdiğin draftlar (savaşçıların ve puanların) da oyuncu etiketinle gönderilir; böylece arkadaşlarının uygulamaları gösterebilir ve sıran hesaplanabilir. Beş hafta sonra silinir.",
+  "{n} prizes left to win. Enter once, for free, and you are in every draw. Next draw: {date}.":
+    "Kazanılacak {n} ödül kaldı. Bir kez ücretsiz katıl, her çekilişte yer al. Sonraki çekiliş: {date}.",
+  "You can win each prize once: after that you stay in the draws for the others.":
+    "Her ödülü bir kez kazanabilirsin: sonra diğerlerinin çekilişlerinde kalırsın.",
+  "Run by BrawlZone, an unofficial fan project. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "Resmi olmayan bir hayran projesi olan BrawlZone tarafından düzenlenir. Ödüller Supercell Creators programından geliyor; çekilişin kendisi Supercell, Google, Apple, YouTube, TikTok, Instagram veya Discord tarafından yürütülmez veya onaylanmaz.",
+  "BrawlZone (brawlzone.net), an unofficial Brawl Stars fan project. Contact: {email}. The prizes come from the Supercell Creators program; the giveaway itself is not run or endorsed by Supercell, Google, Apple, YouTube, TikTok, Instagram or Discord.":
+    "BrawlZone (brawlzone.net), resmi olmayan bir Brawl Stars hayran projesi. İletişim: {email}. Ödüller Supercell Creators programından geliyor; çekilişin kendisi Supercell, Google, Apple, YouTube, TikTok, Instagram veya Discord tarafından yürütülmez veya onaylanmaz.",
+  "{n} prizes for Brawl Stars, with the last day each can be claimed: {list}. Each winner gets a personal link by email that adds the prize in the game. The prize cannot be swapped for cash.":
+    "Brawl Stars için {n} ödül, her birinin alınabileceği son günle birlikte: {list}. Her kazanan, ödülü oyuna ekleyen kişisel bir bağlantıyı e-postayla alır. Ödül nakde çevrilemez.",
+  "Draws are at 20:00 UTC on these dates, with the number of winners: {dates}. One entry counts for every draw. Each draw uses every entry made before it, and winners are picked at random, weighted by points (each point is one ticket). You can win each prize once: a winner leaves the later draws for that prize and stays in for the others. Winners are announced in a video and on brawlzone.net.":
+    "Çekilişler şu tarihlerde saat 20:00 UTC'de yapılır, kazanan sayısıyla birlikte: {dates}. Bir katılım tüm çekilişlerde geçerlidir. Her çekiliş, ondan önce yapılan tüm katılımları kullanır ve kazananlar puanlara göre ağırlıklı olarak rastgele seçilir (her puan bir bilet). Her ödülü bir kez kazanabilirsin: kazanan, o ödülün sonraki çekilişlerinden çıkar ve diğerlerinde kalır. Kazananlar bir videoda ve brawlzone.net'te duyurulur.",
+  "We email each winner their link from {email}. If the prize is not claimed within 14 days, or the winner breaks these rules, a new winner is drawn the same way.":
+    "Her kazanana bağlantısını {email} adresinden e-postayla göndeririz. Ödül 14 gün içinde alınmazsa ya da kazanan bu kuralları ihlal ederse aynı şekilde yeni bir kazanan çekilir.",
+  "Free skins and Starr Drops: a draw every day from December 20 to 27.":
+    "Ücretsiz kostümler ve Starr Hediyeleri: 20-27 Aralık arası her gün bir çekiliş.",
+  "5 Super Rare Starr Drops":
+    "5 Süper Ender Starr Hediyesi",
 };

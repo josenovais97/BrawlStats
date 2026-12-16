@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The skins giveaway's draws, start to finish (2026-12-04, owner: "please
 make all that automatized!"). For draw N of lib/giveaway's GIVEAWAY.draws,
-which says what skin it is for (PRIZES: Whale Watch Nita, and Tabby Kit since
-2026-12-10) and how many winners it has:
+which says what it is for (PRIZES: Whale Watch Nita, Tabby Kit since 2026-12-10,
+and 5 Super Rare Starr Drops since 2026-12-16) and how many winners it has:
 
   1. scripts/giveaway-draw.ts picks the winners (drand, every entry made
      before the draw time, earlier winners of that skin out); everything it says is kept
@@ -43,10 +43,11 @@ REPO = '/home/ubuntu/brawlstats'
 DIR = '/var/lib/brawlzone/giveaway'
 PUB = '/var/lib/brawlzone/social/giveaway'
 VIRAL = '/var/lib/brawlzone/viral'
-# The owner's links, one file a skin, by its key in lib/giveaway's PRIZES.
+# The owner's links, one file a prize, by its key in lib/giveaway's PRIZES.
 VOUCHERS = {
     'nita': os.path.expanduser('~/.brawlzone-vouchers.json'),
     'kit': os.path.expanduser('~/.brawlzone-vouchers-tabby-kit.json'),
+    'drops': os.path.expanduser('~/.brawlzone-vouchers-starr-drops.json'),
 }
 MSMTPRC = os.path.expanduser('~/.msmtprc')
 SITE = 'https://brawlzone.net'
@@ -75,7 +76,8 @@ def config():
     block = src[src.index('export const GIVEAWAY: Giveaway = {'):]
     block = block[:block.index('};')]
     gid = re.search(r"\bid: '([^']+)'", block).group(1)
-    draws = [{'at': at, 'key': key, 'prize': names[key], 'winners': int(n)}
+    skins = set(re.findall(r"^  (\w+): \{ name: '[^']+', skin: true", src, re.M))
+    draws = [{'at': at, 'key': key, 'prize': names[key], 'skin': key in skins, 'winners': int(n)}
              for at, key, n in re.findall(r"\{ at: '(\d{4}-\d\d-\d\dT[\d:]+Z)', prize: '(\w+)', winners: (\d+) \}", block)]
     if not draws or len(draws) != block.count('{ at:') or draws != sorted(draws, key=lambda d: d['at']):
         die('lib/giveaway.ts does not read as a list of draws')
@@ -169,25 +171,36 @@ TRANSLATIONS = [
 ]
 
 
-def winner_mail(to, name, prize, draw_at, url, valid_until, test=False):
+# The Starr Drops, whose name each language has its own words for (the site's dictionaries).
+TRANSLATIONS_DROPS = [
+    ('ES', '¡Felicidades! Ganaste 5 premios Starr superespeciales en el sorteo de BrawlZone. Abre el enlace de arriba en el teléfono donde juegas a Brawl Stars y reclámalos en 14 días como máximo.'),
+    ('PT', 'Parabéns! Você ganhou 5 Sorteios Starr Super-raros no sorteio do BrawlZone. Abra o link acima no celular onde você joga Brawl Stars e resgate em até 14 dias.'),
+    ('FR', 'Félicitations ! Tu as gagné 5 prix Starr super rares au tirage de BrawlZone. Ouvre le lien ci-dessus sur le téléphone où tu joues à Brawl Stars et récupère-les sous 14 jours.'),
+    ('DE', 'Glückwunsch! Du hast 5 superseltene Starr-Drops bei der BrawlZone-Verlosung gewonnen. Öffne den Link oben auf dem Handy, auf dem du Brawl Stars spielst, und löse ihn innerhalb von 14 Tagen ein.'),
+    ('TR', 'Tebrikler! BrawlZone çekilişinde 5 Süper Ender Starr Hediyesi kazandın. Yukarıdaki bağlantıyı Brawl Stars oynadığın telefonda aç ve 14 gün içinde al.'),
+    ('RU', 'Поздравляем с победой в розыгрыше BrawlZone! 5 сверхредких призов Старр твои. Открой ссылку выше на телефоне, где играешь в Brawl Stars, и забери их в течение 14 дней.'),
+]
+
+
+def winner_mail(to, name, prize, draw_at, url, valid_until, test=False, skin=True):
     m = EmailMessage()
     m['From'] = formataddr(('BrawlZone', SENDER))
     m['To'] = to
     m['Reply-To'] = REPLY_TO
-    m['Subject'] = ('[TEST] ' if test else '') + f'🎉 You won the {prize} skin!'
+    m['Subject'] = ('[TEST] ' if test else '') + ('🎉 You won ' + (f'the {prize} skin!' if skin else f'{prize}!'))
     m['Message-ID'] = make_msgid(domain='brawlzone.net')
     name = re.sub(r'</?c[0-9a-fA-F]*>', '', name or '').strip() or 'there'
     body = (
         f'Hi {name},\n\n'
         f'Congratulations! Your entry was picked in the BrawlZone giveaway draw on {nice(draw_at)}: '
-        f'you won the {prize} skin for Brawl Stars.\n\n'
+        + (f'you won the {prize} skin for Brawl Stars.\n\n' if skin else f'you won {prize} for Brawl Stars.\n\n') +
         f'Your personal link (it works once):\n{url}\n\n'
         'Open it on the phone where you play Brawl Stars. Please claim it within 14 days; after that, '
-        f'the skin goes to a new winner. The link stops working on {nice(valid_until)}.\n\n'
+        f'the prize goes to a new winner. The link stops working on {nice(valid_until)}.\n\n'
         'Questions? Just reply to this email.\n\n'
         f'BrawlZone\n{SITE}\n\n'
         '---\n'
-        + '\n\n'.join(f'{k}: {v.format(prize=prize)}' for k, v in TRANSLATIONS)
+        + '\n\n'.join(f'{k}: {v.format(prize=prize)}' for k, v in (TRANSLATIONS if skin else TRANSLATIONS_DROPS))
         + '\n'
     )
     m.set_content(body)
@@ -258,7 +271,7 @@ def give_and_mail(gid, n, draw, winners, state, save, test):
             save()
             continue
         try:
-            send(winner_mail(to, w['name'], v['prize'], draw['at'], url, v['validUntil'], test), to)
+            send(winner_mail(to, w['name'], v['prize'], draw['at'], url, v['validUntil'], test, draw['skin']), to)
         except Exception as e:
             die(f"the email to {w['tag']}'s address failed: {e}")
         w['voucher'] = number + 1
@@ -358,7 +371,7 @@ def main():
     if not state.get('proof'):
         if not test and free < draw['winners']:
             die(f"draw {n} needs {draw['winners']} {prize} links and {free} are left")
-        # One of each skin per player: a Nita winner is still in for Kit (the rules page).
+        # One of each prize per player: a Nita winner is still in for Kit and the Starr Drops (the rules page).
         won = sorted({w['tag'] for i in range(1, n) if draws[i - 1]['key'] == draw['key'] for w in load(i).get('winners', [])})
         stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
         log = f"{DIR}/{gid}-d{n}-{'test' if test else 'draw'}-{stamp}.log"
@@ -387,7 +400,7 @@ def main():
     if not state.get('told'):
         lines = '\n'.join(
             f"- {w['name']} ({w['tag']}), {w['tickets']} ticket{'s' if w['tickets'] != 1 else ''}: "
-            + (f"Bubble Supporter, in automatically: no email, the skin waits in their app until {w.get('until', '(test: not stored)')}"
+            + (f"Bubble Supporter, in automatically: no email, the prize waits in their app until {w.get('until', '(test: not stored)')}"
                if w.get('supporter') and not w.get('email') else w['email'])
             + ('' if test else f" ({prize} voucher {w.get('voucher')} of {len(links['links'])})")
             + (' [privacy-excluded: not named in the video or on the page]' if w.get('hidden') else '')
