@@ -69,23 +69,27 @@ export default async function GiveawayPage() {
   const draws = await getGiveawayDraws();
   // Each prize with how many are left to win; all of them, uncounted, once it is over.
   const prizeArt = (
-    <ul className={`relative mx-auto mt-6 flex w-fit items-end justify-center ${prizes.length > 2 ? 'gap-5' : 'gap-6'} sm:gap-14`}>
+    <ul className={`relative mx-auto mt-6 flex w-fit items-start justify-center ${prizes.length > 2 ? 'gap-5' : 'gap-6'} sm:gap-14`}>
       {prizes.map((p) => (
         <li key={p.key} className={`relative ${p.skin ? '' : 'w-24 sm:w-48'}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */}
-          <img
-            src={p.art}
-            alt=""
-            width={p.width}
-            height={p.height}
-            className={`reward-float mx-auto block w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] ${p.skin ? 'h-36 sm:h-60' : 'h-24 sm:h-44'}`}
-          />
-          {upcoming ? (
-            <span className="display absolute -right-5 top-0 rotate-12 rounded-2xl border-[3px] border-[#10142a] bg-brand px-2.5 py-0.5 text-2xl text-brand-ink shadow-[0_4px_0_#10142a] sm:-right-8 sm:text-3xl">
-              ×{p.count}
-            </span>
-          ) : null}
-          <p className="display text-game-stroke mt-2 text-center text-lg leading-tight text-white sm:text-2xl">{t(p.name)}</p>
+          {/* One height for every picture, so the names under them start on one line. */}
+          <div className="relative flex h-36 items-center justify-center sm:h-60">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small pre-compressed Fan Kit picture */}
+            <img
+              src={p.art}
+              alt=""
+              width={p.width}
+              height={p.height}
+              className={`reward-float block w-auto drop-shadow-[0_10px_24px_rgba(0,0,0,0.55)] ${p.skin ? 'h-36 sm:h-60' : 'h-24 sm:h-44'}`}
+            />
+            {/* By the feet on a phone, where three stand close and the top corner is the next one's face. */}
+            {upcoming ? (
+              <span className="display absolute -right-2 bottom-0 rotate-6 rounded-xl border-[3px] border-[#10142a] bg-brand px-2 text-xl text-brand-ink shadow-[0_4px_0_#10142a] sm:-right-8 sm:bottom-auto sm:top-0 sm:rotate-12 sm:rounded-2xl sm:px-2.5 sm:py-0.5 sm:text-3xl">
+                ×{p.count}
+              </span>
+            ) : null}
+          </div>
+          <p className={`display text-game-stroke mt-2 text-center leading-tight text-white sm:text-2xl ${prizes.length > 2 ? 'text-sm' : 'text-lg'}`}>{t(p.name)}</p>
         </li>
       ))}
     </ul>
