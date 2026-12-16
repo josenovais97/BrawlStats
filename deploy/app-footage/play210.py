@@ -557,11 +557,12 @@ def levels(k, deep=True):
 
 
 def club(k):
-    nav('squad', wait=7); shot(f'{k}_squad')
-    tap_xy(945, 956, wait=3); shot(f'{k}_club_hidden')
+    nav('squad', wait=5); tap_xy(945, 956, wait=1); shot(f'{k}_club_early')  # while the page still loads
+    time.sleep(8); shot(f'{k}_club_hidden')
     nav('home', wait=4); tap_xy(990, 215, wait=4); tap_xy(540, 420, wait=4); shot(f'{k}_set_club')
     tap_xy(930, 719, wait=2); shot(f'{k}_set_club1'); back(); back()
-    nav('squad', wait=6); shot(f'{k}_club_back')
+    nav('squad', wait=8); shot(f'{k}_club_back')
+    tap_xy(945, 956, wait=2); shot(f'{k}_club_hidden2')
 
 
 COL = [114 + 170 * i for i in range(6)]
@@ -658,16 +659,7 @@ prefs('brawlzone-news', '<int name="seen_code" value="68" />')
 front(30); shot('f_news')
 tap_xy(540, 300, wait=1)
 sh('input keyevent 4'); time.sleep(1); front(4)
-step('outdraft', lambda: outdraft('f'))
 step('club', lambda: club('f'))
-supporter_mode(True); front(15)
-step('sup outdraft', lambda: outdraft('s', rank=2))
-step('od clip', lambda: (inner('OutdraftActivity', '--es from tour', 5), press(wait=1), record('draft', 60, lambda: (play(None), time.sleep(6))), back()))
-stop(); lang('ar'); RTL = True; front(15)
-step('ar outdraft', lambda: outdraft('ar'))
-step('ar squad', lambda: (nav('squad', wait=7), shot('ar_squad')))
-RTL = False
-stop(); lang('en')
 sh('input keyevent 3')
 
 crash = sh('logcat -b crash -d')
