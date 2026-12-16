@@ -341,7 +341,7 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
     /** Where the overall stands between the first and last card of the rank, and what the next rank starts at. */
     private fun range(d: Rating.Data) {
         val b = d.band ?: return
-        val metal = Ui.rankColor(d.rankIndex)
+        val metal = CardFinish.rank(d.rankIndex).metal[1]
         rest.addView(
             Ui.card(this, 10).apply {
                 addView(Ui.heading(this@PlayerCardActivity, R.drawable.ic_ranked, getString(R.string.card_rank_first)))
