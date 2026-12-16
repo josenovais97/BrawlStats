@@ -25,7 +25,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: google_apis, script: check210.py, tag: app-footage }
           - { image: google_apis_playstore, script: play210.py, tag: app-footage-play }
     steps:
       - uses: actions/checkout@v5
