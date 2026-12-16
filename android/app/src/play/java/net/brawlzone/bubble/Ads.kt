@@ -197,29 +197,30 @@ object Ads {
     private fun showBanner(activity: Activity) {
         val holder = slot ?: return
         if (banner != null || removed(activity) || activity.isFinishing || activity.isDestroyed) return
-        initAds(activity)
-        holder.post {
-            if (banner != null || slot !== holder || removed(activity) || activity.isDestroyed) return@post
-            val metrics = activity.resources.displayMetrics
-            val width = if (holder.width > 0) holder.width else metrics.widthPixels
-            val view = AdView(activity)
-            view.setAdUnitId(BuildConfig.BANNER_UNIT)
-            view.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, (width / metrics.density).toInt()))
-            // The slot stays closed until an ad has arrived, so a failed load leaves no empty strip.
-            view.setAdListener(object : AdListener() {
-                override fun onAdLoaded() {
-                    if (slot === holder && !removed(activity)) {
-                        bannerLoaded = true
-                        if (!aside) holder.visibility = View.VISIBLE
-                        adShown(activity)
-                    }
+        whenAdsReady(activity) { holder.post { addBanner(activity, holder) } }
+    }
+
+    private fun addBanner(activity: Activity, holder: FrameLayout) {
+        if (banner != null || slot !== holder || removed(activity) || activity.isDestroyed) return
+        val metrics = activity.resources.displayMetrics
+        val width = if (holder.width > 0) holder.width else metrics.widthPixels
+        val view = AdView(activity)
+        view.setAdUnitId(BuildConfig.BANNER_UNIT)
+        view.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, (width / metrics.density).toInt()))
+        // The slot stays closed until an ad has arrived, so a failed load leaves no empty strip.
+        view.setAdListener(object : AdListener() {
+            override fun onAdLoaded() {
+                if (slot === holder && !removed(activity)) {
+                    bannerLoaded = true
+                    if (!aside) holder.visibility = View.VISIBLE
+                    adShown(activity)
                 }
-            })
-            holder.removeAllViews()
-            holder.addView(view)
-            banner = view
-            view.loadAd(AdRequest.Builder().build())
-        }
+            }
+        })
+        holder.removeAllViews()
+        holder.addView(view)
+        banner = view
+        view.loadAd(AdRequest.Builder().build())
     }
 
     private var bannerLoaded = false
@@ -263,9 +264,16 @@ object Ads {
         if (nextCard != null && clock() - nextCardAt < CARD_KEEP_MS) return
         if (cardFailedAt > 0 && clock() - cardFailedAt < CARD_RETRY_MS) return
         if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
-        initAds(activity)
         cardLoading = true
         val app = activity.applicationContext
+        whenAdsReady(activity) { askCard(app) }
+    }
+
+    private fun askCard(app: Context) {
+        if (slot == null || removed(app)) {
+            cardLoading = false
+            return
+        }
         AdLoader.Builder(app, BuildConfig.NATIVE_UNIT)
             .forNativeAd { ad ->
                 cardLoading = false
@@ -351,7 +359,27 @@ object Ads {
         cardFailedAt = 0L
     }
 
-    private fun initAds(activity: Activity) {
+    /** Google's ad code has started; what waited for it is in [whenReady]. Main thread only. */
+    private var ready = false
+    private val whenReady = mutableListOf<() -> Unit>()
+
+    /**
+     * Runs [then] on the main thread once Google's ad code has started, and
+     * starts it the first time.
+     *
+     * Nothing may ask for an ad before that (2.2, 2026-12-16). Starting holds
+     * a lock and, inside it, waits for the main thread to bring up WebView;
+     * an ad asked for meanwhile waits for that lock on the main thread. Each
+     * waited for the other and the app froze on opening, for good: two frozen
+     * starts on the test phone, with the same stacks. [MobileAds.initialize]
+     * returns once that part is over.
+     */
+    private fun whenAdsReady(activity: Activity, then: () -> Unit) {
+        if (ready) {
+            then()
+            return
+        }
+        whenReady += then
         if (initialized) return
         initialized = true
         /*
@@ -364,7 +392,15 @@ object Ads {
                 .build(),
         )
         val app = activity.applicationContext
-        Thread { MobileAds.initialize(app) {} }.start()
+        Thread {
+            runCatching { MobileAds.initialize(app) {} }
+            main.post {
+                ready = true
+                val waited = whenReady.toList()
+                whenReady.clear()
+                waited.forEach { it() }
+            }
+        }.start()
     }
 
     // ------------------------------------------------------------ rewarded
@@ -429,9 +465,14 @@ object Ads {
             rewardedFailed()
             return
         }
-        initAds(activity)
         rewardedLoading = true
-        RewardedAd.load(activity, BuildConfig.REWARDED_UNIT, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
+        whenAdsReady(activity) { askRewarded(activity) }
+    }
+
+    private fun askRewarded(activity: Activity) {
+        // The screen may have closed while Google's code was starting; a newer one can be waiting for this video.
+        val context: Context = if (activity.isDestroyed) activity.applicationContext else activity
+        RewardedAd.load(context, BuildConfig.REWARDED_UNIT, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
             override fun onAdLoaded(ad: RewardedAd) {
                 rewardedLoading = false
                 rewarded = ad
@@ -508,9 +549,13 @@ object Ads {
         gift = null
         if (giftLoading) return
         if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
-        initAds(activity)
         giftLoading = true
-        RewardedInterstitialAd.load(activity, BuildConfig.GIFT_UNIT, AdRequest.Builder().build(), object : RewardedInterstitialAdLoadCallback() {
+        whenAdsReady(activity) { askGift(activity, onReady) }
+    }
+
+    private fun askGift(activity: Activity, onReady: (() -> Unit)?) {
+        val context: Context = if (activity.isDestroyed) activity.applicationContext else activity
+        RewardedInterstitialAd.load(context, BuildConfig.GIFT_UNIT, AdRequest.Builder().build(), object : RewardedInterstitialAdLoadCallback() {
             override fun onAdLoaded(ad: RewardedInterstitialAd) {
                 giftLoading = false
                 gift = ad
