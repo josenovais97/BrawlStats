@@ -12,7 +12,8 @@ import android.widget.Toast
  * waiting if there is one, else fetches one and plays it when it comes.
  * [onReward] runs only when Google says it was watched to the end;
  * [onUnavailable] when no video comes within [WAIT_MS] (no fill, no consent,
- * no network), so a tap never hangs. Both run on the main thread; callers
+ * no network; counted with the reason as app_video_end since 2.1), so a tap
+ * never hangs. Both run on the main thread; callers
  * check the activity is still alive before touching views.
  */
 internal object Rewarded {
@@ -30,10 +31,14 @@ internal object Rewarded {
         val asked = SystemClock.elapsedRealtime()
         var settled = false
         val main = Handler(Looper.getMainLooper())
+        val none = {
+            Stats.event(activity, "app_video_end", mapOf("from" to from, "result" to Ads.whyNoVideo(activity)))
+            onUnavailable()
+        }
         val giveUp = Runnable {
             if (settled) return@Runnable
             settled = true
-            onUnavailable()
+            none()
         }
         main.postDelayed(giveUp, WAIT_MS)
         Ads.loadRewarded(
@@ -43,14 +48,14 @@ internal object Rewarded {
                     settled = true
                     main.removeCallbacks(giveUp)
                     val alive = !activity.isFinishing && !activity.isDestroyed
-                    if (!alive || SystemClock.elapsedRealtime() - asked > WAIT_MS || !Ads.showRewarded(activity, onReward = reward)) onUnavailable()
+                    if (!alive || SystemClock.elapsedRealtime() - asked > WAIT_MS || !Ads.showRewarded(activity, onReward = reward)) none()
                 }
             },
             onFailed = {
                 if (!settled) {
                     settled = true
                     main.removeCallbacks(giveUp)
-                    onUnavailable()
+                    none()
                 }
             },
         )

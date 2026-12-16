@@ -326,6 +326,7 @@ class SupporterActivity : AppCompatActivity() {
             Triple(getString(R.string.cmp_friends), whole(Friends.MAX), whole(Friends.MAX_SUPPORTER)),
             Triple(getString(R.string.cmp_xp), "1×", "2×"),
             Triple(getString(R.string.card_title), getString(R.string.cmp_card_free), getString(R.string.cmp_card_sup, CardFinish.FOILS.size)),
+            Triple(getString(R.string.lvl_title), getString(R.string.cmp_levels_free), getString(R.string.cmp_levels_sup)),
             Triple(getString(R.string.skin_title), whole(Skins.ALL.count { !it.supporter }), whole(Skins.ALL.size)),
             Triple(getString(R.string.look_icon), whole(AppIcons.ALL.count { !it.supporter }), whole(AppIcons.ALL.size)),
             Triple(getString(R.string.cmp_rings), getString(R.string.cmp_rings_free), getString(R.string.cmp_rings_sup, Rings.SUPPORTERS.size)),

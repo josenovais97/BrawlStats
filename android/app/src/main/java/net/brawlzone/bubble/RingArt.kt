@@ -239,6 +239,23 @@ object RingArt {
         poly(dark, 0f, 0f, 0f, -h, w, 0f)
     }
 
+    /** Six-armed flakes on the band, big and small in turn. */
+    private fun snowflakes(turn: Long, n: Int) = Layer(turn) {
+        for (i in 0 until n) {
+            val big = if (i % 2 == 0) b * 0.92f else b * 0.62f
+            val deg = 360f * i / n - 90f
+            val x = x(deg, r + b * 0.12f)
+            val y = y(deg, r + b * 0.12f)
+            for ((wide, color) in listOf(big * 0.46f to EDGE, big * 0.2f to WHITE)) for (arm in 0 until 3) {
+                val a = Math.toRadians(deg + arm * 60.0)
+                val dx = (big * cos(a)).toFloat()
+                val dy = (big * sin(a)).toFloat()
+                trace(Path().apply { moveTo(x - dx, y - dy); lineTo(x + dx, y + dy) }, wide, color)
+            }
+            dot(x, y, big * 0.24f, 0xFF9FE0FF.toInt())
+        }
+    }
+
     private fun crystals(turn: Long) = Layer(turn) {
         val tall = floatArrayOf(1f, 0.6f, 0.82f, 0.55f)
         for (i in 0 until 16) put(360f * i / 16, r + b * 0.2f) { spike(b * 1.14f * tall[i % 4], b * 0.5f, WHITE, 0xFF7FD0FA.toInt()) }
@@ -467,6 +484,12 @@ object RingArt {
             band(9000, ints(0xFFFF5C2A, 0xFFFFB13D, 0xFFE02043, 0xFFFFB13D, 0xFFFF5C2A), slim = true), edges(slim = true),
         )
         "frost" -> listOf(crystals(14000), band(9000, ints(0xFF9BE8FF, 0xFFFFFFFF, 0xFF4FB8FF, 0xFFD6F6FF, 0xFF9BE8FF), slim = true), edges(slim = true))
+        // 2.1: snowflakes and drifting snow on ice, the winter's gift (Winter).
+        "snowfall" -> listOf(
+            halo(0x9FE4FF, 0x8C), embers(-16000, 16, ints(0xFFFFFFFF, 0xFFD6F1FF), 24, 0.5f, 1.35f, 0.13f),
+            band(11000, ints(0xFF2F7FD0, 0xFF9FE0FF, 0xFFFFFFFF, 0xFF5AB4F0, 0xFF2F7FD0), slim = true), edges(slim = true),
+            snowflakes(11000, 6), glint(3200),
+        )
         "toxic" -> listOf(
             band(9000, ints(0xFF7CFF4F, 0xFF3FB52A, 0xFFB44DFF, 0xFF3FB52A, 0xFF7CFF4F)), edges(), bubbles(11000, 9, 5, 0xFFD8FFB0.toInt(), 0xFF4FD62A.toInt()),
         )

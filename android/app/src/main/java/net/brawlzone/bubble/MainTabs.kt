@@ -131,6 +131,7 @@ internal fun MainActivity.paintTabs(selected: Int) {
         findViewById<View>(b.button).isSelected = on
     }
     paintTopBar()
+    paintSnow()
 }
 
 /**
@@ -171,11 +172,13 @@ internal fun MainActivity.paintHome() {
     findViewById<View>(R.id.first_run).visibility = if (Welcome.wasBubbleUsed(this)) View.GONE else View.VISIBLE
     paintTopBar()
     paintHomeHero(me, tag)
+    paintHomeWinter()
     paintHomePrize()
     paintHomeYear()
     paintStart()
     paintHomeStreak()
     paintHomeTiles()
+    paintHomeLevels(tag)
     // 1.48: the daily gift.
     if (Pass.week(this) == null) findViewById<View>(R.id.gift_card).visibility = View.GONE
     else Gifts.paintCard(this, findViewById(R.id.gift_card)) { paintHome() }
@@ -403,6 +406,7 @@ internal fun MainActivity.paintSquad() {
     val hasFriends = Friends.tags(this).isNotEmpty()
     findViewById<View>(R.id.squad_empty_head).visibility = if (tag.isNotEmpty() && !hasFriends) View.VISIBLE else View.GONE
     paintSquadCards()
+    paintClub(tag)
     paintChallenges()
     paintSquadTable()
     paintSquadNews()

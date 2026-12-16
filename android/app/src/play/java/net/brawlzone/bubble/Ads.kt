@@ -5,7 +5,9 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.LinearLayout
 import android.widget.Toast
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
@@ -21,6 +23,7 @@ import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdListener
+import com.google.android.gms.ads.AdLoader
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
@@ -28,6 +31,8 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
+import com.google.android.gms.ads.nativead.NativeAd
+import com.google.android.gms.ads.nativead.NativeAdView
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
 import com.google.android.gms.ads.rewardedinterstitial.RewardedInterstitialAd
@@ -42,7 +47,8 @@ import java.lang.ref.WeakReference
  * has an empty twin in src/site).
  *
  * One AdMob banner sits above the bottom bar of the app screen, so it shows on
- * Home, Season, Squad and Settings and nowhere else: never in the bubble, the
+ * Home, Season, Squad and Settings (2.1: or one ad card inside Games and
+ * Season, never both) and nowhere else: never in the bubble, the
  * panel or the widgets, which Google Play's ads policy treats as ads outside
  * the app. It is asked for only after Google's consent message (UMP) says ads
  * may be requested, which in the EU means after the player has answered it.
@@ -126,7 +132,7 @@ object Ads {
     }
 
     fun resume() {
-        banner?.resume()
+        if (!aside) banner?.resume()
         val app = screen?.get()?.applicationContext ?: return
         if (billing?.isReady == true) checkOwned(app)
     }
@@ -138,6 +144,9 @@ object Ads {
     fun release() {
         banner?.destroy()
         banner = null
+        bannerLoaded = false
+        aside = false
+        dropCard()
         slot = null
         changed = null
         screen = null
@@ -170,6 +179,7 @@ object Ads {
     /** Consent allows ads: the banner, and a rewarded video waiting (1.47). */
     private fun adsAllowed(activity: Activity) {
         showBanner(activity)
+        loadCard(activity)
         loadRewarded(activity, onReady = { changed?.invoke() })
     }
 
@@ -187,31 +197,189 @@ object Ads {
     private fun showBanner(activity: Activity) {
         val holder = slot ?: return
         if (banner != null || removed(activity) || activity.isFinishing || activity.isDestroyed) return
-        initAds(activity)
-        holder.post {
-            if (banner != null || slot !== holder || removed(activity) || activity.isDestroyed) return@post
-            val metrics = activity.resources.displayMetrics
-            val width = if (holder.width > 0) holder.width else metrics.widthPixels
-            val view = AdView(activity)
-            view.setAdUnitId(BuildConfig.BANNER_UNIT)
-            view.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, (width / metrics.density).toInt()))
-            // The slot stays closed until an ad has arrived, so a failed load leaves no empty strip.
-            view.setAdListener(object : AdListener() {
-                override fun onAdLoaded() {
-                    if (slot === holder && !removed(activity)) {
-                        holder.visibility = View.VISIBLE
-                        adShown(activity)
-                    }
-                }
-            })
-            holder.removeAllViews()
-            holder.addView(view)
-            banner = view
-            view.loadAd(AdRequest.Builder().build())
-        }
+        whenAdsReady(activity) { holder.post { addBanner(activity, holder) } }
     }
 
-    private fun initAds(activity: Activity) {
+    private fun addBanner(activity: Activity, holder: FrameLayout) {
+        if (banner != null || slot !== holder || removed(activity) || activity.isDestroyed) return
+        val metrics = activity.resources.displayMetrics
+        val width = if (holder.width > 0) holder.width else metrics.widthPixels
+        val view = AdView(activity)
+        view.setAdUnitId(BuildConfig.BANNER_UNIT)
+        view.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(activity, (width / metrics.density).toInt()))
+        // The slot stays closed until an ad has arrived, so a failed load leaves no empty strip.
+        view.setAdListener(object : AdListener() {
+            override fun onAdLoaded() {
+                if (slot === holder && !removed(activity)) {
+                    bannerLoaded = true
+                    if (!aside) holder.visibility = View.VISIBLE
+                    adShown(activity)
+                }
+            }
+        })
+        holder.removeAllViews()
+        holder.addView(view)
+        banner = view
+        view.loadAd(AdRequest.Builder().build())
+    }
+
+    private var bannerLoaded = false
+    /** An ad card is on the open page, so the banner is off the screen: one ad at a time. */
+    private var aside = false
+
+    private fun setAside(value: Boolean) {
+        if (aside == value) return
+        aside = value
+        if (value) banner?.pause() else banner?.resume()
+        slot?.visibility = if (bannerLoaded && !value) View.VISIBLE else View.GONE
+    }
+
+    // ----------------------------------------------------------- the card
+
+    /*
+     * The ad card in Games and Season (2.1, owner 2026-12-15: "can't we
+     * improve the ads?"): a native ad drawn as one of the app's own cards
+     * (NativeCard), inside the page between two of its parts. A banner pays
+     * least of all formats, and these two pages are the long ones people read.
+     *
+     * One ad, moved to whichever of the two is open. It is fetched ahead and
+     * only ever put in while a page is being drawn, so nothing jumps under a
+     * finger. A page opened again after [CARD_REST_MS] shows the next one.
+     */
+    private var card: NativeAdView? = null
+    private var cardAd: NativeAd? = null
+    private var cardAt = 0L
+    private var nextCard: NativeAd? = null
+    private var nextCardAt = 0L
+    private var cardLoading = false
+    private var cardFailedAt = 0L
+    private const val CARD_REST_MS = 90_000L
+    private const val CARD_KEEP_MS = 55 * 60_000L
+    private const val CARD_RETRY_MS = 60_000L
+
+    private fun clock() = android.os.SystemClock.elapsedRealtime()
+
+    private fun loadCard(activity: Activity) {
+        if (BuildConfig.NATIVE_UNIT.isEmpty() || removed(activity) || cardLoading || activity.isFinishing || activity.isDestroyed) return
+        if (nextCard != null && clock() - nextCardAt < CARD_KEEP_MS) return
+        if (cardFailedAt > 0 && clock() - cardFailedAt < CARD_RETRY_MS) return
+        if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
+        cardLoading = true
+        val app = activity.applicationContext
+        whenAdsReady(activity) { askCard(app) }
+    }
+
+    private fun askCard(app: Context) {
+        if (slot == null || removed(app)) {
+            cardLoading = false
+            return
+        }
+        AdLoader.Builder(app, BuildConfig.NATIVE_UNIT)
+            .forNativeAd { ad ->
+                cardLoading = false
+                // Bought, or the screen closed, while it was on its way.
+                if (slot == null || removed(app)) {
+                    ad.destroy()
+                } else {
+                    nextCard?.destroy()
+                    nextCard = ad
+                    nextCardAt = clock()
+                    android.util.Log.i("BubbleAds", "card ready")
+                }
+            }
+            .withAdListener(object : AdListener() {
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    cardLoading = false
+                    cardFailedAt = clock()
+                    android.util.Log.w("BubbleAds", "card: ${error.code} ${error.message}")
+                }
+            })
+            .build()
+            .loadAd(AdRequest.Builder().build())
+    }
+
+    /**
+     * Puts the card into [box] at [index], or, with no [box], takes it away
+     * and lets the banner back. Safe to call on every repaint.
+     */
+    fun placeCard(activity: Activity, box: LinearLayout?, index: Int) {
+        if (box == null || index < 0 || index > box.childCount || removed(activity)) {
+            takeCardOut()
+            setAside(false)
+            if (box != null) loadCard(activity)
+            return
+        }
+        if (card?.parent === box) {
+            setAside(true)
+            return
+        }
+        takeCardOut()
+        if (nextCard != null && clock() - nextCardAt >= CARD_KEEP_MS) {
+            nextCard?.destroy()
+            nextCard = null
+        }
+        val next = nextCard
+        if (next != null && (card == null || clock() - cardAt > CARD_REST_MS)) {
+            card?.destroy()
+            cardAd?.destroy()
+            card = NativeCard.view(activity, next)
+            cardAd = next
+            cardAt = clock()
+            nextCard = null
+        }
+        loadCard(activity)
+        val view = card
+        if (view == null) {
+            setAside(false)
+            return
+        }
+        box.addView(
+            view, index,
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                // Clear of what is above and below, so neither is tapped for the other.
+                topMargin = Ui.px(activity, 16)
+                bottomMargin = Ui.px(activity, 8)
+            },
+        )
+        setAside(true)
+    }
+
+    private fun takeCardOut() {
+        (card?.parent as? ViewGroup)?.removeView(card)
+    }
+
+    private fun dropCard() {
+        takeCardOut()
+        card?.destroy()
+        card = null
+        cardAd?.destroy()
+        cardAd = null
+        nextCard?.destroy()
+        nextCard = null
+        cardFailedAt = 0L
+    }
+
+    /** Google's ad code has started; what waited for it is in [whenReady]. Main thread only. */
+    private var ready = false
+    private val whenReady = mutableListOf<() -> Unit>()
+
+    /**
+     * Runs [then] on the main thread once Google's ad code has started, and
+     * starts it the first time.
+     *
+     * Nothing may ask for an ad before that (2.2, 2026-12-16). Starting holds
+     * a lock and, inside it, waits for the main thread to bring up WebView;
+     * an ad asked for meanwhile waits for that lock on the main thread. Each
+     * waited for the other and the app froze on opening, for good: two frozen
+     * starts on the test phone, with the same stacks. [MobileAds.initialize]
+     * returns once that part is over.
+     */
+    private fun whenAdsReady(activity: Activity, then: () -> Unit) {
+        if (ready) {
+            then()
+            return
+        }
+        whenReady += then
         if (initialized) return
         initialized = true
         /*
@@ -224,7 +392,15 @@ object Ads {
                 .build(),
         )
         val app = activity.applicationContext
-        Thread { MobileAds.initialize(app) {} }.start()
+        Thread {
+            runCatching { MobileAds.initialize(app) {} }
+            main.post {
+                ready = true
+                val waited = whenReady.toList()
+                whenReady.clear()
+                waited.forEach { it() }
+            }
+        }.start()
     }
 
     // ------------------------------------------------------------ rewarded
@@ -243,6 +419,20 @@ object Ads {
     private var rewardedLoading = false
     private val rewardedListeners = mutableListOf<() -> Unit>()
     private val rewardedFailures = mutableListOf<() -> Unit>()
+
+    /** Why the last request for a video came to nothing (AdMob's code; 3 = it had none to give). */
+    private var rewardedProblem = "none"
+
+    /** Why there is no video to play right now, for the anonymous app_video_end count (2.1). */
+    fun whyNoVideo(context: Context): String = when {
+        !UserMessagingPlatform.getConsentInformation(context).canRequestAds() -> "no_consent"
+        rewardedLoading -> "slow"
+        else -> rewardedProblem
+    }
+
+    /** A video that started and gave no reward: closed early, or refused to play (2.1). */
+    private fun videoEnd(app: Context, unit: String, result: String) =
+        Stats.event(app, "app_video_end", mapOf("unit" to unit, "result" to result))
 
     private fun rewardedFailed() {
         rewardedListeners.clear()
@@ -275,9 +465,14 @@ object Ads {
             rewardedFailed()
             return
         }
-        initAds(activity)
         rewardedLoading = true
-        RewardedAd.load(activity, BuildConfig.REWARDED_UNIT, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
+        whenAdsReady(activity) { askRewarded(activity) }
+    }
+
+    private fun askRewarded(activity: Activity) {
+        // The screen may have closed while Google's code was starting; a newer one can be waiting for this video.
+        val context: Context = if (activity.isDestroyed) activity.applicationContext else activity
+        RewardedAd.load(context, BuildConfig.REWARDED_UNIT, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
             override fun onAdLoaded(ad: RewardedAd) {
                 rewardedLoading = false
                 rewarded = ad
@@ -289,6 +484,7 @@ object Ads {
 
             override fun onAdFailedToLoad(error: LoadAdError) {
                 rewardedLoading = false
+                rewardedProblem = "load_${error.code}"
                 rewardedFailed()
             }
         })
@@ -303,18 +499,25 @@ object Ads {
         val ad = rewarded ?: return false
         if (removed(activity)) return false
         rewarded = null
+        val app = activity.applicationContext
+        var earned = false
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
+                if (!earned) videoEnd(app, "rewarded", "closed")
                 onClosed()
                 loadRewarded(activity)
             }
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                videoEnd(app, "rewarded", "show_${error.code}")
                 onClosed()
                 loadRewarded(activity)
             }
         }
-        ad.show(activity) { _ -> main.post(onReward) }
+        ad.show(activity) { _ ->
+            earned = true
+            main.post(onReward)
+        }
         return true
     }
 
@@ -346,9 +549,13 @@ object Ads {
         gift = null
         if (giftLoading) return
         if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
-        initAds(activity)
         giftLoading = true
-        RewardedInterstitialAd.load(activity, BuildConfig.GIFT_UNIT, AdRequest.Builder().build(), object : RewardedInterstitialAdLoadCallback() {
+        whenAdsReady(activity) { askGift(activity, onReady) }
+    }
+
+    private fun askGift(activity: Activity, onReady: (() -> Unit)?) {
+        val context: Context = if (activity.isDestroyed) activity.applicationContext else activity
+        RewardedInterstitialAd.load(context, BuildConfig.GIFT_UNIT, AdRequest.Builder().build(), object : RewardedInterstitialAdLoadCallback() {
             override fun onAdLoaded(ad: RewardedInterstitialAd) {
                 giftLoading = false
                 gift = ad
@@ -367,26 +574,35 @@ object Ads {
         if (!giftReady(activity)) return false
         val ad = gift ?: return false
         gift = null
+        val app = activity.applicationContext
+        var earned = false
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
+                if (!earned) videoEnd(app, "gift", "closed")
                 onClosed()
                 loadGift(activity)
             }
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                videoEnd(app, "gift", "show_${error.code}")
                 onClosed()
                 loadGift(activity)
             }
         }
-        ad.show(activity) { _ -> main.post(onReward) }
+        ad.show(activity) { _ ->
+            earned = true
+            main.post(onReward)
+        }
         return true
     }
 
     private fun hideBanner() {
         banner?.destroy()
         banner = null
+        bannerLoaded = false
         slot?.removeAllViews()
         slot?.visibility = View.GONE
+        dropCard()
     }
 
     // ------------------------------------------------------------ billing

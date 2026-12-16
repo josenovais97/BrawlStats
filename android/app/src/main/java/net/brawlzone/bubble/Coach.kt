@@ -38,6 +38,7 @@ internal object Coach {
     private const val BATCH = 12
     private const val MAX = 400
     private const val RETRY_MS = 2 * 60 * 1000L
+    /** The first brawler's id, Shelly's own: until 2.2 this asked for more than it, so no game with Shelly had a coach. */
     private const val ID = 16_000_000
 
     private val kept = ConcurrentHashMap<String, Map<String, Read?>>()
@@ -47,7 +48,7 @@ internal object Coach {
 
     /** Two teams of three on a known map, with every pick known. */
     fun can(g: Battles.Game): Boolean =
-        !g.thin && g.win != null && g.map != null && '~' !in g.map && g.mine.size == 3 && g.foes.size == 3 && g.all.all { it.brawler > ID } && g.mine.any { it.you }
+        !g.thin && g.win != null && g.map != null && '~' !in g.map && g.mine.size == 3 && g.foes.size == 3 && g.all.all { it.brawler >= ID } && g.mine.any { it.you }
 
     /** Everything kept for this player, by a match's first game. Null: asked, and there was nothing to say. Reads the disk the first time. */
     fun of(context: Context, tag: String): Map<String, Read?> = kept[tag] ?: load(context, tag).also { kept[tag] = it }
@@ -99,8 +100,8 @@ internal object Coach {
     }
 
     /** `map~tier~mine~theirs~bans`, the player first, as lib/coach reads it. */
-    private fun line(g: Battles.Game): String {
-        fun ids(list: List<Int>) = list.filter { it > ID }.joinToString(",") { (it - ID).toString() }
+    fun line(g: Battles.Game): String {
+        fun ids(list: List<Int>) = list.filter { it >= ID }.joinToString(",") { (it - ID).toString() }
         val mine = g.mine.sortedByDescending { it.you }
         return listOf(g.map, tier(g), ids(mine.map { it.brawler }), ids(g.foes.map { it.brawler }), ids(g.bans.distinct())).joinToString("~")
     }

@@ -20,6 +20,9 @@ internal object Rating {
     /** A stat on the card: its score (40-99) and where that is ("Top 12%"). */
     data class Stat(val key: String, val score: Int, val top: Int)
 
+    /** The overalls a rank's cards have (2.1: no card of a lower rank beats one of a higher rank), and the rank after it. */
+    data class Band(val rank: String, val from: Int, val to: Int, val next: String?, val nextFrom: Int, val nextIcon: String?)
+
     data class Data(
         val tag: String,
         val name: String,
@@ -41,6 +44,8 @@ internal object Rating {
         /** From the last battles of any kind, because there is too little Ranked. */
         val fromLog: Boolean,
         val stats: List<Stat>,
+        /** Null in an answer from before the rank set the range. */
+        val band: Band? = null,
     ) {
         val ready get() = overall > 0 && stats.size == STATS.size
         fun stat(key: String) = stats.firstOrNull { it.key == key }
@@ -123,6 +128,10 @@ internal object Rating {
             games = c?.optInt("games", 0) ?: 0,
             fromLog = c?.optString("basis") == "log",
             stats = known,
+            band = c?.optJSONObject("band")?.let { r ->
+                val next = r.optJSONObject("next")
+                Band(text(r, "rank") ?: "", r.optInt("from"), r.optInt("to"), next?.let { text(it, "rank") }, next?.optInt("from", 0) ?: 0, next?.let { text(it, "icon") }?.takeIf { it.startsWith("https://") })
+            }?.takeIf { it.rank.isNotEmpty() && it.to > it.from },
         )
     }
 
@@ -143,7 +152,11 @@ internal object Rating {
         prefs(context).edit()
             .putString("card_$tag", body).putString("lang_$tag", AppLang.current(context)).putLong("at_$tag", System.currentTimeMillis())
             .apply()
-        if (data.ready && tag == Account.tag(context)) note(context, tag, LocalDate.now().toEpochDay(), data.overall)
+        if (data.ready && tag == Account.tag(context)) {
+            // 2.1: overalls from before the rank set the range do not compare with today's: the line starts again.
+            if (data.band != null && !prefs(context).getBoolean("v2_$tag", false)) prefs(context).edit().remove("days_$tag").putBoolean("v2_$tag", true).apply()
+            note(context, tag, LocalDate.now().toEpochDay(), data.overall)
+        }
         return data
     }
 

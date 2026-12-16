@@ -99,6 +99,7 @@ object Friends {
         Tally.forget(context, tag)
         Battles.forget(context, tag)
         Rating.forget(context, tag)
+        Levels.forget(context, tag)
     }
 
     fun last(context: Context, tag: String): Me.Data? =

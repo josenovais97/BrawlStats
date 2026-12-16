@@ -103,9 +103,24 @@ internal fun MainActivity.paintSettingsPages() {
     menu.visibility = if (open < 0 || mine) View.VISIBLE else View.GONE
     if (mine) {
         menu.addView(accountCard(link = false))
+        // 2.1: the club ranking can be put away on Squad; this brings it back.
+        menu.addView(
+            Ui.card(this, 0).apply {
+                setPadding(0, 0, 0, 0)
+                addView(
+                    switchRow(R.drawable.fk_club, getString(R.string.club_title), getString(R.string.club_switch), !Club.hidden(this@paintSettingsPages)) { on ->
+                        Club.hide(this@paintSettingsPages, !on)
+                        paintClub(Account.tag(this@paintSettingsPages))
+                    },
+                )
+            }.below(12),
+        )
         gameType(menu)
     }
-    if (open == SettingsPages.LOOK) Skins.paintCard(this, findViewById(R.id.look_skins))
+    if (open == SettingsPages.LOOK) {
+        Skins.paintCard(this, findViewById(R.id.look_skins))
+        paintWinterSwitch()
+    }
     if (open >= 0) return
     menu.addView(accountCard())
     // The other four as tiles, like Home's: what each is for shows at a glance.
@@ -348,7 +363,7 @@ private fun MainActivity.pickTheme() {
 }
 
 /** A plain row with a switch at its end (1.47). */
-private fun MainActivity.switchRow(icon: Int, title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit): View {
+internal fun MainActivity.switchRow(icon: Int, title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit): View {
     val row = plainRow(icon, title, sub, null) as android.view.ViewGroup
     row.addView(
         android.widget.Switch(this).apply {

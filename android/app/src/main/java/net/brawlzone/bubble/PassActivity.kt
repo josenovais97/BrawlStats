@@ -260,11 +260,23 @@ class PassActivity : AppCompatActivity() {
         box.removeAllViews()
         val owned = Pass.owned(this)
         val equipped = BubbleLook.ring(this)
+        // 2.1: "watch" is only said while a video is loaded; until then the Prism ring is a Supporter's.
+        val video = Ads.rewardedReady(this)
+        if (!video && VideoRing.offered(this) && !VideoRing.active(this)) {
+            Ads.loadRewarded(this, onReady = {
+                if (!isFinishing && !isDestroyed) {
+                    paintRings()
+                    GameType.apply(this, box)
+                }
+            })
+        }
         // The Prism ring (VideoRing) only where a video can earn it, or for Supporters.
         val cells = listOf<Rings.Ring?>(null) + Rings.ALL.filter {
             (!it.video || Ads.REWARDED || Supporter.active(this)) &&
                 // 1.48: the Sunrise ring where daily gifts can earn it, once owned, or for Supporters.
-                (!it.calendar || Gifts.offered(this) || it.id in owned || Supporter.active(this))
+                (!it.calendar || Gifts.offered(this) || it.id in owned || Supporter.active(this)) &&
+                // 2.1: the winter ring while it is given out, or once owned.
+                (!it.winter || it.id in owned || Winter.season())
         }
         for (chunk in cells.chunked(4)) {
             val row = LinearLayout(this).apply {
@@ -302,10 +314,11 @@ class PassActivity : AppCompatActivity() {
                             getString(R.string.ring_video_left, Gifts.ringHoursLeft(this@PassActivity))
                         on -> getString(R.string.ring_equipped)
                         have -> getString(R.string.ring_equip)
-                        ring!!.video -> getString(R.string.ring_video_watch)
+                        ring!!.video -> getString(if (video) R.string.ring_video_watch else R.string.ring_supporters_only)
                         ring.supporter -> getString(R.string.ring_supporters_only)
                         ring.starter -> getString(R.string.ring_from_start)
                         ring.calendar -> getString(R.string.ring_from_calendar)
+                        ring.winter -> getString(R.string.ring_from_winter)
                         ring.legendary -> getString(R.string.ring_legendary)
                         else -> getString(R.string.pass_tier, Rings.COMMON_TIER[ring?.id ?: ""] ?: 0)
                     }
@@ -320,7 +333,7 @@ class PassActivity : AppCompatActivity() {
                     textSize = 11f
                     gravity = Gravity.CENTER
                 })
-                if (showOff && ring?.video == true) {
+                if (showOff && ring?.video == true && video) {
                     cell.setOnClickListener { VideoRing.watch(this, "pass") { paintRings() } }
                 } else if (showOff) {
                     cell.setOnClickListener { SupporterActivity.open(this, "pass_ring", ring = ring?.id) }

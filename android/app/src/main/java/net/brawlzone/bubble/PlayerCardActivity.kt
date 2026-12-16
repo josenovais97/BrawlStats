@@ -24,6 +24,7 @@ import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.appcompat.app.AppCompatActivity
@@ -307,6 +308,7 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
         } else {
             Rating.last(this, Account.tag(this))?.takeIf { it.ready }?.let { versus(it, d) }
         }
+        range(d)
         numbers(d)
         if (mine) {
             tip(d)
@@ -335,6 +337,43 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
     private fun whole(n: Int) = java.text.NumberFormat.getIntegerInstance(BattleUi.locale(this)).format(n)
 
     private fun scoreColor(score: Int) = if (score >= 90) Ui.GOLD else if (score >= 70) BattleUi.WIN else if (score >= 55) 0xFF8FB4FF.toInt() else BattleUi.LOSE
+
+    /** Where the overall stands between the first and last card of the rank, and what the next rank starts at. */
+    private fun range(d: Rating.Data) {
+        val b = d.band ?: return
+        val metal = CardFinish.rank(d.rankIndex).metal[1]
+        rest.addView(
+            Ui.card(this, 10).apply {
+                addView(Ui.heading(this@PlayerCardActivity, R.drawable.ic_ranked, getString(R.string.card_rank_first)))
+                addView(
+                    Ui.row(this@PlayerCardActivity, 10).apply {
+                        gravity = Gravity.CENTER_VERTICAL
+                        fun badge(url: String?, faded: Boolean) = Ui.image(this@PlayerCardActivity, 46, 0).apply {
+                            scaleType = ImageView.ScaleType.FIT_CENTER
+                            if (faded) alpha = 0.55f
+                            Ui.load(this@PlayerCardActivity, this, url)
+                        }
+                        addView(badge(d.rankIcon, false))
+                        addView(
+                            Ui.column(this@PlayerCardActivity, 4).apply {
+                                addView(
+                                    Ui.row(this@PlayerCardActivity, 6).apply {
+                                        addView(Ui.text(this@PlayerCardActivity, b.from.toString(), 14f, Ui.MUTED, bold = true, lines = 1).grow())
+                                        addView(Ui.text(this@PlayerCardActivity, d.overall.toString(), 22f, metal, bold = true, lines = 1))
+                                        addView(Ui.text(this@PlayerCardActivity, b.to.toString(), 14f, Ui.MUTED, bold = true, lines = 1).apply { gravity = Gravity.END }.grow())
+                                    },
+                                )
+                                addView(Ui.bar(this@PlayerCardActivity, ((d.overall - b.from + 1).toDouble() / (b.to - b.from + 1)).coerceIn(0.06, 1.0), metal, 12))
+                            }.grow(),
+                        )
+                        if (b.nextIcon != null) addView(badge(b.nextIcon, true))
+                    },
+                )
+                addView(Ui.text(this@PlayerCardActivity, getString(R.string.card_range, b.rank, b.from, b.to), 15f, bold = true))
+                if (b.next != null) addView(Ui.text(this@PlayerCardActivity, getString(R.string.card_range_next, b.next, b.nextFrom), 13.5f, Ui.MUTED))
+            }.below(14),
+        )
+    }
 
     /** The six numbers in words: how far up each one is. */
     private fun numbers(d: Rating.Data) {
@@ -540,6 +579,21 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
             },
         )
         row(me.overall, getString(R.string.card_vs, them.name), null, them.overall, large = true)
+        if (me.rankIndex >= 0 && them.rankIndex >= 0) box.addView(
+            Ui.row(this, 8).apply {
+                gravity = Gravity.CENTER_VERTICAL
+                fun side(d: Rating.Data, best: Boolean) = Ui.column(this@PlayerCardActivity, 1).apply {
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    val art = Ui.image(this@PlayerCardActivity, 40, 0).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+                    addView(art)
+                    Ui.load(this@PlayerCardActivity, art, d.rankIcon)
+                    addView(Ui.text(this@PlayerCardActivity, d.rank ?: "", 13f, if (best) Ui.GOLD else Ui.MUTED, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+                }
+                addView(side(me, me.rankIndex >= them.rankIndex).grow())
+                addView(Ui.text(this@PlayerCardActivity, getString(R.string.season_page_rank), 14f, bold = true, lines = 1))
+                addView(side(them, them.rankIndex >= me.rankIndex).grow())
+            },
+        )
         for (k in Rating.STATS) row(me.stat(k.key)?.score ?: 0, getString(k.label), k.icon, them.stat(k.key)?.score ?: 0)
         rest.addView(box.below(12))
     }

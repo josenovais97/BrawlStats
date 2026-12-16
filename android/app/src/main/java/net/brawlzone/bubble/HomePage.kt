@@ -221,6 +221,15 @@ internal fun MainActivity.paintHomeTiles() {
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(r.url))) }
         }
     }
+    // 2.1: a draft against the app (Outdraft). 2.2: this week's five maps once there is a tag to keep the points under.
+    tiles += if (Account.tag(this).isNotEmpty()) HomeTile(
+        getString(R.string.wk_title), WeeklyUi.line(this),
+        R.drawable.fk_draft, 0xFFB0324A.toInt(), lit = !WeeklyUi.done(this),
+    ) { WeeklyActivity.open(this, "home") } else HomeTile(
+        getString(R.string.od_title),
+        Outdraft.best(this).let { if (it > 0) "${getString(R.string.od_best)}: $it" else getString(R.string.od_sub) },
+        R.drawable.fk_draft, 0xFFB0324A.toInt(), lit = Outdraft.played(this) == 0,
+    ) { OutdraftActivity.open(this, "home") }
     box.removeAllViews()
     box.addView(homeGrid(tiles))
     gameType(box)

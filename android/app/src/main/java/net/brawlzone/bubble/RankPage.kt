@@ -29,6 +29,8 @@ internal object RankPage {
     var shown: String? = null
     /** The road's gold walks up once; after that it is just there. */
     var climbed: String? = null
+    /** The ad card's place on the page (2.1, paintAdCard): under the elo line. */
+    var adAt = -1
     private var asked = 0L
 
     /** The site's daily readings, asked for straight away when the phone has none yet. */
@@ -49,9 +51,11 @@ internal fun MainActivity.paintRankPage() {
     val foot = findViewById<View>(R.id.season_share_card)
     val me = Me.last(this)
     box.removeAllViews()
+    RankPage.adAt = -1
     if (me?.rank == null || Account.tag(this).isEmpty()) {
         box.visibility = View.GONE
         foot.visibility = View.GONE
+        paintAdCard()
         return
     }
     box.visibility = View.VISIBLE
@@ -63,10 +67,12 @@ internal fun MainActivity.paintRankPage() {
     seasonTiles(box, me)
     RankPage.fetchOnce(this)
     chartCard(box, me, points)
+    RankPage.adAt = box.childCount
     dayBars(box, me.tag)
     goalCard(box, me.tag)
     recordTiles(box, me.tag)
     gameType(box)
+    paintAdCard()
 }
 
 private fun MainActivity.whole(n: Number): String = NumberFormat.getIntegerInstance(BattleUi.locale(this)).format(n)

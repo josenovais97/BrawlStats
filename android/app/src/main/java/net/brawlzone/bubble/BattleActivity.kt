@@ -124,7 +124,10 @@ class BattleActivity : AppCompatActivity() {
         if (m.games.size > 1) content.addView(gamePicker(m, sums).below(12))
         val games = if (open == ALL) m.games else listOf(m.games[open])
         val coach = coach(m, sums)
-        if (m.win == false && coach != null) content.addView(coach)
+        if (m.win == false && coach != null) {
+            content.addView(coach)
+            content.addView(RedraftUi.card(this, tag, m.first, Ui.iconTile(this, R.drawable.fk_draft, 46, 0xFF17457F.toInt()), getString(R.string.rd_open), "match").below(12))
+        }
         if (games.all { it.thin }) {
             content.addView(Ui.card(this).apply { addView(Ui.text(this@BattleActivity, getString(R.string.battle_thin), 14f, Ui.MUTED)) }.below(12))
             teamsOnly(games)

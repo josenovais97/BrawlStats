@@ -40,4 +40,5 @@
     <!-- 2.0 -->
     <string name="card_finish_body">Brillo que se mueve con tu celular. Tus amigos también lo ven.</string>
     <string name="met_title">Ya se habían cruzado</string>
+    <string name="ad_label">Anuncio</string>
 </resources>
