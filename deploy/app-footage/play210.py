@@ -542,6 +542,8 @@ def levels(k, deep=True):
     if not deep:
         swipe(1900, 900, 700); shot(f'{k}_lv1'); back(); return
     time.sleep(3); shot(f'{k}_lv0b')
+    for _ in range(3):
+        tap_xy(540, 1754, wait=2.4)  # Got it, for each level-up
     for i in (1, 2, 3):
         swipe(1900, 900, 700); shot(f'{k}_lv{i}')
     top(); swipe(1900, 900, 700)
@@ -550,9 +552,9 @@ def levels(k, deep=True):
 
 def club(k):
     nav('squad', wait=7); shot(f'{k}_squad')
-    tap_xy(540, 1710, wait=2); shot(f'{k}_club_all')
-    swipe(1800, 1000, 700); shot(f'{k}_club0'); top()
-    tap_xy(1000, 857, wait=3); shot(f'{k}_club_hidden')
+    tap_xy(540, 1929, wait=2); shot(f'{k}_club_all')
+    swipe(1800, 1000, 700); shot(f'{k}_club0'); nav('home', wait=3); nav('squad', wait=4)
+    tap_xy(945, 956, wait=3); shot(f'{k}_club_hidden')
 
 
 def club_switch(k):
@@ -562,7 +564,7 @@ def club_switch(k):
     back(); back()
 
 
-COL = [130 + 164 * i for i in range(6)]
+COL = [114 + 170 * i for i in range(6)]
 
 
 def lock():
@@ -574,19 +576,19 @@ def outdraft(k, deep=True, rank=None):
     if deep:
         swipe(1800, 900, 600); shot(f'{k}_od_lobby2'); top()
     if rank is not None:
-        tap_xy((200, 540, 880)[rank], 1290, wait=5); shot(f'{k}_od_rank')
-    tap_xy(540, 1600 if not deep else 1600, wait=3); shot(f'{k}_od_bans')
+        tap_xy((200, 540, 880)[rank], 900, wait=5); shot(f'{k}_od_rank')
+    tap_xy(540, 1165, wait=3); shot(f'{k}_od_bans')
     if not deep:
         back(); return
     for c in (0, 2, 4):
-        tap_xy(COL[c], 1400, wait=0.8)
+        tap_xy(COL[c], 1403, wait=0.8)
     shot(f'{k}_od_bans3'); lock(); shot(f'{k}_od_go'); time.sleep(3.4); shot(f'{k}_od_turn')
     for i in range(3):
-        for c, y in ((1, 1400), (3, 1620), (5, 1400), (2, 1620), (i, 1840)):
+        for c, y in ((1, 1403), (3, 1619), (5, 1403), (2, 1619), (i, 1187), (i + 1, 1835)):
             tap_xy(COL[c], y, wait=0.6)
         shot(f'{k}_od_pick{i}'); lock(); shot(f'{k}_od_land{i}'); time.sleep(3.6)
     shot(f'{k}_od_end'); time.sleep(2.5); shot(f'{k}_od_result')
-    swipe(1800, 900, 600); shot(f'{k}_od_result2'); back()
+    swipe(1800, 900, 600); shot(f'{k}_od_result2'); tap_xy(540, 2000, wait=3); shot(f'{k}_od_after'); back(); back()
 
 
 def cards21(k):
@@ -604,9 +606,9 @@ def winter(k):
     stop(); front(14); nav('home', wait=5); shot(f'{k}_snow')
     tap_xy(790, 1400, wait=3); shot(f'{k}_snow2')
     record('snow', 7, lambda: time.sleep(5))
-    tap_xy(655, 215, wait=6); shot(f'{k}_snow_on'); sh('input keyevent 3'); time.sleep(3); shot(f'{k}_snow_bubble')
-    front(4); tap_xy(655, 215, wait=3)
-    inner('PassActivity')
+    tap_xy(540, 940, wait=7); shot(f'{k}_snow_on'); sh('input keyevent 3'); time.sleep(3); shot(f'{k}_snow_bubble')
+    front(4)
+    inner('PassActivity'); tap_xy(540, 1655, wait=2); tap_xy(540, 1655, wait=2)
     for i in range(3):
         swipe(1900, 900, 700); shot(f'{k}_snow_pass{i}')
     back()
@@ -619,18 +621,14 @@ tap_xy(540, 300, wait=1)
 sh('input keyevent 4'); time.sleep(1); front(4)
 step('outdraft', lambda: outdraft('f'))
 step('levels', lambda: levels('f'))
-step('card', lambda: cards21('f'))
 step('club', lambda: club('f'))
-step('switch', lambda: club_switch('f'))
-supporter_mode(True); levels_prefs(); front(15)
-step('sup levels', lambda: levels('s'))
-step('sup clip', lambda: (inner('LevelsActivity', '--es from tour'), record('frames', 8, lambda: swipe(1500, 900, 900)), back()))
+supporter_mode(True); front(15)
 step('sup outdraft', lambda: outdraft('s', rank=2))
-step('od clip', lambda: (inner('OutdraftActivity', '--es from tour', 5), tap_xy(540, 1600, wait=2), record('draft', 20, lambda: ([tap_xy(COL[c], 1400, wait=0.4) for c in (0, 2, 4)], lock(), time.sleep(2.6), tap_xy(COL[1], 1400), lock(), time.sleep(3)), ), back()))
+step('od clip', lambda: (inner('OutdraftActivity', '--es from tour', 5), tap_xy(540, 1165, wait=2), record('draft', 20, lambda: ([tap_xy(COL[c], 1403, wait=0.4) for c in (0, 2, 4)], lock(), time.sleep(2.6), tap_xy(COL[1], 1403, wait=0.5), tap_xy(COL[3], 1619, wait=0.5), lock(), time.sleep(3))), back()))
+step('sup page', lambda: supporter_page('s'))
 stop(); lang('ar'); RTL = True; front(15)
-step('ar levels', lambda: levels('ar', False)); step('ar outdraft', lambda: outdraft('ar', False)); step('ar card', lambda: cards21('ar')); step('ar squad', lambda: (nav('squad', wait=6), shot('ar_squad')))
-RTL = False; stop(); lang('de'); front(12)
-step('de outdraft', lambda: outdraft('de', False)); step('de levels', lambda: levels('de', False))
+step('ar outdraft', lambda: outdraft('ar'))
+RTL = False
 stop(); lang('en')
 step('winter', lambda: winter('w'))
 sh('input keyevent 3')
