@@ -152,7 +152,8 @@ def demo_bar():
 # ------------------------------------------------------------------ setup
 def device():
     adb('wait-for-device'); say(sh('pm path com.android.vending').strip())
-    say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
+    for _ in (1, 2):
+        say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
     sh('settings put system firebase.test.lab true')  # no usage counts from here
     sh(f'appops set {PKG} SYSTEM_ALERT_WINDOW allow')
     sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
@@ -532,139 +533,105 @@ def bounds(n):
     return list(map(int, re.findall(r'-?\d+', n.get('bounds'))))
 
 
+def inner(name, extra='', wait=5):
+    say(sh(f'am start -n {PKG}/{APP}.{name} {extra}').strip()[-120:]); time.sleep(wait)
+
+
 def levels(k, deep=True):
-    sh(f'am start -n {PKG}/{APP}.LevelsActivity >/dev/null')  # not exported: only the taps below open it
-    nav('home', wait=5)
-    for _ in range(4):
-        if find(has='Brawler levels') or find(has='مستويات الأبطال'):
-            break
-        swipe(1700, 1000, 600)
-    shot(f'{k}_home_levels')
-    tap(has='مستويات الأبطال' if RTL else 'Brawler levels', wait=4); shot(f'{k}_lv0')
+    inner('LevelsActivity', '--es from tour'); shot(f'{k}_lv0')
     if not deep:
         swipe(1900, 900, 700); shot(f'{k}_lv1'); back(); return
     time.sleep(3); shot(f'{k}_lv0b')
     for i in (1, 2, 3):
         swipe(1900, 900, 700); shot(f'{k}_lv{i}')
     top(); swipe(1900, 900, 700)
-    tap_xy(200, 1500, wait=3); shot(f'{k}_lv_sheet'); back()
-    ensure_levels = find(has='Almost there')
-    if ensure_levels is not None:
-        tap(has='Almost there', wait=2); shot(f'{k}_lv_next'); tap(has='Not played', wait=2); shot(f'{k}_lv_new')
-    back()
+    tap_xy(200, 1500, wait=3); shot(f'{k}_lv_sheet'); back(); back()
 
 
 def club(k):
     nav('squad', wait=7); shot(f'{k}_squad')
-    tap(has='See all', wait=2) or tap(has='Show all', wait=2); shot(f'{k}_club_all')
-    for i in range(2):
-        swipe(1800, 900, 700); shot(f'{k}_club{i}')
-    top()
-    for _ in range(3):
-        if find(has='Hide') is not None:
-            break
-        swipe(1600, 1000, 600)
-    tap(has='Hide', wait=2); shot(f'{k}_club_hidden')
+    tap_xy(540, 1710, wait=2); shot(f'{k}_club_all')
+    swipe(1800, 1000, 700); shot(f'{k}_club0'); top()
+    tap_xy(1000, 857, wait=3); shot(f'{k}_club_hidden')
 
 
 def club_switch(k):
-    nav('home', wait=4); tap(id='home_settings', wait=4, xy=(980, 215)); shot(f'{k}_set_menu')
-    for i in range(3):
-        if find(has='Your club') is not None:
-            break
-        swipe(1800, 900, 700)
-    shot(f'{k}_set_club'); tap(has='Your club', wait=2); shot(f'{k}_set_club_on'); back(); nav('squad', wait=4); shot(f'{k}_squad_back')
+    nav('home', wait=4); tap_xy(990, 215, wait=4); tap_xy(540, 420, wait=4); shot(f'{k}_set_club')
+    for i in (1, 2):
+        swipe(1800, 900, 700); shot(f'{k}_set_club{i}')
+    back(); back()
 
 
-def pool_taps(n):
-    """Taps [n] brawlers of the board that are still open, by name."""
-    done = 0
-    seen = [x for x in nodes() if (x.get('text') or '') in NAMES21 and bounds(x)[1] > 1000]
-    random.Random(len(seen) + n).shuffle(seen)
-    for x in seen[:n]:
-        a, b, c, d = bounds(x); tap_xy((a + c) // 2, b - 60, wait=0.9); done += 1
-    return done
+COL = [130 + 164 * i for i in range(6)]
 
 
-def outdraft(k, deep=True):
-    nav('home', wait=5)
-    for _ in range(3):
-        if find(has='تغلب على الفقاعة' if RTL else 'Outdraft the Bubble') is not None:
-            break
-        swipe(1600, 1000, 600)
-    shot(f'{k}_home_od')
-    tap(has='تغلب على الفقاعة' if RTL else 'Outdraft the Bubble', wait=5); shot(f'{k}_od_lobby')
+def lock():
+    tap_xy(540, 2185, wait=0.7)
+
+
+def outdraft(k, deep=True, rank=None):
+    inner('OutdraftActivity', '--es from tour', 8); shot(f'{k}_od_lobby')
     if deep:
         swipe(1800, 900, 600); shot(f'{k}_od_lobby2'); top()
-    tap(has='ابدأ الاختيار' if RTL else 'Start the draft', wait=3); shot(f'{k}_od_bans')
+    if rank is not None:
+        tap_xy((200, 540, 880)[rank], 1290, wait=5); shot(f'{k}_od_rank')
+    tap_xy(540, 1600 if not deep else 1600, wait=3); shot(f'{k}_od_bans')
     if not deep:
         back(); return
-    texts('board'); pool_taps(3); shot(f'{k}_od_bans3')
-    tap_xy(540, 2230, wait=0.6); shot(f'{k}_od_go'); time.sleep(3.2); shot(f'{k}_od_turn')
+    for c in (0, 2, 4):
+        tap_xy(COL[c], 1400, wait=0.8)
+    shot(f'{k}_od_bans3'); lock(); shot(f'{k}_od_go'); time.sleep(3.4); shot(f'{k}_od_turn')
     for i in range(3):
-        for _ in range(4):
-            pool_taps(1); shot(f'{k}_od_pick{i}')
-            if find(has='Pick ') is not None:
-                break
-            time.sleep(1.2)
-        tap_xy(540, 2230, wait=0.5); shot(f'{k}_od_land{i}'); time.sleep(3.4)
-    shot(f'{k}_od_end'); time.sleep(2); shot(f'{k}_od_result'); texts('result')
-    swipe(1800, 900, 600); shot(f'{k}_od_result2')
-    if find(has='Play again') is not None:
-        tap(has='Share', wait=5); shot(f'{k}_od_share'); back()
-    back()
+        for c, y in ((1, 1400), (3, 1620), (5, 1400), (2, 1620), (i, 1840)):
+            tap_xy(COL[c], y, wait=0.6)
+        shot(f'{k}_od_pick{i}'); lock(); shot(f'{k}_od_land{i}'); time.sleep(3.6)
+    shot(f'{k}_od_end'); time.sleep(2.5); shot(f'{k}_od_result')
+    swipe(1800, 900, 600); shot(f'{k}_od_result2'); back()
 
 
 def cards21(k):
-    nav('home', wait=4); tap_xy(200 if RTL else 880, 620, wait=5); shot(f'{k}_card0')
+    nav('home', wait=6); tap_xy(200 if RTL else 880, 420, wait=5); shot(f'{k}_card0')
     for i in range(3):
         swipe(1900, 900, 700); shot(f'{k}_card{i + 1}')
     back()
-    if not RTL:
-        nav('squad', wait=4); top(); tap_xy(560, 620, wait=5); shot(f'{k}_vs0'); swipe(1900, 1000, 700); shot(f'{k}_vs1'); back()
-
-
-def season(k):
-    nav('season', wait=7)
-    tap(has='Brawlers', wait=5); shot(f'{k}_season_brawlers'); swipe(1800, 900, 600); shot(f'{k}_season_brawlers2'); top()
-    tap(has='Stats', wait=6)
-    for i in range(3):
-        swipe(1900, 900, 700); shot(f'{k}_stats{i}')
 
 
 def winter(k):
-    """Two weeks on, for the snow. Without root the clock may refuse: the log says."""
+    """Five days on, for the snow: `cmd alarm set-time` works without root here."""
     sh('settings put global auto_time 0')
     ms = int(time.time() * 1000) + 5 * 86400_000
-    say('clock', sh(f'cmd alarm set-time {ms}').strip()[:200], sh(f'cmd time_detector set_auto_detection_enabled false').strip()[:120], sh('date').strip())
-    stop(); front(12); nav('home', wait=5); shot(f'{k}_snow'); texts('winter'); time.sleep(1); shot(f'{k}_snow1')
-    record('snow', 8, lambda: swipe(1500, 1100, 900))
-    top(); tap(has='Equip', wait=3); shot(f'{k}_snow2')
-    tap(id='home_settings', wait=4, xy=(980, 215)); tap_xy(790, 800, wait=4); shot(f'{k}_snow_look'); swipe(1800, 1000, 600); shot(f'{k}_snow_look2'); back(); back()
-    sh(f'am start-foreground-service -n {SVC}'); time.sleep(5); sh('input keyevent 3'); time.sleep(3); shot(f'{k}_snow_bubble')
-    sh(f'am stopservice {SVC}'); time.sleep(2); front(4)
-    sh(f'am start -n {PKG}/{APP}.PassActivity'); time.sleep(5)
-    for i in range(4):
+    sh(f'cmd alarm set-time {ms}'); say('clock', sh('date').strip())
+    stop(); front(14); nav('home', wait=5); shot(f'{k}_snow')
+    tap_xy(790, 1400, wait=3); shot(f'{k}_snow2')
+    record('snow', 7, lambda: time.sleep(5))
+    tap_xy(655, 215, wait=6); shot(f'{k}_snow_on'); sh('input keyevent 3'); time.sleep(3); shot(f'{k}_snow_bubble')
+    front(4); tap_xy(655, 215, wait=3)
+    inner('PassActivity')
+    for i in range(3):
         swipe(1900, 900, 700); shot(f'{k}_snow_pass{i}')
     back()
 
 
 supporter_mode(False); card_days(True); levels_prefs()
 prefs('brawlzone-news', '<int name="seen_code" value="68" />')
-front(28)
-step('news', lambda: (shot('f_news'), tap(has='See my levels', wait=4), shot('f_news_levels'), back()))
-step('card', lambda: cards21('f'))
+front(30); shot('f_news')
+tap_xy(540, 300, wait=1)
+sh('input keyevent 4'); time.sleep(1); front(4)
+step('outdraft', lambda: outdraft('f'))
 step('levels', lambda: levels('f'))
+step('card', lambda: cards21('f'))
 step('club', lambda: club('f'))
 step('switch', lambda: club_switch('f'))
-step('outdraft', lambda: outdraft('f'))
-step('season', lambda: season('f'))
 supporter_mode(True); levels_prefs(); front(15)
 step('sup levels', lambda: levels('s'))
-step('sup clip', lambda: (nav('home', wait=3), [swipe(1700, 1000, 600) for _ in range(2) if find(has='Brawler levels') is None], tap(has='Brawler levels', wait=3), record('frames', 8, lambda: swipe(1500, 900, 900)), back()))
+step('sup clip', lambda: (inner('LevelsActivity', '--es from tour'), record('frames', 8, lambda: swipe(1500, 900, 900)), back()))
+step('sup outdraft', lambda: outdraft('s', rank=2))
+step('od clip', lambda: (inner('OutdraftActivity', '--es from tour', 5), tap_xy(540, 1600, wait=2), record('draft', 20, lambda: ([tap_xy(COL[c], 1400, wait=0.4) for c in (0, 2, 4)], lock(), time.sleep(2.6), tap_xy(COL[1], 1400), lock(), time.sleep(3)), ), back()))
 stop(); lang('ar'); RTL = True; front(15)
-step('ar levels', lambda: levels('ar', False)); step('ar outdraft', lambda: outdraft('ar', False)); step('ar squad', lambda: (nav('squad', wait=6), shot('ar_squad')))
-RTL = False; stop(); lang('en')
+step('ar levels', lambda: levels('ar', False)); step('ar outdraft', lambda: outdraft('ar', False)); step('ar card', lambda: cards21('ar')); step('ar squad', lambda: (nav('squad', wait=6), shot('ar_squad')))
+RTL = False; stop(); lang('de'); front(12)
+step('de outdraft', lambda: outdraft('de', False)); step('de levels', lambda: levels('de', False))
+stop(); lang('en')
 step('winter', lambda: winter('w'))
 sh('input keyevent 3')
 
