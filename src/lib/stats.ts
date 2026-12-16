@@ -5975,7 +5975,7 @@ export const getRankedEloRates = cachedRead('ranked-elo-rates', compute_getRanke
 
 /**
  * One player's Ranked games over a date range, per brawler (1.40), for the
- * Bubble app's Season Wrapped card. From player_battle_daily (kept 45 days,
+ * Bubble app's Season Wrapped card. From player_battle_daily (Ranked rows kept 180 days,
  * so a whole season), so only for players the sampler has visited.
  *
  * The days are listed (`day = ANY`) rather than given as a range: the key is

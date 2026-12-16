@@ -5872,4 +5872,14 @@ export const RU: Record<string, string> = {
     "Звёздный игрок",
   "Counted from {date}":
     "С {date}",
+  "Brawler levels":
+    "Уровни бойцов",
+  "Total level":
+    "Общий уровень",
+  "{n} of {all} brawlers":
+    "Бойцы: {n} из {all}",
+  "Share these levels":
+    "Поделиться уровнями",
+  "Win Ranked games with a brawler to level it up. New frames at levels 5, 10 and 15.":
+    "Побеждай бойцом в ранговых боях, и его уровень будет расти. Новые рамки на уровнях 5, 10 и 15.",
 };

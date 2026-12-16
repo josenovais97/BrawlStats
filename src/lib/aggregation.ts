@@ -11,6 +11,7 @@ import {
 } from '@/lib/bs-api';
 import { Prisma } from '@/generated/prisma/client';
 import { battleModeOf } from '@/lib/battle-mode';
+import { RANKED_DAYS_KEPT } from '@/lib/brawler-levels';
 import { isOptedOut } from '@/lib/opted-out';
 import { snapshotAndDiffCatalog } from '@/lib/catalog';
 import { BrawlApiError, toApiError } from '@/lib/errors';
@@ -1512,6 +1513,9 @@ export async function pruneOldSamples(): Promise<number> {
   const snapshotCutoff = new Date(Date.now() - windows.snapshots * day);
   const rollupCutoff = new Date(Date.now() - rollupDays * day);
   const pairingCutoff = new Date(Date.now() - pairingDays * day);
+  const calm = pairingDays >= PAIRING_ROLLUP_RETENTION_DAYS;
+  const rankedDaysCutoff = new Date(Date.now() - (calm ? RANKED_DAYS_KEPT : Math.max(rollupDays, pairingDays)) * day);
+  const trimFrom = calm ? new Date(pairingCutoff.getTime() - 5 * day) : rankedDaysCutoff;
 
   if (clamped) {
     // Not thrown: a clamp means the prune is about to do the *safe* thing, and
@@ -1594,7 +1598,18 @@ export async function pruneOldSamples(): Promise<number> {
     // rather than an unrecoverable observation.
     const [dailyStats, playerDaily, pairDaily, teamDaily, lineupDaily, rankedPairDaily] = await Promise.all([
       prisma.battleDailyStat.deleteMany({ where: { day: { lt: rollupCutoff } } }),
-      prisma.playerBattleDaily.deleteMany({ where: { day: { lt: pairingCutoff } } }),
+      /*
+       * A player's Ranked days outlive the rest (2026-12-16): the brawler
+       * levels on the profile add their wins up, and a level must not fall
+       * because an old day was deleted. A third of the rows, ~15 MB a day,
+       * so about 2 GB at 180 days. Under storage pressure they go first.
+       * In normal times only the last days before the cutoff are searched for
+       * rows without a Ranked game; everything older has been through it.
+       */
+      prisma.$executeRaw`
+        DELETE FROM player_battle_daily
+        WHERE day < ${rankedDaysCutoff}::date
+           OR (day < ${pairingCutoff}::date AND day >= ${trimFrom}::date AND competitive_battles = 0)`,
       prisma.brawlerPairDaily.deleteMany({ where: { day: { lt: pairingCutoff } } }),
       prisma.brawlerTeamDaily.deleteMany({ where: { day: { lt: pairingCutoff } } }),
       // On the pairing window: 45 days, against the 21 the map picks read.
@@ -1623,7 +1638,7 @@ export async function pruneOldSamples(): Promise<number> {
       trophyPoints.count +
       names.count +
       dailyStats.count +
-      playerDaily.count +
+      playerDaily +
       pairDaily.count +
       teamDaily.count +
       lineupDaily.count +

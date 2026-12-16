@@ -8,6 +8,7 @@ import { LastOnline } from '@/components/player/last-online';
 import { PlayerBrawlers } from '@/components/player/player-brawlers';
 import { PlayerBrawlersWithArt } from '@/components/player/player-brawlers-art';
 import { PlayerHeader } from '@/components/player/player-header';
+import { PlayerLevels } from '@/components/player/player-levels';
 import { PlayerProgress } from '@/components/player/player-progress';
 import { BattleAutopsySection } from '@/components/player/battle-autopsy-section';
 import { PlayerPatchImpact } from '@/components/player/player-patch-impact';
@@ -394,6 +395,13 @@ export default async function PlayerPage({ params }: PageProps) {
         {player.rankedElo || player.highestAllTimeRankedElo ? (
           <Suspense fallback={null}>
             <SeasonTeaser player={player} tag={normalizedTag} brawlerMeta={brawlerMeta} />
+          </Suspense>
+        ) : null}
+
+        {/* The Bubble app's brawler levels, to look at and share (2026-12-16). */}
+        {player.rankedElo || player.highestAllTimeRankedElo ? (
+          <Suspense fallback={null}>
+            <PlayerLevels player={player} tag={normalizedTag} brawlerMeta={brawlerMeta} shining={Boolean(supporter)} />
           </Suspense>
         ) : null}
 

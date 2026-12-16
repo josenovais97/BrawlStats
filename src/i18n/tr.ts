@@ -5871,4 +5871,14 @@ export const TR: Record<string, string> = {
     "Yıldız Oyuncu",
   "Counted from {date}":
     "{date} tarihinden beri",
+  "Brawler levels":
+    "Savaşçı seviyeleri",
+  "Total level":
+    "Toplam seviye",
+  "{n} of {all} brawlers":
+    "{n} / {all} savaşçı",
+  "Share these levels":
+    "Bu seviyeleri paylaş",
+  "Win Ranked games with a brawler to level it up. New frames at levels 5, 10 and 15.":
+    "Bir savaşçıyla Aşamalı maç kazan, seviyesi yükselsin. 5, 10 ve 15. seviyelerde yeni çerçeveler.",
 };

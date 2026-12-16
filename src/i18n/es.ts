@@ -5871,4 +5871,14 @@ export const ES: Record<string, string> = {
     "Jugador estrella",
   "Counted from {date}":
     "Desde el {date}",
+  "Brawler levels":
+    "Niveles de brawler",
+  "Total level":
+    "Nivel total",
+  "{n} of {all} brawlers":
+    "{n} de {all} brawlers",
+  "Share these levels":
+    "Compartir estos niveles",
+  "Win Ranked games with a brawler to level it up. New frames at levels 5, 10 and 15.":
+    "Gana partidas de Competitivo con un brawler para subirlo de nivel. Marcos nuevos en los niveles 5, 10 y 15.",
 };
