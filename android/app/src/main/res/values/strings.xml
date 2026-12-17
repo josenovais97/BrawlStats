@@ -1176,4 +1176,28 @@
     <!-- 2.3: the Home button that starts the bubble alone, beside Play. -->
     <string name="bubble_only">Bubble</string>
     <string name="bubble_only_desc">Start only the bubble, without opening the game</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Rank up!</string>
+    <string name="rankup_line">You reached %1$s</string>
+    <string name="rankup_hide">Hide</string>
+    <string name="rankup_games">Games this season: %1$d</string>
+    <string name="rankup_share">Share your rank up</string>
+    <string name="rankup_gold">Supporters share it in a gold frame</string>
+    <string name="sgoal_title">Season goal</string>
+    <string name="sgoal_pick">Pick the rank you want by the end of Season %1$d</string>
+    <string name="sgoal_target">Season goal: %1$s</string>
+    <string name="sgoal_done">Done! You made it this season.</string>
+    <string name="sgoal_unknown">Not enough games at your rank yet to count the wins</string>
+    <string name="sgoal_to_go_daily">Wins to go: ≈%1$d · a day: %2$d · days left: %3$d</string>
+    <string name="sgoal_to_go">Wins to go: ≈%1$d</string>
+    <string name="sgoal_on_pace">On pace</string>
+    <string name="sgoal_behind">Behind</string>
+    <string name="sgoal_pace">Elo a day so far: %1$d · needed: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d wins</string>
+    <string name="sgoal_pick_title">Rank by the end of the season</string>
+    <string name="sgoal_none">No goal</string>
+    <string name="news_rankup">Rank-up card on Season: share the moment you reach a new rank</string>
+    <string name="news_sgoal">Season goal: pick a rank and see the wins a day it takes</string>
+    <string name="news_bubble_only">New Bubble button: start only the bubble, without the game</string>
+    <string name="news_marks">Panel: buffs and nerfs marked, and your build checked against the best one</string>
 </resources>

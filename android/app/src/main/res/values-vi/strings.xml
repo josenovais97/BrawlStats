@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">Người ủng hộ Bubble không bao giờ thấy quảng cáo</string>
     <string name="bubble_only">Bong bóng</string>
     <string name="bubble_only_desc">Chỉ bật bong bóng, không mở trò chơi</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Lên hạng!</string>
+    <string name="rankup_line">Bạn đã đạt %1$s</string>
+    <string name="rankup_hide">Ẩn</string>
+    <string name="rankup_games">Trận mùa này: %1$d</string>
+    <string name="rankup_share">Chia sẻ lần lên hạng</string>
+    <string name="rankup_gold">Supporter chia sẻ với khung vàng</string>
+    <string name="sgoal_title">Mục tiêu mùa</string>
+    <string name="sgoal_pick">Chọn hạng bạn muốn khi Mùa %1$d kết thúc</string>
+    <string name="sgoal_target">Mục tiêu mùa: %1$s</string>
+    <string name="sgoal_done">Xong! Bạn đã đạt mùa này.</string>
+    <string name="sgoal_unknown">Chưa đủ trận ở hạng của bạn để tính số trận thắng</string>
+    <string name="sgoal_to_go_daily">Còn thắng: ≈%1$d · mỗi ngày: %2$d · số ngày: %3$d</string>
+    <string name="sgoal_to_go">Còn thắng: ≈%1$d</string>
+    <string name="sgoal_on_pace">Đúng tiến độ</string>
+    <string name="sgoal_behind">Chậm</string>
+    <string name="sgoal_pace">Elo mỗi ngày đến nay: %1$d · cần: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d trận thắng</string>
+    <string name="sgoal_pick_title">Hạng khi hết mùa</string>
+    <string name="sgoal_none">Không mục tiêu</string>
+    <string name="news_rankup">Thẻ lên hạng ở Mùa: chia sẻ khoảnh khắc bạn đạt hạng mới</string>
+    <string name="news_sgoal">Mục tiêu mùa: chọn một hạng và xem cần thắng bao nhiêu trận mỗi ngày</string>
+    <string name="news_bubble_only">Nút Bong bóng mới: chỉ mở bong bóng, không mở game</string>
+    <string name="news_marks">Bảng: buff và nerf được đánh dấu, build của bạn được so với build tốt nhất</string>
 </resources>

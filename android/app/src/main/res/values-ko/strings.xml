@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">Bubble 서포터는 광고를 보지 않아요</string>
     <string name="bubble_only">버블</string>
     <string name="bubble_only_desc">게임을 열지 않고 버블만 켜기</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">랭크 업!</string>
+    <string name="rankup_line">%1$s 달성</string>
+    <string name="rankup_hide">숨기기</string>
+    <string name="rankup_games">이번 시즌 게임: %1$d</string>
+    <string name="rankup_share">랭크 업 공유하기</string>
+    <string name="rankup_gold">Supporter는 골드 프레임으로 공유해요</string>
+    <string name="sgoal_title">시즌 목표</string>
+    <string name="sgoal_pick">시즌 %1$d 종료까지 원하는 랭크를 고르세요</string>
+    <string name="sgoal_target">시즌 목표: %1$s</string>
+    <string name="sgoal_done">완료! 이번 시즌에 해냈어요.</string>
+    <string name="sgoal_unknown">승리 수를 계산하기엔 이 랭크의 게임이 아직 부족해요</string>
+    <string name="sgoal_to_go_daily">남은 승리: ≈%1$d · 하루: %2$d · 남은 일수: %3$d</string>
+    <string name="sgoal_to_go">남은 승리: ≈%1$d</string>
+    <string name="sgoal_on_pace">순조로움</string>
+    <string name="sgoal_behind">뒤처짐</string>
+    <string name="sgoal_pace">지금까지 하루 엘로: %1$d · 필요: %2$d</string>
+    <string name="sgoal_item">%1$s · 약 %2$d승</string>
+    <string name="sgoal_pick_title">시즌 종료 시 랭크</string>
+    <string name="sgoal_none">목표 없음</string>
+    <string name="news_rankup">시즌에 랭크 업 카드: 새 랭크에 도달한 순간을 공유하세요</string>
+    <string name="news_sgoal">시즌 목표: 랭크를 고르면 하루에 필요한 승리 수를 보여줘요</string>
+    <string name="news_bubble_only">새 버블 버튼: 게임 없이 버블만 시작</string>
+    <string name="news_marks">패널: 버프와 너프 표시, 내 빌드를 최고 빌드와 비교</string>
 </resources>

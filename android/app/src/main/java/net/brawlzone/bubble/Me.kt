@@ -65,6 +65,10 @@ object Me {
         val kudos: Kudos? = null,
         /** 2026-12-02: every brawler in the games listed, by id, in the app's language. */
         val brawlerNames: Map<Int, String> = emptyMap(),
+        /** 2.3: straight wins to reach each rank (0-21), null where the site cannot tell, for the season goal. */
+        val winsTo: List<Int?> = emptyList(),
+        /** 2.3: every rank's name (0-21) in the app's language, for the season goal picker. */
+        val rankNames: List<String?> = emptyList(),
     )
 
     data class Kudos(val week: Int, val total: Int)
@@ -153,6 +157,10 @@ object Me {
             kudos = j.optJSONObject("kudos")?.let { Kudos(it.optInt("week"), it.optInt("total")) },
             brawlerNames = j.optJSONObject("bnames")?.let { o ->
                 o.keys().asSequence().mapNotNull { k -> k.toIntOrNull()?.let { id -> id to o.optString(k) } }.filter { it.second.isNotEmpty() }.toMap()
+            }.orEmpty(),
+            winsTo = j.optJSONArray("winsTo")?.let { a -> (0 until a.length()).map { i -> if (a.isNull(i)) null else a.optInt(i) } }.orEmpty(),
+            rankNames = j.optJSONArray("rankNames")?.let { a ->
+                (0 until a.length()).map { i -> if (a.isNull(i)) null else a.optString(i).takeIf { it.isNotEmpty() } }
             }.orEmpty(),
         )
     }

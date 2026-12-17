@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">I Sostenitori di Bubble non vedono mai pubblicità</string>
     <string name="bubble_only">Bolla</string>
     <string name="bubble_only_desc">Avvia solo la bolla, senza aprire il gioco</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Nuovo rango!</string>
+    <string name="rankup_line">Hai raggiunto %1$s</string>
+    <string name="rankup_hide">Nascondi</string>
+    <string name="rankup_games">Partite in questa stagione: %1$d</string>
+    <string name="rankup_share">Condividi la salita</string>
+    <string name="rankup_gold">I Supporter la condividono con la cornice d\'oro</string>
+    <string name="sgoal_title">Obiettivo stagione</string>
+    <string name="sgoal_pick">Scegli il rango che vuoi entro la fine della Stagione %1$d</string>
+    <string name="sgoal_target">Obiettivo stagione: %1$s</string>
+    <string name="sgoal_done">Fatto! Ce l\'hai fatta in questa stagione.</string>
+    <string name="sgoal_unknown">Non ci sono ancora abbastanza partite al tuo rango per contare le vittorie</string>
+    <string name="sgoal_to_go_daily">Vittorie mancanti: ≈%1$d · al giorno: %2$d · giorni: %3$d</string>
+    <string name="sgoal_to_go">Vittorie mancanti: ≈%1$d</string>
+    <string name="sgoal_on_pace">In linea</string>
+    <string name="sgoal_behind">Indietro</string>
+    <string name="sgoal_pace">Elo al giorno finora: %1$d · serve: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d vittorie</string>
+    <string name="sgoal_pick_title">Rango a fine stagione</string>
+    <string name="sgoal_none">Nessun obiettivo</string>
+    <string name="news_rankup">Scheda della salita in Stagione: condividi il momento in cui raggiungi un nuovo rango</string>
+    <string name="news_sgoal">Obiettivo stagione: scegli un rango e vedi quante vittorie al giorno servono</string>
+    <string name="news_bubble_only">Nuovo pulsante Bolla: avvia solo la bolla, senza il gioco</string>
+    <string name="news_marks">Pannello: buff e nerf segnati, e la tua build confrontata con la migliore</string>
 </resources>

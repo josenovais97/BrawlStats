@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">ผู้สนับสนุน Bubble ไม่เห็นโฆษณาเลย</string>
     <string name="bubble_only">บับเบิล</string>
     <string name="bubble_only_desc">เปิดเฉพาะบับเบิล โดยไม่เปิดเกม</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">เลื่อนแรงก์!</string>
+    <string name="rankup_line">คุณถึง %1$s แล้ว</string>
+    <string name="rankup_hide">ซ่อน</string>
+    <string name="rankup_games">เกมในซีซันนี้: %1$d</string>
+    <string name="rankup_share">แชร์การเลื่อนแรงก์</string>
+    <string name="rankup_gold">Supporter แชร์ด้วยกรอบทอง</string>
+    <string name="sgoal_title">เป้าหมายซีซัน</string>
+    <string name="sgoal_pick">เลือกแรงก์ที่ต้องการเมื่อจบซีซัน %1$d</string>
+    <string name="sgoal_target">เป้าหมายซีซัน: %1$s</string>
+    <string name="sgoal_done">สำเร็จ! ทำได้ในซีซันนี้</string>
+    <string name="sgoal_unknown">เกมในแรงก์ของคุณยังไม่พอจะนับจำนวนชนะ</string>
+    <string name="sgoal_to_go_daily">ต้องชนะอีก: ≈%1$d · ต่อวัน: %2$d · วัน: %3$d</string>
+    <string name="sgoal_to_go">ต้องชนะอีก: ≈%1$d</string>
+    <string name="sgoal_on_pace">ตามเป้า</string>
+    <string name="sgoal_behind">ช้ากว่าเป้า</string>
+    <string name="sgoal_pace">Elo ต่อวันจนถึงตอนนี้: %1$d · ที่ต้องการ: %2$d</string>
+    <string name="sgoal_item">%1$s · ชนะ ≈%2$d</string>
+    <string name="sgoal_pick_title">แรงก์เมื่อจบซีซัน</string>
+    <string name="sgoal_none">ไม่มีเป้าหมาย</string>
+    <string name="news_rankup">การ์ดเลื่อนแรงก์ในซีซัน: แชร์ช่วงเวลาที่คุณถึงแรงก์ใหม่</string>
+    <string name="news_sgoal">เป้าหมายซีซัน: เลือกแรงก์และดูว่าต้องชนะวันละกี่เกม</string>
+    <string name="news_bubble_only">ปุ่มบับเบิลใหม่: เปิดเฉพาะบับเบิล โดยไม่เปิดเกม</string>
+    <string name="news_marks">แผง: มีเครื่องหมายบัฟและเนิร์ฟ และเทียบบิลด์ของคุณกับบิลด์ที่ดีที่สุด</string>
 </resources>

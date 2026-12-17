@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">داعمو Bubble لا يرون أي إعلانات</string>
     <string name="bubble_only">الفقاعة</string>
     <string name="bubble_only_desc">تشغيل الفقاعة فقط، دون فتح اللعبة</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">ترقية الرتبة!</string>
+    <string name="rankup_line">وصلت إلى %1$s</string>
+    <string name="rankup_hide">إخفاء</string>
+    <string name="rankup_games">مباريات هذا الموسم: %1$d</string>
+    <string name="rankup_share">شارك ترقيتك</string>
+    <string name="rankup_gold">الداعمون يشاركونها بإطار ذهبي</string>
+    <string name="sgoal_title">هدف الموسم</string>
+    <string name="sgoal_pick">اختر الرتبة التي تريدها بنهاية الموسم %1$d</string>
+    <string name="sgoal_target">هدف الموسم: %1$s</string>
+    <string name="sgoal_done">تم! حققته هذا الموسم.</string>
+    <string name="sgoal_unknown">لا توجد مباريات كافية في رتبتك بعد لحساب الانتصارات</string>
+    <string name="sgoal_to_go_daily">انتصارات متبقية: ≈%1$d · يوميًا: %2$d · أيام: %3$d</string>
+    <string name="sgoal_to_go">انتصارات متبقية: ≈%1$d</string>
+    <string name="sgoal_on_pace">على المسار</string>
+    <string name="sgoal_behind">متأخر</string>
+    <string name="sgoal_pace">Elo يوميًا حتى الآن: %1$d · المطلوب: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d انتصارات</string>
+    <string name="sgoal_pick_title">الرتبة بنهاية الموسم</string>
+    <string name="sgoal_none">بلا هدف</string>
+    <string name="news_rankup">بطاقة الترقية في الموسم: شارك لحظة وصولك إلى رتبة جديدة</string>
+    <string name="news_sgoal">هدف الموسم: اختر رتبة وشاهد عدد الانتصارات المطلوبة يوميًا</string>
+    <string name="news_bubble_only">زر الفقاعة الجديد: شغّل الفقاعة وحدها دون اللعبة</string>
+    <string name="news_marks">اللوحة: التعزيزات والإضعافات معلّمة، وبنيتك مقارنة بالأفضل</string>
 </resources>

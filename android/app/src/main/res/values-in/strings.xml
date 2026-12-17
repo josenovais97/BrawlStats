@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">Pendukung Bubble tidak pernah melihat iklan</string>
     <string name="bubble_only">Gelembung</string>
     <string name="bubble_only_desc">Mulai gelembung saja, tanpa membuka game</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Naik rank!</string>
+    <string name="rankup_line">Kamu mencapai %1$s</string>
+    <string name="rankup_hide">Sembunyikan</string>
+    <string name="rankup_games">Game musim ini: %1$d</string>
+    <string name="rankup_share">Bagikan kenaikanmu</string>
+    <string name="rankup_gold">Supporter membagikannya dengan bingkai emas</string>
+    <string name="sgoal_title">Target musim</string>
+    <string name="sgoal_pick">Pilih rank yang kamu mau di akhir Musim %1$d</string>
+    <string name="sgoal_target">Target musim: %1$s</string>
+    <string name="sgoal_done">Selesai! Tercapai musim ini.</string>
+    <string name="sgoal_unknown">Belum cukup game di rank-mu untuk menghitung kemenangan</string>
+    <string name="sgoal_to_go_daily">Sisa kemenangan: ≈%1$d · per hari: %2$d · hari: %3$d</string>
+    <string name="sgoal_to_go">Sisa kemenangan: ≈%1$d</string>
+    <string name="sgoal_on_pace">Sesuai jalur</string>
+    <string name="sgoal_behind">Tertinggal</string>
+    <string name="sgoal_pace">Elo per hari sejauh ini: %1$d · perlu: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d kemenangan</string>
+    <string name="sgoal_pick_title">Rank di akhir musim</string>
+    <string name="sgoal_none">Tanpa target</string>
+    <string name="news_rankup">Kartu naik rank di Musim: bagikan momen saat kamu mencapai rank baru</string>
+    <string name="news_sgoal">Target musim: pilih rank dan lihat kemenangan per hari yang dibutuhkan</string>
+    <string name="news_bubble_only">Tombol Gelembung baru: jalankan gelembungnya saja, tanpa game</string>
+    <string name="news_marks">Panel: buff dan nerf ditandai, dan build-mu dibandingkan dengan yang terbaik</string>
 </resources>

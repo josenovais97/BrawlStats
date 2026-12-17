@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">Bubble サポーターには広告が一切表示されません</string>
     <string name="bubble_only">バブル</string>
     <string name="bubble_only_desc">ゲームを開かずにバブルだけを起動</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">ランクアップ！</string>
+    <string name="rankup_line">%1$s に到達</string>
+    <string name="rankup_hide">非表示</string>
+    <string name="rankup_games">今シーズンの試合: %1$d</string>
+    <string name="rankup_share">ランクアップをシェア</string>
+    <string name="rankup_gold">Supporter はゴールドの枠でシェアできます</string>
+    <string name="sgoal_title">シーズン目標</string>
+    <string name="sgoal_pick">シーズン %1$d の終わりまでに目指すランクを選ぶ</string>
+    <string name="sgoal_target">シーズン目標: %1$s</string>
+    <string name="sgoal_done">達成！今シーズンでクリア。</string>
+    <string name="sgoal_unknown">勝利数を数えるには、このランクの試合がまだ足りません</string>
+    <string name="sgoal_to_go_daily">あと勝利: ≈%1$d · 1日: %2$d · 残り日数: %3$d</string>
+    <string name="sgoal_to_go">あと勝利: ≈%1$d</string>
+    <string name="sgoal_on_pace">順調</string>
+    <string name="sgoal_behind">遅れ気味</string>
+    <string name="sgoal_pace">これまでの1日のエロ: %1$d · 必要: %2$d</string>
+    <string name="sgoal_item">%1$s · 約%2$d勝</string>
+    <string name="sgoal_pick_title">シーズン終了時のランク</string>
+    <string name="sgoal_none">目標なし</string>
+    <string name="news_rankup">シーズンにランクアップカード: 新しいランクに届いた瞬間をシェア</string>
+    <string name="news_sgoal">シーズン目標: ランクを選ぶと1日に必要な勝利数がわかる</string>
+    <string name="news_bubble_only">新しいバブルボタン: ゲームを開かずにバブルだけ起動</string>
+    <string name="news_marks">パネル: バフとナーフに印、あなたのビルドを最強ビルドと比較</string>
 </resources>

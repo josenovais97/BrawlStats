@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">Apoiadores do Bubble nunca veem anúncios</string>
     <string name="bubble_only">Bolha</string>
     <string name="bubble_only_desc">Abrir só a bolha, sem abrir o jogo</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Subiste de rank!</string>
+    <string name="rankup_line">Chegaste a %1$s</string>
+    <string name="rankup_hide">Esconder</string>
+    <string name="rankup_games">Jogos nesta temporada: %1$d</string>
+    <string name="rankup_share">Partilha a subida</string>
+    <string name="rankup_gold">Os Supporters partilham-na com moldura dourada</string>
+    <string name="sgoal_title">Meta da temporada</string>
+    <string name="sgoal_pick">Escolhe o rank que queres até ao fim da Temporada %1$d</string>
+    <string name="sgoal_target">Meta da temporada: %1$s</string>
+    <string name="sgoal_done">Feito! Conseguiste nesta temporada.</string>
+    <string name="sgoal_unknown">Ainda não há jogos suficientes no teu rank para contar as vitórias</string>
+    <string name="sgoal_to_go_daily">Vitórias em falta: ≈%1$d · por dia: %2$d · dias: %3$d</string>
+    <string name="sgoal_to_go">Vitórias em falta: ≈%1$d</string>
+    <string name="sgoal_on_pace">No ritmo</string>
+    <string name="sgoal_behind">Atrasado</string>
+    <string name="sgoal_pace">Elo por dia até agora: %1$d · preciso: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d vitórias</string>
+    <string name="sgoal_pick_title">Rank até ao fim da temporada</string>
+    <string name="sgoal_none">Sem meta</string>
+    <string name="news_rankup">Cartão de subida na Temporada: partilha o momento em que chegas a um novo rank</string>
+    <string name="news_sgoal">Meta da temporada: escolhe um rank e vê as vitórias por dia que precisas</string>
+    <string name="news_bubble_only">Novo botão Bolha: abre só a bolha, sem o jogo</string>
+    <string name="news_marks">Painel: buffs e nerfs marcados, e a tua build comparada com a melhor</string>
 </resources>

@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">Wspierający Bubble nigdy nie widzą reklam</string>
     <string name="bubble_only">Bańka</string>
     <string name="bubble_only_desc">Uruchom tylko bańkę, bez otwierania gry</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Awans rangi!</string>
+    <string name="rankup_line">Osiągnięto %1$s</string>
+    <string name="rankup_hide">Ukryj</string>
+    <string name="rankup_games">Gry w tym sezonie: %1$d</string>
+    <string name="rankup_share">Udostępnij awans</string>
+    <string name="rankup_gold">Supporterzy udostępniają go w złotej ramce</string>
+    <string name="sgoal_title">Cel sezonu</string>
+    <string name="sgoal_pick">Wybierz rangę, którą chcesz mieć na koniec Sezonu %1$d</string>
+    <string name="sgoal_target">Cel sezonu: %1$s</string>
+    <string name="sgoal_done">Gotowe! Udało się w tym sezonie.</string>
+    <string name="sgoal_unknown">Za mało gier na twojej randze, by policzyć wygrane</string>
+    <string name="sgoal_to_go_daily">Wygranych do celu: ≈%1$d · dziennie: %2$d · dni: %3$d</string>
+    <string name="sgoal_to_go">Wygranych do celu: ≈%1$d</string>
+    <string name="sgoal_on_pace">W tempie</string>
+    <string name="sgoal_behind">Za wolno</string>
+    <string name="sgoal_pace">Elo dziennie do teraz: %1$d · potrzeba: %2$d</string>
+    <string name="sgoal_item">%1$s · wygranych: ≈%2$d</string>
+    <string name="sgoal_pick_title">Ranga na koniec sezonu</string>
+    <string name="sgoal_none">Bez celu</string>
+    <string name="news_rankup">Karta awansu w Sezonie: udostępnij moment, gdy osiągasz nową rangę</string>
+    <string name="news_sgoal">Cel sezonu: wybierz rangę i zobacz, ile wygranych dziennie trzeba</string>
+    <string name="news_bubble_only">Nowy przycisk Bańka: uruchom samą bańkę, bez gry</string>
+    <string name="news_marks">Panel: buffy i nerfy oznaczone, a twój build porównany z najlepszym</string>
 </resources>

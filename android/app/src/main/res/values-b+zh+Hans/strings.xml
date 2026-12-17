@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">Bubble 支持者永远不会看到广告</string>
     <string name="bubble_only">悬浮球</string>
     <string name="bubble_only_desc">只开启悬浮球，不打开游戏</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">段位提升！</string>
+    <string name="rankup_line">你达到了 %1$s</string>
+    <string name="rankup_hide">隐藏</string>
+    <string name="rankup_games">本赛季场次: %1$d</string>
+    <string name="rankup_share">分享你的升段</string>
+    <string name="rankup_gold">Supporter 分享时带金色边框</string>
+    <string name="sgoal_title">赛季目标</string>
+    <string name="sgoal_pick">选择你想在第 %1$d 赛季结束前达到的段位</string>
+    <string name="sgoal_target">赛季目标: %1$s</string>
+    <string name="sgoal_done">完成！本赛季已达成。</string>
+    <string name="sgoal_unknown">你的段位场次还不够，无法计算胜场</string>
+    <string name="sgoal_to_go_daily">还需胜场: ≈%1$d · 每天: %2$d · 剩余天数: %3$d</string>
+    <string name="sgoal_to_go">还需胜场: ≈%1$d</string>
+    <string name="sgoal_on_pace">进度正常</string>
+    <string name="sgoal_behind">落后</string>
+    <string name="sgoal_pace">目前每天 Elo: %1$d · 需要: %2$d</string>
+    <string name="sgoal_item">%1$s · 约 %2$d 胜</string>
+    <string name="sgoal_pick_title">赛季结束时的段位</string>
+    <string name="sgoal_none">无目标</string>
+    <string name="news_rankup">赛季页的升段卡: 分享你达到新段位的时刻</string>
+    <string name="news_sgoal">赛季目标: 选一个段位，看看每天需要赢几场</string>
+    <string name="news_bubble_only">新的悬浮球按钮: 只启动悬浮球，不打开游戏</string>
+    <string name="news_marks">面板: 标出加强和削弱，并把你的配置和最佳配置对比</string>
 </resources>

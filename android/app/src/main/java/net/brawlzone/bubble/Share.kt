@@ -89,6 +89,28 @@ object Share {
     }
 
     /**
+     * The rank-up story (2.3, RankUp): the rank reached and the day, with the
+     * season as the phone counted it when it is the same season.
+     */
+    internal fun rankUp(activity: Activity, m: RankUp.Moment, onBusy: (Boolean) -> Unit = {}) {
+        val tag = Account.tag(activity).ifEmpty { return }
+        val day = java.time.Instant.ofEpochMilli(m.at).atZone(java.time.ZoneId.systemDefault()).toLocalDate().toString()
+        val b = Uri.parse("${Http.SITE}/api/bubble/card").buildUpon()
+            .appendQueryParameter("kind", "rankup")
+            .appendQueryParameter("tag", tag)
+            .appendQueryParameter("lang", AppLang.current(activity))
+            .appendQueryParameter("r", m.index.toString())
+            .appendQueryParameter("d", day)
+        m.season?.let { b.appendQueryParameter("n", it.toString()) }
+        val s = Season.current(activity, tag)
+        if (s != null && s.games > 0 && (m.season == null || s.number == m.season)) {
+            b.appendQueryParameter("g", s.games.toString()).appendQueryParameter("w", s.wins.toString())
+            s.best?.let { b.appendQueryParameter("best", it) }
+        }
+        card(activity, b.build().toString(), "rank-up", R.string.streak_share, onBusy)
+    }
+
+    /**
      * The year in review (1.53, YearReview): the site draws it from what the
      * phone counted, as for a season, with the top brawlers by name in the
      * app's language (the season card's `top`).

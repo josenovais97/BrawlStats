@@ -1167,4 +1167,28 @@
     <string name="ad_free_line">Penyokong Bubble tidak pernah melihat iklan</string>
     <string name="bubble_only">Gelembung</string>
     <string name="bubble_only_desc">Mulakan gelembung sahaja, tanpa membuka permainan</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Naik pangkat!</string>
+    <string name="rankup_line">Anda mencapai %1$s</string>
+    <string name="rankup_hide">Sembunyi</string>
+    <string name="rankup_games">Permainan musim ini: %1$d</string>
+    <string name="rankup_share">Kongsi kenaikan anda</string>
+    <string name="rankup_gold">Supporter berkongsinya dengan bingkai emas</string>
+    <string name="sgoal_title">Sasaran musim</string>
+    <string name="sgoal_pick">Pilih pangkat yang anda mahu pada akhir Musim %1$d</string>
+    <string name="sgoal_target">Sasaran musim: %1$s</string>
+    <string name="sgoal_done">Siap! Tercapai musim ini.</string>
+    <string name="sgoal_unknown">Belum cukup permainan di pangkat anda untuk mengira kemenangan</string>
+    <string name="sgoal_to_go_daily">Kemenangan lagi: ≈%1$d · sehari: %2$d · hari: %3$d</string>
+    <string name="sgoal_to_go">Kemenangan lagi: ≈%1$d</string>
+    <string name="sgoal_on_pace">Mengikut rentak</string>
+    <string name="sgoal_behind">Ketinggalan</string>
+    <string name="sgoal_pace">Elo sehari setakat ini: %1$d · perlu: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d kemenangan</string>
+    <string name="sgoal_pick_title">Pangkat pada akhir musim</string>
+    <string name="sgoal_none">Tiada sasaran</string>
+    <string name="news_rankup">Kad naik pangkat di Musim: kongsi saat anda mencapai pangkat baharu</string>
+    <string name="news_sgoal">Sasaran musim: pilih pangkat dan lihat kemenangan sehari yang diperlukan</string>
+    <string name="news_bubble_only">Butang Gelembung baharu: mulakan gelembung sahaja, tanpa permainan</string>
+    <string name="news_marks">Panel: buff dan nerf ditanda, dan binaan anda dibandingkan dengan yang terbaik</string>
 </resources>
