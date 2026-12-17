@@ -11,7 +11,7 @@
  */
 import { getBrawlerCatalog } from '@/lib/brawler-catalog';
 import { getLatestReleaseNotes, updateHeadliners } from '@/lib/release-notes';
-import { getSeasonState } from '@/lib/ranked-seasons';
+import { getSeasonState, runningSeason } from '@/lib/ranked-seasons';
 import { MAINS } from '@/lib/roast-jokes';
 import { rotationMaps } from '@/lib/ranked-rotation';
 import { slugify } from '@/lib/slugs';
@@ -83,7 +83,7 @@ async function main() {
   // Ranked closes overnight before a reset, so the reset day's games are all
   // new-season games. The season that started is the one the wiki has not
   // listed yet when `current` is empty (see the season field below).
-  const startedOn = season.current?.startsOn ?? season.latest?.endsOn ?? null;
+  const startedOn = runningSeason(season)?.startsOn ?? null;
   const daysIn = startedOn
     ? Math.floor((Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`) - Date.parse(`${startedOn}T00:00:00Z`)) / 86_400_000)
     : -1;

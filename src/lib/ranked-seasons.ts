@@ -71,6 +71,17 @@ const FALLBACK_SEASONS: RankedSeason[] = [
     trialBrawlers: ['Pearl', 'Byron', 'Sirius'],
     featuredMode: 'Brawl Ball',
   },
+  {
+    // Six trial brawlers and no featured mode since this one.
+    number: 51,
+    startsOn: '2026-11-19',
+    trialBrawlers: ['Frank', 'Bonnie', 'Mico', 'Max', 'Spike', 'Amber'],
+  },
+  {
+    number: 52,
+    startsOn: '2026-12-17',
+    trialBrawlers: ['Edgar', 'Pam', 'Janet', 'Clancy', 'Sandy', 'Draco'],
+  },
 ];
 
 /**
@@ -182,13 +193,26 @@ function boundaryAfter(today: number): string {
 
 /* -------------------------------- wiki parse ------------------------------- */
 
-/** Every `[[File:Name.png|…|link=Target]]` in a chunk, as `[name, target]`. */
+/**
+ * Every picture in a chunk, as `[name, target]`, in the order written: the
+ * `[[File:Name.png|…|link=Target]]` links, and the `{{png|Edgar1-pfp|41}}`
+ * template the whole table switched to in 2026-12 (season 52). That switch
+ * found no brawler in any row, so the site fell back to its own list and
+ * stayed on season 51. A template names no link: the target is the file name
+ * without its "1-pfp" ending.
+ */
 function fileLinks(text: string): [string, string][] {
+  const out: [number, string, string][] = [];
   // The whole file name, extension dropped: "Mr. P1-pfp.png" must stay one
   // name, not stop at the dot and be mistaken for the featured mode.
-  return [...text.matchAll(/\[\[File:([^|\]]+?)\.(?:png|jpe?g|gif|webp)[^\]]*?link=([^\]|]+)\]\]/gi)].map(
-    (m) => [m[1].trim(), m[2].trim()] as [string, string],
-  );
+  for (const m of text.matchAll(/\[\[File:([^|\]]+?)\.(?:png|jpe?g|gif|webp)[^\]]*?link=([^\]|]+)\]\]/gi)) {
+    out.push([m.index, m[1].trim(), m[2].trim()]);
+  }
+  for (const m of text.matchAll(/\{\{png\|([^|}]+)(?:\|[^}]*)?\}\}/gi)) {
+    const name = m[1].trim();
+    out.push([m.index, name, name.replace(/\d*-pfp$/i, '').replace(/ portrait$/i, '').trim()]);
+  }
+  return out.sort((a, b) => a[0] - b[0]).map(([, name, target]) => [name, target]);
 }
 
 /** A brawler's picture in the trial table: "Berry Portrait" before, "Pearl1-pfp" since 2026-10. */
@@ -259,7 +283,7 @@ export function parseMapPool(wikitext: string): { season: number | null; pool: M
   const end = wikitext.indexOf('\n==', start + 5);
   const section = wikitext.slice(start, end === -1 ? undefined : end);
 
-  const seasonMatch = /Active maps \(Season (\d+)\)/i.exec(section);
+  const seasonMatch = /Active maps \((?:Ranked )?Season (\d+)\)/i.exec(section);
   const pool: MapPoolEntry[] = [];
   let current: MapPoolEntry | null = null;
 
@@ -387,31 +411,47 @@ export async function getSeasonState(now: Date = new Date()): Promise<SeasonStat
   };
 }
 
+const isoDay = (now: Date) => new Date(startOfUtcDay(now)).toISOString().slice(0, 10);
+
 /**
- * The number of the Ranked season being played today.
+ * A season carried forward by the schedule (a new one every third Thursday)
+ * until it reaches `today`: the season running then and the one before it.
  *
- * The wiki can take days to list a new season (Season 51 was still missing on
- * 2026-11-23, four days in), so once the newest listed season has ended the
- * one running is the next number: the rule SeasonBanner and viral-data use.
+ * The wiki can be days late (Season 51 was still missing on 2026-11-23, four
+ * days in) or unreadable for weeks, and the old rule only ever added one: with
+ * the wiki unread since November the site said Season 51 on 2026-12-17, the
+ * first day of 52. The date rule needs nobody, so the number keeps turning.
  */
-export function liveSeasonNumber(state: Pick<SeasonState, 'current' | 'latest'> | null): number | null {
-  if (!state) return null;
-  if (state.current) return state.current.number;
-  return state.latest ? state.latest.number + 1 : null;
+export function carryForward(from: SeasonWindow, today: string): { now: SeasonWindow; last: SeasonWindow | null } {
+  let last: SeasonWindow | null = null;
+  let now = from;
+  for (let k = 0; now.to <= today && k < 240; k += 1) {
+    last = now;
+    now = { number: now.number + 1, from: now.to, to: nextBoundary(now.to) };
+  }
+  return { now, last };
 }
 
 /**
- * The season being played today with its dates, by the same rule: the listed
- * one, or the next number starting where the newest listed one ended (its
- * trial brawlers are then not known yet).
+ * The season being played today with its dates: the listed one, or else the
+ * newest listed one carried forward by the schedule (whose trial brawlers are
+ * then not known yet). The rule SeasonBanner, the Bubble app and viral-data use.
  */
 export function runningSeason(
   state: Pick<SeasonState, 'current' | 'latest'> | null,
+  now: Date = new Date(),
 ): Pick<ResolvedSeason, 'number' | 'startsOn' | 'endsOn' | 'brawlers'> | null {
   if (!state) return null;
   if (state.current) return state.current;
   if (!state.latest?.endsOn) return null;
-  return { number: state.latest.number + 1, startsOn: state.latest.endsOn, endsOn: nextBoundary(state.latest.endsOn), brawlers: [] };
+  const run = carryForward({ number: state.latest.number, from: state.latest.startsOn, to: state.latest.endsOn }, isoDay(now)).now;
+  return { number: run.number, startsOn: run.from, endsOn: run.to, brawlers: [] };
+}
+
+/** The number of the Ranked season being played today, by `runningSeason`'s rule. */
+export function liveSeasonNumber(state: Pick<SeasonState, 'current' | 'latest'> | null, now: Date = new Date()): number | null {
+  if (!state) return null;
+  return runningSeason(state, now)?.number ?? (state.latest ? state.latest.number + 1 : null);
 }
 
 /** `liveSeasonNumber` from the cached wiki read, or null when that fails. */
@@ -433,14 +473,13 @@ export interface SeasonWindow {
  * The running season and the one before it as date windows, for "this
  * season vs last season" in the Bubble app (1.42).
  *
- * The same wiki lag rule as everywhere else: on reset day the wiki can still
- * end at the season that just finished, and then the running one is the next
- * number, starting where the newest listed one ended.
+ * The same wiki lag rule as everywhere else: when the newest listed season has
+ * ended, the running one comes from carrying it forward by the schedule.
  */
 export async function getSeasonPair(now: Date = new Date()): Promise<{ now: SeasonWindow | null; last: SeasonWindow | null }> {
   const wiki = await fetchWiki();
   const seasons = wiki?.seasons.length ? wiki.seasons : FALLBACK_SEASONS;
-  const today = new Date(startOfUtcDay(now)).toISOString().slice(0, 10);
+  const today = isoDay(now);
   const window = (i: number): SeasonWindow => ({
     number: seasons[i].number,
     from: seasons[i].startsOn,
@@ -450,8 +489,6 @@ export async function getSeasonPair(now: Date = new Date()): Promise<{ now: Seas
   for (let k = 0; k < seasons.length; k++) if (seasons[k].startsOn <= today) i = k;
   if (i < 0) return { now: null, last: null };
   const newest = window(i);
-  if (newest.to <= today) {
-    return { now: { number: newest.number + 1, from: newest.to, to: nextBoundary(newest.to) }, last: newest };
-  }
+  if (newest.to <= today) return carryForward(newest, today);
   return { now: newest, last: i > 0 ? window(i - 1) : null };
 }

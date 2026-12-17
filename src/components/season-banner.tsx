@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getT } from '@/lib/t';
 import { localePath } from '@/lib/i18n';
 import { requestLocale } from '@/lib/request-locale';
-import { getSeasonState, liveSeasonNumber } from '@/lib/ranked-seasons';
+import { getSeasonState, liveSeasonNumber, runningSeason } from '@/lib/ranked-seasons';
 
 /** Days a reset stays news. */
 const SHOW_DAYS = 7;
@@ -21,7 +21,7 @@ const SHOW_DAYS = 7;
 export async function SeasonBanner({ className = '', mapsLink = true }: { className?: string; mapsLink?: boolean }) {
   const season = await getSeasonState().catch(() => null);
   if (!season) return null;
-  const startedOn = season.current?.startsOn ?? season.latest?.endsOn ?? null;
+  const startedOn = runningSeason(season)?.startsOn ?? null;
   const number = liveSeasonNumber(season);
   if (!startedOn || !number) return null;
   const today = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
