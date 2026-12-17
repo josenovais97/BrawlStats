@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
 import android.view.WindowInsetsController
+import android.view.WindowManager
 import android.widget.ImageView
 import java.io.File
 
@@ -18,6 +19,20 @@ import java.io.File
 class FilmBackdropActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Edge to edge, into the camera cutout, as the game draws: inside the
+        // cut-out window CENTER_CROP shifted the picture half the cutout to the
+        // right and cut that much off the far side, which no game screen does
+        // (the reader check then read every slot 44 px off).
+        if (Build.VERSION.SDK_INT >= 28) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30) {
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                } else {
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
         val picture = runCatching { BitmapFactory.decodeFile(File(filesDir, "backdrop.png").path) }.getOrNull()
         setContentView(ImageView(this).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
