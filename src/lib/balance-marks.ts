@@ -65,7 +65,9 @@ export function latestBatch(
   for (const { history } of histories) {
     for (const c of history) {
       const t = at(c);
-      if (!Number.isFinite(t) || t > today || !countsAsBalance(c)) continue;
+      // Only a buff or a nerf starts a batch (2026-12-17): a new brawler's
+      // "Hypercharge was added" weeks later hid the November balance changes.
+      if (!Number.isFinite(t) || t > today || !countsAsBalance(c) || (c.kind !== 'Buff' && c.kind !== 'Nerf')) continue;
       if (t > newest) newest = t;
     }
   }

@@ -46,3 +46,16 @@ test('a win-rate move only after three days of snapshots', () => {
   assert.equal(measuredDelta({ before: null, after: 0.5, daysAfter: 14 }), null);
   assert.equal(measuredDelta(undefined), null);
 });
+
+test('a later note with no buff or nerf does not start a batch', () => {
+  const now = new Date('2026-12-17T12:00:00Z');
+  const { date, marks } = latestBatch(
+    [
+      { brawlerId: 1, history: [line('2026-11-11', 'Nerf')] },
+      { brawlerId: 112, history: [line('2026-12-12', 'Neutral', "Her Hypercharge was added.")] },
+    ],
+    now,
+  );
+  assert.equal(date, '2026-11-11');
+  assert.deepEqual(Object.fromEntries(marks), { 1: { kind: 'nerf', date: '2026-11-11' } });
+});
