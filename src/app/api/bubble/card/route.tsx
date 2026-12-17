@@ -40,11 +40,11 @@ import type { BABrawler } from '@/types/brawlapi';
  *                               the season card; the date it counts from shown.
  *                               With &month=1-12, a month's story the same way
  *                               ("NOVEMBER 2026 / WRAPPED", 1.53 monthly)
- *   ?kind=rankup&tag=…&lang=…&r=15&d=2026-12-20&n=52&g=40&w=24&bid=16000000
+ *   ?kind=rankup&tag=…&lang=…&r=15&d=2026-12-20&n=52&g=40&w=24&best=Shelly
  *                               "RANK UP!" (2.3, the Season tab's rank-up card):
  *                               the rank reached (r, 0-21) and when (d), with the
  *                               season so far as the app counted it (g, w) and
- *                               its best brawler (bid)
+ *                               its best brawler (best, in the app's language, or bid)
  *   ?kind=versus&tag=…&lang=…   "Season N vs Season N-1" (1.42): peak, games,
  *                                win rate and best brawler side by side, from
  *                                what the app merged (/api/bubble/seasons plus
@@ -213,8 +213,14 @@ export async function GET(request: NextRequest) {
     const day = DATE.test(q.get('d') ?? '') ? q.get('d')! : null;
     const g = Math.max(0, int(q.get('g')) ?? 0);
     const w = Math.min(g, Math.max(0, int(q.get('w')) ?? 0));
-    const bid = int(q.get('bid'));
     const art = await getBrawlerArtMap().catch(() => new Map<number, BABrawler>());
+    // The season's best brawler as the app names it (its language), or by id.
+    const bid = int(q.get('bid')) ?? (() => {
+      const label = (q.get('best') ?? '').toLowerCase();
+      if (!label) return null;
+      for (const [id, b] of art) if (localName(b.name).toLowerCase() === label || b.name.toLowerCase() === label) return id;
+      return null;
+    })();
     const best = bid !== null && art.has(bid) ? art.get(bid)! : null;
     const [badge, face] = await Promise.all([
       loadIcon(rankedTierIconUrl(reached + 1) ?? '', 560),

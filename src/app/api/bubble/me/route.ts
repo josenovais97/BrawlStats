@@ -140,6 +140,8 @@ export async function GET(request: NextRequest) {
       winsToNext: winsToNext(progress, rates),
       // 2026-12-17: straight wins to reach each rank (0-21, null when unknown), for the season goal.
       winsTo: RANK_ELO_FLOORS.map(([, floor]) => (player.rankedElo != null ? winsToElo(player.rankedElo, floor, rates) : null)),
+      // And every rank's name in the app's language, for the goal picker.
+      rankNames: RANK_ELO_FLOORS.map(([rank]) => localRank(rank, name)),
       recent: {
         games: games.length,
         wins: games.filter((g) => g.win).length,
