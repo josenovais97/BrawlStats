@@ -1165,4 +1165,6 @@
     <string name="news_maps">Karttojen tasot: voita kartalla, niin sen taso nousee</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Bubble-tukijat eivät koskaan näe mainoksia</string>
+    <string name="bubble_only">Kupla</string>
+    <string name="bubble_only_desc">Käynnistä vain kupla avaamatta peliä</string>
 </resources>

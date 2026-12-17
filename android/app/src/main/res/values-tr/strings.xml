@@ -1165,4 +1165,6 @@
     <string name="news_maps">Harita seviyeleri: bir haritada kazan, seviyesi yükselsin</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Bubble Destekçileri hiç reklam görmez</string>
+    <string name="bubble_only">Baloncuk</string>
+    <string name="bubble_only_desc">Oyunu açmadan yalnızca baloncuğu başlat</string>
 </resources>

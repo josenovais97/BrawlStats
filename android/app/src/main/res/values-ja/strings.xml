@@ -1165,4 +1165,6 @@
     <string name="news_maps">マップレベル：マップで勝つとレベルが上がる</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Bubble サポーターには広告が一切表示されません</string>
+    <string name="bubble_only">バブル</string>
+    <string name="bubble_only_desc">ゲームを開かずにバブルだけを起動</string>
 </resources>

@@ -1165,4 +1165,6 @@
     <string name="news_maps">Niveles de mapa: gana en un mapa y subirá de nivel</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Los Colaboradores de Bubble nunca ven anuncios</string>
+    <string name="bubble_only">Burbuja</string>
+    <string name="bubble_only_desc">Iniciar solo la burbuja, sin abrir el juego</string>
 </resources>

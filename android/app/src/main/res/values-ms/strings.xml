@@ -1165,4 +1165,6 @@
     <string name="news_maps">Tahap peta: menang di satu peta dan tahapnya naik</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Penyokong Bubble tidak pernah melihat iklan</string>
+    <string name="bubble_only">Gelembung</string>
+    <string name="bubble_only_desc">Mulakan gelembung sahaja, tanpa membuka permainan</string>
 </resources>

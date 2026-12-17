@@ -1165,4 +1165,6 @@
     <string name="news_maps">Níveis de mapa: vença em um mapa e ele sobe de nível</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Apoiadores do Bubble nunca veem anúncios</string>
+    <string name="bubble_only">Bolha</string>
+    <string name="bubble_only_desc">Abrir só a bolha, sem abrir o jogo</string>
 </resources>

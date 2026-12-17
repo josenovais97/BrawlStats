@@ -1165,4 +1165,6 @@
     <string name="news_maps">맵 레벨: 맵에서 이기면 레벨이 올라가요</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Bubble 서포터는 광고를 보지 않아요</string>
+    <string name="bubble_only">버블</string>
+    <string name="bubble_only_desc">게임을 열지 않고 버블만 켜기</string>
 </resources>

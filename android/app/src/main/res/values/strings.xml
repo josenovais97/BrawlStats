@@ -1173,4 +1173,7 @@
     <string name="news_maps">Map levels: win on a map and it levels up</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Bubble Supporters never see ads</string>
+    <!-- 2.3: the Home button that starts the bubble alone, beside Play. -->
+    <string name="bubble_only">Bubble</string>
+    <string name="bubble_only_desc">Start only the bubble, without opening the game</string>
 </resources>

@@ -1165,4 +1165,6 @@
     <string name="news_maps">Level map: menang di satu map dan levelnya naik</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Pendukung Bubble tidak pernah melihat iklan</string>
+    <string name="bubble_only">Gelembung</string>
+    <string name="bubble_only_desc">Mulai gelembung saja, tanpa membuka game</string>
 </resources>

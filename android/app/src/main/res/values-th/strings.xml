@@ -1165,4 +1165,6 @@
     <string name="news_maps">เลเวลแผนที่: ชนะในแผนที่ไหน แผนที่นั้นเลเวลขึ้น</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">ผู้สนับสนุน Bubble ไม่เห็นโฆษณาเลย</string>
+    <string name="bubble_only">บับเบิล</string>
+    <string name="bubble_only_desc">เปิดเฉพาะบับเบิล โดยไม่เปิดเกม</string>
 </resources>

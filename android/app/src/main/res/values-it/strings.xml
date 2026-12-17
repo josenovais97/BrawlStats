@@ -1165,4 +1165,6 @@
     <string name="news_maps">Livelli delle mappe: vinci su una mappa e sale di livello</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">I Sostenitori di Bubble non vedono mai pubblicità</string>
+    <string name="bubble_only">Bolla</string>
+    <string name="bubble_only_desc">Avvia solo la bolla, senza aprire il gioco</string>
 </resources>

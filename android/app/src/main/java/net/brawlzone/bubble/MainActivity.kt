@@ -199,6 +199,7 @@ class HomeActivity : AppCompatActivity() {
         AlertJob.schedule(this)
 
         findViewById<Button>(R.id.start).setOnClickListener { startBubble() }
+        findViewById<Button>(R.id.bubble_only).setOnClickListener { startBubble(game = false) }
         findViewById<Button>(R.id.stop).setOnClickListener {
             stopService(Intent(this, BubbleService::class.java))
             findViewById<View>(R.id.stop).postDelayed({ if (!isDestroyed) paintStatus() }, 300)
@@ -509,6 +510,8 @@ class HomeActivity : AppCompatActivity() {
         tintDot(color)
         // 1.50: Stop stands beside Play only while there is something to stop.
         findViewById<View>(R.id.stop).visibility = if (on) View.VISIBLE else View.GONE
+        // 2.3: and the bubble-only button while there is nothing to stop.
+        findViewById<View>(R.id.bubble_only).visibility = if (on) View.GONE else View.VISIBLE
         return granted
     }
 
@@ -1106,7 +1109,7 @@ class HomeActivity : AppCompatActivity() {
      * given in Settings, per app. So this sends the user there rather than
      * failing silently, which is what a `checkSelfPermission` call would do.
      */
-    private fun startBubble() {
+    private fun startBubble(game: Boolean = true) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
             /*
              * Take every overlay down before opening Settings.
@@ -1127,6 +1130,12 @@ class HomeActivity : AppCompatActivity() {
             return
         }
         startForegroundService(Intent(this, BubbleService::class.java))
+        if (!game) {
+            // 2.3 (owner 2026-12-17): the bubble alone. The app steps back, so the bubble is there to use over whatever was open before.
+            Stats.event(this, "app_play", mapOf("from" to "bubble_only"))
+            moveTaskToBack(true)
+            return
+        }
         // 1.43: the button is "Play Brawl Stars": the bubble, then the game.
         Stats.event(this, "app_play", mapOf("from" to "home"))
         Shortcuts.openGame(this)

@@ -1165,4 +1165,6 @@
     <string name="news_maps">Map-Level: Gewinne auf einer Map und sie steigt auf</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Bubble-Unterstützer sehen nie Werbung</string>
+    <string name="bubble_only">Bubble</string>
+    <string name="bubble_only_desc">Nur die Bubble starten, ohne das Spiel zu öffnen</string>
 </resources>

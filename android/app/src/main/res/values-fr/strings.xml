@@ -1165,4 +1165,6 @@
     <string name="news_maps">Niveaux des cartes : gagne sur une carte et elle monte de niveau</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Les Soutiens de Bubble ne voient jamais de pubs</string>
+    <string name="bubble_only">Bulle</string>
+    <string name="bubble_only_desc">Lancer seulement la bulle, sans ouvrir le jeu</string>
 </resources>

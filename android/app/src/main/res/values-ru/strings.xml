@@ -1165,4 +1165,6 @@
     <string name="news_maps">Уровни карт: побеждай на карте, и её уровень вырастет</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Спонсоры Bubble никогда не видят рекламу</string>
+    <string name="bubble_only">Пузырь</string>
+    <string name="bubble_only_desc">Запустить только пузырь, не открывая игру</string>
 </resources>

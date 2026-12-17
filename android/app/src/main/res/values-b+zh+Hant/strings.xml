@@ -1165,4 +1165,6 @@
     <string name="news_maps">地圖等級：在地圖上獲勝，它就會升級</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Bubble 支持者永遠不會看到廣告</string>
+    <string name="bubble_only">懸浮球</string>
+    <string name="bubble_only_desc">只開啟懸浮球，不開啟遊戲</string>
 </resources>

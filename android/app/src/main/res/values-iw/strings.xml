@@ -1165,4 +1165,6 @@
     <string name="news_maps">רמות המפות: נצחו במפה והרמה שלה תעלה</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">תומכי Bubble אף פעם לא רואים פרסומות</string>
+    <string name="bubble_only">הבועה</string>
+    <string name="bubble_only_desc">להפעיל רק את הבועה, בלי לפתוח את המשחק</string>
 </resources>

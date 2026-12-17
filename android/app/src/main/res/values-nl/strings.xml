@@ -1165,4 +1165,6 @@
     <string name="news_maps">Maplevels: win op een map en hij stijgt een level</string>
     <!-- 2.3: after a full-screen ad, now and then. -->
     <string name="ad_free_line">Bubble-Supporters zien nooit advertenties</string>
+    <string name="bubble_only">Bubbel</string>
+    <string name="bubble_only_desc">Alleen de bubbel starten, zonder het spel te openen</string>
 </resources>
