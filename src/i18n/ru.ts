@@ -5902,4 +5902,13 @@ export const RU: Record<string, string> = {
     "Бесплатные скины и призы Старр: розыгрыш каждый день с 20 по 27 декабря.",
   "5 Super Rare Starr Drops":
     "5 сверхредких призов Старр",
+  // Bubble rank-up card (2026-12-17).
+  "RANK UP!":
+    "НОВЫЙ РАНГ!",
+  "Reached on {date}":
+    "Получен {date}",
+  "games":
+    "игр",
+  "win rate":
+    "побед",
 };

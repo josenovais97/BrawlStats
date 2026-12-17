@@ -5,7 +5,7 @@ import { getBrawlerArtMap } from '@/lib/brawler-catalog';
 import { getBattleLog, getPlayer } from '@/lib/bs-api';
 import { appNames, localRank } from '@/lib/bubble-app-l10n';
 import { combatFromLog } from '@/lib/combat';
-import { RANK_ELO_FLOORS, rankProgress, winsToNext } from '@/lib/ranked-elo';
+import { RANK_ELO_FLOORS, rankProgress, winsToElo, winsToNext } from '@/lib/ranked-elo';
 import { okResponse } from '@/lib/route-helpers';
 import { SITE_URL } from '@/lib/site';
 import { getRankedEloRates } from '@/lib/stats';
@@ -138,6 +138,8 @@ export async function GET(request: NextRequest) {
       toNext: progress?.toNext ?? null,
       share: progress?.share ?? null,
       winsToNext: winsToNext(progress, rates),
+      // 2026-12-17: straight wins to reach each rank (0-21, null when unknown), for the season goal.
+      winsTo: RANK_ELO_FLOORS.map(([, floor]) => (player.rankedElo != null ? winsToElo(player.rankedElo, floor, rates) : null)),
       recent: {
         games: games.length,
         wins: games.filter((g) => g.win).length,

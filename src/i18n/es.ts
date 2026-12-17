@@ -5901,4 +5901,13 @@ export const ES: Record<string, string> = {
     "Aspectos y premios Starr gratis: un sorteo cada día del 20 al 27 de diciembre.",
   "5 Super Rare Starr Drops":
     "5 premios Starr superespeciales",
+  // Bubble rank-up card (2026-12-17).
+  "RANK UP!":
+    "¡SUBES DE RANGO!",
+  "Reached on {date}":
+    "Alcanzado el {date}",
+  "games":
+    "partidas",
+  "win rate":
+    "victorias",
 };

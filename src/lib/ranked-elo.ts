@@ -106,6 +106,29 @@ export function eloObservation(delta: number, wins: number, losses: number): Elo
   return { n: 1, sww: wins * wins, swl: wins * losses, sll: losses * losses, swy: wins * delta, sly: losses * delta };
 }
 
+/**
+ * Straight wins from an elo to a higher one (the Bubble's season goal,
+ * 2026-12-17), each rank group's stretch at that group's rate, as winsToNext
+ * counts one rank. 0 when already there; null when a group on the way has no
+ * rate yet.
+ */
+export function winsToElo(elo: number, target: number, rates: Record<string, EloRate> | null | undefined): number | null {
+  if (target <= elo) return 0;
+  if (!rates) return null;
+  let at = elo;
+  let wins = 0;
+  while (at < target) {
+    const group = rankGroup(at);
+    const rate = rates[group];
+    if (!rate || rate.win <= 0) return null;
+    const end = RANK_ELO_FLOORS.find(([, floor]) => floor > at && rankGroup(floor) !== group)?.[1] ?? Infinity;
+    const stop = Math.min(target, end);
+    wins += (stop - at) / rate.win;
+    at = stop;
+  }
+  return Math.max(1, Math.ceil(wins));
+}
+
 /** Straight wins to the next rank at this rank's rate; null when unknown or at Pro. */
 export function winsToNext(progress: RankProgress | null, rates: Record<string, EloRate> | null | undefined): number | null {
   if (!progress || progress.toNext === null || !rates) return null;

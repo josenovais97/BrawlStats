@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { rankProgress } from '@/lib/ranked-elo';
+import { rankProgress, winsToElo } from '@/lib/ranked-elo';
 
 test('an elo inside a rank reports the next rank and the gap', () => {
   const p = rankProgress(5234)!;
@@ -61,4 +61,15 @@ test('wins to the next rank use the rank group rate', async () => {
   assert.equal(winsToNext(p, { MYTHIC: { win: 20, loss: 15, n: 500 } }), 14);
   assert.equal(winsToNext(p, {}), null);
   assert.equal(winsToNext(rankProgress(11300), { PRO: { win: 20, loss: 15, n: 500 } }), null);
+});
+
+test('wins to a higher elo add up each rank group at its own rate', () => {
+  const rates = { MYTHIC: { win: 25, loss: 20, n: 500 }, LEGENDARY: { win: 20, loss: 20, n: 500 } };
+  // 5,900 to Mythic's end (6,000): 100 / 25 = 4; then 6,000 to 6,750 at Legendary's 20: 37.5.
+  assert.equal(winsToElo(5900, 6750, rates), Math.ceil(4 + 37.5));
+  assert.equal(winsToElo(5000, 5500, rates), 20);
+  assert.equal(winsToElo(6000, 5500, rates), 0);
+  // A group on the way with no rate yet gives no answer.
+  assert.equal(winsToElo(5900, 8250, rates), Math.ceil(4 + 2250 / 20));
+  assert.equal(winsToElo(5900, 9250, rates), null);
 });

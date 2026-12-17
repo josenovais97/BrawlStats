@@ -5902,4 +5902,13 @@ export const FR: Record<string, string> = {
     "Skins et prix Starr gratuits : un tirage chaque jour du 20 au 27 décembre.",
   "5 Super Rare Starr Drops":
     "5 prix Starr super rares",
+  // Bubble rank-up card (2026-12-17).
+  "RANK UP!":
+    "NOUVEAU RANG !",
+  "Reached on {date}":
+    "Atteint le {date}",
+  "games":
+    "parties",
+  "win rate":
+    "victoires",
 };

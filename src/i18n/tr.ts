@@ -5901,4 +5901,13 @@ export const TR: Record<string, string> = {
     "Ücretsiz kostümler ve Starr Hediyeleri: 20-27 Aralık arası her gün bir çekiliş.",
   "5 Super Rare Starr Drops":
     "5 Süper Ender Starr Hediyesi",
+  // Bubble rank-up card (2026-12-17).
+  "RANK UP!":
+    "RÜTBE ATLADIN!",
+  "Reached on {date}":
+    "{date} tarihinde ulaşıldı",
+  "games":
+    "maç",
+  "win rate":
+    "galibiyet",
 };

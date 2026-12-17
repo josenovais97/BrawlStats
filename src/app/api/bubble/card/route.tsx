@@ -40,6 +40,11 @@ import type { BABrawler } from '@/types/brawlapi';
  *                               the season card; the date it counts from shown.
  *                               With &month=1-12, a month's story the same way
  *                               ("NOVEMBER 2026 / WRAPPED", 1.53 monthly)
+ *   ?kind=rankup&tag=…&lang=…&r=15&d=2026-12-20&n=52&g=40&w=24&bid=16000000
+ *                               "RANK UP!" (2.3, the Season tab's rank-up card):
+ *                               the rank reached (r, 0-21) and when (d), with the
+ *                               season so far as the app counted it (g, w) and
+ *                               its best brawler (bid)
  *   ?kind=versus&tag=…&lang=…   "Season N vs Season N-1" (1.42): peak, games,
  *                                win rate and best brawler side by side, from
  *                                what the app merged (/api/bubble/seasons plus
@@ -101,7 +106,7 @@ export async function GET(request: NextRequest) {
   const locale: Locale = isIntlLocale(base) ? base : 'en';
   const t = (text: string, vars?: Record<string, string | number>) => translate(locale, text, vars);
   const asked = q.get('kind');
-  const kind = asked === 'season' || asked === 'versus' || asked === 'streak' || asked === 'year' ? asked : 'rank';
+  const kind = asked === 'season' || asked === 'versus' || asked === 'streak' || asked === 'year' || asked === 'rankup' ? asked : 'rank';
 
   // Arabic and Hebrew cannot be drawn here: those cards use the English names.
   const [fonts, player, localName, name, rates, pair, logo, supporter] = await Promise.all([
@@ -199,6 +204,57 @@ export async function GET(request: NextRequest) {
         {games.length > 0 ? (
           <div style={{ display: 'flex', fontSize: 42, color: DIM }}>
             {t('Last {n}: {w}–{l}', { n: games.length, w: wins, l: games.length - wins })}
+          </div>
+        ) : null}
+      </div>
+    );
+  } else if (kind === 'rankup') {
+    const reached = Math.min(RANK_ELO_FLOORS.length - 1, Math.max(0, int(q.get('r')) ?? Math.max(0, rankIndex)));
+    const day = DATE.test(q.get('d') ?? '') ? q.get('d')! : null;
+    const g = Math.max(0, int(q.get('g')) ?? 0);
+    const w = Math.min(g, Math.max(0, int(q.get('w')) ?? 0));
+    const bid = int(q.get('bid'));
+    const art = await getBrawlerArtMap().catch(() => new Map<number, BABrawler>());
+    const best = bid !== null && art.has(bid) ? art.get(bid)! : null;
+    const [badge, face] = await Promise.all([
+      loadIcon(rankedTierIconUrl(reached + 1) ?? '', 560),
+      best ? loadIcon(best.imageUrl ?? brawlerIconUrl(best.id), 120) : Promise.resolve(null),
+    ]);
+    const when = day
+      ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`))
+      : null;
+    const accent = gold ? colors.a : BRAND;
+    body = (
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, marginTop: 40, width: '100%' }}>
+        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 120, color: accent, letterSpacing: 3, lineHeight: 1, textShadow: `0 8px 40px ${alpha(accent, 0.55)}` }}>
+          {t('RANK UP!')}
+        </div>
+        {seasonNo ? <div style={{ display: 'flex', fontSize: 40, color: DIM }}>{t('Ranked · Season {n}', { n: seasonNo })}</div> : null}
+        {badge ? <img alt="" src={badge} width={560} height={560} /> : <div style={{ display: 'flex', height: 160 }} />}
+        <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 120, color: FG, lineHeight: 1, textAlign: 'center' }}>
+          {localRank(RANK_ELO_FLOORS[reached][0], name) ?? ''}
+        </div>
+        {when ? <div style={{ display: 'flex', fontSize: 44, color: DIM }}>{t('Reached on {date}', { date: when })}</div> : null}
+        <div style={{ display: 'flex', marginTop: 18 }}>{who}</div>
+        {g > 0 ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 28, marginTop: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 72, color: FG, lineHeight: 1 }}>{g.toLocaleString(locale)}</div>
+              <div style={{ display: 'flex', fontSize: 34, color: DIM }}>{t('games')}</div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 72, color: '#35D07F', lineHeight: 1 }}>{`${Math.round((w / g) * 100)}%`}</div>
+              <div style={{ display: 'flex', fontSize: 34, color: DIM }}>{t('win rate')}</div>
+            </div>
+            {best && face ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <img alt="" src={face} width={110} height={110} style={{ borderRadius: 24, border: `5px solid ${accent}` }} />
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div style={{ display: 'flex', fontSize: 34, color: DIM }}>{t('Best brawler')}</div>
+                  <div style={{ display: 'flex', fontFamily: DISPLAY, fontSize: 52, color: FG, lineHeight: 1 }}>{name(best.name.toUpperCase())}</div>
+                </div>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>
