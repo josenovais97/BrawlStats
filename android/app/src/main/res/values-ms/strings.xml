@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Bukan sekarang</string>
     <string name="sup_reader">Pembaca draf: gelembung mengisi ban dan pilihan sendiri</string>
     <string name="reader_sup_lead">Pembaca draf datang bersama Bubble Supporter.</string>
+    <string name="sup_plan">Binaan: pelan naik taraf penuh untuk Ranked</string>
+    <string name="plan_sup_lead">Pelan naik taraf penuh datang bersama Bubble Supporter.</string>
 </resources>

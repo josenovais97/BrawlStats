@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Ahora no</string>
     <string name="sup_reader">Lector de draft: la burbuja rellena los bans y las elecciones sola</string>
     <string name="reader_sup_lead">El lector de draft viene con Bubble Supporter.</string>
+    <string name="sup_plan">Builds: tu plan completo de mejoras para Competitivo</string>
+    <string name="plan_sup_lead">El plan completo de mejoras viene con Bubble Supporter.</string>
 </resources>

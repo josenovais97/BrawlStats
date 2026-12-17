@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">לא עכשיו</string>
     <string name="sup_reader">קורא הדראפט: הבועה ממלאת חסימות ובחירות בעצמה</string>
     <string name="reader_sup_lead">קורא הדראפט מגיע עם Bubble Supporter.</string>
+    <string name="sup_plan">בילדים: תוכנית השדרוג המלאה לדירוג</string>
+    <string name="plan_sup_lead">תוכנית השדרוג המלאה מגיעה עם Bubble Supporter.</string>
 </resources>

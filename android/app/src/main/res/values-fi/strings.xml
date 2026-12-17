@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Ei nyt</string>
     <string name="sup_reader">Draftin lukija: kupla täyttää bannit ja valinnat itse</string>
     <string name="reader_sup_lead">Draftin lukija kuuluu Bubble Supporteriin.</string>
+    <string name="sup_plan">Buildit: koko päivityssuunnitelmasi Rankediin</string>
+    <string name="plan_sup_lead">Koko päivityssuunnitelma kuuluu Bubble Supporteriin.</string>
 </resources>

@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Не сейчас</string>
     <string name="sup_reader">Чтение драфта: пузырь сам заполняет баны и пики</string>
     <string name="reader_sup_lead">Чтение драфта входит в Bubble Supporter.</string>
+    <string name="sup_plan">Сборки: полный план улучшений для рейтинговых боёв</string>
+    <string name="plan_sup_lead">Полный план улучшений входит в Bubble Supporter.</string>
 </resources>

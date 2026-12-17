@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">以后再说</string>
     <string name="sup_reader">选角读取：悬浮球自动填入禁用和选择</string>
     <string name="reader_sup_lead">选角读取是 Bubble Supporter 的功能。</string>
+    <string name="sup_plan">配置：完整的排位赛升级计划</string>
+    <string name="plan_sup_lead">完整升级计划是 Bubble Supporter 的功能。</string>
 </resources>

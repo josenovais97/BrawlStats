@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Agora não</string>
     <string name="sup_reader">Leitor de draft: a bolha preenche os bans e as escolhas sozinha</string>
     <string name="reader_sup_lead">O leitor de draft vem com o Bubble Supporter.</string>
+    <string name="sup_plan">Builds: o teu plano completo de melhorias para o Ranked</string>
+    <string name="plan_sup_lead">O plano completo de melhorias vem com o Bubble Supporter.</string>
 </resources>

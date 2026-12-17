@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Để sau</string>
     <string name="sup_reader">Đọc lượt chọn: bong bóng tự điền lượt cấm và lượt chọn</string>
     <string name="reader_sup_lead">Tính năng đọc lượt chọn có trong Bubble Supporter.</string>
+    <string name="sup_plan">Bản dựng: kế hoạch nâng cấp đầy đủ cho Xếp hạng</string>
+    <string name="plan_sup_lead">Kế hoạch nâng cấp đầy đủ có trong Bubble Supporter.</string>
 </resources>

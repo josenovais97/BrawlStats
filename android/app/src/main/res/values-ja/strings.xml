@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">後で</string>
     <string name="sup_reader">ドラフト読み取り：バブルがバンとピックを自動で入力</string>
     <string name="reader_sup_lead">ドラフト読み取りは Bubble Supporter の特典です。</string>
+    <string name="sup_plan">ビルド：ガチバトル向けの強化プラン全体</string>
+    <string name="plan_sup_lead">強化プラン全体は Bubble Supporter の特典です。</string>
 </resources>

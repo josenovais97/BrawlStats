@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Pas maintenant</string>
     <string name="sup_reader">Lecteur de draft : la bulle remplit les bans et les choix toute seule</string>
     <string name="reader_sup_lead">Le lecteur de draft est inclus avec Bubble Supporter.</string>
+    <string name="sup_plan">Builds : ton plan d\'amélioration complet pour le Classé</string>
+    <string name="plan_sup_lead">Le plan d\'amélioration complet est inclus avec Bubble Supporter.</string>
 </resources>

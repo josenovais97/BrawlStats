@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">ليس الآن</string>
     <string name="sup_reader">قارئ الاختيارات: الفقاعة تملأ الحظر والاختيارات بنفسها</string>
     <string name="reader_sup_lead">قارئ الاختيارات متاح مع Bubble Supporter.</string>
+    <string name="sup_plan">البنيات: خطة الترقية الكاملة للتصنيف</string>
+    <string name="plan_sup_lead">خطة الترقية الكاملة متاحة مع Bubble Supporter.</string>
 </resources>

@@ -221,6 +221,21 @@ class BubbleService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    /** The Supporter page over whatever is open, from the panel. */
+    private fun openSupporterPage(from: String, lead: String?) {
+        handler.post {
+            runCatching {
+                startActivity(
+                    Intent(this, SupporterActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        .putExtra("from", from)
+                        .putExtra("lead", lead),
+                )
+            }
+            Stats.event(this, "app_supporter_from_panel", mapOf("from" to from))
+        }
+    }
+
     // ------------------------------------------------------------ draft reader
 
     /** Set once the reader exists, so enterForeground in onCreate does not make it early. */
@@ -2337,17 +2352,18 @@ class BubbleService : Service() {
         /** Not a Supporter: the Supporter page, led by the reader. */
         @JavascriptInterface
         fun readerUnlock() {
-            handler.post {
-                runCatching {
-                    startActivity(
-                        Intent(this@BubbleService, SupporterActivity::class.java)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            .putExtra("from", "reader")
-                            .putExtra("lead", getString(R.string.reader_sup_lead)),
-                    )
-                }
-                Stats.event(this@BubbleService, "app_reader_unlock")
-            }
+            openSupporterPage("reader", getString(R.string.reader_sup_lead))
+        }
+
+        /** 2.4: whether this phone has Bubble Supporter (the panel's full upgrade plan). */
+        @JavascriptInterface
+        fun isSupporter(): Boolean = Supporter.active(this@BubbleService)
+
+        /** 2.4: the Supporter page from the panel (the upgrade plan's lock). */
+        @JavascriptInterface
+        fun openSupporter(from: String) {
+            val safe = from.take(20).filter { it.isLetterOrDigit() || it == '_' }
+            openSupporterPage(safe, if (safe == "plan") getString(R.string.plan_sup_lead) else null)
         }
 
         /** The page's hook is in: send it the board as it stands. */

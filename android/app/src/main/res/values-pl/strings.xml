@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Nie teraz</string>
     <string name="sup_reader">Czytnik draftu: bańka sama uzupełnia bany i wybory</string>
     <string name="reader_sup_lead">Czytnik draftu jest w Bubble Supporter.</string>
+    <string name="sup_plan">Buildy: pełny plan ulepszeń na Rankingową</string>
+    <string name="plan_sup_lead">Pełny plan ulepszeń jest w Bubble Supporter.</string>
 </resources>

@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">나중에</string>
     <string name="sup_reader">드래프트 읽기: 버블이 밴과 픽을 알아서 채워요</string>
     <string name="reader_sup_lead">드래프트 읽기는 Bubble Supporter 혜택이에요.</string>
+    <string name="sup_plan">빌드: 경쟁전을 위한 전체 업그레이드 계획</string>
+    <string name="plan_sup_lead">전체 업그레이드 계획은 Bubble Supporter 혜택이에요.</string>
 </resources>

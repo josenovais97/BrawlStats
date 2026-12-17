@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Nanti saja</string>
     <string name="sup_reader">Pembaca draft: gelembung mengisi ban dan pilihan sendiri</string>
     <string name="reader_sup_lead">Pembaca draft hadir dengan Bubble Supporter.</string>
+    <string name="sup_plan">Build: rencana upgrade lengkap untuk Ranked</string>
+    <string name="plan_sup_lead">Rencana upgrade lengkap hadir dengan Bubble Supporter.</string>
 </resources>

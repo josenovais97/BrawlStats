@@ -1208,4 +1208,6 @@
     <string name="reader_not_now">Not now</string>
     <string name="sup_reader">Draft reader: the bubble fills in bans and picks by itself</string>
     <string name="reader_sup_lead">The draft reader comes with Bubble Supporter.</string>
+    <string name="sup_plan">Builds: your full upgrade plan for Ranked</string>
+    <string name="plan_sup_lead">The full upgrade plan comes with Bubble Supporter.</string>
 </resources>

@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Niet nu</string>
     <string name="sup_reader">Draftlezer: de bubbel vult bans en picks zelf in</string>
     <string name="reader_sup_lead">De draftlezer hoort bij Bubble Supporter.</string>
+    <string name="sup_plan">Builds: je volledige upgradeplan voor Ranked</string>
+    <string name="plan_sup_lead">Het volledige upgradeplan hoort bij Bubble Supporter.</string>
 </resources>

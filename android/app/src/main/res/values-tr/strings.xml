@@ -1199,4 +1199,6 @@
     <string name="reader_not_now">Şimdi değil</string>
     <string name="sup_reader">Draft okuyucu: baloncuk yasakları ve seçimleri kendisi doldurur</string>
     <string name="reader_sup_lead">Draft okuyucu Bubble Supporter ile gelir.</string>
+    <string name="sup_plan">Yapılar: Dereceli için tam yükseltme planın</string>
+    <string name="plan_sup_lead">Tam yükseltme planı Bubble Supporter ile gelir.</string>
 </resources>

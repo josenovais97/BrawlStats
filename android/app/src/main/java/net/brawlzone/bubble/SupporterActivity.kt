@@ -579,6 +579,7 @@ class SupporterActivity : AppCompatActivity() {
             val rows = listOf(
                 // 2.4: the draft reader, first because it is the one that plays for you.
                 R.drawable.fk_draft to R.string.sup_reader,
+                R.drawable.fk_up to R.string.sup_plan,
                 R.drawable.fk_shield to R.string.sup_no_ads,
                 // 1.53 (owner 2026-12-14).
                 R.drawable.fk_battles to R.string.sup_kept,
