@@ -62,6 +62,7 @@ internal fun MainActivity.paintRankPage() {
     foot.visibility = View.VISIBLE
     box.addView(rankHero(me, 76).below(14))
     val season = Alerts.last(this)?.season?.number ?: Season.current(this, me.tag)?.number
+    RankUp.sample(this, me, season)
     rankUpCard(box, me)
     val points = EloLog.points(this, me.tag, season)
     climbCard(box, me, points)

@@ -37,6 +37,12 @@ internal object RankUp {
     }
 
     fun close(context: Context) = prefs(context).edit().putBoolean("closed", true).apply()
+
+    /** Test builds only: the current rank as a rank-up, once, so the card can be seen without climbing. */
+    fun sample(context: Context, me: Me.Data, season: Int?) {
+        if (BuildConfig.BUILD_TYPE != "qa" || prefs(context).contains("tag") || me.rankIndex < 0) return
+        keep(context, me.tag, me.rankIndex, me.rank ?: return, season)
+    }
 }
 
 /**
