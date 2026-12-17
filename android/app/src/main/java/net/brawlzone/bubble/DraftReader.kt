@@ -183,6 +183,8 @@ class DraftReader(
     private var lastMine: List<DraftCore.Rect> = emptyList()
     private var lastReading: DraftVision.Reading? = null
     private var lastConfirmed = false
+    /** The last full look found the draft (or our panel over it). */
+    private var lastLookDraft = false
 
     /**
      * Whether our own windows are in the frames: yes when the whole screen is
@@ -283,6 +285,12 @@ class DraftReader(
         session = s
         grantedAt = SystemClock.elapsedRealtime()
         overlaysInFrame = null
+        // A new session's first frame is a fresh look, whatever the last one saw.
+        work.post {
+            lastSig = null
+            lastReading = null
+            lastLookDraft = false
+        }
         Stats.event(context, "app_reader_session")
         prepareSoon()
         startLoop()
@@ -427,8 +435,10 @@ class DraftReader(
             lastSig = sig
             !same || now - lastFull > REFRESH_MS
         } ?: run {
-            // The same picture as the last read: a draft on screen is still on screen.
-            if (s.unchanged && inDraft) {
+            // The same picture as the last look, and that look was the draft (or our
+            // panel over it): the draft is still on screen. A still home screen
+            // after a draft is not a draft.
+            if (s.unchanged && inDraft && lastLookDraft) {
                 lastDraftAt = now
                 // Still for a second: what the last read saw is what is on screen,
                 // which is the second look a slot waits for. Once per picture.
@@ -446,10 +456,13 @@ class DraftReader(
             // Our own panel over the draft (the whole screen shared): the draft is
             // still on, only hidden from us. Closing the panel is not a new draft.
             val panelOver = scene.panel != null && overlaysInFrame != false
+            lastLookDraft = inDraft && panelOver
+            lastReading = null
             if (inDraft && panelOver) lastDraftAt = now
             else if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
             return
         }
+        lastLookDraft = true
         // A frame with our panel in it tells which kind of sharing this is.
         val scale = image.width.toFloat() / w.coerceAtLeast(1)
         scene.panel?.let { panel ->
@@ -472,7 +485,10 @@ class DraftReader(
         val mine = if (clear) emptyList() else scene.overlays.map {
             DraftCore.Rect((it.left * scale).toInt(), (it.top * scale).toInt(), (it.right * scale).toInt(), (it.bottom * scale).toInt())
         }
-        if (!inDraft && now - lastDraftAt > NEW_DRAFT_GAP_MS) newDraft()
+        if (!inDraft) {
+            // Back after a short look away (the same draft): status says so again.
+            if (now - lastDraftAt > NEW_DRAFT_GAP_MS) newDraft() else main.post { if (session?.live == true) setStatus(Status.DRAFT) }
+        }
         inDraft = true
         lastDraftAt = now
         lastImage = image
