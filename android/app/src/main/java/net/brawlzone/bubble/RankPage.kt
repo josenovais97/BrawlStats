@@ -334,10 +334,15 @@ private fun MainActivity.rankUpCard(box: LinearLayout, me: Me.Data) {
             background = Ui.rounded(this@rankUpCard, getColor(if (gold) R.color.panel_top else R.color.surface), 18, if (gold) 3 else 2, accent)
             addView(
                 Ui.row(this@rankUpCard, 12).apply {
-                    addView(Ui.image(this@rankUpCard, 78, 0).also { Ui.load(this@rankUpCard, it, Ranks.badge(m.index)) })
+                    addView(
+                        Ui.image(this@rankUpCard, 78, 0).also {
+                            it.scaleType = ImageView.ScaleType.FIT_CENTER
+                            Ui.load(this@rankUpCard, it, Ranks.badge(m.index))
+                        },
+                    )
                     addView(
                         Ui.column(this@rankUpCard, 3).apply {
-                            addView(Ui.text(this@rankUpCard, getString(R.string.rankup_title), 22f, accent, bold = true, lines = 1))
+                            addView(Ui.text(this@rankUpCard, getString(R.string.rankup_title), 22f, if (gold) Supporter.GOLD else BattleUi.INK, bold = true, lines = 1))
                             addView(Ui.text(this@rankUpCard, getString(R.string.rankup_line, m.rank), 15f, bold = true, lines = 2))
                             addView(Ui.text(this@rankUpCard, BattleUi.dayName(this@rankUpCard, day), 12.5f, Ui.MUTED, lines = 1))
                         }.grow(),
@@ -357,7 +362,7 @@ private fun MainActivity.rankUpCard(box: LinearLayout, me: Me.Data) {
             if (season != null) addView(
                 Ui.row(this@rankUpCard, 16).apply {
                     addView(BattleUi.stat(this@rankUpCard, R.drawable.fk_battles, getString(R.string.rankup_games, season.games), 13.5f))
-                    season.best?.let { addView(BattleUi.stat(this@rankUpCard, R.drawable.fk_crown, it, 13.5f, accent)) }
+                    season.best?.let { addView(BattleUi.stat(this@rankUpCard, R.drawable.fk_crown, it, 13.5f, if (gold) Supporter.GOLD else BattleUi.INK)) }
                 },
             )
             addView(
