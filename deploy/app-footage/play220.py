@@ -853,6 +853,20 @@ settle(120); nav('home', wait=6); shot('f_home0'); swipe(1900, 900, 700); shot('
 step('maps', lambda: maps('f'))
 step('weekly', lambda: weekly('f'))
 step('battles', lambda: (nav('feed', wait=9), shot('f_battles0'), swipe(1500, 1000, 600), shot('f_battles1')))
+def between(k):
+    """2.3: leaving a match page is a pause for a full-screen ad (Google's sample in the test build), then the app goes on."""
+    t = LOST['t']
+    inner('BattleActivity', f'--es tag {own} --esa games {",".join(SET)}', 9); shot(f'{k}_bt0')
+    sh('input keyevent 4'); time.sleep(5); shot(f'{k}_bt_ad')
+    say('between top', sh('dumpsys activity activities | grep -m2 -E "topResumedActivity|ResumedActivity"').strip()[:200])
+    for i in range(3):
+        sh('input keyevent 4'); time.sleep(2.5)
+    shot(f'{k}_bt_after')
+    say('after top', sh('dumpsys activity activities | grep -m2 -E "topResumedActivity|ResumedActivity"').strip()[:200])
+    front(4)
+
+
+step('between', lambda: between('f'))
 step('redraft', lambda: redraft('f'))
 step('lobby', lambda: (inner('OutdraftActivity', '--es from tour', 8), shot('f_lobby'), back()))
 step('friend', lambda: friend_sheet('f'))
