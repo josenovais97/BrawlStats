@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: google_apis_playstore, script: play220.py, tag: app-footage-play }
+          - { image: google_apis_playstore, script: reader.py, tag: app-footage-reader, apk: bubble-wip-scan }
     steps:
       - uses: actions/checkout@v5
 
@@ -71,7 +71,7 @@ jobs:
       - name: Shoot
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip-220/bubble-test.apk"
+          curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/${{ matrix.apk || 'bubble-wip-220' }}/bubble-test.apk"
           curl -fsSL -o old-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk" || true
           mkdir -p out
           timeout -s INT 2500 python3 -u deploy/app-footage/${{ matrix.script }} 2>&1 | tee out/log.txt
