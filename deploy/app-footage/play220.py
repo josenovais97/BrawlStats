@@ -8,7 +8,7 @@ only): the live streak look, every look in turn, and a few rings.
 Everything lands in out/ for the app film.
 """
 import struct
-import html, json, os, random, re, subprocess, time
+import html, json, os, random, re, subprocess, sys, time
 from xml.etree import ElementTree as ET
 
 PKG = 'net.brawlzone.bubble.test'
@@ -867,6 +867,17 @@ def between(k):
 
 
 step('between', lambda: between('f'))
+
+
+def rank_page(k):
+    """2.3: the Season tab's Rank page: the rank-up card (a sample in test builds), then the season goal under the daily goal."""
+    nav('season', wait=3); nav('season', wait=8); shot(f'{k}_rank0')
+    for i in range(1, 6):
+        swipe(1900, 900, 700); shot(f'{k}_rank{i}')
+    top()
+
+
+step('rank', lambda: rank_page('f'))
 step('redraft', lambda: redraft('f'))
 step('lobby', lambda: (inner('OutdraftActivity', '--es from tour', 8), shot('f_lobby'), back()))
 step('friend', lambda: friend_sheet('f'))
