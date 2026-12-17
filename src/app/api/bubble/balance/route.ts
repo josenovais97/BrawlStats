@@ -44,7 +44,7 @@ const shared = (day: string) => {
   }).catch(() => {});
   return work;
 };
-const getBalanceMarks = cached('balance-marks', shared, 21_600);
+const getBalanceMarks = cached('balance-marks-2', shared, 21_600);
 
 /**
  * GET /api/bubble/balance -- the panel's buff and nerf marks (2026-12-17).
