@@ -102,6 +102,8 @@ class DraftReader(
         private const val DRAFT_GONE_MS = 6_000L
         /** Mean difference (0-255) under which two frames' strips are the same. */
         private const val SAME_FRAME = 3
+        /** No new frame for this long: the screen is still, and the last read stands. */
+        private const val STABLE_MS = 1000L
         /** A first read this sure is shown without waiting for a second. */
         private const val SURE_SCORE = 0.85f
         private const val SURE_MARGIN = 0.30f
@@ -130,6 +132,9 @@ class DraftReader(
     val vision = DraftVision(context)
     private val thread = HandlerThread("bz-reader").apply { start() }
     private val work = Handler(thread.looper)
+    /** Building the reference art takes a minute the first time: never on the reading thread. */
+    private val prepThread = HandlerThread("bz-reader-art").apply { start() }
+    private val prep = Handler(prepThread.looper)
 
     private var session: ScreenScan? = null
     private var sessions = 0L
@@ -176,6 +181,8 @@ class DraftReader(
     private var lastImage: DraftCore.Image? = null
     /** Our windows in that frame: nothing under them is learned. */
     private var lastMine: List<DraftCore.Rect> = emptyList()
+    private var lastReading: DraftVision.Reading? = null
+    private var lastConfirmed = false
 
     /**
      * Whether our own windows are in the frames: yes when the whole screen is
@@ -185,7 +192,6 @@ class DraftReader(
      */
     @Volatile
     private var overlaysInFrame: Boolean? = null
-    private var brightLooks = 0
 
     @Volatile
     private var lastPayload: String? = null
@@ -310,6 +316,7 @@ class DraftReader(
     fun destroy() {
         stop(Status.OFF)
         thread.quitSafely()
+        prepThread.quitSafely()
     }
 
     /** Whether the service should be in the foreground with the capture type. */
@@ -339,7 +346,7 @@ class DraftReader(
     private fun prepareSoon() {
         if (preparing) return
         preparing = true
-        work.post {
+        prep.post {
             val ids = (roster() + extraRoster.toList()).distinct()
             if (ids.isEmpty() || !vision.needsPrepare(ids)) {
                 preparing = false
@@ -421,8 +428,16 @@ class DraftReader(
             !same || now - lastFull > REFRESH_MS
         } ?: run {
             // The same picture as the last read: a draft on screen is still on screen.
-            if (s.unchanged && inDraft) lastDraftAt = now
-            else if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
+            if (s.unchanged && inDraft) {
+                lastDraftAt = now
+                // Still for a second: what the last read saw is what is on screen,
+                // which is the second look a slot waits for. Once per picture.
+                val last = lastReading
+                if (last != null && !lastConfirmed && now - lastFull >= STABLE_MS) {
+                    lastConfirmed = true
+                    apply(last, lastMine)
+                }
+            } else if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
             return
         }
         lastFull = now
@@ -448,16 +463,13 @@ class DraftReader(
                 // The panel is dark: dark where it stands means it is in the frame.
                 // Taken as "not in the frame" only after three bright looks in a row,
                 // since reading under the panel is the mistake that costs.
-                val dark = DraftCore.darkFraction(image, r)
-                if (dark >= 0.70f) {
-                    overlaysInFrame = true
-                    brightLooks = 0
-                } else if (dark < 0.25f && ++brightLooks >= 3) {
-                    overlaysInFrame = false
-                }
+                // Only ever "yes": a panel still loading is white, and reading
+                // under our own windows is the mistake that costs, so slots
+                // under them are always skipped (Read now hides them for a look).
+                if (DraftCore.darkFraction(image, r) >= 0.70f) overlaysInFrame = true
             }
         }
-        val mine = if (clear || overlaysInFrame == false) emptyList() else scene.overlays.map {
+        val mine = if (clear) emptyList() else scene.overlays.map {
             DraftCore.Rect((it.left * scale).toInt(), (it.top * scale).toInt(), (it.right * scale).toInt(), (it.bottom * scale).toInt())
         }
         if (!inDraft && now - lastDraftAt > NEW_DRAFT_GAP_MS) newDraft()
@@ -465,6 +477,8 @@ class DraftReader(
         lastDraftAt = now
         lastImage = image
         lastMine = mine
+        lastReading = reading
+        lastConfirmed = false
         apply(reading, mine)
     }
 
@@ -490,7 +504,27 @@ class DraftReader(
     private fun overlaps(r: DraftCore.Rect, mine: List<DraftCore.Rect>): Boolean =
         mine.any { it.left < r.right && r.left < it.right && it.top < r.bottom && r.top < it.bottom }
 
+    private var lastDiag: String? = null
+
+    /** Test builds: each slot's read in the log when it changes (id % 1000, score/margin; E empty, U unknown, O dark). */
+    private fun diag(reading: DraftVision.Reading, mine: List<DraftCore.Rect>) {
+        if (BuildConfig.BUILD_TYPE != "qa") return
+        fun one(m: DraftCore.Match) = when (m.status) {
+            DraftCore.Status.RECOGNIZED -> "${(m.id ?: 0) % 1000}:${"%.2f".format(m.best)}/${"%.2f".format(m.margin)}"
+            DraftCore.Status.EMPTY -> "E"
+            DraftCore.Status.UNKNOWN -> "U${"%.2f".format(m.best)}"
+            DraftCore.Status.OCCLUDED -> "O"
+        }
+        val line = listOf(reading.bans, reading.allies, reading.enemies).joinToString(" | ") { it.joinToString(",") { m -> one(m) } } +
+            " self=${reading.self} ours=${mine.joinToString(";") { "${it.left},${it.top},${it.right},${it.bottom}" }}"
+        if (line != lastDiag) {
+            lastDiag = line
+            Log.i(TAG, "read $line")
+        }
+    }
+
     private fun apply(reading: DraftVision.Reading, mine: List<DraftCore.Rect>) {
+        diag(reading, mine)
         var changed = false
         var hidden = false
         fun feed(slots: List<Slot>, matches: List<DraftCore.Match>, rects: List<DraftCore.Rect>) {
@@ -518,7 +552,8 @@ class DraftReader(
                         slot.pending = null
                         slot.seen = 0
                     }
-                    DraftCore.Status.OCCLUDED -> hidden = true
+                    // Dark in the game itself (a dialog, the game's own overlay): kept, not ours to uncover.
+                    DraftCore.Status.OCCLUDED -> {}
                     DraftCore.Status.UNKNOWN -> {}
                 }
             }
@@ -600,11 +635,17 @@ class DraftReader(
         .put("map", map ?: JSONObject.NULL)
         .put("covered", covered)
         .put("progress", vision.progress)
-        .put("app", overlaysInFrame == false)
+        .put("app", false)
         .toString()
 
-    private fun push() {
+    private var lastSent: String? = null
+
+    private fun push(force: Boolean = false) {
+        // The same board again changes nothing for the page (seq aside).
         val json = payload()
+        val body = json.replace(Regex("\"seq\":\\d+,"), "")
+        if (!force && body == lastSent) return
+        lastSent = body
         lastPayload = json
         // Test builds: every board in the log, for the emulator check.
         if (BuildConfig.BUILD_TYPE == "qa") Log.i(TAG, "payload $json")
@@ -613,7 +654,7 @@ class DraftReader(
 
     /** The page's hook is ready: what it should show now. */
     fun pageReady() {
-        work.post { push() }
+        work.post { push(force = true) }
     }
 
     private fun pushStatus() = work.post { push() }
