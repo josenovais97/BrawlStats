@@ -605,7 +605,9 @@ object Ads {
      * "use videos, full screen idk wtv increase the income"): a finished draft
      * against the Bubble or in the Weekly Outdraft, before its verdict, and
      * leaving a match page or a redraft. An interstitial unit, so Google may
-     * fill it with a video or a picture. Never when the app opens, never in
+     * fill it with a video or a picture. Also (owner, same day) on entering the
+     * daily challenge, the giveaway, the pass or levels, and leaving the Player
+     * Card. Never when the app opens, never in
      * the bubble or the panel, never for a Supporter, nothing in a new
      * install's first hour, at least [GAP_MS] apart and at most [PER_DAY] a
      * day. Fetched ahead on those screens, so a pause never waits for one.

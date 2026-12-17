@@ -470,6 +470,8 @@ class HomeActivity : AppCompatActivity() {
         }
         Store.maybeAskForReview(this)
         Ads.resume()
+        // 2.3: a full-screen ad fetched ahead for the next pause (Ads.between); never shown on opening.
+        Ads.loadBetween(this)
         // 1.48: the daily gift's video fetched ahead, and the clock before its offer may come up.
         Gifts.resumed(this)
         refreshStanding()
@@ -588,7 +590,11 @@ class HomeActivity : AppCompatActivity() {
         // 2.0: the app's own pages rise into place; the web ones draw themselves.
         if (changed) ((findViewById<View>(Tabs.PAGES[next]) as? android.widget.ScrollView)?.getChildAt(0) as? android.view.ViewGroup)?.let { Ui.enter(it) }
         // 1.48: a tab the player switched to is a pause: the daily gift may offer itself (once a day).
-        if (track && changed) Gifts.maybeOffer(this) { paintHome() }
+        // 2.3: entering the daily challenge or the giveaway is a pause for a full-screen ad first (Ads.between).
+        if (track && changed) {
+            val ad = (next == Tabs.DAILY || next == Tabs.GIVEAWAY) && Ads.between(this, Tabs.NAMES[next]) {}
+            if (!ad) Gifts.maybeOffer(this) { paintHome() }
+        }
     }
 
     /** The tab holding a view, shown and scrolled to it (Welcome's tips, the tag field). */
