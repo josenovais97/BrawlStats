@@ -56,6 +56,8 @@ const APP_PAGES = [
   /^(?:\/(?:es|pt|tr|de|ru|fr))?\/daily-challenge\/app(?:\/|$)/,
   // 2026-12-09: the giveaway in the app.
   /^(?:\/(?:es|pt|tr|de|ru|fr))?\/giveaway\/app(?:\/|$)/,
+  // 2026-12-17: the stream overlay the app links to, on a streamer's video.
+  /^(?:\/(?:es|pt|tr|de|ru|fr))?\/bubble\/overlay(?:\/|$)/,
 ];
 
 export function isAppPage(path: string): boolean {
