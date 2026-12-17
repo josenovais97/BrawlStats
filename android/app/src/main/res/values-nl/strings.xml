@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">De draftlezer hoort bij Bubble Supporter.</string>
     <string name="sup_plan">Builds: je volledige upgradeplan voor Ranked</string>
     <string name="plan_sup_lead">Het volledige upgradeplan hoort bij Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Stream-overlay</string>
+    <string name="overlay_sub">Je rang, elo en potjes op stream (OBS)</string>
+    <string name="overlay_how">In OBS: Bronnen, +, Browser. Plak de link, breedte 640, hoogte 160. Hij telt vanaf het moment dat hij verschijnt.</string>
+    <string name="overlay_copy">Link kopiëren</string>
+    <string name="overlay_copied">Link gekopieerd</string>
+    <string name="overlay_navy">Marine</string>
+    <string name="overlay_clear">Doorzichtig</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">De kleuren van de overlay horen bij Bubble Supporter.</string>
 </resources>

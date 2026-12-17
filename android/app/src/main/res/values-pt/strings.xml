@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">O leitor de draft vem com o Bubble Supporter.</string>
     <string name="sup_plan">Builds: o teu plano completo de melhorias para o Ranked</string>
     <string name="plan_sup_lead">O plano completo de melhorias vem com o Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Overlay para stream</string>
+    <string name="overlay_sub">O teu rank, elo e jogos na stream (OBS)</string>
+    <string name="overlay_how">No OBS: Fontes, +, Navegador. Cola o link, largura 640, altura 160. Conta a partir de quando aparece.</string>
+    <string name="overlay_copy">Copiar link</string>
+    <string name="overlay_copied">Link copiado</string>
+    <string name="overlay_navy">Azul-marinho</string>
+    <string name="overlay_clear">Transparente</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">As cores do overlay vêm com o Bubble Supporter.</string>
 </resources>

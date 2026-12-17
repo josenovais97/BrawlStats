@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">Pembaca draf datang bersama Bubble Supporter.</string>
     <string name="sup_plan">Binaan: pelan naik taraf penuh untuk Ranked</string>
     <string name="plan_sup_lead">Pelan naik taraf penuh datang bersama Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Overlay strim</string>
+    <string name="overlay_sub">Pangkat, elo dan permainan anda di strim (OBS)</string>
+    <string name="overlay_how">Dalam OBS: Sources, +, Browser. Tampal pautan, lebar 640, tinggi 160. Ia mengira dari saat ia muncul.</string>
+    <string name="overlay_copy">Salin pautan</string>
+    <string name="overlay_copied">Pautan disalin</string>
+    <string name="overlay_navy">Biru laut</string>
+    <string name="overlay_clear">Lut sinar</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Warna overlay datang bersama Bubble Supporter.</string>
 </resources>

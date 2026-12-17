@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">Чтение драфта входит в Bubble Supporter.</string>
     <string name="sup_plan">Сборки: полный план улучшений для рейтинговых боёв</string>
     <string name="plan_sup_lead">Полный план улучшений входит в Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Оверлей для стрима</string>
+    <string name="overlay_sub">Твой ранг, эло и игры на стриме (OBS)</string>
+    <string name="overlay_how">В OBS: Источники, +, Браузер. Вставь ссылку, ширина 640, высота 160. Счёт идёт с момента появления.</string>
+    <string name="overlay_copy">Копировать ссылку</string>
+    <string name="overlay_copied">Ссылка скопирована</string>
+    <string name="overlay_navy">Тёмно-синий</string>
+    <string name="overlay_clear">Прозрачный</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Цвета оверлея входят в Bubble Supporter.</string>
 </resources>

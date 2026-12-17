@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">Draftin lukija kuuluu Bubble Supporteriin.</string>
     <string name="sup_plan">Buildit: koko päivityssuunnitelmasi Rankediin</string>
     <string name="plan_sup_lead">Koko päivityssuunnitelma kuuluu Bubble Supporteriin.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Striimin overlay</string>
+    <string name="overlay_sub">Rankisi, elosi ja pelisi striimissä (OBS)</string>
+    <string name="overlay_how">OBS:ssä: Lähteet, +, Selain. Liitä linkki, leveys 640, korkeus 160. Se laskee siitä, kun se tulee näkyviin.</string>
+    <string name="overlay_copy">Kopioi linkki</string>
+    <string name="overlay_copied">Linkki kopioitu</string>
+    <string name="overlay_navy">Laivastonsininen</string>
+    <string name="overlay_clear">Läpinäkyvä</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Overlayn värit kuuluvat Bubble Supporteriin.</string>
 </resources>

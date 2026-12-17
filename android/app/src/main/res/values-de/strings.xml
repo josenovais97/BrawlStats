@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">Der Draft-Leser gehört zu Bubble Supporter.</string>
     <string name="sup_plan">Builds: dein ganzer Upgrade-Plan für Ranked</string>
     <string name="plan_sup_lead">Der ganze Upgrade-Plan gehört zu Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Stream-Overlay</string>
+    <string name="overlay_sub">Dein Rang, Elo und deine Spiele im Stream (OBS)</string>
+    <string name="overlay_how">In OBS: Quellen, +, Browser. Link einfügen, Breite 640, Höhe 160. Es zählt ab dem Erscheinen.</string>
+    <string name="overlay_copy">Link kopieren</string>
+    <string name="overlay_copied">Link kopiert</string>
+    <string name="overlay_navy">Marine</string>
+    <string name="overlay_clear">Durchsichtig</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Die Farben des Overlays gehören zu Bubble Supporter.</string>
 </resources>

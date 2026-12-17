@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">Draft okuyucu Bubble Supporter ile gelir.</string>
     <string name="sup_plan">Yapılar: Dereceli için tam yükseltme planın</string>
     <string name="plan_sup_lead">Tam yükseltme planı Bubble Supporter ile gelir.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Yayın katmanı</string>
+    <string name="overlay_sub">Kümen, elon ve maçların yayında (OBS)</string>
+    <string name="overlay_how">OBS: Kaynaklar, +, Tarayıcı. Bağlantıyı yapıştır, genişlik 640, yükseklik 160. Göründüğü andan itibaren sayar.</string>
+    <string name="overlay_copy">Bağlantıyı kopyala</string>
+    <string name="overlay_copied">Bağlantı kopyalandı</string>
+    <string name="overlay_navy">Lacivert</string>
+    <string name="overlay_clear">Şeffaf</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Katmanın renkleri Bubble Supporter ile gelir.</string>
 </resources>

@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">選角讀取是 Bubble Supporter 的功能。</string>
     <string name="sup_plan">配置：完整的排位賽升級計畫</string>
     <string name="plan_sup_lead">完整升級計畫是 Bubble Supporter 的功能。</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">直播疊加層</string>
+    <string name="overlay_sub">在直播中顯示段位、elo 和對局 (OBS)</string>
+    <string name="overlay_how">在 OBS 中：來源，+，瀏覽器。貼上連結，寬 640，高 160。從出現時開始計算。</string>
+    <string name="overlay_copy">複製連結</string>
+    <string name="overlay_copied">連結已複製</string>
+    <string name="overlay_navy">海軍藍</string>
+    <string name="overlay_clear">透明</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">疊加層的顏色是 Bubble Supporter 的功能。</string>
 </resources>

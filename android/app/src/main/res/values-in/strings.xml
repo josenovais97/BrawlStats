@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">Pembaca draft hadir dengan Bubble Supporter.</string>
     <string name="sup_plan">Build: rencana upgrade lengkap untuk Ranked</string>
     <string name="plan_sup_lead">Rencana upgrade lengkap hadir dengan Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Overlay stream</string>
+    <string name="overlay_sub">Rank, elo, dan game-mu di stream (OBS)</string>
+    <string name="overlay_how">Di OBS: Sources, +, Browser. Tempel tautannya, lebar 640, tinggi 160. Menghitung sejak muncul.</string>
+    <string name="overlay_copy">Salin tautan</string>
+    <string name="overlay_copied">Tautan disalin</string>
+    <string name="overlay_navy">Biru tua</string>
+    <string name="overlay_clear">Transparan</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Warna overlay hadir dengan Bubble Supporter.</string>
 </resources>

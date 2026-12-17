@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">El lector de draft viene con Bubble Supporter.</string>
     <string name="sup_plan">Builds: tu plan completo de mejoras para Competitivo</string>
     <string name="plan_sup_lead">El plan completo de mejoras viene con Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Overlay para stream</string>
+    <string name="overlay_sub">Tu rango, elo y partidas en el stream (OBS)</string>
+    <string name="overlay_how">En OBS: Fuentes, +, Navegador. Pega el enlace, ancho 640, alto 160. Cuenta desde que aparece.</string>
+    <string name="overlay_copy">Copiar enlace</string>
+    <string name="overlay_copied">Enlace copiado</string>
+    <string name="overlay_navy">Azul marino</string>
+    <string name="overlay_clear">Transparente</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Los colores del overlay vienen con Bubble Supporter.</string>
 </resources>

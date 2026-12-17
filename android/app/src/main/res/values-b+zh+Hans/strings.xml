@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">选角读取是 Bubble Supporter 的功能。</string>
     <string name="sup_plan">配置：完整的排位赛升级计划</string>
     <string name="plan_sup_lead">完整升级计划是 Bubble Supporter 的功能。</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">直播叠加层</string>
+    <string name="overlay_sub">在直播中显示段位、elo 和对局 (OBS)</string>
+    <string name="overlay_how">在 OBS 中：来源，+，浏览器。粘贴链接，宽 640，高 160。从出现时开始计算。</string>
+    <string name="overlay_copy">复制链接</string>
+    <string name="overlay_copied">链接已复制</string>
+    <string name="overlay_navy">海军蓝</string>
+    <string name="overlay_clear">透明</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">叠加层的颜色是 Bubble Supporter 的功能。</string>
 </resources>

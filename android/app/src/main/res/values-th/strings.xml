@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">ตัวอ่านดราฟต์มาพร้อม Bubble Supporter</string>
     <string name="sup_plan">บิลด์: แผนอัปเกรดเต็มสำหรับแรงก์</string>
     <string name="plan_sup_lead">แผนอัปเกรดเต็มมาพร้อม Bubble Supporter</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">โอเวอร์เลย์สตรีม</string>
+    <string name="overlay_sub">แรงก์ elo และเกมของคุณบนสตรีม (OBS)</string>
+    <string name="overlay_how">ใน OBS: Sources, +, Browser วางลิงก์ กว้าง 640 สูง 160 นับตั้งแต่ตอนที่ขึ้นมา</string>
+    <string name="overlay_copy">คัดลอกลิงก์</string>
+    <string name="overlay_copied">คัดลอกลิงก์แล้ว</string>
+    <string name="overlay_navy">กรมท่า</string>
+    <string name="overlay_clear">โปร่งใส</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">สีของโอเวอร์เลย์มาพร้อม Bubble Supporter</string>
 </resources>

@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">ドラフト読み取りは Bubble Supporter の特典です。</string>
     <string name="sup_plan">ビルド：ガチバトル向けの強化プラン全体</string>
     <string name="plan_sup_lead">強化プラン全体は Bubble Supporter の特典です。</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">配信オーバーレイ</string>
+    <string name="overlay_sub">ランク・elo・試合を配信に表示 (OBS)</string>
+    <string name="overlay_how">OBS：ソース → ＋ → ブラウザ。リンクを貼り付け、幅 640、高さ 160。表示されてからの試合を数えます。</string>
+    <string name="overlay_copy">リンクをコピー</string>
+    <string name="overlay_copied">リンクをコピーしました</string>
+    <string name="overlay_navy">ネイビー</string>
+    <string name="overlay_clear">透明</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">オーバーレイの色は Bubble Supporter の特典です。</string>
 </resources>

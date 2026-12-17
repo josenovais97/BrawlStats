@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">Tính năng đọc lượt chọn có trong Bubble Supporter.</string>
     <string name="sup_plan">Bản dựng: kế hoạch nâng cấp đầy đủ cho Xếp hạng</string>
     <string name="plan_sup_lead">Kế hoạch nâng cấp đầy đủ có trong Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Lớp phủ stream</string>
+    <string name="overlay_sub">Hạng, elo và trận đấu của bạn trên stream (OBS)</string>
+    <string name="overlay_how">Trong OBS: Sources, +, Browser. Dán liên kết, rộng 640, cao 160. Bắt đầu đếm từ khi nó hiện lên.</string>
+    <string name="overlay_copy">Sao chép liên kết</string>
+    <string name="overlay_copied">Đã sao chép liên kết</string>
+    <string name="overlay_navy">Xanh navy</string>
+    <string name="overlay_clear">Trong suốt</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Màu của lớp phủ có trong Bubble Supporter.</string>
 </resources>

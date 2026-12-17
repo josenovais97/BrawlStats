@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">드래프트 읽기는 Bubble Supporter 혜택이에요.</string>
     <string name="sup_plan">빌드: 경쟁전을 위한 전체 업그레이드 계획</string>
     <string name="plan_sup_lead">전체 업그레이드 계획은 Bubble Supporter 혜택이에요.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">방송 오버레이</string>
+    <string name="overlay_sub">방송에 내 랭크, elo, 경기 표시 (OBS)</string>
+    <string name="overlay_how">OBS: 소스, +, 브라우저. 링크를 붙여넣고 너비 640, 높이 160. 나타난 때부터 세요.</string>
+    <string name="overlay_copy">링크 복사</string>
+    <string name="overlay_copied">링크를 복사했어요</string>
+    <string name="overlay_navy">네이비</string>
+    <string name="overlay_clear">투명</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">오버레이 색상은 Bubble Supporter 혜택이에요.</string>
 </resources>

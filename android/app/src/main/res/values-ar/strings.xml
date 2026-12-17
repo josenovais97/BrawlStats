@@ -1201,4 +1201,14 @@
     <string name="reader_sup_lead">قارئ الاختيارات متاح مع Bubble Supporter.</string>
     <string name="sup_plan">البنيات: خطة الترقية الكاملة للتصنيف</string>
     <string name="plan_sup_lead">خطة الترقية الكاملة متاحة مع Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">واجهة البث</string>
+    <string name="overlay_sub">رتبتك وelo ومبارياتك في البث (OBS)</string>
+    <string name="overlay_how">في OBS: المصادر، +، المتصفح. الصق الرابط، العرض 640، الارتفاع 160. يبدأ العد من لحظة ظهوره.</string>
+    <string name="overlay_copy">نسخ الرابط</string>
+    <string name="overlay_copied">تم نسخ الرابط</string>
+    <string name="overlay_navy">كحلي</string>
+    <string name="overlay_clear">شفاف</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">ألوان الواجهة متاحة مع Bubble Supporter.</string>
 </resources>
