@@ -138,20 +138,38 @@ class ScreenScan(
      * straight from the buffer, and the full copy is only made when it says
      * so: most frames are the same draft as the last one.
      */
+    /**
+     * Whether the last [latest] came back empty because the screen had not
+     * changed (no new frame, or the probe saw the same picture), rather than
+     * because there was nothing to read.
+     */
+    @Volatile
+    var unchanged = false
+        private set
+
     fun latest(probe: (Sampler) -> Boolean): DraftCore.Image? {
+        unchanged = false
         val r = reader ?: return null
         if (!live) return null
         val image = try {
             r.acquireLatestImage()
         } catch (e: Throwable) {
             null
-        } ?: return null
+        }
+        if (image == null) {
+            // No frame since the last one: nothing on screen moved.
+            unchanged = true
+            return null
+        }
         return try {
             if (image.width != width || image.height != height) return null
             val plane = image.planes[0]
             val buffer = plane.buffer.order(ByteOrder.BIG_ENDIAN)
             val sampler = Sampler(buffer, plane.rowStride, plane.pixelStride, width, height)
-            if (!probe(sampler)) return null
+            if (!probe(sampler)) {
+                unchanged = true
+                return null
+            }
             sampler.full()
         } catch (e: Throwable) {
             Log.w(TAG, "could not read frame", e)

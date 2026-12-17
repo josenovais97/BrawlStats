@@ -1206,4 +1206,6 @@
     <string name="reader_explain_app">Android will ask to share your screen. Choose to share one app, then Brawl Stars. The bubble reads the bans and picks on your phone: nothing is recorded or sent.</string>
     <string name="reader_explain_go">Continue</string>
     <string name="reader_not_now">Not now</string>
+    <string name="sup_reader">Draft reader: the bubble fills in bans and picks by itself</string>
+    <string name="reader_sup_lead">The draft reader comes with Bubble Supporter.</string>
 </resources>

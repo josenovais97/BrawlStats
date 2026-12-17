@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android יבקש לשתף את המסך. בחר לשתף אפליקציה אחת, ואז את Brawl Stars. הבועה קוראת את החסימות והבחירות בטלפון שלך: שום דבר לא מוקלט או נשלח.</string>
     <string name="reader_explain_go">המשך</string>
     <string name="reader_not_now">לא עכשיו</string>
+    <string name="sup_reader">קורא הדראפט: הבועה ממלאת חסימות ובחירות בעצמה</string>
+    <string name="reader_sup_lead">קורא הדראפט מגיע עם Bubble Supporter.</string>
 </resources>

@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android akan meminta izin berbagi layar. Pilih berbagi satu aplikasi, lalu Brawl Stars. Gelembung membaca ban dan pilihan di ponselmu: tidak ada yang direkam atau dikirim.</string>
     <string name="reader_explain_go">Lanjut</string>
     <string name="reader_not_now">Nanti saja</string>
+    <string name="sup_reader">Pembaca draft: gelembung mengisi ban dan pilihan sendiri</string>
+    <string name="reader_sup_lead">Pembaca draft hadir dengan Bubble Supporter.</string>
 </resources>

@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android が画面の共有を確認します。1つのアプリを共有を選び、Brawl Stars を選んでください。バブルはバンとピックをスマホの中で読み取ります。録画も送信もしません。</string>
     <string name="reader_explain_go">続ける</string>
     <string name="reader_not_now">後で</string>
+    <string name="sup_reader">ドラフト読み取り：バブルがバンとピックを自動で入力</string>
+    <string name="reader_sup_lead">ドラフト読み取りは Bubble Supporter の特典です。</string>
 </resources>

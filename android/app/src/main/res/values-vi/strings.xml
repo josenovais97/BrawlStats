@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android sẽ hỏi chia sẻ màn hình. Chọn chia sẻ một ứng dụng, rồi chọn Brawl Stars. Bong bóng đọc lượt cấm và lượt chọn ngay trên điện thoại: không ghi lại hay gửi đi gì cả.</string>
     <string name="reader_explain_go">Tiếp tục</string>
     <string name="reader_not_now">Để sau</string>
+    <string name="sup_reader">Đọc lượt chọn: bong bóng tự điền lượt cấm và lượt chọn</string>
+    <string name="reader_sup_lead">Tính năng đọc lượt chọn có trong Bubble Supporter.</string>
 </resources>

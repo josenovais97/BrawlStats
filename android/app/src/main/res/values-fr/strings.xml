@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android va demander de partager ton écran. Choisis de partager une seule appli, puis Brawl Stars. La bulle lit les bans et les choix sur ton téléphone : rien n\'est enregistré ni envoyé.</string>
     <string name="reader_explain_go">Continuer</string>
     <string name="reader_not_now">Pas maintenant</string>
+    <string name="sup_reader">Lecteur de draft : la bulle remplit les bans et les choix toute seule</string>
+    <string name="reader_sup_lead">Le lecteur de draft est inclus avec Bubble Supporter.</string>
 </resources>

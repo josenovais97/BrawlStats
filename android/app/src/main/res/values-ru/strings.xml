@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android попросит разрешить показ экрана. Выбери показ одного приложения, затем Brawl Stars. Пузырь читает баны и пики на твоём телефоне: ничего не записывается и не отправляется.</string>
     <string name="reader_explain_go">Продолжить</string>
     <string name="reader_not_now">Не сейчас</string>
+    <string name="sup_reader">Чтение драфта: пузырь сам заполняет баны и пики</string>
+    <string name="reader_sup_lead">Чтение драфта входит в Bubble Supporter.</string>
 </resources>

@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android akan meminta untuk berkongsi skrin. Pilih untuk berkongsi satu apl, kemudian Brawl Stars. Gelembung membaca ban dan pilihan pada telefon anda: tiada apa-apa dirakam atau dihantar.</string>
     <string name="reader_explain_go">Teruskan</string>
     <string name="reader_not_now">Bukan sekarang</string>
+    <string name="sup_reader">Pembaca draf: gelembung mengisi ban dan pilihan sendiri</string>
+    <string name="reader_sup_lead">Pembaca draf datang bersama Bubble Supporter.</string>
 </resources>

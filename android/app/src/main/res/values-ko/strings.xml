@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android가 화면 공유를 물어봐요. 앱 하나만 공유를 고른 뒤 Brawl Stars를 선택하세요. 버블은 밴과 픽을 휴대폰 안에서 읽어요: 아무것도 녹화하거나 보내지 않아요.</string>
     <string name="reader_explain_go">계속</string>
     <string name="reader_not_now">나중에</string>
+    <string name="sup_reader">드래프트 읽기: 버블이 밴과 픽을 알아서 채워요</string>
+    <string name="reader_sup_lead">드래프트 읽기는 Bubble Supporter 혜택이에요.</string>
 </resources>

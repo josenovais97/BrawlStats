@@ -2334,6 +2334,22 @@ class BubbleService : Service() {
             handler.post { reader.askNow() }
         }
 
+        /** Not a Supporter: the Supporter page, led by the reader. */
+        @JavascriptInterface
+        fun readerUnlock() {
+            handler.post {
+                runCatching {
+                    startActivity(
+                        Intent(this@BubbleService, SupporterActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            .putExtra("from", "reader")
+                            .putExtra("lead", getString(R.string.reader_sup_lead)),
+                    )
+                }
+                Stats.event(this@BubbleService, "app_reader_unlock")
+            }
+        }
+
         /** The page's hook is in: send it the board as it stands. */
         @JavascriptInterface
         fun readerReady() {

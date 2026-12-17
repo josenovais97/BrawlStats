@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android จะขอแชร์หน้าจอ เลือกแชร์แอปเดียว แล้วเลือก Brawl Stars บับเบิลอ่านการแบนและการเลือกบนโทรศัพท์ของคุณ: ไม่มีการบันทึกหรือส่งอะไรออกไป</string>
     <string name="reader_explain_go">ต่อไป</string>
     <string name="reader_not_now">ไว้ทีหลัง</string>
+    <string name="sup_reader">ตัวอ่านดราฟต์: บับเบิลกรอกการแบนและการเลือกให้เอง</string>
+    <string name="reader_sup_lead">ตัวอ่านดราฟต์มาพร้อม Bubble Supporter</string>
 </resources>

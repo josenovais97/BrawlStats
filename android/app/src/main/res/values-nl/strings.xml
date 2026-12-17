@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android vraagt of je je scherm wilt delen. Kies ervoor één app te delen en dan Brawl Stars. De bubbel leest de bans en picks op je telefoon: er wordt niets opgenomen of verstuurd.</string>
     <string name="reader_explain_go">Doorgaan</string>
     <string name="reader_not_now">Niet nu</string>
+    <string name="sup_reader">Draftlezer: de bubbel vult bans en picks zelf in</string>
+    <string name="reader_sup_lead">De draftlezer hoort bij Bubble Supporter.</string>
 </resources>

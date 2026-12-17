@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android zapyta o udostępnienie ekranu. Wybierz udostępnienie jednej aplikacji, potem Brawl Stars. Bańka czyta bany i wybory na twoim telefonie: nic nie jest nagrywane ani wysyłane.</string>
     <string name="reader_explain_go">Dalej</string>
     <string name="reader_not_now">Nie teraz</string>
+    <string name="sup_reader">Czytnik draftu: bańka sama uzupełnia bany i wybory</string>
+    <string name="reader_sup_lead">Czytnik draftu jest w Bubble Supporter.</string>
 </resources>

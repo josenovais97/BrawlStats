@@ -1197,4 +1197,6 @@
     <string name="reader_explain_app">Android 会请求共享屏幕。选择只共享一个应用，然后选 Brawl Stars。悬浮球在你的手机上读取禁用和选择：不录制，也不发送任何内容。</string>
     <string name="reader_explain_go">继续</string>
     <string name="reader_not_now">以后再说</string>
+    <string name="sup_reader">选角读取：悬浮球自动填入禁用和选择</string>
+    <string name="reader_sup_lead">选角读取是 Bubble Supporter 的功能。</string>
 </resources>

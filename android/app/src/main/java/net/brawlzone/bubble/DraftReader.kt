@@ -165,6 +165,8 @@ class DraftReader(
     private var lastDraftAt = 0L
     private var inDraft = false
     private var covered = false
+    /** This reader's run, so the page can tell draft 1 of today from draft 1 of an hour ago. */
+    private val run = java.lang.Long.toString(System.currentTimeMillis(), 36)
     private var lastSig: IntArray? = null
     private var lastFull = 0L
     private var emptyReads = 0
@@ -172,6 +174,8 @@ class DraftReader(
     /** The frame the board was last read from, for learning a correction. */
     @Volatile
     private var lastImage: DraftCore.Image? = null
+    /** Our windows in that frame: nothing under them is learned. */
+    private var lastMine: List<DraftCore.Rect> = emptyList()
 
     /**
      * Whether our own windows are in the frames: yes when the whole screen is
@@ -181,6 +185,7 @@ class DraftReader(
      */
     @Volatile
     private var overlaysInFrame: Boolean? = null
+    private var brightLooks = 0
 
     @Volatile
     private var lastPayload: String? = null
@@ -345,39 +350,59 @@ class DraftReader(
         if (running) return
         running = true
         setStatus(if (vision.ready) Status.WAITING else Status.PREPARING)
-        work.removeCallbacks(tick)
-        work.post(tick)
+        main.removeCallbacks(tick)
+        main.post(tick)
     }
 
+    /** Where our windows are, taken on the main thread (views are not to be touched from the reader's). */
+    private class Scene(val w: Int, val h: Int, val dpi: Int, val overlays: List<Rect>, val panel: Rect?)
+
+    private fun scene(): Scene {
+        val (w, h, dpi) = host.screen()
+        return Scene(w, h, dpi, runCatching { host.overlays() }.getOrDefault(emptyList()), runCatching { host.panelRect() }.getOrNull())
+    }
+
+    @Volatile
+    private var busy = false
+
+    /** On the main thread: the scene now, then the read on the reader's thread; one read at a time. */
     private val tick: Runnable = object : Runnable {
         override fun run() {
             if (!running) return
-            runCatching { readOnce(force = false) }.onFailure { Log.w(TAG, "read failed", it) }
-            work.postDelayed(this, if (inDraft) TICK_DRAFT_MS else TICK_IDLE_MS)
+            if (!busy) {
+                busy = true
+                val scene = scene()
+                work.post {
+                    runCatching { readOnce(scene, force = false) }.onFailure { Log.w(TAG, "read failed", it) }
+                    busy = false
+                }
+            }
+            main.postDelayed(this, if (inDraft) TICK_DRAFT_MS else TICK_IDLE_MS)
         }
     }
 
     /** "Read now" from the panel: our windows out of the way for one fresh frame. */
     fun readNow() {
         if (session?.live != true) return
-        main.post {
-            host.hideOverlays(true)
-            main.postDelayed({
-                work.post {
-                    runCatching { readOnce(force = true, clear = true) }
-                    main.post { host.hideOverlays(false) }
-                }
-            }, 140L)
-        }
+        val scene = scene()
+        host.hideOverlays(true)
+        main.postDelayed({
+            work.post {
+                runCatching { readOnce(scene, force = true, clear = true) }
+                main.post { host.hideOverlays(false) }
+            }
+        }, 160L)
+        // Back whatever happens to the read.
+        main.postDelayed({ host.hideOverlays(false) }, 1500L)
     }
 
     private fun screenOn(): Boolean = context.getSystemService(PowerManager::class.java)?.isInteractive != false
 
-    private fun readOnce(force: Boolean, clear: Boolean = false) {
+    private fun readOnce(scene: Scene, force: Boolean, clear: Boolean = false) {
         val s = session ?: return
         if (!s.live || !s.visible || !screenOn() || !vision.ready) return
-        val (w, h, dpi) = host.screen()
-        s.ensureSize(w, h, dpi)
+        val w = scene.w
+        s.ensureSize(scene.w, scene.h, scene.dpi)
         val now = SystemClock.elapsedRealtime()
         val image = s.latest { sampler ->
             val sig = signature(sampler)
@@ -385,18 +410,24 @@ class DraftReader(
             lastSig = sig
             !same || now - lastFull > REFRESH_MS
         } ?: run {
-            if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
+            // The same picture as the last read: a draft on screen is still on screen.
+            if (s.unchanged && inDraft) lastDraftAt = now
+            else if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
             return
         }
         lastFull = now
         val reading = vision.read(image)
         if (reading == null) {
-            if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
+            // Our own panel over the draft (the whole screen shared): the draft is
+            // still on, only hidden from us. Closing the panel is not a new draft.
+            val panelOver = scene.panel != null && overlaysInFrame != false
+            if (inDraft && panelOver) lastDraftAt = now
+            else if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
             return
         }
         // A frame with our panel in it tells which kind of sharing this is.
         val scale = image.width.toFloat() / w.coerceAtLeast(1)
-        host.panelRect()?.let { panel ->
+        scene.panel?.let { panel ->
             val r = DraftCore.Rect(
                 (panel.left * scale).toInt().coerceIn(0, image.width - 1),
                 (panel.top * scale).toInt().coerceIn(0, image.height - 1),
@@ -404,17 +435,26 @@ class DraftReader(
                 (panel.bottom * scale).toInt().coerceIn(1, image.height),
             )
             if (r.width > 20 && r.height > 20) {
+                // The panel is dark: dark where it stands means it is in the frame.
+                // Taken as "not in the frame" only after three bright looks in a row,
+                // since reading under the panel is the mistake that costs.
                 val dark = DraftCore.darkFraction(image, r)
-                if (dark >= 0.70f) overlaysInFrame = true else if (dark < 0.30f) overlaysInFrame = false
+                if (dark >= 0.70f) {
+                    overlaysInFrame = true
+                    brightLooks = 0
+                } else if (dark < 0.25f && ++brightLooks >= 3) {
+                    overlaysInFrame = false
+                }
             }
         }
-        val mine = if (clear || overlaysInFrame == false) emptyList() else host.overlays().map {
+        val mine = if (clear || overlaysInFrame == false) emptyList() else scene.overlays.map {
             DraftCore.Rect((it.left * scale).toInt(), (it.top * scale).toInt(), (it.right * scale).toInt(), (it.bottom * scale).toInt())
         }
         if (!inDraft && now - lastDraftAt > NEW_DRAFT_GAP_MS) newDraft()
         inDraft = true
         lastDraftAt = now
         lastImage = image
+        lastMine = mine
         apply(reading, mine)
     }
 
@@ -538,6 +578,7 @@ class DraftReader(
 
     private fun payload(): String = JSONObject()
         .put("v", 1)
+        .put("run", run)
         .put("status", status.key)
         .put("draft", draft)
         .put("seq", ++seq)
@@ -591,6 +632,16 @@ class DraftReader(
         work.post {
             if (draftId != draft) return@post
             val image = lastImage ?: return@post
+            val at = DraftLayout.locate(image)
+            val rect = when (kind) {
+                "bans" -> at.bans
+                "allies" -> at.allies
+                else -> at.enemies
+            }.getOrNull(index) ?: return@post
+            if (overlaps(rect, lastMine)) {
+                Log.i(TAG, "learn skipped: $kind[$index] was under our own window")
+                return@post
+            }
             if (vision.learn(image, kind, index, brawlerId, draftId.toLong())) {
                 val slots = when (kind) {
                     "bans" -> bans
