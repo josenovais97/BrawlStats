@@ -317,7 +317,17 @@ class DraftReader(
 
     // ---- reference art -----------------------------------------------------
 
-    private fun roster(): List<Int> = runCatching { Battles.meta(context).brawlers.keys.toList() }.getOrDefault(emptyList())
+    /**
+     * Every brawler there is (the site's list, kept on the phone), plus any
+     * the battle log named: on the reader's thread, since the list may need
+     * fetching the first time.
+     */
+    private fun roster(): List<Int> {
+        if (Brawlers.stale(context)) runCatching { Brawlers.fetch(context) }
+        val all = runCatching { Brawlers.all(context).map { it.id } }.getOrDefault(emptyList())
+        val played = runCatching { Battles.meta(context).brawlers.keys.toList() }.getOrDefault(emptyList())
+        return all + played
+    }
 
     private val extraRoster = java.util.Collections.synchronizedSet(HashSet<Int>())
 
@@ -596,6 +606,8 @@ class DraftReader(
     private fun push() {
         val json = payload()
         lastPayload = json
+        // Test builds: every board in the log, for the emulator check.
+        if (BuildConfig.BUILD_TYPE == "qa") Log.i(TAG, "payload $json")
         main.post { host.toPage(json) }
     }
 
