@@ -288,6 +288,21 @@ const pl: UiStrings = {
   'worth.line': "{a}% wygranych z nim · {b}% bez",
   'worth.caveat': "Gracze na poziomie 11 z podobnymi pucharami na tym zadymiarzu, ostatnie 3 tygodnie. Pokazuje, kto wygrywa częściej, a nie dlaczego.",
   'worth.none': "Jeszcze za mało graczy do porównania.",
+  // App 2.4: the draft reader.
+  'reader.title': "Czytnik draftu",
+  'reader.locked': "Sam uzupełnia bany i wybory. Bubble Supporter.",
+  'reader.unlock': "Chcę",
+  'reader.offLine': "Sam uzupełnia bany i wybory",
+  'reader.turnOn': "Włącz",
+  'reader.turnOff': "Wyłącz",
+  'reader.consent': "Odpowiedz Androidowi, aby zacząć",
+  'reader.stopped': "Wstrzymany",
+  'reader.start': "Start",
+  'reader.preparing': "Przygotowanie… {n}%",
+  'reader.waiting': "Włączony, czeka na draft",
+  'reader.reading': "Czyta draft",
+  'reader.covered': "Część pól jest pod tym panelem",
+  'reader.now': "Czytaj teraz",
 };
 
 export default pl;

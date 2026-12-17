@@ -288,6 +288,21 @@ const ru: UiStrings = {
   'worth.line': "{a}% побед с ним · {b}% без",
   'worth.caveat': "Игроки на 11-м уровне с похожими кубками на этом бойце, последние 3 недели. Показывает, кто чаще побеждает, а не почему.",
   'worth.none': "Пока мало игроков для сравнения.",
+  // App 2.4: the draft reader.
+  'reader.title': "Чтение драфта",
+  'reader.locked': "Само заполняет баны и пики. Bubble Supporter.",
+  'reader.unlock': "Хочу",
+  'reader.offLine': "Само заполняет баны и пики",
+  'reader.turnOn': "Включить",
+  'reader.turnOff': "Выключить",
+  'reader.consent': "Ответь Android, чтобы начать",
+  'reader.stopped': "Пауза",
+  'reader.start': "Начать",
+  'reader.preparing': "Подготовка… {n}%",
+  'reader.waiting': "Включено, ждёт драфт",
+  'reader.reading': "Читает драфт",
+  'reader.covered': "Часть слотов под этой панелью",
+  'reader.now': "Прочитать",
 };
 
 export default ru;

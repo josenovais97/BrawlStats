@@ -309,6 +309,21 @@ export const UI_EN = {
   'worth.line': "{a}% wins with it · {b}% without",
   'worth.caveat': "Players at power 11 with similar trophies on this brawler, last 3 weeks. It shows who wins more, not why.",
   'worth.none': "Not enough players to compare yet.",
+  // App 2.4: the draft reader.
+  'reader.title': "Draft reader",
+  'reader.locked': "Fills in bans and picks by itself. Bubble Supporter.",
+  'reader.unlock': "Get it",
+  'reader.offLine': "Fills in bans and picks by itself",
+  'reader.turnOn': "Turn on",
+  'reader.turnOff': "Turn off",
+  'reader.consent': "Answer Android to start",
+  'reader.stopped': "Paused",
+  'reader.start': "Start",
+  'reader.preparing': "Getting ready… {n}%",
+  'reader.waiting': "On, waiting for a draft",
+  'reader.reading': "Reading the draft",
+  'reader.covered': "Some slots are under this panel",
+  'reader.now': "Read now",
 } as const;
 
 export type UiKey = keyof typeof UI_EN;

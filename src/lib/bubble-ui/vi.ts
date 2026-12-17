@@ -288,6 +288,21 @@ const vi: UiStrings = {
   'worth.line': "{a}% thắng khi có · {b}% khi không",
   'worth.caveat': "Người chơi ở cấp 11 có cúp gần nhau trên brawler này, 3 tuần qua. Cho thấy ai thắng nhiều hơn, không phải vì sao.",
   'worth.none': "Chưa đủ người chơi để so sánh.",
+  // App 2.4: the draft reader.
+  'reader.title': "Đọc lượt chọn",
+  'reader.locked': "Tự điền lượt cấm và lượt chọn. Bubble Supporter.",
+  'reader.unlock': "Nhận",
+  'reader.offLine': "Tự điền lượt cấm và lượt chọn",
+  'reader.turnOn': "Bật",
+  'reader.turnOff': "Tắt",
+  'reader.consent': "Trả lời Android để bắt đầu",
+  'reader.stopped': "Tạm dừng",
+  'reader.start': "Bắt đầu",
+  'reader.preparing': "Đang chuẩn bị… {n}%",
+  'reader.waiting': "Đang bật, chờ lượt chọn",
+  'reader.reading': "Đang đọc lượt chọn",
+  'reader.covered': "Một số ô nằm dưới bảng này",
+  'reader.now': "Đọc ngay",
 };
 
 export default vi;

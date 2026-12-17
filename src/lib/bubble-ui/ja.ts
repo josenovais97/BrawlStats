@@ -288,6 +288,21 @@ const ja: UiStrings = {
   'worth.line': "所持で勝率 {a}% · なしで {b}%",
   'worth.caveat': "このキャラでトロフィーが近いパワー11のプレイヤー、直近3週間。誰がより勝っているかを示すもので、理由ではありません。",
   'worth.none': "比較できるプレイヤーがまだ足りません。",
+  // App 2.4: the draft reader.
+  'reader.title': "ドラフト読み取り",
+  'reader.locked': "バンとピックを自動で入力。Bubble Supporter。",
+  'reader.unlock': "入手",
+  'reader.offLine': "バンとピックを自動で入力",
+  'reader.turnOn': "オン",
+  'reader.turnOff': "オフ",
+  'reader.consent': "Android の確認に答えて開始",
+  'reader.stopped': "一時停止中",
+  'reader.start': "開始",
+  'reader.preparing': "準備中… {n}%",
+  'reader.waiting': "オン、ドラフト待ち",
+  'reader.reading': "ドラフトを読み取り中",
+  'reader.covered': "このパネルの下に隠れた枠があります",
+  'reader.now': "今すぐ読む",
 };
 
 export default ja;

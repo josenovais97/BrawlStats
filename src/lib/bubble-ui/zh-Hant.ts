@@ -288,6 +288,21 @@ const zhHant: UiStrings = {
   'worth.line': "擁有時勝率 {a}% · 沒有時 {b}%",
   'worth.caveat': "該英雄上獎盃相近的 11 級玩家，最近 3 週。只說明誰贏得更多，不說明原因。",
   'worth.none': "還沒有足夠的玩家可以比較。",
+  // App 2.4: the draft reader.
+  'reader.title': "選角讀取",
+  'reader.locked': "自動填入禁用和選擇。Bubble Supporter。",
+  'reader.unlock': "取得",
+  'reader.offLine': "自動填入禁用和選擇",
+  'reader.turnOn': "開啟",
+  'reader.turnOff': "關閉",
+  'reader.consent': "回應 Android 的提示即可開始",
+  'reader.stopped': "已暫停",
+  'reader.start': "開始",
+  'reader.preparing': "準備中… {n}%",
+  'reader.waiting': "已開啟，等待選角",
+  'reader.reading': "正在讀取選角",
+  'reader.covered': "有些位置在這個面板下面",
+  'reader.now': "立即讀取",
 };
 
 export default zhHant;

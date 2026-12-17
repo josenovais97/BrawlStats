@@ -288,6 +288,21 @@ const nl: UiStrings = {
   'worth.line': "{a}% winst ermee · {b}% zonder",
   'worth.caveat': "Spelers op level 11 met vergelijkbare trofeeën op deze brawler, laatste 3 weken. Laat zien wie meer wint, niet waarom.",
   'worth.none': "Nog niet genoeg spelers om te vergelijken.",
+  // App 2.4: the draft reader.
+  'reader.title': "Draftlezer",
+  'reader.locked': "Vult bans en picks zelf in. Bubble Supporter.",
+  'reader.unlock': "Hebben",
+  'reader.offLine': "Vult bans en picks zelf in",
+  'reader.turnOn': "Aanzetten",
+  'reader.turnOff': "Uitzetten",
+  'reader.consent': "Beantwoord Android om te starten",
+  'reader.stopped': "Gepauzeerd",
+  'reader.start': "Starten",
+  'reader.preparing': "Klaarmaken… {n}%",
+  'reader.waiting': "Aan, wacht op een draft",
+  'reader.reading': "Leest de draft",
+  'reader.covered': "Sommige vakken zitten onder dit paneel",
+  'reader.now': "Nu lezen",
 };
 
 export default nl;

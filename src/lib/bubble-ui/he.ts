@@ -288,6 +288,21 @@ const he: UiStrings = {
   'worth.line': "{a}% ניצחונות איתו · {b}% בלעדיו",
   'worth.caveat': "שחקנים ברמה 11 עם גביעים דומים על הבראולר הזה, 3 השבועות האחרונים. מראה מי מנצח יותר, לא למה.",
   'worth.none': "עוד אין מספיק שחקנים להשוואה.",
+  // App 2.4: the draft reader.
+  'reader.title': "קורא הדראפט",
+  'reader.locked': "ממלא חסימות ובחירות בעצמו. Bubble Supporter.",
+  'reader.unlock': "לקבל",
+  'reader.offLine': "ממלא חסימות ובחירות בעצמו",
+  'reader.turnOn': "הפעלה",
+  'reader.turnOff': "כיבוי",
+  'reader.consent': "ענה ל-Android כדי להתחיל",
+  'reader.stopped': "מושהה",
+  'reader.start': "התחל",
+  'reader.preparing': "מתכונן… {n}%",
+  'reader.waiting': "פועל, מחכה לדראפט",
+  'reader.reading': "קורא את הדראפט",
+  'reader.covered': "חלק מהמקומות מתחת ללוח הזה",
+  'reader.now': "קרא עכשיו",
 };
 
 export default he;

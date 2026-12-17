@@ -288,6 +288,21 @@ const fi: UiStrings = {
   'worth.line': "{a} % voittoja sen kanssa · {b} % ilman",
   'worth.caveat': "Pelaajat tasolla 11, joilla on samanlaiset pokaalit tällä brawlerilla, viimeiset 3 viikkoa. Näyttää, kuka voittaa enemmän, ei miksi.",
   'worth.none': "Ei vielä tarpeeksi pelaajia vertailuun.",
+  // App 2.4: the draft reader.
+  'reader.title': "Draftin lukija",
+  'reader.locked': "Täyttää bannit ja valinnat itse. Bubble Supporter.",
+  'reader.unlock': "Hanki",
+  'reader.offLine': "Täyttää bannit ja valinnat itse",
+  'reader.turnOn': "Päälle",
+  'reader.turnOff': "Pois",
+  'reader.consent': "Vastaa Androidille aloittaaksesi",
+  'reader.stopped': "Tauolla",
+  'reader.start': "Aloita",
+  'reader.preparing': "Valmistellaan… {n} %",
+  'reader.waiting': "Päällä, odottaa draftia",
+  'reader.reading': "Lukee draftia",
+  'reader.covered': "Osa paikoista on tämän paneelin alla",
+  'reader.now': "Lue nyt",
 };
 
 export default fi;

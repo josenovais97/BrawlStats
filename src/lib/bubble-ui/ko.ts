@@ -288,6 +288,21 @@ const ko: UiStrings = {
   'worth.line': "보유 시 승률 {a}% · 없을 때 {b}%",
   'worth.caveat': "이 브롤러에서 트로피가 비슷한 파워 11 플레이어, 최근 3주. 누가 더 이기는지 보여줄 뿐 이유는 아니에요.",
   'worth.none': "아직 비교할 플레이어가 부족해요.",
+  // App 2.4: the draft reader.
+  'reader.title': "드래프트 읽기",
+  'reader.locked': "밴과 픽을 알아서 채워요. Bubble Supporter.",
+  'reader.unlock': "받기",
+  'reader.offLine': "밴과 픽을 알아서 채워요",
+  'reader.turnOn': "켜기",
+  'reader.turnOff': "끄기",
+  'reader.consent': "시작하려면 Android에 답하세요",
+  'reader.stopped': "일시 정지",
+  'reader.start': "시작",
+  'reader.preparing': "준비 중… {n}%",
+  'reader.waiting': "켜짐, 드래프트 대기 중",
+  'reader.reading': "드래프트 읽는 중",
+  'reader.covered': "이 패널 아래에 가려진 칸이 있어요",
+  'reader.now': "지금 읽기",
 };
 
 export default ko;

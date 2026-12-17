@@ -288,6 +288,21 @@ const de: UiStrings = {
   'worth.line': "{a}% Siege damit · {b}% ohne",
   'worth.caveat': "Spieler auf Stufe 11 mit ähnlichen Trophäen auf diesem Brawler, letzte 3 Wochen. Zeigt, wer mehr gewinnt, nicht warum.",
   'worth.none': "Noch zu wenige Spieler zum Vergleichen.",
+  // App 2.4: the draft reader.
+  'reader.title': "Draft-Leser",
+  'reader.locked': "Trägt Bans und Picks selbst ein. Bubble Supporter.",
+  'reader.unlock': "Holen",
+  'reader.offLine': "Trägt Bans und Picks selbst ein",
+  'reader.turnOn': "Einschalten",
+  'reader.turnOff': "Ausschalten",
+  'reader.consent': "Antworte Android, um zu starten",
+  'reader.stopped': "Pausiert",
+  'reader.start': "Starten",
+  'reader.preparing': "Wird vorbereitet… {n} %",
+  'reader.waiting': "An, wartet auf einen Draft",
+  'reader.reading': "Liest den Draft",
+  'reader.covered': "Einige Felder liegen unter diesem Panel",
+  'reader.now': "Jetzt lesen",
 };
 
 export default de;

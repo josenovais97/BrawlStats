@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { useBans } from '@/components/bubble/bans-data';
 import { panelBracket } from '@/components/bubble/bracket-data';
 import { useBubbleAccount } from '@/components/bubble/use-bubble-account';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { recall, remember, STORED_MAP, STORED_MODE, useModeLabel } from '@/components/bubble/panel-chips';
 import { sitePrefix } from '@/components/bubble/panel-counters';
@@ -16,6 +16,8 @@ import { appQuest, panelTrack } from '@/lib/panel-telemetry';
 import { slugify } from '@/lib/slugs';
 import type { PanelMap, PanelMode } from '@/components/bubble/panel-tiers';
 import { bestOnMap, useMyStats } from '@/components/bubble/panel-mine';
+import { ReaderBar, useDraftReader } from '@/components/bubble/panel-reader';
+import { correctedSlot, mergeReading, type Board, type ReaderPayload, type ReadPart } from '@/lib/draft-reader';
 
 /**
  * The draft board, at overlay scale.
@@ -160,6 +162,54 @@ export function PanelDraft({
 
   const currentMode = withMaps.find((m) => m.key === mode) ?? null;
 
+  /*
+   * The draft reader (app 2.4): the board fills itself in from the screen.
+   * What the reader put there is replaced by its next reading; what the
+   * player entered stays, and what they took off is not put back.
+   */
+  const boardRef = useRef<Board>({ bans: [], allies: [], enemies: [], mine: null });
+  const partRef = useRef<ReadPart | null>(null);
+  const rejectedRef = useRef<Set<number>>(new Set());
+  useEffect(() => {
+    boardRef.current = { ...picked, mine };
+  }, [picked, mine]);
+  const onReading = useCallback(
+    (p: ReaderPayload) => {
+      if (p.status !== 'draft' && p.status !== 'waiting') return;
+      const { board, part, reset } = mergeReading(boardRef.current, partRef.current, p, rejectedRef.current);
+      if (reset) rejectedRef.current = new Set();
+      partRef.current = part;
+      boardRef.current = board;
+      const same = (a: number[], b: number[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+      setPicked((prev) =>
+        same(prev.bans, board.bans) && same(prev.allies, board.allies) && same(prev.enemies, board.enemies)
+          ? prev
+          : { bans: board.bans, allies: board.allies, enemies: board.enemies },
+      );
+      setMine(board.mine);
+      if (reset) {
+        setPicking(null);
+        setInspect(null);
+      }
+      // The map, once the player has named it for this plate before.
+      if (p.status === 'draft' && p.map) {
+        for (const m of withMaps) {
+          const found = m.maps.find((x) => x.mapName === p.map);
+          if (!found) continue;
+          setMode(m.key);
+          setMap((prev) => (prev?.mapName === found.mapName ? prev : found));
+          setChanging(false);
+          setPickingMode(false);
+          break;
+        }
+      }
+    },
+    [withMaps],
+  );
+  const rosterIds = useMemo(() => roster.map((b) => b.brawlerId), [roster]);
+  const reader = useDraftReader(rosterIds, onReading);
+  const reading = reader.status === 'draft' && reader.payload !== null;
+
   /* The draft in progress, so closing the bubble does not empty the board. */
   useEffect(() => {
     /*
@@ -191,6 +241,7 @@ export function PanelDraft({
         allies?: number[];
         enemies?: number[];
         mine?: number | null;
+        rp?: ReadPart | null;
       };
       if (!saved.map || Date.now() - (saved.at ?? 0) > DRAFT_TTL_MS) {
         fallBack();
@@ -215,6 +266,7 @@ export function PanelDraft({
           enemies: saved.enemies ?? [],
         });
         setMine(typeof saved.mine === 'number' ? saved.mine : null);
+        partRef.current = saved.rp && typeof saved.rp.draft === 'string' ? saved.rp : null;
         return;
       }
     } catch {
@@ -229,7 +281,7 @@ export function PanelDraft({
     try {
       window.localStorage.setItem(
         STORED_DRAFT,
-        JSON.stringify({ map: map.mapName, at: Date.now(), ...picked, mine }),
+        JSON.stringify({ map: map.mapName, at: Date.now(), ...picked, mine, rp: partRef.current }),
       );
     } catch {
       // ignored
@@ -327,6 +379,12 @@ export function PanelDraft({
     // answer, and that is a consequence of the tap, not of the fetch.
     setPicks(null);
     setSafe([]);
+    if (reading && reader.payload) {
+      // The draft being read is on this map: the board stays, and the reader
+      // files the plate on screen under it, so the next draft here needs no tap.
+      reader.plate(reader.payload.draft, m.mode, m.mapName);
+      return;
+    }
     setPicked({ bans: [], allies: [], enemies: [] });
     setMine(null);
   };
@@ -343,6 +401,12 @@ export function PanelDraft({
   const add = (slot: Slot, id: number) => {
     // A brawler entered anywhere on the board can no longer be your pick.
     if (mine === id) setMine(null);
+    // Reading a draft: the one slot this fills is learned, so it reads next time.
+    if (reading && reader.payload) {
+      const index = correctedSlot(reader.payload, slot, rejectedRef.current);
+      if (index !== null) reader.learn(reader.payload.draft, slot, index, id);
+    }
+    rejectedRef.current.delete(id);
     setPicked((prev) => {
       // One brawler, one place. A pick cannot also be a ban, and the game
       // would not offer it twice.
@@ -371,8 +435,14 @@ export function PanelDraft({
     setQuery('');
   };
 
-  const remove = (slot: Slot, id: number) =>
+  const remove = (slot: Slot, id: number) => {
+    // Taken off after the reader put it there: the reader got it wrong, so it stays off.
+    const read = partRef.current;
+    if (read && (read.bans.includes(id) || read.allies.includes(id) || read.enemies.includes(id) || read.mine === id)) {
+      rejectedRef.current.add(id);
+    }
     setPicked((prev) => ({ ...prev, [slot]: prev[slot].filter((x) => x !== id) }));
+  };
 
   const taken = new Set([...picked.bans, ...picked.allies, ...picked.enemies]);
 
@@ -484,6 +554,7 @@ export function PanelDraft({
 
   return (
     <div className="space-y-2">
+      <ReaderBar reader={reader} />
       {/*
         The selector folds away once it has done its job.
 

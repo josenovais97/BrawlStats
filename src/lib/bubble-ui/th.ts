@@ -288,6 +288,21 @@ const th: UiStrings = {
   'worth.line': "ชนะ {a}% เมื่อมี · {b}% เมื่อไม่มี",
   'worth.caveat': "ผู้เล่นพาวเวอร์ 11 ที่มีถ้วยรางวัลใกล้กันในบรอลเลอร์ตัวนี้ 3 สัปดาห์ล่าสุด แสดงว่าใครชนะมากกว่า ไม่ใช่เหตุผล",
   'worth.none': "ยังมีผู้เล่นไม่พอให้เปรียบเทียบ",
+  // App 2.4: the draft reader.
+  'reader.title': "ตัวอ่านดราฟต์",
+  'reader.locked': "กรอกการแบนและการเลือกให้เอง Bubble Supporter",
+  'reader.unlock': "รับเลย",
+  'reader.offLine': "กรอกการแบนและการเลือกให้เอง",
+  'reader.turnOn': "เปิด",
+  'reader.turnOff': "ปิด",
+  'reader.consent': "ตอบ Android เพื่อเริ่ม",
+  'reader.stopped': "หยุดชั่วคราว",
+  'reader.start': "เริ่ม",
+  'reader.preparing': "กำลังเตรียม… {n}%",
+  'reader.waiting': "เปิดอยู่ รอดราฟต์",
+  'reader.reading': "กำลังอ่านดราฟต์",
+  'reader.covered': "บางช่องอยู่ใต้แผงนี้",
+  'reader.now': "อ่านเลย",
 };
 
 export default th;

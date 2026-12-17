@@ -288,6 +288,21 @@ const ms: UiStrings = {
   'worth.line': "{a}% menang dengannya · {b}% tanpa",
   'worth.caveat': "Pemain pada tahap 11 dengan trofi serupa pada brawler ini, 3 minggu lepas. Ia menunjukkan siapa menang lebih banyak, bukan sebabnya.",
   'worth.none': "Belum cukup pemain untuk dibandingkan.",
+  // App 2.4: the draft reader.
+  'reader.title': "Pembaca draf",
+  'reader.locked': "Mengisi ban dan pilihan sendiri. Bubble Supporter.",
+  'reader.unlock': "Dapatkan",
+  'reader.offLine': "Mengisi ban dan pilihan sendiri",
+  'reader.turnOn': "Hidupkan",
+  'reader.turnOff': "Matikan",
+  'reader.consent': "Jawab Android untuk mula",
+  'reader.stopped': "Dijeda",
+  'reader.start': "Mula",
+  'reader.preparing': "Menyediakan… {n}%",
+  'reader.waiting': "Hidup, menunggu draf",
+  'reader.reading': "Membaca draf",
+  'reader.covered': "Ada slot di bawah panel ini",
+  'reader.now': "Baca sekarang",
 };
 
 export default ms;

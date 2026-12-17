@@ -288,6 +288,21 @@ const ar: UiStrings = {
   'worth.line': "{a}% فوز معه · {b}% بدونه",
   'worth.caveat': "لاعبون بالقوة 11 وبكؤوس متقاربة على هذا المقاتل، آخر 3 أسابيع. يوضح من يفوز أكثر، لا السبب.",
   'worth.none': "لا يوجد لاعبون كافون للمقارنة بعد.",
+  // App 2.4: the draft reader.
+  'reader.title': "قارئ الاختيارات",
+  'reader.locked': "يملأ الحظر والاختيارات بنفسه. Bubble Supporter.",
+  'reader.unlock': "احصل عليه",
+  'reader.offLine': "يملأ الحظر والاختيارات بنفسه",
+  'reader.turnOn': "تشغيل",
+  'reader.turnOff': "إيقاف",
+  'reader.consent': "أجب Android للبدء",
+  'reader.stopped': "متوقف مؤقتًا",
+  'reader.start': "ابدأ",
+  'reader.preparing': "جارٍ التجهيز… {n}%",
+  'reader.waiting': "يعمل، بانتظار الاختيارات",
+  'reader.reading': "يقرأ الاختيارات",
+  'reader.covered': "بعض الخانات تحت هذه اللوحة",
+  'reader.now': "اقرأ الآن",
 };
 
 export default ar;

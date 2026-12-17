@@ -288,6 +288,21 @@ const zhHans: UiStrings = {
   'worth.line': "拥有时胜率 {a}% · 没有时 {b}%",
   'worth.caveat': "该英雄上奖杯相近的 11 级玩家，最近 3 周。只说明谁赢得更多，不说明原因。",
   'worth.none': "还没有足够的玩家可以比较。",
+  // App 2.4: the draft reader.
+  'reader.title': "选角读取",
+  'reader.locked': "自动填入禁用和选择。Bubble Supporter。",
+  'reader.unlock': "获取",
+  'reader.offLine': "自动填入禁用和选择",
+  'reader.turnOn': "开启",
+  'reader.turnOff': "关闭",
+  'reader.consent': "回应 Android 的提示即可开始",
+  'reader.stopped': "已暂停",
+  'reader.start': "开始",
+  'reader.preparing': "准备中… {n}%",
+  'reader.waiting': "已开启，等待选角",
+  'reader.reading': "正在读取选角",
+  'reader.covered': "有些位置在这个面板下面",
+  'reader.now': "立即读取",
 };
 
 export default zhHans;

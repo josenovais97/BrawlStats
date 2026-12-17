@@ -288,6 +288,21 @@ const tr: UiStrings = {
   'worth.line': "Varken %{a} galibiyet · yokken %{b}",
   'worth.caveat': "Bu savaşçıda benzer kupalara sahip 11. seviye oyuncular, son 3 hafta. Kimin daha çok kazandığını gösterir, nedenini değil.",
   'worth.none': "Karşılaştırmak için henüz yeterli oyuncu yok.",
+  // App 2.4: the draft reader.
+  'reader.title': "Draft okuyucu",
+  'reader.locked': "Yasakları ve seçimleri kendisi doldurur. Bubble Supporter.",
+  'reader.unlock': "Al",
+  'reader.offLine': "Yasakları ve seçimleri kendisi doldurur",
+  'reader.turnOn': "Aç",
+  'reader.turnOff': "Kapat",
+  'reader.consent': "Başlamak için Android'e yanıt ver",
+  'reader.stopped': "Duraklatıldı",
+  'reader.start': "Başlat",
+  'reader.preparing': "Hazırlanıyor… %{n}",
+  'reader.waiting': "Açık, draft bekleniyor",
+  'reader.reading': "Draft okunuyor",
+  'reader.covered': "Bazı yerler bu panelin altında",
+  'reader.now': "Şimdi oku",
 };
 
 export default tr;
