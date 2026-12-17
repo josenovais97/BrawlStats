@@ -1163,4 +1163,6 @@
     <string name="news_weekly">Cấm chọn hằng tuần: cùng 5 bản đồ cho mọi người, so điểm với bạn bè</string>
     <string name="news_redraft">Chọn lại trận thua: đổi một lượt chọn và xem cơ hội của bạn thay đổi ra sao</string>
     <string name="news_maps">Cấp bản đồ: thắng trên một bản đồ và nó lên cấp</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Người ủng hộ Bubble không bao giờ thấy quảng cáo</string>
 </resources>

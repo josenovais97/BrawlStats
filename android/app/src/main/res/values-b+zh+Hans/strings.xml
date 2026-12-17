@@ -1163,4 +1163,6 @@
     <string name="news_weekly">每周选人：所有人同样的 5 张地图，和好友比积分</string>
     <string name="news_redraft">输了重新选人：换掉一名英雄，看看胜率怎么变</string>
     <string name="news_maps">地图等级：在地图上获胜，它就会升级</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble 支持者永远不会看到广告</string>
 </resources>

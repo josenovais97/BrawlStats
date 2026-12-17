@@ -1163,4 +1163,6 @@
     <string name="news_weekly">Draft van de week: dezelfde 5 maps voor iedereen, en je vergelijkt je punten met je vrienden</string>
     <string name="news_redraft">Draft een verloren potje opnieuw: wissel één keuze en zie hoe je kans verandert</string>
     <string name="news_maps">Maplevels: win op een map en hij stijgt een level</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble-Supporters zien nooit advertenties</string>
 </resources>

@@ -1163,4 +1163,6 @@
     <string name="news_weekly">Draft da semana: os mesmos 5 mapas para todo mundo, e você compara os pontos com seus amigos</string>
     <string name="news_redraft">Refaça o draft de uma derrota: troque uma escolha e veja como sua chance muda</string>
     <string name="news_maps">Níveis de mapa: vença em um mapa e ele sobe de nível</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Apoiadores do Bubble nunca veem anúncios</string>
 </resources>

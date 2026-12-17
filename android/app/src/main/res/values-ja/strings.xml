@@ -1163,4 +1163,6 @@
     <string name="news_weekly">今週のドラフト：全員同じ5マップで、フレンドとポイントを比べよう</string>
     <string name="news_redraft">負けた試合のドラフトをやり直し：1体入れ替えて、勝率の変化を見よう</string>
     <string name="news_maps">マップレベル：マップで勝つとレベルが上がる</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble サポーターには広告が一切表示されません</string>
 </resources>

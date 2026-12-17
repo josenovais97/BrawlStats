@@ -1163,4 +1163,6 @@
     <string name="news_weekly">Viikon draft: samat 5 karttaa kaikille, ja vertaat pisteitä kavereidesi kanssa</string>
     <string name="news_redraft">Draftaa tappio uudelleen: vaihda yksi valinta ja katso, miten mahdollisuutesi muuttuu</string>
     <string name="news_maps">Karttojen tasot: voita kartalla, niin sen taso nousee</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble-tukijat eivät koskaan näe mainoksia</string>
 </resources>

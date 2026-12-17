@@ -1163,4 +1163,6 @@
     <string name="news_weekly">每週選角：所有人同樣的 5 張地圖，和好友比積分</string>
     <string name="news_redraft">輸了重新選角：換掉一名英雄，看看勝率怎麼變</string>
     <string name="news_maps">地圖等級：在地圖上獲勝，它就會升級</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble 支持者永遠不會看到廣告</string>
 </resources>

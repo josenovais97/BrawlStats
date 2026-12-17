@@ -1163,4 +1163,6 @@
     <string name="news_weekly">Haftanın Seçimi: herkes için aynı 5 harita, puanlarını arkadaşlarınla karşılaştır</string>
     <string name="news_redraft">Kaybettiğin maçı yeniden seç: bir seçimi değiştir, şansının nasıl değiştiğini gör</string>
     <string name="news_maps">Harita seviyeleri: bir haritada kazan, seviyesi yükselsin</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble Destekçileri hiç reklam görmez</string>
 </resources>

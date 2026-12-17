@@ -41,6 +41,14 @@ class BattleActivity : AppCompatActivity() {
     private lateinit var content: LinearLayout
     private lateinit var tag: String
     private var match: Battles.Match? = null
+    private var leaving = false
+
+    /** 2.3: leaving a match that was on screen is a pause for a full-screen ad (Ads.between). */
+    override fun finish() {
+        if (leaving || match == null) return super.finish()
+        leaving = true
+        Ads.between(this, "match") { super.finish() }
+    }
     private var meta = Battles.Meta()
     private var open = ALL
     /** Who in this match was in an earlier one (2.0, Met). */
@@ -52,6 +60,7 @@ class BattleActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Ads.loadBetween(this)
         tag = intent.getStringExtra(TAG) ?: ""
         val wanted = intent.getStringArrayExtra(GAMES).orEmpty().toSet()
         WindowCompat.setDecorFitsSystemWindows(window, false)

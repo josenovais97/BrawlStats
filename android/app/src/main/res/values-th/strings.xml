@@ -1163,4 +1163,6 @@
     <string name="news_weekly">แบนพิกประจำสัปดาห์: 5 แผนที่เดียวกันสำหรับทุกคน แล้วเทียบคะแนนกับเพื่อน</string>
     <string name="news_redraft">แบนพิกแมตช์ที่แพ้ใหม่: เปลี่ยนหนึ่งตัวแล้วดูว่าโอกาสชนะเปลี่ยนไปแค่ไหน</string>
     <string name="news_maps">เลเวลแผนที่: ชนะในแผนที่ไหน แผนที่นั้นเลเวลขึ้น</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">ผู้สนับสนุน Bubble ไม่เห็นโฆษณาเลย</string>
 </resources>

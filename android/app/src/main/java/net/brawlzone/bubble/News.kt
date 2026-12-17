@@ -25,7 +25,9 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 70
+    private const val WRITTEN_FOR = 71
+    /** 2.2's versionCode: the lines below are 2.2's, and 2.3 only adds ads, so whoever saw them is not told again. */
+    private const val LINES_CAME = 70
     /** 2.1's versionCode: whoever comes from before it gets its lines too. */
     private const val LEVELS_CAME = 69
 
@@ -57,6 +59,7 @@ object News {
         if (Invite.toAsk(activity) != null) return
         val from = p.getInt(KEY_SEEN, 0)
         p.edit().putInt(KEY_SEEN, code).apply()
+        if (from >= LINES_CAME) return
         show(activity, from)
     }
 
