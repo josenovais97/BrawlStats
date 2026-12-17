@@ -9,6 +9,7 @@ import { BuildCard, useBuildCard, type BuildBrawler } from '@/components/bubble/
 import type { DraftBrawler } from '@/components/bubble/panel-draft';
 import { usePanelI18n } from '@/components/bubble/panel-i18n';
 import type { PanelMode } from '@/components/bubble/panel-tiers';
+import { PanelPlan } from '@/components/bubble/panel-plan';
 import { ownsItem, useWorth, WorthRow } from '@/components/bubble/panel-worth';
 import { useBubbleAccount } from '@/components/bubble/use-bubble-account';
 import { panelTrack } from '@/lib/panel-telemetry';
@@ -33,7 +34,7 @@ const CLASSES = [
 ] as const;
 const TIERS: Tier[] = ['S', 'A', 'B', 'C', 'D', 'E', 'F'];
 /** 2026-12-17: 'worth', the hypercharges and Buffies list (panel-worth). */
-type View = 'tier' | 'az' | 'worth';
+type View = 'tier' | 'az' | 'worth' | 'plan';
 const VIEW_KEY = 'brawlzone-builds-view';
 
 /**
@@ -70,7 +71,7 @@ export function PanelBuilds({
   useEffect(() => {
     const kept = localStorage.getItem(VIEW_KEY);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot read of browser storage
-    if (kept === 'az' || kept === 'worth') setView(kept);
+    if (kept === 'az' || kept === 'worth' || kept === 'plan') setView(kept);
   }, []);
   const pickView = (v: View) => {
     setView(v);
@@ -95,6 +96,8 @@ export function PanelBuilds({
       }))
       .sort((a, b) => a.localName.localeCompare(b.localName, lang));
   }, [modes, roster, name, lang]);
+
+  const byIdAll = useMemo(() => new Map(all.map((b) => [b.brawlerId, b])), [all]);
 
   // "Mine" only once the account's brawlers are known; without a tag it would
   // be a switch that empties the grid.
@@ -214,7 +217,7 @@ export function PanelBuilds({
             />
           </label>
           <div className="flex shrink-0 overflow-hidden rounded-lg bg-surface-2/70 p-0.5" role="group">
-            {(['tier', 'az', 'worth'] as const).map((v) => (
+            {(['tier', 'az', 'worth', 'plan'] as const).map((v) => (
               <button
                 key={v}
                 type="button"
@@ -222,20 +225,31 @@ export function PanelBuilds({
                 aria-pressed={view === v}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-bold leading-tight ${view === v ? 'bg-brand text-brand-ink' : 'text-muted'}`}
               >
-                {t(v === 'tier' ? 'builds.byTier' : v === 'az' ? 'builds.az' : 'builds.worth')}
+                {t(v === 'tier' ? 'builds.byTier' : v === 'az' ? 'builds.az' : v === 'worth' ? 'builds.worth' : 'builds.plan')}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="-mx-2 flex gap-1 overflow-x-auto px-2 pb-0.5 [scrollbar-width:none]" role="group">
-          {canFilterMine ? chip(`★ ${t('builds.mine')}`, mine, () => setMine((m) => !m)) : null}
-          {canFilterMine ? <span aria-hidden className="mx-0.5 w-px shrink-0 self-stretch bg-white/15" /> : null}
-          {chip(t('builds.all'), cls === null, () => setCls(null))}
-          {classes.map(([c, key]) => chip(t(key), cls === c, () => setCls(cls === c ? null : c)))}
-        </div>
+        {view === 'plan' ? null : (
+          <div className="-mx-2 flex gap-1 overflow-x-auto px-2 pb-0.5 [scrollbar-width:none]" role="group">
+            {canFilterMine ? chip(`★ ${t('builds.mine')}`, mine, () => setMine((m) => !m)) : null}
+            {canFilterMine ? <span aria-hidden className="mx-0.5 w-px shrink-0 self-stretch bg-white/15" /> : null}
+            {chip(t('builds.all'), cls === null, () => setCls(null))}
+            {classes.map(([c, key]) => chip(t(key), cls === c, () => setCls(cls === c ? null : c)))}
+          </div>
+        )}
 
-        {shown.length === 0 ? (
+        {view === 'plan' ? (
+          <PanelPlan
+            brawlers={byIdAll}
+            fallback={modes.find((m) => m.key === null)?.entries ?? []}
+            onPick={(id) => {
+              const next = all.find((b) => b.brawlerId === id);
+              if (next) choose(next);
+            }}
+          />
+        ) : shown.length === 0 ? (
           <p className="px-1 py-3 text-center text-[11px] text-muted">{t('builds.none')}</p>
         ) : view === 'worth' ? (
           worth === null ? (

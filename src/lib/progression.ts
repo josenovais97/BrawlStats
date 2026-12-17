@@ -44,6 +44,11 @@ export function coinsBetweenLevels(from: number, to: number): number {
   return Math.max(0, coinsToReachLevel(to) - coinsToReachLevel(from));
 }
 
+/** Power points to take one brawler from `from` to `to` (the upgrade planner, 2026-12-17). */
+export function powerPointsBetweenLevels(from: number, to: number): number {
+  return Math.max(0, powerPointsToReachLevel(to) - powerPointsToReachLevel(from));
+}
+
 /** Coin prices for unlockable abilities. */
 const STAR_POWER_COINS = 2000;
 const GADGET_COINS = 1000;
