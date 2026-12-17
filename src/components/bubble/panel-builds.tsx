@@ -9,6 +9,7 @@ import { BuildCard, useBuildCard, type BuildBrawler } from '@/components/bubble/
 import type { DraftBrawler } from '@/components/bubble/panel-draft';
 import { usePanelI18n } from '@/components/bubble/panel-i18n';
 import type { PanelMode } from '@/components/bubble/panel-tiers';
+import { ownsItem, useWorth, WorthRow } from '@/components/bubble/panel-worth';
 import { useBubbleAccount } from '@/components/bubble/use-bubble-account';
 import { panelTrack } from '@/lib/panel-telemetry';
 import { TIER_COLOR } from '@/lib/tiers';
@@ -31,7 +32,8 @@ const CLASSES = [
   ['Support', 'class.support'],
 ] as const;
 const TIERS: Tier[] = ['S', 'A', 'B', 'C', 'D', 'E', 'F'];
-type View = 'tier' | 'az';
+/** 2026-12-17: 'worth', the hypercharges and Buffies list (panel-worth). */
+type View = 'tier' | 'az' | 'worth';
 const VIEW_KEY = 'brawlzone-builds-view';
 
 /**
@@ -66,8 +68,9 @@ export function PanelBuilds({
   // The tier list first: "what is good, then what do I buy" is the usual question.
   const [view, setView] = useState<View>('tier');
   useEffect(() => {
+    const kept = localStorage.getItem(VIEW_KEY);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot read of browser storage
-    if (localStorage.getItem(VIEW_KEY) === 'az') setView('az');
+    if (kept === 'az' || kept === 'worth') setView(kept);
   }, []);
   const pickView = (v: View) => {
     setView(v);
@@ -118,6 +121,23 @@ export function PanelBuilds({
     out.push({ tier: null, list: shown.filter((b) => !b.tier) });
     return out.filter((r) => r.list.length > 0);
   }, [view, shown, lang]);
+
+  // "Worth buying?": the items of the brawlers shown; with Mine on, only what
+  // this account could still buy on a brawler it has at power 11.
+  const worth = useWorth();
+  const worthRows = useMemo(() => {
+    if (view !== 'worth' || !worth) return [];
+    const byId = new Map(shown.map((b) => [b.brawlerId, b]));
+    return worth.flatMap((item) => {
+      const b = byId.get(item.brawlerId);
+      if (!b) return [];
+      if (mine && canFilterMine) {
+        const o = account.owned?.get(item.brawlerId);
+        if (!o || o.power < 11 || ownsItem(o, item.kind) === true) return [];
+      }
+      return [{ item, b }];
+    });
+  }, [view, worth, shown, mine, canFilterMine, account.owned]);
 
   const choose = (entry: BuildsEntry) => {
     if (open?.brawlerId !== entry.brawlerId) panelTrack('panel_build', { brawler: entry.brawlerName });
@@ -194,7 +214,7 @@ export function PanelBuilds({
             />
           </label>
           <div className="flex shrink-0 overflow-hidden rounded-lg bg-surface-2/70 p-0.5" role="group">
-            {(['tier', 'az'] as const).map((v) => (
+            {(['tier', 'az', 'worth'] as const).map((v) => (
               <button
                 key={v}
                 type="button"
@@ -202,7 +222,7 @@ export function PanelBuilds({
                 aria-pressed={view === v}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-bold leading-tight ${view === v ? 'bg-brand text-brand-ink' : 'text-muted'}`}
               >
-                {t(v === 'tier' ? 'builds.byTier' : 'builds.az')}
+                {t(v === 'tier' ? 'builds.byTier' : v === 'az' ? 'builds.az' : 'builds.worth')}
               </button>
             ))}
           </div>
@@ -217,6 +237,28 @@ export function PanelBuilds({
 
         {shown.length === 0 ? (
           <p className="px-1 py-3 text-center text-[11px] text-muted">{t('builds.none')}</p>
+        ) : view === 'worth' ? (
+          worth === null ? (
+            <p className="px-1 py-3 text-center text-[11px] text-muted">{t('build.loading')}</p>
+          ) : worthRows.length === 0 ? (
+            <p className="px-1 py-3 text-center text-[11px] leading-relaxed text-muted">{t('worth.none')}</p>
+          ) : (
+            <div className="space-y-1.5">
+              <ol className="divide-y divide-white/5 rounded-lg bg-black/15">
+                {worthRows.map(({ item, b }) => (
+                  <li key={`${item.brawlerId}:${item.kind}`}>
+                    <WorthRow
+                      item={item}
+                      owned={account.owned?.get(item.brawlerId) ?? (account.owned ? null : undefined)}
+                      brawler={{ name: b.localName, imageUrl: b.imageUrl }}
+                      onPick={() => choose(b)}
+                    />
+                  </li>
+                ))}
+              </ol>
+              <p className="px-1 text-[10px] leading-relaxed text-muted">{t('worth.caveat')}</p>
+            </div>
+          )
         ) : view === 'tier' ? (
           <div className="space-y-1.5">
             {rows.map((r) => (

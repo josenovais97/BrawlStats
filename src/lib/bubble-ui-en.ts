@@ -295,6 +295,20 @@ export const UI_EN = {
   'balance.mixed': "Buffed and nerfed {date}",
   'balance.change': "Changed {date}",
   'balance.since': "win rate {n} since",
+  // Your build and "Worth buying?" (2026-12-17, panel-build, panel-worth).
+  'build.toFinish': "To finish this build: about {n} coins",
+  'build.complete': "You have this whole build",
+  'build.have': "You have it",
+  'build.missing': "You don't have it yet",
+  'builds.worth': "Worth it?",
+  'worth.title': "Worth buying?",
+  'worth.hyperCharge': "Hypercharge",
+  'worth.buffieGadget': "Gadget Buffie",
+  'worth.buffieStarPower': "Star Power Buffie",
+  'worth.buffieHyperCharge': "Hypercharge Buffie",
+  'worth.line': "{a}% wins with it · {b}% without",
+  'worth.caveat': "Players at power 11 with similar trophies on this brawler, last 3 weeks. It shows who wins more, not why.",
+  'worth.none': "Not enough players to compare yet.",
 } as const;
 
 export type UiKey = keyof typeof UI_EN;

@@ -275,6 +275,19 @@ const ko: UiStrings = {
   'balance.mixed': "{date} 버프와 너프",
   'balance.change': "{date} 변경",
   'balance.since': "이후 승률 {n}",
+  'build.toFinish': "이 빌드 완성까지: 약 {n} 코인",
+  'build.complete': "이 빌드를 모두 갖고 있어요",
+  'build.have': "보유",
+  'build.missing': "아직 없음",
+  'builds.worth': "살 만해?",
+  'worth.title': "살 만한가요?",
+  'worth.hyperCharge': "하이퍼차지",
+  'worth.buffieGadget': "가젯 버피",
+  'worth.buffieStarPower': "스타 파워 버피",
+  'worth.buffieHyperCharge': "하이퍼차지 버피",
+  'worth.line': "보유 시 승률 {a}% · 없을 때 {b}%",
+  'worth.caveat': "이 브롤러에서 트로피가 비슷한 파워 11 플레이어, 최근 3주. 누가 더 이기는지 보여줄 뿐 이유는 아니에요.",
+  'worth.none': "아직 비교할 플레이어가 부족해요.",
 };
 
 export default ko;

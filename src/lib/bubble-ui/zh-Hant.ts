@@ -275,6 +275,19 @@ const zhHant: UiStrings = {
   'balance.mixed': "{date} 有加強也有削弱",
   'balance.change': "{date} 調整",
   'balance.since': "此後勝率 {n}",
+  'build.toFinish': "補齊這套配置：約 {n} 金幣",
+  'build.complete': "這套配置你都有了",
+  'build.have': "已擁有",
+  'build.missing': "尚未擁有",
+  'builds.worth': "值得嗎？",
+  'worth.title': "值得買嗎？",
+  'worth.hyperCharge': "超級充能",
+  'worth.buffieGadget': "妙具增益",
+  'worth.buffieStarPower': "星辰之力增益",
+  'worth.buffieHyperCharge': "超級充能增益",
+  'worth.line': "擁有時勝率 {a}% · 沒有時 {b}%",
+  'worth.caveat': "該英雄上獎盃相近的 11 級玩家，最近 3 週。只說明誰贏得更多，不說明原因。",
+  'worth.none': "還沒有足夠的玩家可以比較。",
 };
 
 export default zhHant;

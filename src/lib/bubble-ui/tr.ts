@@ -275,6 +275,19 @@ const tr: UiStrings = {
   'balance.mixed': "{date} güçlendirildi ve zayıflatıldı",
   'balance.change': "{date} değiştirildi",
   'balance.since': "o zamandan beri kazanma oranı {n}",
+  'build.toFinish': "Bu buildi tamamlamak için: yaklaşık {n} jeton",
+  'build.complete': "Bu buildin tamamı sende",
+  'build.have': "Sende var",
+  'build.missing': "Henüz sende yok",
+  'builds.worth': "Değer mi?",
+  'worth.title': "Almaya değer mi?",
+  'worth.hyperCharge': "Hiper Yük",
+  'worth.buffieGadget': "Alet Buffie",
+  'worth.buffieStarPower': "Yıldız Gücü Buffie",
+  'worth.buffieHyperCharge': "Hiper Yük Buffie",
+  'worth.line': "Varken %{a} galibiyet · yokken %{b}",
+  'worth.caveat': "Bu savaşçıda benzer kupalara sahip 11. seviye oyuncular, son 3 hafta. Kimin daha çok kazandığını gösterir, nedenini değil.",
+  'worth.none': "Karşılaştırmak için henüz yeterli oyuncu yok.",
 };
 
 export default tr;

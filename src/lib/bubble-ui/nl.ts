@@ -275,6 +275,19 @@ const nl: UiStrings = {
   'balance.mixed': "Gebufft en generft op {date}",
   'balance.change': "Gewijzigd op {date}",
   'balance.since': "winpercentage sindsdien {n}",
+  'build.toFinish': "Om deze build af te maken: ongeveer {n} munten",
+  'build.complete': "Je hebt deze hele build",
+  'build.have': "Heb je",
+  'build.missing': "Heb je nog niet",
+  'builds.worth': "De moeite waard?",
+  'worth.title': "De moeite waard om te kopen?",
+  'worth.hyperCharge': "Hyperlading",
+  'worth.buffieGadget': "Gadget-buffie",
+  'worth.buffieStarPower': "Sterkracht-buffie",
+  'worth.buffieHyperCharge': "Hyperlading-buffie",
+  'worth.line': "{a}% winst ermee · {b}% zonder",
+  'worth.caveat': "Spelers op level 11 met vergelijkbare trofeeën op deze brawler, laatste 3 weken. Laat zien wie meer wint, niet waarom.",
+  'worth.none': "Nog niet genoeg spelers om te vergelijken.",
 };
 
 export default nl;

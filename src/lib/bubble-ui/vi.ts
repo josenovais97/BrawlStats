@@ -275,6 +275,19 @@ const vi: UiStrings = {
   'balance.mixed': "Được buff và bị nerf {date}",
   'balance.change': "Thay đổi {date}",
   'balance.since': "tỉ lệ thắng {n} từ đó",
+  'build.toFinish': "Để hoàn thành build này: khoảng {n} xu",
+  'build.complete': "Bạn có toàn bộ build này",
+  'build.have': "Đã có",
+  'build.missing': "Chưa có",
+  'builds.worth': "Có đáng không?",
+  'worth.title': "Có đáng mua không?",
+  'worth.hyperCharge': "Siêu năng lực",
+  'worth.buffieGadget': "Buffie tiện ích",
+  'worth.buffieStarPower': "Buffie năng lực sao",
+  'worth.buffieHyperCharge': "Buffie siêu năng lực",
+  'worth.line': "{a}% thắng khi có · {b}% khi không",
+  'worth.caveat': "Người chơi ở cấp 11 có cúp gần nhau trên brawler này, 3 tuần qua. Cho thấy ai thắng nhiều hơn, không phải vì sao.",
+  'worth.none': "Chưa đủ người chơi để so sánh.",
 };
 
 export default vi;

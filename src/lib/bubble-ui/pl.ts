@@ -275,6 +275,19 @@ const pl: UiStrings = {
   'balance.mixed': "Wzmocniony i osłabiony {date}",
   'balance.change': "Zmieniony {date}",
   'balance.since': "współczynnik wygranych od tego czasu {n}",
+  'build.toFinish': "Do ukończenia tego buildu: około {n} monet",
+  'build.complete': "Masz cały ten build",
+  'build.have': "Masz",
+  'build.missing': "Jeszcze nie masz",
+  'builds.worth': "Warto?",
+  'worth.title': "Warto kupić?",
+  'worth.hyperCharge': "Hiperładunek",
+  'worth.buffieGadget': "Buffie gadżetu",
+  'worth.buffieStarPower': "Buffie gwiezdnej mocy",
+  'worth.buffieHyperCharge': "Buffie hiperładunku",
+  'worth.line': "{a}% wygranych z nim · {b}% bez",
+  'worth.caveat': "Gracze na poziomie 11 z podobnymi pucharami na tym zadymiarzu, ostatnie 3 tygodnie. Pokazuje, kto wygrywa częściej, a nie dlaczego.",
+  'worth.none': "Jeszcze za mało graczy do porównania.",
 };
 
 export default pl;

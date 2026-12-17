@@ -275,6 +275,19 @@ const ru: UiStrings = {
   'balance.mixed': "Усилен и ослаблен {date}",
   'balance.change': "Изменён {date}",
   'balance.since': "процент побед с тех пор {n}",
+  'build.toFinish': "Чтобы собрать эту сборку: около {n} монет",
+  'build.complete': "У вас есть вся эта сборка",
+  'build.have': "Есть",
+  'build.missing': "Пока нет",
+  'builds.worth': "Стоит того?",
+  'worth.title': "Стоит покупать?",
+  'worth.hyperCharge': "Гиперзаряд",
+  'worth.buffieGadget': "Баффи гаджета",
+  'worth.buffieStarPower': "Баффи звёздной силы",
+  'worth.buffieHyperCharge': "Баффи гиперзаряда",
+  'worth.line': "{a}% побед с ним · {b}% без",
+  'worth.caveat': "Игроки на 11-м уровне с похожими кубками на этом бойце, последние 3 недели. Показывает, кто чаще побеждает, а не почему.",
+  'worth.none': "Пока мало игроков для сравнения.",
 };
 
 export default ru;

@@ -33,6 +33,11 @@ export interface OwnedBrawler {
   id: number;
   power: number;
   hypercharge: boolean;
+  /** Unlocked items (2026-12-17). Absent on rosters cached before then. */
+  gadgets?: number[];
+  starPowers?: number[];
+  gears?: number[];
+  buffies?: { gadget: boolean; starPower: boolean; hyperCharge: boolean };
 }
 
 export interface CachedRoster {

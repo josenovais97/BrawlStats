@@ -96,7 +96,9 @@ export function useBubbleAccount(): BubbleAccount {
     );
     // A cache from before the rank (or, since 2026-11-06, the elo) was stored
     // is refreshed once for it.
-    if (cached && !isStale(cached) && 'rankName' in cached && 'elo' in cached) return;
+    // Since 2026-12-17 also once for the unlocked items the brawler sheet ticks off.
+    const items = cached ? cached.brawlers.length === 0 || 'gadgets' in cached.brawlers[0] : false;
+    if (cached && !isStale(cached) && 'rankName' in cached && 'elo' in cached && items) return;
 
     let cancelled = false;
     fetch(`/api/bubble/roster?tag=${encodeURIComponent(tag)}`)

@@ -275,6 +275,19 @@ const he: UiStrings = {
   'balance.mixed': "חוזק והוחלש ב-{date}",
   'balance.change': "שונה ב-{date}",
   'balance.since': "אחוז ניצחונות {n} מאז",
+  'build.toFinish': "כדי להשלים את הבנייה: בערך {n} מטבעות",
+  'build.complete': "יש לך את כל הבנייה הזאת",
+  'build.have': "יש לך",
+  'build.missing': "עוד אין לך",
+  'builds.worth': "שווה?",
+  'worth.title': "שווה לקנות?",
+  'worth.hyperCharge': "היפרצ'ארג'",
+  'worth.buffieGadget': "באפי לגאדג'ט",
+  'worth.buffieStarPower': "באפי לכוח כוכב",
+  'worth.buffieHyperCharge': "באפי להיפרצ'ארג'",
+  'worth.line': "{a}% ניצחונות איתו · {b}% בלעדיו",
+  'worth.caveat': "שחקנים ברמה 11 עם גביעים דומים על הבראולר הזה, 3 השבועות האחרונים. מראה מי מנצח יותר, לא למה.",
+  'worth.none': "עוד אין מספיק שחקנים להשוואה.",
 };
 
 export default he;

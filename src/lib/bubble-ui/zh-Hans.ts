@@ -275,6 +275,19 @@ const zhHans: UiStrings = {
   'balance.mixed': "{date} 有加强也有削弱",
   'balance.change': "{date} 调整",
   'balance.since': "此后胜率 {n}",
+  'build.toFinish': "补齐这套配置：约 {n} 金币",
+  'build.complete': "这套配置你都有了",
+  'build.have': "已拥有",
+  'build.missing': "尚未拥有",
+  'builds.worth': "值得吗？",
+  'worth.title': "值得买吗？",
+  'worth.hyperCharge': "超级充能",
+  'worth.buffieGadget': "妙具增益",
+  'worth.buffieStarPower': "星辉之力增益",
+  'worth.buffieHyperCharge': "超级充能增益",
+  'worth.line': "拥有时胜率 {a}% · 没有时 {b}%",
+  'worth.caveat': "该英雄上奖杯相近的 11 级玩家，最近 3 周。只说明谁赢得更多，不说明原因。",
+  'worth.none': "还没有足够的玩家可以比较。",
 };
 
 export default zhHans;

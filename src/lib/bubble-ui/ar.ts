@@ -275,6 +275,19 @@ const ar: UiStrings = {
   'balance.mixed': "تعزيز وإضعاف {date}",
   'balance.change': "تغيير {date}",
   'balance.since': "نسبة الفوز {n} منذ ذلك",
+  'build.toFinish': "لإكمال هذه التشكيلة: حوالي {n} عملة",
+  'build.complete': "لديك هذه التشكيلة كاملة",
+  'build.have': "لديك هذا",
+  'build.missing': "ليس لديك هذا بعد",
+  'builds.worth': "يستحق؟",
+  'worth.title': "يستحق الشراء؟",
+  'worth.hyperCharge': "الشحن الفائق",
+  'worth.buffieGadget': "بافي الأداة",
+  'worth.buffieStarPower': "بافي القوة النجمية",
+  'worth.buffieHyperCharge': "بافي الشحن الفائق",
+  'worth.line': "{a}% فوز معه · {b}% بدونه",
+  'worth.caveat': "لاعبون بالقوة 11 وبكؤوس متقاربة على هذا المقاتل، آخر 3 أسابيع. يوضح من يفوز أكثر، لا السبب.",
+  'worth.none': "لا يوجد لاعبون كافون للمقارنة بعد.",
 };
 
 export default ar;

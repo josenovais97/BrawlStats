@@ -1,5 +1,6 @@
 import 'server-only';
 
+import { upgradeWorth, type Worth, type WorthKind } from '@/lib/upgrade-worth';
 import { isListedMode } from '@/lib/battle-mode';
 import { mergeBracketRows } from '@/lib/bracket-merge';
 import { type BattleGame, battleFromStored } from '@/lib/bubble-battles';
@@ -2495,6 +2496,61 @@ async function computeAllBrawlerAbilityChoices(windowDays = 21): Promise<Record<
     if (choices) out[brawlerId] = choices;
   }
   return out;
+}
+
+/**
+ * "Worth buying?" for every brawler in one pass (2026-12-17, the Bubble's
+ * Builds tab): each player at power 11 on a brawler, as last seen this week,
+ * with their hypercharge and Buffie flags, their trophy band on it, and their
+ * results on it over three weeks from the roll-up. lib/upgrade-worth compares
+ * owners with the rest band by band. Measured at 47 s on the live tables
+ * (2026-12-17), so it runs only in the precompute job, never on a page.
+ */
+async function computeAllUpgradeWorth(): Promise<Record<number, Partial<Record<WorthKind, Worth>>>> {
+  const prisma = getPrisma();
+  if (!prisma) return {};
+  const seen = windowStartUtc(7);
+  const played = windowStartUtc(21);
+  const rows = await prisma.$queryRaw<{ brawler_id: number; band: number; hc: boolean; bg: boolean; bs: boolean; bh: boolean; players: bigint; wins: bigint; decided: bigint }[]>`
+    WITH latest AS MATERIALIZED (
+      SELECT DISTINCT ON (brawler_id, player_tag)
+             brawler_id, player_tag, trophies, cardinality(hyper_charge_ids) > 0 AS hc,
+             buffie_gadget AS bg, buffie_star_power AS bs, buffie_hyper_charge AS bh
+      FROM player_brawler_snapshots
+      WHERE snapshot_date >= ${seen} AND power = 11
+      ORDER BY brawler_id, player_tag, snapshot_date DESC
+    ),
+    battles AS (
+      SELECT d.brawler_id, d.player_tag, SUM(d.wins) AS wins, SUM(d.decided) AS decided
+      FROM player_battle_daily d
+      JOIN latest l ON l.brawler_id = d.brawler_id AND l.player_tag = d.player_tag
+      WHERE d.day >= ${played}
+      GROUP BY 1, 2
+    )
+    SELECT l.brawler_id, LEAST(l.trophies / 250, 4)::int AS band, l.hc, l.bg, l.bs, l.bh,
+           COUNT(*) AS players, SUM(b.wins) AS wins, SUM(b.decided) AS decided
+    FROM latest l
+    JOIN battles b ON b.brawler_id = l.brawler_id AND b.player_tag = l.player_tag
+    GROUP BY 1, 2, 3, 4, 5, 6
+  `;
+  return upgradeWorth(
+    rows.map((r) => ({
+      brawlerId: r.brawler_id,
+      band: r.band,
+      hc: r.hc,
+      bg: r.bg,
+      bs: r.bs,
+      bh: r.bh,
+      players: Number(r.players),
+      wins: Number(r.wins),
+      decided: Number(r.decided),
+    })),
+  );
+}
+
+/** "Worth buying?" for every brawler, from the precompute job only: null until it has run. */
+export async function getUpgradeWorth(): Promise<Record<number, Partial<Record<WorthKind, Worth>>> | null> {
+  return precomputed<Record<number, Partial<Record<WorthKind, Worth>>>>('upgrade-worth:21');
 }
 
 async function compute_getBrawlerAbilityChoices(
@@ -6503,6 +6559,7 @@ export async function precomputeJobs(): Promise<{ key: string; run: () => Promis
     { key: 'player-rating-scale', run: async () => (await import('@/lib/player-rating-data')).computeRatingScale() },
     { key: 'brawler-buffies:7', run: () => computeAllBrawlerBuffies(7) },
     { key: 'brawler-ability-choices:21', run: () => computeAllBrawlerAbilityChoices(21) },
+    { key: 'upgrade-worth:21', run: computeAllUpgradeWorth },
     ...[8, 30].map((limit) => ({ key: rankedCompsKey(limit), run: async () => (await comps()).ranked(0, limit) })),
     ...BRACKET_IDS.map((b) => ({ key: rankedCompsKey(8, b), run: async () => (await comps()).ranked(b, 8) })),
     // A rank too thin to list is stored as 'none', so the page shows every

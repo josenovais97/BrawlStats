@@ -275,6 +275,19 @@ const fi: UiStrings = {
   'balance.mixed': "Vahvistettu ja heikennetty {date}",
   'balance.change': "Muutettu {date}",
   'balance.since': "voittoprosentti {n} sen jälkeen",
+  'build.toFinish': "Tämän buildin loppuun: noin {n} kolikkoa",
+  'build.complete': "Sinulla on koko tämä build",
+  'build.have': "Sinulla on tämä",
+  'build.missing': "Sinulla ei ole tätä vielä",
+  'builds.worth': "Kannattaako?",
+  'worth.title': "Kannattaako ostaa?",
+  'worth.hyperCharge': "Hyperlataus",
+  'worth.buffieGadget': "Gadget-buffie",
+  'worth.buffieStarPower': "Tähtivoima-buffie",
+  'worth.buffieHyperCharge': "Hyperlataus-buffie",
+  'worth.line': "{a} % voittoja sen kanssa · {b} % ilman",
+  'worth.caveat': "Pelaajat tasolla 11, joilla on samanlaiset pokaalit tällä brawlerilla, viimeiset 3 viikkoa. Näyttää, kuka voittaa enemmän, ei miksi.",
+  'worth.none': "Ei vielä tarpeeksi pelaajia vertailuun.",
 };
 
 export default fi;

@@ -275,6 +275,19 @@ const ja: UiStrings = {
   'balance.mixed': "{date} 強化と弱体化",
   'balance.change': "{date} 調整",
   'balance.since': "その後の勝率 {n}",
+  'build.toFinish': "このビルドの完成まで：約 {n} コイン",
+  'build.complete': "このビルドはすべて持っています",
+  'build.have': "所持",
+  'build.missing': "未所持",
+  'builds.worth': "価値ある？",
+  'worth.title': "買う価値ある？",
+  'worth.hyperCharge': "ハイパーチャージ",
+  'worth.buffieGadget': "ガジェットのバフィー",
+  'worth.buffieStarPower': "スターパワーのバフィー",
+  'worth.buffieHyperCharge': "ハイパーチャージのバフィー",
+  'worth.line': "所持で勝率 {a}% · なしで {b}%",
+  'worth.caveat': "このキャラでトロフィーが近いパワー11のプレイヤー、直近3週間。誰がより勝っているかを示すもので、理由ではありません。",
+  'worth.none': "比較できるプレイヤーがまだ足りません。",
 };
 
 export default ja;

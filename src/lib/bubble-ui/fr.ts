@@ -275,6 +275,19 @@ const fr: UiStrings = {
   'balance.mixed': "Buffé et nerfé le {date}",
   'balance.change': "Modifié le {date}",
   'balance.since': "taux de victoire {n} depuis",
+  'build.toFinish': "Pour finir ce build : environ {n} pièces",
+  'build.complete': "Tu as tout ce build",
+  'build.have': "Tu l'as",
+  'build.missing': "Tu ne l'as pas encore",
+  'builds.worth': "Ça vaut le coup ?",
+  'worth.title': "Ça vaut le coup de l'acheter ?",
+  'worth.hyperCharge': "Hypercharge",
+  'worth.buffieGadget': "Buffie de gadget",
+  'worth.buffieStarPower': "Buffie de pouvoir stellaire",
+  'worth.buffieHyperCharge': "Buffie d'hypercharge",
+  'worth.line': "{a} % de victoires avec · {b} % sans",
+  'worth.caveat': "Joueurs niveau 11 avec des trophées proches sur ce brawler, 3 dernières semaines. Montre qui gagne plus, pas pourquoi.",
+  'worth.none': "Pas encore assez de joueurs pour comparer.",
 };
 
 export default fr;

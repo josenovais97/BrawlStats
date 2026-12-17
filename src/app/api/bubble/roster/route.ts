@@ -96,6 +96,12 @@ export async function GET(request: Request) {
         // for one that has the ability but has not unlocked it. Both mean the
         // same thing to the filter: you cannot field a hypercharge.
         hypercharge: (b.hyperCharges?.length ?? 0) > 0,
+        // What is unlocked on it (2026-12-17): the panel's brawler sheet ticks
+        // off the build it shows against these.
+        gadgets: b.gadgets.map((g) => g.id),
+        starPowers: b.starPowers.map((s) => s.id),
+        gears: b.gears.map((g) => g.id),
+        buffies: { gadget: Boolean(b.buffies?.gadget), starPower: Boolean(b.buffies?.starPower), hyperCharge: Boolean(b.buffies?.hyperCharge) },
       })),
   };
   rememberBubble('roster', body.tag, body).catch(() => {

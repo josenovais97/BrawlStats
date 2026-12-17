@@ -1,5 +1,7 @@
 'use client';
 
+import type { OwnedBrawler } from '@/lib/bubble-account';
+import { UNLOCK_COINS } from '@/lib/progression';
 import { BalanceLine } from '@/components/bubble/panel-balance';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -7,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { panelBracket } from '@/components/bubble/bracket-data';
 import { usePanelI18n } from '@/components/bubble/panel-i18n';
 import type { PanelMode } from '@/components/bubble/panel-tiers';
+import { WorthLines } from '@/components/bubble/panel-worth';
 import { useBubbleAccount } from '@/components/bubble/use-bubble-account';
 import type { TierBrawlerDetail, TierBrawlerRef } from '@/lib/tier-brawler';
 import { TIER_COLOR } from '@/lib/tiers';
@@ -162,11 +165,12 @@ export function BuildCard({
           <p className="text-xs leading-relaxed text-muted">{t('build.noOwners')}</p>
         ) : (
           <div className="grid gap-1.5 rounded-xl bg-surface-2/50 p-2">
-            {build.starPower ? <BuildRow item={build.starPower} kind={name('Star Power')} /> : null}
-            {build.gadget ? <BuildRow item={build.gadget} kind={name('Gadget')} /> : null}
+            {build.starPower ? <BuildRow item={build.starPower} kind={name('Star Power')} have={has(owned?.starPowers, build.starPower.itemId)} /> : null}
+            {build.gadget ? <BuildRow item={build.gadget} kind={name('Gadget')} have={has(owned?.gadgets, build.gadget.itemId)} /> : null}
             {build.gears.map((gear) => (
-              <BuildRow key={gear.itemId} item={gear} kind={name('Gear')} />
+              <BuildRow key={gear.itemId} item={gear} kind={name('Gear')} have={has(owned?.gears, gear.itemId)} />
             ))}
+            <BuildToFinish build={build} owned={owned} />
             {build.gears.length === 0 && !build.starPower && !build.gadget ? (
               <p className="text-xs leading-relaxed text-muted">{t('build.nothing')}</p>
             ) : (
@@ -175,6 +179,7 @@ export function BuildCard({
           </div>
         )}
       </div>
+      <WorthLines brawlerId={entry.brawlerId} owned={owned} />
     </>
   );
 
@@ -531,8 +536,37 @@ function FirstBuyRow({ item, kind }: { item: FirstBuyItem; kind: string }) {
   );
 }
 
-function BuildRow({ item, kind }: { item: BuildItem; kind: string }) {
-  const { name } = usePanelI18n();
+/**
+ * Whether this account has an item (2026-12-17): undefined without a tag, or
+ * with a roster cached before the items were sent, so nothing is ticked on a
+ * guess.
+ */
+function has(ids: number[] | undefined, itemId: number): boolean | undefined {
+  return ids ? ids.includes(itemId) : undefined;
+}
+
+/**
+ * What the build above would cost this account (2026-12-17): the coins for
+ * each part it lacks, at the game's prices (lib/progression UNLOCK_COINS).
+ * Only for a brawler the account owns, with its items known.
+ */
+function BuildToFinish({ build, owned }: { build: BuildResponse; owned: OwnedBrawler | null | undefined }) {
+  const { t, lang } = usePanelI18n();
+  if (!owned?.gadgets || !owned.starPowers || !owned.gears) return null;
+  let coins = 0;
+  if (build.starPower && !owned.starPowers.includes(build.starPower.itemId)) coins += UNLOCK_COINS.starPower;
+  if (build.gadget && !owned.gadgets.includes(build.gadget.itemId)) coins += UNLOCK_COINS.gadget;
+  for (const gear of build.gears) if (!owned.gears.includes(gear.itemId)) coins += UNLOCK_COINS.gear;
+  if (!build.starPower && !build.gadget && build.gears.length === 0) return null;
+  return (
+    <p className={`rounded-lg px-2 py-1 text-[11px] font-bold ${coins ? 'bg-brand/15 text-brand' : 'bg-victory/15 text-victory'}`}>
+      {coins ? t('build.toFinish', { n: coins.toLocaleString(lang) }) : t('build.complete')}
+    </p>
+  );
+}
+
+function BuildRow({ item, kind, have }: { item: BuildItem; kind: string; have?: boolean }) {
+  const { name, t } = usePanelI18n();
   return (
     <div className="flex items-center gap-2">
       {item.imageUrl ? (
@@ -553,6 +587,15 @@ function BuildRow({ item, kind }: { item: BuildItem; kind: string }) {
         <span className="block truncate text-xs font-semibold">{name(item.name)}</span>
         <span className="block text-[10px] text-muted">{kind}</span>
       </span>
+      {have !== undefined ? (
+        <span
+          className={`grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-black ${have ? 'bg-victory text-black' : 'bg-surface-3 text-muted'}`}
+          title={t(have ? 'build.have' : 'build.missing')}
+          aria-label={t(have ? 'build.have' : 'build.missing')}
+        >
+          {have ? '✓' : '✗'}
+        </span>
+      ) : null}
       <span className="shrink-0 text-xs font-bold tabular-nums text-brand">
         {Math.round(item.share * 100)}%
       </span>

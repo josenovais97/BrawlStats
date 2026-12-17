@@ -55,6 +55,14 @@ const HYPERCHARGE_COINS = 5000;
  */
 const GEAR_COINS = 1000;
 
+/** The same prices, for the Bubble panel's "to finish this build" line (2026-12-17). */
+export const UNLOCK_COINS = {
+  starPower: STAR_POWER_COINS,
+  gadget: GADGET_COINS,
+  hyperCharge: HYPERCHARGE_COINS,
+  gear: GEAR_COINS,
+} as const;
+
 /** Every brawler has three buffies: gadget, star power and hypercharge. */
 export const BUFFIES_PER_BRAWLER = 3;
 

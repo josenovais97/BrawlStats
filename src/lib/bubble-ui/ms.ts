@@ -275,6 +275,19 @@ const ms: UiStrings = {
   'balance.mixed': "Dikuatkan dan dilemahkan {date}",
   'balance.change': "Diubah {date}",
   'balance.since': "kadar menang {n} sejak itu",
+  'build.toFinish': "Untuk lengkapkan build ini: kira-kira {n} syiling",
+  'build.complete': "Anda ada build ini sepenuhnya",
+  'build.have': "Anda ada",
+  'build.missing': "Anda belum ada",
+  'builds.worth': "Berbaloi?",
+  'worth.title': "Berbaloi dibeli?",
+  'worth.hyperCharge': "Hypercharge",
+  'worth.buffieGadget': "Buffie gajet",
+  'worth.buffieStarPower': "Buffie Star Power",
+  'worth.buffieHyperCharge': "Buffie hypercharge",
+  'worth.line': "{a}% menang dengannya · {b}% tanpa",
+  'worth.caveat': "Pemain pada tahap 11 dengan trofi serupa pada brawler ini, 3 minggu lepas. Ia menunjukkan siapa menang lebih banyak, bukan sebabnya.",
+  'worth.none': "Belum cukup pemain untuk dibandingkan.",
 };
 
 export default ms;

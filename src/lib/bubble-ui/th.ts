@@ -275,6 +275,19 @@ const th: UiStrings = {
   'balance.mixed': "บัฟและเนิร์ฟ {date}",
   'balance.change': "ปรับ {date}",
   'balance.since': "อัตราชนะ {n} ตั้งแต่นั้น",
+  'build.toFinish': "ทำบิลด์นี้ให้ครบ: ประมาณ {n} เหรียญ",
+  'build.complete': "คุณมีบิลด์นี้ครบแล้ว",
+  'build.have': "มีแล้ว",
+  'build.missing': "ยังไม่มี",
+  'builds.worth': "คุ้มไหม?",
+  'worth.title': "คุ้มที่จะซื้อไหม?",
+  'worth.hyperCharge': "ไฮเปอร์ชาร์จ",
+  'worth.buffieGadget': "บัฟฟี่แกดเจ็ต",
+  'worth.buffieStarPower': "บัฟฟี่สตาร์พาวเวอร์",
+  'worth.buffieHyperCharge': "บัฟฟี่ไฮเปอร์ชาร์จ",
+  'worth.line': "ชนะ {a}% เมื่อมี · {b}% เมื่อไม่มี",
+  'worth.caveat': "ผู้เล่นพาวเวอร์ 11 ที่มีถ้วยรางวัลใกล้กันในบรอลเลอร์ตัวนี้ 3 สัปดาห์ล่าสุด แสดงว่าใครชนะมากกว่า ไม่ใช่เหตุผล",
+  'worth.none': "ยังมีผู้เล่นไม่พอให้เปรียบเทียบ",
 };
 
 export default th;
