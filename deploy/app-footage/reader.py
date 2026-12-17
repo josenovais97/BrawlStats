@@ -183,7 +183,10 @@ shot('04_after_yes')
 
 started = wait_payload(lambda p: p.get('status') in ('preparing', 'waiting', 'draft'), 60)
 result('session started', bool(started) and 'last' not in started, json.dumps(started)[:300])
-result('foreground with the capture type', 'mediaProjection' in service_types() or 'MEDIA_PROJECTION' in service_types().upper(), service_types())
+types = service_types()
+bits = [int(x, 16) for x in re.findall(r'types=(?:0x)?([0-9a-fA-F]+)', types)]
+# 0x20 is FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION.
+result('foreground with the capture type', any(b & 0x20 for b in bits) or 'mediaProjection' in types, types)
 
 # ------------------------------------------------------------------ the read
 p = wait_payload(lambda p: p.get('status') == 'draft' and RICO in (p.get('allies') or []), 240)
@@ -222,6 +225,22 @@ time.sleep(6)
 shot('07_after_lock')
 last = payloads()[-1] if payloads() else {}
 say('after the lock:', json.dumps(last)[:300])
+
+# ------------------------------------------------------------------ a new draft
+# Away from the draft for 25 s (the home screen), then another draft: the
+# board starts again and reads the new one (Rico picked, the second card open).
+seen_before = max([q.get('draft', 0) for q in payloads()] or [0])
+sh('input keyevent 3')
+time.sleep(26)
+put(f'{HERE}/draft-partial.jpg', 'files/backdrop.png')
+sh(f'am start -W -n {BACK} -f 0x10008000', t=60)
+p2 = wait_payload(lambda q: q.get('draft', 0) > seen_before and RICO in (q.get('allies') or []), 90)
+ok2 = bool(p2) and 'last' not in p2
+result('new draft read', ok2, json.dumps(p2)[:400])
+if ok2:
+    # The earlier draft's second card (Griff) must not carry over.
+    result('new draft starts clean', GRIFF not in (p2.get('allies') or []), str(p2.get('allies')) + ' ' + str(p2.get('bans')))
+shot('08_new_draft')
 
 # ------------------------------------------------------------------ crashes and the log
 crash = adb('logcat', '-d', '-b', 'crash', t=60)
