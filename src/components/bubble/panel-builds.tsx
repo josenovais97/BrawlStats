@@ -1,5 +1,6 @@
 'use client';
 
+import { BalanceDot } from '@/components/bubble/panel-balance';
 import { Search } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
@@ -146,6 +147,7 @@ export function PanelBuilds({
               loading="lazy"
               unoptimized
             />
+            <BalanceDot brawlerId={b.brawlerId} />
             {badge && b.tier ? (
               <span
                 aria-hidden

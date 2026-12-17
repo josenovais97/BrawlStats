@@ -270,6 +270,11 @@ const nl: UiStrings = {
   'custom.down': "Omlaag",
   'custom.all': "Alles tonen",
   'custom.done': "Klaar",
+  'balance.buff': "Gebufft op {date}",
+  'balance.nerf': "Generft op {date}",
+  'balance.mixed': "Gebufft en generft op {date}",
+  'balance.change': "Gewijzigd op {date}",
+  'balance.since': "winpercentage sindsdien {n}",
 };
 
 export default nl;

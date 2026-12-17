@@ -270,6 +270,11 @@ const ar: UiStrings = {
   'custom.down': "للأسفل",
   'custom.all': "إظهار الكل",
   'custom.done': "تم",
+  'balance.buff': "تعزيز {date}",
+  'balance.nerf': "إضعاف {date}",
+  'balance.mixed': "تعزيز وإضعاف {date}",
+  'balance.change': "تغيير {date}",
+  'balance.since': "نسبة الفوز {n} منذ ذلك",
 };
 
 export default ar;

@@ -270,6 +270,11 @@ const tr: UiStrings = {
   'custom.down': "Aşağı",
   'custom.all': "Hepsini göster",
   'custom.done': "Tamam",
+  'balance.buff': "{date} güçlendirildi",
+  'balance.nerf': "{date} zayıflatıldı",
+  'balance.mixed': "{date} güçlendirildi ve zayıflatıldı",
+  'balance.change': "{date} değiştirildi",
+  'balance.since': "o zamandan beri kazanma oranı {n}",
 };
 
 export default tr;

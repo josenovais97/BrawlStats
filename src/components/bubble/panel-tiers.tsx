@@ -13,6 +13,7 @@ import {
 
 import { useBans } from '@/components/bubble/bans-data';
 import { BuildCard, useBuildCard } from '@/components/bubble/panel-build';
+import { BalanceDot } from '@/components/bubble/panel-balance';
 import { ModeMapChips, remember, STORED_MAP, STORED_MODE, useModeLabel } from '@/components/bubble/panel-chips';
 import { usePanelI18n } from '@/components/bubble/panel-i18n';
 import { panelTrack } from '@/lib/panel-telemetry';
@@ -541,6 +542,7 @@ function TierStrip({
                 loading="lazy"
                 unoptimized
               />
+              <BalanceDot brawlerId={entry.brawlerId} />
               {/* Banned often enough that it may not be there to pick (2026-11-25). */}
               {(banRate.get(entry.brawlerId) ?? 0) >= BAN_BADGE ? (
                 <span
@@ -823,6 +825,7 @@ function MapPicks({
                 {index + 1}
               </span>
 
+              <span className="relative shrink-0">
               <Image
                 src={pick.imageUrl}
                 alt=""
@@ -834,6 +837,8 @@ function MapPicks({
                 loading="lazy"
                 unoptimized
               />
+              <BalanceDot brawlerId={pick.brawlerId} />
+              </span>
 
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-xs font-bold leading-tight">

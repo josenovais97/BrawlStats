@@ -270,6 +270,11 @@ const ja: UiStrings = {
   'custom.down': "下へ",
   'custom.all': "すべて表示",
   'custom.done': "完了",
+  'balance.buff': "{date} 強化",
+  'balance.nerf': "{date} 弱体化",
+  'balance.mixed': "{date} 強化と弱体化",
+  'balance.change': "{date} 調整",
+  'balance.since': "その後の勝率 {n}",
 };
 
 export default ja;

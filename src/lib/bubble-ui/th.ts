@@ -270,6 +270,11 @@ const th: UiStrings = {
   'custom.down': "ลง",
   'custom.all': "แสดงทั้งหมด",
   'custom.done': "เสร็จ",
+  'balance.buff': "บัฟ {date}",
+  'balance.nerf': "เนิร์ฟ {date}",
+  'balance.mixed': "บัฟและเนิร์ฟ {date}",
+  'balance.change': "ปรับ {date}",
+  'balance.since': "อัตราชนะ {n} ตั้งแต่นั้น",
 };
 
 export default th;

@@ -271,6 +271,11 @@ const pt: UiStrings = {
   'custom.down': "Descer",
   'custom.all': "Mostrar todas",
   'custom.done': "Pronto",
+  'balance.buff': "Buffado em {date}",
+  'balance.nerf': "Nerfado em {date}",
+  'balance.mixed': "Buffado e nerfado em {date}",
+  'balance.change': "Alterado em {date}",
+  'balance.since': "taxa de vitória {n} desde então",
 };
 
 export default pt;

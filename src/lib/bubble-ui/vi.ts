@@ -270,6 +270,11 @@ const vi: UiStrings = {
   'custom.down': "Xuống",
   'custom.all': "Hiện tất cả",
   'custom.done': "Xong",
+  'balance.buff': "Được buff {date}",
+  'balance.nerf': "Bị nerf {date}",
+  'balance.mixed': "Được buff và bị nerf {date}",
+  'balance.change': "Thay đổi {date}",
+  'balance.since': "tỉ lệ thắng {n} từ đó",
 };
 
 export default vi;

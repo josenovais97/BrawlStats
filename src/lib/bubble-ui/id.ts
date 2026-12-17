@@ -270,6 +270,11 @@ const id: UiStrings = {
   'custom.down': "Turun",
   'custom.all': "Tampilkan semua",
   'custom.done': "Selesai",
+  'balance.buff': "Di-buff {date}",
+  'balance.nerf': "Di-nerf {date}",
+  'balance.mixed': "Di-buff dan di-nerf {date}",
+  'balance.change': "Diubah {date}",
+  'balance.since': "win rate {n} sejak itu",
 };
 
 export default id;

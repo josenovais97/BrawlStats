@@ -270,6 +270,11 @@ const fr: UiStrings = {
   'custom.down': "Descendre",
   'custom.all': "Tout afficher",
   'custom.done': "Terminé",
+  'balance.buff': "Buffé le {date}",
+  'balance.nerf': "Nerfé le {date}",
+  'balance.mixed': "Buffé et nerfé le {date}",
+  'balance.change': "Modifié le {date}",
+  'balance.since': "taux de victoire {n} depuis",
 };
 
 export default fr;

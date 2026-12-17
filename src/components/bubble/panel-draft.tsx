@@ -1,5 +1,6 @@
 'use client';
 
+import { BalanceDot } from '@/components/bubble/panel-balance';
 import { ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
 import { useBans } from '@/components/bubble/bans-data';
@@ -883,6 +884,7 @@ function PickerTile({
       title={brawler.localName}
       className="w-9 text-center"
     >
+      <span className="relative block">
       <Image
         src={brawler.imageUrl}
         alt={brawler.localName}
@@ -892,6 +894,8 @@ function PickerTile({
         loading="lazy"
         unoptimized
       />
+      <BalanceDot brawlerId={brawler.brawlerId} />
+      </span>
       <span className="block truncate text-[8px] leading-tight text-muted">
         {brawler.localName}
       </span>

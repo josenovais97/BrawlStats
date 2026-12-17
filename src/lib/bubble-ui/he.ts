@@ -270,6 +270,11 @@ const he: UiStrings = {
   'custom.down': "למטה",
   'custom.all': "להציג הכול",
   'custom.done': "סיום",
+  'balance.buff': "חוזק ב-{date}",
+  'balance.nerf': "הוחלש ב-{date}",
+  'balance.mixed': "חוזק והוחלש ב-{date}",
+  'balance.change': "שונה ב-{date}",
+  'balance.since': "אחוז ניצחונות {n} מאז",
 };
 
 export default he;

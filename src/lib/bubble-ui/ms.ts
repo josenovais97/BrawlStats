@@ -270,6 +270,11 @@ const ms: UiStrings = {
   'custom.down': "Turun",
   'custom.all': "Tunjuk semua",
   'custom.done': "Selesai",
+  'balance.buff': "Dikuatkan {date}",
+  'balance.nerf': "Dilemahkan {date}",
+  'balance.mixed': "Dikuatkan dan dilemahkan {date}",
+  'balance.change': "Diubah {date}",
+  'balance.since': "kadar menang {n} sejak itu",
 };
 
 export default ms;

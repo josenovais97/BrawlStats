@@ -270,6 +270,11 @@ const ko: UiStrings = {
   'custom.down': "아래로",
   'custom.all': "모두 보기",
   'custom.done': "완료",
+  'balance.buff': "{date} 버프",
+  'balance.nerf': "{date} 너프",
+  'balance.mixed': "{date} 버프와 너프",
+  'balance.change': "{date} 변경",
+  'balance.since': "이후 승률 {n}",
 };
 
 export default ko;

@@ -270,6 +270,11 @@ const de: UiStrings = {
   'custom.down': "Nach unten",
   'custom.all': "Alle zeigen",
   'custom.done': "Fertig",
+  'balance.buff': "Gebufft am {date}",
+  'balance.nerf': "Generft am {date}",
+  'balance.mixed': "Gebufft und generft am {date}",
+  'balance.change': "Geändert am {date}",
+  'balance.since': "Siegquote seitdem {n}",
 };
 
 export default de;

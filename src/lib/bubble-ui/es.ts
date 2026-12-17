@@ -275,6 +275,11 @@ const es: UiStrings = {
   'custom.down': "Bajar",
   'custom.all': "Mostrar todas",
   'custom.done': "Listo",
+  'balance.buff': "Mejorado el {date}",
+  'balance.nerf': "Empeorado el {date}",
+  'balance.mixed': "Mejorado y empeorado el {date}",
+  'balance.change': "Cambiado el {date}",
+  'balance.since': "tasa de victoria {n} desde entonces",
 };
 
 export default es;

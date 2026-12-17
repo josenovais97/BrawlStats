@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { BalanceProvider } from '@/components/bubble/panel-balance';
 import type { DraftBrawler } from '@/components/bubble/panel-draft';
 import type { PanelComp, PanelModeComps } from '@/components/bubble/panel-comps';
 import { PanelI18nProvider, PanelRoot, PanelText } from '@/components/bubble/panel-i18n';
@@ -279,7 +280,7 @@ export default async function BubblePanelPage() {
       {/* The language is applied in the client: this page is one cached URL
           for every player, so it renders in English and the provider swaps in
           the chosen language's strings and the game's own names. */}
-      <PanelI18nProvider>
+      <PanelI18nProvider><BalanceProvider>
       <PanelRoot>
         {/* Above the list, because an out-of-date app is the one thing here
             that the numbers below cannot tell you about themselves. */}
@@ -326,7 +327,7 @@ export default async function BubblePanelPage() {
         {/* Donation ask, site build only (see the component). */}
         <PanelSupport />
       </PanelRoot>
-      </PanelI18nProvider>
+      </BalanceProvider></PanelI18nProvider>
     </>
   );
 }

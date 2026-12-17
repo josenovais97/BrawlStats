@@ -270,6 +270,11 @@ const ru: UiStrings = {
   'custom.down': "Ниже",
   'custom.all': "Показать все",
   'custom.done': "Готово",
+  'balance.buff': "Усилен {date}",
+  'balance.nerf': "Ослаблен {date}",
+  'balance.mixed': "Усилен и ослаблен {date}",
+  'balance.change': "Изменён {date}",
+  'balance.since': "процент побед с тех пор {n}",
 };
 
 export default ru;

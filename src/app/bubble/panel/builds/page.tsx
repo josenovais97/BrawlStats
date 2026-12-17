@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { BalanceProvider } from '@/components/bubble/panel-balance';
 import type { DraftBrawler } from '@/components/bubble/panel-draft';
 import { PanelBuildsPage } from '@/components/bubble/panel-builds-page';
 import { PanelI18nProvider, PanelRoot } from '@/components/bubble/panel-i18n';
@@ -65,11 +66,11 @@ export default async function BubbleBuildsPage() {
         body > div > header, body > div > footer { display: none !important; }
         body > div > main { padding: 0 !important; max-width: none !important; }
       `}</style>
-      <PanelI18nProvider>
+      <PanelI18nProvider><BalanceProvider>
         <PanelRoot>
           <PanelBuildsPage modes={modes} roster={roster} />
         </PanelRoot>
-      </PanelI18nProvider>
+      </BalanceProvider></PanelI18nProvider>
     </>
   );
 }

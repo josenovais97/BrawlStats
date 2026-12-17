@@ -270,6 +270,11 @@ const fi: UiStrings = {
   'custom.down': "Alas",
   'custom.all': "Näytä kaikki",
   'custom.done': "Valmis",
+  'balance.buff': "Vahvistettu {date}",
+  'balance.nerf': "Heikennetty {date}",
+  'balance.mixed': "Vahvistettu ja heikennetty {date}",
+  'balance.change': "Muutettu {date}",
+  'balance.since': "voittoprosentti {n} sen jälkeen",
 };
 
 export default fi;

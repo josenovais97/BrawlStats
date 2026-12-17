@@ -270,6 +270,11 @@ const zhHans: UiStrings = {
   'custom.down': "下移",
   'custom.all': "全部显示",
   'custom.done': "完成",
+  'balance.buff': "{date} 加强",
+  'balance.nerf': "{date} 削弱",
+  'balance.mixed': "{date} 有加强也有削弱",
+  'balance.change': "{date} 调整",
+  'balance.since': "此后胜率 {n}",
 };
 
 export default zhHans;

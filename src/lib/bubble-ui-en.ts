@@ -289,6 +289,12 @@ export const UI_EN = {
   'custom.down': "Move down",
   'custom.all': "Show all",
   'custom.done': "Done",
+  // Buff and nerf marks (2026-12-17, panel-balance).
+  'balance.buff': "Buffed {date}",
+  'balance.nerf': "Nerfed {date}",
+  'balance.mixed': "Buffed and nerfed {date}",
+  'balance.change': "Changed {date}",
+  'balance.since': "win rate {n} since",
 } as const;
 
 export type UiKey = keyof typeof UI_EN;

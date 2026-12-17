@@ -1,5 +1,6 @@
 'use client';
 
+import { BalanceLine } from '@/components/bubble/panel-balance';
 import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -231,6 +232,7 @@ export function BuildCard({
                 ) : null}
               </div>
               <h2 className="display mt-0.5 truncate text-2xl leading-none">{name(entry.brawlerName)}</h2>
+              <BalanceLine brawlerId={entry.brawlerId} />
             </div>
           </div>
         </header>

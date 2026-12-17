@@ -270,6 +270,11 @@ const it: UiStrings = {
   'custom.down': "Giù",
   'custom.all': "Mostra tutte",
   'custom.done': "Fatto",
+  'balance.buff': "Potenziato il {date}",
+  'balance.nerf': "Indebolito il {date}",
+  'balance.mixed': "Potenziato e indebolito il {date}",
+  'balance.change': "Modificato il {date}",
+  'balance.since': "percentuale di vittorie {n} da allora",
 };
 
 export default it;

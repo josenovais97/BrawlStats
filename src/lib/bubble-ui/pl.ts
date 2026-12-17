@@ -270,6 +270,11 @@ const pl: UiStrings = {
   'custom.down': "W dół",
   'custom.all': "Pokaż wszystkie",
   'custom.done': "Gotowe",
+  'balance.buff': "Wzmocniony {date}",
+  'balance.nerf': "Osłabiony {date}",
+  'balance.mixed': "Wzmocniony i osłabiony {date}",
+  'balance.change': "Zmieniony {date}",
+  'balance.since': "współczynnik wygranych od tego czasu {n}",
 };
 
 export default pl;
