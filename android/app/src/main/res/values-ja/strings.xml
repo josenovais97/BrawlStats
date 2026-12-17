@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">シーズン目標: ランクを選ぶと1日に必要な勝利数がわかる</string>
     <string name="news_bubble_only">新しいバブルボタン: ゲームを開かずにバブルだけ起動</string>
     <string name="news_marks">パネル: バフとナーフに印、あなたのビルドを最強ビルドと比較</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">バブルにドラフトを読ませる</string>
+    <string name="reader_explain">Android が画面の共有を確認します。バブルはバンとピックをスマホの中で読み取ります。録画も送信もしません。</string>
+    <string name="reader_explain_app">Android が画面の共有を確認します。1つのアプリを共有を選び、Brawl Stars を選んでください。バブルはバンとピックをスマホの中で読み取ります。録画も送信もしません。</string>
+    <string name="reader_explain_go">続ける</string>
+    <string name="reader_not_now">後で</string>
 </resources>

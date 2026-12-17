@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Sezon hedefi: bir rütbe seç ve günde kaç galibiyet gerektiğini gör</string>
     <string name="news_bubble_only">Yeni Baloncuk düğmesi: oyunu açmadan sadece baloncuğu başlat</string>
     <string name="news_marks">Panel: güçlendirme ve zayıflatmalar işaretli, yapın en iyisiyle karşılaştırılıyor</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Baloncuk draftını okusun</string>
+    <string name="reader_explain">Android ekranını paylaşmak için izin isteyecek. Baloncuk yasakları ve seçimleri telefonunda okur: hiçbir şey kaydedilmez veya gönderilmez.</string>
+    <string name="reader_explain_app">Android ekranını paylaşmak için izin isteyecek. Tek bir uygulamayı paylaşmayı seç, sonra Brawl Stars\'ı. Baloncuk yasakları ve seçimleri telefonunda okur: hiçbir şey kaydedilmez veya gönderilmez.</string>
+    <string name="reader_explain_go">Devam</string>
+    <string name="reader_not_now">Şimdi değil</string>
 </resources>

@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Objectif de saison : choisis un rang et vois les victoires par jour qu\'il faut</string>
     <string name="news_bubble_only">Nouveau bouton Bulle : lance seulement la bulle, sans le jeu</string>
     <string name="news_marks">Panneau : buffs et nerfs marqués, et ton build comparé au meilleur</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Laisse la bulle lire ton draft</string>
+    <string name="reader_explain">Android va demander de partager ton écran. La bulle lit les bans et les choix sur ton téléphone : rien n\'est enregistré ni envoyé.</string>
+    <string name="reader_explain_app">Android va demander de partager ton écran. Choisis de partager une seule appli, puis Brawl Stars. La bulle lit les bans et les choix sur ton téléphone : rien n\'est enregistré ni envoyé.</string>
+    <string name="reader_explain_go">Continuer</string>
+    <string name="reader_not_now">Pas maintenant</string>
 </resources>

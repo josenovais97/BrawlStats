@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Kauden tavoite: valitse arvo ja näe, montako voittoa päivässä tarvitaan</string>
     <string name="news_bubble_only">Uusi Kupla-painike: käynnistä pelkkä kupla ilman peliä</string>
     <string name="news_marks">Paneeli: buffit ja nerfit merkitty, ja buildisi verrattu parhaaseen</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Anna kuplan lukea draftisi</string>
+    <string name="reader_explain">Android pyytää lupaa jakaa näyttö. Kupla lukee bannit ja valinnat puhelimellasi: mitään ei tallenneta eikä lähetetä.</string>
+    <string name="reader_explain_app">Android pyytää lupaa jakaa näyttö. Valitse yhden sovelluksen jakaminen ja sitten Brawl Stars. Kupla lukee bannit ja valinnat puhelimellasi: mitään ei tallenneta eikä lähetetä.</string>
+    <string name="reader_explain_go">Jatka</string>
+    <string name="reader_not_now">Ei nyt</string>
 </resources>

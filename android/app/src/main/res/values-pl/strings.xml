@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Cel sezonu: wybierz rangę i zobacz, ile wygranych dziennie trzeba</string>
     <string name="news_bubble_only">Nowy przycisk Bańka: uruchom samą bańkę, bez gry</string>
     <string name="news_marks">Panel: buffy i nerfy oznaczone, a twój build porównany z najlepszym</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Niech bańka czyta twój draft</string>
+    <string name="reader_explain">Android zapyta o udostępnienie ekranu. Bańka czyta bany i wybory na twoim telefonie: nic nie jest nagrywane ani wysyłane.</string>
+    <string name="reader_explain_app">Android zapyta o udostępnienie ekranu. Wybierz udostępnienie jednej aplikacji, potem Brawl Stars. Bańka czyta bany i wybory na twoim telefonie: nic nie jest nagrywane ani wysyłane.</string>
+    <string name="reader_explain_go">Dalej</string>
+    <string name="reader_not_now">Nie teraz</string>
 </resources>

@@ -215,6 +215,11 @@ kotlin {
 }
 
 dependencies {
+  /*
+   * 2.4: the draft reader's recognition (DraftCore, DraftLayout), a plain JVM
+   * module so `./gradlew :core:test` can run it against real draft captures.
+   */
+  implementation(project(":core"))
   testImplementation("junit:junit:4.13.2")
   implementation("androidx.core:core-ktx:1.13.1")
   implementation("androidx.appcompat:appcompat:1.7.0")

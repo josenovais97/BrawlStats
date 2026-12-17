@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">赛季目标: 选一个段位，看看每天需要赢几场</string>
     <string name="news_bubble_only">新的悬浮球按钮: 只启动悬浮球，不打开游戏</string>
     <string name="news_marks">面板: 标出加强和削弱，并把你的配置和最佳配置对比</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">让悬浮球读取你的选角</string>
+    <string name="reader_explain">Android 会请求共享屏幕。悬浮球在你的手机上读取禁用和选择：不录制，也不发送任何内容。</string>
+    <string name="reader_explain_app">Android 会请求共享屏幕。选择只共享一个应用，然后选 Brawl Stars。悬浮球在你的手机上读取禁用和选择：不录制，也不发送任何内容。</string>
+    <string name="reader_explain_go">继续</string>
+    <string name="reader_not_now">以后再说</string>
 </resources>

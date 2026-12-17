@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Target musim: pilih rank dan lihat kemenangan per hari yang dibutuhkan</string>
     <string name="news_bubble_only">Tombol Gelembung baru: jalankan gelembungnya saja, tanpa game</string>
     <string name="news_marks">Panel: buff dan nerf ditandai, dan build-mu dibandingkan dengan yang terbaik</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Biarkan gelembung membaca draft-mu</string>
+    <string name="reader_explain">Android akan meminta izin berbagi layar. Gelembung membaca ban dan pilihan di ponselmu: tidak ada yang direkam atau dikirim.</string>
+    <string name="reader_explain_app">Android akan meminta izin berbagi layar. Pilih berbagi satu aplikasi, lalu Brawl Stars. Gelembung membaca ban dan pilihan di ponselmu: tidak ada yang direkam atau dikirim.</string>
+    <string name="reader_explain_go">Lanjut</string>
+    <string name="reader_not_now">Nanti saja</string>
 </resources>

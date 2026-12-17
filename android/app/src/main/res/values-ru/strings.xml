@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Цель сезона: выбери ранг и смотри, сколько побед в день нужно</string>
     <string name="news_bubble_only">Новая кнопка «Пузырь»: запусти только пузырь, без игры</string>
     <string name="news_marks">Панель: баффы и нерфы отмечены, а твоя сборка сравнивается с лучшей</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Пусть пузырь читает драфт</string>
+    <string name="reader_explain">Android попросит разрешить показ экрана. Пузырь читает баны и пики на твоём телефоне: ничего не записывается и не отправляется.</string>
+    <string name="reader_explain_app">Android попросит разрешить показ экрана. Выбери показ одного приложения, затем Brawl Stars. Пузырь читает баны и пики на твоём телефоне: ничего не записывается и не отправляется.</string>
+    <string name="reader_explain_go">Продолжить</string>
+    <string name="reader_not_now">Не сейчас</string>
 </resources>

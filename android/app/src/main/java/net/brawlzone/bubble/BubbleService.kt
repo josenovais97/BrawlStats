@@ -221,6 +221,48 @@ class BubbleService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    // ------------------------------------------------------------ draft reader
+
+    /** Set once the reader exists, so enterForeground in onCreate does not make it early. */
+    private var readerReady = false
+
+    /** 2.4: the draft reader (DraftReader), for Bubble Supporters. */
+    private val reader: DraftReader by lazy {
+        readerReady = true
+        DraftReader(this, handler, object : DraftReader.Host {
+            override fun screen() = Triple(screenW, screenH, resources.displayMetrics.densityDpi)
+
+            override fun overlays(): List<android.graphics.Rect> = listOfNotNull(
+                bubbleParams?.takeIf { bubble?.visibility == View.VISIBLE }?.let {
+                    android.graphics.Rect(it.x, it.y, it.x + it.width, it.y + it.height)
+                },
+                panelRect(),
+            )
+
+            override fun panelRect(): android.graphics.Rect? {
+                val view = panel?.takeIf { it.visibility == View.VISIBLE && it.isAttachedToWindow } ?: return null
+                val at = IntArray(2)
+                view.getLocationOnScreen(at)
+                if (view.width <= 0 || view.height <= 0) return null
+                return android.graphics.Rect(at[0], at[1], at[0] + view.width, at[1] + view.height)
+            }
+
+            override fun foreground(withCapture: Boolean) = enterForeground(withCapture)
+
+            override fun toPage(json: String) {
+                if (panelLoaded) panelWeb?.evaluateJavascript("window.__bzReader&&window.__bzReader($json)", null)
+            }
+
+            override fun hideOverlays(hide: Boolean) {
+                val v = if (hide) View.INVISIBLE else View.VISIBLE
+                panel?.visibility = v
+                bubble?.visibility = v
+            }
+
+            override fun onStatus(status: DraftReader.Status) {}
+        })
+    }
+
     override fun onCreate() {
         super.onCreate()
         Film.init(this)
@@ -260,6 +302,9 @@ class BubbleService : Service() {
 
         // The post-game review (1.40): a look at the battle log every two minutes.
         handler.postDelayed(reviewLoop, REVIEW_FIRST_MS)
+
+        // 2.4: the draft reader asks Android now, while the game is still loading, never in a draft.
+        handler.postDelayed({ if (bubble != null) reader.onBubbleStart() }, READER_ASK_DELAY_MS)
     }
 
     // ------------------------------------------------------- post-game review
@@ -552,6 +597,9 @@ class BubbleService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> stopSelf()
+            // 2.4: the answer to "share your screen?" (ReaderConsentActivity).
+            DraftReader.ACTION_GRANTED -> if (bubble != null) reader.onGranted(intent!!) else enterForeground(false)
+            DraftReader.ACTION_DENIED -> if (bubble != null) reader.onDenied()
             // From the notification's Panel action: the same thing as tapping
             // the bubble, for a reader whose hand is already in the shade.
             ACTION_TOGGLE_PANEL -> if (bubble != null) togglePanel()
@@ -599,6 +647,7 @@ class BubbleService : Service() {
 
     override fun onDestroy() {
         running = false
+        if (readerReady) runCatching { reader.destroy() }
         hideQuickMenu()
         hideTiltCard()
         runCatching { fx.clear() }
@@ -2266,6 +2315,60 @@ class BubbleService : Service() {
             }
         }
 
+        // ---- 2.4: the draft reader (DraftReader) ----
+
+        /** What the panel's reader switch can offer: supported, allowed, on, status. */
+        @JavascriptInterface
+        fun readerInfo(): String = if (readerReady || DraftReader.allowed(this@BubbleService)) reader.info() else
+            org.json.JSONObject().put("supported", DraftReader.supported()).put("allowed", false).put("on", false).put("status", "locked").toString()
+
+        /** The switch: on asks Android at once, off ends the session. */
+        @JavascriptInterface
+        fun readerSet(on: Boolean) {
+            handler.post { reader.setWanted(on) }
+        }
+
+        /** Asks again after Android ended a session (the screen locked, the stop chip). */
+        @JavascriptInterface
+        fun readerAsk() {
+            handler.post { reader.askNow() }
+        }
+
+        /** The page's hook is in: send it the board as it stands. */
+        @JavascriptInterface
+        fun readerReady() {
+            handler.post { if (readerReady || DraftReader.allowed(this@BubbleService)) reader.pageReady() }
+        }
+
+        /** A fresh read with our windows out of the frame (the whole screen is shared and the panel is up). */
+        @JavascriptInterface
+        fun readerNow() {
+            handler.post { reader.readNow() }
+        }
+
+        /** Brawler ids the page knows, for a brawler newer than the app's list. */
+        @JavascriptInterface
+        fun readerRoster(json: String) {
+            if (json.length > 20_000) return
+            val ids = runCatching {
+                val a = org.json.JSONArray(json)
+                (0 until a.length()).map { a.getInt(it) }
+            }.getOrNull() ?: return
+            handler.post { reader.addRoster(ids) }
+        }
+
+        /** The player set a slot by hand: the reader learns this phone's pixels for it. */
+        @JavascriptInterface
+        fun readerLearn(draft: Int, kind: String, index: Int, brawlerId: Int) {
+            handler.post { reader.learn(draft, kind, index, brawlerId) }
+        }
+
+        /** The player picked the mode or map: the plate on screen is filed under it. */
+        @JavascriptInterface
+        fun readerPlate(draft: Int, mode: String?, map: String?) {
+            handler.post { reader.learnPlate(draft, mode?.takeIf { it.isNotEmpty() }, map?.takeIf { it.isNotEmpty() }) }
+        }
+
         @JavascriptInterface
         fun setLanguage(code: String) {
             handler.post {
@@ -2299,14 +2402,22 @@ class BubbleService : Service() {
      * `specialUse`, but passing the type stays: it is the one line that
      * prevents that class of crash regardless of what the manifest says.
      */
-    private fun enterForeground(): Boolean {
+    private fun enterForeground(withCapture: Boolean = readerReady && reader.capturing): Boolean {
         val notification = buildNotification()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return runCatching { startForeground(NOTIFICATION_ID, notification) }.isSuccess
         }
+        /*
+         * 2.4: with the capture type for as long as the draft reader has a
+         * session. Android 14 refuses the session without it, and leaving it
+         * out of a later call while a session is up ends that session: every
+         * call goes through here, so none can.
+         */
+        var types = ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        if (withCapture) types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
         return runCatching {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        }.onFailure { Log.e(TAG, "startForeground refused", it) }.isSuccess
+            startForeground(NOTIFICATION_ID, notification, types)
+        }.onFailure { Log.e(TAG, "startForeground($types) refused", it) }.isSuccess
     }
 
     private fun buildNotification(): Notification {
@@ -2372,6 +2483,8 @@ class BubbleService : Service() {
         private const val CHANNEL_ID = "brawlzone-bubble"
         private const val NOTIFICATION_ID = 1
         const val ACTION_STOP = "net.brawlzone.bubble.STOP"
+        /** 2.4: how long after the bubble appears the draft reader asks to share the screen. */
+        private const val READER_ASK_DELAY_MS = 2500L
         const val ACTION_TOGGLE_PANEL = "net.brawlzone.bubble.TOGGLE_PANEL"
         /** Held this long without moving: the quick menu (1.41). */
         private const val LONG_PRESS_MS = 450L

@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">هدف الموسم: اختر رتبة وشاهد عدد الانتصارات المطلوبة يوميًا</string>
     <string name="news_bubble_only">زر الفقاعة الجديد: شغّل الفقاعة وحدها دون اللعبة</string>
     <string name="news_marks">اللوحة: التعزيزات والإضعافات معلّمة، وبنيتك مقارنة بالأفضل</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">دع الفقاعة تقرأ اختياراتك</string>
+    <string name="reader_explain">سيطلب Android مشاركة شاشتك. تقرأ الفقاعة الحظر والاختيارات على هاتفك: لا يُسجَّل أو يُرسَل أي شيء.</string>
+    <string name="reader_explain_app">سيطلب Android مشاركة شاشتك. اختر مشاركة تطبيق واحد، ثم Brawl Stars. تقرأ الفقاعة الحظر والاختيارات على هاتفك: لا يُسجَّل أو يُرسَل أي شيء.</string>
+    <string name="reader_explain_go">متابعة</string>
+    <string name="reader_not_now">ليس الآن</string>
 </resources>

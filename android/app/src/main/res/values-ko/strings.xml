@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">시즌 목표: 랭크를 고르면 하루에 필요한 승리 수를 보여줘요</string>
     <string name="news_bubble_only">새 버블 버튼: 게임 없이 버블만 시작</string>
     <string name="news_marks">패널: 버프와 너프 표시, 내 빌드를 최고 빌드와 비교</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">버블이 드래프트를 읽게 하기</string>
+    <string name="reader_explain">Android가 화면 공유를 물어봐요. 버블은 밴과 픽을 휴대폰 안에서 읽어요: 아무것도 녹화하거나 보내지 않아요.</string>
+    <string name="reader_explain_app">Android가 화면 공유를 물어봐요. 앱 하나만 공유를 고른 뒤 Brawl Stars를 선택하세요. 버블은 밴과 픽을 휴대폰 안에서 읽어요: 아무것도 녹화하거나 보내지 않아요.</string>
+    <string name="reader_explain_go">계속</string>
+    <string name="reader_not_now">나중에</string>
 </resources>

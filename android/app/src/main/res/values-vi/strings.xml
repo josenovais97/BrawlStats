@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Mục tiêu mùa: chọn một hạng và xem cần thắng bao nhiêu trận mỗi ngày</string>
     <string name="news_bubble_only">Nút Bong bóng mới: chỉ mở bong bóng, không mở game</string>
     <string name="news_marks">Bảng: buff và nerf được đánh dấu, build của bạn được so với build tốt nhất</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Để bong bóng đọc lượt chọn của bạn</string>
+    <string name="reader_explain">Android sẽ hỏi chia sẻ màn hình. Bong bóng đọc lượt cấm và lượt chọn ngay trên điện thoại: không ghi lại hay gửi đi gì cả.</string>
+    <string name="reader_explain_app">Android sẽ hỏi chia sẻ màn hình. Chọn chia sẻ một ứng dụng, rồi chọn Brawl Stars. Bong bóng đọc lượt cấm và lượt chọn ngay trên điện thoại: không ghi lại hay gửi đi gì cả.</string>
+    <string name="reader_explain_go">Tiếp tục</string>
+    <string name="reader_not_now">Để sau</string>
 </resources>

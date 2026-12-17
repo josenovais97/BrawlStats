@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">เป้าหมายซีซัน: เลือกแรงก์และดูว่าต้องชนะวันละกี่เกม</string>
     <string name="news_bubble_only">ปุ่มบับเบิลใหม่: เปิดเฉพาะบับเบิล โดยไม่เปิดเกม</string>
     <string name="news_marks">แผง: มีเครื่องหมายบัฟและเนิร์ฟ และเทียบบิลด์ของคุณกับบิลด์ที่ดีที่สุด</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">ให้บับเบิลอ่านดราฟต์ให้คุณ</string>
+    <string name="reader_explain">Android จะขอแชร์หน้าจอ บับเบิลอ่านการแบนและการเลือกบนโทรศัพท์ของคุณ: ไม่มีการบันทึกหรือส่งอะไรออกไป</string>
+    <string name="reader_explain_app">Android จะขอแชร์หน้าจอ เลือกแชร์แอปเดียว แล้วเลือก Brawl Stars บับเบิลอ่านการแบนและการเลือกบนโทรศัพท์ของคุณ: ไม่มีการบันทึกหรือส่งอะไรออกไป</string>
+    <string name="reader_explain_go">ต่อไป</string>
+    <string name="reader_not_now">ไว้ทีหลัง</string>
 </resources>

@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">賽季目標: 選一個段位，看看每天需要贏幾場</string>
     <string name="news_bubble_only">新的懸浮球按鈕: 只啟動懸浮球，不打開遊戲</string>
     <string name="news_marks">面板: 標出加強和削弱，並把你的配置和最佳配置對比</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">讓懸浮球讀取你的選角</string>
+    <string name="reader_explain">Android 會請求分享螢幕。懸浮球在你的手機上讀取禁用和選擇：不錄製，也不傳送任何內容。</string>
+    <string name="reader_explain_app">Android 會請求分享螢幕。選擇只分享一個應用程式，然後選 Brawl Stars。懸浮球在你的手機上讀取禁用和選擇：不錄製，也不傳送任何內容。</string>
+    <string name="reader_explain_go">繼續</string>
+    <string name="reader_not_now">以後再說</string>
 </resources>

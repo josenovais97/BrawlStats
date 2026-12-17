@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">יעד עונה: בחר דרגה וראה כמה ניצחונות ביום צריך</string>
     <string name="news_bubble_only">כפתור בועה חדש: הפעל רק את הבועה, בלי המשחק</string>
     <string name="news_marks">לוח: חיזוקים והחלשות מסומנים, והבילד שלך מושווה לטוב ביותר</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">תן לבועה לקרוא את הדראפט</string>
+    <string name="reader_explain">Android יבקש לשתף את המסך. הבועה קוראת את החסימות והבחירות בטלפון שלך: שום דבר לא מוקלט או נשלח.</string>
+    <string name="reader_explain_app">Android יבקש לשתף את המסך. בחר לשתף אפליקציה אחת, ואז את Brawl Stars. הבועה קוראת את החסימות והבחירות בטלפון שלך: שום דבר לא מוקלט או נשלח.</string>
+    <string name="reader_explain_go">המשך</string>
+    <string name="reader_not_now">לא עכשיו</string>
 </resources>

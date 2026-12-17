@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Meta de temporada: elige un rango y mira las victorias al día que necesitas</string>
     <string name="news_bubble_only">Nuevo botón Burbuja: abre solo la burbuja, sin el juego</string>
     <string name="news_marks">Panel: buffs y nerfs marcados, y tu build comparada con la mejor</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Deja que la burbuja lea tu draft</string>
+    <string name="reader_explain">Android te pedirá compartir la pantalla. La burbuja lee los bans y las elecciones en tu móvil: no se graba ni se envía nada.</string>
+    <string name="reader_explain_app">Android te pedirá compartir la pantalla. Elige compartir una app y luego Brawl Stars. La burbuja lee los bans y las elecciones en tu móvil: no se graba ni se envía nada.</string>
+    <string name="reader_explain_go">Continuar</string>
+    <string name="reader_not_now">Ahora no</string>
 </resources>

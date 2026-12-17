@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Saisonziel: wähle einen Rang und sieh, wie viele Siege pro Tag nötig sind</string>
     <string name="news_bubble_only">Neuer Bubble-Knopf: nur die Bubble starten, ohne das Spiel</string>
     <string name="news_marks">Panel: Buffs und Nerfs markiert, und dein Build mit dem besten verglichen</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Lass die Bubble deinen Draft lesen</string>
+    <string name="reader_explain">Android fragt, ob du deinen Bildschirm teilen willst. Die Bubble liest Bans und Picks auf deinem Handy: nichts wird aufgenommen oder gesendet.</string>
+    <string name="reader_explain_app">Android fragt, ob du deinen Bildschirm teilen willst. Wähle, eine App zu teilen, und dann Brawl Stars. Die Bubble liest Bans und Picks auf deinem Handy: nichts wird aufgenommen oder gesendet.</string>
+    <string name="reader_explain_go">Weiter</string>
+    <string name="reader_not_now">Nicht jetzt</string>
 </resources>

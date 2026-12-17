@@ -1191,4 +1191,10 @@
     <string name="news_sgoal">Meta da temporada: escolhe um rank e vê as vitórias por dia que precisas</string>
     <string name="news_bubble_only">Novo botão Bolha: abre só a bolha, sem o jogo</string>
     <string name="news_marks">Painel: buffs e nerfs marcados, e a tua build comparada com a melhor</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Deixa a bolha ler o teu draft</string>
+    <string name="reader_explain">O Android vai pedir para partilhar o ecrã. A bolha lê os bans e as escolhas no teu telemóvel: nada é gravado nem enviado.</string>
+    <string name="reader_explain_app">O Android vai pedir para partilhar o ecrã. Escolhe partilhar uma app e depois o Brawl Stars. A bolha lê os bans e as escolhas no teu telemóvel: nada é gravado nem enviado.</string>
+    <string name="reader_explain_go">Continuar</string>
+    <string name="reader_not_now">Agora não</string>
 </resources>
