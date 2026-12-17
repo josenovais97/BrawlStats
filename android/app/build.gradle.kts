@@ -156,9 +156,9 @@ android {
       // The ad card in Games and Season (2.1): the owner's "Bubble card" unit,
       // made 2026-12-16. Empty = no card, and the banner stays everywhere.
       buildConfigField("String", "NATIVE_UNIT", "\"ca-app-pub-9381565116085110/6645478862\"")
-      // The full-screen ad at a pause (2.3): an interstitial unit the owner
-      // makes in AdMob. Empty = none, everything else as in 2.2.
-      buildConfigField("String", "BETWEEN_UNIT", "\"\"")
+      // The full-screen ad at a pause (2.3, Ads.between): the owner's "Between"
+      // interstitial unit, made 2026-12-17. Empty = none.
+      buildConfigField("String", "BETWEEN_UNIT", "\"ca-app-pub-9381565116085110/7135970434\"")
     }
     /*
      * "Bubble Test" (1.40): a release build under its own package and name,
