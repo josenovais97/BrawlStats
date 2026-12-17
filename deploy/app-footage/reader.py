@@ -193,6 +193,13 @@ p = wait_payload(lambda p: p.get('status') == 'draft' and RICO in (p.get('allies
 ok = bool(p) and 'last' not in p
 result('draft read', ok, json.dumps(p)[:400])
 if ok:
+    # A sure read shows at once; the rest follow on the second look. The whole board within 10 s.
+    first = time.time()
+    full = wait_payload(lambda q: q.get('draft') == p.get('draft') and all(x in (q.get('allies') or []) for x in (RICO, GRIFF))
+                        and all(b in (q.get('bans') or []) for b in (BULL, SURGE, NORI)), 10)
+    if full and 'last' not in full:
+        p = full
+        say('whole board %.1f s after the first pick showed' % (time.time() - first))
     allies, bans = p.get('allies') or [], p.get('bans') or []
     result('allies Rico + Griff', RICO in allies and GRIFF in allies, str(allies))
     result('bans Bull, Surge, Nori', all(b in bans for b in (BULL, SURGE, NORI)), str(bans))
@@ -225,6 +232,8 @@ time.sleep(6)
 shot('07_after_lock')
 last = payloads()[-1] if payloads() else {}
 say('after the lock:', json.dumps(last)[:300])
+# Back on the same draft within seconds: the same draft, its board kept, status "draft" again.
+result('same draft after the lock', last.get('status') == 'draft' and last.get('draft') == (p or {}).get('draft') and GRIFF in (last.get('allies') or []), json.dumps(last)[:300])
 
 # ------------------------------------------------------------------ a new draft
 # Away from the draft for 25 s (the home screen), then another draft: the
@@ -234,7 +243,7 @@ sh('input keyevent 3')
 time.sleep(26)
 put(f'{HERE}/draft-partial.jpg', 'files/backdrop.png')
 sh(f'am start -W -n {BACK} -f 0x10008000', t=60)
-p2 = wait_payload(lambda q: q.get('draft', 0) > seen_before and RICO in (q.get('allies') or []), 90)
+p2 = wait_payload(lambda q: q.get('draft', 0) > seen_before and q.get('status') == 'draft' and RICO in (q.get('allies') or []), 90)
 ok2 = bool(p2) and 'last' not in p2
 result('new draft read', ok2, json.dumps(p2)[:400])
 if ok2:
