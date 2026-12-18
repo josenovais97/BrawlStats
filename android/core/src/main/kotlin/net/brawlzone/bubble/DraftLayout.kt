@@ -104,6 +104,17 @@ object DraftLayout {
     const val TEAM_RED = 0xFFAF2D47.toInt()
 
     /**
+     * The current screen (DraftRows): our bans sit at the end of a blue row,
+     * theirs on the red enemy panel. Measured on a Pixel 10a; the row is a
+     * gradient, this is its middle.
+     */
+    const val ROW_BLUE = 0xFF0C3CEE.toInt()
+    const val PANEL_RED = 0xFF9D0A00.toInt()
+
+    /** Every background a ban head is drawn on, old screen and new. */
+    val ICON_BACKGROUNDS = intArrayOf(TEAM_BLUE, TEAM_RED, ROW_BLUE, PANEL_RED)
+
+    /**
      * Accept only this far clear of the field. Measured, not guessed.
      *
      * On real captures the right answers land at 0.83 to 0.93 for cards and
@@ -194,6 +205,8 @@ object DraftLayout {
         val confidence: Float,
         /** Every check that did not pass, in words. Empty when detected. */
         val reasons: List<String>,
+        /** The draft screen since late 2026 (team rows, see DraftRows); false for the old strip. */
+        val rows: Boolean = false,
     )
 
     /** Team panel colours, matched with a tolerance for compression. */
@@ -445,6 +458,8 @@ object DraftLayout {
      * draft, and a synthetic frame of exactly that passed the old detector.
      */
     fun locate(frame: DraftCore.Image): Located {
+        // The current screen first; the strip below is the one before it.
+        DraftRows.locate(frame)?.let { return it }
         val reasons = ArrayList<String>()
         val w = frame.width
         if (w < 64 || frame.height < 64) return notFound(frame, listOf("frame too small"))
@@ -588,6 +603,7 @@ object DraftLayout {
      */
     fun selfIndex(frame: DraftCore.Image, at: Located): Int? {
         if (!at.detected) return null
+        if (at.rows) return DraftRows.selfIndex(frame, at)
         var found: Int? = null
         for ((i, label) in at.allyLabels.withIndex()) {
             var bright = 0

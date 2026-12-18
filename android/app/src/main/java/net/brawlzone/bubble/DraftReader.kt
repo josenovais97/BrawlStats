@@ -101,6 +101,7 @@ class DraftReader(
         /** A draft screen gone this long is over (the match started). */
         private const val DRAFT_GONE_MS = 6_000L
         /** Mean difference (0-255) under which two frames' strips are the same. */
+        /** Fewer changed grid points than this is the same picture (see difference). */
         private const val SAME_FRAME = 3
         /** No new frame for this long: the screen is still, and the last read stands. */
         private const val STABLE_MS = 1000L
@@ -165,6 +166,7 @@ class DraftReader(
     private var self: Int? = null
     private var mode: String? = null
     private var map: String? = null
+    private var lastPlate: Pair<String, String?>? = null
     private var draft = 0
     private var seq = 0
     private var lastDraftAt = 0L
@@ -347,6 +349,11 @@ class DraftReader(
     private val extraRoster = java.util.Collections.synchronizedSet(HashSet<Int>())
 
     /** Brawler ids the page knows (a brawler newer than the app's list). */
+    /** Map names to match the plate against (drawn on the art thread: it takes a few milliseconds). */
+    fun setMaps(json: String) {
+        prep.post { runCatching { vision.setMaps(json) }.onFailure { Log.w(TAG, "maps failed", it) } }
+    }
+
     fun addRoster(ids: List<Int>) {
         if (extraRoster.addAll(ids.filter { it in 16_000_000..16_999_999 })) prepareSoon()
     }
@@ -508,6 +515,7 @@ class DraftReader(
         self = null
         mode = null
         map = null
+        lastPlate = null
         emptyReads = 0
         main.post { setStatus(Status.DRAFT) }
     }
@@ -591,8 +599,18 @@ class DraftReader(
         }
 
         reading.self?.let { if (it != self) { self = it; changed = true } }
-        reading.mode?.let { if (it != mode) { mode = it; changed = true } }
-        reading.map?.let { if (it != map) { map = it; changed = true } }
+        // A map (and its mode) shows after two reads in a row agree, like a slot.
+        val plate = reading.map?.let { it to reading.mode }
+        if (plate != null && plate.first != map) {
+            if (plate == lastPlate) {
+                map = plate.first
+                plate.second?.let { mode = it }
+                changed = true
+            }
+        } else if (plate == null) {
+            reading.mode?.let { if (it != mode && map == null) { mode = it; changed = true } }
+        }
+        lastPlate = plate
         if (hidden != covered) {
             covered = hidden
             changed = true
@@ -603,22 +621,22 @@ class DraftReader(
     // ---- the cheap look ----------------------------------------------------
 
     /**
-     * Brightness on a coarse grid over the bottom of the frame (where bans and
-     * picks are) and the top-left plate: enough to see a pick land, read
-     * straight from the buffer without copying the frame.
+     * Brightness on a coarse grid: the whole frame, and denser over the left
+     * half, where the current screen has every row, card, ban and the plate.
+     * Enough to see a pick land, read straight from the buffer without
+     * copying the frame.
      */
     private fun signature(s: ScreenScan.Sampler): IntArray {
-        val out = IntArray(40 * 10 + 12 * 4)
+        val out = IntArray(32 * 16 + 32 * 24)
         var o = 0
-        val top = (s.height * 0.55f).toInt()
-        for (gy in 0 until 10) for (gx in 0 until 40) {
-            val x = (gx + 0.5f) * s.width / 40
-            val y = top + (gy + 0.5f) * (s.height - top) / 10
+        for (gy in 0 until 16) for (gx in 0 until 32) {
+            val x = (gx + 0.5f) * s.width / 32
+            val y = (gy + 0.5f) * s.height / 16
             out[o++] = luma(s.at(x.toInt(), y.toInt()))
         }
-        for (gy in 0 until 4) for (gx in 0 until 12) {
-            val x = (gx + 0.5f) * s.width * 0.3f / 12
-            val y = (gy + 0.5f) * s.height * 0.15f / 4
+        for (gy in 0 until 24) for (gx in 0 until 32) {
+            val x = (gx + 0.5f) * s.width * 0.5f / 32
+            val y = (gy + 0.5f) * s.height / 24
             out[o++] = luma(s.at(x.toInt(), y.toInt()))
         }
         return out
@@ -626,11 +644,16 @@ class DraftReader(
 
     private fun luma(p: Int): Int = (((p shr 16) and 0xFF) * 3 + ((p shr 8) and 0xFF) * 6 + (p and 0xFF)) / 10
 
+    /**
+     * How many grid points changed clearly. Not an average: one pick landing
+     * moves a few dozen points a lot and the rest not at all, which an average
+     * over the whole frame cannot tell from compression noise.
+     */
     private fun difference(a: IntArray, b: IntArray): Int {
-        if (a.size != b.size) return 255
-        var sum = 0L
-        for (i in a.indices) sum += kotlin.math.abs(a[i] - b[i])
-        return (sum / a.size).toInt()
+        if (a.size != b.size) return Int.MAX_VALUE
+        var n = 0
+        for (i in a.indices) if (kotlin.math.abs(a[i] - b[i]) > 24) n++
+        return n
     }
 
     // ---- the panel ---------------------------------------------------------

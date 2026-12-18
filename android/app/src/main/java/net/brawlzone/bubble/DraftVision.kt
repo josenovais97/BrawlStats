@@ -221,7 +221,7 @@ class DraftVision(private val context: Context) {
                             when (val got = fetch(File(dir, "i$id.png"), ICON_URL, id)) {
                                 is Fetched.Ok -> {
                                     val v = ArrayList<FloatArray>()
-                                    for (bg in intArrayOf(DraftLayout.TEAM_BLUE, DraftLayout.TEAM_RED)) {
+                                    for (bg in DraftLayout.ICON_BACKGROUNDS) {
                                         v += DraftCore.variants(
                                             DraftLayout.over(got.image, bg),
                                             DraftLayout.ICON_ZOOMS,
@@ -414,34 +414,154 @@ class DraftVision(private val context: Context) {
         val t = tables
         val c = coverage
 
-        val bans = at.bans.map { rect ->
+        val rows = at.rows
+        // A slot whose pixels have not changed keeps its last answer: most reads
+        // are the same draft with one thing moved, and matching is the cost.
+        if (t !== cacheTables || rows != cacheRows || frame.width != cacheW) {
+            slotCache.clear()
+            cacheTables = t
+            cacheRows = rows
+            cacheW = frame.width
+        }
+        fun cached(key: String, rect: DraftCore.Rect, read: () -> DraftCore.Match): DraftCore.Match {
+            val sig = slotSignature(frame, rect)
+            slotCache[key]?.let { (old, match) -> if (sameSlot(old, sig)) return match }
+            val match = read()
+            slotCache[key] = sig to match
+            return match
+        }
+        val bans = at.bans.mapIndexed { i, rect ->
             if (!c.bansReady) {
                 DraftCore.Match(null, 0f, 0f, DraftCore.Status.UNKNOWN, reason = "icons ${c.icons}/${c.expected}")
-            } else {
+            } else cached("b$i", rect) {
                 DraftCore.identify(
                     frame, rect, DraftLayout.BAN_QUERIES, t.icons,
-                    DraftLayout.BAN_MIN_SCORE, DraftLayout.BAN_MIN_MARGIN, DraftLayout.ICON_N,
+                    if (rows) DraftRows.BAN_MIN_SCORE else DraftLayout.BAN_MIN_SCORE,
+                    if (rows) DraftRows.BAN_MIN_MARGIN else DraftLayout.BAN_MIN_MARGIN,
+                    DraftLayout.ICON_N,
                 )
             }
         }
-        val allies = at.allies.map { card(frame, it, t) }
-        val enemies = at.enemies.map { card(frame, it, t) }
+        val allies = at.allies.mapIndexed { i, rect ->
+            cached("a$i", rect) {
+                if (rows) DraftCore.identify(frame, rect, DraftRows.ROW_QUERIES, t.portraits, DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN)
+                else card(frame, rect, t, DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN)
+            }
+        }
+        val enemies = at.enemies.mapIndexed { i, rect ->
+            cached("e$i", rect) {
+                if (rows) card(frame, rect, t, DraftRows.CARD_MIN_SCORE, DraftRows.CARD_MIN_MARGIN)
+                else card(frame, rect, t, DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN)
+            }
+        }
+        // The map by its name's shape; a plate the player named before otherwise.
+        val named = mapByName(frame, at)
         return Reading(
             layout = at,
             self = DraftLayout.selfIndex(frame, at),
-            mode = recall(frame, at.plateMode, PLATE_MODE_KEY, t),
-            map = recall(frame, at.plateMap, PLATE_MAP_KEY, t),
+            mode = named?.second ?: recall(frame, at.plateMode, PLATE_MODE_KEY, t),
+            map = named?.first ?: recall(frame, at.plateMap, PLATE_MAP_KEY, t),
             bans = bans,
             allies = allies,
             enemies = enemies,
         )
     }
 
-    private fun card(frame: DraftCore.Image, rect: DraftCore.Rect, t: Tables): DraftCore.Match =
-        DraftCore.identify(
-            frame, rect, DraftLayout.CARD_QUERIES, t.portraits,
-            DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN,
-        )
+    // ---- per-slot cache -------------------------------------------------------
+
+    private val slotCache = HashMap<String, Pair<IntArray, DraftCore.Match>>()
+    private var cacheTables: Tables? = null
+    private var cacheRows = false
+    private var cacheW = 0
+
+    /** 12x12 brightness over a slot. */
+    private fun slotSignature(frame: DraftCore.Image, r: DraftCore.Rect): IntArray {
+        val out = IntArray(144)
+        val w = r.width.coerceAtLeast(1)
+        val h = r.height.coerceAtLeast(1)
+        for (gy in 0 until 12) for (gx in 0 until 12) {
+            val x = (r.left + (gx + 0.5f) * w / 12).toInt().coerceIn(0, frame.width - 1)
+            val y = (r.top + (gy + 0.5f) * h / 12).toInt().coerceIn(0, frame.height - 1)
+            val p = frame.pixels[y * frame.width + x]
+            out[gy * 12 + gx] = (((p shr 16) and 0xFF) * 3 + ((p shr 8) and 0xFF) * 6 + (p and 0xFF)) / 10
+        }
+        return out
+    }
+
+    /** The same slot picture: no point moved by more than a little (video compression moves them some). */
+    private fun sameSlot(a: IntArray, b: IntArray): Boolean {
+        var moved = 0
+        for (i in a.indices) {
+            val d = kotlin.math.abs(a[i] - b[i])
+            if (d > 40) return false
+            if (d > 16) moved++
+        }
+        return moved <= 4
+    }
+
+    private fun card(frame: DraftCore.Image, rect: DraftCore.Rect, t: Tables, minScore: Float, minMargin: Float): DraftCore.Match =
+        DraftCore.identify(frame, rect, DraftLayout.CARD_QUERIES, t.portraits, minScore, minMargin)
+
+    // ---- map names -----------------------------------------------------------
+
+    /** Every Ranked map's name drawn in the game's font, and its mode. From the panel's own list. */
+    @Volatile
+    private var mapShapes: Map<String, DraftText.Shape> = emptyMap()
+
+    @Volatile
+    private var mapModes: Map<String, String> = emptyMap()
+
+    private var mapsKey: String? = null
+
+    /** [{"mode":"gemGrab","maps":["Undermine",...]},...] from the panel. */
+    @Synchronized
+    fun setMaps(json: String) {
+        if (json == mapsKey) return
+        val modes = HashMap<String, String>()
+        runCatching {
+            val arr = org.json.JSONArray(json)
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                val mode = o.optString("mode")
+                val maps = o.optJSONArray("maps") ?: continue
+                for (j in 0 until maps.length()) {
+                    val name = maps.optString(j)
+                    if (name.isNotBlank() && name.length <= 40 && mode.isNotBlank()) modes[name] = mode
+                }
+            }
+        }
+        if (modes.isEmpty() || modes.size > 200) return
+        val face = runCatching { android.graphics.Typeface.createFromAsset(context.assets, "fonts/LilitaOne-Regular.ttf") }.getOrNull() ?: return
+        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = face
+            textSize = 96f
+            color = android.graphics.Color.WHITE
+        }
+        val shapes = HashMap<String, DraftText.Shape>()
+        for (name in modes.keys) {
+            val w = (paint.measureText(name) + 20).toInt().coerceAtLeast(20)
+            val bmp = android.graphics.Bitmap.createBitmap(w, 160, android.graphics.Bitmap.Config.ARGB_8888)
+            android.graphics.Canvas(bmp).drawText(name, 10f, 120f, paint)
+            val px = IntArray(w * 160)
+            bmp.getPixels(px, 0, w, 0, 0, w, 160)
+            bmp.recycle()
+            DraftText.drawn(FloatArray(px.size) { ((px[it] ushr 24) and 0xFF) / 255f }, w, 160)?.let { shapes[name] = it }
+        }
+        mapShapes = shapes
+        mapModes = modes
+        mapsKey = json
+    }
+
+    /** (map name, mode key) when the plate's map line is clearly one of the names. */
+    private fun mapByName(frame: DraftCore.Image, at: DraftLayout.Located): Pair<String, String>? {
+        if (!at.rows) return null
+        val shapes = mapShapes
+        if (shapes.isEmpty()) return null
+        val line = DraftText.mask(frame, at.plateMap) ?: return null
+        val name = DraftText.best(line, shapes).name ?: return null
+        val mode = mapModes[name] ?: return null
+        return name to mode
+    }
 
     // ---- the mode plate -----------------------------------------------------
 
@@ -558,7 +678,12 @@ class DraftVision(private val context: Context) {
             return false
         }
 
-        val queries = if (bans) DraftLayout.BAN_QUERIES else DraftLayout.CARD_QUERIES
+        // The crops this slot is read with, so what is learned is matched the same way.
+        val queries = when {
+            bans -> DraftLayout.BAN_QUERIES
+            at.rows && kind == "allies" -> DraftRows.ROW_QUERIES
+            else -> DraftLayout.CARD_QUERIES
+        }
         val n = if (bans) DraftLayout.ICON_N else DraftCore.N
         val d = DraftCore.describe(frame, DraftCore.crop(r, queries[0]), n)
 

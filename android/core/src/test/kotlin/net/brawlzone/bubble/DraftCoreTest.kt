@@ -71,7 +71,7 @@ class DraftCoreTest {
                 }
                 download(File(cache, "i$id.png"), ICON, id)?.let { art ->
                     val v = ArrayList<FloatArray>()
-                    for (bg in intArrayOf(DraftLayout.TEAM_BLUE, DraftLayout.TEAM_RED)) {
+                    for (bg in DraftLayout.ICON_BACKGROUNDS) {
                         v += DraftCore.variants(
                             over(art, bg),
                             DraftLayout.ICON_ZOOMS,

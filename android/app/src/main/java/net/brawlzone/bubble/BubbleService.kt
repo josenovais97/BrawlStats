@@ -647,6 +647,10 @@ class BubbleService : Service() {
                 demo.forEachIndexed { i, s -> handler.postDelayed({ if (bubble != null) applyStreak(s) }, i * 3500L) }
                 handler.postDelayed({ if (bubble != null) applyStreak(runCatching { Review.streak(this) }.getOrNull()) }, demo.size * 3500L)
             }
+            // 2.4, test build: the map list the panel sends, for a phone that cannot load the panel.
+            ACTION_TEST_MAPS -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
+                intent?.getStringExtra("json")?.takeIf { it.length <= 20_000 }?.let { reader.setMaps(it) }
+            }
             ACTION_TEST_REVIEW -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
                 val app = applicationContext
                 Thread {
@@ -2389,6 +2393,13 @@ class BubbleService : Service() {
             handler.post { reader.addRoster(ids) }
         }
 
+        /** The Ranked maps the panel knows, by mode: the reader matches the plate's map name against them. */
+        @JavascriptInterface
+        fun readerMaps(json: String) {
+            if (json.length > 20_000) return
+            handler.post { reader.setMaps(json) }
+        }
+
         /** The player set a slot by hand: the reader learns this phone's pixels for it. */
         @JavascriptInterface
         fun readerLearn(draft: Int, kind: String, index: Int, brawlerId: Int) {
@@ -2530,6 +2541,7 @@ class BubbleService : Service() {
         /** The test build's button: replay the newest Ranked game as a post-game review. */
         const val ACTION_TEST_REVIEW = "net.brawlzone.bubble.TEST_REVIEW"
         const val ACTION_TEST_STREAK = "net.brawlzone.bubble.TEST_STREAK"
+        const val ACTION_TEST_MAPS = "net.brawlzone.bubble.TEST_MAPS"
         const val ACTION_SHOW_REVIEW = "net.brawlzone.bubble.SHOW_REVIEW"
         const val ACTION_ASK_HEARD = "net.brawlzone.bubble.ASK_HEARD"
         const val EXTRA_TEXT = "text"
