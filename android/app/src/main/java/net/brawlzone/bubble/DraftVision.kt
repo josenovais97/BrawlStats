@@ -112,6 +112,9 @@ class DraftVision(private val context: Context) {
         const val PLATE_MAP_KEY = "map"
 
         private const val TAG = "BrawlZoneReader"
+
+        /** The reason a slot was not read: our own windows cover every part of it the matcher uses. */
+        const val UNDER_OURS = "under our window"
         private const val PREFS = "brawlzone.vision"
         private const val PORTRAIT_URL = "https://cdn.brawlify.com/brawlers/borderless/%d.png"
         private const val ICON_URL = "https://cdn.brawlify.com/brawlers/emoji/%d.png"
@@ -408,7 +411,7 @@ class DraftVision(private val context: Context) {
      * not be verified — because a reading of unverified rectangles is worse
      * than none. The caller reports the layout's own reasons instead.
      */
-    fun read(frame: DraftCore.Image): Reading? {
+    fun read(frame: DraftCore.Image, mine: List<DraftCore.Rect> = emptyList()): Reading? {
         val at = DraftLayout.locate(frame)
         if (!at.detected) return null
         val t = tables
@@ -423,19 +426,36 @@ class DraftVision(private val context: Context) {
             cacheRows = rows
             cacheW = frame.width
         }
-        fun cached(key: String, rect: DraftCore.Rect, read: () -> DraftCore.Match): DraftCore.Match {
+        /*
+         * Our own windows (the bubble at the screen's edge, the panel) are never
+         * read as the game. A row's portrait is matched only with the crops of
+         * it they do not touch (the bubble's usual place at the left edge covers
+         * the portraits' outer strip, not their middle; every subset of the
+         * crops was checked on the recordings for wrong names). Bans and cards
+         * are skipped when our windows touch any crop they are read with.
+         */
+        fun slot(key: String, rect: DraftCore.Rect, queries: Array<DraftCore.Crop>, partial: Boolean = false, read: (Array<DraftCore.Crop>) -> DraftCore.Match): DraftCore.Match {
+            var mask = 0
+            val kept = ArrayList<DraftCore.Crop>(queries.size)
+            for ((i, q) in queries.withIndex()) {
+                val box = DraftCore.crop(rect, q)
+                if (mine.any { hits(it, box) }) mask = mask or (1 shl i) else kept += q
+            }
+            if (kept.isEmpty() || (mask != 0 && !partial)) return DraftCore.Match(null, 0f, 0f, DraftCore.Status.OCCLUDED, reason = UNDER_OURS)
+            val qs = if (mask == 0) queries else kept.toTypedArray()
             val sig = slotSignature(frame, rect)
-            slotCache[key]?.let { (old, match) -> if (sameSlot(old, sig)) return match }
-            val match = read()
-            slotCache[key] = sig to match
+            val k = "$key:$mask"
+            slotCache[k]?.let { (old, match) -> if (sameSlot(old, sig)) return match }
+            val match = read(qs)
+            slotCache[k] = sig to match
             return match
         }
         val bans = at.bans.mapIndexed { i, rect ->
             if (!c.bansReady) {
                 DraftCore.Match(null, 0f, 0f, DraftCore.Status.UNKNOWN, reason = "icons ${c.icons}/${c.expected}")
-            } else cached("b$i", rect) {
+            } else slot("b$i", rect, DraftLayout.BAN_QUERIES) { qs ->
                 DraftCore.identify(
-                    frame, rect, DraftLayout.BAN_QUERIES, t.icons,
+                    frame, rect, qs, t.icons,
                     if (rows) DraftRows.BAN_MIN_SCORE else DraftLayout.BAN_MIN_SCORE,
                     if (rows) DraftRows.BAN_MIN_MARGIN else DraftLayout.BAN_MIN_MARGIN,
                     DraftLayout.ICON_N,
@@ -443,15 +463,19 @@ class DraftVision(private val context: Context) {
             }
         }
         val allies = at.allies.mapIndexed { i, rect ->
-            cached("a$i", rect) {
-                if (rows) DraftCore.identify(frame, rect, DraftRows.ROW_QUERIES, t.portraits, DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN)
-                else card(frame, rect, t, DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN)
+            if (rows) slot("a$i", rect, DraftRows.ROW_QUERIES, partial = true) { qs ->
+                DraftCore.identify(frame, rect, qs, t.portraits, DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN)
+            } else slot("a$i", rect, DraftLayout.CARD_QUERIES) { qs ->
+                DraftCore.identify(frame, rect, qs, t.portraits, DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN)
             }
         }
         val enemies = at.enemies.mapIndexed { i, rect ->
-            cached("e$i", rect) {
-                if (rows) card(frame, rect, t, DraftRows.CARD_MIN_SCORE, DraftRows.CARD_MIN_MARGIN)
-                else card(frame, rect, t, DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN)
+            slot("e$i", rect, DraftLayout.CARD_QUERIES) { qs ->
+                DraftCore.identify(
+                    frame, rect, qs, t.portraits,
+                    if (rows) DraftRows.CARD_MIN_SCORE else DraftLayout.CARD_MIN_SCORE,
+                    if (rows) DraftRows.CARD_MIN_MARGIN else DraftLayout.CARD_MIN_MARGIN,
+                )
             }
         }
         // The map by its name's shape; a plate the player named before otherwise.
@@ -499,8 +523,8 @@ class DraftVision(private val context: Context) {
         return moved <= 4
     }
 
-    private fun card(frame: DraftCore.Image, rect: DraftCore.Rect, t: Tables, minScore: Float, minMargin: Float): DraftCore.Match =
-        DraftCore.identify(frame, rect, DraftLayout.CARD_QUERIES, t.portraits, minScore, minMargin)
+    private fun hits(a: DraftCore.Rect, b: DraftCore.Rect): Boolean =
+        a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
     // ---- map names -----------------------------------------------------------
 
@@ -652,6 +676,7 @@ class DraftVision(private val context: Context) {
         index: Int,
         brawlerId: Int,
         scanId: Long,
+        mine: List<DraftCore.Rect> = emptyList(),
     ): Boolean {
         val bans = kind == "bans"
         val at = DraftLayout.locate(frame)
@@ -685,7 +710,12 @@ class DraftVision(private val context: Context) {
             else -> DraftLayout.CARD_QUERIES
         }
         val n = if (bans) DraftLayout.ICON_N else DraftCore.N
-        val d = DraftCore.describe(frame, DraftCore.crop(r, queries[0]), n)
+        val box = DraftCore.crop(r, queries[0])
+        if (mine.any { hits(it, box) }) {
+            Log.i(TAG, "learn skipped: $kind[$index] is under our own window")
+            return false
+        }
+        val d = DraftCore.describe(frame, box, n)
 
         val current = tables
         val source = if (bans) current.icons else current.portraits

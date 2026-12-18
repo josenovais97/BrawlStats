@@ -462,7 +462,12 @@ class DraftReader(
             return
         }
         lastFull = now
-        val reading = vision.read(image)
+        // Our own windows in the frame: a slot is read only from the parts of it they do not cover.
+        val scale = image.width.toFloat() / w.coerceAtLeast(1)
+        val mine = if (clear) emptyList() else scene.overlays.map {
+            DraftCore.Rect((it.left * scale).toInt(), (it.top * scale).toInt(), (it.right * scale).toInt(), (it.bottom * scale).toInt())
+        }
+        val reading = vision.read(image, mine)
         if (reading == null) {
             // Our own panel over the draft (the whole screen shared): the draft is
             // still on, only hidden from us. Closing the panel is not a new draft.
@@ -475,7 +480,6 @@ class DraftReader(
         }
         lastLookDraft = true
         // A frame with our panel in it tells which kind of sharing this is.
-        val scale = image.width.toFloat() / w.coerceAtLeast(1)
         scene.panel?.let { panel ->
             val r = DraftCore.Rect(
                 (panel.left * scale).toInt().coerceIn(0, image.width - 1),
@@ -492,9 +496,6 @@ class DraftReader(
                 // under them are always skipped (Read now hides them for a look).
                 if (DraftCore.darkFraction(image, r) >= 0.70f) overlaysInFrame = true
             }
-        }
-        val mine = if (clear) emptyList() else scene.overlays.map {
-            DraftCore.Rect((it.left * scale).toInt(), (it.top * scale).toInt(), (it.right * scale).toInt(), (it.bottom * scale).toInt())
         }
         if (!inDraft) {
             // Back after a short look away (the same draft): status says so again.
@@ -529,8 +530,6 @@ class DraftReader(
         main.post { if (session?.live == true) setStatus(Status.WAITING) }
     }
 
-    private fun overlaps(r: DraftCore.Rect, mine: List<DraftCore.Rect>): Boolean =
-        mine.any { it.left < r.right && r.left < it.right && it.top < r.bottom && r.top < it.bottom }
 
     private var lastDiag: String? = null
 
@@ -555,11 +554,11 @@ class DraftReader(
         diag(reading, mine)
         var changed = false
         var hidden = false
-        fun feed(slots: List<Slot>, matches: List<DraftCore.Match>, rects: List<DraftCore.Rect>) {
+        fun feed(slots: List<Slot>, matches: List<DraftCore.Match>) {
             for ((i, slot) in slots.withIndex()) {
                 val m = matches.getOrNull(i) ?: continue
-                val rect = rects.getOrNull(i)
-                if (rect != null && overlaps(rect, mine)) {
+                // Every part of the slot under our own windows: not read this time.
+                if (m.reason == DraftVision.UNDER_OURS) {
                     hidden = true
                     continue
                 }
@@ -586,9 +585,9 @@ class DraftReader(
                 }
             }
         }
-        feed(bans, reading.bans, reading.layout.bans)
-        feed(allies, reading.allies, reading.layout.allies)
-        feed(enemies, reading.enemies, reading.layout.enemies)
+        feed(bans, reading.bans)
+        feed(allies, reading.allies)
+        feed(enemies, reading.enemies)
 
         // Every pick empty twice while picks were shown: the next draft already began.
         val picksEmpty = (reading.allies + reading.enemies).all { it.status == DraftCore.Status.EMPTY }
@@ -729,16 +728,13 @@ class DraftReader(
             if (draftId != draft) return@post
             val image = lastImage ?: return@post
             val at = DraftLayout.locate(image)
-            val rect = when (kind) {
+            val slotThere = when (kind) {
                 "bans" -> at.bans
                 "allies" -> at.allies
                 else -> at.enemies
-            }.getOrNull(index) ?: return@post
-            if (overlaps(rect, lastMine)) {
-                Log.i(TAG, "learn skipped: $kind[$index] was under our own window")
-                return@post
-            }
-            if (vision.learn(image, kind, index, brawlerId, draftId.toLong())) {
+            }.getOrNull(index) != null
+            if (!slotThere) return@post
+            if (vision.learn(image, kind, index, brawlerId, draftId.toLong(), lastMine)) {
                 val slots = when (kind) {
                     "bans" -> bans
                     "allies" -> allies
