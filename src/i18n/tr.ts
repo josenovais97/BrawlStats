@@ -5883,6 +5883,8 @@ export const TR: Record<string, string> = {
     "Bir savaşçıyla Aşamalı maç kazan, seviyesi yükselsin. 5, 10 ve 15. seviyelerde yeni çerçeveler.",
   "The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.":
     "Uygulamadaki Haftalık Outdraft'ta bitirdiğin draftlar (savaşçıların ve puanların) da oyuncu etiketinle gönderilir; böylece arkadaşlarının uygulamaları gösterebilir ve sıran hesaplanabilir. Beş hafta sonra silinir.",
+  "For Bubble Supporters, the app also sends your in-game name, and brawlzone.net keeps every Ranked and trophy game from your battle log (public game data, including the other players' tags and names) so the app can show all of them on any phone with your purchase. After 45 days without the app, your log stops being read; the games already kept stay until you ask us to delete them.":
+    "Bubble Supporter'lar için uygulama oyun içi adını da gönderir ve brawlzone.net, maç geçmişindeki her Aşamalı ve kupa maçını (diğer oyuncuların etiketleri ve adları dahil, herkese açık oyun verileri) saklar; böylece uygulama satın alımının olduğu her telefonda hepsini gösterebilir. Uygulamayı 45 gün kullanmazsan geçmişin artık okunmaz; saklanan maçlar, silmemizi isteyene kadar kalır.",
   "{n} prizes left to win. Enter once, for free, and you are in every draw. Next draw: {date}.":
     "Kazanılacak {n} ödül kaldı. Bir kez ücretsiz katıl, her çekilişte yer al. Sonraki çekiliş: {date}.",
   "You can win each prize once: after that you stay in the draws for the others.":

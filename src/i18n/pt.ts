@@ -5883,6 +5883,8 @@ export const PT: Record<string, string> = {
     "Vença partidas do Ranqueado com um brawler para ele subir de nível. Molduras novas nos níveis 5, 10 e 15.",
   "The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.":
     "Os drafts que você termina no Outdraft semanal do app (seus brawlers e seus pontos) também são enviados com sua tag de jogador, para que os apps dos seus amigos possam mostrá-los e sua posição possa ser calculada. São apagados após cinco semanas.",
+  "For Bubble Supporters, the app also sends your in-game name, and brawlzone.net keeps every Ranked and trophy game from your battle log (public game data, including the other players' tags and names) so the app can show all of them on any phone with your purchase. After 45 days without the app, your log stops being read; the games already kept stay until you ask us to delete them.":
+    "Para os Bubble Supporters, o app também envia seu nome no jogo, e o brawlzone.net guarda cada partida Ranqueada e de troféus do seu histórico de batalhas (dados públicos do jogo, com as tags e os nomes dos outros jogadores) para que o app possa mostrar todas em qualquer celular com a sua compra. Depois de 45 dias sem o app, seu histórico deixa de ser lido; as partidas já guardadas ficam até você nos pedir para apagá-las.",
   "{n} prizes left to win. Enter once, for free, and you are in every draw. Next draw: {date}.":
     "Ainda faltam {n} prêmios para ganhar. Participe uma vez, grátis, e você entra em todos os sorteios. Próximo sorteio: {date}.",
   "You can win each prize once: after that you stay in the draws for the others.":

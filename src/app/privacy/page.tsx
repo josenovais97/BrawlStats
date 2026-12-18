@@ -278,6 +278,8 @@ export default function PrivacyPage() {
               <p>{t("Friend challenges you send or receive in the app, and the daily challenge puzzles you finish there, are sent with your player tag so your friends' apps can show them. Challenges are deleted after 30 days and puzzle results after 14.")}</p>
               {/* 2.2 (2026-12-16): Weekly Outdraft. */}
               <p>{t("The drafts you finish in the app's Weekly Outdraft (your brawlers and your points) are sent with your player tag too, so your friends' apps can show them and your place can be counted. They are deleted after five weeks.")}</p>
+              {/* 1.53 (2026-12-14): every game kept for Supporters (lib/kept-games). */}
+              <p>{t("For Bubble Supporters, the app also sends your in-game name, and brawlzone.net keeps every Ranked and trophy game from your battle log (public game data, including the other players' tags and names) so the app can show all of them on any phone with your purchase. After 45 days without the app, your log stops being read; the games already kept stay until you ask us to delete them.")}</p>
             </div>
           </div>
         </div>
