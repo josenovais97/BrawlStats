@@ -238,17 +238,23 @@ class DraftReader(
         }
         consentPending = true
         setStatus(Status.CONSENT)
+        // Our windows draw above everything, Android's own "share your screen"
+        // question too (seen on a Pixel 10a, Android 17): out of the way until
+        // the answer comes back, whatever it is.
+        host.hideOverlays(true)
         val ok = runCatching {
             context.startActivity(Intent(context, ReaderConsentActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }.onFailure { Log.w(TAG, "consent screen did not start", it) }.isSuccess
         if (!ok) {
             consentPending = false
+            host.hideOverlays(false)
             setStatus(Status.STOPPED)
             return
         }
         main.postDelayed({
             if (consentPending) {
                 consentPending = false
+                host.hideOverlays(false)
                 if (session?.live != true) setStatus(Status.STOPPED)
             }
         }, CONSENT_TIMEOUT_MS)
@@ -257,6 +263,7 @@ class DraftReader(
     /** The answer came back yes (ReaderConsentActivity, through the service). */
     fun onGranted(intent: Intent) {
         consentPending = false
+        host.hideOverlays(false)
         val code = intent.getIntExtra(EXTRA_CODE, 0)
         val data: Intent? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             intent.getParcelableExtra(EXTRA_DATA, Intent::class.java)
@@ -301,6 +308,7 @@ class DraftReader(
 
     fun onDenied() {
         consentPending = false
+        host.hideOverlays(false)
         if (session?.live != true) setStatus(Status.STOPPED)
     }
 
