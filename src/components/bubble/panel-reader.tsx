@@ -19,6 +19,7 @@ interface ReaderBridge {
   readerNow?: () => void;
   readerUnlock?: () => void;
   readerRoster?: (json: string) => void;
+  readerMaps?: (json: string) => void;
   readerLearn?: (draft: number, kind: string, index: number, id: number) => void;
   readerPlate?: (draft: number, mode: string, map: string) => void;
 }
@@ -58,7 +59,17 @@ export interface DraftReaderHandle {
  * order the app sent them (an event, not an effect, so the board can be
  * merged against its own latest state).
  */
-export function useDraftReader(rosterIds: number[], onPayload: (p: ReaderPayload) => void): DraftReaderHandle {
+/** The Ranked maps by mode, as the reader matches the plate's map name against them. */
+export interface ReaderMaps {
+  mode: string;
+  maps: string[];
+}
+
+export function useDraftReader(
+  rosterIds: number[],
+  onPayload: (p: ReaderPayload) => void,
+  maps: ReaderMaps[] = [],
+): DraftReaderHandle {
   const [info, setInfo] = useState<ReaderInfo | null>(null);
   const [payload, setPayload] = useState<ReaderPayload | null>(null);
   const handler = useRef(onPayload);
@@ -104,6 +115,18 @@ export function useDraftReader(rosterIds: number[], onPayload: (p: ReaderPayload
       // ignored
     }
   }, [rosterKey]);
+
+  // The map names, so the reader can tell the map from the plate.
+  const mapsKey = JSON.stringify(maps);
+  useEffect(() => {
+    if (maps.length === 0) return;
+    try {
+      bridge()?.readerMaps?.(mapsKey);
+    } catch {
+      // ignored
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapsKey]);
 
   const call = useCallback((fn: (b: ReaderBridge) => void) => {
     const b = bridge();

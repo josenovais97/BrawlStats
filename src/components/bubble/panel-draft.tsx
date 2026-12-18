@@ -191,7 +191,7 @@ export function PanelDraft({
         setPicking(null);
         setInspect(null);
       }
-      // The map, once the player has named it for this plate before.
+      // The map the reader saw on the plate (or one the player named for this plate before).
       if (p.status === 'draft' && p.map) {
         for (const m of withMaps) {
           const found = m.maps.find((x) => x.mapName === p.map);
@@ -207,7 +207,12 @@ export function PanelDraft({
     [withMaps],
   );
   const rosterIds = useMemo(() => roster.map((b) => b.brawlerId), [roster]);
-  const reader = useDraftReader(rosterIds, onReading);
+  const readerMaps = useMemo(
+    () =>
+      withMaps.flatMap((m) => (m.key ? [{ mode: m.key, maps: m.maps.map((x) => x.mapName) }] : [])),
+    [withMaps],
+  );
+  const reader = useDraftReader(rosterIds, onReading, readerMaps);
   const reading = reader.status === 'draft' && reader.payload !== null;
 
   /* The draft in progress, so closing the bubble does not empty the board. */
