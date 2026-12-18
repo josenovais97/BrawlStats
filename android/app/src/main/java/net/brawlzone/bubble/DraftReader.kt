@@ -642,6 +642,7 @@ class DraftReader(
 
     private fun newDraft() {
         draft++
+        ReaderLog.note(context, "draft $draft started")
         for (slot in bans + allies + enemies) {
             slot.shown = null
             slot.pending = null
@@ -658,6 +659,7 @@ class DraftReader(
     }
 
     private fun endDraft() {
+        ReaderLog.note(context, "draft $draft ended")
         inDraft = false
         main.post { if (session?.live == true) setStatus(Status.WAITING) }
     }
@@ -679,6 +681,7 @@ class DraftReader(
         if (line != lastDiag) {
             lastDiag = line
             Log.i(TAG, "read $line")
+            ReaderLog.note(context, "read $line map=${reading.map}")
         }
     }
 
@@ -687,7 +690,7 @@ class DraftReader(
         var changed = false
         var hidden = false
         var waiting = false
-        fun feed(slots: List<Slot>, matches: List<DraftCore.Match>, rects: List<DraftCore.Rect>) {
+        fun feed(kind: String, slots: List<Slot>, matches: List<DraftCore.Match>, rects: List<DraftCore.Rect>) {
             for ((i, slot) in slots.withIndex()) {
                 val m = matches.getOrNull(i) ?: continue
                 val under = rects.getOrNull(i)?.let { r -> mine.any { overlap(it, r) } } == true
@@ -710,6 +713,11 @@ class DraftReader(
                         if ((slot.seen >= 2 || sure) && slot.shown != id) {
                             slot.shown = id
                             changed = true
+                            ReaderLog.shown(
+                                context, draft,
+                                "$kind$i $id (${"%.2f".format(m.best)}/${"%.2f".format(m.margin)}${if (sure && slot.seen < 2) " sure" else ""}${if (mine.isEmpty()) "" else " ours"})",
+                                lastImage, rects.getOrNull(i),
+                            )
                         }
                     }
                     DraftCore.Status.EMPTY -> {
@@ -722,9 +730,9 @@ class DraftReader(
                 }
             }
         }
-        feed(bans, reading.bans, reading.layout.bans)
-        feed(allies, reading.allies, reading.layout.allies)
-        feed(enemies, reading.enemies, reading.layout.enemies)
+        feed("ban", bans, reading.bans, reading.layout.bans)
+        feed("ally", allies, reading.allies, reading.layout.allies)
+        feed("enemy", enemies, reading.enemies, reading.layout.enemies)
         waitingUnder = waiting
 
         // Every pick empty twice while picks were shown: the next draft already began.
@@ -749,6 +757,7 @@ class DraftReader(
                     map = plate.first
                     plate.second?.let { mode = it }
                     changed = true
+                    ReaderLog.shown(context, draft, "map ${plate.first} ${plate.second}", lastImage, reading.layout.plateMap)
                 }
             } else if (plate == null) {
                 reading.mode?.let { if (it != mode && map == null) { mode = it; changed = true } }

@@ -2524,7 +2524,7 @@ class BubbleService : Service() {
             PendingIntent.FLAG_IMMUTABLE,
         )
 
-        return Notification.Builder(this, CHANNEL_ID)
+        val builder = Notification.Builder(this, CHANNEL_ID)
             .setContentTitle(str(R.string.notification_title))
             .setContentText(str(R.string.notification_text))
             .setSmallIcon(R.drawable.ic_bubble_mono)
@@ -2532,7 +2532,19 @@ class BubbleService : Service() {
             .addAction(Notification.Action.Builder(null as Icon?, str(R.string.notification_panel), panel).build())
             .addAction(Notification.Action.Builder(null as Icon?, str(R.string.stop), stop).build())
             .setOngoing(true)
-            .build()
+        // Test builds only, never translated: what the draft reader named, to send.
+        // An activity, not the service: Android 12 refuses activities started
+        // from a service a notification button ran.
+        if (ReaderLog.on) {
+            val report = PendingIntent.getActivity(
+                this,
+                3,
+                Intent(this, ReaderReportActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+            builder.addAction(Notification.Action.Builder(null as Icon?, "Send report", report).build())
+        }
+        return builder.build()
     }
 
     private fun overlayType(): Int =

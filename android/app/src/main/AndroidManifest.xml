@@ -193,6 +193,14 @@
           Ask Bubble by voice (1.42): a see-through screen that opens the
           phone's speech input and hands the words to the bubble.
         -->
+        <!-- Test builds: "Send report" on the reader's notification (see ReaderLog). -->
+        <activity
+            android:name=".ReaderReportActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="net.brawlzone.bubble.report"
+            android:theme="@style/Theme.BrawlZone.Invisible" />
+
         <activity
             android:name=".ReaderConsentActivity"
             android:excludeFromRecents="true"
