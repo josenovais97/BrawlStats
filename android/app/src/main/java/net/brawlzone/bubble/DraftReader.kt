@@ -364,9 +364,6 @@ class DraftReader(
     private val extraRoster = java.util.Collections.synchronizedSet(HashSet<Int>())
 
     /** Brawler ids the page knows (a brawler newer than the app's list). */
-    /** A screen-sharing session is live: the reader is looking at the screen. */
-    val capturing: Boolean get() = session?.live == true
-
     /** Map names to match the plate against (drawn on the art thread: it takes a few milliseconds). */
     fun setMaps(json: String) {
         prep.post { runCatching { vision.setMaps(json) }.onFailure { Log.w(TAG, "maps failed", it) } }

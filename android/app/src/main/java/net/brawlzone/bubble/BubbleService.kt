@@ -1393,7 +1393,7 @@ class BubbleService : Service() {
         // The draft reader on, in landscape: the game's draft board is the left
         // of the screen, so the panel stands on the right whichever side the
         // bubble is on, and the reader keeps reading the board under it.
-        if (landscape && reader.capturing) {
+        if (landscape && readerReady && reader.capturing) {
             params.x = (screenW - w - gap).coerceAtLeast(0)
             params.y = (bp.y + bp.height / 2 - h / 2).coerceIn(0, (screenH - h).coerceAtLeast(0))
             return
