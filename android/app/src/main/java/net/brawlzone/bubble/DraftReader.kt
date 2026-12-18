@@ -184,6 +184,7 @@ class DraftReader(
     /** Our windows in that frame: nothing under them is learned. */
     private var lastMine: List<DraftCore.Rect> = emptyList()
     private var lastReading: DraftVision.Reading? = null
+    private var lastCounts = 0L
     private var lastConfirmed = false
     /** The last full look found the draft (or our panel over it). */
     private var lastLookDraft = false
@@ -434,8 +435,11 @@ class DraftReader(
         val s = session ?: return
         if (!s.live || !s.visible || !screenOn() || !vision.ready) return
         val w = scene.w
-        s.ensureSize(scene.w, scene.h, scene.dpi)
         val now = SystemClock.elapsedRealtime()
+        if (BuildConfig.BUILD_TYPE == "qa" && now - lastCounts > 10_000L) {
+            lastCounts = now
+            Log.i(TAG, "capture: ${s.counts()}, in draft $inDraft")
+        }
         val image = s.latest { sampler ->
             val sig = signature(sampler)
             val same = !force && lastSig?.let { difference(it, sig) < SAME_FRAME } == true

@@ -91,13 +91,19 @@ class ScreenScan(
             val p = manager.getMediaProjection(resultCode, data) ?: return false
             projection = p
             p.registerCallback(callback, handler)
-            val (w, h) = scaled(screenW, screenH)
+            // Landscape from the start, whatever way the phone is held now: the
+            // game is always landscape, and the capture is never resized (after a
+            // resize Android stopped sending frames, on a rotation and back).
+            // A portrait screen shows small in the middle, and is never a draft.
+            val long = maxOf(screenW, screenH)
+            val short = minOf(screenW, screenH)
+            val (w, h) = scaled(long, short)
             width = w
             height = h
             val r = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2)
             reader = r
             display = p.createVirtualDisplay(
-                "brawlzone-reader", w, h, scaledDpi(dpi, screenW, w),
+                "brawlzone-reader", w, h, scaledDpi(dpi, long, w),
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, r.surface, null, handler,
             )
             true
@@ -108,28 +114,20 @@ class ScreenScan(
         }
     }
 
-    /**
-     * Keeps the capture the shape of the screen (a rotation, a fold): the one
-     * virtual display is resized in place onto a new reader, never replaced.
-     */
-    fun ensureSize(screenW: Int, screenH: Int, dpi: Int): Boolean {
-        if (screenW <= 0 || screenH <= 0) return false
-        val (w, h) = scaled(screenW, screenH)
-        if (w == width && h == height) return false
-        val d = display ?: return false
-        return runCatching {
-            val fresh = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2)
-            d.resize(w, h, scaledDpi(dpi, screenW, w))
-            d.surface = fresh.surface
-            reader?.close()
-            reader = fresh
-            width = w
-            height = h
-            true
-        }.getOrElse {
-            Log.w(TAG, "could not resize capture", it)
-            false
-        }
+    /** Frames taken and empty looks since the last [counts], for the test build's log. */
+    @Volatile
+    var frames = 0
+        private set
+
+    @Volatile
+    var misses = 0
+        private set
+
+    fun counts(): String {
+        val s = "frames $frames, empty $misses, visible $visible, ${width}x$height"
+        frames = 0
+        misses = 0
+        return s
     }
 
     /**
@@ -159,8 +157,10 @@ class ScreenScan(
         if (image == null) {
             // No frame since the last one: nothing on screen moved.
             unchanged = true
+            misses++
             return null
         }
+        frames++
         return try {
             if (image.width != width || image.height != height) return null
             val plane = image.planes[0]
