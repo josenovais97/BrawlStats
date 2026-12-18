@@ -18,11 +18,11 @@ HERE = 'deploy/app-footage'
 T0 = time.time()
 RESULTS = []
 
-RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE = 16000004, 16000043, 16000030, 16000091, 16000011, 16000086
+RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS = 16000004, 16000043, 16000030, 16000091, 16000011, 16000086, 16000111
 LILY, SPIKE, BROCK, HANK, MICO, PIERCE, PEARL, GROM = 16000081, 16000005, 16000003, 16000069, 16000075, 16000099, 16000072, 16000048
 # The game's draft screen since late 2026, from a Pixel 10a, names scrambled, padded to this screen's shape.
-# Diamond, Gem Grab on Undermine: our rows Mortis, Shade, a skin; bans Rico, Edgar, Emz / Emz, Lumi, Edgar.
-DIAMOND = {RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE}
+# Diamond, Gem Grab on Undermine: our rows Mortis, Shade, Thunder Frogs; bans Rico, Edgar, Emz / Emz, Lumi, Edgar.
+DIAMOND = {RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS}
 # Mythic, Knockout on Goldarm Gulch: Lily, Spike, Brock; their Rico; bans Hank, Edgar, Mico / Pierce, Pearl, Grom.
 MYTHIC = {LILY, SPIKE, BROCK, RICO, HANK, EDGAR, MICO, PIERCE, PEARL, GROM}
 # The Ranked maps as the panel sends them.
@@ -231,6 +231,7 @@ if ok:
         say('whole board %.1f s after the first pick showed' % (time.time() - first))
     allies, bans = p.get('allies') or [], p.get('bans') or []
     result('allies Mortis + Shade', MORTIS in allies and SHADE in allies, str(allies))
+    say('third row (Thunder Frogs, or empty):', allies[2:] if len(allies) > 2 else None)
     result('bans Edgar, Emz, Lumi', all(b in bans for b in (EDGAR, EMZ, LUMI)), str(bans))
     result('map Undermine, Gem Grab', p.get('map') == 'Undermine' and p.get('mode') == 'gemGrab', f"{p.get('map')} {p.get('mode')}")
     result('your row', p.get('self') == 1, str(p.get('self')))
