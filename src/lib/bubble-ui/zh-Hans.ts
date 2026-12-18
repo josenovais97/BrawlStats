@@ -81,6 +81,7 @@ const zhHans: UiStrings = {
   'draft.safeTitle': "稳妥的先手选择",
   'draft.safeHint': "此图强势，难以被克制",
   'draft.worst': "最差",
+  'draft.bestNow': "最佳选择",
   'counters.allRanks': "全部段位：你的段位对局还太少",
   'counters.search': "搜索英雄…",
   'counters.onMap': "在{map}",

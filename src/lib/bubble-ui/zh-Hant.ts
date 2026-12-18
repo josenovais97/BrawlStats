@@ -81,6 +81,7 @@ const zhHant: UiStrings = {
   'draft.safeTitle': "穩妥的先手選擇",
   'draft.safeHint': "此圖強勢，難以被克制",
   'draft.worst': "最差",
+  'draft.bestNow': "最佳選擇",
   'counters.allRanks': "全部段位：你的段位對局還太少",
   'counters.search': "搜尋英雄…",
   'counters.onMap': "在{map}",

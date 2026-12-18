@@ -81,6 +81,7 @@ const tr: UiStrings = {
   'draft.safeTitle': "Güvenli ilk seçimler",
   'draft.safeHint': "Burada güçlü, counter'lanması zor",
   'draft.worst': "en kötü",
+  'draft.bestNow': "En iyi seçimler",
   'counters.allRanks': "Tüm rütbeler: seninkinde henüz yeterli maç yok",
   'counters.search': "Savaşçı ara…",
   'counters.onMap': "{map} haritasında",

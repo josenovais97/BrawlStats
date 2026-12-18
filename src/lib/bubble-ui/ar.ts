@@ -81,6 +81,7 @@ const ar: UiStrings = {
   'draft.safeTitle': "اختيارات أولى آمنة",
   'draft.safeHint': "قوية هنا ويصعب مواجهتها",
   'draft.worst': "الأسوأ",
+  'draft.bestNow': "أفضل الاختيارات",
   'counters.allRanks': "كل الرتب: لا توجد معارك كافية في رتبتك بعد",
   'counters.search': "ابحث عن مقاتل…",
   'counters.onMap': "على {map}",

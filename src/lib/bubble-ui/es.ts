@@ -86,6 +86,7 @@ const es: UiStrings = {
   'draft.safeTitle': "Primeras elecciones seguras",
   'draft.safeHint': "Fuertes aquí y difíciles de contrarrestar",
   'draft.worst': "peor",
+  'draft.bestNow': "Mejores picks",
   'counters.allRanks': "Todos los rangos: aún hay pocas batallas en el tuyo",
   'counters.search': "Buscar un brawler…",
   'counters.onMap': "En {map}",

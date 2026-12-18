@@ -81,6 +81,7 @@ const nl: UiStrings = {
   'draft.safeTitle': "Veilige eerste picks",
   'draft.safeHint': "Sterk hier, moeilijk te counteren",
   'draft.worst': "slechtst",
+  'draft.bestNow': "Beste picks",
   'counters.allRanks': "Alle rangen: nog te weinig potjes op jouw rang",
   'counters.search': "Zoek een brawler…",
   'counters.onMap': "Op {map}",

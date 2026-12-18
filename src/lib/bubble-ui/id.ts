@@ -81,6 +81,7 @@ const id: UiStrings = {
   'draft.safeTitle': "Pilihan pertama aman",
   'draft.safeHint': "Kuat di sini, sulit di-counter",
   'draft.worst': "terburuk",
+  'draft.bestNow': "Pick terbaik",
   'counters.allRanks': "Semua rank: pertarungan di rank-mu masih sedikit",
   'counters.search': "Cari brawler…",
   'counters.onMap': "Di {map}",

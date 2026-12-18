@@ -81,6 +81,7 @@ const vi: UiStrings = {
   'draft.safeTitle': "Chọn đầu an toàn",
   'draft.safeHint': "Mạnh ở đây, khó bị khắc chế",
   'draft.worst': "tệ nhất",
+  'draft.bestNow': "Lựa chọn tốt nhất",
   'counters.allRanks': "Mọi hạng: hạng của bạn chưa đủ trận",
   'counters.search': "Tìm nhân vật…",
   'counters.onMap': "Trên {map}",

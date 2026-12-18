@@ -82,6 +82,7 @@ const pt: UiStrings = {
   'draft.safeTitle': "Primeiras escolhas seguras",
   'draft.safeHint': "Fortes aqui e difíceis de counterar",
   'draft.worst': "pior",
+  'draft.bestNow': "Melhores picks",
   'counters.allRanks': "Todos os ranks: ainda há poucas batalhas no seu",
   'counters.search': "Buscar um brawler…",
   'counters.onMap': "Em {map}",

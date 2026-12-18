@@ -81,6 +81,7 @@ const ja: UiStrings = {
   'draft.safeTitle': "安全な先出し",
   'draft.safeHint': "このマップで強く、対策されにくい",
   'draft.worst': "最悪",
+  'draft.bestNow': "おすすめピック",
   'counters.allRanks': "全ランク：あなたのランクはまだ試合数が少ない",
   'counters.search': "キャラを検索…",
   'counters.onMap': "{map}で",

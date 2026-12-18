@@ -683,6 +683,13 @@ export function PanelDraft({
       ) : (
         <>
           {/*
+            The answer first (2.4). With the draft reader filling the board,
+            the board is no longer what the player works on: what to pick is.
+            The top five sit above everything, one tap tries one; the full list
+            with its reasons stays below.
+          */}
+          <BestStrip picks={picks} loading={loading} byId={byId} mine={mine} onTry={(id) => setMine(mine === id ? null : id)} />
+          {/*
             One row, not three cards.
 
             Three full-width cards cost 150px of a 375px window to hold at most
@@ -816,6 +823,68 @@ export function PanelDraft({
           <Suggestions picks={picks} loading={loading} byId={byId} mine={mine} onTry={(id) => setMine(mine === id ? null : id)} />
         </>
       )}
+    </div>
+  );
+}
+
+/** The five best picks as they stand, big enough to read at a glance under a draft timer. */
+function BestStrip({
+  picks,
+  loading,
+  byId,
+  mine,
+  onTry,
+}: {
+  picks: Suggestion[] | null;
+  loading: boolean;
+  byId: Map<number, LocalBrawler>;
+  mine: number | null;
+  onTry: (id: number) => void;
+}) {
+  const { t } = usePanelI18n();
+  if (!picks || picks.length === 0) return null;
+  return (
+    <div className={`bz-panel px-2 py-1.5 ${loading ? 'opacity-60' : ''}`}>
+      <p className="text-[9px] font-bold uppercase tracking-wide text-brand">{t('draft.bestNow')}</p>
+      <div className="mt-1 flex justify-between gap-1">
+        {picks.slice(0, 5).map((pick, index) => {
+          const b = byId.get(pick.brawlerId);
+          const on = mine === pick.brawlerId;
+          return (
+            <button
+              key={pick.brawlerId}
+              type="button"
+              onClick={() => onTry(pick.brawlerId)}
+              aria-pressed={on}
+              title={b?.localName ?? pick.brawlerName}
+              className="flex min-w-0 flex-1 flex-col items-center gap-0.5"
+            >
+              <span className="relative block">
+                <Image
+                  src={b?.imageUrl ?? ''}
+                  alt={b?.localName ?? pick.brawlerName}
+                  width={44}
+                  height={44}
+                  className={`size-11 rounded bg-surface-2 ${
+                    on ? 'border-2 border-brand' : index === 0 ? 'border-2 border-brand/70' : 'border-2 border-black/60'
+                  }`}
+                  unoptimized
+                />
+                <span
+                  aria-hidden
+                  className={`absolute -start-1 -top-1 grid size-4 place-items-center rounded-full text-[9px] font-black tabular-nums ${
+                    index === 0 ? 'bg-brand text-brand-ink' : 'bg-surface-3 text-foreground'
+                  }`}
+                >
+                  {index + 1}
+                </span>
+              </span>
+              <span className="block w-full truncate text-center text-[9px] font-bold leading-tight">{b?.localName ?? pick.brawlerName}</span>
+              <span className="text-[10px] font-black tabular-nums leading-none text-victory">{(pick.total * 100).toFixed(1)}%</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

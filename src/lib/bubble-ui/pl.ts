@@ -81,6 +81,7 @@ const pl: UiStrings = {
   'draft.safeTitle': "Bezpieczne pierwsze wybory",
   'draft.safeHint': "Mocni tutaj, trudni do skontrowania",
   'draft.worst': "najgorszy",
+  'draft.bestNow': "Najlepsze picki",
   'counters.allRanks': "Wszystkie rangi: na twojej wciąż za mało bitew",
   'counters.search': "Szukaj postaci…",
   'counters.onMap': "Na mapie {map}",

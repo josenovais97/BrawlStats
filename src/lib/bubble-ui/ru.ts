@@ -81,6 +81,7 @@ const ru: UiStrings = {
   'draft.safeTitle': "Надёжный первый пик",
   'draft.safeHint': "Сильны здесь, их сложно законтрить",
   'draft.worst': "худший",
+  'draft.bestNow': "Лучшие пики",
   'counters.allRanks': "Все ранги: на вашем пока мало боёв",
   'counters.search': "Найти бойца…",
   'counters.onMap': "На карте {map}",

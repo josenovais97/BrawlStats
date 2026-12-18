@@ -81,6 +81,7 @@ const th: UiStrings = {
   'draft.safeTitle': "ตัวเลือกแรกที่ปลอดภัย",
   'draft.safeHint': "เก่งในแมพนี้ แก้ทางยาก",
   'draft.worst': "แย่สุด",
+  'draft.bestNow': "ตัวเลือกที่ดีที่สุด",
   'counters.allRanks': "ทุกแรงก์: แรงก์ของคุณยังมีแมตช์ไม่พอ",
   'counters.search': "ค้นหาบรอว์เลอร์…",
   'counters.onMap': "ในแมพ {map}",

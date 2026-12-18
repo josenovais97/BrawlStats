@@ -81,6 +81,7 @@ const he: UiStrings = {
   'draft.safeTitle': "בחירות ראשונות בטוחות",
   'draft.safeHint': "חזקים כאן וקשה לנטרל אותם",
   'draft.worst': "הגרוע",
+  'draft.bestNow': "הבחירות הטובות ביותר",
   'counters.allRanks': "כל הדרגות: עדיין מעט מדי קרבות בדרגה שלך",
   'counters.search': "חפש לוחם…",
   'counters.onMap': "ב-{map}",

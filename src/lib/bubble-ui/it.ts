@@ -81,6 +81,7 @@ const it: UiStrings = {
   'draft.safeTitle': "Prime scelte sicure",
   'draft.safeHint': "Forti qui e difficili da contrastare",
   'draft.worst': "peggiore",
+  'draft.bestNow': "Pick migliori",
   'counters.allRanks': "Tutti i ranghi: ancora poche partite al tuo",
   'counters.search': "Cerca un brawler…",
   'counters.onMap': "Su {map}",

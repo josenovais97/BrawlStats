@@ -81,6 +81,7 @@ const ko: UiStrings = {
   'draft.safeTitle': "안전한 선픽",
   'draft.safeHint': "이 맵에서 강하고 카운터당하기 어려움",
   'draft.worst': "최악",
+  'draft.bestNow': "추천 픽",
   'counters.allRanks': "전체 랭크: 내 랭크는 아직 경기 수가 적음",
   'counters.search': "브롤러 검색…",
   'counters.onMap': "{map}에서",

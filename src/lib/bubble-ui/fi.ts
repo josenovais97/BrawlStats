@@ -81,6 +81,7 @@ const fi: UiStrings = {
   'draft.safeTitle': "Turvalliset ensivalinnat",
   'draft.safeHint': "Vahvoja täällä, vaikea kontrata",
   'draft.worst': "pahin",
+  'draft.bestNow': "Parhaat valinnat",
   'counters.allRanks': "Kaikki rankit: sinun rankissasi vielä liian vähän otteluita",
   'counters.search': "Etsi hahmo…",
   'counters.onMap': "Kartalla {map}",

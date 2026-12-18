@@ -123,6 +123,7 @@ export const UI_EN = {
   'draft.safeTitle': "Safe first picks",
   'draft.safeHint': "Strong here, hard to counter",
   'draft.worst': "worst",
+  'draft.bestNow': "Best picks",
   'counters.allRanks': "All ranks: too few battles at your rank yet",
   'counters.search': "Find a brawler…",
   'counters.onMap': "On {map}",
