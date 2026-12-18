@@ -199,6 +199,11 @@ object DraftCore {
             var to = Math.ceil(centre + support).toInt()
             if (from < 0) from = 0
             if (to > sw) to = sw
+            // A column's weights are the same on every row: worked out once here,
+            // not once per row (two sines each; this was most of the reader's
+            // start-up). Same numbers, same order, so the result is bit for bit
+            // what it was.
+            val weights = DoubleArray((to - from).coerceAtLeast(0)) { lanczos((from + it + 0.5 - centre) / max(1.0, scale)) }
             for (y in 0 until sh) {
                 var weight = 0.0
                 var r = 0.0
@@ -206,7 +211,7 @@ object DraftCore {
                 var b = 0.0
                 val row = (sy + y) * image.width + sx
                 for (x in from until to) {
-                    val w = lanczos((x + 0.5 - centre) / max(1.0, scale))
+                    val w = weights[x - from]
                     if (w == 0.0) continue
                     val p = image.pixels[row + x]
                     r += ((p shr 16) and 0xFF) * w
