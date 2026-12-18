@@ -1390,6 +1390,14 @@ class BubbleService : Service() {
         }
 
         val gap = dp(8)
+        // The draft reader on, in landscape: the game's draft board is the left
+        // of the screen, so the panel stands on the right whichever side the
+        // bubble is on, and the reader keeps reading the board under it.
+        if (landscape && reader.capturing) {
+            params.x = (screenW - w - gap).coerceAtLeast(0)
+            params.y = (bp.y + bp.height / 2 - h / 2).coerceIn(0, (screenH - h).coerceAtLeast(0))
+            return
+        }
         val onLeft = bp.x + bp.width / 2 < screenW / 2
         val beside = if (onLeft) bp.x + bp.width + gap else bp.x - w - gap
 
