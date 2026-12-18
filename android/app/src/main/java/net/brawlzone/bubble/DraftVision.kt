@@ -105,6 +105,8 @@ class DraftVision(private val context: Context) {
         val bans: List<DraftCore.Match>,
         val allies: List<DraftCore.Match>,
         val enemies: List<DraftCore.Match>,
+        /** Our own windows cover the mode and map plate: nothing was read there. */
+        val plateHidden: Boolean = false,
     )
 
     companion object {
@@ -479,15 +481,18 @@ class DraftVision(private val context: Context) {
             }
         }
         // The map by its name's shape; a plate the player named before otherwise.
-        val named = mapByName(frame, at)
+        // Never through our own panel: its text is not the game's.
+        val plateHidden = mine.any { hits(it, at.plateMap) || hits(it, at.plateMode) }
+        val named = if (plateHidden) null else mapByName(frame, at)
         return Reading(
             layout = at,
             self = DraftLayout.selfIndex(frame, at),
-            mode = named?.second ?: recall(frame, at.plateMode, PLATE_MODE_KEY, t),
-            map = named?.first ?: recall(frame, at.plateMap, PLATE_MAP_KEY, t),
+            mode = if (plateHidden) null else named?.second ?: recall(frame, at.plateMode, PLATE_MODE_KEY, t),
+            map = if (plateHidden) null else named?.first ?: recall(frame, at.plateMap, PLATE_MAP_KEY, t),
             bans = bans,
             allies = allies,
             enemies = enemies,
+            plateHidden = plateHidden,
         )
     }
 

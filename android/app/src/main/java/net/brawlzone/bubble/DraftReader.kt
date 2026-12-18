@@ -111,6 +111,9 @@ class DraftReader(
         /** Two sessions that die this fast: the phone will not let us capture. */
         private const val QUICK_LOSS_MS = 4000L
         private const val CONSENT_TIMEOUT_MS = 60_000L
+        /** Clean looks for a map our panel covers: at most this many a draft, this far apart. */
+        private const val MAX_PEEKS = 2
+        private const val PEEK_GAP_MS = 10_000L
 
         fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -167,6 +170,9 @@ class DraftReader(
     private var mode: String? = null
     private var map: String? = null
     private var lastPlate: Pair<String, String?>? = null
+    /** Clean looks taken for the map in this draft, and when the last one was. */
+    private var peeks = 0
+    private var lastPeek = 0L
     private var draft = 0
     private var seq = 0
     private var lastDraftAt = 0L
@@ -516,6 +522,26 @@ class DraftReader(
         lastReading = reading
         lastConfirmed = false
         apply(reading, mine)
+        // The map still unknown because our panel stands on it: one quick look
+        // without our windows (twice, so the two reads a map needs agree).
+        if (!clear && reading.plateHidden && map == null && peeks < MAX_PEEKS && now - lastPeek > PEEK_GAP_MS) {
+            peeks++
+            lastPeek = now
+            main.post { cleanLook() }
+        }
+    }
+
+    /** Our windows out of the way for two fresh frames, then back. */
+    private fun cleanLook() {
+        if (session?.live != true || consentPending) return
+        val scene = scene()
+        host.hideOverlays(true)
+        for (at in longArrayOf(180L, 380L)) {
+            main.postDelayed({ work.post { runCatching { readOnce(scene, force = true, clear = true) } } }, at)
+        }
+        main.postDelayed({ work.post { main.post { host.hideOverlays(false) } } }, 400L)
+        // Back whatever happens to the reads.
+        main.postDelayed({ host.hideOverlays(false) }, 1500L)
     }
 
     private fun newDraft() {
@@ -529,6 +555,7 @@ class DraftReader(
         mode = null
         map = null
         lastPlate = null
+        peeks = 0
         emptyReads = 0
         main.post { setStatus(Status.DRAFT) }
     }
@@ -611,17 +638,20 @@ class DraftReader(
 
         reading.self?.let { if (it != self) { self = it; changed = true } }
         // A map (and its mode) shows after two reads in a row agree, like a slot.
-        val plate = reading.map?.let { it to reading.mode }
-        if (plate != null && plate.first != map) {
-            if (plate == lastPlate) {
-                map = plate.first
-                plate.second?.let { mode = it }
-                changed = true
+        // A look with our panel over the plate saw nothing there and changes nothing.
+        if (!reading.plateHidden) {
+            val plate = reading.map?.let { it to reading.mode }
+            if (plate != null && plate.first != map) {
+                if (plate == lastPlate) {
+                    map = plate.first
+                    plate.second?.let { mode = it }
+                    changed = true
+                }
+            } else if (plate == null) {
+                reading.mode?.let { if (it != mode && map == null) { mode = it; changed = true } }
             }
-        } else if (plate == null) {
-            reading.mode?.let { if (it != mode && map == null) { mode = it; changed = true } }
+            lastPlate = plate
         }
-        lastPlate = plate
         if (hidden != covered) {
             covered = hidden
             changed = true
