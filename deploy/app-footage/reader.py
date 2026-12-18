@@ -18,7 +18,22 @@ HERE = 'deploy/app-footage'
 T0 = time.time()
 RESULTS = []
 
-RICO, GRIFF, BULL, SURGE, NORI = 16000004, 16000050, 16000002, 16000038, 16000107
+RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE = 16000004, 16000043, 16000030, 16000091, 16000011, 16000086
+LILY, SPIKE, BROCK, HANK, MICO, PIERCE, PEARL, GROM = 16000081, 16000005, 16000003, 16000069, 16000075, 16000099, 16000072, 16000048
+# The game's draft screen since late 2026, from a Pixel 10a, names scrambled, padded to this screen's shape.
+# Diamond, Gem Grab on Undermine: our rows Mortis, Shade, a skin; bans Rico, Edgar, Emz / Emz, Lumi, Edgar.
+DIAMOND = {RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE}
+# Mythic, Knockout on Goldarm Gulch: Lily, Spike, Brock; their Rico; bans Hank, Edgar, Mico / Pierce, Pearl, Grom.
+MYTHIC = {LILY, SPIKE, BROCK, RICO, HANK, EDGAR, MICO, PIERCE, PEARL, GROM}
+# The Ranked maps as the panel sends them.
+MAPS = json.dumps([
+    {'mode': 'knockout', 'maps': ['Out in the Open', 'Flaring Phoenix', 'New Horizons', 'Goldarm Gulch']},
+    {'mode': 'bounty', 'maps': ['Hideout', 'Dry Season', 'Shooting Star', 'Layer Cake']},
+    {'mode': 'brawlBall', 'maps': ['Center Stage', 'Sneaky Fields', 'Triple Dribble', 'Pinball Dreams']},
+    {'mode': 'gemGrab', 'maps': ['Gem Fort', 'Hard Rock Mine', 'Double Swoosh', 'Undermine']},
+    {'mode': 'heist', 'maps': ['Hot Potato', 'Bridge Too Far', 'Kaboom Canyon', 'Safe Zone']},
+    {'mode': 'hotZone', 'maps': ['Dueling Beetles', 'Open Business', 'Ring of Fire', 'Parallel Plays']},
+], separators=(',', ':'))
 
 
 def adb(*a, raw=False, t=60):
@@ -147,7 +162,7 @@ sh('settings put system accelerometer_rotation 0; settings put system user_rotat
 time.sleep(3)
 say('screen', sh('wm size').strip().replace('\n', ' '), sh('wm density').strip().replace('\n', ' '))
 
-put(f'{HERE}/draft-picked.jpg', 'files/backdrop.png')
+put(f'{HERE}/draft-rows.png', 'files/backdrop.png')
 prefs('brawlzone-reader', '<boolean name="on" value="true" />')
 
 sh(f'am start -W -n {BACK}', t=60)
@@ -188,23 +203,39 @@ bits = [int(x, 16) for x in re.findall(r'types=(?:0x)?([0-9a-fA-F]+)', types)]
 # 0x20 is FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION.
 result('foreground with the capture type', any(b & 0x20 for b in bits) or 'mediaProjection' in types, types)
 
+# The map list, as the panel hands it over (the panel's page cannot load here).
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es json '{MAPS}'")
+
+
+def wrong_ids(right):
+    # Every id any payload so far named that is not on the board. The bar is none, ever.
+    bad = set()
+    for q in payloads():
+        for i in (q.get('bans') or []) + (q.get('allies') or []) + (q.get('enemies') or []):
+            if i is not None and i not in right:
+                bad.add(i)
+    return bad
+
+
 # ------------------------------------------------------------------ the read
-p = wait_payload(lambda p: p.get('status') == 'draft' and RICO in (p.get('allies') or []), 240)
+p = wait_payload(lambda p: p.get('status') == 'draft' and MORTIS in (p.get('allies') or []), 240)
 ok = bool(p) and 'last' not in p
 result('draft read', ok, json.dumps(p)[:400])
 if ok:
     # A sure read shows at once; the rest follow on the second look. The whole board within 10 s.
     first = time.time()
-    full = wait_payload(lambda q: q.get('draft') == p.get('draft') and all(x in (q.get('allies') or []) for x in (RICO, GRIFF))
-                        and all(b in (q.get('bans') or []) for b in (BULL, SURGE, NORI)), 10)
+    full = wait_payload(lambda q: q.get('draft') == p.get('draft') and all(x in (q.get('allies') or []) for x in (MORTIS, SHADE))
+                        and all(b in (q.get('bans') or []) for b in (EDGAR, EMZ, LUMI)) and q.get('map') == 'Undermine', 10)
     if full and 'last' not in full:
         p = full
         say('whole board %.1f s after the first pick showed' % (time.time() - first))
     allies, bans = p.get('allies') or [], p.get('bans') or []
-    result('allies Rico + Griff', RICO in allies and GRIFF in allies, str(allies))
-    result('bans Bull, Surge, Nori', all(b in bans for b in (BULL, SURGE, NORI)), str(bans))
-    wrong = [i for i in allies + bans + (p.get('enemies') or []) if i is not None and i not in (RICO, GRIFF, BULL, SURGE, NORI)]
-    say('other ids read (check by eye on the backdrop shot):', wrong)
+    result('allies Mortis + Shade', MORTIS in allies and SHADE in allies, str(allies))
+    result('bans Edgar, Emz, Lumi', all(b in bans for b in (EDGAR, EMZ, LUMI)), str(bans))
+    result('map Undermine, Gem Grab', p.get('map') == 'Undermine' and p.get('mode') == 'gemGrab', f"{p.get('map')} {p.get('mode')}")
+    result('your row', p.get('self') == 1, str(p.get('self')))
+    bad = wrong_ids(DIAMOND)
+    result('no wrong brawler', not bad, str(sorted(bad)))
 shot('05_read')
 
 # ------------------------------------------------------------------ the panel
@@ -233,22 +264,34 @@ shot('07_after_lock')
 last = payloads()[-1] if payloads() else {}
 say('after the lock:', json.dumps(last)[:300])
 # Back on the same draft within seconds: the same draft, its board kept, status "draft" again.
-result('same draft after the lock', last.get('status') == 'draft' and last.get('draft') == (p or {}).get('draft') and GRIFF in (last.get('allies') or []), json.dumps(last)[:300])
+result('same draft after the lock', last.get('status') == 'draft' and last.get('draft') == (p or {}).get('draft') and SHADE in (last.get('allies') or []), json.dumps(last)[:300])
 
 # ------------------------------------------------------------------ a new draft
 # Away from the draft for 25 s (the home screen), then another draft: the
-# board starts again and reads the new one (Rico picked, the second card open).
+# board starts again and reads the new one (the Mythic board, turn by turn).
 seen_before = max([q.get('draft', 0) for q in payloads()] or [0])
 sh('input keyevent 3')
 time.sleep(26)
-put(f'{HERE}/draft-partial.jpg', 'files/backdrop.png')
+put(f'{HERE}/draft-rows-mythic.png', 'files/backdrop.png')
+n_before = len(payloads())
 sh(f'am start -W -n {BACK} -f 0x10008000', t=60)
-p2 = wait_payload(lambda q: q.get('draft', 0) > seen_before and q.get('status') == 'draft' and RICO in (q.get('allies') or []), 90)
+p2 = wait_payload(lambda q: q.get('draft', 0) > seen_before and q.get('status') == 'draft' and LILY in (q.get('allies') or []), 90)
 ok2 = bool(p2) and 'last' not in p2
 result('new draft read', ok2, json.dumps(p2)[:400])
 if ok2:
-    # The earlier draft's second card (Griff) must not carry over.
-    result('new draft starts clean', GRIFF not in (p2.get('allies') or []), str(p2.get('allies')) + ' ' + str(p2.get('bans')))
+    # The earlier draft's picks (Mortis, Shade) must not carry over.
+    result('new draft starts clean', not ({MORTIS, SHADE} & set(p2.get('allies') or [])), str(p2.get('allies')) + ' ' + str(p2.get('bans')))
+    full2 = wait_payload(lambda q: q.get('draft') == p2.get('draft') and all(x in (q.get('allies') or []) for x in (LILY, SPIKE, BROCK))
+                         and RICO in (q.get('enemies') or []) and q.get('map') == 'Goldarm Gulch', 10)
+    if full2 and 'last' not in full2:
+        p2 = full2
+    result('Mythic board: Lily, Spike, Brock, their Rico', all(x in (p2.get('allies') or []) for x in (LILY, SPIKE, BROCK)) and RICO in (p2.get('enemies') or []), json.dumps(p2)[:300])
+    result('map Goldarm Gulch, Knockout', p2.get('map') == 'Goldarm Gulch' and p2.get('mode') == 'knockout', f"{p2.get('map')} {p2.get('mode')}")
+    later = [q for q in payloads()[n_before:] if q.get('draft', 0) > seen_before]
+    bad2 = set(i for q in later for i in (q.get('bans') or []) + (q.get('allies') or []) + (q.get('enemies') or []) if i is not None and i not in MYTHIC)
+    result('no wrong brawler in the new draft', not bad2, str(sorted(bad2)))
+    maps_seen = set(q.get('map') for q in payloads() if q.get('map'))
+    result('no wrong map', maps_seen <= {'Undermine', 'Goldarm Gulch'}, str(maps_seen))
 shot('08_new_draft')
 
 # ------------------------------------------------------------------ crashes and the log
