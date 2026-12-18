@@ -276,6 +276,9 @@ time.sleep(26)
 put(f'{HERE}/draft-rows-mythic.png', 'files/backdrop.png')
 n_before = len(payloads())
 sh(f'am start -W -n {BACK} -f 0x10008000', t=60)
+# The panel open over the new draft from the start: it stands on the map plate,
+# so the map can only come from the reader's quick look without our windows.
+sh(f'am startservice -n {SVC} -a {APP}.OPEN_PANEL --es tab draft')
 p2 = wait_payload(lambda q: q.get('draft', 0) > seen_before and q.get('status') == 'draft' and LILY in (q.get('allies') or []), 90)
 ok2 = bool(p2) and 'last' not in p2
 result('new draft read', ok2, json.dumps(p2)[:400])
@@ -283,11 +286,12 @@ if ok2:
     # The earlier draft's picks (Mortis, Shade) must not carry over.
     result('new draft starts clean', not ({MORTIS, SHADE} & set(p2.get('allies') or [])), str(p2.get('allies')) + ' ' + str(p2.get('bans')))
     full2 = wait_payload(lambda q: q.get('draft') == p2.get('draft') and all(x in (q.get('allies') or []) for x in (LILY, SPIKE, BROCK))
-                         and RICO in (q.get('enemies') or []) and q.get('map') == 'Goldarm Gulch', 10)
+                         and RICO in (q.get('enemies') or []) and q.get('map') == 'Goldarm Gulch', 20)
     if full2 and 'last' not in full2:
         p2 = full2
     result('Mythic board: Lily, Spike, Brock, their Rico', all(x in (p2.get('allies') or []) for x in (LILY, SPIKE, BROCK)) and RICO in (p2.get('enemies') or []), json.dumps(p2)[:300])
-    result('map Goldarm Gulch, Knockout', p2.get('map') == 'Goldarm Gulch' and p2.get('mode') == 'knockout', f"{p2.get('map')} {p2.get('mode')}")
+    result('map Goldarm Gulch, Knockout, with the panel over it', p2.get('map') == 'Goldarm Gulch' and p2.get('mode') == 'knockout', f"{p2.get('map')} {p2.get('mode')}")
+    shot('08b_panel_over_new_draft')
     later = [q for q in payloads()[n_before:] if q.get('draft', 0) > seen_before]
     bad2 = set(i for q in later for i in (q.get('bans') or []) + (q.get('allies') or []) + (q.get('enemies') or []) if i is not None and i not in MYTHIC)
     result('no wrong brawler in the new draft', not bad2, str(sorted(bad2)))
