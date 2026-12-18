@@ -16,7 +16,7 @@ import org.junit.Test
  * at the app's capture size (1600 wide), player names scrambled:
  *
  * - draft-rows.jpg: Diamond, Gem Grab on Undermine, blind pick. Our rows
- *   Mortis, Shade and a skin the tables do not know; our bans Rico, Edgar,
+ *   Mortis, Shade and Thunder Frogs (newer than some rosters); our bans Rico, Edgar,
  *   Emz; theirs Emz, Lumi, Edgar; their cards still hidden.
  * - draft-rows-mythic.jpg: Mythic, Knockout on Goldarm Gulch, turn by turn.
  *   Lily, Spike, Brock; their first pick Rico; bans Hank, Edgar, Mico /
@@ -43,6 +43,7 @@ class DraftRowsTest {
         const val PIERCE = 16000099
         const val PEARL = 16000072
         const val GROM = 16000048
+        const val FROGS = 16000111
 
         private val MAPS = listOf(
             "Out in the Open", "Flaring Phoenix", "New Horizons", "Belle's Rock", "Goldarm Gulch",
@@ -130,8 +131,9 @@ class DraftRowsTest {
         assertEquals(listOf(EDGAR, EMZ, EMZ, LUMI, EDGAR), bans.drop(1))
         assertEquals(MORTIS, ally(f, at, 0).id)
         assertEquals(SHADE, ally(f, at, 1).id)
-        // A skin: left empty, not guessed.
-        assertNull(ally(f, at, 2).id)
+        // Thunder Frogs: named when the roster has it and the read is sure, else empty. Never another.
+        val third = ally(f, at, 2).id
+        assertTrue("third row $third", third == null || third == FROGS)
         for (i in 0 until 3) assertNull("blind pick: card $i", enemy(f, at, i).id)
         assertEquals(1, DraftLayout.selfIndex(f, at))
     }
@@ -161,7 +163,7 @@ class DraftRowsTest {
     @Test
     fun smallerCapturesNeverNameWrong() {
         val cases = listOf(
-            Triple("draft-rows.jpg", setOf(RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE), "Undermine"),
+            Triple("draft-rows.jpg", setOf(RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS), "Undermine"),
             Triple("draft-rows-mythic.jpg", setOf(HANK, EDGAR, MICO, PIERCE, PEARL, GROM, LILY, SPIKE, BROCK, RICO), "Goldarm Gulch"),
             Triple("draft-rows-prepick.jpg", setOf(EDGAR), "Undermine"),
         )
