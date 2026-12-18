@@ -1390,12 +1390,25 @@ class BubbleService : Service() {
         }
 
         val gap = dp(8)
-        // The draft reader on, in landscape: the game's draft board is the left
-        // of the screen, so the panel stands on the right whichever side the
-        // bubble is on, and the reader keeps reading the board under it.
+        // The draft reader on, in landscape: the panel stands on the brawler
+        // grid only. Right of the team board (it ends about 0.8 of the game's
+        // height from the left) and below the mode and map plate (the top
+        // tenth), clear of a bubble on the right edge, so the reader sees
+        // everything it reads with the panel open.
         if (landscape && readerReady && reader.capturing) {
-            params.x = (screenW - w - gap).coerceAtLeast(0)
-            params.y = (bp.y + bp.height / 2 - h / 2).coerceIn(0, (screenH - h).coerceAtLeast(0))
+            val top = (screenH * 0.115f).roundToInt() + gap
+            val boardRight = (screenH * 0.80f).roundToInt() + gap
+            val bubbleLeft = bp.x + bp.width / 2 < screenW / 2
+            var right = if (bubbleLeft) screenW - gap else bp.x - gap
+            var width = minOf(w, right - boardRight)
+            if (width < dp(320)) {
+                right = screenW - gap
+                width = minOf(w, right - boardRight).coerceAtLeast(minOf(w, dp(320)))
+            }
+            params.width = width
+            params.x = (right - width).coerceAtLeast(0)
+            params.height = minOf(h, screenH - top - gap)
+            params.y = top
             return
         }
         val onLeft = bp.x + bp.width / 2 < screenW / 2

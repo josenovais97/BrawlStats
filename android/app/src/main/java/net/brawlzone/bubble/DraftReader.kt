@@ -111,9 +111,16 @@ class DraftReader(
         /** Two sessions that die this fast: the phone will not let us capture. */
         private const val QUICK_LOSS_MS = 4000L
         private const val CONSENT_TIMEOUT_MS = 60_000L
-        /** Clean looks for a map our panel covers: at most this many a draft, this far apart. */
-        private const val MAX_PEEKS = 2
-        private const val PEEK_GAP_MS = 10_000L
+        /** Clean looks for what our windows cover: at most this many a draft, this far apart. */
+        private const val MAX_PEEKS = 4
+        private const val PEEK_GAP_MS = 6_000L
+        /** A clean look: how often it checks for a new frame, and the most it keeps our windows away. */
+        private const val CLEAN_STEP_MS = 100L
+        private const val CLEAN_MAX_MS = 1_600L
+        /** No new frame this long after a clean read: the screen is still, that read is the second look. */
+        private const val CLEAN_STILL_MS = 400L
+        /** Our windows never seen in a frame (one app shared): frames this long after hiding are clean. */
+        private const val CLEAN_TRUST_MS = 1_200L
 
         fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -170,9 +177,20 @@ class DraftReader(
     private var mode: String? = null
     private var map: String? = null
     private var lastPlate: Pair<String, String?>? = null
-    /** Clean looks taken for the map in this draft, and when the last one was. */
+    /** Clean looks taken in this draft, and when the last one was. */
     private var peeks = 0
     private var lastPeek = 0L
+    /** A slot under our own windows that is still empty: a clean look may name it. */
+    private var waitingUnder = false
+    /** A clean look is on: our windows are away and only its reads count. */
+    @Volatile
+    private var cleaning = false
+    private var cleanRound = 0
+    private var cleanGood = 0
+    private var cleanGoodAt = 0L
+
+    /** What one look at the screen came to. */
+    private enum class Look { NONE, SAME, STALE, READ }
     private var draft = 0
     private var seq = 0
     private var lastDraftAt = 0L
@@ -428,26 +446,25 @@ class DraftReader(
         }
     }
 
-    /** "Read now" from the panel: our windows out of the way for one fresh frame. */
+    /** "Read now" from the panel: a clean look, our windows away until frames without them are read. */
     fun readNow() {
         if (session?.live != true) return
-        val scene = scene()
-        host.hideOverlays(true)
-        main.postDelayed({
-            work.post {
-                runCatching { readOnce(scene, force = true, clear = true) }
-                main.post { host.hideOverlays(false) }
-            }
-        }, 160L)
-        // Back whatever happens to the read.
-        main.postDelayed({ host.hideOverlays(false) }, 1500L)
+        cleanLook()
     }
 
     private fun screenOn(): Boolean = context.getSystemService(PowerManager::class.java)?.isInteractive != false
 
-    private fun readOnce(scene: Scene, force: Boolean, clear: Boolean = false) {
-        val s = session ?: return
-        if (!s.live || !s.visible || !screenOn() || !vision.ready) return
+    /**
+     * One look. [clear]: our windows are away (a clean look), so nothing is
+     * skipped as under them; [fresh] then says whether a frame was taken after
+     * they went, and a frame it refuses is not read at all.
+     */
+    private fun readOnce(scene: Scene, force: Boolean, clear: Boolean = false, fresh: ((DraftCore.Image) -> Boolean)? = null): Look {
+        // During a clean look only its own reads count: the frames are changing
+        // under the windows' last known places, and the scene still lists them.
+        if (cleaning && !clear) return Look.NONE
+        val s = session ?: return Look.NONE
+        if (!s.live || !s.visible || !screenOn() || !vision.ready) return Look.NONE
         val w = scene.w
         val now = SystemClock.elapsedRealtime()
         if (BuildConfig.BUILD_TYPE == "qa" && now - lastCounts > 10_000L) {
@@ -468,13 +485,15 @@ class DraftReader(
                 // Still for a second: what the last read saw is what is on screen,
                 // which is the second look a slot waits for. Once per picture.
                 val last = lastReading
-                if (last != null && !lastConfirmed && now - lastFull >= STABLE_MS) {
+                if (!clear && last != null && !lastConfirmed && now - lastFull >= STABLE_MS) {
                     lastConfirmed = true
                     apply(last, lastMine)
                 }
             } else if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
-            return
+            return if (s.unchanged) Look.SAME else Look.NONE
         }
+        // A clean look's frame from before our windows went: not read, nothing learned from it.
+        if (fresh != null && !fresh(image)) return Look.STALE
         lastFull = now
         // Our own windows in the frame: a slot is read only from the parts of it they do not cover.
         val scale = image.width.toFloat() / w.coerceAtLeast(1)
@@ -490,7 +509,7 @@ class DraftReader(
             lastReading = null
             if (inDraft && panelOver) lastDraftAt = now
             else if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
-            return
+            return Look.READ
         }
         lastLookDraft = true
         // A frame with our panel in it tells which kind of sharing this is.
@@ -522,26 +541,103 @@ class DraftReader(
         lastReading = reading
         lastConfirmed = false
         apply(reading, mine)
-        // The map still unknown because our panel stands on it: one quick look
-        // without our windows (twice, so the two reads a map needs agree).
-        if (!clear && reading.plateHidden && map == null && peeks < MAX_PEEKS && now - lastPeek > PEEK_GAP_MS) {
+        // Something the draft needs is under our own windows and still unknown
+        // (the map under the panel, a pick under the bubble): a clean look.
+        if (!clear && (waitingUnder || (reading.plateHidden && map == null)) && peeks < MAX_PEEKS && now - lastPeek > PEEK_GAP_MS) {
             peeks++
             lastPeek = now
             main.post { cleanLook() }
         }
+        return Look.READ
     }
 
-    /** Our windows out of the way for two fresh frames, then back. */
+    /**
+     * Our windows out of the way until two frames without them are read, then
+     * back (at most [CLEAN_MAX_MS]). The system can still deliver frames taken
+     * before they went, so a frame counts only once every place our windows
+     * stood has changed in it; when our windows never showed in the frames
+     * (one app shared), frames after [CLEAN_TRUST_MS] count.
+     */
     private fun cleanLook() {
-        if (session?.live != true || consentPending) return
+        if (session?.live != true || consentPending || cleaning) return
         val scene = scene()
-        host.hideOverlays(true)
-        for (at in longArrayOf(180L, 380L)) {
-            main.postDelayed({ work.post { runCatching { readOnce(scene, force = true, clear = true) } } }, at)
+        val ref = lastImage
+        val scale = ref?.let { it.width.toFloat() / scene.w.coerceAtLeast(1) } ?: 1f
+        val places = scene.overlays.map {
+            DraftCore.Rect((it.left * scale).toInt(), (it.top * scale).toInt(), (it.right * scale).toInt(), (it.bottom * scale).toInt())
         }
-        main.postDelayed({ work.post { main.post { host.hideOverlays(false) } } }, 400L)
+        val round = ++cleanRound
+        cleaning = true
+        val started = SystemClock.elapsedRealtime()
+        work.post {
+            cleanGood = 0
+            cleanGoodAt = 0L
+        }
+        host.hideOverlays(true)
+
+        fun finish() {
+            if (cleanRound != round || !cleaning) return
+            cleaning = false
+            host.hideOverlays(false)
+        }
+
+        fun attempt() {
+            if (cleanRound != round || !cleaning) return
+            work.post {
+                val now = SystemClock.elapsedRealtime()
+                val look = runCatching {
+                    readOnce(scene, force = true, clear = true) { image ->
+                        ref == null || places.isEmpty() || places.all { moved(ref, image, it) } ||
+                            (overlaysInFrame != true && now - started >= CLEAN_TRUST_MS)
+                    }
+                }.onFailure { Log.w(TAG, "clean read failed", it) }.getOrDefault(Look.NONE)
+                when (look) {
+                    Look.READ -> {
+                        cleanGood++
+                        cleanGoodAt = now
+                    }
+                    // Nothing new since a clean read: the screen is still, so that
+                    // read is what is on screen, the second look slots and the map wait for.
+                    Look.SAME -> if (cleanGood == 1 && now - cleanGoodAt >= CLEAN_STILL_MS) {
+                        lastReading?.let {
+                            lastConfirmed = true
+                            apply(it, emptyList())
+                            cleanGood++
+                        }
+                    }
+                    else -> {}
+                }
+                val done = cleanGood >= 2 || now - started >= CLEAN_MAX_MS
+                main.post { if (done) finish() else main.postDelayed({ attempt() }, CLEAN_STEP_MS) }
+            }
+        }
+
+        main.postDelayed({ attempt() }, CLEAN_STEP_MS)
         // Back whatever happens to the reads.
-        main.postDelayed({ host.hideOverlays(false) }, 1500L)
+        main.postDelayed({ finish() }, CLEAN_MAX_MS + 600L)
+    }
+
+    /** Whether the place [r] looks different in [b] than in [a]: a quarter of an 8x8 grid moved. */
+    private fun moved(a: DraftCore.Image, b: DraftCore.Image, r: DraftCore.Rect): Boolean {
+        if (a.width != b.width || a.height != b.height) return true
+        val x0 = r.left.coerceIn(0, a.width - 1)
+        val y0 = r.top.coerceIn(0, a.height - 1)
+        val w = (r.right.coerceIn(x0 + 1, a.width) - x0)
+        val h = (r.bottom.coerceIn(y0 + 1, a.height) - y0)
+        var changed = 0
+        for (gy in 0 until 8) for (gx in 0 until 8) {
+            val x = x0 + ((gx + 0.5f) * w / 8).toInt()
+            val y = y0 + ((gy + 0.5f) * h / 8).toInt()
+            val pa = a.pixels[y * a.width + x]
+            val pb = b.pixels[y * b.width + x]
+            val d = maxOf(
+                Math.abs(((pa shr 16) and 0xFF) - ((pb shr 16) and 0xFF)),
+                Math.abs(((pa shr 8) and 0xFF) - ((pb shr 8) and 0xFF)),
+                Math.abs((pa and 0xFF) - (pb and 0xFF)),
+            )
+            if (d > 40) changed++
+        }
+        return changed >= 16
     }
 
     private fun newDraft() {
@@ -556,6 +652,7 @@ class DraftReader(
         map = null
         lastPlate = null
         peeks = 0
+        waitingUnder = false
         emptyReads = 0
         main.post { setStatus(Status.DRAFT) }
     }
@@ -589,14 +686,19 @@ class DraftReader(
         diag(reading, mine)
         var changed = false
         var hidden = false
-        fun feed(slots: List<Slot>, matches: List<DraftCore.Match>) {
+        var waiting = false
+        fun feed(slots: List<Slot>, matches: List<DraftCore.Match>, rects: List<DraftCore.Rect>) {
             for ((i, slot) in slots.withIndex()) {
                 val m = matches.getOrNull(i) ?: continue
+                val under = rects.getOrNull(i)?.let { r -> mine.any { overlap(it, r) } } == true
                 // Every part of the slot under our own windows: not read this time.
                 if (m.reason == DraftVision.UNDER_OURS) {
                     hidden = true
+                    if (slot.shown == null) waiting = true
                     continue
                 }
+                // Part of it under them and nothing named from the rest.
+                if (under && slot.shown == null && m.status == DraftCore.Status.UNKNOWN) waiting = true
                 when (m.status) {
                     DraftCore.Status.RECOGNIZED -> {
                         val id = m.id ?: continue
@@ -620,9 +722,10 @@ class DraftReader(
                 }
             }
         }
-        feed(bans, reading.bans)
-        feed(allies, reading.allies)
-        feed(enemies, reading.enemies)
+        feed(bans, reading.bans, reading.layout.bans)
+        feed(allies, reading.allies, reading.layout.allies)
+        feed(enemies, reading.enemies, reading.layout.enemies)
+        waitingUnder = waiting
 
         // Every pick empty twice while picks were shown: the next draft already began.
         val picksEmpty = (reading.allies + reading.enemies).all { it.status == DraftCore.Status.EMPTY }
@@ -658,6 +761,9 @@ class DraftReader(
         }
         if (changed) push()
     }
+
+    private fun overlap(a: DraftCore.Rect, b: DraftCore.Rect): Boolean =
+        a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
 
     // ---- the cheap look ----------------------------------------------------
 
