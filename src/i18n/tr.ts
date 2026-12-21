@@ -5930,4 +5930,14 @@ export const TR: Record<string, string> = {
     "Supporter: parlayan çerçeveler.",
   "Fixed a freeze when opening the app.":
     "Düzeltildi: uygulama açılırken donabiliyordu.",
+  "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
+    "Supporter'lar için Draft okuyucu (beta): baloncuk yasakları ve seçimleri kendisi doldurur.",
+  "Rank-up card on Season: share the moment you reach a new rank.":
+    "Sezon'da yükseliş kartı: yeni bir rütbeye ulaştığın anı paylaş.",
+  "Season goal: pick a rank and see the wins a day it takes.":
+    "Sezon hedefi: bir rütbe seç ve günde kaç galibiyet gerektiğini gör.",
+  "New Bubble button: start only the bubble, without the game.":
+    "Yeni Baloncuk düğmesi: oyunu açmadan sadece baloncuğu başlat.",
+  "Panel: buffs and nerfs marked, and your build checked against the best one.":
+    "Panel: güçlendirme ve zayıflatmalar işaretli, yapın en iyisiyle karşılaştırılıyor.",
 };

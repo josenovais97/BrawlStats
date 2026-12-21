@@ -5931,4 +5931,14 @@ export const RU: Record<string, string> = {
     "Supporter: сияющие рамки.",
   "Fixed a freeze when opening the app.":
     "Исправлено: приложение могло зависнуть при открытии.",
+  "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
+    "Чтение драфта (бета) для Supporter: пузырь сам заполняет баны и пики.",
+  "Rank-up card on Season: share the moment you reach a new rank.":
+    "Карточка нового ранга в Сезоне: поделись моментом, когда достиг нового ранга.",
+  "Season goal: pick a rank and see the wins a day it takes.":
+    "Цель сезона: выбери ранг и смотри, сколько побед в день нужно.",
+  "New Bubble button: start only the bubble, without the game.":
+    "Новая кнопка «Пузырь»: запусти только пузырь, без игры.",
+  "Panel: buffs and nerfs marked, and your build checked against the best one.":
+    "Панель: баффы и нерфы отмечены, а твоя сборка сравнивается с лучшей.",
 };

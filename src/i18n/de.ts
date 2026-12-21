@@ -5931,4 +5931,14 @@ export const DE: Record<string, string> = {
     "Supporter: Rahmen, die glänzen.",
   "Fixed a freeze when opening the app.":
     "Behoben: Die App konnte beim Öffnen einfrieren.",
+  "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
+    "Draft-Leser (Beta) für Supporter: Die Bubble trägt Bans und Picks selbst ein.",
+  "Rank-up card on Season: share the moment you reach a new rank.":
+    "Aufstiegskarte in Saison: Teile den Moment, in dem du einen neuen Rang erreichst.",
+  "Season goal: pick a rank and see the wins a day it takes.":
+    "Saisonziel: Wähle einen Rang und sieh, wie viele Siege pro Tag nötig sind.",
+  "New Bubble button: start only the bubble, without the game.":
+    "Neuer Bubble-Knopf: nur die Bubble starten, ohne das Spiel.",
+  "Panel: buffs and nerfs marked, and your build checked against the best one.":
+    "Panel: Buffs und Nerfs markiert, und dein Build mit dem besten verglichen.",
 };
