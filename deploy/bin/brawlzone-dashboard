@@ -757,6 +757,36 @@ def adsterra():
             'countries': sorted(([r['country'], r['revenue'], r['impression']] for r in api('country')), key=lambda r: -r[1])[:10]}
 
 
+def admob():
+    """App ads. AdMob takes no service account: a read-only refresh token from
+    the YouTube sign-in client (~/.brawlzone-admob.json, 2026-12-21)."""
+    tok = json.loads(read(f'{HOME}/.brawlzone-admob.json'))['refresh_token']
+    env = dict(l.strip().split('=', 1) for l in read(f'{REPO}/.env.production').splitlines() if l.startswith(('YOUTUBE_CLIENT_ID=', 'YOUTUBE_CLIENT_SECRET=')))
+    at = get('https://oauth2.googleapis.com/token', data=urllib.parse.urlencode({
+        'client_id': env['YOUTUBE_CLIENT_ID'].strip('"'), 'client_secret': env['YOUTUBE_CLIENT_SECRET'].strip('"'),
+        'refresh_token': tok, 'grant_type': 'refresh_token'}).encode())['access_token']
+    auth = {'Authorization': f'Bearer {at}', 'Content-Type': 'application/json'}
+    acct = get('https://admob.googleapis.com/v1/accounts', auth)['account'][0]['name']
+    ymd = lambda d: {'year': d.year, 'month': d.month, 'day': d.day}
+
+    def report(dims, start):
+        body = {'reportSpec': {'dateRange': {'startDate': ymd(start), 'endDate': ymd(TODAY)}, 'dimensions': dims, 'metrics': ['ESTIMATED_EARNINGS', 'IMPRESSIONS']}}
+        out = get(f'https://admob.googleapis.com/v1/{acct}/networkReport:generate', auth, json.dumps(body).encode())
+        cur = next((r['header'].get('localizationSettings', {}).get('currencyCode') for r in out if 'header' in r), None)
+        rows = [r['row'] for r in out if 'row' in r]
+        money = lambda r: int(r['metricValues'].get('ESTIMATED_EARNINGS', {}).get('microsValue', 0)) / 1e6
+        shown = lambda r: int(r['metricValues'].get('IMPRESSIONS', {}).get('integerValue', 0))
+        return cur, rows, money, shown
+
+    cur, rows, money, shown = report(['DATE'], max(dt.date(2026, 11, 27), TODAY - dt.timedelta(days=89)))
+    v = lambda r: r['dimensionValues']['DATE']['value']
+    days = sorted([f'{v(r)[:4]}-{v(r)[4:6]}-{v(r)[6:]}', round(money(r), 4), shown(r)] for r in rows)
+    _, rows, money, shown = report(['AD_UNIT'], TODAY.replace(day=1))
+    unit = lambda r: r['dimensionValues']['AD_UNIT'].get('displayLabel') or r['dimensionValues']['AD_UNIT']['value'].rsplit('/', 1)[-1]
+    units = sorted(([unit(r), round(money(r), 4), shown(r)] for r in rows), key=lambda r: -r[1])
+    return {'currency': cur or 'EUR', 'days': days, 'units': units}
+
+
 def outreach():
     rows = list(csv.DictReader(open(f'{HOME}/ops/creators.csv', encoding='utf-8')))
     sent = [r for r in rows if r['sent']]
@@ -766,7 +796,7 @@ def outreach():
 
 def growth_part():
     out = {}
-    for k, fn in (('google', google), ('adsterra', adsterra), ('outreach', outreach)):
+    for k, fn in (('google', google), ('adsterra', adsterra), ('admob', admob), ('outreach', outreach)):
         part(out, k, fn)
     save('growth', out)
 

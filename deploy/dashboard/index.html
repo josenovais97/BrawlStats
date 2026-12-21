@@ -300,6 +300,7 @@ const pct = (n) => n == null ? '–' : Math.round(n) + '%';
 const bytes = (b) => b == null ? '–' : b >= 1e12 ? (b / 1e12).toFixed(1) + ' TB' : b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b >= 1e6 ? Math.round(b / 1e6) + ' MB' : Math.round(b / 1e3) + ' KB';
 const ms = (v) => v == null ? '–' : v >= 1000 ? (v / 1000).toFixed(1) + ' s' : Math.round(v) + ' ms';
 const usd = (v) => v == null ? '–' : '$' + v.toFixed(2);
+const eur = (v) => v == null ? '–' : '€' + v.toFixed(2);
 const dur = (t) => t == null ? '–' : t < 90 ? Math.round(t) + ' s' : t < 5400 ? Math.round(t / 60) + ' min' : t < 172800 ? Math.round(t / 3600) + ' h' : Math.round(t / 86400) + ' days';
 const ago = (t) => t ? dur(Date.now() / 1000 - t) + ' ago' : 'never';
 const clock = (t) => new Date(t * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
@@ -616,7 +617,7 @@ const views7 = (r) => sum(r.slice(-8, -1).map((x) => x[1])), viewsBefore = (r) =
 /* ------------------------------------------------------------------ tabs */
 const VIEW = {
   home() {
-    const n = D.now, v = D.live, t = D.traffic, a = D.app, so = D.social, g = D.growth, ppl = lastDays(t.days || [], 30, (r) => r.n), phones = lastDays(a.days, 30, (r) => r.n, null).filter((r) => r[0] >= a.since), yt = ytDaily(), ig = so.days.ig_views, ads = g.adsterra?.days || [], month = TODAY().slice(0, 7), gd = (g.google?.days || []), tt = so.tiktok?.posts || [], bars = (r) => r.slice(-14).map((x) => x[1]);
+    const n = D.now, v = D.live, t = D.traffic, a = D.app, so = D.social, g = D.growth, ppl = lastDays(t.days || [], 30, (r) => r.n), phones = lastDays(a.days, 30, (r) => r.n, null).filter((r) => r[0] >= a.since), yt = ytDaily(), ig = so.days.ig_views, ads = g.adsterra?.days || [], apps = g.admob?.days || [], month = TODAY().slice(0, 7), gd = (g.google?.days || []), tt = so.tiktok?.posts || [], bars = (r) => r.slice(-14).map((x) => x[1]);
     return [hero(n, v), problems(n.problems), installCard(), worth(),
       h('div', { class: 'two' }, livePanel(v), todayPanel(n)),
       h('div', { class: 'split' },
@@ -631,6 +632,7 @@ const VIEW = {
           line({ p: 'l:telegram', title: 'Telegram', sub: 'Free rewards channel', v: full(so.telegram?.members), d: 'members', to: 'social' }),
           line({ p: 'l:play', title: 'Google Play', sub: a.store?.rating ? `Rated ${a.store.rating}` : 'No rating yet', v: a.store?.downloads || '–', d: 'downloads', to: 'app' }),
           line({ p: 'l:adsterra', title: 'Site ads', sub: `${usd(ads.at(-1)?.[0] === TODAY() ? ads.at(-1)[1] : 0)} today`, bars: ads.slice(-14).map((r) => r[1]), color: 'var(--gold)', v: usd(sum(ads.filter((r) => r[0].startsWith(month)).map((r) => r[1]))), d: 'this month', to: 'money' }),
+          line({ p: 'l:admob', title: 'App ads', sub: `${eur(apps.at(-1)?.[0] === TODAY() ? apps.at(-1)[1] : 0)} today`, bars: apps.slice(-14).map((r) => r[1]), color: 'var(--app)', v: g.admob ? eur(sum(apps.filter((r) => r[0].startsWith(month)).map((r) => r[1]))) : '–', d: 'this month', to: 'money' }),
           line({ p: 'a:crown', title: 'Bubble Supporters', sub: '€1.99, once', v: full(a.supporters), d: 'sold', to: 'money' })))),
         h('div', {}, panel('Server', 'server', null, rings(n)), panel('Goals', 'trophy', null, goals(so)))),
       h('div', { class: 'two' }, panel('People on the site', 'users', null, dayChart('people', ppl)), panel('Phones using the app', 'smartphone', null, dayChart('phones', phones, { color: 'var(--app)' }))),
@@ -708,13 +710,17 @@ const VIEW = {
       panel('Goals', 'trophy', null, goals(so))];
   },
   money() {
-    const g = D.growth, a = D.app, n = RANGE.money, ads = g.adsterra?.days || [], list = lastDays(ads, n, (r) => r[1], null).filter((r) => r[0] >= '2026-12-03'), now = new Date(), m = TODAY().slice(0, 7), got = sum(ads.filter((r) => r[0].startsWith(m)).map((r) => r[1])), week = ads.filter((r) => r[0] < TODAY()).slice(-7), per = week.length ? sum(week.map((r) => r[1])) / week.length : 0, imp = sum(week.map((r) => r[2])), left = new Date(now.getUTCFullYear(), now.getUTCMonth() + 1, 0).getDate() - now.getUTCDate();
+    const g = D.growth, a = D.app, n = RANGE.money, ads = g.adsterra?.days || [], list = lastDays(ads, n, (r) => r[1], null).filter((r) => r[0] >= '2026-12-03'), now = new Date(), m = TODAY().slice(0, 7), got = sum(ads.filter((r) => r[0].startsWith(m)).map((r) => r[1])), week = ads.filter((r) => r[0] < TODAY()).slice(-7), per = week.length ? sum(week.map((r) => r[1])) / week.length : 0, imp = sum(week.map((r) => r[2])), left = new Date(now.getUTCFullYear(), now.getUTCMonth() + 1, 0).getDate() - now.getUTCDate(),
+      ap = g.admob?.days || [], aList = lastDays(ap, n, (r) => r[1], null).filter((r) => r[0] >= '2026-11-27'), aGot = sum(ap.filter((r) => r[0].startsWith(m)).map((r) => r[1])), aWeek = ap.filter((r) => r[0] < TODAY()).slice(-7), aPer = aWeek.length ? sum(aWeek.map((r) => r[1])) / aWeek.length : 0;
     return [bar('Money', SEG('money', DAYS)),
-      stats(stat('wallet', 'Site ads this month', usd(got), `about ${usd(got + per * left)} by the end`), stat('calendar-clock', 'A day', usd(per), 'average of 7 days'), stat('eye', 'For 1,000 ads', usd(imp ? 1000 * sum(week.map((r) => r[1])) / imp : 0), 'last 7 days'), stat('a:crown', 'Supporters', full(a.supporters), 'sold so far')),
-      panel('Site ads a day', 'wallet', null, dayChart('earned', list, { fmt: usd, color: 'var(--gold)', height: 210 })),
+      stats(stat('wallet', 'Site ads this month', usd(got), `about ${usd(got + per * left)} by the end`), stat('l:admob', 'App ads this month', g.admob ? eur(aGot) : '–', g.admob ? `about ${eur(aGot + aPer * left)} by the end` : 'not connected'), stat('calendar-clock', 'A day', `${usd(per)} + ${eur(aPer)}`, 'site + app, 7 days'), stat('a:crown', 'Supporters', full(a.supporters), 'sold so far')),
       h('div', { class: 'two' },
-        panel('Where money comes from', 'trending-up', null, rows(line({ small: true, p: 'l:adsterra', title: 'Adsterra', sub: 'Ads on the site', v: usd(got), d: 'this month', href: 'https://beta.publishers.adsterra.com' }), line({ small: true, p: 'l:admob', title: 'AdMob', sub: 'Ads in the app, only shown there', v: icon('external-link'), href: 'https://admob.google.com' }), line({ small: true, p: 'a:crown', title: 'Bubble Supporter', sub: '€1.99, before Google’s cut', v: full(a.supporters), d: 'sold' }), line({ small: true, p: 'l:youtube', title: 'YouTube', sub: 'Not paying yet, see the goals', v: '–' }))),
+        panel('Site ads a day', 'wallet', `${usd(imp ? 1000 * sum(week.map((r) => r[1])) / imp : 0)} per 1,000`, dayChart('earned', list, { fmt: usd, color: 'var(--gold)', height: 210 })),
+        panel('App ads a day', 'smartphone', `${full(sum(aWeek.map((r) => r[2])))} shown in 7 days`, dayChart('app-earned', aList, { fmt: eur, color: 'var(--app)', height: 210 }))),
+      h('div', { class: 'two' },
+        panel('Where money comes from', 'trending-up', null, rows(line({ small: true, p: 'l:adsterra', title: 'Adsterra', sub: 'Ads on the site', v: usd(got), d: 'this month', href: 'https://beta.publishers.adsterra.com' }), line({ small: true, p: 'l:admob', title: 'AdMob', sub: 'Ads in the app', v: g.admob ? eur(aGot) : '–', d: 'this month', href: 'https://admob.google.com' }), line({ small: true, p: 'a:crown', title: 'Bubble Supporter', sub: '€1.99, before Google’s cut', v: full(a.supporters), d: 'sold' }), line({ small: true, p: 'l:youtube', title: 'YouTube', sub: 'Not paying yet, see the goals', v: '–' }))),
         panel('Goals', 'trophy', null, goals(D.social)),
+        panel('App ads by unit, this month', 'smartphone', null, table(['Unit', '>Earned', '>Ads shown'], (g.admob?.units || []).map((r) => [r[0], eur(r[1]), full(r[2])]))),
         panel('Best countries, site ads', 'globe', null, table(['Country', '>Earned', '>Ads shown'], (g.adsterra?.countries || []).map((r) => [withPic(flag(r[0]), country(r[0])), usd(r[1]), full(r[2])]))),
         panel('Emails to creators', 'mail', full(g.outreach?.sent), dayChart('emails', lastDays(g.outreach?.days || [], n, (r) => r[1])), note(`${g.outreach?.replies ?? 0} answered so far.`)))];
   },
