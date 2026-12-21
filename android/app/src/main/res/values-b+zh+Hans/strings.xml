@@ -867,6 +867,7 @@
     <string name="sup_icons">7 款应用图标和更多小组件外观</string>
     <string name="sup_reactions">支持者专属回应和支持者墙上的位置</string>
     <string name="sup_buy">%1$s 获取</string>
+    <string name="sup_footer_perks">选角读取 · 永久无广告 · 永久保存所有对局</string>
     <string name="sup_once">付一次，不是订阅。</string>
     <string name="sup_open">你的光环、主题和胜利特效</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

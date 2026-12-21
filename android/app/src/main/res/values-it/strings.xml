@@ -867,6 +867,7 @@
     <string name="sup_icons">7 icone dell’app e altri stili dei widget</string>
     <string name="sup_reactions">Reazioni Sostenitore e un posto sul muro dei Sostenitori</string>
     <string name="sup_buy">Prendilo per %1$s</string>
+    <string name="sup_footer_perks">Lettore del draft · Niente pubblicità, mai · Tutte le partite salvate</string>
     <string name="sup_once">Si paga una volta. Nessun abbonamento.</string>
     <string name="sup_open">I tuoi anelli, temi ed effetti vittoria</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

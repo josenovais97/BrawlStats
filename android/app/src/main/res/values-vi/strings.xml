@@ -867,6 +867,7 @@
     <string name="sup_icons">7 biểu tượng ứng dụng và thêm giao diện widget</string>
     <string name="sup_reactions">Biểu cảm Người ủng hộ và một chỗ trên bức tường Người ủng hộ</string>
     <string name="sup_buy">Nhận với giá %1$s</string>
+    <string name="sup_footer_perks">Đọc lượt chọn · Không quảng cáo, mãi mãi · Lưu mọi trận</string>
     <string name="sup_once">Trả một lần. Không phải gói đăng ký.</string>
     <string name="sup_open">Vòng, giao diện và hiệu ứng chiến thắng của bạn</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

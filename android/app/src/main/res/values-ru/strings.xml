@@ -867,6 +867,7 @@
     <string name="sup_icons">7 иконок приложения и больше видов виджетов</string>
     <string name="sup_reactions">Реакции спонсора и место на стене спонсоров</string>
     <string name="sup_buy">Взять за %1$s</string>
+    <string name="sup_footer_perks">Чтение драфта · Никакой рекламы · Каждый бой сохраняется навсегда</string>
     <string name="sup_once">Платишь один раз. Без подписки.</string>
     <string name="sup_open">Твои кольца, темы и эффекты победы</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

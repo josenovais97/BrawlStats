@@ -867,6 +867,7 @@
     <string name="sup_icons">ไอคอนแอป 7 แบบและหน้าตาวิดเจ็ตเพิ่มเติม</string>
     <string name="sup_reactions">รีแอคชันผู้สนับสนุนและที่บนกำแพงผู้สนับสนุน</string>
     <string name="sup_buy">รับในราคา %1$s</string>
+    <string name="sup_footer_perks">ตัวอ่านดราฟต์ · ไม่มีโฆษณาตลอดไป · เก็บทุกแมตช์ไว้ตลอดไป</string>
     <string name="sup_once">จ่ายครั้งเดียว ไม่ใช่การสมัครสมาชิก</string>
     <string name="sup_open">วงแหวน ธีม และเอฟเฟกต์ชัยชนะของคุณ</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

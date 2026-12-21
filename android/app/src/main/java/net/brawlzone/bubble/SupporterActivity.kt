@@ -614,6 +614,9 @@ class SupporterActivity : AppCompatActivity() {
         footer.visibility = if (active) View.GONE else View.VISIBLE
         if (active) return
         val price = Ads.price()
+        // 2.5 (owner 2026-12-21): 6 of 9 who tapped Buy closed Google's sheet, so the
+        // three best reasons sit right above the button, in the moment of deciding.
+        footer.addView(Ui.text(this, getString(R.string.sup_footer_perks), 13f, Ui.GOLD, bold = true).apply { gravity = Gravity.CENTER })
         footer.addView(
             Ui.button(this, if (price != null) getString(R.string.sup_buy, price) else getString(R.string.ads_offer_buy)) {
                 Stats.event(this, "app_offer_buy", mapOf("from" to from, "page" to true))

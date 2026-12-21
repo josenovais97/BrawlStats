@@ -867,6 +867,7 @@
     <string name="sup_icons">앱 아이콘 7종과 더 많은 위젯 스타일</string>
     <string name="sup_reactions">서포터 리액션과 서포터 월 등재</string>
     <string name="sup_buy">%1$s에 받기</string>
+    <string name="sup_footer_perks">드래프트 읽기 · 광고는 영원히 없음 · 모든 경기를 영구 저장</string>
     <string name="sup_once">한 번만 결제. 구독 아님.</string>
     <string name="sup_open">내 링, 테마, 승리 효과</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

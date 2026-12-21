@@ -867,6 +867,7 @@
     <string name="sup_icons">7 ícones do app e mais visuais de widget</string>
     <string name="sup_reactions">Reações de Apoiador e um lugar no mural de Apoiadores</string>
     <string name="sup_buy">Quero por %1$s</string>
+    <string name="sup_footer_perks">Leitor de draft · Sem anúncios, para sempre · Todas as partidas guardadas</string>
     <string name="sup_once">Pague uma vez. Sem assinatura.</string>
     <string name="sup_open">Seus anéis, temas e efeitos de vitória</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

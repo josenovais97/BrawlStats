@@ -867,6 +867,7 @@
     <string name="sup_icons">アプリアイコン7種とウィジェットの見た目を追加</string>
     <string name="sup_reactions">サポーターリアクションとサポーターウォールへの掲載</string>
     <string name="sup_buy">%1$sで手に入れる</string>
+    <string name="sup_footer_perks">ドラフト読み取り · 広告はずっとなし · 全試合をずっと保存</string>
     <string name="sup_once">買い切り。サブスクではありません。</string>
     <string name="sup_open">リング、テーマ、勝利エフェクト</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

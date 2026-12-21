@@ -867,6 +867,7 @@
     <string name="sup_icons">7 uygulama simgesi ve daha çok widget görünümü</string>
     <string name="sup_reactions">Destekçi tepkileri ve Destekçi duvarında yer</string>
     <string name="sup_buy">%1$s karşılığında al</string>
+    <string name="sup_footer_perks">Draft okuyucu · Asla reklam yok · Her maç sonsuza kadar saklanır</string>
     <string name="sup_once">Bir kez ödenir. Abonelik yok.</string>
     <string name="sup_open">Halkaların, temaların ve galibiyet efektlerin</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

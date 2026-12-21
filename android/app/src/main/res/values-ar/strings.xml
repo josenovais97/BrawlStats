@@ -867,6 +867,7 @@
     <string name="sup_icons">7 أيقونات للتطبيق ومظاهر أكثر للأدوات</string>
     <string name="sup_reactions">تفاعلات الداعم ومكان على جدار الداعمين</string>
     <string name="sup_buy">احصل عليه مقابل %1$s</string>
+    <string name="sup_footer_perks">قارئ الاختيارات · بلا إعلانات للأبد · كل مباراة محفوظة</string>
     <string name="sup_once">تدفع مرة واحدة. بلا اشتراك.</string>
     <string name="sup_open">حلقاتك ومظاهرك ومؤثرات الفوز</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

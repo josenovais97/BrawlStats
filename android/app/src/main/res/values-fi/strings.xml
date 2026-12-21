@@ -867,6 +867,7 @@
     <string name="sup_icons">7 sovelluskuvaketta ja lisää widgettien tyylejä</string>
     <string name="sup_reactions">Tukijan reaktiot ja paikka tukijoiden seinällä</string>
     <string name="sup_buy">Hanki hintaan %1$s</string>
+    <string name="sup_footer_perks">Draftin lukija · Ei mainoksia koskaan · Jokainen peli tallessa</string>
     <string name="sup_once">Maksetaan kerran. Ei tilausta.</string>
     <string name="sup_open">Renkaasi, teemasi ja voittoefektisi</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->

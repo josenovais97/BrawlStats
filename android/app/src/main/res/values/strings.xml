@@ -875,6 +875,7 @@
     <string name="sup_icons">7 app icons and more widget looks</string>
     <string name="sup_reactions">Supporter reactions and a spot on the Supporter wall</string>
     <string name="sup_buy">Get it for %1$s</string>
+    <string name="sup_footer_perks">Draft reader · No ads, ever · Every game kept</string>
     <string name="sup_once">Paid once. No subscription.</string>
     <string name="sup_open">Your rings, themes and win effects</string>
     <!-- 1.53 (2026-12-14): every game kept, Supporters in every giveaway draw, four rings, three win effects. -->
