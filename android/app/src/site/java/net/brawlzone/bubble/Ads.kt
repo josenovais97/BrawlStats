@@ -76,4 +76,13 @@ object Ads {
 
     @Suppress("UNUSED_PARAMETER")
     fun showGift(activity: Activity, onReward: () -> Unit, onClosed: () -> Unit = {}): Boolean = false
+
+    /** No full-screen ads in the site build (2.3). */
+    fun loadBetween(activity: Activity) = Unit
+
+    /** Runs [then] at once: nothing to show here. */
+    fun between(activity: Activity, where: String, then: () -> Unit): Boolean {
+        then()
+        return false
+    }
 }

@@ -25,18 +25,27 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 70
+    private const val WRITTEN_FOR = 71
+    /** 2.2's versionCode: whoever comes from before it gets 2.2's lines under 2.3's. */
+    private const val LINES_CAME = 70
     /** 2.1's versionCode: whoever comes from before it gets its lines too. */
     private const val LEVELS_CAME = 69
 
     /** The lines of this version: a picture, the words, and whether it is a Supporter's. [from] is the version last told about. */
     private fun lines(context: Context, from: Int): List<Triple<Int, String, Boolean>> {
         val older = from < LEVELS_CAME
+        val before22 = from < LINES_CAME
         return listOfNotNull(
-            Triple(R.drawable.fk_podium, context.getString(R.string.news_weekly), false),
-            Triple(R.drawable.fk_draft, context.getString(R.string.news_redraft), false),
+            // 2.3 (2026-12-17).
+            Triple(R.drawable.fk_up, context.getString(R.string.news_rankup), false),
+            Triple(R.drawable.fk_supporter, context.getString(R.string.rankup_gold), true),
+            Triple(R.drawable.fk_target, context.getString(R.string.news_sgoal), false),
+            Triple(R.drawable.shortcut_bubble, context.getString(R.string.news_bubble_only), false),
+            Triple(R.drawable.fk_nav_builds, context.getString(R.string.news_marks), false),
+            Triple(R.drawable.fk_podium, context.getString(R.string.news_weekly), false).takeIf { before22 },
+            Triple(R.drawable.fk_draft, context.getString(R.string.news_redraft), false).takeIf { before22 },
             Triple(R.drawable.ic_brawlers, context.getString(R.string.news_levels), false).takeIf { older },
-            Triple(R.drawable.fk_map, context.getString(R.string.news_maps), false),
+            Triple(R.drawable.fk_map, context.getString(R.string.news_maps), false).takeIf { before22 },
             Triple(R.drawable.fk_club, context.getString(R.string.news_club), false).takeIf { older },
             Triple(R.drawable.ic_ranked, context.getString(R.string.news_card_rank), false).takeIf { older },
             Triple(R.drawable.fk_frost, context.getString(R.string.news_winter), false).takeIf { older && Winter.season() },

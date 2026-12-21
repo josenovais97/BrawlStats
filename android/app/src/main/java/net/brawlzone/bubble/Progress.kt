@@ -57,6 +57,8 @@ object Progress {
         }
         if (me.rankIndex <= best) return
         p.edit().putInt(KEY_BEST, me.rankIndex).apply()
+        // 2.3: kept for the Season tab's rank-up card and its share picture.
+        RankUp.keep(context, me.tag, me.rankIndex, me.rank, season)
         Store.happyMoment(context)
         if (!post) return
         val local = AppLang.wrap(context)

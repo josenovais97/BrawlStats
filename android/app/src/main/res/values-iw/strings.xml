@@ -1163,4 +1163,52 @@
     <string name="news_weekly">הדראפט השבועי: אותן 5 מפות לכולם, ואתם משווים נקודות עם חברים</string>
     <string name="news_redraft">דראפט מחדש אחרי הפסד: החליפו בחירה אחת וראו איך הסיכוי שלכם משתנה</string>
     <string name="news_maps">רמות המפות: נצחו במפה והרמה שלה תעלה</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">תומכי Bubble אף פעם לא רואים פרסומות</string>
+    <string name="bubble_only">הבועה</string>
+    <string name="bubble_only_desc">להפעיל רק את הבועה, בלי לפתוח את המשחק</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">עלית דרגה!</string>
+    <string name="rankup_line">הגעת ל-%1$s</string>
+    <string name="rankup_hide">הסתר</string>
+    <string name="rankup_games">משחקים העונה: %1$d</string>
+    <string name="rankup_share">שתף את העלייה</string>
+    <string name="rankup_gold">תומכים משתפים אותה במסגרת זהב</string>
+    <string name="sgoal_title">יעד עונה</string>
+    <string name="sgoal_pick">בחר את הדרגה שאתה רוצה עד סוף עונה %1$d</string>
+    <string name="sgoal_target">יעד עונה: %1$s</string>
+    <string name="sgoal_done">בוצע! הצלחת העונה.</string>
+    <string name="sgoal_unknown">עדיין אין מספיק משחקים בדרגה שלך כדי לספור ניצחונות</string>
+    <string name="sgoal_to_go_daily">ניצחונות שנותרו: ≈%1$d · ביום: %2$d · ימים: %3$d</string>
+    <string name="sgoal_to_go">ניצחונות שנותרו: ≈%1$d</string>
+    <string name="sgoal_on_pace">בקצב</string>
+    <string name="sgoal_behind">מאחור</string>
+    <string name="sgoal_pace">Elo ליום עד עכשיו: %1$d · נדרש: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d ניצחונות</string>
+    <string name="sgoal_pick_title">דרגה בסוף העונה</string>
+    <string name="sgoal_none">ללא יעד</string>
+    <string name="news_rankup">כרטיס עליית דרגה בעונה: שתף את הרגע שהגעת לדרגה חדשה</string>
+    <string name="news_sgoal">יעד עונה: בחר דרגה וראה כמה ניצחונות ביום צריך</string>
+    <string name="news_bubble_only">כפתור בועה חדש: הפעל רק את הבועה, בלי המשחק</string>
+    <string name="news_marks">לוח: חיזוקים והחלשות מסומנים, והבילד שלך מושווה לטוב ביותר</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">תן לבועה לקרוא את הדראפט</string>
+    <string name="reader_explain">Android יבקש לשתף את המסך. הבועה קוראת את החסימות והבחירות בטלפון שלך: שום דבר לא מוקלט או נשלח.</string>
+    <string name="reader_explain_app">Android יבקש לשתף את המסך. בחר לשתף אפליקציה אחת, ואז את Brawl Stars. הבועה קוראת את החסימות והבחירות בטלפון שלך: שום דבר לא מוקלט או נשלח.</string>
+    <string name="reader_explain_go">המשך</string>
+    <string name="reader_not_now">לא עכשיו</string>
+    <string name="sup_reader">קורא הדראפט: הבועה ממלאת חסימות ובחירות בעצמה</string>
+    <string name="reader_sup_lead">קורא הדראפט מגיע עם Bubble Supporter.</string>
+    <string name="sup_plan">בילדים: תוכנית השדרוג המלאה לדירוג</string>
+    <string name="plan_sup_lead">תוכנית השדרוג המלאה מגיעה עם Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">שכבת סטרים</string>
+    <string name="overlay_sub">הדרגה, ה-elo והמשחקים שלך בסטרים (OBS)</string>
+    <string name="overlay_how">ב-OBS: מקורות, +, דפדפן. הדבק את הקישור, רוחב 640, גובה 160. הספירה מתחילה מרגע שהוא מופיע.</string>
+    <string name="overlay_copy">העתק קישור</string>
+    <string name="overlay_copied">הקישור הועתק</string>
+    <string name="overlay_navy">כחול כהה</string>
+    <string name="overlay_clear">שקוף</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">הצבעים של השכבה מגיעים עם Bubble Supporter.</string>
 </resources>

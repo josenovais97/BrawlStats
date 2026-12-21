@@ -36,8 +36,8 @@ android {
      * to edge (see MainActivity.fitSystemBars).
      */
     targetSdk = 36
-    versionCode = 70
-    versionName = "2.2"
+    versionCode = 71
+    versionName = "2.3"
 
     // The launcher name. The test build (qa, below) overrides it so it can sit
     // next to the real app on the same phone without looking identical.
@@ -67,6 +67,8 @@ android {
     buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-3940256099942544/5354046379\"")
     // The ad card inside Games and Season (2.1, NativeCard): Google's sample unit outside a release.
     buildConfigField("String", "NATIVE_UNIT", "\"ca-app-pub-3940256099942544/2247696110\"")
+    // The full-screen ad at a pause (2.3, Ads.between): Google's sample interstitial outside a release.
+    buildConfigField("String", "BETWEEN_UNIT", "\"ca-app-pub-3940256099942544/1033173712\"")
   }
 
   /*
@@ -154,6 +156,9 @@ android {
       // The ad card in Games and Season (2.1): the owner's "Bubble card" unit,
       // made 2026-12-16. Empty = no card, and the banner stays everywhere.
       buildConfigField("String", "NATIVE_UNIT", "\"ca-app-pub-9381565116085110/6645478862\"")
+      // The full-screen ad at a pause (2.3, Ads.between): the owner's "Between"
+      // interstitial unit, made 2026-12-17. Empty = none.
+      buildConfigField("String", "BETWEEN_UNIT", "\"ca-app-pub-9381565116085110/7135970434\"")
     }
     /*
      * "Bubble Test" (1.40): a release build under its own package and name,
@@ -178,6 +183,7 @@ android {
       buildConfigField("String", "REWARDED_UNIT", "\"ca-app-pub-3940256099942544/5224354917\"")
       buildConfigField("String", "GIFT_UNIT", "\"ca-app-pub-3940256099942544/5354046379\"")
       buildConfigField("String", "NATIVE_UNIT", "\"ca-app-pub-3940256099942544/2247696110\"")
+      buildConfigField("String", "BETWEEN_UNIT", "\"ca-app-pub-3940256099942544/1033173712\"")
     }
   }
   /*
@@ -209,6 +215,11 @@ kotlin {
 }
 
 dependencies {
+  /*
+   * 2.4: the draft reader's recognition (DraftCore, DraftLayout), a plain JVM
+   * module so `./gradlew :core:test` can run it against real draft captures.
+   */
+  implementation(project(":core"))
   testImplementation("junit:junit:4.13.2")
   implementation("androidx.core:core-ktx:1.13.1")
   implementation("androidx.appcompat:appcompat:1.7.0")

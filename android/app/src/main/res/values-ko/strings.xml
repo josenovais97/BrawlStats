@@ -1163,4 +1163,52 @@
     <string name="news_weekly">이번 주 밴픽: 모두 같은 맵 5개, 친구와 포인트를 비교해요</string>
     <string name="news_redraft">진 경기 밴픽 다시 하기: 한 명을 바꾸고 확률이 어떻게 변하는지 보세요</string>
     <string name="news_maps">맵 레벨: 맵에서 이기면 레벨이 올라가요</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble 서포터는 광고를 보지 않아요</string>
+    <string name="bubble_only">버블</string>
+    <string name="bubble_only_desc">게임을 열지 않고 버블만 켜기</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">랭크 업!</string>
+    <string name="rankup_line">%1$s 달성</string>
+    <string name="rankup_hide">숨기기</string>
+    <string name="rankup_games">이번 시즌 게임: %1$d</string>
+    <string name="rankup_share">랭크 업 공유하기</string>
+    <string name="rankup_gold">Supporter는 골드 프레임으로 공유해요</string>
+    <string name="sgoal_title">시즌 목표</string>
+    <string name="sgoal_pick">시즌 %1$d 종료까지 원하는 랭크를 고르세요</string>
+    <string name="sgoal_target">시즌 목표: %1$s</string>
+    <string name="sgoal_done">완료! 이번 시즌에 해냈어요.</string>
+    <string name="sgoal_unknown">승리 수를 계산하기엔 이 랭크의 게임이 아직 부족해요</string>
+    <string name="sgoal_to_go_daily">남은 승리: ≈%1$d · 하루: %2$d · 남은 일수: %3$d</string>
+    <string name="sgoal_to_go">남은 승리: ≈%1$d</string>
+    <string name="sgoal_on_pace">순조로움</string>
+    <string name="sgoal_behind">뒤처짐</string>
+    <string name="sgoal_pace">지금까지 하루 엘로: %1$d · 필요: %2$d</string>
+    <string name="sgoal_item">%1$s · 약 %2$d승</string>
+    <string name="sgoal_pick_title">시즌 종료 시 랭크</string>
+    <string name="sgoal_none">목표 없음</string>
+    <string name="news_rankup">시즌에 랭크 업 카드: 새 랭크에 도달한 순간을 공유하세요</string>
+    <string name="news_sgoal">시즌 목표: 랭크를 고르면 하루에 필요한 승리 수를 보여줘요</string>
+    <string name="news_bubble_only">새 버블 버튼: 게임 없이 버블만 시작</string>
+    <string name="news_marks">패널: 버프와 너프 표시, 내 빌드를 최고 빌드와 비교</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">버블이 드래프트를 읽게 하기</string>
+    <string name="reader_explain">Android가 화면 공유를 물어봐요. 버블은 밴과 픽을 휴대폰 안에서 읽어요: 아무것도 녹화하거나 보내지 않아요.</string>
+    <string name="reader_explain_app">Android가 화면 공유를 물어봐요. 앱 하나만 공유를 고른 뒤 Brawl Stars를 선택하세요. 버블은 밴과 픽을 휴대폰 안에서 읽어요: 아무것도 녹화하거나 보내지 않아요.</string>
+    <string name="reader_explain_go">계속</string>
+    <string name="reader_not_now">나중에</string>
+    <string name="sup_reader">드래프트 읽기: 버블이 밴과 픽을 알아서 채워요</string>
+    <string name="reader_sup_lead">드래프트 읽기는 Bubble Supporter 혜택이에요.</string>
+    <string name="sup_plan">빌드: 경쟁전을 위한 전체 업그레이드 계획</string>
+    <string name="plan_sup_lead">전체 업그레이드 계획은 Bubble Supporter 혜택이에요.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">방송 오버레이</string>
+    <string name="overlay_sub">방송에 내 랭크, elo, 경기 표시 (OBS)</string>
+    <string name="overlay_how">OBS: 소스, +, 브라우저. 링크를 붙여넣고 너비 640, 높이 160. 나타난 때부터 세요.</string>
+    <string name="overlay_copy">링크 복사</string>
+    <string name="overlay_copied">링크를 복사했어요</string>
+    <string name="overlay_navy">네이비</string>
+    <string name="overlay_clear">투명</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">오버레이 색상은 Bubble Supporter 혜택이에요.</string>
 </resources>

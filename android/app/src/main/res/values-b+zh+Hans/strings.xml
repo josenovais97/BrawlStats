@@ -1163,4 +1163,52 @@
     <string name="news_weekly">每周选人：所有人同样的 5 张地图，和好友比积分</string>
     <string name="news_redraft">输了重新选人：换掉一名英雄，看看胜率怎么变</string>
     <string name="news_maps">地图等级：在地图上获胜，它就会升级</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble 支持者永远不会看到广告</string>
+    <string name="bubble_only">悬浮球</string>
+    <string name="bubble_only_desc">只开启悬浮球，不打开游戏</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">段位提升！</string>
+    <string name="rankup_line">你达到了 %1$s</string>
+    <string name="rankup_hide">隐藏</string>
+    <string name="rankup_games">本赛季场次: %1$d</string>
+    <string name="rankup_share">分享你的升段</string>
+    <string name="rankup_gold">Supporter 分享时带金色边框</string>
+    <string name="sgoal_title">赛季目标</string>
+    <string name="sgoal_pick">选择你想在第 %1$d 赛季结束前达到的段位</string>
+    <string name="sgoal_target">赛季目标: %1$s</string>
+    <string name="sgoal_done">完成！本赛季已达成。</string>
+    <string name="sgoal_unknown">你的段位场次还不够，无法计算胜场</string>
+    <string name="sgoal_to_go_daily">还需胜场: ≈%1$d · 每天: %2$d · 剩余天数: %3$d</string>
+    <string name="sgoal_to_go">还需胜场: ≈%1$d</string>
+    <string name="sgoal_on_pace">进度正常</string>
+    <string name="sgoal_behind">落后</string>
+    <string name="sgoal_pace">目前每天 Elo: %1$d · 需要: %2$d</string>
+    <string name="sgoal_item">%1$s · 约 %2$d 胜</string>
+    <string name="sgoal_pick_title">赛季结束时的段位</string>
+    <string name="sgoal_none">无目标</string>
+    <string name="news_rankup">赛季页的升段卡: 分享你达到新段位的时刻</string>
+    <string name="news_sgoal">赛季目标: 选一个段位，看看每天需要赢几场</string>
+    <string name="news_bubble_only">新的悬浮球按钮: 只启动悬浮球，不打开游戏</string>
+    <string name="news_marks">面板: 标出加强和削弱，并把你的配置和最佳配置对比</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">让悬浮球读取你的选角</string>
+    <string name="reader_explain">Android 会请求共享屏幕。悬浮球在你的手机上读取禁用和选择：不录制，也不发送任何内容。</string>
+    <string name="reader_explain_app">Android 会请求共享屏幕。选择只共享一个应用，然后选 Brawl Stars。悬浮球在你的手机上读取禁用和选择：不录制，也不发送任何内容。</string>
+    <string name="reader_explain_go">继续</string>
+    <string name="reader_not_now">以后再说</string>
+    <string name="sup_reader">选角读取：悬浮球自动填入禁用和选择</string>
+    <string name="reader_sup_lead">选角读取是 Bubble Supporter 的功能。</string>
+    <string name="sup_plan">配置：完整的排位赛升级计划</string>
+    <string name="plan_sup_lead">完整升级计划是 Bubble Supporter 的功能。</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">直播叠加层</string>
+    <string name="overlay_sub">在直播中显示段位、elo 和对局 (OBS)</string>
+    <string name="overlay_how">在 OBS 中：来源，+，浏览器。粘贴链接，宽 640，高 160。从出现时开始计算。</string>
+    <string name="overlay_copy">复制链接</string>
+    <string name="overlay_copied">链接已复制</string>
+    <string name="overlay_navy">海军蓝</string>
+    <string name="overlay_clear">透明</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">叠加层的颜色是 Bubble Supporter 的功能。</string>
 </resources>

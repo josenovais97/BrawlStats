@@ -1163,4 +1163,52 @@
     <string name="news_weekly">Draft de la semana: los mismos 5 mapas para todos, y comparas los puntos con tus amigos</string>
     <string name="news_redraft">Repite el draft de una derrota: cambia una elección y mira cómo cambia tu probabilidad</string>
     <string name="news_maps">Niveles de mapa: gana en un mapa y subirá de nivel</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Los Colaboradores de Bubble nunca ven anuncios</string>
+    <string name="bubble_only">Burbuja</string>
+    <string name="bubble_only_desc">Iniciar solo la burbuja, sin abrir el juego</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">¡Subiste de rango!</string>
+    <string name="rankup_line">Llegaste a %1$s</string>
+    <string name="rankup_hide">Ocultar</string>
+    <string name="rankup_games">Partidas esta temporada: %1$d</string>
+    <string name="rankup_share">Comparte tu subida</string>
+    <string name="rankup_gold">Los Supporters lo comparten con marco dorado</string>
+    <string name="sgoal_title">Meta de temporada</string>
+    <string name="sgoal_pick">Elige el rango que quieres al final de la Temporada %1$d</string>
+    <string name="sgoal_target">Meta de temporada: %1$s</string>
+    <string name="sgoal_done">¡Hecho! Lo lograste esta temporada.</string>
+    <string name="sgoal_unknown">Aún no hay partidas suficientes en tu rango para contar las victorias</string>
+    <string name="sgoal_to_go_daily">Victorias que faltan: ≈%1$d · al día: %2$d · días: %3$d</string>
+    <string name="sgoal_to_go">Victorias que faltan: ≈%1$d</string>
+    <string name="sgoal_on_pace">A buen ritmo</string>
+    <string name="sgoal_behind">Atrasado</string>
+    <string name="sgoal_pace">Elo al día hasta ahora: %1$d · necesario: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d victorias</string>
+    <string name="sgoal_pick_title">Rango al final de la temporada</string>
+    <string name="sgoal_none">Sin meta</string>
+    <string name="news_rankup">Tarjeta de subida en Temporada: comparte el momento en que llegas a un nuevo rango</string>
+    <string name="news_sgoal">Meta de temporada: elige un rango y mira las victorias al día que necesitas</string>
+    <string name="news_bubble_only">Nuevo botón Burbuja: abre solo la burbuja, sin el juego</string>
+    <string name="news_marks">Panel: buffs y nerfs marcados, y tu build comparada con la mejor</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Deja que la burbuja lea tu draft</string>
+    <string name="reader_explain">Android te pedirá compartir la pantalla. La burbuja lee los bans y las elecciones en tu móvil: no se graba ni se envía nada.</string>
+    <string name="reader_explain_app">Android te pedirá compartir la pantalla. Elige compartir una app y luego Brawl Stars. La burbuja lee los bans y las elecciones en tu móvil: no se graba ni se envía nada.</string>
+    <string name="reader_explain_go">Continuar</string>
+    <string name="reader_not_now">Ahora no</string>
+    <string name="sup_reader">Lector de draft: la burbuja rellena los bans y las elecciones sola</string>
+    <string name="reader_sup_lead">El lector de draft viene con Bubble Supporter.</string>
+    <string name="sup_plan">Builds: tu plan completo de mejoras para Competitivo</string>
+    <string name="plan_sup_lead">El plan completo de mejoras viene con Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Overlay para stream</string>
+    <string name="overlay_sub">Tu rango, elo y partidas en el stream (OBS)</string>
+    <string name="overlay_how">En OBS: Fuentes, +, Navegador. Pega el enlace, ancho 640, alto 160. Cuenta desde que aparece.</string>
+    <string name="overlay_copy">Copiar enlace</string>
+    <string name="overlay_copied">Enlace copiado</string>
+    <string name="overlay_navy">Azul marino</string>
+    <string name="overlay_clear">Transparente</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Los colores del overlay vienen con Bubble Supporter.</string>
 </resources>

@@ -62,6 +62,8 @@ internal fun MainActivity.paintRankPage() {
     foot.visibility = View.VISIBLE
     box.addView(rankHero(me, 76).below(14))
     val season = Alerts.last(this)?.season?.number ?: Season.current(this, me.tag)?.number
+    RankUp.sample(this, me, season)
+    rankUpCard(box, me)
     val points = EloLog.points(this, me.tag, season)
     climbCard(box, me, points)
     seasonTiles(box, me)
@@ -70,6 +72,7 @@ internal fun MainActivity.paintRankPage() {
     RankPage.adAt = box.childCount
     dayBars(box, me.tag)
     goalCard(box, me.tag)
+    seasonGoalCard(box, me, season)
     recordTiles(box, me.tag)
     gameType(box)
     paintAdCard()
@@ -313,6 +316,167 @@ private fun MainActivity.goalCard(box: LinearLayout, tag: String) {
             if (goal > 0) addView(Ui.bar(this@goalCard, wins.toDouble() / goal, Ui.GOLD, 9))
         }.below(12),
     )
+}
+
+/**
+ * The rank-up card (2.3, RankUp): the rank just reached, the day, the season
+ * so far and a Share button for the story picture. A Supporter's card is gold,
+ * as their picture is; everyone else is told it can be.
+ */
+private fun MainActivity.rankUpCard(box: LinearLayout, me: Me.Data) {
+    val m = RankUp.current(this, me.tag) ?: return
+    val gold = Supporter.active(this)
+    val accent = if (gold) Supporter.GOLD else Ui.rankColor(m.index)
+    val season = Season.current(this, me.tag)?.takeIf { it.games > 0 && (m.season == null || it.number == m.season) }
+    val day = Instant.ofEpochMilli(m.at).atZone(ZoneId.systemDefault()).toLocalDate()
+    box.addView(
+        Ui.card(this, 12).apply {
+            background = Ui.rounded(this@rankUpCard, getColor(if (gold) R.color.panel_top else R.color.surface), 18, if (gold) 3 else 2, accent)
+            addView(
+                Ui.row(this@rankUpCard, 12).apply {
+                    addView(
+                        Ui.image(this@rankUpCard, 78, 0).also {
+                            it.scaleType = ImageView.ScaleType.FIT_CENTER
+                            Ui.load(this@rankUpCard, it, Ranks.badge(m.index))
+                        },
+                    )
+                    addView(
+                        Ui.column(this@rankUpCard, 3).apply {
+                            addView(Ui.text(this@rankUpCard, getString(R.string.rankup_title), 22f, if (gold) Supporter.GOLD else BattleUi.INK, bold = true, lines = 1))
+                            addView(Ui.text(this@rankUpCard, getString(R.string.rankup_line, m.rank), 15f, bold = true, lines = 2))
+                            addView(Ui.text(this@rankUpCard, BattleUi.dayName(this@rankUpCard, day), 12.5f, Ui.MUTED, lines = 1))
+                        }.grow(),
+                    )
+                    addView(
+                        Ui.icon(this@rankUpCard, R.drawable.ic_close, 22, Ui.MUTED).apply {
+                            contentDescription = getString(R.string.rankup_hide)
+                            isClickable = true
+                            setOnClickListener {
+                                RankUp.close(this@rankUpCard)
+                                paintRankPage()
+                            }
+                        },
+                    )
+                },
+            )
+            if (season != null) addView(
+                Ui.row(this@rankUpCard, 16).apply {
+                    addView(BattleUi.stat(this@rankUpCard, R.drawable.fk_battles, getString(R.string.rankup_games, season.games), 13.5f))
+                    season.best?.let { addView(BattleUi.stat(this@rankUpCard, R.drawable.fk_crown, it, 13.5f, if (gold) Supporter.GOLD else BattleUi.INK)) }
+                },
+            )
+            addView(
+                Ui.button(this@rankUpCard, getString(R.string.rankup_share)) {
+                    Stats.event(this@rankUpCard, "app_rankup_share", mapOf("rank" to m.index))
+                    Share.rankUp(this@rankUpCard, m)
+                },
+            )
+            if (!gold && Ads.SOLD) addView(
+                Ui.row(this@rankUpCard, 8).apply {
+                    gravity = Gravity.CENTER_VERTICAL
+                    addView(Ui.icon(this@rankUpCard, R.drawable.fk_supporter, 22))
+                    addView(Ui.text(this@rankUpCard, getString(R.string.rankup_gold), 12.5f, Supporter.GOLD, lines = 2).grow())
+                    isClickable = true
+                    setOnClickListener { SupporterActivity.open(this@rankUpCard, "rankup") }
+                },
+            )
+        }.below(12),
+    )
+}
+
+/**
+ * The season goal (2.3, SeasonGoal): the rank wanted by the end of the
+ * season, the wins it still takes (the site's straight-win count at each
+ * rank's own rate), what that is a day, and whether the elo the season has
+ * gained so far a day keeps up.
+ */
+private fun MainActivity.seasonGoalCard(box: LinearLayout, me: Me.Data, season: Int?) {
+    if (season == null || me.rankNames.size < Ranks.FLOORS.size) return
+    val elo = me.elo ?: return
+    val goal = SeasonGoal.get(this, me.tag, season)
+    if (goal == null && me.rankIndex >= Ranks.FLOORS.lastIndex) return
+    val daysLeft = SeasonData.last(this, SeasonPages.NOW)?.daysLeft
+    val card = Ui.card(this, 9).apply {
+        isClickable = true
+        isFocusable = true
+        setOnClickListener { pickSeasonGoal(me, season) }
+    }
+    val title: String
+    val line: String
+    var right: View? = null
+    var bar: Pair<Double, Int>? = null
+    var pace: String? = null
+    if (goal == null) {
+        title = getString(R.string.sgoal_title)
+        line = getString(R.string.sgoal_pick, season)
+    } else {
+        val name = me.rankNames.getOrNull(goal) ?: ""
+        title = getString(R.string.sgoal_target, name)
+        val target = Ranks.FLOORS[goal]
+        val points = EloLog.points(this, me.tag, season)
+        val start = (points.firstOrNull()?.second ?: Ranks.FLOORS[me.rankIndex.coerceAtLeast(0)]).coerceAtMost(elo)
+        if (elo >= target) {
+            line = getString(R.string.sgoal_done)
+            right = Ui.icon(this, R.drawable.fk_crown, 30)
+            bar = 1.0 to Supporter.GOLD
+        } else {
+            val wins = me.winsTo.getOrNull(goal)
+            val perDay = SeasonGoal.perDay(wins, daysLeft)
+            line = when {
+                wins == null -> getString(R.string.sgoal_unknown)
+                perDay != null && daysLeft != null -> getString(R.string.sgoal_to_go_daily, wins, perDay, daysLeft)
+                else -> getString(R.string.sgoal_to_go, wins)
+            }
+            // The elo a day since the season's first reading, against the elo a day still needed.
+            val first = points.firstOrNull()
+            val days = first?.let { (System.currentTimeMillis() - it.first) / 86_400_000.0 } ?: 0.0
+            if (first != null && days >= 1.0 && daysLeft != null && daysLeft > 0) {
+                val gained = ((elo - first.second) / days).toInt()
+                val needed = ((target - elo).toDouble() / daysLeft).toInt().coerceAtLeast(1)
+                val ok = gained >= needed
+                right = Ui.text(this, getString(if (ok) R.string.sgoal_on_pace else R.string.sgoal_behind), 13f, if (ok) BattleUi.WIN else BattleUi.LOSE, bold = true, lines = 1)
+                pace = getString(R.string.sgoal_pace, gained, needed)
+            }
+            bar = ((elo - start).toDouble() / (target - start).coerceAtLeast(1)).coerceIn(0.0, 1.0) to Ui.rankColor(goal)
+        }
+    }
+    card.addView(
+        Ui.row(this, 10).apply {
+            addView(Ui.icon(this@seasonGoalCard, R.drawable.fk_target, 34))
+            addView(
+                Ui.column(this@seasonGoalCard).apply {
+                    addView(Ui.text(this@seasonGoalCard, title, 16f, bold = true, lines = 1))
+                    addView(Ui.text(this@seasonGoalCard, line, 12.5f, Ui.MUTED, lines = 2))
+                    pace?.let { addView(Ui.text(this@seasonGoalCard, it, 12f, Ui.MUTED, lines = 1)) }
+                }.grow(),
+            )
+            right?.let { addView(it) }
+            addView(Ui.icon(this@seasonGoalCard, R.drawable.ic_next, 18))
+        },
+    )
+    bar?.let { (share, color) -> card.addView(Ui.bar(this, share, color, 9)) }
+    box.addView(card.below(12))
+}
+
+/** A rank above the player's, or none; each with the wins it takes. */
+private fun MainActivity.pickSeasonGoal(me: Me.Data, season: Int) {
+    val ranks = ((me.rankIndex + 1).coerceAtLeast(0)..Ranks.FLOORS.lastIndex).filter { me.rankNames.getOrNull(it) != null }
+    val current = SeasonGoal.get(this, me.tag, season)
+    val labels = (listOf(getString(R.string.sgoal_none)) + ranks.map { i ->
+        val name = me.rankNames[i]!!
+        me.winsTo.getOrNull(i)?.let { getString(R.string.sgoal_item, name, it) } ?: name
+    }).toTypedArray()
+    val checked = if (current == null) 0 else ranks.indexOf(current).let { if (it < 0) -1 else it + 1 }
+    androidx.appcompat.app.AlertDialog.Builder(this)
+        .setTitle(R.string.sgoal_pick_title)
+        .setSingleChoiceItems(labels, checked) { dialog, which ->
+            val pick = if (which == 0) null else ranks[which - 1]
+            SeasonGoal.set(this, me.tag, season, pick)
+            if (pick != null) Stats.event(this, "app_season_goal", mapOf("rank" to pick))
+            dialog.dismiss()
+            paintRankPage()
+        }
+        .show()
 }
 
 /** 2, 3 or 5 Ranked wins a day, or none. */

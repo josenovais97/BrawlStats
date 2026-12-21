@@ -29,6 +29,8 @@ import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.gms.ads.nativead.NativeAd
@@ -593,6 +595,122 @@ object Ads {
             earned = true
             main.post(onReward)
         }
+        return true
+    }
+
+    // ------------------------------------------------------------ between
+
+    /*
+     * A full-screen ad at a pause the player made (2.3, owner 2026-12-17:
+     * "use videos, full screen idk wtv increase the income"): a finished draft
+     * against the Bubble or in the Weekly Outdraft, before its verdict, and
+     * leaving a match page or a redraft. An interstitial unit, so Google may
+     * fill it with a video or a picture. Also (owner, same day) on entering the
+     * daily challenge, the giveaway, the pass or levels, and leaving the Player
+     * Card. Never when the app opens, never in
+     * the bubble or the panel, never for a Supporter, nothing in a new
+     * install's first hour, at least [GAP_MS] apart and at most [PER_DAY] a
+     * day. Fetched ahead on those screens, so a pause never waits for one.
+     */
+    private var between: InterstitialAd? = null
+    private var betweenAt = 0L
+    private var betweenLoading = false
+    private const val GAP_MS = 3 * 60 * 1000L
+    private const val PER_DAY = 10
+    private const val NEW_INSTALL_MS = 60 * 60 * 1000L
+    private const val KEY_BETWEEN_LAST = "between_last"
+    private const val KEY_BETWEEN_DAY = "between_day"
+    private const val KEY_BETWEEN_COUNT = "between_count"
+
+    /** This build has the unit (the release has none until the owner makes it). */
+    val BETWEEN: Boolean get() = BuildConfig.BETWEEN_UNIT.isNotEmpty()
+
+    private fun betweenToday(context: Context): Int {
+        val p = prefs(context)
+        return if (p.getLong(KEY_BETWEEN_DAY, -1L) == System.currentTimeMillis() / 86_400_000L) p.getInt(KEY_BETWEEN_COUNT, 0) else 0
+    }
+
+    /** One may show now: the rules above, Supporters out. */
+    private fun betweenAllowed(context: Context): Boolean {
+        if (!BETWEEN || removed(context)) return false
+        val now = System.currentTimeMillis()
+        // The test build shows one at once, so a check can see it.
+        if (BuildConfig.BUILD_TYPE != "qa") {
+            val installed = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).firstInstallTime }.getOrDefault(0L)
+            if (now - installed < NEW_INSTALL_MS) return false
+        }
+        if (now - prefs(context).getLong(KEY_BETWEEN_LAST, 0L) < GAP_MS) return false
+        return betweenToday(context) < PER_DAY
+    }
+
+    /** Fetches one ahead on a screen that ends in a pause; a loaded one keeps for under an hour. */
+    fun loadBetween(activity: Activity) {
+        if (!BETWEEN || removed(activity) || activity.isFinishing || activity.isDestroyed) return
+        if (between != null && android.os.SystemClock.elapsedRealtime() - betweenAt < GIFT_KEEP_MS) return
+        between = null
+        if (betweenLoading || betweenToday(activity) >= PER_DAY) return
+        if (!UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) return
+        betweenLoading = true
+        whenAdsReady(activity) {
+            val context: Context = if (activity.isDestroyed) activity.applicationContext else activity
+            InterstitialAd.load(context, BuildConfig.BETWEEN_UNIT, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(ad: InterstitialAd) {
+                    betweenLoading = false
+                    between = ad
+                    betweenAt = android.os.SystemClock.elapsedRealtime()
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    betweenLoading = false
+                }
+            })
+        }
+    }
+
+    /**
+     * At a pause: plays the waiting ad if one may show now, and [then] runs
+     * once it is closed; with none, [then] runs at once. Either way [then]
+     * runs exactly once. True when an ad is showing.
+     */
+    fun between(activity: Activity, where: String, then: () -> Unit): Boolean {
+        val ad = between
+        if (ad == null || activity.isFinishing || activity.isDestroyed || !betweenAllowed(activity) ||
+            android.os.SystemClock.elapsedRealtime() - betweenAt >= GIFT_KEEP_MS
+        ) {
+            then()
+            return false
+        }
+        between = null
+        val app = activity.applicationContext
+        var done = false
+        val after = {
+            if (!done) {
+                done = true
+                then()
+            }
+        }
+        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
+            override fun onAdShowedFullScreenContent() {
+                val p = prefs(app)
+                val today = System.currentTimeMillis() / 86_400_000L
+                p.edit().putLong(KEY_BETWEEN_LAST, System.currentTimeMillis()).putLong(KEY_BETWEEN_DAY, today)
+                    .putInt(KEY_BETWEEN_COUNT, betweenToday(app) + 1).apply()
+                Stats.event(app, "app_between", mapOf("where" to where))
+            }
+
+            override fun onAdDismissedFullScreenContent() {
+                after()
+                // The second and the fifth of a day: who never sees them.
+                if (betweenToday(app) == 2 || betweenToday(app) == 5) Toast.makeText(app, R.string.ad_free_line, Toast.LENGTH_LONG).show()
+                if (!activity.isFinishing && !activity.isDestroyed) loadBetween(activity)
+            }
+
+            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                videoEnd(app, "between", "show_${error.code}")
+                after()
+            }
+        }
+        ad.show(activity)
         return true
     }
 

@@ -1163,4 +1163,52 @@
     <string name="news_weekly">แบนพิกประจำสัปดาห์: 5 แผนที่เดียวกันสำหรับทุกคน แล้วเทียบคะแนนกับเพื่อน</string>
     <string name="news_redraft">แบนพิกแมตช์ที่แพ้ใหม่: เปลี่ยนหนึ่งตัวแล้วดูว่าโอกาสชนะเปลี่ยนไปแค่ไหน</string>
     <string name="news_maps">เลเวลแผนที่: ชนะในแผนที่ไหน แผนที่นั้นเลเวลขึ้น</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">ผู้สนับสนุน Bubble ไม่เห็นโฆษณาเลย</string>
+    <string name="bubble_only">บับเบิล</string>
+    <string name="bubble_only_desc">เปิดเฉพาะบับเบิล โดยไม่เปิดเกม</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">เลื่อนแรงก์!</string>
+    <string name="rankup_line">คุณถึง %1$s แล้ว</string>
+    <string name="rankup_hide">ซ่อน</string>
+    <string name="rankup_games">เกมในซีซันนี้: %1$d</string>
+    <string name="rankup_share">แชร์การเลื่อนแรงก์</string>
+    <string name="rankup_gold">Supporter แชร์ด้วยกรอบทอง</string>
+    <string name="sgoal_title">เป้าหมายซีซัน</string>
+    <string name="sgoal_pick">เลือกแรงก์ที่ต้องการเมื่อจบซีซัน %1$d</string>
+    <string name="sgoal_target">เป้าหมายซีซัน: %1$s</string>
+    <string name="sgoal_done">สำเร็จ! ทำได้ในซีซันนี้</string>
+    <string name="sgoal_unknown">เกมในแรงก์ของคุณยังไม่พอจะนับจำนวนชนะ</string>
+    <string name="sgoal_to_go_daily">ต้องชนะอีก: ≈%1$d · ต่อวัน: %2$d · วัน: %3$d</string>
+    <string name="sgoal_to_go">ต้องชนะอีก: ≈%1$d</string>
+    <string name="sgoal_on_pace">ตามเป้า</string>
+    <string name="sgoal_behind">ช้ากว่าเป้า</string>
+    <string name="sgoal_pace">Elo ต่อวันจนถึงตอนนี้: %1$d · ที่ต้องการ: %2$d</string>
+    <string name="sgoal_item">%1$s · ชนะ ≈%2$d</string>
+    <string name="sgoal_pick_title">แรงก์เมื่อจบซีซัน</string>
+    <string name="sgoal_none">ไม่มีเป้าหมาย</string>
+    <string name="news_rankup">การ์ดเลื่อนแรงก์ในซีซัน: แชร์ช่วงเวลาที่คุณถึงแรงก์ใหม่</string>
+    <string name="news_sgoal">เป้าหมายซีซัน: เลือกแรงก์และดูว่าต้องชนะวันละกี่เกม</string>
+    <string name="news_bubble_only">ปุ่มบับเบิลใหม่: เปิดเฉพาะบับเบิล โดยไม่เปิดเกม</string>
+    <string name="news_marks">แผง: มีเครื่องหมายบัฟและเนิร์ฟ และเทียบบิลด์ของคุณกับบิลด์ที่ดีที่สุด</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">ให้บับเบิลอ่านดราฟต์ให้คุณ</string>
+    <string name="reader_explain">Android จะขอแชร์หน้าจอ บับเบิลอ่านการแบนและการเลือกบนโทรศัพท์ของคุณ: ไม่มีการบันทึกหรือส่งอะไรออกไป</string>
+    <string name="reader_explain_app">Android จะขอแชร์หน้าจอ เลือกแชร์แอปเดียว แล้วเลือก Brawl Stars บับเบิลอ่านการแบนและการเลือกบนโทรศัพท์ของคุณ: ไม่มีการบันทึกหรือส่งอะไรออกไป</string>
+    <string name="reader_explain_go">ต่อไป</string>
+    <string name="reader_not_now">ไว้ทีหลัง</string>
+    <string name="sup_reader">ตัวอ่านดราฟต์: บับเบิลกรอกการแบนและการเลือกให้เอง</string>
+    <string name="reader_sup_lead">ตัวอ่านดราฟต์มาพร้อม Bubble Supporter</string>
+    <string name="sup_plan">บิลด์: แผนอัปเกรดเต็มสำหรับแรงก์</string>
+    <string name="plan_sup_lead">แผนอัปเกรดเต็มมาพร้อม Bubble Supporter</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">โอเวอร์เลย์สตรีม</string>
+    <string name="overlay_sub">แรงก์ elo และเกมของคุณบนสตรีม (OBS)</string>
+    <string name="overlay_how">ใน OBS: Sources, +, Browser วางลิงก์ กว้าง 640 สูง 160 นับตั้งแต่ตอนที่ขึ้นมา</string>
+    <string name="overlay_copy">คัดลอกลิงก์</string>
+    <string name="overlay_copied">คัดลอกลิงก์แล้ว</string>
+    <string name="overlay_navy">กรมท่า</string>
+    <string name="overlay_clear">โปร่งใส</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">สีของโอเวอร์เลย์มาพร้อม Bubble Supporter</string>
 </resources>

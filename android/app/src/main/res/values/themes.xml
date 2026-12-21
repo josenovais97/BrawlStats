@@ -18,6 +18,17 @@
         <item name="android:alertDialogTheme">@style/Theme.BrawlZone.Dialog</item>
     </style>
 
+    <!-- 2.4: the draft reader's consent screen, see-through over the game (ReaderConsentActivity). -->
+    <style name="Theme.BrawlZone.Invisible">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
     <!-- 1.53: dialogs in the app's colours, dark in any phone theme, gold buttons. -->
     <style name="Theme.BrawlZone.Dialog" parent="Theme.AppCompat.Dialog.Alert">
         <item name="android:windowBackground">@drawable/dialog_surface</item>

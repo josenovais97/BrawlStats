@@ -1171,4 +1171,53 @@
     <string name="news_weekly">Weekly Outdraft: the same 5 maps for everyone, and you compare points with your friends</string>
     <string name="news_redraft">Redraft a loss: swap one pick and see how your chance changes</string>
     <string name="news_maps">Map levels: win on a map and it levels up</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Bubble Supporters never see ads</string>
+    <!-- 2.3: the Home button that starts the bubble alone, beside Play. -->
+    <string name="bubble_only">Bubble</string>
+    <string name="bubble_only_desc">Start only the bubble, without opening the game</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Rank up!</string>
+    <string name="rankup_line">You reached %1$s</string>
+    <string name="rankup_hide">Hide</string>
+    <string name="rankup_games">Games this season: %1$d</string>
+    <string name="rankup_share">Share your rank up</string>
+    <string name="rankup_gold">Supporters share it in a gold frame</string>
+    <string name="sgoal_title">Season goal</string>
+    <string name="sgoal_pick">Pick the rank you want by the end of Season %1$d</string>
+    <string name="sgoal_target">Season goal: %1$s</string>
+    <string name="sgoal_done">Done! You made it this season.</string>
+    <string name="sgoal_unknown">Not enough games at your rank yet to count the wins</string>
+    <string name="sgoal_to_go_daily">Wins to go: ≈%1$d · a day: %2$d · days left: %3$d</string>
+    <string name="sgoal_to_go">Wins to go: ≈%1$d</string>
+    <string name="sgoal_on_pace">On pace</string>
+    <string name="sgoal_behind">Behind</string>
+    <string name="sgoal_pace">Elo a day so far: %1$d · needed: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d wins</string>
+    <string name="sgoal_pick_title">Rank by the end of the season</string>
+    <string name="sgoal_none">No goal</string>
+    <string name="news_rankup">Rank-up card on Season: share the moment you reach a new rank</string>
+    <string name="news_sgoal">Season goal: pick a rank and see the wins a day it takes</string>
+    <string name="news_bubble_only">New Bubble button: start only the bubble, without the game</string>
+    <string name="news_marks">Panel: buffs and nerfs marked, and your build checked against the best one</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Let the bubble read your draft</string>
+    <string name="reader_explain">Android will ask to share your screen. The bubble reads the bans and picks on your phone: nothing is recorded or sent.</string>
+    <string name="reader_explain_app">Android will ask to share your screen. Choose to share one app, then Brawl Stars. The bubble reads the bans and picks on your phone: nothing is recorded or sent.</string>
+    <string name="reader_explain_go">Continue</string>
+    <string name="reader_not_now">Not now</string>
+    <string name="sup_reader">Draft reader: the bubble fills in bans and picks by itself</string>
+    <string name="reader_sup_lead">The draft reader comes with Bubble Supporter.</string>
+    <string name="sup_plan">Builds: your full upgrade plan for Ranked</string>
+    <string name="plan_sup_lead">The full upgrade plan comes with Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Stream overlay</string>
+    <string name="overlay_sub">Your rank, elo and games on stream (OBS)</string>
+    <string name="overlay_how">In OBS: Sources, +, Browser. Paste the link, width 640, height 160. It counts from when it comes up.</string>
+    <string name="overlay_copy">Copy link</string>
+    <string name="overlay_copied">Link copied</string>
+    <string name="overlay_navy">Navy</string>
+    <string name="overlay_clear">See-through</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">The overlay\'s colours come with Bubble Supporter.</string>
 </resources>

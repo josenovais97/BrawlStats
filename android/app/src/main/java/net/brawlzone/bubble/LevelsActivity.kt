@@ -67,6 +67,8 @@ class LevelsActivity : AppCompatActivity() {
             return
         }
         maps = savedInstanceState?.getBoolean(MAPS) ?: intent.getBooleanExtra(MAPS, false)
+        // 2.3: entering Brawler or map levels is a pause for a full-screen ad (Ads.between).
+        if (savedInstanceState == null) window.decorView.post { if (!isFinishing && !isDestroyed) Ads.between(this, "levels") {} }
         page = Page(this, getString(R.string.lvl_page), Triple(R.drawable.ic_share, getString(R.string.roast_share)) { shareAll() })
         if (Supporter.active(this)) clock = FrameClock(page.root)
         Stats.event(this, "app_levels_open", mapOf("from" to (intent.getStringExtra(FROM) ?: ""), "maps" to maps))

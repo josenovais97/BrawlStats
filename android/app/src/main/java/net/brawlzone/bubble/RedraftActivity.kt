@@ -99,6 +99,14 @@ class RedraftActivity : AppCompatActivity() {
     private var why: LinearLayout? = null
     private var pool: LinearLayout? = null
     private var said = 0.0
+    private var leaving = false
+
+    /** 2.3: leaving a redraft that was on screen is a pause for a full-screen ad (Ads.between). */
+    override fun finish() {
+        if (leaving || draft == null) return super.finish()
+        leaving = true
+        Ads.between(this, "redraft") { super.finish() }
+    }
     private var run: ValueAnimator? = null
 
     override fun attachBaseContext(newBase: Context) {
@@ -107,6 +115,7 @@ class RedraftActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Ads.loadBetween(this)
         tag = intent.getStringExtra(BattleActivity.TAG) ?: ""
         page = Page(this, getString(R.string.rd_title), Triple(R.drawable.ic_share, getString(R.string.roast_share)) { share() })
         load()

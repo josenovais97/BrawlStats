@@ -79,6 +79,15 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
         super.attachBaseContext(Skins.wrap(newBase))
     }
 
+    private var leaving = false
+
+    /** 2.3: leaving the Player Card is a pause for a full-screen ad (Ads.between). */
+    override fun finish() {
+        if (leaving || !::tag.isInitialized || tag.isEmpty()) return super.finish()
+        leaving = true
+        Ads.between(this, "card") { super.finish() }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         tag = intent.getStringExtra(TAG).orEmpty().ifEmpty { Account.tag(this) }

@@ -1163,4 +1163,52 @@
     <string name="news_weekly">Draf Mingguan: 5 peta yang sama untuk semua orang, bandingkan mata dengan rakan</string>
     <string name="news_redraft">Draf semula kekalahan: tukar satu pilihan dan lihat perubahan peluang anda</string>
     <string name="news_maps">Tahap peta: menang di satu peta dan tahapnya naik</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Penyokong Bubble tidak pernah melihat iklan</string>
+    <string name="bubble_only">Gelembung</string>
+    <string name="bubble_only_desc">Mulakan gelembung sahaja, tanpa membuka permainan</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Naik pangkat!</string>
+    <string name="rankup_line">Anda mencapai %1$s</string>
+    <string name="rankup_hide">Sembunyi</string>
+    <string name="rankup_games">Permainan musim ini: %1$d</string>
+    <string name="rankup_share">Kongsi kenaikan anda</string>
+    <string name="rankup_gold">Supporter berkongsinya dengan bingkai emas</string>
+    <string name="sgoal_title">Sasaran musim</string>
+    <string name="sgoal_pick">Pilih pangkat yang anda mahu pada akhir Musim %1$d</string>
+    <string name="sgoal_target">Sasaran musim: %1$s</string>
+    <string name="sgoal_done">Siap! Tercapai musim ini.</string>
+    <string name="sgoal_unknown">Belum cukup permainan di pangkat anda untuk mengira kemenangan</string>
+    <string name="sgoal_to_go_daily">Kemenangan lagi: ≈%1$d · sehari: %2$d · hari: %3$d</string>
+    <string name="sgoal_to_go">Kemenangan lagi: ≈%1$d</string>
+    <string name="sgoal_on_pace">Mengikut rentak</string>
+    <string name="sgoal_behind">Ketinggalan</string>
+    <string name="sgoal_pace">Elo sehari setakat ini: %1$d · perlu: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d kemenangan</string>
+    <string name="sgoal_pick_title">Pangkat pada akhir musim</string>
+    <string name="sgoal_none">Tiada sasaran</string>
+    <string name="news_rankup">Kad naik pangkat di Musim: kongsi saat anda mencapai pangkat baharu</string>
+    <string name="news_sgoal">Sasaran musim: pilih pangkat dan lihat kemenangan sehari yang diperlukan</string>
+    <string name="news_bubble_only">Butang Gelembung baharu: mulakan gelembung sahaja, tanpa permainan</string>
+    <string name="news_marks">Panel: buff dan nerf ditanda, dan binaan anda dibandingkan dengan yang terbaik</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Biar gelembung baca draf anda</string>
+    <string name="reader_explain">Android akan meminta untuk berkongsi skrin. Gelembung membaca ban dan pilihan pada telefon anda: tiada apa-apa dirakam atau dihantar.</string>
+    <string name="reader_explain_app">Android akan meminta untuk berkongsi skrin. Pilih untuk berkongsi satu apl, kemudian Brawl Stars. Gelembung membaca ban dan pilihan pada telefon anda: tiada apa-apa dirakam atau dihantar.</string>
+    <string name="reader_explain_go">Teruskan</string>
+    <string name="reader_not_now">Bukan sekarang</string>
+    <string name="sup_reader">Pembaca draf: gelembung mengisi ban dan pilihan sendiri</string>
+    <string name="reader_sup_lead">Pembaca draf datang bersama Bubble Supporter.</string>
+    <string name="sup_plan">Binaan: pelan naik taraf penuh untuk Ranked</string>
+    <string name="plan_sup_lead">Pelan naik taraf penuh datang bersama Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Overlay strim</string>
+    <string name="overlay_sub">Pangkat, elo dan permainan anda di strim (OBS)</string>
+    <string name="overlay_how">Dalam OBS: Sources, +, Browser. Tampal pautan, lebar 640, tinggi 160. Ia mengira dari saat ia muncul.</string>
+    <string name="overlay_copy">Salin pautan</string>
+    <string name="overlay_copied">Pautan disalin</string>
+    <string name="overlay_navy">Biru laut</string>
+    <string name="overlay_clear">Lut sinar</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Warna overlay datang bersama Bubble Supporter.</string>
 </resources>

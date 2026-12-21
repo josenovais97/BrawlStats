@@ -221,6 +221,63 @@ class BubbleService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    /** The Supporter page over whatever is open, from the panel. */
+    private fun openSupporterPage(from: String, lead: String?) {
+        handler.post {
+            runCatching {
+                startActivity(
+                    Intent(this, SupporterActivity::class.java)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        .putExtra("from", from)
+                        .putExtra("lead", lead),
+                )
+            }
+            Stats.event(this, "app_supporter_from_panel", mapOf("from" to from))
+        }
+    }
+
+    // ------------------------------------------------------------ draft reader
+
+    /** Set once the reader exists, so enterForeground in onCreate does not make it early. */
+    private var readerReady = false
+
+    /** 2.4: the draft reader (DraftReader), for Bubble Supporters. */
+    private val reader: DraftReader by lazy {
+        readerReady = true
+        DraftReader(this, handler, object : DraftReader.Host {
+            override fun screen() = Triple(screenW, screenH, resources.displayMetrics.densityDpi)
+
+            override fun overlays(): List<android.graphics.Rect> = listOfNotNull(
+                bubbleParams?.takeIf { bubble?.visibility == View.VISIBLE }?.let {
+                    android.graphics.Rect(it.x, it.y, it.x + it.width, it.y + it.height)
+                },
+                panelRect(),
+            )
+
+            override fun panelRect(): android.graphics.Rect? {
+                val view = panel?.takeIf { it.visibility == View.VISIBLE && it.isAttachedToWindow } ?: return null
+                val at = IntArray(2)
+                view.getLocationOnScreen(at)
+                if (view.width <= 0 || view.height <= 0) return null
+                return android.graphics.Rect(at[0], at[1], at[0] + view.width, at[1] + view.height)
+            }
+
+            override fun foreground(withCapture: Boolean) = enterForeground(withCapture)
+
+            override fun toPage(json: String) {
+                if (panelLoaded) panelWeb?.evaluateJavascript("window.__bzReader&&window.__bzReader($json)", null)
+            }
+
+            override fun hideOverlays(hide: Boolean) {
+                val v = if (hide) View.INVISIBLE else View.VISIBLE
+                panel?.visibility = v
+                bubble?.visibility = v
+            }
+
+            override fun onStatus(status: DraftReader.Status) {}
+        })
+    }
+
     override fun onCreate() {
         super.onCreate()
         Film.init(this)
@@ -260,6 +317,9 @@ class BubbleService : Service() {
 
         // The post-game review (1.40): a look at the battle log every two minutes.
         handler.postDelayed(reviewLoop, REVIEW_FIRST_MS)
+
+        // 2.4: the draft reader asks Android now, while the game is still loading, never in a draft.
+        handler.postDelayed({ if (bubble != null) reader.onBubbleStart() }, READER_ASK_DELAY_MS)
     }
 
     // ------------------------------------------------------- post-game review
@@ -552,6 +612,9 @@ class BubbleService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> stopSelf()
+            // 2.4: the answer to "share your screen?" (ReaderConsentActivity).
+            DraftReader.ACTION_GRANTED -> if (bubble != null) reader.onGranted(intent!!) else enterForeground(false)
+            DraftReader.ACTION_DENIED -> if (bubble != null) reader.onDenied()
             // From the notification's Panel action: the same thing as tapping
             // the bubble, for a reader whose hand is already in the shade.
             ACTION_TOGGLE_PANEL -> if (bubble != null) togglePanel()
@@ -584,6 +647,10 @@ class BubbleService : Service() {
                 demo.forEachIndexed { i, s -> handler.postDelayed({ if (bubble != null) applyStreak(s) }, i * 3500L) }
                 handler.postDelayed({ if (bubble != null) applyStreak(runCatching { Review.streak(this) }.getOrNull()) }, demo.size * 3500L)
             }
+            // 2.4, test build: the map list the panel sends, for a phone that cannot load the panel.
+            ACTION_TEST_MAPS -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
+                intent?.getStringExtra("json")?.takeIf { it.length <= 20_000 }?.let { reader.setMaps(it) }
+            }
             ACTION_TEST_REVIEW -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
                 val app = applicationContext
                 Thread {
@@ -599,6 +666,7 @@ class BubbleService : Service() {
 
     override fun onDestroy() {
         running = false
+        if (readerReady) runCatching { reader.destroy() }
         hideQuickMenu()
         hideTiltCard()
         runCatching { fx.clear() }
@@ -1322,6 +1390,27 @@ class BubbleService : Service() {
         }
 
         val gap = dp(8)
+        // The draft reader on, in landscape: the panel stands on the brawler
+        // grid only. Right of the team board (it ends about 0.8 of the game's
+        // height from the left) and below the mode and map plate (the top
+        // tenth), clear of a bubble on the right edge, so the reader sees
+        // everything it reads with the panel open.
+        if (landscape && readerReady && reader.capturing) {
+            val top = (screenH * 0.115f).roundToInt() + gap
+            val boardRight = (screenH * 0.80f).roundToInt() + gap
+            val bubbleLeft = bp.x + bp.width / 2 < screenW / 2
+            var right = if (bubbleLeft) screenW - gap else bp.x - gap
+            var width = minOf(w, right - boardRight)
+            if (width < dp(320)) {
+                right = screenW - gap
+                width = minOf(w, right - boardRight).coerceAtLeast(minOf(w, dp(320)))
+            }
+            params.width = width
+            params.x = (right - width).coerceAtLeast(0)
+            params.height = minOf(h, screenH - top - gap)
+            params.y = top
+            return
+        }
         val onLeft = bp.x + bp.width / 2 < screenW / 2
         val beside = if (onLeft) bp.x + bp.width + gap else bp.x - w - gap
 
@@ -2266,6 +2355,84 @@ class BubbleService : Service() {
             }
         }
 
+        // ---- 2.4: the draft reader (DraftReader) ----
+
+        /** What the panel's reader switch can offer: supported, allowed, on, status. */
+        @JavascriptInterface
+        fun readerInfo(): String = if (readerReady || DraftReader.allowed(this@BubbleService)) reader.info() else
+            org.json.JSONObject().put("supported", DraftReader.supported()).put("allowed", false).put("on", false).put("status", "locked").toString()
+
+        /** The switch: on asks Android at once, off ends the session. */
+        @JavascriptInterface
+        fun readerSet(on: Boolean) {
+            handler.post { reader.setWanted(on) }
+        }
+
+        /** Asks again after Android ended a session (the screen locked, the stop chip). */
+        @JavascriptInterface
+        fun readerAsk() {
+            handler.post { reader.askNow() }
+        }
+
+        /** Not a Supporter: the Supporter page, led by the reader. */
+        @JavascriptInterface
+        fun readerUnlock() {
+            openSupporterPage("reader", getString(R.string.reader_sup_lead))
+        }
+
+        /** 2.4: whether this phone has Bubble Supporter (the panel's full upgrade plan). */
+        @JavascriptInterface
+        fun isSupporter(): Boolean = Supporter.active(this@BubbleService)
+
+        /** 2.4: the Supporter page from the panel (the upgrade plan's lock). */
+        @JavascriptInterface
+        fun openSupporter(from: String) {
+            val safe = from.take(20).filter { it.isLetterOrDigit() || it == '_' }
+            openSupporterPage(safe, if (safe == "plan") getString(R.string.plan_sup_lead) else null)
+        }
+
+        /** The page's hook is in: send it the board as it stands. */
+        @JavascriptInterface
+        fun readerReady() {
+            handler.post { if (readerReady || DraftReader.allowed(this@BubbleService)) reader.pageReady() }
+        }
+
+        /** A fresh read with our windows out of the frame (the whole screen is shared and the panel is up). */
+        @JavascriptInterface
+        fun readerNow() {
+            handler.post { reader.readNow() }
+        }
+
+        /** Brawler ids the page knows, for a brawler newer than the app's list. */
+        @JavascriptInterface
+        fun readerRoster(json: String) {
+            if (json.length > 20_000) return
+            val ids = runCatching {
+                val a = org.json.JSONArray(json)
+                (0 until a.length()).map { a.getInt(it) }
+            }.getOrNull() ?: return
+            handler.post { reader.addRoster(ids) }
+        }
+
+        /** The Ranked maps the panel knows, by mode: the reader matches the plate's map name against them. */
+        @JavascriptInterface
+        fun readerMaps(json: String) {
+            if (json.length > 20_000) return
+            handler.post { reader.setMaps(json) }
+        }
+
+        /** The player set a slot by hand: the reader learns this phone's pixels for it. */
+        @JavascriptInterface
+        fun readerLearn(draft: Int, kind: String, index: Int, brawlerId: Int) {
+            handler.post { reader.learn(draft, kind, index, brawlerId) }
+        }
+
+        /** The player picked the mode or map: the plate on screen is filed under it. */
+        @JavascriptInterface
+        fun readerPlate(draft: Int, mode: String?, map: String?) {
+            handler.post { reader.learnPlate(draft, mode?.takeIf { it.isNotEmpty() }, map?.takeIf { it.isNotEmpty() }) }
+        }
+
         @JavascriptInterface
         fun setLanguage(code: String) {
             handler.post {
@@ -2299,14 +2466,22 @@ class BubbleService : Service() {
      * `specialUse`, but passing the type stays: it is the one line that
      * prevents that class of crash regardless of what the manifest says.
      */
-    private fun enterForeground(): Boolean {
+    private fun enterForeground(withCapture: Boolean = readerReady && reader.capturing): Boolean {
         val notification = buildNotification()
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return runCatching { startForeground(NOTIFICATION_ID, notification) }.isSuccess
         }
+        /*
+         * 2.4: with the capture type for as long as the draft reader has a
+         * session. Android 14 refuses the session without it, and leaving it
+         * out of a later call while a session is up ends that session: every
+         * call goes through here, so none can.
+         */
+        var types = ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        if (withCapture) types = types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
         return runCatching {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        }.onFailure { Log.e(TAG, "startForeground refused", it) }.isSuccess
+            startForeground(NOTIFICATION_ID, notification, types)
+        }.onFailure { Log.e(TAG, "startForeground($types) refused", it) }.isSuccess
     }
 
     private fun buildNotification(): Notification {
@@ -2349,7 +2524,7 @@ class BubbleService : Service() {
             PendingIntent.FLAG_IMMUTABLE,
         )
 
-        return Notification.Builder(this, CHANNEL_ID)
+        val builder = Notification.Builder(this, CHANNEL_ID)
             .setContentTitle(str(R.string.notification_title))
             .setContentText(str(R.string.notification_text))
             .setSmallIcon(R.drawable.ic_bubble_mono)
@@ -2357,7 +2532,19 @@ class BubbleService : Service() {
             .addAction(Notification.Action.Builder(null as Icon?, str(R.string.notification_panel), panel).build())
             .addAction(Notification.Action.Builder(null as Icon?, str(R.string.stop), stop).build())
             .setOngoing(true)
-            .build()
+        // Test builds only, never translated: what the draft reader named, to send.
+        // An activity, not the service: Android 12 refuses activities started
+        // from a service a notification button ran.
+        if (ReaderLog.on) {
+            val report = PendingIntent.getActivity(
+                this,
+                3,
+                Intent(this, ReaderReportActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+            builder.addAction(Notification.Action.Builder(null as Icon?, "Send report", report).build())
+        }
+        return builder.build()
     }
 
     private fun overlayType(): Int =
@@ -2372,6 +2559,8 @@ class BubbleService : Service() {
         private const val CHANNEL_ID = "brawlzone-bubble"
         private const val NOTIFICATION_ID = 1
         const val ACTION_STOP = "net.brawlzone.bubble.STOP"
+        /** 2.4: how long after the bubble appears the draft reader asks to share the screen. */
+        private const val READER_ASK_DELAY_MS = 2500L
         const val ACTION_TOGGLE_PANEL = "net.brawlzone.bubble.TOGGLE_PANEL"
         /** Held this long without moving: the quick menu (1.41). */
         private const val LONG_PRESS_MS = 450L
@@ -2385,6 +2574,7 @@ class BubbleService : Service() {
         /** The test build's button: replay the newest Ranked game as a post-game review. */
         const val ACTION_TEST_REVIEW = "net.brawlzone.bubble.TEST_REVIEW"
         const val ACTION_TEST_STREAK = "net.brawlzone.bubble.TEST_STREAK"
+        const val ACTION_TEST_MAPS = "net.brawlzone.bubble.TEST_MAPS"
         const val ACTION_SHOW_REVIEW = "net.brawlzone.bubble.SHOW_REVIEW"
         const val ACTION_ASK_HEARD = "net.brawlzone.bubble.ASK_HEARD"
         const val EXTRA_TEXT = "text"

@@ -40,6 +40,8 @@ class PassActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pass)
+        // 2.3: entering the pass is a pause for a full-screen ad (Ads.between).
+        if (savedInstanceState == null) window.decorView.post { if (!isFinishing && !isDestroyed) Ads.between(this, "pass") {} }
         val scroll = findViewById<ScrollView>(R.id.pass_scroll)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         scroll.clipToPadding = false

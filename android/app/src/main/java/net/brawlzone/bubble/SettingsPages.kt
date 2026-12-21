@@ -115,6 +115,13 @@ internal fun MainActivity.paintSettingsPages() {
                 )
             }.below(12),
         )
+        // 2.4: the stream overlay, for players who stream with OBS.
+        menu.addView(
+            Ui.card(this, 0).apply {
+                setPadding(0, 0, 0, 0)
+                addView(plainRow(R.drawable.fk_eyes, getString(R.string.overlay_title), getString(R.string.overlay_sub)) { pickOverlay() })
+            }.below(12),
+        )
         gameType(menu)
     }
     if (open == SettingsPages.LOOK) {
@@ -309,6 +316,66 @@ private fun MainActivity.adsCard(): View = Ui.card(this, 0).apply {
         })
         addView(row)
     }
+}
+
+/**
+ * The stream overlay (2.4): a theme, then the link for an OBS browser source
+ * (brawlzone.net/bubble/overlay). Navy and see-through for everyone, the
+ * rest for Bubble Supporters; the page checks that too.
+ */
+private val OVERLAY_THEMES = listOf(
+    "navy" to R.string.overlay_navy,
+    "clear" to R.string.overlay_clear,
+    "obsidian" to R.string.theme_obsidian,
+    "ruby" to R.string.theme_ruby,
+    "galaxy" to R.string.theme_galaxy,
+    "holo" to R.string.theme_holo,
+    "gold" to R.string.theme_gold,
+)
+
+private fun MainActivity.pickOverlay() {
+    val tag = Account.tag(this)
+    if (tag.isEmpty()) return
+    val supporter = Supporter.active(this)
+    val names = OVERLAY_THEMES.mapIndexed { i, (_, name) ->
+        if (i < 2 || supporter) getString(name) else getString(R.string.overlay_locked, getString(name))
+    }.toTypedArray()
+    var chosen = 0
+    val link = { "${Http.SITE}/bubble/overlay?tag=$tag&theme=${OVERLAY_THEMES[chosen].first}&lang=${AppLang.current(this)}" }
+    androidx.appcompat.app.AlertDialog.Builder(this)
+        .setTitle(R.string.overlay_title)
+        .setSingleChoiceItems(names, 0) { dialog, which ->
+            if (which >= 2 && !supporter) {
+                dialog.dismiss()
+                SupporterActivity.open(this, "overlay", getString(R.string.overlay_sup_lead))
+                return@setSingleChoiceItems
+            }
+            chosen = which
+        }
+        .setPositiveButton(R.string.overlay_copy) { _, _ ->
+            val clip = getSystemService(android.content.ClipboardManager::class.java)
+            clip?.setPrimaryClip(android.content.ClipData.newPlainText("BrawlZone overlay", link()))
+            // What to do with it, where it can be read in full.
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(R.string.overlay_copied)
+                .setMessage(R.string.overlay_how)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+            Stats.event(this, "app_overlay", mapOf("theme" to OVERLAY_THEMES[chosen].first, "how" to "copy"))
+        }
+        .setNeutralButton(R.string.roast_share) { _, _ ->
+            runCatching {
+                startActivity(
+                    android.content.Intent.createChooser(
+                        android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, link()),
+                        getString(R.string.roast_share),
+                    ),
+                )
+            }
+            Stats.event(this, "app_overlay", mapOf("theme" to OVERLAY_THEMES[chosen].first, "how" to "share"))
+        }
+        .setNegativeButton(android.R.string.cancel, null)
+        .show()
 }
 
 /** The status picker (2026-12-02): none or one of Supporter.STATUSES. */

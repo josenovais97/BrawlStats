@@ -1163,4 +1163,52 @@
     <string name="news_weekly">Draft Mingguan: 5 map yang sama untuk semua orang, bandingkan poin dengan temanmu</string>
     <string name="news_redraft">Draft ulang kekalahan: ganti satu pilihan dan lihat perubahan peluangmu</string>
     <string name="news_maps">Level map: menang di satu map dan levelnya naik</string>
+    <!-- 2.3: after a full-screen ad, now and then. -->
+    <string name="ad_free_line">Pendukung Bubble tidak pernah melihat iklan</string>
+    <string name="bubble_only">Gelembung</string>
+    <string name="bubble_only_desc">Mulai gelembung saja, tanpa membuka game</string>
+    <!-- 2.3: rank-up card and season goal (RankPage). -->
+    <string name="rankup_title">Naik rank!</string>
+    <string name="rankup_line">Kamu mencapai %1$s</string>
+    <string name="rankup_hide">Sembunyikan</string>
+    <string name="rankup_games">Game musim ini: %1$d</string>
+    <string name="rankup_share">Bagikan kenaikanmu</string>
+    <string name="rankup_gold">Supporter membagikannya dengan bingkai emas</string>
+    <string name="sgoal_title">Target musim</string>
+    <string name="sgoal_pick">Pilih rank yang kamu mau di akhir Musim %1$d</string>
+    <string name="sgoal_target">Target musim: %1$s</string>
+    <string name="sgoal_done">Selesai! Tercapai musim ini.</string>
+    <string name="sgoal_unknown">Belum cukup game di rank-mu untuk menghitung kemenangan</string>
+    <string name="sgoal_to_go_daily">Sisa kemenangan: ≈%1$d · per hari: %2$d · hari: %3$d</string>
+    <string name="sgoal_to_go">Sisa kemenangan: ≈%1$d</string>
+    <string name="sgoal_on_pace">Sesuai jalur</string>
+    <string name="sgoal_behind">Tertinggal</string>
+    <string name="sgoal_pace">Elo per hari sejauh ini: %1$d · perlu: %2$d</string>
+    <string name="sgoal_item">%1$s · ≈%2$d kemenangan</string>
+    <string name="sgoal_pick_title">Rank di akhir musim</string>
+    <string name="sgoal_none">Tanpa target</string>
+    <string name="news_rankup">Kartu naik rank di Musim: bagikan momen saat kamu mencapai rank baru</string>
+    <string name="news_sgoal">Target musim: pilih rank dan lihat kemenangan per hari yang dibutuhkan</string>
+    <string name="news_bubble_only">Tombol Gelembung baru: jalankan gelembungnya saja, tanpa game</string>
+    <string name="news_marks">Panel: buff dan nerf ditandai, dan build-mu dibandingkan dengan yang terbaik</string>
+    <!-- 2.4: the draft reader (ReaderConsentActivity). -->
+    <string name="reader_explain_title">Biarkan gelembung membaca draft-mu</string>
+    <string name="reader_explain">Android akan meminta izin berbagi layar. Gelembung membaca ban dan pilihan di ponselmu: tidak ada yang direkam atau dikirim.</string>
+    <string name="reader_explain_app">Android akan meminta izin berbagi layar. Pilih berbagi satu aplikasi, lalu Brawl Stars. Gelembung membaca ban dan pilihan di ponselmu: tidak ada yang direkam atau dikirim.</string>
+    <string name="reader_explain_go">Lanjut</string>
+    <string name="reader_not_now">Nanti saja</string>
+    <string name="sup_reader">Pembaca draft: gelembung mengisi ban dan pilihan sendiri</string>
+    <string name="reader_sup_lead">Pembaca draft hadir dengan Bubble Supporter.</string>
+    <string name="sup_plan">Build: rencana upgrade lengkap untuk Ranked</string>
+    <string name="plan_sup_lead">Rencana upgrade lengkap hadir dengan Bubble Supporter.</string>
+    <!-- The stream overlay (Settings, account). -->
+    <string name="overlay_title">Overlay stream</string>
+    <string name="overlay_sub">Rank, elo, dan game-mu di stream (OBS)</string>
+    <string name="overlay_how">Di OBS: Sources, +, Browser. Tempel tautannya, lebar 640, tinggi 160. Menghitung sejak muncul.</string>
+    <string name="overlay_copy">Salin tautan</string>
+    <string name="overlay_copied">Tautan disalin</string>
+    <string name="overlay_navy">Biru tua</string>
+    <string name="overlay_clear">Transparan</string>
+    <string name="overlay_locked">%1$s · Supporter</string>
+    <string name="overlay_sup_lead">Warna overlay hadir dengan Bubble Supporter.</string>
 </resources>

@@ -272,6 +272,28 @@
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
+                    <!-- 2.3 (owner 2026-12-17): the bubble alone, without opening the
+                         game. Gives its place to Stop while the bubble is on. -->
+                    <Button
+                        android:id="@+id/bubble_only"
+                        android:layout_width="wrap_content"
+                        android:layout_height="64dp"
+                        android:layout_marginStart="10dp"
+                        android:background="@drawable/btn_outline"
+                        android:contentDescription="@string/bubble_only_desc"
+                        android:drawableStart="@drawable/ic_bubble_mono"
+                        android:drawablePadding="6dp"
+                        android:drawableTint="@color/foreground"
+                        android:minWidth="76dp"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:stateListAnimator="@null"
+                        android:text="@string/bubble_only"
+                        android:textAllCaps="false"
+                        android:textColor="@color/foreground"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
                     <Button
                         android:id="@+id/stop"
                         android:layout_width="wrap_content"

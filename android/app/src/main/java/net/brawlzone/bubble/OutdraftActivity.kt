@@ -77,6 +77,7 @@ class OutdraftActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Ads.loadBetween(this)
         val weekly = intent.getIntExtra(MAP, -1)
         page = Page(this, getString(if (weekly >= 0) R.string.wk_title else R.string.od_title))
         // The button that locks a choice in stays in reach, under the board.
@@ -535,7 +536,12 @@ class OutdraftActivity : AppCompatActivity() {
             g.phase = Phase.DONE
             draft()
             action.visibility = View.GONE
-            page.root.postDelayed({ if (game === g && !isFinishing && !isDestroyed) verdict(g) }, 900)
+            // 2.3: a full-screen ad first, at the pause a finished draft is (Ads.between).
+            page.root.postDelayed({
+                if (game === g && !isFinishing && !isDestroyed) {
+                    Ads.between(this, if (g.week != null) "weekly" else "outdraft") { if (game === g && !isFinishing && !isDestroyed) verdict(g) }
+                }
+            }, 900)
             return
         }
         draft()

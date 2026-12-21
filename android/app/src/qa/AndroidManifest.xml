@@ -8,6 +8,16 @@
             android:screenOrientation="landscape"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
+        <!--
+          The bubble started and steered from the emulator check (adb shell is
+          another app to Android, refused by a service that is not exported).
+          Test build only.
+        -->
+        <service
+            android:name=".BubbleService"
+            android:exported="true"
+            tools:replace="android:exported" />
+
         <!-- Opened straight from the footage run, which cannot find its way by tapping past an ad. -->
         <activity
             android:name=".LevelsActivity"

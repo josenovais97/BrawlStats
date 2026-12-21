@@ -9,6 +9,12 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!--
+      The draft reader (2.4, DraftReader). The permission alone grants nothing:
+      every session still needs the player's yes to Android's own question, and
+      Android shows that the screen is shared for as long as it is.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -187,6 +193,21 @@
           Ask Bubble by voice (1.42): a see-through screen that opens the
           phone's speech input and hands the words to the bubble.
         -->
+        <!-- Test builds: "Send report" on the reader's notification (see ReaderLog). -->
+        <activity
+            android:name=".ReaderReportActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="net.brawlzone.bubble.report"
+            android:theme="@style/Theme.BrawlZone.Invisible" />
+
+        <activity
+            android:name=".ReaderConsentActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity="net.brawlzone.bubble.reader"
+            android:theme="@style/Theme.BrawlZone.Invisible" />
+
         <activity
             android:name=".VoiceActivity"
             android:excludeFromRecents="true"
@@ -418,7 +439,7 @@
         <service
             android:name=".BubbleService"
             android:exported="false"
-            android:foregroundServiceType="specialUse">
+            android:foregroundServiceType="specialUse|mediaProjection">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Draws a movable overlay showing live Brawl Stars map picks while the game is in the foreground." />
