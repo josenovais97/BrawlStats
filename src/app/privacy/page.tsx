@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
   title: 'Privacy Policy',
   description:
-    'What BrawlZone and the BrawlZone Bubble app store, what they do not, and what the app sends. No accounts, and the app\'s one banner can be removed for good.',
+    'What BrawlZone and the BrawlZone Bubble app store, what they do not, and what the app sends. No accounts, and the app\'s ads can be removed for good.',
 };
 
 const NOTHING = [
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
       <section className="space-y-4">
         <SectionHeading
           title={t('Advertising')}
-          subtitle={t('On the website, and one banner in the Google Play app.')}
+          subtitle={t('On the website, and in the Google Play app.')}
         />
         <div className="card p-6">
           <div className="flex gap-4">
@@ -163,8 +163,8 @@ export default function PrivacyPage() {
                 <a href="https://adsterra.com/privacy-policy-managed/" target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-2">Adsterra</a>
                 .
               </p>
-              {/* 1.46 (2026-11-27): one AdMob banner in the Google Play app. */}
-              <p>{t('Since version 1.46, the Google Play version of the BrawlZone Bubble app shows one banner on its own screens, served by Google AdMob. The bubble, its panel and the widgets show no ads. AdMob collects the device\'s IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google\'s consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android\'s settings. Bubble Supporter, a one-time purchase, removes the banner for good.')}</p>
+              {/* 1.46 (2026-11-27): one AdMob banner in the Google Play app; 2.4 (2026-12-21) adds full-screen ads between screens. */}
+              <p>{t('Since version 1.46, the Google Play version of the BrawlZone Bubble app shows ads on its own screens, served by Google AdMob: a banner, videos you can choose to watch for a reward and, since 2.4, a full-screen ad between some screens. The bubble, its panel and the widgets show no ads. AdMob collects the device\'s IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google\'s consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android\'s settings. Bubble Supporter, a one-time purchase, removes the banner and the full-screen ads for good.')}</p>
               <p>{t('Our TikTok and YouTube channels are published from our own server: BrawlZone uses YouTube API Services only to upload its own videos to its own channel, and reads no data from visitors\' YouTube or Google accounts. YouTube\'s use of data is covered by the')}{' '}
                 <a
                   href="https://www.youtube.com/t/terms"
@@ -247,13 +247,15 @@ export default function PrivacyPage() {
       <section className="space-y-4">
         <SectionHeading
           title={t('The Android app')}
-          subtitle={t('No account, and it cannot see your screen.')}
+          subtitle={t('No account. It reads the screen only if you turn on the draft reader.')}
         />
         <div className="card p-6">
           <div className="flex gap-4">
             <Smartphone className="size-6 shrink-0 text-brand" />
             <div className="space-y-3 text-sm leading-relaxed text-muted">
-              <p>{t('The bubble needs')}{' '}<span className="font-semibold text-foreground">{t('Display over other apps')}</span>{' '}{t('so it can draw on top of the game. That permission lets it put pixels on your screen; it does not let it read them. The app never captures or reads your screen, and does not read your game account, your files, your contacts or your other apps.')}</p>
+              <p>{t('The bubble needs')}{' '}<span className="font-semibold text-foreground">{t('Display over other apps')}</span>{' '}{t('so it can draw on top of the game. That permission lets it put pixels on your screen; it does not let it read them. The app does not read your game account, your files, your contacts or your other apps.')}</p>
+              {/* 2.4 (2026-12-21): the draft reader, a beta for Bubble Supporters. */}
+              <p>{t('Since version 2.4, Bubble Supporters can turn on the draft reader (beta). It stays off until you turn it on, and Android asks you before the app can see the screen; while the screen is shared, Android shows it, and you can stop it at any time. While it is on, the app looks at the draft screen on your phone to fill in the bans, picks and map in the panel. The pictures are read on the phone and are never recorded or sent.')}</p>
               <p>{t('If you enter your player tag, the app sends it to brawlzone.net to show your profile, your brawlers and what to upgrade next, exactly as the site does for a search (see above). The tags you have used, with their player names, and your settings are kept on your phone so you can switch accounts; they are removed when you uninstall the app or clear its data, and a long press removes one.')}</p>
               {/* What the 1.40 app sends on its own (2026-11-09): the hourly check, the post-game check, friends, name search, share cards. */}
               <p>{t("With a tag set, the app asks brawlzone.net for that player's public Ranked standing about once an hour, and for the newest Ranked game every two minutes while the bubble is on screen. The widgets, the daily goal, the post-game review and the notifications are made from those answers; the notifications are created on your phone, with no push service.")}</p>

@@ -3447,8 +3447,8 @@ export const DE: Record<string, string> = {
     "Was auf deinem Gerät ist, kannst du selbst entfernen: Lösch die Website-Daten in deinem Browser oder deinstalliere die App. Um die gespeicherten Werte eines Spielerprofils löschen und den Tag von künftigen Erfassungen ausschließen zu lassen, schreib eine E-Mail an",
   "Who we are":
     "Wer wir sind",
-  "so it can draw on top of the game. That permission lets it put pixels on your screen; it does not let it read them. The app never captures or reads your screen, and does not read your game account, your files, your contacts or your other apps.":
-    ", damit sie über dem Spiel zeichnen kann. Diese Berechtigung erlaubt ihr, Pixel auf deinen Bildschirm zu setzen, nicht, sie zu lesen. Die App nimmt deinen Bildschirm nie auf und liest ihn nicht, und sie liest weder deinen Spiel-Account noch deine Dateien, Kontakte oder anderen Apps.",
+  "so it can draw on top of the game. That permission lets it put pixels on your screen; it does not let it read them. The app does not read your game account, your files, your contacts or your other apps.":
+    ", damit sie über dem Spiel zeichnen kann. Diese Berechtigung erlaubt ihr, Pixel auf deinen Bildschirm zu setzen, nicht, sie zu lesen. Die App liest weder deinen Spiel-Account noch deine Dateien, Kontakte oder anderen Apps.",
   "with the tag. It is done within 30 days, usually much sooner.":
     "mit dem Tag. Es wird innerhalb von 30 Tagen erledigt, meist viel schneller.",
   ". Every message is read.":
@@ -3551,8 +3551,8 @@ export const DE: Record<string, string> = {
     "Die Account-Karte der App: Spielername, Tag und Trophäen, die Wahl zwischen allen eigenen Brawlern, nur Power 11 oder mit Hyperladung, und ein gespeicherter zweiter Account zum Wechseln",
   "The best picks for your map":
     "Die besten Picks für deine Map",
-  "The bubble does not read your screen, your match, or which map you are on. It asks to draw over other apps and to show a notification, the one that says it is running. No screen capture, no storage access, nothing else.":
-    "Die Bubble liest weder deinen Bildschirm noch dein Match noch, auf welcher Map du bist. Sie bittet darum, über anderen Apps zu zeichnen und eine Benachrichtigung zu zeigen, die, dass sie läuft. Keine Bildschirmaufnahme, kein Speicherzugriff, sonst nichts.",
+  "The bubble does not read your match or your game account. It asks to draw over other apps and to show a notification, the one that says it is running. Bubble Supporters can also turn on the draft reader (beta): Android asks first, the bubble reads the bans and picks on your phone, and nothing is recorded or sent. No storage access, nothing else.":
+    "Die Bubble liest weder dein Match noch deinen Spiel-Account. Sie bittet darum, über anderen Apps zu zeichnen und eine Benachrichtigung zu zeigen, die, dass sie läuft. Bubble-Unterstützer können außerdem den Draft-Leser (Beta) einschalten: Android fragt vorher, die Bubble liest Bans und Picks auf deinem Handy, und nichts wird aufgenommen oder gesendet. Kein Speicherzugriff, sonst nichts.",
   "The three that win together on your map, with the ones you own ticked.":
     "Die drei, die auf deiner Map zusammen gewinnen, mit deinen eigenen abgehakt.",
   "The tier list at your rank":
@@ -5621,14 +5621,14 @@ export const DE: Record<string, string> = {
   // Privacy policy for the 1.46 app (2026-11-27): the AdMob banner and Bubble Supporter.
   "No trackers beyond ad services: Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.":
     "Keine Tracker außer Werbediensten: Adsterra und Google AdSense auf der Website und Google AdMob für das Banner in der App aus Google Play.",
-  "On the website, and one banner in the Google Play app.":
-    "Auf der Website und als ein Banner in der App aus Google Play.",
-  "Since version 1.46, the Google Play version of the BrawlZone Bubble app shows one banner on its own screens, served by Google AdMob. The bubble, its panel and the widgets show no ads. AdMob collects the device's IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google's consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android's settings. Bubble Supporter, a one-time purchase, removes the banner for good.":
-    "Seit Version 1.46 zeigt die Google-Play-Version der App BrawlZone Bubble auf ihren eigenen Bildschirmen ein Banner, ausgeliefert von Google AdMob. Die Bubble, ihr Panel und die Widgets zeigen keine Werbung. AdMob erfasst die IP-Adresse des Geräts (für einen ungefähren Standort), die Android-Werbe-ID, wie die Anzeige gesehen und angetippt wird, sowie Diagnosedaten, um Anzeigen zu zeigen, zu messen und Betrug zu verhindern. Im EWR, im Vereinigten Königreich und in der Schweiz fragt die App vorher über die Einwilligungsmeldung von Google, und ihre Einstellungen haben einen Link, um die Antwort zu ändern. Die Werbe-ID lässt sich in den Android-Einstellungen zurücksetzen oder löschen. Bubble-Unterstützer, ein einmaliger Kauf, entfernt das Banner für immer.",
+  "On the website, and in the Google Play app.":
+    "Auf der Website und in der App aus Google Play.",
+  "Since version 1.46, the Google Play version of the BrawlZone Bubble app shows ads on its own screens, served by Google AdMob: a banner, videos you can choose to watch for a reward and, since 2.4, a full-screen ad between some screens. The bubble, its panel and the widgets show no ads. AdMob collects the device's IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google's consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android's settings. Bubble Supporter, a one-time purchase, removes the banner and the full-screen ads for good.":
+    "Seit Version 1.46 zeigt die Google-Play-Version der App BrawlZone Bubble auf ihren eigenen Bildschirmen Werbung, ausgeliefert von Google AdMob: ein Banner, Videos, die du für eine Belohnung ansehen kannst, und seit 2.4 eine Vollbild-Anzeige zwischen manchen Bildschirmen. Die Bubble, ihr Panel und die Widgets zeigen keine Werbung. AdMob erfasst die IP-Adresse des Geräts (für einen ungefähren Standort), die Android-Werbe-ID, wie die Anzeige gesehen und angetippt wird, sowie Diagnosedaten, um Anzeigen zu zeigen, zu messen und Betrug zu verhindern. Im EWR, im Vereinigten Königreich und in der Schweiz fragt die App vorher über die Einwilligungsmeldung von Google, und ihre Einstellungen haben einen Link, um die Antwort zu ändern. Die Werbe-ID lässt sich in den Android-Einstellungen zurücksetzen oder löschen. Bubble-Unterstützer, ein einmaliger Kauf, entfernt das Banner und die Vollbild-Anzeigen für immer.",
   "Since December 2026 the website also shows ads from Adsterra. It and its partners receive the visitor's IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of its code loads until you tap Accept on the site's ad message. The Ad choices link at the bottom of every page changes the answer. Its own policy:":
     "Seit Dezember 2026 zeigt die Website auch Werbung von Adsterra. Adsterra und seine Partner erhalten die IP-Adresse und Browserdaten des Besuchers und können Cookies nutzen, um Werbung auszuwählen und zu messen. Im EWR, im Vereinigten Königreich und in der Schweiz lädt nichts von diesem Code, bis du in der Werbemeldung der Website auf Akzeptieren tippst. Der Link Werbeeinstellungen unten auf jeder Seite ändert die Antwort. Die eigene Richtlinie:",
-  "No account, and it cannot see your screen.":
-    "Kein Konto, und sie kann deinen Bildschirm nicht sehen.",
+  "No account. It reads the screen only if you turn on the draft reader.":
+    "Kein Konto. Sie liest den Bildschirm nur, wenn du den Draft-Leser einschaltest.",
   ", so opening it counts as an anonymous page view here and nothing more. All traffic is encrypted (HTTPS). Apart from Google AdMob for the banner (see Advertising), the app contains no advertising or analytics SDK and shares nothing with third parties.":
     ", also zählt das Öffnen hier als anonymer Seitenaufruf und sonst nichts. Der gesamte Datenverkehr ist verschlüsselt (HTTPS). Abgesehen von Google AdMob für das Banner (siehe Werbung) enthält die App kein Werbe- oder Analyse-SDK und gibt nichts an Dritte weiter.",
   "Installed from Google Play, the app is covered by Google's own privacy policy for the Play Store, and Google gives us aggregate statistics such as install counts and crash reports.":
@@ -5642,8 +5642,8 @@ export const DE: Record<string, string> = {
     "Ein Draft-Helfer, der über Brawl Stars schwebt: Tierlists für deinen Rang, die besten Picks für deine Map, Konter, Team-Kombos und Builds, mit deinen eigenen Brawlern markiert. Kostenlos, ohne Account, keine Werbung über dem Spiel.",
   "The Ranked tier list, floating on top of the game. Free download, no account.":
     "Die Ranked-Tierlist, schwebend über dem Spiel. Kostenlos, ohne Account.",
-  "It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app's own screens show one small banner, which the one-time Bubble Supporter purchase removes. The bubble, its panel and the widgets never show ads.":
-    "Sie zeigt die Stats; die Picks machst du. Sie greift nicht ins Spiel ein und loggt sich nicht in deinen Account ein: Dein Spieler-Tag ruft nur dein öffentliches Profil ab, dasselbe, das jeder auf der Website sehen kann. Keine Anmeldung. Die eigenen Bildschirme der App zeigen ein kleines Banner, das der einmalige Kauf Bubble-Unterstützer entfernt. Die Bubble, ihr Panel und die Widgets zeigen nie Werbung.",
+  "It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app's own screens show a small banner and, between some screens, a full-screen ad; the one-time Bubble Supporter purchase removes them. The bubble, its panel and the widgets never show ads.":
+    "Sie zeigt die Stats; die Picks machst du. Sie greift nicht ins Spiel ein und loggt sich nicht in deinen Account ein: Dein Spieler-Tag ruft nur dein öffentliches Profil ab, dasselbe, das jeder auf der Website sehen kann. Keine Anmeldung. Die eigenen Bildschirme der App zeigen ein kleines Banner und zwischen manchen Bildschirmen eine Vollbild-Anzeige; der einmalige Kauf Bubble-Unterstützer entfernt beides. Die Bubble, ihr Panel und die Widgets zeigen nie Werbung.",
   "Join the Google Play test of BrawlZone Bubble, the draft helper that floats over Brawl Stars. Three taps, free.":
     "Mach beim Google-Play-Test von BrawlZone Bubble mit, dem Draft-Helfer, der über Brawl Stars schwebt. Drei Tipps, kostenlos.",
   "The best picks for your map and what beats the enemy, floating over Brawl Stars while you draft. Free.":
@@ -5913,4 +5913,22 @@ export const DE: Record<string, string> = {
     "Spiele",
   "win rate":
     "Siege",
+  "Since version 2.4, Bubble Supporters can turn on the draft reader (beta). It stays off until you turn it on, and Android asks you before the app can see the screen; while the screen is shared, Android shows it, and you can stop it at any time. While it is on, the app looks at the draft screen on your phone to fill in the bans, picks and map in the panel. The pictures are read on the phone and are never recorded or sent.":
+    "Seit Version 2.4 können Bubble-Unterstützer den Draft-Leser (Beta) einschalten. Er bleibt aus, bis du ihn einschaltest, und Android fragt dich, bevor die App den Bildschirm sehen kann; solange der Bildschirm geteilt wird, zeigt Android das an, und du kannst jederzeit aufhören. Wenn er an ist, schaut die App auf deinem Handy auf den Draft-Bildschirm, um Bans, Picks und Map im Panel einzutragen. Die Bilder werden auf dem Handy gelesen und nie aufgenommen oder gesendet.",
+  "Weekly Outdraft: the same 5 maps for everyone. Compare points with your friends.":
+    "Draft der Woche: die gleichen 5 Maps für alle. Vergleiche die Punkte mit Freunden.",
+  "Redraft a loss: swap one pick and see how your chance changes.":
+    "Niederlagen neu draften: Tausch einen Pick und sieh, wie sich deine Chance ändert.",
+  "Brawler and map levels: win, and frames go from Bronze to Diamond.":
+    "Brawler- und Map-Level: Gewinne, und der Rahmen geht von Bronze bis Diamant.",
+  "Outdraft the Bubble: ban and pick against the app.":
+    "Schlag die Bubble im Draft: Banne und picke gegen die App.",
+  "Your whole club ranked by elo, on Squad.":
+    "Dein ganzer Club nach Elo, unter Squad.",
+  "Snow on the bubble and a free ring until January 6.":
+    "Schnee auf der Bubble und ein Gratis-Ring bis 6. Januar.",
+  "Supporters: brawler and map frames that shine.":
+    "Supporter: Rahmen, die glänzen.",
+  "Fixed a freeze when opening the app.":
+    "Behoben: Die App konnte beim Öffnen einfrieren.",
 };

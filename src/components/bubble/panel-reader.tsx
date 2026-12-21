@@ -207,6 +207,8 @@ export function ReaderBar({ reader }: { reader: DraftReaderHandle }) {
     <div className="flex items-center gap-1.5 px-1 pb-1 text-[11px]" role="status">
       {dot(live)}
       <span className="font-bold text-accent-2">{t('reader.title')}</span>
+      {/* 2.4 ships it as a beta for Supporters (owner, 2026-12-21). */}
+      <span className="rounded bg-accent-2/15 px-1 text-[9px] font-bold uppercase leading-4 text-accent-2">Beta</span>
       <span className="min-w-0 truncate text-muted">· {line}</span>
       {action}
     </div>

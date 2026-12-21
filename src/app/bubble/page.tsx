@@ -395,8 +395,8 @@ export default function BubblePage() {
           <div className="flex gap-4">
             <ShieldCheck className="size-6 shrink-0 text-brand" />
             <div className="space-y-3 text-sm leading-relaxed text-muted">
-              <p>{t('The bubble does not read your screen, your match, or which map you are on. It asks to draw over other apps and to show a notification, the one that says it is running. No screen capture, no storage access, nothing else.')}</p>
-              <p>{t('It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app\'s own screens show one small banner, which the one-time Bubble Supporter purchase removes. The bubble, its panel and the widgets never show ads.')}</p>
+              <p>{t('The bubble does not read your match or your game account. It asks to draw over other apps and to show a notification, the one that says it is running. Bubble Supporters can also turn on the draft reader (beta): Android asks first, the bubble reads the bans and picks on your phone, and nothing is recorded or sent. No storage access, nothing else.')}</p>
+              <p>{t('It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app\'s own screens show a small banner and, between some screens, a full-screen ad; the one-time Bubble Supporter purchase removes them. The bubble, its panel and the widgets never show ads.')}</p>
             </div>
           </div>
         </div>

@@ -3447,8 +3447,8 @@ export const RU: Record<string, string> = {
     "То, что на твоём устройстве, ты удаляешь сам: очисти данные сайта в браузере или удали приложение. Чтобы удалить сохранённые данные профиля игрока и исключить тег из будущего сбора, напиши на",
   "Who we are":
     "Кто мы",
-  "so it can draw on top of the game. That permission lets it put pixels on your screen; it does not let it read them. The app never captures or reads your screen, and does not read your game account, your files, your contacts or your other apps.":
-    ", чтобы рисовать поверх игры. Это разрешение позволяет выводить пиксели на экран, но не читать их. Приложение никогда не записывает и не читает твой экран и не читает твой игровой аккаунт, файлы, контакты или другие приложения.",
+  "so it can draw on top of the game. That permission lets it put pixels on your screen; it does not let it read them. The app does not read your game account, your files, your contacts or your other apps.":
+    ", чтобы рисовать поверх игры. Это разрешение позволяет выводить пиксели на экран, но не читать их. Приложение не читает твой игровой аккаунт, файлы, контакты или другие приложения.",
   "with the tag. It is done within 30 days, usually much sooner.":
     "с тегом. Это делается в течение 30 дней, обычно гораздо быстрее.",
   ". Every message is read.":
@@ -3551,8 +3551,8 @@ export const RU: Record<string, string> = {
     "Карточка аккаунта в приложении: имя игрока, тег и трофеи, выбор между всеми своими бойцами, только 11-м уровнем силы или с гиперзарядом, и сохранённый второй аккаунт для переключения",
   "The best picks for your map":
     "Лучшие пики для твоей карты",
-  "The bubble does not read your screen, your match, or which map you are on. It asks to draw over other apps and to show a notification, the one that says it is running. No screen capture, no storage access, nothing else.":
-    "Пузырь не читает твой экран, твой матч и не знает, на какой ты карте. Он просит разрешение показываться поверх других приложений и показывать уведомление — о том, что он работает. Никакой записи экрана, никакого доступа к хранилищу, больше ничего.",
+  "The bubble does not read your match or your game account. It asks to draw over other apps and to show a notification, the one that says it is running. Bubble Supporters can also turn on the draft reader (beta): Android asks first, the bubble reads the bans and picks on your phone, and nothing is recorded or sent. No storage access, nothing else.":
+    "Пузырь не читает твой матч и игровой аккаунт. Он просит разрешение показываться поверх других приложений и показывать уведомление — о том, что он работает. Bubble Supporter могут также включить чтение драфта (бета): Android сначала спрашивает, пузырь читает баны и пики прямо на телефоне, и ничего не записывается и не отправляется. Никакого доступа к хранилищу, больше ничего.",
   "The three that win together on your map, with the ones you own ticked.":
     "Тройка, которая побеждает вместе на твоей карте, с отмеченными твоими бойцами.",
   "The tier list at your rank":
@@ -5621,14 +5621,14 @@ export const RU: Record<string, string> = {
   // Privacy policy for the 1.46 app (2026-11-27): the AdMob banner and Bubble Supporter.
   "No trackers beyond ad services: Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.":
     "Никаких трекеров, кроме рекламных сервисов: Adsterra и Google AdSense на сайте и Google AdMob для баннера в приложении из Google Play.",
-  "On the website, and one banner in the Google Play app.":
-    "На сайте и один баннер в приложении из Google Play.",
-  "Since version 1.46, the Google Play version of the BrawlZone Bubble app shows one banner on its own screens, served by Google AdMob. The bubble, its panel and the widgets show no ads. AdMob collects the device's IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google's consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android's settings. Bubble Supporter, a one-time purchase, removes the banner for good.":
-    "Начиная с версии 1.46, версия приложения BrawlZone Bubble из Google Play показывает один баннер на своих экранах, его выдаёт Google AdMob. В пузыре, его панели и виджетах рекламы нет. AdMob собирает IP-адрес устройства (для примерного местоположения), рекламный идентификатор Android, данные о том, как рекламу видят и нажимают, и диагностические данные, чтобы показывать и измерять рекламу и предотвращать мошенничество. В ЕЭЗ, Великобритании и Швейцарии приложение сначала спрашивает согласие через сообщение Google, а в его Настройках есть ссылка, чтобы изменить ответ. Рекламный идентификатор можно сбросить или удалить в настройках Android. Спонсор Bubble — разовая покупка — навсегда убирает баннер.",
+  "On the website, and in the Google Play app.":
+    "На сайте и в приложении из Google Play.",
+  "Since version 1.46, the Google Play version of the BrawlZone Bubble app shows ads on its own screens, served by Google AdMob: a banner, videos you can choose to watch for a reward and, since 2.4, a full-screen ad between some screens. The bubble, its panel and the widgets show no ads. AdMob collects the device's IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google's consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android's settings. Bubble Supporter, a one-time purchase, removes the banner and the full-screen ads for good.":
+    "Начиная с версии 1.46, версия приложения BrawlZone Bubble из Google Play показывает рекламу на своих экранах, её выдаёт Google AdMob: баннер, видео, которые можно посмотреть ради награды, а с версии 2.4 — полноэкранную рекламу между некоторыми экранами. В пузыре, его панели и виджетах рекламы нет. AdMob собирает IP-адрес устройства (для примерного местоположения), рекламный идентификатор Android, данные о том, как рекламу видят и нажимают, и диагностические данные, чтобы показывать и измерять рекламу и предотвращать мошенничество. В ЕЭЗ, Великобритании и Швейцарии приложение сначала спрашивает согласие через сообщение Google, а в его Настройках есть ссылка, чтобы изменить ответ. Рекламный идентификатор можно сбросить или удалить в настройках Android. Спонсор Bubble — разовая покупка — навсегда убирает баннер и полноэкранную рекламу.",
   "Since December 2026 the website also shows ads from Adsterra. It and its partners receive the visitor's IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of its code loads until you tap Accept on the site's ad message. The Ad choices link at the bottom of every page changes the answer. Its own policy:":
     "С декабря 2026 года сайт также показывает рекламу Adsterra. Adsterra и её партнёры получают IP-адрес и данные браузера посетителя и могут использовать cookie, чтобы подбирать и измерять рекламу. В ЕЭЗ, Великобритании и Швейцарии её код не загружается, пока ты не нажмёшь «Принять» в сообщении о рекламе на сайте. Ссылка «Настройки рекламы» внизу каждой страницы меняет ответ. Её собственные правила:",
-  "No account, and it cannot see your screen.":
-    "Без аккаунта, и он не видит твой экран.",
+  "No account. It reads the screen only if you turn on the draft reader.":
+    "Без аккаунта. Он читает экран, только если ты включишь чтение драфта.",
   ", so opening it counts as an anonymous page view here and nothing more. All traffic is encrypted (HTTPS). Apart from Google AdMob for the banner (see Advertising), the app contains no advertising or analytics SDK and shares nothing with third parties.":
     ", поэтому её открытие считается здесь анонимным просмотром страницы, и ничем больше. Весь трафик зашифрован (HTTPS). Кроме Google AdMob для баннера (см. «Реклама»), в приложении нет ни одного рекламного или аналитического SDK, и оно ничего не передаёт третьим лицам.",
   "Installed from Google Play, the app is covered by Google's own privacy policy for the Play Store, and Google gives us aggregate statistics such as install counts and crash reports.":
@@ -5642,8 +5642,8 @@ export const RU: Record<string, string> = {
     "Помощник драфта, который парит над Brawl Stars: тир-листы на твоём ранге, лучшие пики для твоей карты, контрпики, составы команд и сборки, с отмеченными твоими бойцами. Бесплатно, без аккаунта, без рекламы поверх игры.",
   "The Ranked tier list, floating on top of the game. Free download, no account.":
     "Тир-лист ранговых боёв поверх игры. Бесплатно, без аккаунта.",
-  "It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app's own screens show one small banner, which the one-time Bubble Supporter purchase removes. The bubble, its panel and the widgets never show ads.":
-    "Оно показывает статистику, а пики делаешь ты. Оно не трогает игру и не входит в твой аккаунт: тег игрока лишь открывает твой публичный профиль, тот же, что любой может увидеть на сайте. Без регистрации. На собственных экранах приложения есть небольшой баннер, который убирает разовая покупка Bubble Supporter. Пузырь, его панель и виджеты никогда не показывают рекламу.",
+  "It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app's own screens show a small banner and, between some screens, a full-screen ad; the one-time Bubble Supporter purchase removes them. The bubble, its panel and the widgets never show ads.":
+    "Оно показывает статистику, а пики делаешь ты. Оно не трогает игру и не входит в твой аккаунт: тег игрока лишь открывает твой публичный профиль, тот же, что любой может увидеть на сайте. Без регистрации. На собственных экранах приложения есть небольшой баннер, а между некоторыми экранами — полноэкранная реклама; разовая покупка Bubble Supporter убирает и то и другое. Пузырь, его панель и виджеты никогда не показывают рекламу.",
   "Join the Google Play test of BrawlZone Bubble, the draft helper that floats over Brawl Stars. Three taps, free.":
     "Присоединяйся к тесту BrawlZone Bubble в Google Play — помощника драфта, который парит над Brawl Stars. Три нажатия, бесплатно.",
   "The best picks for your map and what beats the enemy, floating over Brawl Stars while you draft. Free.":
@@ -5913,4 +5913,22 @@ export const RU: Record<string, string> = {
     "игр",
   "win rate":
     "побед",
+  "Since version 2.4, Bubble Supporters can turn on the draft reader (beta). It stays off until you turn it on, and Android asks you before the app can see the screen; while the screen is shared, Android shows it, and you can stop it at any time. While it is on, the app looks at the draft screen on your phone to fill in the bans, picks and map in the panel. The pictures are read on the phone and are never recorded or sent.":
+    "Начиная с версии 2.4, Спонсоры Bubble могут включить чтение драфта (бета). Оно выключено, пока ты его не включишь, и Android спрашивает тебя, прежде чем приложение сможет видеть экран; пока экран транслируется, Android это показывает, и ты можешь остановить это в любой момент. Когда оно включено, приложение смотрит на экран драфта на твоём телефоне, чтобы заполнить баны, пики и карту в панели. Изображения читаются на телефоне и никогда не записываются и не отправляются.",
+  "Weekly Outdraft: the same 5 maps for everyone. Compare points with your friends.":
+    "Драфт недели: одни и те же 5 карт для всех. Сравнивай очки с друзьями.",
+  "Redraft a loss: swap one pick and see how your chance changes.":
+    "Новый драфт после поражения: замени один выбор и посмотри, как изменится шанс.",
+  "Brawler and map levels: win, and frames go from Bronze to Diamond.":
+    "Уровни бойцов и карт: побеждай, и рамка пройдёт путь от бронзы до алмаза.",
+  "Outdraft the Bubble: ban and pick against the app.":
+    "Победи Пузырь в драфте: бань и выбирай против приложения.",
+  "Your whole club ranked by elo, on Squad.":
+    "Весь твой клуб по эло, в «Отряде».",
+  "Snow on the bubble and a free ring until January 6.":
+    "Снег на пузыре и бесплатное кольцо до 6 января.",
+  "Supporters: brawler and map frames that shine.":
+    "Supporter: сияющие рамки.",
+  "Fixed a freeze when opening the app.":
+    "Исправлено: приложение могло зависнуть при открытии.",
 };

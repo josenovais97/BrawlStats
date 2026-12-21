@@ -3446,8 +3446,8 @@ export const TR: Record<string, string> = {
     "Cihazındakileri sen silebilirsin: tarayıcında sitenin verilerini temizle ya da uygulamayı kaldır. Bir oyuncu profilinin kayıtlı istatistiklerini sildirmek ve etiketi gelecekteki incelemelerden hariç tutmak için şu adrese e-posta gönder:",
   "Who we are":
     "Biz kimiz",
-  "so it can draw on top of the game. That permission lets it put pixels on your screen; it does not let it read them. The app never captures or reads your screen, and does not read your game account, your files, your contacts or your other apps.":
-    "; böylece oyunun üzerine çizebilir. Bu izin ekranına piksel koymasını sağlar; onları okumasını değil. Uygulama ekranını asla yakalamaz veya okumaz; oyun hesabını, dosyalarını, kişilerini veya diğer uygulamalarını okumaz.",
+  "so it can draw on top of the game. That permission lets it put pixels on your screen; it does not let it read them. The app does not read your game account, your files, your contacts or your other apps.":
+    "; böylece oyunun üzerine çizebilir. Bu izin ekranına piksel koymasını sağlar; onları okumasını değil. Uygulama oyun hesabını, dosyalarını, kişilerini veya diğer uygulamalarını okumaz.",
   "with the tag. It is done within 30 days, usually much sooner.":
     "; etiketi yaz. 30 gün içinde, genelde çok daha erken yapılır.",
   ". Every message is read.":
@@ -3550,8 +3550,8 @@ export const TR: Record<string, string> = {
     "Uygulamanın hesap kartı: oyuncu adı, etiket ve kupalar; tüm sahip olunan savaşçılar, yalnızca Güç 11 veya hiperşarjlılar seçimi ve geçiş yapılacak kayıtlı ikinci bir hesap",
   "The best picks for your map":
     "Haritan için en iyi seçimler",
-  "The bubble does not read your screen, your match, or which map you are on. It asks to draw over other apps and to show a notification, the one that says it is running. No screen capture, no storage access, nothing else.":
-    "Baloncuk ekranını, maçını ya da hangi haritada olduğunu okumaz. Diğer uygulamaların üzerine çizmek ve bir bildirim göstermek için izin ister: çalıştığını söyleyen bildirim. Ekran kaydı yok, depolama erişimi yok, başka bir şey yok.",
+  "The bubble does not read your match or your game account. It asks to draw over other apps and to show a notification, the one that says it is running. Bubble Supporters can also turn on the draft reader (beta): Android asks first, the bubble reads the bans and picks on your phone, and nothing is recorded or sent. No storage access, nothing else.":
+    "Baloncuk maçını ya da oyun hesabını okumaz. Diğer uygulamaların üzerine çizmek ve bir bildirim göstermek için izin ister: çalıştığını söyleyen bildirim. Bubble Destekçileri ayrıca Draft okuyucuyu (beta) açabilir: Android önce sorar, baloncuk yasakları ve seçimleri telefonunda okur, hiçbir şey kaydedilmez veya gönderilmez. Depolama erişimi yok, başka bir şey yok.",
   "The three that win together on your map, with the ones you own ticked.":
     "Haritanda birlikte kazanan üçlü; sahip oldukların işaretli.",
   "The tier list at your rank":
@@ -5620,14 +5620,14 @@ export const TR: Record<string, string> = {
   // Privacy policy for the 1.46 app (2026-11-27): the AdMob banner and Bubble Supporter.
   "No trackers beyond ad services: Adsterra and Google AdSense on the website, and Google AdMob for the banner in the Google Play app.":
     "Reklam hizmetleri dışında izleyici yok: sitede Adsterra ve Google AdSense, Google Play uygulamasındaki banner için Google AdMob.",
-  "On the website, and one banner in the Google Play app.":
-    "Sitede ve Google Play uygulamasında tek bir banner olarak.",
-  "Since version 1.46, the Google Play version of the BrawlZone Bubble app shows one banner on its own screens, served by Google AdMob. The bubble, its panel and the widgets show no ads. AdMob collects the device's IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google's consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android's settings. Bubble Supporter, a one-time purchase, removes the banner for good.":
-    "1.46 sürümünden beri BrawlZone Bubble uygulamasının Google Play sürümü kendi ekranlarında Google AdMob tarafından sunulan tek bir banner gösterir. Baloncuk, paneli ve widget'lar reklam göstermez. AdMob, reklamları göstermek, ölçmek ve dolandırıcılığı önlemek için cihazın IP adresini (yaklaşık konum için), Android reklam kimliğini, reklamın nasıl görüldüğünü ve dokunulduğunu ve tanılama verilerini toplar. AEA, Birleşik Krallık ve İsviçre'de uygulama önce Google'ın onay mesajıyla sorar ve Ayarlar'da cevabı değiştirmek için bir bağlantı vardır. Reklam kimliği Android ayarlarından sıfırlanabilir veya silinebilir. Tek seferlik bir satın alma olan Bubble Destekçisi, banner'ı sonsuza dek kaldırır.",
+  "On the website, and in the Google Play app.":
+    "Sitede ve Google Play uygulamasında.",
+  "Since version 1.46, the Google Play version of the BrawlZone Bubble app shows ads on its own screens, served by Google AdMob: a banner, videos you can choose to watch for a reward and, since 2.4, a full-screen ad between some screens. The bubble, its panel and the widgets show no ads. AdMob collects the device's IP address (for an approximate location), the Android advertising ID, how the ad is seen and tapped, and diagnostic data, to show and measure ads and to prevent fraud. In the EEA, the UK and Switzerland the app asks first, through Google's consent message, and its Settings have a link to change the answer. The advertising ID can be reset or deleted in Android's settings. Bubble Supporter, a one-time purchase, removes the banner and the full-screen ads for good.":
+    "1.46 sürümünden beri BrawlZone Bubble uygulamasının Google Play sürümü kendi ekranlarında Google AdMob tarafından sunulan reklamlar gösterir: bir banner, ödül için izlemeyi seçebileceğin videolar ve 2.4'ten beri bazı ekranların arasında tam ekran bir reklam. Baloncuk, paneli ve widget'lar reklam göstermez. AdMob, reklamları göstermek, ölçmek ve dolandırıcılığı önlemek için cihazın IP adresini (yaklaşık konum için), Android reklam kimliğini, reklamın nasıl görüldüğünü ve dokunulduğunu ve tanılama verilerini toplar. AEA, Birleşik Krallık ve İsviçre'de uygulama önce Google'ın onay mesajıyla sorar ve Ayarlar'da cevabı değiştirmek için bir bağlantı vardır. Reklam kimliği Android ayarlarından sıfırlanabilir veya silinebilir. Tek seferlik bir satın alma olan Bubble Destekçisi, banner'ı ve tam ekran reklamları sonsuza dek kaldırır.",
   "Since December 2026 the website also shows ads from Adsterra. It and its partners receive the visitor's IP address and browser details, and may use cookies to choose and measure ads. In the EEA, the UK and Switzerland none of its code loads until you tap Accept on the site's ad message. The Ad choices link at the bottom of every page changes the answer. Its own policy:":
     "Aralık 2026'dan beri sitede Adsterra reklamları da gösteriliyor. Adsterra ve ortakları ziyaretçinin IP adresini ve tarayıcı bilgilerini alır, reklamları seçmek ve ölçmek için çerez kullanabilir. AEA, Birleşik Krallık ve İsviçre'de sitenin reklam mesajında Kabul et'e dokunana kadar kodunun hiçbiri yüklenmez. Her sayfanın altındaki Reklam tercihleri bağlantısı cevabı değiştirir. Kendi politikası:",
-  "No account, and it cannot see your screen.":
-    "Hesap yok ve ekranını göremez.",
+  "No account. It reads the screen only if you turn on the draft reader.":
+    "Hesap yok. Ekranı yalnızca Draft okuyucuyu açarsan okur.",
   ", so opening it counts as an anonymous page view here and nothing more. All traffic is encrypted (HTTPS). Apart from Google AdMob for the banner (see Advertising), the app contains no advertising or analytics SDK and shares nothing with third parties.":
     "; yani açmak burada anonim bir sayfa görüntüleme sayılır, başka bir şey değil. Tüm trafik şifrelidir (HTTPS). Banner için Google AdMob dışında (bkz. Reklamlar) uygulamada hiçbir reklam veya istatistik SDK'sı yoktur ve üçüncü taraflarla hiçbir şey paylaşmaz.",
   "Installed from Google Play, the app is covered by Google's own privacy policy for the Play Store, and Google gives us aggregate statistics such as install counts and crash reports.":
@@ -5641,8 +5641,8 @@ export const TR: Record<string, string> = {
     "Brawl Stars'ın üzerinde yüzen bir draft yardımcısı: rütbene göre tier listeleri, haritan için en iyi seçimler, counter'lar, takım dizilimleri ve dizilimler; kendi savaşçıların işaretli. Ücretsiz, hesap gerekmez, oyunun üstünde reklam yok.",
   "The Ranked tier list, floating on top of the game. Free download, no account.":
     "Oyunun üzerinde yüzen Aşamalı tier listesi. Ücretsiz indir, hesap yok.",
-  "It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app's own screens show one small banner, which the one-time Bubble Supporter purchase removes. The bubble, its panel and the widgets never show ads.":
-    "İstatistikleri gösterir; seçimleri sen yaparsın. Oyuna dokunmaz ve hesabına giriş yapmaz: oyuncu etiketin yalnızca herkese açık profiline bakar, sitede herkesin görebildiği profilin aynısı. Kayıt yok. Uygulamanın kendi ekranlarında küçük bir banner var; tek seferlik Bubble Destekçisi satın alımı onu kaldırır. Baloncuk, paneli ve widget'lar asla reklam göstermez.",
+  "It shows the stats; you make the picks. It does not touch the game or log in to your account: your player tag only looks up your public profile, the same one anyone can see on the site. No sign-up. The app's own screens show a small banner and, between some screens, a full-screen ad; the one-time Bubble Supporter purchase removes them. The bubble, its panel and the widgets never show ads.":
+    "İstatistikleri gösterir; seçimleri sen yaparsın. Oyuna dokunmaz ve hesabına giriş yapmaz: oyuncu etiketin yalnızca herkese açık profiline bakar, sitede herkesin görebildiği profilin aynısı. Kayıt yok. Uygulamanın kendi ekranlarında küçük bir banner ve bazı ekranların arasında tam ekran bir reklam var; tek seferlik Bubble Destekçisi satın alımı ikisini de kaldırır. Baloncuk, paneli ve widget'lar asla reklam göstermez.",
   "Join the Google Play test of BrawlZone Bubble, the draft helper that floats over Brawl Stars. Three taps, free.":
     "Brawl Stars'ın üzerinde yüzen draft yardımcısı BrawlZone Bubble'ın Google Play testine katıl. Üç dokunuş, ücretsiz.",
   "The best picks for your map and what beats the enemy, floating over Brawl Stars while you draft. Free.":
@@ -5912,4 +5912,22 @@ export const TR: Record<string, string> = {
     "maç",
   "win rate":
     "galibiyet",
+  "Since version 2.4, Bubble Supporters can turn on the draft reader (beta). It stays off until you turn it on, and Android asks you before the app can see the screen; while the screen is shared, Android shows it, and you can stop it at any time. While it is on, the app looks at the draft screen on your phone to fill in the bans, picks and map in the panel. The pictures are read on the phone and are never recorded or sent.":
+    "2.4 sürümünden beri Bubble Destekçileri Draft okuyucuyu (beta) açabilir. Sen açana kadar kapalı kalır ve uygulama ekranı görmeden önce Android sana sorar; ekran paylaşılırken Android bunu gösterir ve istediğin zaman durdurabilirsin. Açıkken uygulama, paneldeki yasakları, seçimleri ve haritayı doldurmak için telefonundaki draft ekranına bakar. Görüntüler telefonda okunur ve asla kaydedilmez veya gönderilmez.",
+  "Weekly Outdraft: the same 5 maps for everyone. Compare points with your friends.":
+    "Haftanın Seçimi: herkes için aynı 5 harita. Puanlarını arkadaşlarınla karşılaştır.",
+  "Redraft a loss: swap one pick and see how your chance changes.":
+    "Kaybettiğin maçı yeniden seç: bir seçimi değiştir, şansının nasıl değiştiğini gör.",
+  "Brawler and map levels: win, and frames go from Bronze to Diamond.":
+    "Savaşçı ve harita seviyeleri: kazan, çerçeve Bronzdan Elmasa yükselsin.",
+  "Outdraft the Bubble: ban and pick against the app.":
+    "Baloncuğu seçimde yen: uygulamaya karşı yasakla ve seç.",
+  "Your whole club ranked by elo, on Squad.":
+    "Bütün kulübün elo sırasıyla, Ekip sekmesinde.",
+  "Snow on the bubble and a free ring until January 6.":
+    "Baloncukta kar ve 6 Ocak'a kadar ücretsiz halka.",
+  "Supporters: brawler and map frames that shine.":
+    "Supporter: parlayan çerçeveler.",
+  "Fixed a freeze when opening the app.":
+    "Düzeltildi: uygulama açılırken donabiliyordu.",
 };
