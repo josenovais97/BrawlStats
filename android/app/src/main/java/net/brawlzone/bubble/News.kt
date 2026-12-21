@@ -25,7 +25,7 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 71
+    private const val WRITTEN_FOR = 72
     /** 2.2's versionCode: whoever comes from before it gets 2.2's lines under 2.3's. */
     private const val LINES_CAME = 70
     /** 2.1's versionCode: whoever comes from before it gets its lines too. */
@@ -36,6 +36,8 @@ object News {
         val older = from < LEVELS_CAME
         val before22 = from < LINES_CAME
         return listOfNotNull(
+            // 2.4 (2026-12-21): the draft reader, a beta for Supporters. 2.3 never reached Play, so its lines go to everyone.
+            Triple(R.drawable.fk_draft, context.getString(R.string.sup_reader), true),
             // 2.3 (2026-12-17).
             Triple(R.drawable.fk_up, context.getString(R.string.news_rankup), false),
             Triple(R.drawable.fk_supporter, context.getString(R.string.rankup_gold), true),
