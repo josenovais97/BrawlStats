@@ -1,4 +1,5 @@
 {
   "fontana": {"file": "Fontana - Ryan Stasik, Kanika Moore.mp3", "start": 63.994, "period": 0.4644},
-  "finalboss": {"file": "Final Boss Battle - Rod Kim.mp3", "start": 9.780, "period": 0.4054}
+  "finalboss": {"file": "Final Boss Battle - Rod Kim.mp3", "start": 9.780, "period": 0.4054},
+  "drumorbass": {"file": "Drum Or Bass - Ryan Stasik.mp3", "start": 106.005, "period": 0.3448, "rotate": false}
 }

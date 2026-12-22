@@ -1,0 +1,13 @@
+[Unit]
+Description=Draw and post the "Stuck in Ranked?" app Short at 17:00 UTC, Mon, Wed and Fri
+
+[Timer]
+# Two or three app videos a week (owner, 2026-12-22: "please programate that"),
+# the hour the one-off app films went out; after the 15:30 Short has posted
+# and before the 18:10 teaser.
+OnCalendar=Mon,Wed,Fri *-*-* 17:00:00
+Persistent=false
+Unit=brawlzone-viral-app.service
+
+[Install]
+WantedBy=timers.target

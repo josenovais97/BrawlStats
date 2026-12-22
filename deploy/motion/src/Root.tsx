@@ -19,6 +19,7 @@ import {BubblePromo} from './BubblePromo';
 import {HiddenOp, HigherLower, MapTier, PickRow, RankTier, WinRace} from './Arena';
 import {OutDraft} from './OutDraft';
 import {Plan, loadFonts} from './theme';
+import {Stuck} from './Stuck';
 
 loadFonts();
 
@@ -54,5 +55,6 @@ export const Root: React.FC = () => (
     <Composition id="HiddenOp" component={HiddenOp} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="WinRace" component={WinRace} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
     <Composition id="PickRow" component={PickRow} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
+    <Composition id="Stuck" component={Stuck} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={{plan: empty}} calculateMetadata={meta} />
   </>
 );

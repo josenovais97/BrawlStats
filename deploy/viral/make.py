@@ -2928,7 +2928,7 @@ if KIND == 'wrapped':
 # lower on win rates, the most underrated brawler, a two-week win-rate race
 # and "pick one from each row". Without Remotion they exit 3 and the job
 # draws its fallback.
-NEW_KINDS = ('ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow', 'maptier')
+NEW_KINDS = ('ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow', 'maptier', 'stuck')
 TIER_ORDER = 'SABCDEF'
 # The rank tier list rotates by episode: (data key, title word, tag, league badges).
 BRACKET_SHOW = [
@@ -3064,6 +3064,198 @@ if KIND == 'maptier':
                        f"{sum(r['games'] for r in MT_RANKS):,} games in the last {data.get('days', 21)} days.\n\nBest picks\n{_tops}\n\n"
                        f"Which map next? 👇\n\nEvery map by rank: https://brawlzone.net/maps{FOOTER}\n{TAGS} #tierlist",
         'map': SHOWN[0],
+    }
+
+if KIND == 'stuck':
+    # "Stuck in Ranked?" (2026-12-22). Owner: "do a video that will go viral! like
+    # stuck in ranked?! You might be losing the game before it even starts!", and of
+    # two or three app videos a week: "please programate that". The film posted by
+    # hand that day (ops/stuck, Shade 40% vs Bo 57% on Undermine), made automatic:
+    # one Ranked map at Mythic, a pick people make a lot that loses there (the trap)
+    # against the panel's own best pick, then the Bubble over the owner's real draft
+    # and the Draft reader filling it in (Stuck.tsx; footage in ASSETS/stuck).
+    # Two stages, because the best pick is the panel's: STUCK_STAGE=pick chooses the
+    # map and the trap into pick.json and stops; brawlzone-viral photographs the
+    # panel on that map at Mythic (stuck-shots.mjs: app-mythic.png, panel.json);
+    # then STUCK_STAGE=plan does the rest. Exit 6: this map does not work (thin top
+    # picks, or lines too long to end before the drop), the job tries another.
+    import hashlib, re, subprocess
+    import numpy as np
+    ST_DUR, ST_FPS = 26.6, 60
+    ASSETS = os.environ.get('ASSETS', '.')
+    STA = f'{ASSETS}/stuck'
+    if not os.path.exists(f'{STA}/ring.json'):
+        print(f'no {STA}: the draft footage is missing'); sys.exit(3)
+
+    def st_key(s): return re.sub(r'[^a-z0-9]', '', s.lower())
+
+    def st_trap(m):
+        """The pick people make a lot that most surely loses: (50% - win rate) x sqrt(games)."""
+        pool = [b for b in (m['ranks'].get('mythic') or {}).get('all', []) if b['battles'] >= 400 and b['wr'] <= 0.44]
+        return max(pool, key=lambda b: (0.5 - b['wr']) * math.sqrt(b['battles'])) if pool else None
+
+    if (os.environ.get('STUCK_STAGE') or 'plan') == 'pick':
+        _skip = {s for s in os.environ.get('STUCK_SKIP', '').split('|') if s}
+        _maps = [m for m in data.get('maps') or [] if mode_key(m['mode']) and m['map'] not in _skip
+                 and (m['ranks'].get('mythic') or {}).get('battles', 0) >= 10000 and st_trap(m)]
+        _want = os.environ.get('STUCK_MAP', '').strip().lower()
+        if _want:
+            _maps = [m for m in _maps if m['map'].lower() == _want]
+            if not _maps:
+                print(f'no Ranked map called {_want} with a clear trap at Mythic'); sys.exit(5)
+        if not _maps:
+            print('no Ranked map with a clear trap at Mythic'); sys.exit(3)
+        _seen = state.get('stuck_maps', [])
+        _mt = state.get('maptier_maps', [])[-2:]  # not a map the tier list just showed
+
+        def _order(m):
+            k, t = f"{m['mode']}|{m['map']}", st_trap(m)
+            return (_seen.count(k), k in _mt, -(0.5 - t['wr']) * math.sqrt(t['battles']))
+        _m = min(_maps, key=_order)
+        _t = st_trap(_m)
+        json.dump({'map': _m['map'], 'raw': _m['mode'], 'mode': MODE_NAME[mode_key(_m['mode'])], 'trap': _t},
+                  open(f'{OUT}/pick.json', 'w'), ensure_ascii=False)
+        print(f"stuck: {_m['map']}, trap {_t['n']} {_t['wr'] * 100:.1f}% of {_t['battles']}")
+        sys.exit(0)
+
+    try:
+        ST_PICK, ST_PANEL = json.load(open(f'{OUT}/pick.json')), json.load(open(f'{OUT}/panel.json'))
+    except (OSError, ValueError) as e:
+        print(f'stuck: run the pick stage and stuck-shots.mjs first ({e})'); sys.exit(1)
+    ST_MAP = next((m for m in data.get('maps') or [] if m['map'] == ST_PICK['map'] and m['mode'] == ST_PICK['raw']), None)
+    if not ST_MAP:
+        print(f"stuck: {ST_PICK['map']} is not in the data"); sys.exit(1)
+    ST_MK = mode_key(ST_MAP['mode'])
+    _roster = {st_key(b['n']): b for b in (ST_MAP['ranks'].get('mythic') or {}).get('all', [])}
+    ST_TRAP = ST_PICK['trap']
+    # The best pick is the panel's: its first with enough games behind it, in its top three.
+    ST_BEST = ST_ROW = None
+    for _i, _r in enumerate(ST_PANEL['rows'][:3]):
+        _b = _roster.get(st_key(_r['name']))
+        if _b and (_r.get('battles') or 0) >= 600:
+            ST_BEST, ST_ROW = {**_b, 'wr': _r['wr'] / 100, 'battles': _r['battles']}, _i
+            break
+    if not ST_BEST:
+        print("stuck: the panel's top picks have too few games on this map"); sys.exit(6)
+    ST_TP, ST_BP = round(ST_TRAP['wr'] * 100), round(ST_BEST['wr'] * 100)
+    if ST_BP - ST_TP < 10:
+        print(f'stuck: only {ST_BP - ST_TP} points apart'); sys.exit(6)
+
+    # The voice: Kokoro as in the Bubble films, a little quicker (the film's 1.2).
+    # Every line but two is the same each time, so it comes from the cache.
+    TTS_VOICE, TTS_SPEED = os.environ.get('VOICE') or 'af_heart', '1.2'
+
+    def vo_path(text):
+        return f"{ASSETS}/vo/{hashlib.sha1(f'kokoro/{TTS_VOICE}/{TTS_SPEED}/{text}'.encode()).hexdigest()[:16]}.wav"
+
+    def synth(texts):
+        todo = [(vo_path(t), t) for t in dict.fromkeys(texts) if not os.path.exists(vo_path(t))]
+        if todo:
+            os.makedirs(f'{ASSETS}/vo', exist_ok=True)
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tts.py'), f'{ASSETS}/kokoro', TTS_VOICE, TTS_SPEED],
+                           input=''.join(f'{p}\t{t}\n' for p, t in todo).encode(), check=True, capture_output=True,
+                           env={**os.environ, 'PYTHONPATH': f'{ASSETS}/kokoro-py'})
+
+    def voice(text):
+        with wave.open(vo_path(text)) as w:
+            return w.getnframes() / w.getframerate()
+
+    def st_spans(text, parts):
+        """Where each phrase of a line is said (seconds): the cuts at the pauses
+        nearest where the phrase lengths put them; by length when that fails."""
+        with wave.open(vo_path(text)) as w:
+            rate = w.getframerate()
+            pcm = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2').astype(np.float32) / 32768
+        hop = rate // 100; fr = len(pcm) // hop
+        rms = np.sqrt(np.mean(pcm[:fr * hop].reshape(fr, hop) ** 2, axis=1))
+        on = rms > max(0.01, float(rms.max()) * 0.06)
+        idx = np.nonzero(on)[0]
+        first, last = (int(idx[0]), int(idx[-1]) + 1) if len(idx) else (0, fr)
+        size = [len(p) for p in parts]; total = sum(size); D = max(1, last - first)
+        gaps, i = [], first
+        while i < last:
+            if on[i]: i += 1; continue
+            j = i
+            while j < last and not on[j]: j += 1
+            if j - i >= 3: gaps.append((i, j))
+            i = j
+        cuts, prev, acc = [], first, 0
+        for n in size[:-1]:
+            acc += n; want = first + D * acc / total
+            near = [g for g in gaps if g[0] > prev]
+            if not near: cuts = None; break
+            g = min(near, key=lambda g: abs((g[0] + g[1]) / 2 - want) / D - 0.25 * min(g[1] - g[0], 25) / 25)
+            cuts.append(g); prev = g[1]
+        if cuts is None or any(not 0.45 < ((b - a) / D) / (n / total) < 2.2
+                               for (a, b), n in zip(zip([first] + [c[1] for c in cuts], [c[0] for c in cuts] + [last]), size)):
+            out, acc = [], 0
+            for n in size:
+                out.append(((first + D * acc / total) / 100, (first + D * (acc + n) / total) / 100)); acc += n
+            return out
+        return [(a / 100, b / 100) for a, b in zip([first] + [c[1] for c in cuts], [c[0] for c in cuts] + [last])]
+
+    _ONES = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen '
+             'sixteen seventeen eighteen nineteen').split()
+    _TENS = 'twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+    def st_words(n):
+        return _ONES[n] if n < 20 else _TENS[n // 10 - 2] + ('' if n % 10 == 0 else '-' + _ONES[n % 10])
+
+    _SAID = {'MR. P': 'Mister P', '8-BIT': 'Eight Bit', 'R-T': 'R T', 'LARRY & LAWRIE': 'Larry and Lawrie', 'JAE-YONG': 'Jae Yong'}
+    _SHOWN_AS = {'MR. P': 'Mr. P', '8-BIT': '8-Bit', 'R-T': 'R-T', 'JAE-YONG': 'Jae-Yong'}
+
+    def st_said(n): return _SAID.get(n.upper(), ' '.join(w.capitalize() for w in n.split(' ')))
+
+    def st_name(n): return _SHOWN_AS.get(n.upper(), nice(n))
+
+    ST_FIXED = ['Stuck in Ranked?', 'You might be losing the game, before it even starts.', 'Same map. Same rank. Just a different pick.',
+                'Brawl Zone Bubble shows the best picks for your rank, right on top of your game.',
+                "Supporters don't even tap. It reads your draft, and fills it in.", "Stop losing in the draft. It's free on Google Play."]
+    _l3 = [f"On {ST_MAP['map']}, at Mythic,", f"{st_said(ST_TRAP['n'])} wins", f'{st_words(ST_TP)} percent', 'of games.']
+    _l3s = _l3[:2] + [f'{st_words(ST_TP)} percent.']
+    ST_L4P = [f"{st_said(ST_BEST['n'])} wins", f'{st_words(ST_BP)}.']
+    synth(ST_FIXED + [' '.join(_l3), ' '.join(_l3s), ' '.join(ST_L4P)])
+    # Fixed moments: the film's cuts and the drop (11.2 s) do not move. The two
+    # lines in between start as early as the film had them and end before the drop.
+    _d5 = voice(ST_FIXED[2])
+    for ST_L3P in (_l3, _l3s):
+        _d3, _d4 = voice(' '.join(ST_L3P)), voice(' '.join(ST_L4P))
+        ST_A4 = round(max(7.0, 3.7 + _d3 + 0.12), 3)
+        ST_A5 = round(max(8.55, ST_A4 + _d4 + 0.15), 3)
+        if ST_A5 + _d5 <= 11.1: break
+    else:
+        print('stuck: the lines are too long to end before the drop'); sys.exit(6)
+    ST_VO = [(0.10, ST_FIXED[0]), (1.00, ST_FIXED[1]), (3.70, ' '.join(ST_L3P)), (ST_A4, ' '.join(ST_L4P)),
+             (ST_A5, ST_FIXED[2]), (11.45, ST_FIXED[3]), (16.40, ST_FIXED[4]), (22.45, ST_FIXED[5])]
+    _s3, _s4 = st_spans(' '.join(ST_L3P), ST_L3P), st_spans(' '.join(ST_L4P), ST_L4P)
+    _on = f"On {ST_MAP['map']}, "
+    ST_T = {'l3': 3.7, 'mythic': round(3.7 + _s3[0][0] + (_s3[0][1] - _s3[0][0]) * len(_on) / len(ST_L3P[0]), 3),
+            'trap': round(3.7 + _s3[1][0], 3), 'trapNum': round(3.7 + _s3[2][0], 3),
+            'of': round(3.7 + _s3[3][0] - 0.05, 3) if len(ST_L3P) == 4 else None,
+            'l4': ST_A4, 'best': round(ST_A4 + _s4[0][0] + 0.02, 3), 'bestNum': round(ST_A4 + _s4[1][0], 3), 'l5': ST_A5}
+    SHOWN = [f"{ST_MAP['mode']}|{ST_MAP['map']}"]
+    tl.add(1, 'st_film')
+    _tn, _bn = st_name(ST_TRAP['n']), ST_PANEL['rows'][ST_ROW]['name']
+    _loc = ST_MAP.get('names') or {}
+    _mn = lambda lang: _loc.get(lang) or ST_MAP['map']
+    META = {
+        'title': f"Stuck in Ranked? {_tn} only wins {ST_TP}% on {ST_MAP['map']} 😳 #Shorts",
+        'titles': {'pt-BR': f"Travado na ranqueada? {_tn} só vence {ST_TP}% em {_mn('pt')} 😳 #Shorts",
+                   'es-419': f"¿Estancado en Competitivo? {_tn} solo gana el {ST_TP}% en {_mn('es')} 😳 #Shorts",
+                   **more_titles(de=f"Steckst du in der Rangliste fest? {_tn} gewinnt nur {ST_TP}% auf {_mn('de')} 😳 #Shorts",
+                                 tr=f"Dereceli'de takıldın mı? {_tn}, {_mn('tr')} haritasında sadece %{ST_TP} kazanıyor 😳 #Shorts",
+                                 fr=f"Bloqué en Classé ? {_tn} ne gagne que {ST_TP} % sur {ST_MAP['map']} 😳 #Shorts")},
+        'description': f"Same map, same rank, different pick. On {ST_MAP['map']} ({MODE_NAME[ST_MK].title()}) in Mythic, {_tn} wins "
+                       f"{ST_TP}% of {ST_TRAP['battles']:,} games and {_bn} wins {ST_BP}% of {ST_BEST['battles']:,} (Ranked, last "
+                       f"{data.get('days', 21)} days). The draft can lose the game before it starts.\n\n"
+                       "BrawlZone Bubble shows the best picks for your map at your rank, right over the game. For Supporters, the "
+                       "Draft reader (beta) reads the draft and fills in the bans and picks by itself. Free on Google Play, search "
+                       "\"BrawlZone Bubble\".\n\nhttps://play.google.com/store/apps/details?id=net.brawlzone.bubble"
+                       f"{FOOTER}\n{TAGS}",
+        # brawlzone-viral keeps it in state.json (stuck_maps) once posted, and
+        # takes the cover from the hook, the first frame people see.
+        'stuck': SHOWN[0],
+        'cover': 0.4,
     }
 
 if KIND == 'higherlower':
@@ -3219,7 +3411,7 @@ if KIND == 'pickrow':
 PLAN_KINDS = ('quiz', 'shadowquiz', 'zoomquiz', 'skinquiz', 'iconquiz', 'everyrank', 'classrank', 'seasonclimb',
               'modes', 'ranks', 'stop', 'giveaway', 'drops', 'wrapped', 'roastmains',
               'daily', 'broken', 'newbrawler', 'whatsnew', 'newseason', 'bubblepromo', 'appfilm', 'appnew',
-              'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow', 'gwdraw', 'worlds', 'numbers', 'maptier')
+              'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'pickrow', 'gwdraw', 'worlds', 'numbers', 'maptier', 'stuck')
 
 
 # The ending's reason to visit (2026-11-19, owner approved: ~30k Shorts views
@@ -3414,6 +3606,49 @@ def export_plan(out):
                 for (i, r), c in zip(enumerate(MT_RANKS), ('#ff8a2a', '#ff4a62', '#b45cff'))]}
         plan['rowsAt'] = MT_ROWS_AT
         sfx.track(cues, tl.dur, f'{out}/sfx.wav')
+    if KIND == 'stuck':
+        # The film's footage and art as they are (ASSETS/stuck), the panel as
+        # photographed, the two brawlers, then the voice and the sounds.
+        import shutil, numpy as np, sfx
+        for d in ('g', 'p', 'game', 'grain', 'amb', 'art', 'ui'):
+            shutil.copytree(f'{STA}/{d}', f'{A}/{d}', dirs_exist_ok=True)
+        shot = Image.open(f'{out}/app-mythic.png').convert('RGB')
+        shot.save(f'{A}/c/app-mythic.jpg', quality=92)
+        sc = shot.width / ST_PANEL['w']  # stuck-shots.mjs gives the boxes at the page's width
+        league = f'{ASSETS}/ranked/league-mythic.png'
+        plan.update(duration=ST_DUR, fps=ST_FPS, ring=json.load(open(f'{STA}/ring.json')), st={
+            'map': ST_MAP['map'].upper(), 'mapName': ST_MAP['map'], 'days': data.get('days', 21), 'mode': MODE_NAME[ST_MK], 'color': hexc(MODE_COL[ST_MK]),
+            'mapImg': map_picture(ST_MAP.get('eventId'), A), 'modeIcon': mode_icon(ST_MK, A),
+            'league': save(Image.open(league).convert('RGBA'), 'c/league-mythic.png') if os.path.exists(league) else None,
+            'trap': {**bz(ST_TRAP), 'pct': f'{ST_TP}%', 'games': f"{ST_TRAP['battles']:,} games"},
+            'best': {**bz(ST_BEST), 'pct': f'{ST_BP}%', 'games': f"{ST_BEST['battles']:,} games"},
+            'panel': {'img': 'c/app-mythic.jpg', 'w': shot.width, 'h': shot.height, 'tag': 'BEST PICK' if ST_ROW == 0 else 'TOP PICK',
+                      'box': {k: round(v * sc, 1) for k, v in ST_PANEL['rows'][ST_ROW]['box'].items()}},
+            't': ST_T})
+        with wave.open(vo_path(ST_VO[0][1])) as w:
+            VR = w.getframerate()
+        vo = np.zeros(int(ST_DUR * VR), dtype=np.int16)
+        for at, text in ST_VO:
+            with wave.open(vo_path(text)) as w:
+                pcm = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2')
+            i = int(at * VR); vo[i:i + len(pcm)] = pcm[:max(0, len(vo) - i)]
+        with wave.open(f'{out}/voice.wav', 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(VR); w.writeframes(vo.tobytes())
+        T, DROP = ST_T, 11.2
+        beat = lambda k: DROP + k * 60 / 174  # Drum Or Bass, 174 bpm, its drop on the tap
+        cues = [(0.0, 'impact', 1.0), (0.12, 'whoosh', .35), (1.06, 'tap', .3), (2.355, 'impact', .6),
+                (3.6, 'whoosh', .5), (3.8, 'pop', .45), (T['mythic'] + .05, 'pop', .4),
+                (T['trapNum'] - .3, 'whoosh', .5), (T['trapNum'], 'impact', .8), (T['trapNum'], 'buzz', .45),
+                (T['l4'] - .02, 'whoosh', .45), (T['bestNum'], 'ding', .7), (T['bestNum'], 'pop', .4),
+                (T['l5'] + .055, 'tap', .45), (T['l5'] + .715, 'tap', .45), (T['l5'] + 1.54, 'impact', .5),
+                (9.55, 'riser', .7), (DROP, 'impact', 1.0), (DROP, 'tap', .7), (DROP + .06, 'whoosh', .55),
+                (12.85, 'whoosh', .35), (13.15, 'pop', .55), (14.05, 'whoosh', .5), (14.3, 'chime', .4),
+                (16.3, 'impact', .55), (16.43, 'chime', .55)]
+        for i, k in enumerate((19, 21, 23, 25, 27, 29, 31)):  # the reader's reads, on the beat
+            cues += [(beat(k) - .22, 'whoosh', .25), (beat(k), 'ding', .45 if i % 2 else .55), (beat(k), 'pop', .3)]
+        cues += [(22.3, 'whoosh', .5), (22.45, 'impact', .9), (22.45, 'chime', .6), (23.85, 'pop', .6)]
+        # Half: the job lays them at 0.9 over the music at 0.55, the film had them lower.
+        sfx.track(sorted((t, n, v * 0.5) for t, n, v in cues), ST_DUR, f'{out}/sfx.wav')
     if KIND == 'hiddenop':
         plan.update(total=HO_TOTAL, hero={**bz(HERO, full=True), 'useRank': HO_USE[HERO['id']], 'wrRank': HO_WR[HERO['id']],
                                           'cls': (HERO.get('cls') or '').upper(),
@@ -3703,7 +3938,7 @@ def frame(t):
 
 if __name__ == '__main__':
     os.makedirs(f'{OUT}/frames', exist_ok=True)
-    META['duration'] = round(tl.dur, 3)
+    META['duration'] = round(ST_DUR if KIND == 'stuck' else tl.dur, 3)  # (stuck: a film of its own length, not beats)
     META['kind'] = KIND
     META['episode'] = episode(KIND)
     if SHOWN: META['shown'] = SHOWN
