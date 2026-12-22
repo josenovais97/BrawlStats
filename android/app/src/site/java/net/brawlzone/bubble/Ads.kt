@@ -41,6 +41,10 @@ object Ads {
     @Suppress("UNUSED_PARAMETER")
     fun buy(activity: Activity) = Unit
 
+    /** Play only. */
+    @Suppress("UNUSED_PARAMETER")
+    fun recheck(context: Context) = Unit
+
     @Suppress("UNUSED_PARAMETER")
     fun restore(activity: Activity) = Unit
 

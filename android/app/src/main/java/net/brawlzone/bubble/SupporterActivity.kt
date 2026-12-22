@@ -142,6 +142,8 @@ class SupporterActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Back from Play's sheet (or just opened): what this account owns, and the price (2.5).
+        Ads.recheck(this)
         look.left = 30
         look.price = Ads.price()
         handler.removeCallbacks(look)

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -88,6 +89,19 @@ object Ads {
     private var connecting = false
     private val waiting = mutableListOf<Pair<() -> Unit, () -> Unit>>()
     private var product: ProductDetails? = null
+    /**
+     * The app, for Play's answer to a purchase (2.5): the screen that tapped Buy
+     * can be gone by then, and that answer is what unlocks the purchase and
+     * confirms it to Play (Play refunds one left unconfirmed for 3 days).
+     */
+    private var appContext: Context? = null
+    /**
+     * When Buy was tapped (elapsed ms), until Play answers: one sheet at a time.
+     * A second tap while Play's sheet was still opening made Play refuse both
+     * (2026-12-22, a player in Turkey: two taps a second apart, error 5 twice,
+     * "unavailable" on screen, no sale).
+     */
+    private var buyingSince = 0L
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -126,6 +140,7 @@ object Ads {
         slot = adSlot
         changed = onChange
         val app = activity.applicationContext
+        appContext = app
         connect(app, then = {
             checkOwned(app)
             loadProduct(null)
@@ -152,6 +167,10 @@ object Ads {
         slot = null
         changed = null
         screen = null
+        // Mid-purchase (Buy on the Supporter page, this screen closing behind it):
+        // Play's answer comes through this connection, so it stays open (2.5),
+        // for as long as anyone takes at Play's sheet (adding a card, a bank check).
+        if (buyingSince != 0L && SystemClock.elapsedRealtime() - buyingSince < 15 * 60_000) return
         billing?.endConnection()
         billing = null
         connecting = false
@@ -727,7 +746,8 @@ object Ads {
 
     private val purchases = PurchasesUpdatedListener { result, bought ->
         main.post {
-            val app = screen?.get()?.applicationContext ?: return@post
+            buyingSince = 0L
+            val app = screen?.get()?.applicationContext ?: appContext ?: return@post
             when (result.responseCode) {
                 BillingResponseCode.OK -> {
                     val paid = bought?.any { it.purchaseState == Purchase.PurchaseState.PURCHASED } == true
@@ -884,19 +904,30 @@ object Ads {
             return
         }
         val app = activity.applicationContext
+        appContext = app
+        // Taps while Play's sheet is on its way are dropped; 10 seconds at most,
+        // in case Play never answers.
+        val now = SystemClock.elapsedRealtime()
+        if (buyingSince != 0L && now - buyingSince < 10_000) return
+        buyingSince = now
         connect(app, then = {
             val launch = launch@{
                 val details = product ?: run {
+                    buyingSince = 0L
                     outcome(app, "no_product")
                     return@launch say(R.string.ads_unavailable)
                 }
-                if (activity.isFinishing || activity.isDestroyed) return@launch
+                if (activity.isFinishing || activity.isDestroyed) {
+                    buyingSince = 0L
+                    return@launch
+                }
                 val params = BillingFlowParams.newBuilder()
                     .setProductDetailsParamsList(
                         listOf(BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details).build()),
                     )
                     .build()
                 val result = billing?.launchBillingFlow(activity, params)
+                if (result?.responseCode != BillingResponseCode.OK) buyingSince = 0L
                 when (result?.responseCode) {
                     BillingResponseCode.OK -> Unit
                     BillingResponseCode.ITEM_ALREADY_OWNED -> checkOwned(app) { owned -> if (owned == true) say(R.string.ads_restored) }
@@ -908,8 +939,26 @@ object Ads {
             }
             if (product != null) launch() else loadProduct(launch)
         }, failed = {
+            buyingSince = 0L
             outcome(app, "no_billing")
             say(R.string.ads_unavailable)
+        })
+    }
+
+    /**
+     * The Supporter page is in front again (Play's sheet closed): asks Play what
+     * this account owns, so a purchase whose answer went astray unlocks there
+     * and then and is confirmed to Play (2.5; before, only the app screen's
+     * next start did). Also fetches the price when that page was opened from
+     * the bubble, with no app screen behind it.
+     */
+    fun recheck(context: Context) {
+        if (BuildConfig.BUILD_TYPE == "qa") return
+        val app = context.applicationContext
+        appContext = app
+        connect(app, then = {
+            checkOwned(app)
+            if (product == null) loadProduct(null)
         })
     }
 
