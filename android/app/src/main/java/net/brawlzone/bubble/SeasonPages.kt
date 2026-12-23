@@ -454,6 +454,7 @@ private fun MainActivity.paintBrawlers(box: LinearLayout, data: SeasonData.Data?
             setOnClickListener { LevelsActivity.open(this@paintBrawlers, "season") }
         }.below(0),
     )
+    if (SeasonPages.which == SeasonPages.NOW) box.addView(PoolUi.link(this, "season").below(if (total > 0) 10 else 0))
     val labels = listOf(R.string.sort_played, R.string.sort_wins, R.string.sort_kd)
     box.addView(
         Ui.row(this, 8).apply {

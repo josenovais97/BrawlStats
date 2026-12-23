@@ -111,6 +111,7 @@ class MapsActivity : AppCompatActivity() {
                 for ((key, m) in d.modes) if (d.maps.any { it.mode == key }) addView(Ui.chip(this@MapsActivity, m.name, mode == key) { mode = key; paint() })
             }, gap(10),
         )
+        if (Account.tag(this).isNotEmpty()) box.addView(PoolUi.link(this, "maps"), gap(12))
         mine = Tally.battles(this, Account.tag(this)).filter { it.mapKey != null }.groupBy { MapGuide.plain(it.mapKey!!) }
         FeedView.gameType(this, box)
         add(d, d.maps.filter { mode == null || it.mode == mode }, round, AT_ONCE)

@@ -37,6 +37,8 @@ internal object BattleSums {
         /** How many games each brawler was banned in, of [banGames] with bans. */
         val bans = HashMap<Int, Int>()
         var banGames = 0
+        /** The brawlers the player banned themselves, with the games and wins of each. */
+        val own = HashMap<Int, Rate>()
         /** Team-mates by tag: their games together, and the name last seen. */
         val mates = HashMap<String, Pair<Rate, String>>()
     }
@@ -60,6 +62,7 @@ internal object BattleSums {
             g.map?.let { maps.getOrPut(it) { Rate() }.add(g) }
             if (you.brawler > 0) brawlers.getOrPut(you.brawler) { Rate() }.add(g)
             if (g.win == null) continue
+            if (you.ban > 0) own.getOrPut(you.ban) { Rate() }.add(g)
             // Showdown's other nine are not "against you" the way a team of three is.
             if (g.foes.size <= 5) for (id in g.foes.map { it.brawler }.distinct()) if (id > 0) foes.getOrPut(id) { Rate() }.add(g)
             if (g.bans.isNotEmpty()) {

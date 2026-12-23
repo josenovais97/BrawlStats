@@ -290,7 +290,12 @@ internal fun MainActivity.paintHomePicks() {
                     )
                 },
             )
-            addView(Ui.button(this@paintHomePicks, getString(R.string.mapguide_all), gold = false) { MapsActivity.open(this@paintHomePicks, "home") })
+            addView(
+                Ui.row(this@paintHomePicks, 8).apply {
+                    addView(Ui.button(this@paintHomePicks, getString(R.string.mapguide_all), gold = false) { MapsActivity.open(this@paintHomePicks, "home") }.grow())
+                    if (Account.tag(this@paintHomePicks).isNotEmpty()) addView(Ui.button(this@paintHomePicks, getString(R.string.pool_title), gold = false) { PoolActivity.open(this@paintHomePicks, "home") }.grow())
+                },
+            )
         },
     )
     gameType(box)

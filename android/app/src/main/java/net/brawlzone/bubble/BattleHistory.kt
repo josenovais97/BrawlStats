@@ -648,7 +648,10 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
         tiles += BattleUi.tile(this, R.drawable.fk_tank, BattleUi.percent(this, sum.deathless.toDouble() / sum.fought), getString(R.string.stat_deathless))
     }
     list.addView(BattleUi.tiles(this, tiles).below(14))
-    if (BattleHistory.day == null && BattleHistory.who != BattleHistory.EVERYONE) calendar(list, games)
+    if (BattleHistory.day == null && BattleHistory.who != BattleHistory.EVERYONE) {
+        FormUi.card(this, m.entries.map { it.match })?.let { list.addView(it.below(12)) }
+        calendar(list, games)
+    }
 
     // The best single games: a tap opens them.
     val best = listOf(
@@ -704,6 +707,14 @@ private fun MainActivity.battleStats(list: LinearLayout, m: BattleHistory.Model)
     if (sum.banGames >= 3) facesCard(
         list, R.string.battles_bans, R.drawable.ic_banned, m.meta,
         sum.bans.entries.sortedByDescending { it.value }.take(6).map { Triple(it.key, BattleUi.percent(this, it.value.toDouble() / sum.banGames), null) },
+        banned = true,
+    )
+
+    // 2.5: what the player's own bans came to.
+    val own = sum.own.entries.filter { it.value.games >= 4 }.sortedByDescending { it.value.games }.take(5)
+    if (own.size >= 2) facesCard(
+        list, R.string.battles_own_bans, R.drawable.ic_banned, m.meta,
+        own.map { Triple(it.key, BattleUi.percent(this, it.value.wins.toDouble() / it.value.games), it.value.wins * 2 >= it.value.games) },
         banned = true,
     )
 

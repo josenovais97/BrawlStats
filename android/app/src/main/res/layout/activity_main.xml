@@ -458,6 +458,14 @@
                     android:layout_marginTop="16dp"
                     android:orientation="vertical" />
 
+                <LinearLayout
+                    android:id="@+id/home_coach"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
 
                 <!-- 2.1: brawler levels (Levels): what went up, then the closest to a level. -->
                 <LinearLayout
@@ -627,13 +635,6 @@
                     android:visibility="gone" />
 
 
-                <LinearLayout
-                    android:id="@+id/home_coach"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="vertical"
-                    android:visibility="gone" />
 
 
                 <!-- 1.47: last week in Ranked (WeekRecap), shown all week until hidden. -->

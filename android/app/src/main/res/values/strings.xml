@@ -1303,4 +1303,24 @@
     <string name="news_stuck">Why am I stuck? See what costs you wins in Ranked</string>
     <string name="news_plan">A plan for every match and a score for every draft</string>
     <string name="stuck_link">See what costs you wins in Ranked</string>
+
+    <!-- 2.5: your pool, your form, your own bans. -->
+    <string name="pool_title">Your pool</string>
+    <string name="pool_link">The maps you are ready for, and who to learn next</string>
+    <string name="pool_ready">Ready on %1$d of %2$d maps</string>
+    <string name="pool_means">Ready: you play a brawler that is strong there.</string>
+    <string name="pool_learn">Learn this next</string>
+    <string name="pool_then">And after that</string>
+    <string name="pool_maps">maps</string>
+    <string name="pool_raise">Needs Power 11 first</string>
+    <string name="pool_none">You have no strong pick</string>
+    <string name="pool_try">You have one, but you don’t play it</string>
+    <string name="pool_good">You are ready</string>
+    <string name="pool_full">You are ready on every map.</string>
+    <string name="pool_see">See the whole plan</string>
+    <string name="pool_lead">The whole learning plan comes with Bubble Supporter.</string>
+    <string name="pool_tag">Add your player tag to see which maps you are ready for.</string>
+    <string name="form_title">Your form</string>
+    <string name="form_note">Each point is your win rate over %1$d matches in a row.</string>
+    <string name="battles_own_bans">When you ban them</string>
 </resources>

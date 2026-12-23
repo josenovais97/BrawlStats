@@ -273,6 +273,11 @@
             android:exported="false" />
 
         <!-- The draft reader's page (2.5): a sample, its switches, the drafts it read. -->
+        <!-- 2.5: the maps the player is ready for, and who to learn next. -->
+        <activity
+            android:name=".PoolActivity"
+            android:exported="false" />
+
         <!-- 2.5: what costs the player Ranked matches. -->
         <activity
             android:name=".StuckActivity"

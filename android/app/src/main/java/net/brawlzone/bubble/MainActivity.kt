@@ -366,8 +366,12 @@ class HomeActivity : AppCompatActivity() {
         if (Shortcuts.handle(this, intent)) moveTaskToBack(true)
     }
 
-    /** A player tapped on a match's page (BattleActivity) opens their profile. */
+    /** A player tapped on a match's page (BattleActivity) opens their profile; a brawler in the pool (PoolActivity), their build. */
     private fun openAsked(intent: Intent?): Boolean {
+        if (intent?.action == PoolActivity.ACTION_BUILD) {
+            intent.getIntExtra(PoolActivity.BRAWLER, 0).takeIf { it > 0 }?.let { webTabs.openBuild(it) }
+            return true
+        }
         if (intent?.action != BattleActivity.ACTION_PROFILE) return false
         intent.getStringExtra(BattleActivity.TAG)?.let { webTabs.openProfile(it) }
         return true

@@ -162,6 +162,7 @@ class StuckActivity : AppCompatActivity() {
                 }, gap(8),
             )
         }
+        box.addView(PoolUi.link(this, "stuck"), gap(20))
         if (reading) box.addView(Ui.text(this, getString(R.string.coach_reading), 12.5f, Ui.MUTED).apply { gravity = Gravity.CENTER }, gap(14))
     }
 
