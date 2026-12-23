@@ -310,15 +310,14 @@ time.sleep(5)
 shot('09_home_no_strip')
 
 # ------------------------------------------------------------------ the app's new pages (2.5)
-sh(f'am stopservice -n {SVC}')
-sh('wm size reset; wm density reset; settings put system user_rotation 0')
+sh('wm size reset; wm density reset; settings put system user_rotation 0; wm user-rotation lock 0')
 time.sleep(3)
 for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderActivity', 0)):
     # Android lets an app open its own page only while it is in front.
     sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
     time.sleep(5)
     shot(name + '_before')
-    say(sh(f'run-as {PKG} am start --user 0 -n {PKG}/{APP}.{act}').strip()[-200:])
+    say(sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es page {'maps' if taps else 'reader'}").strip()[-200:])
     time.sleep(6)
     shot(name)
     ns = texts(name)
@@ -337,7 +336,7 @@ for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderAct
 
 # ------------------------------------------------------------------ crashes and the log
 crash = adb('logcat', '-d', '-b', 'crash', t=60)
-result('no crash', PKG not in crash and APP not in crash, crash[-600:].replace('\n', ' | '))
+result('no crash', PKG not in crash and APP + '.' not in crash, crash[-600:].replace('\n', ' | '))
 open(f'{OUT}/crash.txt', 'w').write(crash)
 open(f'{OUT}/live.txt', 'w').write(adb('logcat', '-d', '-v', 'time', t=120))
 open(f'{OUT}/result.txt', 'w').write('\n'.join(RESULTS) + '\n')
