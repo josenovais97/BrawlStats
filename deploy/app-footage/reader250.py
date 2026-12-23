@@ -207,7 +207,9 @@ for name, act, page in (('10_maps', 'MapsActivity', 'maps'), ('11_reader', 'Read
         time.sleep(4)
         shot(name + '_down')
         b = ' '.join(str(n.get('text')) for n in texts(name + '_moved'))
-        result(f'{act} scrolls', a != b, b[:160])
+        # The Supporter page never stands still long enough for its texts: its pictures are looked at.
+        if page != 'supporter':
+            result(f'{act} scrolls', a != b, b[:160])
     if page == 'stuck':
         result('report names a problem', 'You lose' in a or 'You lose' in b, a[:300])
 
@@ -320,7 +322,10 @@ time.sleep(4)
 shot('06b_panel_closed')
 
 # The match plan, with all six in: three enemies added to the draft on screen.
-six = [i for i in IDS if i not in (p.get('allies') or []) and i not in (p.get('bans') or [])][:3]
+OUT_D = json.load(open(f'{HERE}/outdraft-mythic.json'))
+all_b = [x['id'] if isinstance(x, dict) else x for x in OUT_D['brawlers']]
+free = sorted((i for i in all_b if i not in (p.get('allies') or []) and i not in (p.get('bans') or [])), key=lambda i: OUT_D['vs'][all_b.index(SHADE)][all_b.index(i)]) if SHADE in all_b else IDS[-3:]
+six = [free[0], free[1], free[-1]]
 sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {','.join(map(str, six))} --es map Undermine")
 time.sleep(12)
 shot('06c_plan')
