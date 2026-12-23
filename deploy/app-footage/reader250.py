@@ -369,8 +369,12 @@ sh(f'am startservice -n {SVC} -a {APP}.TOGGLE_PANEL')
 time.sleep(5)
 shot('08_new_draft')
 
+# Their first pick in and the player's own only looked at, on a map the kept numbers have: "You" stands first.
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map Undermine")
+time.sleep(6)
+shot('08a_you')
 # The bar's rank badge: a tap shows the ranks, a tap on one asks again and shows its badge.
-adb('shell', 'input', 'tap', '782', '685')
+adb('shell', 'input', 'tap', '764', '675')
 time.sleep(2)
 shot('08a_ranks')
 ns = texts('08a_ranks')
@@ -379,7 +383,7 @@ chip = find(ns, 'Legendary')
 if chip is not None:
     tap_node(chip, wait=6)
 else:
-    sh('input tap 960 685')
+    sh('input tap 960 675')
     time.sleep(6)
 shot('08a_chosen')
 chosen = sh(f'run-as {PKG} cat shared_prefs/brawlzone-reader.xml')
