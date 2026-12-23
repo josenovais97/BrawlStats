@@ -34,6 +34,8 @@ class OnboardingActivity : AppCompatActivity() {
 
     private var tagSkipped = false
     private var tagSaved = false
+    /** The step lit last, so the page moves only when one is done. */
+    private var shownStep = 0
     private lateinit var tagField: EditText
     private lateinit var tagStatus: TextView
     private lateinit var nameSearch: NameSearch
@@ -244,6 +246,20 @@ class OnboardingActivity : AppCompatActivity() {
         for (id in listOf(R.id.onb_step1, R.id.onb_step2, R.id.onb_step3)) {
             findViewById<View>(id).alpha = if (id == current) 1f else 0.6f
         }
+        // A step done (2.5): the next one comes to the reader; on a small phone its button was below the screen.
+        if (shownStep != 0 && shownStep != current) {
+            val scroll = findViewById<ScrollView>(R.id.onb_scroll)
+            // After the page has settled: a finished step loses its button, and the new card may come in.
+            scroll.postDelayed({
+                if (isFinishing || isDestroyed) return@postDelayed
+                val box = android.graphics.Rect()
+                val step = findViewById<View>(current)
+                step.getDrawingRect(box)
+                scroll.offsetDescendantRectToMyCoords(step, box)
+                scroll.smoothScrollTo(0, (box.bottom + Ui.px(this, 24) - scroll.height + scroll.paddingBottom).coerceIn(0, maxOf(0, box.top - Ui.px(this, 12))))
+            }, 350)
+        }
+        shownStep = current
     }
 
     private fun badge(id: Int, number: String, done: Boolean) {
