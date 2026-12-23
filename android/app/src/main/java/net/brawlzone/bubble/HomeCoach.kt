@@ -53,7 +53,11 @@ internal fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) 
             }
         }.start()
     }
+    // The report already up stays while it is read again: the page used to jump on every refresh.
+    val report = box.findViewWithTag<View>("stuck")?.takeIf { box.getTag(R.id.home_coach) == tag }
+    box.setTag(R.id.home_coach, tag)
     box.removeAllViews()
+    report?.let { box.addView(it) }
     val lines = coachLines(season).toMutableList()
     // 2026-12-02: the brawler that beats the player most leads (Rivals; the bubble offers it as a ban).
     Rivals.nemesis(this, tag)?.let { n ->
@@ -69,7 +73,7 @@ internal fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) 
         }
     }
     if (lines.isEmpty()) {
-        box.visibility = View.GONE
+        box.visibility = if (report != null) View.VISIBLE else View.GONE
         return
     }
     box.visibility = View.VISIBLE

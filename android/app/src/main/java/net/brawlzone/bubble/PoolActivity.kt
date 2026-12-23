@@ -92,7 +92,7 @@ class PoolActivity : AppCompatActivity() {
             }
             else -> {
                 box.addView(Ui.text(this, getString(R.string.mapguide_offline), 14f, Ui.MUTED), gap(12))
-                box.addView(Ui.button(this, getString(R.string.panel_retry), gold = false) { load() }, gap(12))
+                box.addView(Ui.button(this, Ui.retry(this), gold = false) { load() }, gap(12))
             }
         }
         FeedView.gameType(this, box)
@@ -258,7 +258,7 @@ internal object PoolUi {
         setPadding(p, p, p, p)
         isClickable = true
         isFocusable = true
-        addView(Ui.icon(a, R.drawable.ic_brawlers, 38))
+        addView(Ui.icon(a, R.drawable.fk_map, 38))
         addView(
             Ui.column(a, 2).apply {
                 addView(Ui.text(a, a.getString(R.string.pool_title), 16f, bold = true, lines = 1))

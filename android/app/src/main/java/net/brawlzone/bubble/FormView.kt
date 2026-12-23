@@ -46,6 +46,14 @@ internal class FormView(activity: Activity, private val points: List<Double>) : 
     private val path = Path()
     private val area = Path()
     private val edge = Ui.px(activity, 7).toFloat()
+    /** Only the part of the scale the line uses, with the half-way mark always in it: a good run used to leave the lower half empty. */
+    private val low = (minOf(points.minOrNull() ?: 0.0, 0.5) - 0.1).coerceAtLeast(0.0)
+    private val high = (maxOf(points.maxOrNull() ?: 1.0, 0.5) + 0.05).coerceAtMost(1.0)
+    private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Ui.MUTED
+        textSize = 10.5f * activity.resources.displayMetrics.scaledDensity
+    }
+    private val halfText = BattleUi.percent(activity, 0.5)
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
         path.reset()
@@ -56,19 +64,21 @@ internal class FormView(activity: Activity, private val points: List<Double>) : 
         area.lineTo(x(points.lastIndex), y(0.5))
         area.lineTo(x(0), y(0.5))
         area.close()
-        val at = floatArrayOf(0f, 0.5f, 0.5f, 1f)
+        val middle = ((high - 0.5) / (high - low)).toFloat()
+        val at = floatArrayOf(0f, middle, middle, 1f)
         fun both(alpha: Int) = intArrayOf(BattleUi.WIN, BattleUi.WIN, BattleUi.LOSE, BattleUi.LOSE).map { (it and 0x00FFFFFF) or (alpha shl 24) }.toIntArray()
         stroke.shader = LinearGradient(0f, edge, 0f, h - edge, both(0xFF), at, Shader.TileMode.CLAMP)
         fill.shader = LinearGradient(0f, edge, 0f, h - edge, both(0x38), at, Shader.TileMode.CLAMP)
     }
 
     private fun x(i: Int) = edge + (width - 2 * edge) * i / (points.size - 1)
-    private fun y(p: Double) = edge + ((height - 2 * edge) * (1 - p)).toFloat()
+    private fun y(p: Double) = edge + ((height - 2 * edge) * (high - p) / (high - low)).toFloat()
 
     override fun onDraw(canvas: Canvas) {
         if (points.size < 2) return
         canvas.drawPath(area, fill)
         canvas.drawLine(edge, y(0.5), width - edge, y(0.5), half)
+        canvas.drawText(halfText, edge, y(0.5) + label.textSize * 1.15f, label)
         canvas.drawPath(path, stroke)
         dot.color = 0xFFFFFFFF.toInt()
         canvas.drawCircle(x(points.lastIndex), y(points.last()), edge * 0.85f, dot)
@@ -96,7 +106,7 @@ internal object FormUi {
                     contentDescription = a.getString(R.string.form_title)
                     layoutDirection = View.LAYOUT_DIRECTION_LTR
                 },
-                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(a, 118)),
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(a, 104)),
             )
             addView(Ui.text(a, a.getString(R.string.form_note, Form.RUN), 12.5f, Ui.MUTED))
         }

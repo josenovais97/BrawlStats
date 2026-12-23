@@ -170,6 +170,9 @@ internal object Ui {
             setOnClickListener { onTap() }
         }
 
+    /** "Tap to try again." for a button: the second half of the panel's own message, in every language. */
+    fun retry(context: Context): String = context.getString(R.string.panel_retry).substringAfterLast('\n').trim().trimEnd('.', '。')
+
     /** The game's drop shadow under large light letters. Dark letters on gold get none: it only smudged them (2.5). */
     fun shade(view: TextView, drop: Float) {
         val c = view.currentTextColor

@@ -87,7 +87,7 @@ class MapsActivity : AppCompatActivity() {
         if (d == null) {
             if (failed) {
                 box.addView(Ui.text(this, getString(R.string.mapguide_offline), 14f, Ui.MUTED))
-                box.addView(Ui.button(this, getString(R.string.panel_retry), gold = false) { load() })
+                box.addView(Ui.button(this, Ui.retry(this), gold = false) { load() })
             } else box.addView(Ui.skeleton(this, listOf(44, 44, 120, 120, 120)))
             FeedView.gameType(this, box)
             return
