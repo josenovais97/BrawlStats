@@ -207,6 +207,8 @@ object DraftLayout {
         val reasons: List<String>,
         /** The draft screen since late 2026 (team rows, see DraftRows); false for the old strip. */
         val rows: Boolean = false,
+        /** Where its left column was found; null for the old strip. */
+        val place: DraftRows.Place? = null,
     )
 
     /** Team panel colours, matched with a tolerance for compression. */
@@ -457,9 +459,9 @@ object DraftLayout {
      * the right colours are enough to be a strip; they are not enough to be a
      * draft, and a synthetic frame of exactly that passed the old detector.
      */
-    fun locate(frame: DraftCore.Image): Located {
+    fun locate(frame: DraftCore.Image, last: DraftRows.Place? = null): Located {
         // The current screen first; the strip below is the one before it.
-        DraftRows.locate(frame)?.let { return it }
+        DraftRows.locate(frame, last)?.let { return it }
         val reasons = ArrayList<String>()
         val w = frame.width
         if (w < 64 || frame.height < 64) return notFound(frame, listOf("frame too small"))

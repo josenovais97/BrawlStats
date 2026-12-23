@@ -403,8 +403,21 @@ class DraftVision(private val context: Context) {
 
     // ---- reading a frame ----------------------------------------------------
 
+    /** Where the draft's column stood in the last frame that had one, for a frame of the same size (DraftRows). */
+    private var lastPlace: DraftRows.Place? = null
+    private var placeW = 0
+    private var placeH = 0
+
     /** Whether the draft screen's own layout could be found in this frame. */
-    fun located(frame: DraftCore.Image) = DraftLayout.locate(frame)
+    fun located(frame: DraftCore.Image): DraftLayout.Located {
+        val at = DraftLayout.locate(frame, lastPlace.takeIf { frame.width == placeW && frame.height == placeH })
+        if (at.detected && at.place != null) {
+            lastPlace = at.place
+            placeW = frame.width
+            placeH = frame.height
+        }
+        return at
+    }
 
     /**
      * Reads one frame against the current snapshot.
@@ -414,7 +427,7 @@ class DraftVision(private val context: Context) {
      * than none. The caller reports the layout's own reasons instead.
      */
     fun read(frame: DraftCore.Image, mine: List<DraftCore.Rect> = emptyList()): Reading? {
-        val at = DraftLayout.locate(frame)
+        val at = located(frame)
         if (!at.detected) return null
         val t = tables
         val c = coverage
@@ -452,31 +465,34 @@ class DraftVision(private val context: Context) {
             slotCache[k] = sig to match
             return match
         }
+        // A nearly sure slot is looked at again just beside its spot; the old strip never needed it.
+        val near = if (rows) DraftRows.step(at.unit) else 0
         val bans = at.bans.mapIndexed { i, rect ->
             if (!c.bansReady) {
                 DraftCore.Match(null, 0f, 0f, DraftCore.Status.UNKNOWN, reason = "icons ${c.icons}/${c.expected}")
             } else slot("b$i", rect, DraftLayout.BAN_QUERIES) { qs ->
-                DraftCore.identify(
+                DraftCore.identifyNear(
                     frame, rect, qs, t.icons,
                     if (rows) DraftRows.BAN_MIN_SCORE else DraftLayout.BAN_MIN_SCORE,
                     if (rows) DraftRows.BAN_MIN_MARGIN else DraftLayout.BAN_MIN_MARGIN,
-                    DraftLayout.ICON_N,
+                    DraftLayout.ICON_N, near,
                 )
             }
         }
         val allies = at.allies.mapIndexed { i, rect ->
             if (rows) slot("a$i", rect, DraftRows.ROW_QUERIES, partial = true) { qs ->
-                DraftCore.identify(frame, rect, qs, t.portraits, DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN)
+                DraftCore.identifyNear(frame, rect, qs, t.portraits, DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN, step = near)
             } else slot("a$i", rect, DraftLayout.CARD_QUERIES) { qs ->
                 DraftCore.identify(frame, rect, qs, t.portraits, DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN)
             }
         }
         val enemies = at.enemies.mapIndexed { i, rect ->
             slot("e$i", rect, DraftLayout.CARD_QUERIES) { qs ->
-                DraftCore.identify(
+                DraftCore.identifyNear(
                     frame, rect, qs, t.portraits,
                     if (rows) DraftRows.CARD_MIN_SCORE else DraftLayout.CARD_MIN_SCORE,
                     if (rows) DraftRows.CARD_MIN_MARGIN else DraftLayout.CARD_MIN_MARGIN,
+                    step = near,
                 )
             }
         }
@@ -621,7 +637,7 @@ class DraftVision(private val context: Context) {
      */
     @Synchronized
     fun learnPlate(frame: DraftCore.Image, modeKey: String?, mapName: String?): Boolean {
-        val at = DraftLayout.locate(frame)
+        val at = located(frame)
         if (!at.detected || !at.plateFound) return false
         var any = false
         val plates = HashMap<String, HashMap<String, FloatArray>>()
@@ -684,7 +700,7 @@ class DraftVision(private val context: Context) {
         mine: List<DraftCore.Rect> = emptyList(),
     ): Boolean {
         val bans = kind == "bans"
-        val at = DraftLayout.locate(frame)
+        val at = located(frame)
         if (!at.detected) {
             Log.w(TAG, "learn refused: layout not verified (${at.reasons})")
             return false

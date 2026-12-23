@@ -374,6 +374,42 @@ object DraftCore {
     /** Above this share of near-black a slot is under our own overlay. */
     const val OCCLUDED_MIN_DARK = 0.55f
 
+    /** A slot scoring this without being named is looked at again a little to each side ([identifyNear]). */
+    const val NEAR_MIN_SCORE = 0.55f
+
+    private val NEAR = arrayOf(-1 to 0, 0 to -1, 0 to 1, 1 to 0, -1 to 1)
+
+    /**
+     * [identify], and when that is nearly sure, again [step] pixels to each
+     * side of the spot (2.5). The same slot stands a pixel or two off from one
+     * phone to the next and the player's own row is drawn a little larger, and
+     * a name at 0.84 in the right spot is a 0.72 two pixels away: not wrong,
+     * only empty. The surest answer counts, and only if no other spot names a
+     * different brawler.
+     */
+    fun identifyNear(
+        frame: Image,
+        region: Rect,
+        queries: Array<Crop>,
+        table: Map<Int, List<FloatArray>>,
+        minScore: Float,
+        minMargin: Float,
+        n: Int = N,
+        step: Int,
+    ): Match {
+        val first = identify(frame, region, queries, table, minScore, minMargin, n)
+        if (first.status != Status.UNKNOWN || first.best < NEAR_MIN_SCORE || step < 1) return first
+        var best: Match? = null
+        for ((dx, dy) in NEAR) {
+            val there = Rect(region.left + dx * step, region.top + dy * step, region.right + dx * step, region.bottom + dy * step)
+            val m = identify(frame, there, queries, table, minScore, minMargin, n)
+            if (m.status != Status.RECOGNIZED) continue
+            if (best != null && best.id != m.id) return first
+            if (best == null || m.margin > best.margin) best = m
+        }
+        return best ?: first
+    }
+
     /**
      * One region against a whole reference table.
      *

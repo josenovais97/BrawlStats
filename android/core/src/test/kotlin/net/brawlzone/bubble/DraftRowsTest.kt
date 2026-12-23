@@ -78,19 +78,19 @@ class DraftRowsTest {
             names = out
         }
 
-        private fun ban(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identify(
+        private fun ban(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identifyNear(
             f, at.bans[i], DraftLayout.BAN_QUERIES, DraftCoreTest.icons(),
-            DraftRows.BAN_MIN_SCORE, DraftRows.BAN_MIN_MARGIN, DraftLayout.ICON_N,
+            DraftRows.BAN_MIN_SCORE, DraftRows.BAN_MIN_MARGIN, DraftLayout.ICON_N, DraftRows.step(at.unit),
         )
 
-        private fun ally(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identify(
+        private fun ally(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identifyNear(
             f, at.allies[i], DraftRows.ROW_QUERIES, DraftCoreTest.portraits(),
-            DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN,
+            DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN, step = DraftRows.step(at.unit),
         )
 
-        private fun enemy(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identify(
+        private fun enemy(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identifyNear(
             f, at.enemies[i], DraftLayout.CARD_QUERIES, DraftCoreTest.portraits(),
-            DraftRows.CARD_MIN_SCORE, DraftRows.CARD_MIN_MARGIN,
+            DraftRows.CARD_MIN_SCORE, DraftRows.CARD_MIN_MARGIN, step = DraftRows.step(at.unit),
         )
     }
 
@@ -179,6 +179,101 @@ class DraftRowsTest {
                 assertTrue("$file at $h: map ${m.name}", m.name == null || m.name == map)
             }
         }
+    }
+
+    /**
+     * The same drafts as other phones show them (2.5). The game leaves a strip
+     * free on the left as wide as the camera cut-out, so the whole column
+     * stands further left or right, and 2.4, which read fixed places, found no
+     * draft on any phone but the one it was measured on. Every shape has to be
+     * read like the first, with nobody named wrong.
+     */
+    @Test
+    fun everyPhoneShape() {
+        class Shape(val name: String, val cut: Float = 0f, val barX: Float = 0f, val barY: Float = 0f, val tall: Float = 0f)
+        val shapes = listOf(
+            Shape("the camera on the other side", cut = 0.128f),
+            Shape("a small cut-out", cut = 0.045f),
+            Shape("a middling cut-out", cut = 0.085f),
+            Shape("a wider cut-out", cut = -0.030f),
+            Shape("one app shared, with bars", cut = 0.128f, barX = 0.05f, barY = 0.10f),
+            Shape("a tablet", cut = 0.128f, tall = 0.11f),
+            Shape("a foldable", cut = 0.100f, tall = 0.25f),
+        )
+        for (shape in shapes) {
+            val mythic = shaped("draft-rows-mythic.jpg", shape.cut, shape.barX, shape.barY, shape.tall)
+            val at = DraftLayout.locate(mythic)
+            assertTrue("${shape.name}: no draft found (${at.reasons})", at.detected && at.rows)
+            assertEquals(shape.name, listOf(HANK, EDGAR, MICO, PIERCE, PEARL, GROM), (0 until 6).map { ban(mythic, at, it).id })
+            assertEquals(shape.name, listOf(LILY, SPIKE, BROCK), (0 until 3).map { ally(mythic, at, it).id })
+            assertEquals(shape.name, listOf(RICO, null, null), (0 until 3).map { enemy(mythic, at, it).id })
+            assertEquals(shape.name, 1, DraftLayout.selfIndex(mythic, at))
+            assertEquals(shape.name, "Goldarm Gulch", DraftText.best(DraftText.mask(mythic, at.plateMap)!!, names).name)
+
+            for ((file, right) in listOf("draft-rows.jpg" to setOf(RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS), "draft-rows-prepick.jpg" to setOf(EDGAR))) {
+                val f = shaped(file, shape.cut, shape.barX, shape.barY, shape.tall)
+                val there = DraftLayout.locate(f)
+                assertTrue("${shape.name}, $file: no draft found", there.detected && there.rows)
+                val ids = (0 until 6).map { ban(f, there, it).id } + (0 until 3).map { ally(f, there, it).id } + (0 until 3).map { enemy(f, there, it).id }
+                assertTrue("${shape.name}, $file: wrong ${ids.filter { it != null && it !in right }}", ids.all { it == null || it in right })
+                assertTrue("${shape.name}, $file: only ${ids.count { it != null }} named", ids.count { it != null } >= if (right.size > 1) 7 else 2)
+            }
+        }
+    }
+
+    /** Where the column was last is kept while it has not moved, and trusted while something hides its edge. */
+    @Test
+    fun theColumnStaysPut() {
+        val f = shaped("draft-rows-mythic.jpg", 0.085f, 0f, 0f, 0f)
+        val place = DraftLayout.locate(f).place!!
+        assertTrue("the same place object is kept", DraftLayout.locate(f, place).place === place)
+        // A window of ours over the column's right edge, all the way down.
+        val covered = f.pixels.copyOf()
+        for (y in 0 until f.height) for (x in place.x(0.73f)..place.x(0.95f)) covered[y * f.width + x] = 0xFF203060.toInt()
+        val hidden = DraftCore.Image(covered, f.width, f.height)
+        assertNull("nothing to find it by", DraftRows.locate(hidden))
+        assertTrue("known from the frame before", DraftLayout.locate(hidden, place).rows)
+        // Another screen altogether is not a draft, wherever the last one was.
+        val other = DraftCore.Image(IntArray(f.pixels.size) { 0xFF1E2A44.toInt() }, f.width, f.height)
+        assertNull(DraftRows.locate(other, place))
+    }
+
+    /** A fixture cut or grown at its left edge, with black bars, or on a squarer screen. */
+    private fun shaped(file: String, cut: Float, barX: Float, barY: Float, tall: Float): DraftCore.Image {
+        val src = DraftCoreTest.frame(file)
+        var img = BufferedImage(src.width, src.height, BufferedImage.TYPE_INT_RGB)
+        img.setRGB(0, 0, src.width, src.height, src.pixels, 0, src.width)
+        val h = src.height
+        fun canvas(w: Int, high: Int, draw: (java.awt.Graphics2D) -> Unit): BufferedImage {
+            val out = BufferedImage(w, high, BufferedImage.TYPE_INT_RGB)
+            val g = out.createGraphics()
+            draw(g)
+            g.dispose()
+            return out
+        }
+        val c = Math.round(cut * h)
+        if (c > 0) img = img.getSubimage(c, 0, img.width - c, h)
+        if (c < 0) img = canvas(img.width - c, h) { g ->
+            g.drawImage(img, -c, 0, null)
+            g.drawImage(img.getSubimage(0, 0, 1, h), 0, 0, -c, h, null)
+        }
+        if (tall > 0f) {
+            val above = Math.round(tall * h * 0.4f)
+            val below = Math.round(tall * h * 0.6f)
+            img = canvas(img.width, h + above + below) { g ->
+                g.drawImage(img.getSubimage(0, 0, img.width, 1), 0, 0, img.width, above, null)
+                g.drawImage(img, 0, above, null)
+                g.drawImage(img.getSubimage(0, h - 1, img.width, 1), 0, above + h, img.width, below, null)
+            }
+        }
+        if (barX > 0f || barY > 0f) {
+            val bx = Math.round(barX * h)
+            val by = Math.round(barY * h)
+            img = canvas(img.width + 2 * bx, img.height + 2 * by) { g -> g.drawImage(img, bx, by, null) }
+        }
+        val px = IntArray(img.width * img.height)
+        img.getRGB(0, 0, img.width, img.height, px, 0, img.width)
+        return DraftCore.Image(px, img.width, img.height)
     }
 
     private fun scaled(src: DraftCore.Image, h: Int): DraftCore.Image {

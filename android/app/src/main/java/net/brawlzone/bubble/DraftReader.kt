@@ -880,7 +880,7 @@ class DraftReader(
         work.post {
             if (draftId != draft) return@post
             val image = lastImage ?: return@post
-            val at = DraftLayout.locate(image)
+            val at = vision.located(image)
             val slotThere = when (kind) {
                 "bans" -> at.bans
                 "allies" -> at.allies

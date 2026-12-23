@@ -8,14 +8,24 @@ package net.brawlzone.bubble
  * grid on the right and the mode/map plate at the top.
  *
  * Measured on a Pixel 10a (2424x1080, the game edge to edge) in Diamond
- * (bans, then a blind pick) and in Mythic (turn by turn). Everything is in
- * units of the game's height from its left edge: the left column is pinned
- * to the left and scales with height, and the grid takes the rest.
+ * (bans, then a blind pick) and in Mythic (turn by turn). Everything inside
+ * the column is in units of the game's height; where the column is, is found.
  *
- * Detection is a set of colour anchors (the red enemy panel between the
- * cards, the blue rows past the names) plus the card zone having detail.
- * When the game dims the screen for "YOUR BAN!" or "YOUR PICK!" the anchors
- * fail on purpose: nothing is read through the banner.
+ * Until 2.5 it was assumed: 2.4 read the draft only where a Pixel 10a held
+ * one way round has it. The game leaves a strip free on the left as wide as
+ * the phone's camera cut-out, so on a phone with another cut-out, or on the
+ * same phone turned the other way, the whole column stands somewhere else,
+ * and the reader said "waiting for a draft" all through one. Now [locate]
+ * looks for the column's slanted right edge on six bands (three blue rows,
+ * three heights of the red panel): they have to agree on one place, which
+ * only this screen does. A screen of another shape (a tablet, a foldable)
+ * also draws the column smaller; its size then comes from the two long lines
+ * it has, where the first row starts and where the red panel does.
+ *
+ * On top of that come colour anchors (the red panel between the cards, the
+ * blue rows past the names) and the card zone having detail. When the game
+ * dims the screen for "YOUR BAN!" or "YOUR PICK!" the colours fail on
+ * purpose: nothing is read through the banner.
  */
 object DraftRows {
     /** Each row's top edge and height. */
@@ -23,7 +33,7 @@ object DraftRows {
     private const val ROW_H = 0.187f
 
     /** The portrait box in a row: a square on the face, left of the level badge. */
-    private const val FACE_X = 0.225f
+    private const val FACE_X = 0.2235f
     private const val FACE_DY = 0.066f
     private const val FACE = 0.180f
 
@@ -47,6 +57,35 @@ object DraftRows {
     private const val PLATE_Y0 = 0.010f
     private const val PLATE_SPLIT = 0.058f
     private const val PLATE_Y1 = 0.100f
+    /** The plate's right end, and heights just under its text where it is one flat colour. */
+    private const val PLATE_RIGHT = 1.306f
+    private val PLATE_FLAT = floatArrayOf(0.097f, 0.100f, 0.103f)
+
+    /** The column's right edge, a slanted black line: where it is at [EDGE_Y], and its lean per unit down. */
+    private const val EDGE_X = 0.8141f
+    private const val EDGE_Y = 0.1325f
+    private const val EDGE_LEAN = 0.0677f
+
+    private fun edge(y: Float) = EDGE_X - EDGE_LEAN * (y - EDGE_Y)
+
+    /** Where that edge is clean: the top of each row (over the ban and the pick number), the red panel beside its cards. */
+    private class Band(val red: Boolean, val from: Float, val to: Float)
+
+    private val BANDS = arrayOf(
+        Band(false, 0.120f, 0.150f), Band(false, 0.318f, 0.336f), Band(false, 0.500f, 0.526f),
+        Band(true, 0.702f, 0.742f), Band(true, 0.850f, 0.905f), Band(true, 0.955f, 0.990f),
+    )
+    private const val LINES = 5
+
+    /** How far the column may stand from where a Pixel 10a has it: no cut-out at all to one twice as wide. */
+    private const val MAX_SHIFT = 0.20f
+
+    /** Bands agree when they are this close; recorded drafts are all within 0.002. */
+    private const val AGREE = 0.007f
+
+    /** The first row's top line, and from there to the red panel's. */
+    private const val FIRST_LINE = 0.1145f
+    private const val LINE_SPAN = 0.5795f
 
     /** Red panel showing between and beside the cards. */
     private val RED_AT = arrayOf(floatArrayOf(0.170f, 0.725f), floatArrayOf(0.376f, 0.850f), floatArrayOf(0.564f, 0.850f))
@@ -88,6 +127,9 @@ object DraftRows {
     const val CARD_MIN_SCORE = 0.75f
     const val CARD_MIN_MARGIN = 0.25f
 
+    /** How far to the side a nearly sure slot is looked at again (DraftCore.identifyNear), in pixels. */
+    fun step(unit: Int): Int = Math.round(unit * 0.0028f).coerceAtLeast(1)
+
     private fun red(p: Int): Boolean {
         val r = (p shr 16) and 0xFF
         val g = (p shr 8) and 0xFF
@@ -102,6 +144,9 @@ object DraftRows {
         return b >= 150 && b >= r + 100 && b >= g + 60
     }
 
+    /** The column's black outline, and the header above it. */
+    private fun black(p: Int): Boolean = ((p shr 16) and 0xFF) <= 40 && ((p shr 8) and 0xFF) <= 40 && (p and 0xFF) <= 48
+
     /** Most of a small patch around (x, y) passes [test]. */
     private fun patch(frame: DraftCore.Image, x: Int, y: Int, r: Int, test: (Int) -> Boolean): Boolean {
         var yes = 0
@@ -114,25 +159,225 @@ object DraftRows {
         return all > 0 && yes * 10 >= all * 8
     }
 
-    /** The new draft screen, or null when the frame is not one. */
-    fun locate(frame: DraftCore.Image): DraftLayout.Located? {
+    /**
+     * Where the column is in a frame: [unit] is the height it is drawn for,
+     * in pixels, and ([left], [top]) the corner everything is measured from.
+     */
+    class Place(val unit: Float, val left: Float, val top: Float) {
+        fun x(u: Float) = Math.round(left + u * unit)
+        fun y(u: Float) = Math.round(top + u * unit)
+
+        /** The same place, give or take a pixel or two: the column does not move during a draft. */
+        fun near(o: Place) = kotlin.math.abs(unit - o.unit) <= unit * 0.004f &&
+            kotlin.math.abs(left - o.left) <= unit * 0.004f && kotlin.math.abs(top - o.top) <= unit * 0.004f
+    }
+
+    /** A place the column could be, and how many bands and lines said so. */
+    private class Guess(val place: Place, val bands: Int, val lines: Int)
+
+    /**
+     * The column in this frame, or null. The phone's own size first (the game
+     * edge to edge, whatever the cut-out), then any size its lines allow; the
+     * colours between the cards and past the names have to be there as well.
+     */
+    fun find(frame: DraftCore.Image): Place? {
         if (frame.width < 64 || frame.height < 64) return null
         val content = DraftLayout.contentRect(frame)
         val h = content.height.toFloat()
-        if (h < 64 || content.width < h * 1.2f) return null
-        val left = content.left.toFloat()
-        val top = content.top.toFloat()
-        fun px(u: Float) = Math.round(left + u * h)
-        fun py(u: Float) = Math.round(top + u * h)
-        val r = (h * 0.006f).toInt().coerceAtLeast(2)
+        if (h < 64 || content.width < h * 1.05f) return null
+        fun sure(g: Guess) = anchors(frame, g.place, RED_AT, ::red) >= 2 && anchors(frame, g.place, BLUE_AT, ::blue) >= 2
+        var best = if (content.width < h * 1.2f) null else column(frame, content, h, content.top.toFloat())?.takeIf { it.bands >= 4 && sure(it) }
+        if (best != null && best.bands >= 5) return best.place
+        for ((unit, top) in lines(frame, content)) {
+            if (kotlin.math.abs(unit - h) <= h * 0.012f) continue
+            val g = column(frame, content, unit, top) ?: continue
+            if (g.bands < 5 || !sure(g)) continue
+            if (best == null || g.bands > best.bands || (g.bands == best.bands && g.lines > best.lines)) best = g
+        }
+        return best?.place
+    }
 
-        for (a in RED_AT) if (!patch(frame, px(a[0]), py(a[1]), r, ::red)) return null
-        for (a in BLUE_AT) if (!patch(frame, px(a[0]), py(a[1]), r, ::blue)) return null
+    /**
+     * The column's right edge at one size: every band's lines say how far from
+     * its usual place they meet panel colour and then black, and the shift most
+     * bands agree on is the column's. Two of the blue and two of the red ones
+     * at the very least.
+     */
+    private fun column(frame: DraftCore.Image, content: DraftCore.Rect, unit: Float, top: Float): Guess? {
+        val w = frame.width
+        val shifts = FloatArray(400)
+        val band = IntArray(400)
+        var n = 0
+        val inside = (unit * 0.012f).toInt().coerceAtLeast(3)
+        val outline = (unit * 0.016f).toInt().coerceAtLeast(3)
+        val dark = (unit * 0.008f).toInt().coerceAtLeast(3)
+        for ((b, at) in BANDS.withIndex()) for (l in 0 until LINES) {
+            val v = at.from + (at.to - at.from) * l / (LINES - 1)
+            val y = Math.round(top + v * unit)
+            if (y < 0 || y >= frame.height) continue
+            val row = y * w
+            val from = Math.round(content.left + (edge(v) - MAX_SHIFT) * unit).coerceAtLeast(content.left + inside)
+            val to = Math.round(content.left + (edge(v) + MAX_SHIFT) * unit).coerceAtMost(content.right - outline - dark - 1)
+            var x = from
+            while (x < to && n < shifts.size) {
+                fun panel(xx: Int): Boolean { val p = frame.pixels[row + xx]; return if (at.red) red(p) else blue(p) }
+                if (!panel(x) || panel(x + 1)) { x++; continue }
+                // Panel colour up to here,
+                var yes = 0
+                for (k in 0 until inside) if (panel(x - k)) yes++
+                if (yes * 100 < inside * 85) { x++; continue }
+                // then black, right away or past the outline of the player's own row.
+                var e = x + 1
+                while (e <= x + outline && !black(frame.pixels[row + e])) e++
+                var blacks = 0
+                for (k in 0 until dark) if (black(frame.pixels[row + e + k])) blacks++
+                if (e <= x + outline && blacks * 10 >= dark * 8) {
+                    shifts[n] = (x - content.left) / unit - edge(v)
+                    band[n] = b
+                    n++
+                }
+                x++
+            }
+        }
+        var best: FloatArray? = null
+        var bestBands = 0
+        for (i in 0 until n) {
+            var seen = 0
+            var count = 0
+            for (j in 0 until n) if (kotlin.math.abs(shifts[j] - shifts[i]) <= AGREE) { seen = seen or (1 shl band[j]); count++ }
+            val blues = Integer.bitCount(seen and 0b000111)
+            val reds = Integer.bitCount(seen and 0b111000)
+            if (blues < 2 || reds < 2) continue
+            if (blues + reds > bestBands || (blues + reds == bestBands && count > (best?.size ?: 0))) {
+                bestBands = blues + reds
+                val same = FloatArray(count)
+                var k = 0
+                for (j in 0 until n) if (kotlin.math.abs(shifts[j] - shifts[i]) <= AGREE) same[k++] = shifts[j]
+                best = same
+            }
+        }
+        val same = best ?: return null
+        same.sort()
+        val shift = same[same.size / 2].let { if (kotlin.math.abs(it) < 0.003f) 0f else it }
+        return Guess(Place(unit, content.left + shift * unit, top), bestBands, same.size)
+    }
+
+    /**
+     * Sizes the column could be drawn at on a screen of another shape: from
+     * where the first row starts under the black header to where the red panel
+     * does, both of them lines most of the column wide. Best first.
+     */
+    private fun lines(frame: DraftCore.Image, content: DraftCore.Rect): List<Pair<Float, Float>> {
+        val h = content.height
+        val x0 = content.left + h / 20
+        val x1 = (content.left + h).coerceAtMost(content.right)
+        val step = (h / 100).coerceAtLeast(1)
+        val blues = IntArray(h)
+        val reds = IntArray(h)
+        fun starts(out: IntArray, before: Int, after: Int, test: (Int) -> Boolean) {
+            val gap = (h * 0.004f).toInt().coerceAtLeast(1)
+            var x = x0
+            while (x < x1) {
+                var y = before + gap
+                while (y < h - after) {
+                    fun p(v: Int) = frame.pixels[(content.top + v) * frame.width + x]
+                    if (!test(p(y)) || test(p(y - 1))) { y++; continue }
+                    var yes = 0
+                    for (k in 0 until after) if (test(p(y + k))) yes++
+                    var dark = 0
+                    for (k in 1..before) if (black(p(y - gap - k))) dark++
+                    if (yes * 10 >= after * 9 && dark * 10 >= before * 8) { out[y]++; y += after } else y++
+                }
+                x += step
+            }
+        }
+        starts(blues, (h * 0.02f).toInt().coerceAtLeast(2), (h * 0.02f).toInt().coerceAtLeast(2)) { blue(it) || cream(it) }
+        starts(reds, (h * 0.006f).toInt().coerceAtLeast(2), (h * 0.03f).toInt().coerceAtLeast(2), ::red)
+        fun strongest(v: IntArray): List<Pair<Int, Int>> = (1 until h - 1)
+            .map { it to v[it - 1] + v[it] + v[it + 1] }
+            .filter { it.second >= 8 }
+            .sortedByDescending { it.second }
+            .take(6)
+        val found = ArrayList<Triple<Float, Float, Int>>()
+        for ((a, na) in strongest(blues)) for ((b, nb) in strongest(reds)) {
+            val unit = (b - a) / LINE_SPAN
+            if (unit < 0.55f * h || unit > 1.06f * h) continue
+            found += Triple(unit, content.top + a - FIRST_LINE * unit, na + nb)
+        }
+        return found.sortedByDescending { it.third }.take(8).map { it.first to it.second }
+    }
+
+    /**
+     * How far right of its usual place the mode and map plate is, in units.
+     * It hangs off the column on every phone seen so far; its flat strip under
+     * the text says so, or says where it is instead.
+     */
+    private fun plateShift(frame: DraftCore.Image, at: Place): Float {
+        val ends = ArrayList<Float>(3)
+        val from = at.x(0.80f).coerceAtLeast(0)
+        val to = at.x(2.20f).coerceAtMost(frame.width - 1)
+        for (v in PLATE_FLAT) {
+            val y = at.y(v)
+            if (y < 0 || y >= frame.height) continue
+            val row = y * frame.width
+            var x = from
+            var bestLength = 0
+            var bestEnd = 0
+            while (x < to) {
+                val c = frame.pixels[row + x]
+                if (!vivid(c)) { x++; continue }
+                var e = x
+                while (e + 1 <= to && close(c, frame.pixels[row + e + 1])) e++
+                if (e - x > bestLength) { bestLength = e - x; bestEnd = e }
+                x = e + 1
+            }
+            if (bestLength >= at.unit * 0.30f && bestLength <= at.unit * 0.60f) ends += (bestEnd - at.left) / at.unit
+        }
+        if (ends.size < 2) return 0f
+        ends.sort()
+        if (ends.last() - ends.first() > 0.012f) return 0f
+        val shift = ends[ends.size / 2] - PLATE_RIGHT
+        return if (kotlin.math.abs(shift) < 0.006f) 0f else shift
+    }
+
+    private fun vivid(p: Int): Boolean {
+        val r = (p shr 16) and 0xFF
+        val g = (p shr 8) and 0xFF
+        val b = p and 0xFF
+        val top = maxOf(r, g, b)
+        return top >= 100 && top - minOf(r, g, b) >= 60
+    }
+
+    private fun close(a: Int, b: Int): Boolean =
+        kotlin.math.abs(((a shr 16) and 0xFF) - ((b shr 16) and 0xFF)) <= 36 &&
+            kotlin.math.abs(((a shr 8) and 0xFF) - ((b shr 8) and 0xFF)) <= 36 &&
+            kotlin.math.abs((a and 0xFF) - (b and 0xFF)) <= 36
+
+    /** How many of [spots] show [test]'s colour. */
+    private fun anchors(frame: DraftCore.Image, at: Place, spots: Array<FloatArray>, test: (Int) -> Boolean): Int {
+        val r = (at.unit * 0.006f).toInt().coerceAtLeast(2)
+        return spots.count { patch(frame, at.x(it[0]), at.y(it[1]), r, test) }
+    }
+
+    /**
+     * The new draft screen, or null when the frame is not one. [last] is where
+     * the column was in the frame before (same capture): kept when it has not
+     * really moved, so the slots stay on the same pixels, and good enough by
+     * itself while a window of ours hides the edge, if every anchor shows.
+     */
+    fun locate(frame: DraftCore.Image, last: Place? = null): DraftLayout.Located? {
+        val found = find(frame)
+        val at = when {
+            found == null -> last ?: return null
+            last != null && last.near(found) -> last
+            else -> found
+        }
+        if (found == null && (anchors(frame, at, RED_AT, ::red) < RED_AT.size || anchors(frame, at, BLUE_AT, ::blue) < BLUE_AT.size)) return null
 
         fun box(cx: Float, cy: Float, side: Float): DraftCore.Rect {
-            val half = side * h / 2f
-            val x = left + cx * h
-            val y = top + cy * h
+            val half = side * at.unit / 2f
+            val x = at.left + cx * at.unit
+            val y = at.top + cy * at.unit
             return DraftCore.Rect(Math.round(x - half), Math.round(y - half), Math.round(x + half), Math.round(y + half))
         }
 
@@ -143,7 +388,7 @@ object DraftRows {
         for (i in 0 until 3) bans += box(ENEMY_BAN_X[i], ENEMY_BAN_Y, ENEMY_BAN)
         // The row's top and bottom edges: where the game outlines the player's own row.
         val edges = ROW_TOP.map {
-            DraftCore.Rect(px(0.30f), py(it), px(0.70f), py(it + ROW_H))
+            DraftCore.Rect(at.x(0.30f), at.y(it), at.x(0.70f), at.y(it + ROW_H))
         }
 
         val reasons = ArrayList<String>()
@@ -151,26 +396,27 @@ object DraftRows {
         for (rect in allies + enemies) if (DraftCore.detail(frame, rect) >= DraftCore.MIN_DETAIL) textured++
         if (textured < 2) reasons += "card zone is flat ($textured/6 textured)"
 
-        val plateText = DraftCore.Rect(px(PLATE_X0), py(PLATE_Y0), px(PLATE_X1), py(PLATE_Y1))
-        val plateMode = DraftCore.Rect(px(PLATE_X0), py(PLATE_Y0), px(PLATE_X1), py(PLATE_SPLIT))
-        val plateMap = DraftCore.Rect(px(PLATE_X0), py(PLATE_SPLIT), px(PLATE_X1), py(PLATE_Y1))
+        val slide = plateShift(frame, at)
+        fun plate(y0: Float, y1: Float) = DraftCore.Rect(at.x(PLATE_X0 + slide), at.y(y0), at.x(PLATE_X1 + slide), at.y(y1))
+        val plateMap = plate(PLATE_SPLIT, PLATE_Y1)
 
         return DraftLayout.Located(
             bans = bans,
             allies = allies,
             enemies = enemies,
             allyLabels = edges,
-            plateText = plateText,
-            plateMode = plateMode,
+            plateText = plate(PLATE_Y0, PLATE_Y1),
+            plateMode = plate(PLATE_Y0, PLATE_SPLIT),
             plateMap = plateMap,
-            content = content,
-            unit = h.toInt(),
+            content = DraftLayout.contentRect(frame),
+            unit = at.unit.toInt(),
             seam = 0,
             plateFound = DraftText.mask(frame, plateMap) != null,
             detected = reasons.isEmpty(),
             confidence = if (reasons.isEmpty()) 1f else 0.8f,
             reasons = reasons,
             rows = true,
+            place = at,
         )
     }
 
