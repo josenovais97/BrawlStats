@@ -1,0 +1,341 @@
+"""Checks the draft reader (Bubble 2.4) end to end on an emulator.
+
+Android's screen-share question, the capture, the read loop and the board in
+the panel. There is no game here: the test build's backdrop screen
+(FilmBackdropActivity) shows a draft screenshot, the core module's fixture
+with the player names scrambled, and the screen is set to that screenshot's
+own size so the capture is the picture. Results in out/result.txt.
+"""
+import json, os, re, subprocess, time
+from xml.etree import ElementTree as ET
+
+PKG = 'net.brawlzone.bubble.test'
+APP = 'net.brawlzone.bubble'
+SVC = f'{PKG}/{APP}.BubbleService'
+BACK = f'{PKG}/{APP}.FilmBackdropActivity'
+OUT = 'out'
+HERE = 'deploy/app-footage'
+T0 = time.time()
+RESULTS = []
+
+RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS = 16000004, 16000043, 16000030, 16000091, 16000011, 16000086, 16000111
+LILY, SPIKE, BROCK, HANK, MICO, PIERCE, PEARL, GROM = 16000081, 16000005, 16000003, 16000069, 16000075, 16000099, 16000072, 16000048
+# The game's draft screen since late 2026, from a Pixel 10a, names scrambled, padded to this screen's shape.
+# Diamond, Gem Grab on Undermine: our rows Mortis, Shade, Thunder Frogs; bans Rico, Edgar, Emz / Emz, Lumi, Edgar.
+DIAMOND = {RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS}
+# Mythic, Knockout on Goldarm Gulch: Lily, Spike, Brock; their Rico; bans Hank, Edgar, Mico / Pierce, Pearl, Grom.
+MYTHIC = {LILY, SPIKE, BROCK, RICO, HANK, EDGAR, MICO, PIERCE, PEARL, GROM}
+# The Ranked maps as the panel sends them.
+MAPS = json.dumps([
+    {'mode': 'knockout', 'maps': ['Out in the Open', 'Flaring Phoenix', 'New Horizons', 'Goldarm Gulch']},
+    {'mode': 'bounty', 'maps': ['Hideout', 'Dry Season', 'Shooting Star', 'Layer Cake']},
+    {'mode': 'brawlBall', 'maps': ['Center Stage', 'Sneaky Fields', 'Triple Dribble', 'Pinball Dreams']},
+    {'mode': 'gemGrab', 'maps': ['Gem Fort', 'Hard Rock Mine', 'Double Swoosh', 'Undermine']},
+    {'mode': 'heist', 'maps': ['Hot Potato', 'Bridge Too Far', 'Kaboom Canyon', 'Safe Zone']},
+    {'mode': 'hotZone', 'maps': ['Dueling Beetles', 'Open Business', 'Ring of Fire', 'Parallel Plays']},
+], separators=(',', ':'))
+
+
+def adb(*a, raw=False, t=60):
+    r = subprocess.run(['adb', *a], capture_output=True, timeout=t)
+    return r.stdout if raw else r.stdout.decode('utf-8', 'replace')
+
+
+def sh(cmd, t=60):
+    return adb('shell', cmd, t=t)
+
+
+def say(*a):
+    print(time.strftime('%H:%M:%S'), round(time.time() - T0), *a, flush=True)
+
+
+def result(name, ok, detail=''):
+    RESULTS.append(f"{'PASS' if ok else 'FAIL'} {name} {detail}".strip())
+    say('RESULT', RESULTS[-1])
+
+
+def shot(name):
+    png = adb('exec-out', 'screencap', '-p', raw=True)
+    if len(png) > 2000:
+        open(f'{OUT}/{name}.png', 'wb').write(png)
+    say('shot', name, len(png))
+
+
+def nodes():
+    for _ in range(3):
+        sh('rm -f /sdcard/u.xml')
+        sh('uiautomator dump /sdcard/u.xml >/dev/null 2>&1', t=25)
+        x = adb('exec-out', 'cat', '/sdcard/u.xml')
+        try:
+            return list(ET.fromstring(x[x.index('<?xml'):] if '<?xml' in x else x).iter('node'))
+        except Exception:
+            time.sleep(1)
+    return []
+
+
+def texts(name):
+    ns = nodes()
+    lines = [f"{n.get('class')} | {n.get('resource-id')} | {n.get('text')} | {n.get('content-desc')} | {n.get('bounds')}" for n in ns]
+    open(f'{OUT}/{name}.txt', 'w').write('\n'.join(lines))
+    return ns
+
+
+def centre(n):
+    a, b, c, d = map(int, re.findall(r'-?\d+', n.get('bounds')))
+    return (a + c) // 2, (b + d) // 2
+
+
+def tap_node(n, wait=1.8):
+    x, y = centre(n)
+    sh(f'input tap {x} {y}')
+    time.sleep(wait)
+
+
+def find(ns, *words, cls=None):
+    for w in words:
+        for n in ns:
+            if cls and n.get('class') != cls:
+                continue
+            label = ((n.get('text') or '') + ' ' + (n.get('content-desc') or '')).strip().lower()
+            if label == w.lower() or (len(w) > 6 and w.lower() in label):
+                return n
+    return None
+
+
+def put(local, path):
+    name = os.path.basename(path)
+    adb('push', local, f'/data/local/tmp/{name}', t=120)
+    out = sh(f'chmod 644 /data/local/tmp/{name}; run-as {PKG} mkdir -p {os.path.dirname(path)}; run-as {PKG} cp /data/local/tmp/{name} {path} && echo in')
+    say('put', path, out.strip()[-20:])
+
+
+def prefs(name, body):
+    xml = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n" + body + '\n</map>\n'
+    open(f'{name}.xml', 'w').write(xml)
+    put(f'{name}.xml', f'shared_prefs/{name}.xml')
+
+
+def payloads():
+    log = adb('logcat', '-d', '-v', 'time', '-s', 'BrawlZoneReader:*', t=60)
+    out = []
+    for line in log.splitlines():
+        m = re.search(r'payload (\{.*\})\s*$', line)
+        if m:
+            try:
+                out.append(json.loads(m.group(1)))
+            except Exception:
+                pass
+    return out
+
+
+def wait_payload(test, limit):
+    end = time.time() + limit
+    while time.time() < end:
+        for p in reversed(payloads()):
+            if test(p):
+                return p
+        time.sleep(3)
+    ps = payloads()
+    return None if not ps else {'last': ps[-1]}
+
+
+def service_types():
+    d = sh(f'dumpsys activity services {PKG}', t=60)
+    m = re.findall(r'(?:foregroundServiceType|types)=\S+', d)
+    return ' '.join(sorted(set(m)))[:300]
+
+
+# ------------------------------------------------------------------ setup
+adb('wait-for-device', t=120)
+say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
+sh('settings put system firebase.test.lab true')
+sh(f'appops set {PKG} SYSTEM_ALERT_WINDOW allow')
+sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
+sh('settings put global stay_on_while_plugged_in 3; input keyevent 82; svc power stayon true')
+sh('settings put secure immersive_mode_confirmations confirmed')
+sh('cmd uimode night yes')
+adb('logcat', '-c')
+
+# The screen at the screenshot's size: 1560x720 in landscape, at the same dp size as before.
+sh('wm size 720x1560; wm density 280')
+sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1')
+time.sleep(3)
+say('screen', sh('wm size').strip().replace('\n', ' '), sh('wm density').strip().replace('\n', ' '))
+
+put(f'{HERE}/draft-rows.png', 'files/backdrop.png')
+prefs('brawlzone-reader', '<boolean name="on" value="true" /><string name="rank">mythic</string>')
+# 2.5: the map guide and Outdraft's numbers, as the phone keeps them (the site refuses the emulator).
+put(f'{HERE}/maps-mythic.json', 'files/maps-mythic-en.json')
+put(f'{HERE}/outdraft-mythic.json', 'files/outdraft-mythic-en.json')
+
+sh(f'am start -W -n {BACK}', t=60)
+time.sleep(3)
+shot('01_backdrop')
+
+# ------------------------------------------------------------------ the question
+sh(f'am start-foreground-service -n {SVC}')
+time.sleep(7)
+shot('02_explain')
+ns = texts('02_explain')
+go = find(ns, 'Continue')
+result('explanation shown first', go is not None)
+if go is not None:
+    tap_node(go, wait=3)
+shot('03_android')
+ns = texts('03_android')
+# Android 14: one app or the entire screen. The entire screen, as on Android 10-13.
+spin = next((n for n in ns if n.get('class') == 'android.widget.Spinner'), None)
+if spin is not None:
+    tap_node(spin, wait=2)
+    ns = texts('03b_options')
+    whole = find(ns, 'Entire screen', 'Share entire screen', 'entire screen')
+    if whole is not None:
+        tap_node(whole, wait=2)
+    ns = texts('03c_chosen')
+    shot('03c_chosen')
+start = find(ns, 'Start', 'Share screen', 'Start now', 'Start recording')
+result('Android asked to share the screen', start is not None)
+if start is not None:
+    tap_node(start, wait=4)
+shot('04_after_yes')
+
+started = wait_payload(lambda p: p.get('status') in ('preparing', 'waiting', 'draft'), 60)
+result('session started', bool(started) and 'last' not in started, json.dumps(started)[:300])
+types = service_types()
+bits = [int(x, 16) for x in re.findall(r'types=(?:0x)?([0-9a-fA-F]+)', types)]
+# 0x20 is FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION.
+result('foreground with the capture type', any(b & 0x20 for b in bits) or 'mediaProjection' in types, types)
+
+# The map list, as the panel hands it over (the panel's page cannot load here).
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es json '{MAPS}'")
+
+
+def wrong_ids(right):
+    # Every id any payload so far named that is not on the board. The bar is none, ever.
+    bad = set()
+    for q in payloads():
+        for i in (q.get('bans') or []) + (q.get('allies') or []) + (q.get('enemies') or []):
+            if i is not None and i not in right:
+                bad.add(i)
+    return bad
+
+
+# ------------------------------------------------------------------ the read
+p = wait_payload(lambda p: p.get('status') == 'draft' and MORTIS in (p.get('allies') or []), 240)
+ok = bool(p) and 'last' not in p
+result('draft read', ok, json.dumps(p)[:400])
+if ok:
+    # A sure read shows at once; the rest follow on the second look. The whole board within 10 s.
+    first = time.time()
+    full = wait_payload(lambda q: q.get('draft') == p.get('draft') and all(x in (q.get('allies') or []) for x in (MORTIS, SHADE))
+                        and all(b in (q.get('bans') or []) for b in (EDGAR, EMZ, LUMI)) and q.get('map') == 'Undermine', 10)
+    if full and 'last' not in full:
+        p = full
+        say('whole board %.1f s after the first pick showed' % (time.time() - first))
+    allies, bans = p.get('allies') or [], p.get('bans') or []
+    result('allies Mortis + Shade', MORTIS in allies and SHADE in allies, str(allies))
+    say('third row (Thunder Frogs, or empty):', allies[2:] if len(allies) > 2 else None)
+    result('bans Edgar, Emz, Lumi', all(b in bans for b in (EDGAR, EMZ, LUMI)), str(bans))
+    result('map Undermine, Gem Grab', p.get('map') == 'Undermine' and p.get('mode') == 'gemGrab', f"{p.get('map')} {p.get('mode')}")
+    result('your row', p.get('self') == 1, str(p.get('self')))
+    bad = wrong_ids(DIAMOND)
+    result('no wrong brawler', not bad, str(sorted(bad)))
+time.sleep(4)
+shot('05_read')
+
+# ------------------------------------------------------------------ the panel
+sh(f'am startservice -n {SVC} -a {APP}.OPEN_PANEL --es tab draft')
+time.sleep(14)
+shot('06_panel_draft')
+ns = texts('06_panel_draft')
+labels = ' '.join(((n.get('text') or '') + ' ' + (n.get('content-desc') or '')) for n in ns)
+# Cloudflare keeps the panel's page from the emulator, so its line is only noted; the window is still there.
+say('panel text:', re.sub(r'\s+', ' ', labels)[:300])
+# Reading under the open panel must never change what was read.
+time.sleep(8)
+q = payloads()[-1] if payloads() else {}
+result('board kept with the panel open', bool(p) and 'last' not in p and set(x for x in q.get('allies', []) if x) >= set(x for x in p.get('allies', []) if x), json.dumps(q)[:300])
+sh(f'am startservice -n {SVC} -a {APP}.TOGGLE_PANEL')
+time.sleep(4)
+shot('06b_panel_closed')
+
+# ------------------------------------------------------------------ the screen locking and back
+sh('input keyevent 26')
+time.sleep(6)
+sh('input keyevent 224; wm dismiss-keyguard')
+time.sleep(5)
+sh(f'am start -W -n {BACK}', t=60)
+time.sleep(6)
+shot('07_after_lock')
+last = payloads()[-1] if payloads() else {}
+say('after the lock:', json.dumps(last)[:300])
+# Back on the same draft within seconds: the same draft, its board kept, status "draft" again.
+result('same draft after the lock', last.get('status') == 'draft' and last.get('draft') == (p or {}).get('draft') and SHADE in (last.get('allies') or []), json.dumps(last)[:300])
+
+# ------------------------------------------------------------------ a new draft
+# Away from the draft for 25 s (the home screen), then another draft: the
+# board starts again and reads the new one (the Mythic board, turn by turn).
+seen_before = max([q.get('draft', 0) for q in payloads()] or [0])
+sh('input keyevent 3')
+time.sleep(26)
+put(f'{HERE}/draft-rows-mythic.png', 'files/backdrop.png')
+n_before = len(payloads())
+sh(f'am start -W -n {BACK} -f 0x10008000', t=60)
+# The panel open over the new draft from the start: it stands on the map plate,
+# so the map can only come from the reader's quick look without our windows.
+sh(f'am startservice -n {SVC} -a {APP}.OPEN_PANEL --es tab draft')
+p2 = wait_payload(lambda q: q.get('draft', 0) > seen_before and q.get('status') == 'draft' and LILY in (q.get('allies') or []), 90)
+ok2 = bool(p2) and 'last' not in p2
+result('new draft read', ok2, json.dumps(p2)[:400])
+if ok2:
+    # The earlier draft's picks (Mortis, Shade) must not carry over.
+    result('new draft starts clean', not ({MORTIS, SHADE} & set(p2.get('allies') or [])), str(p2.get('allies')) + ' ' + str(p2.get('bans')))
+    full2 = wait_payload(lambda q: q.get('draft') == p2.get('draft') and all(x in (q.get('allies') or []) for x in (LILY, SPIKE, BROCK))
+                         and RICO in (q.get('enemies') or []) and q.get('map') == 'Goldarm Gulch', 20)
+    if full2 and 'last' not in full2:
+        p2 = full2
+    result('Mythic board: Lily, Spike, Brock, their Rico', all(x in (p2.get('allies') or []) for x in (LILY, SPIKE, BROCK)) and RICO in (p2.get('enemies') or []), json.dumps(p2)[:300])
+    result('map Goldarm Gulch, Knockout, with the panel over it', p2.get('map') == 'Goldarm Gulch' and p2.get('mode') == 'knockout', f"{p2.get('map')} {p2.get('mode')}")
+    shot('08b_panel_over_new_draft')
+    later = [q for q in payloads()[n_before:] if q.get('draft', 0) > seen_before]
+    bad2 = set(i for q in later for i in (q.get('bans') or []) + (q.get('allies') or []) + (q.get('enemies') or []) if i is not None and i not in MYTHIC)
+    result('no wrong brawler in the new draft', not bad2, str(sorted(bad2)))
+    maps_seen = set(q.get('map') for q in payloads() if q.get('map'))
+    result('no wrong map', maps_seen <= {'Undermine', 'Goldarm Gulch'}, str(maps_seen))
+sh(f'am startservice -n {SVC} -a {APP}.TOGGLE_PANEL')
+time.sleep(5)
+shot('08_new_draft')
+sh('input keyevent 3')
+time.sleep(5)
+shot('09_home_no_strip')
+
+# ------------------------------------------------------------------ the app's new pages (2.5)
+sh(f'am stopservice -n {SVC}')
+sh('wm size reset; wm density reset; settings put system user_rotation 0')
+time.sleep(3)
+for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderActivity', 0)):
+    say(sh(f'run-as {PKG} am start --user 0 -n {PKG}/{APP}.{act}').strip()[-200:])
+    time.sleep(6)
+    shot(name)
+    ns = texts(name)
+    result(f'{act} opened', any(n.get('package') == PKG for n in ns), '')
+    if taps:
+        m = find(ns, 'Undermine', 'New Horizons', 'Out In The Open')
+        if m is not None:
+            tap_node(m, wait=4)
+            shot(name + '_open')
+    if act == 'ReaderActivity':
+        time.sleep(9)
+        shot(name + '_demo')
+    sh('input swipe 540 1700 540 500 300')
+    time.sleep(2)
+    shot(name + '_down')
+
+# ------------------------------------------------------------------ crashes and the log
+crash = adb('logcat', '-d', '-b', 'crash', t=60)
+result('no crash', PKG not in crash and APP not in crash, crash[-600:].replace('\n', ' | '))
+open(f'{OUT}/crash.txt', 'w').write(crash)
+open(f'{OUT}/live.txt', 'w').write(adb('logcat', '-d', '-v', 'time', t=120))
+open(f'{OUT}/result.txt', 'w').write('\n'.join(RESULTS) + '\n')
+sh('wm size reset; wm density reset')
+say('done', len([r for r in RESULTS if r.startswith('PASS')]), 'of', len(RESULTS), 'passed')
