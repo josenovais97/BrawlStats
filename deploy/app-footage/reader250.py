@@ -154,7 +154,41 @@ sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
 sh('settings put global stay_on_while_plugged_in 3; input keyevent 82; svc power stayon true')
 sh('settings put secure immersive_mode_confirmations confirmed')
 sh('cmd uimode night yes')
+# Play updating Play Services mid-run kills every app that uses it.
+say(sh('pm disable-user --user 0 com.android.vending').strip())
 adb('logcat', '-c')
+
+# ------------------------------------------------------------------ the app's new pages (2.5)
+sh('settings put system accelerometer_rotation 0; settings put system user_rotation 0')
+time.sleep(3)
+put(f'{HERE}/maps-mythic.json', 'files/maps-mythic-en.json')
+sh(f'am start-foreground-service -n {SVC}')
+time.sleep(6)
+for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderActivity', 0)):
+    # Android lets an app open its own page only while it is in front.
+    sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
+    time.sleep(5)
+    shot(name + '_before')
+    say(sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es page {'maps' if taps else 'reader'}").strip()[-200:])
+    time.sleep(6)
+    shot(name)
+    ns = texts(name)
+    result(f'{act} opened', act in sh('dumpsys activity activities | grep -i topResumed'), '')
+    if taps:
+        m = find(ns, 'Undermine', 'New Horizons', 'Out In The Open')
+        if m is not None:
+            tap_node(m, wait=4)
+            shot(name + '_open')
+    if act == 'ReaderActivity':
+        time.sleep(9)
+        shot(name + '_demo')
+    sh('input swipe 540 1700 540 500 300')
+    time.sleep(2)
+    shot(name + '_down')
+
+sh(f'am stopservice -n {SVC}')
+sh('input keyevent 3')
+time.sleep(3)
 
 # The screen at the screenshot's size: 1560x720 in landscape, at the same dp size as before.
 sh('wm size 720x1560; wm density 280')
@@ -308,31 +342,6 @@ shot('08_new_draft')
 sh('input keyevent 3')
 time.sleep(5)
 shot('09_home_no_strip')
-
-# ------------------------------------------------------------------ the app's new pages (2.5)
-sh('wm size reset; wm density reset; settings put system user_rotation 0; wm user-rotation lock 0')
-time.sleep(3)
-for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderActivity', 0)):
-    # Android lets an app open its own page only while it is in front.
-    sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
-    time.sleep(5)
-    shot(name + '_before')
-    say(sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es page {'maps' if taps else 'reader'}").strip()[-200:])
-    time.sleep(6)
-    shot(name)
-    ns = texts(name)
-    result(f'{act} opened', act in sh('dumpsys activity activities | grep -i topResumed'), '')
-    if taps:
-        m = find(ns, 'Undermine', 'New Horizons', 'Out In The Open')
-        if m is not None:
-            tap_node(m, wait=4)
-            shot(name + '_open')
-    if act == 'ReaderActivity':
-        time.sleep(9)
-        shot(name + '_demo')
-    sh('input swipe 540 1700 540 500 300')
-    time.sleep(2)
-    shot(name + '_down')
 
 # ------------------------------------------------------------------ crashes and the log
 crash = adb('logcat', '-d', '-b', 'crash', t=60)
