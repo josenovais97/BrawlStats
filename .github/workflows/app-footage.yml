@@ -8,13 +8,13 @@ name: App footage
 
 on:
   push:
-    branches: [app-250-foot]
+    branches: [app-250-tour]
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-250-foot
+  group: app-250-tour
   cancel-in-progress: true
 
 jobs:
@@ -25,7 +25,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: google_apis_playstore, script: reader250.py, tag: app-250-foot-shots, apk: bubble-wip-250 }
+          - { image: google_apis, script: tour250.py, tag: app-250-tour-s, apk: bubble-wip-250, part: s_ }
+          - { image: google_apis, script: tour250.py, tag: app-250-tour-f, apk: bubble-wip-250, part: f_ }
     steps:
       - uses: actions/checkout@v5
 
@@ -74,6 +75,7 @@ jobs:
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/${{ matrix.apk || 'bubble-wip-220' }}/bubble-test.apk"
           curl -fsSL -o old-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk" || true
           mkdir -p out
+          export PART=${{ matrix.part }}
           timeout -s INT 2500 python3 -u deploy/app-footage/${{ matrix.script }} 2>&1 | tee out/log.txt
 
       - name: Machine log
