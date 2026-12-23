@@ -109,7 +109,8 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val open = board.allies.size < 3 && team.size + board.enemies.size < 6
         val left = if (open) picks(board, key, board.allies) else emptyList()
         // Their own choice stands first, with what it is worth; the others after it.
-        val own = left.firstOrNull { it.first == board.mine }?.let { faces(listOf(it)).first() }
+        // A brawler too few play here has no number: it is still theirs, shown without one.
+        val own = board.mine?.takeIf { open && it !in board.gone }?.let { m -> faces(listOf(left.firstOrNull { it.first == m } ?: (m to UNKNOWN))).first() }
         val picks = faces((if (DraftReader.ownOnly(app)) mineOf(left) else left).filter { it.first != board.mine })
         val worth = mineOf(left).toMap()
         send(answer(picks, worth = worth, own = own))
@@ -188,6 +189,8 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         /** More than fits on any phone; the strip shows what it has room for. */
         private const val SHOWN = 6
         private const val DEBOUNCE_MS = 200L
+        /** The rate of a brawler nothing is known about here. */
+        const val UNKNOWN = -1.0
         private const val MIN_BAN = 0.03
         /** A matchup worth naming: a point and a half of win rate. */
         private const val EDGE = 0.015

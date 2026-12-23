@@ -194,7 +194,8 @@ internal class DraftStrip(
             layoutDirection = View.LAYOUT_DIRECTION_LTR
             setPadding(dp(4), 0, dp(4), 0)
             isClickable = true
-            setOnClickListener { onOpen() }
+            // Between two ranks a near miss is not a wish for the panel.
+            setOnClickListener { if (!choosing) onOpen() }
         }
         root = HorizontalScrollView(context).apply {
             isHorizontalScrollBarEnabled = false
@@ -268,7 +269,8 @@ internal class DraftStrip(
     private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int) = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        contentDescription = "${f.name} ${(f.rate * 100).roundToInt()}%"
+        val rate = if (f.rate < 0) "" else "${(f.rate * 100).roundToInt()}%"
+        contentDescription = "${f.name} $rate".trim()
         val rim = dp(if (first) 2 else 1)
         addView(
             ImageView(context).apply {
@@ -280,7 +282,8 @@ internal class DraftStrip(
             LinearLayout.LayoutParams(size, size).apply { marginEnd = dp(5) },
         )
         // Without its picture a number means nobody.
-        addView(word(if (f.art == null && f.name.isNotEmpty()) "${f.name} ${(f.rate * 100).roundToInt()}%" else "${(f.rate * 100).roundToInt()}%", tone))
+        val said = if (f.art == null && f.name.isNotEmpty()) "${f.name} $rate".trim() else rate
+        if (said.isNotEmpty()) addView(word(said, tone))
     }
 
     companion object {
