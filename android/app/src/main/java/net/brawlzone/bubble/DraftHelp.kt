@@ -95,7 +95,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val chance = chance(board, key, team)
         if (chance != null) send(Answer(board, picks = picks, chance = chance, worth = worth))
         if (mine != ticket || board.mine == null || team.size < 3 || board.enemies.size < 3) return
-        plan(board.mine, board.enemies)?.let { send(Answer(board, chance = chance, plan = it)) }
+        plan(key, board.mine, board.enemies)?.let { send(Answer(board, chance = chance, plan = it)) }
     }
 
     private fun picks(board: DraftReader.Board, map: String, team: List<Int>): List<Pair<Int, Double>> {
@@ -123,10 +123,10 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         return offline(map)?.let { (d, b) -> Outdraft.chance(d, b, team, board.enemies) }
     }
 
-    private fun plan(me: Int, foes: List<Int>): Plan? {
+    private fun plan(map: String, me: Int, foes: List<Int>): Plan? {
         val rows = Http.get("${Http.SITE}/api/bubble/match?me=$me${list("foes", foes)}" + (DraftReader.rank(app)?.let { "&rank=$it" } ?: "")).takeIf { it.code == 200 }?.body?.let { body ->
             runCatching { JSONObject(body).getJSONArray("foes").let { a -> (0 until a.length()).map { i -> a.getJSONObject(i).let { it.getInt("id") to it.getDouble("edge") } } } }.getOrNull()
-        }.orEmpty()
+        } ?: offline(map)?.let { (d, b) -> foes.map { it to Outdraft.worth(d, b, me, listOf(it)) - Outdraft.worth(d, b, me, emptyList()) } }.orEmpty()
         val build = Http.get("${Http.SITE}/api/v1/brawler-build/$me").takeIf { it.code == 200 }?.body?.let { runCatching { build(JSONObject(it)) }.getOrNull() }.orEmpty()
         return Plan(
             hard = faces(rows.filter { it.second <= -EDGE }.sortedBy { it.second }.take(2)),

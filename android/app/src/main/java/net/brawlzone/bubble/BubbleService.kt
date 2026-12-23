@@ -687,6 +687,13 @@ class BubbleService : Service() {
             // 2.4, test build: the map list the panel sends, for a phone that cannot load the panel.
             ACTION_TEST_MAPS -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
                 intent?.getStringExtra("json")?.takeIf { it.length <= 20_000 }?.let { reader.setMaps(it) }
+                // The emulator check has no draft with all six in: the one on screen, with these enemies and this map.
+                intent?.getStringExtra("foes")?.let { ids ->
+                    draftNow?.let { b ->
+                        val foes = ids.split(',').mapNotNull { it.toIntOrNull() }
+                        onDraft(b.copy(enemies = foes, map = intent.getStringExtra("map") ?: b.map, banning = false))
+                    }
+                }
                 // The emulator check cannot open the app's own pages from outside.
                 when (intent?.getStringExtra("page")) {
                     "maps" -> MapsActivity::class.java

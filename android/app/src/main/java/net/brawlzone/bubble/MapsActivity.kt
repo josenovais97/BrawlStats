@@ -69,6 +69,8 @@ class MapsActivity : AppCompatActivity() {
             val got = runCatching { MapGuide.fetch(app, asked) }.getOrNull()
             runOnUiThread {
                 if (isFinishing || isDestroyed || asked != rank) return@runOnUiThread
+                // Nothing newer: what is on the page stays, and so does the place it is scrolled to.
+                if (got != null && got === data) return@runOnUiThread
                 data = got
                 failed = got == null
                 paint()
