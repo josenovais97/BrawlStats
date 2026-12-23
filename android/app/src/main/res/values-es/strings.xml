@@ -1244,4 +1244,6 @@
     <string name="reader_won">Ganada</string>
     <string name="reader_lost">Perdida</string>
     <string name="reader_title">Lector de draft</string>
+    <string name="news_reader">Lector de draft: las mejores elecciones en la propia pantalla de draft, en todos los móviles</string>
+    <string name="news_guide">Guía de mapas: mejores elecciones, bans y tríos en cada mapa de Ranked</string>
 </resources>

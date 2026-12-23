@@ -1244,4 +1244,6 @@
     <string name="reader_won">Gewonnen</string>
     <string name="reader_lost">Verloren</string>
     <string name="reader_title">Draft-Leser</string>
+    <string name="news_reader">Draft-Leser: beste Picks direkt auf dem Draft-Bildschirm, auf jedem Handy</string>
+    <string name="news_guide">Map-Guide: beste Picks, Bans und Trios für jede Ranked-Map</string>
 </resources>

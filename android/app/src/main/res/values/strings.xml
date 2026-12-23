@@ -1253,4 +1253,6 @@
     <string name="reader_without">won with another pick</string>
     <string name="reader_won">Won</string>
     <string name="reader_lost">Lost</string>
+    <string name="news_reader">Draft reader: best picks right on the draft screen, on every phone</string>
+    <string name="news_guide">Map guide: best picks, bans and trios on every Ranked map</string>
 </resources>

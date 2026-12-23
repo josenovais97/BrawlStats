@@ -25,7 +25,9 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 72
+    private const val WRITTEN_FOR = 73
+    /** 2.4's versionCode: whoever comes from before it gets 2.3's lines under 2.5's. */
+    private const val READER_CAME = 72
     /** 2.2's versionCode: whoever comes from before it gets 2.2's lines under 2.3's. */
     private const val LINES_CAME = 70
     /** 2.1's versionCode: whoever comes from before it gets its lines too. */
@@ -35,15 +37,17 @@ object News {
     private fun lines(context: Context, from: Int): List<Triple<Int, String, Boolean>> {
         val older = from < LEVELS_CAME
         val before22 = from < LINES_CAME
+        val before24 = from < READER_CAME
         return listOfNotNull(
-            // 2.4 (2026-12-21): the draft reader, a beta for Supporters. 2.3 never reached Play, so its lines go to everyone.
-            Triple(R.drawable.fk_draft, context.getString(R.string.sup_reader), true),
+            // 2.5 (2026-12-23): the reader works on every phone and shows its picks in the game; the map guide.
+            Triple(R.drawable.fk_draft, context.getString(R.string.news_reader), true),
+            Triple(R.drawable.fk_map, context.getString(R.string.news_guide), false),
             // 2.3 (2026-12-17).
-            Triple(R.drawable.fk_up, context.getString(R.string.news_rankup), false),
-            Triple(R.drawable.fk_supporter, context.getString(R.string.rankup_gold), true),
-            Triple(R.drawable.fk_target, context.getString(R.string.news_sgoal), false),
-            Triple(R.drawable.shortcut_bubble, context.getString(R.string.news_bubble_only), false),
-            Triple(R.drawable.fk_nav_builds, context.getString(R.string.news_marks), false),
+            Triple(R.drawable.fk_up, context.getString(R.string.news_rankup), false).takeIf { before24 },
+            Triple(R.drawable.fk_supporter, context.getString(R.string.rankup_gold), true).takeIf { before24 },
+            Triple(R.drawable.fk_target, context.getString(R.string.news_sgoal), false).takeIf { before24 },
+            Triple(R.drawable.shortcut_bubble, context.getString(R.string.news_bubble_only), false).takeIf { before24 },
+            Triple(R.drawable.fk_nav_builds, context.getString(R.string.news_marks), false).takeIf { before24 },
             Triple(R.drawable.fk_podium, context.getString(R.string.news_weekly), false).takeIf { before22 },
             Triple(R.drawable.fk_draft, context.getString(R.string.news_redraft), false).takeIf { before22 },
             Triple(R.drawable.ic_brawlers, context.getString(R.string.news_levels), false).takeIf { older },

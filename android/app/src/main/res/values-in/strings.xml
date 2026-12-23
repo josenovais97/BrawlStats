@@ -1244,4 +1244,6 @@
     <string name="reader_won">Menang</string>
     <string name="reader_lost">Kalah</string>
     <string name="reader_title">Pembaca draft</string>
+    <string name="news_reader">Pembaca draft: pilihan terbaik langsung di layar draft, di semua ponsel</string>
+    <string name="news_guide">Panduan peta: pilihan terbaik, ban, dan trio di setiap peta Ranked</string>
 </resources>

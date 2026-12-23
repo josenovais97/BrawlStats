@@ -1244,4 +1244,6 @@
     <string name="reader_won">Победа</string>
     <string name="reader_lost">Поражение</string>
     <string name="reader_title">Чтение драфта</string>
+    <string name="news_reader">Чтение драфта: лучшие пики прямо на экране драфта, на любом телефоне</string>
+    <string name="news_guide">Гид по картам: лучшие пики, баны и трио на каждой ранговой карте</string>
 </resources>

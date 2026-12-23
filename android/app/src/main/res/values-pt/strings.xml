@@ -1244,4 +1244,6 @@
     <string name="reader_won">Vitória</string>
     <string name="reader_lost">Derrota</string>
     <string name="reader_title">Leitor de draft</string>
+    <string name="news_reader">Leitor de draft: as melhores escolhas na própria tela do draft, em todos os celulares</string>
+    <string name="news_guide">Guia de mapas: melhores escolhas, bans e trios em cada mapa da Ranqueada</string>
 </resources>

@@ -1244,4 +1244,6 @@
     <string name="reader_won">Kazandın</string>
     <string name="reader_lost">Kaybettin</string>
     <string name="reader_title">Draft okuyucu</string>
+    <string name="news_reader">Draft okuyucu: en iyi seçimler doğrudan draft ekranında, her telefonda</string>
+    <string name="news_guide">Harita rehberi: her Dereceli haritada en iyi seçimler, yasaklar ve üçlüler</string>
 </resources>

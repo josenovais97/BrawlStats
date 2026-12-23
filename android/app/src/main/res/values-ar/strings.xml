@@ -1244,4 +1244,6 @@
     <string name="reader_won">فوز</string>
     <string name="reader_lost">خسارة</string>
     <string name="reader_title">قارئ الاختيارات</string>
+    <string name="news_reader">قارئ الاختيارات: أفضل الاختيارات على شاشة الاختيار نفسها، على كل الهواتف</string>
+    <string name="news_guide">دليل الخرائط: أفضل الاختيارات والحظر والثلاثيات في كل خريطة مصنفة</string>
 </resources>

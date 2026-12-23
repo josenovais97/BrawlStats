@@ -1244,4 +1244,6 @@
     <string name="reader_won">Wygrana</string>
     <string name="reader_lost">Przegrana</string>
     <string name="reader_title">Czytnik draftu</string>
+    <string name="news_reader">Czytnik draftu: najlepsze wybory na samym ekranie draftu, na każdym telefonie</string>
+    <string name="news_guide">Przewodnik po mapach: najlepsze wybory, bany i tria na każdej mapie rankingowej</string>
 </resources>

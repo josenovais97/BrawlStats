@@ -116,7 +116,8 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
     private fun list(name: String, ids: List<Int>): String = if (ids.isEmpty()) "" else "&$name=${ids.joinToString(",")}"
 
     private fun faces(rows: List<Pair<Int, Double>>): List<Face> {
-        val all = Brawlers.all(app).associateBy { it.id }
+        // The guide carries names and pictures too, for a phone that has no list of brawlers yet.
+        val all = MapGuide.last(app, rank())?.brawlers.orEmpty() + Brawlers.all(app).associateBy { it.id }
         return rows.take(SHOWN).map { (id, rate) -> Face(id, all[id]?.name.orEmpty(), rate, runCatching { Widgets.badge(app, all[id]?.icon) }.getOrNull()) }
     }
 
