@@ -40,7 +40,9 @@ object News {
         val before24 = from < READER_CAME
         return listOfNotNull(
             // 2.5 (2026-12-23): the reader works on every phone and shows its picks in the game; the map guide.
+            Triple(R.drawable.pin_angry, context.getString(R.string.news_stuck), false),
             Triple(R.drawable.fk_draft, context.getString(R.string.news_reader), true),
+            Triple(R.drawable.fk_target, context.getString(R.string.news_plan), true),
             Triple(R.drawable.fk_map, context.getString(R.string.news_guide), false),
             // 2.3 (2026-12-17).
             Triple(R.drawable.fk_up, context.getString(R.string.news_rankup), false).takeIf { before24 },

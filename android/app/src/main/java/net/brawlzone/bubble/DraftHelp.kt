@@ -19,6 +19,11 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
 
     class Face(val id: Int, val name: String, val rate: Double, val art: Bitmap?)
 
+    /** The match plan: who is hard on the player's brawler, who is easy, and its build's pictures. */
+    class Plan(val hard: List<Face>, val easy: List<Face>, val build: List<Face>) {
+        val empty get() = hard.isEmpty() && easy.isEmpty() && build.isEmpty()
+    }
+
     class Answer(
         val board: DraftReader.Board,
         val picks: List<Face> = emptyList(),
@@ -26,6 +31,10 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val chance: Double? = null,
         /** The mode's maps (key, name), while the map on the plate is not known. */
         val maps: List<Pair<String, String>> = emptyList(),
+        /** With all six in. */
+        val plan: Plan? = null,
+        /** Every brawler the player could take here and what it is worth, for the draft's score (DraftLog). */
+        val worth: Map<Int, Double> = emptyMap(),
     )
 
     private val app = context.applicationContext
@@ -78,10 +87,15 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         // The game shows the brawler the player is only looking at ("PICK?") as it shows a locked one, so theirs
         // counts as still open, and stays in the list. Six in: nothing left to pick, only how it stands.
         val open = board.allies.size < 3 && team.size + board.enemies.size < 6
-        val picks = if (open) faces(picks(board, key, board.allies)) else emptyList()
-        send(Answer(board, picks = picks))
+        val left = if (open) picks(board, key, board.allies) else emptyList()
+        val picks = faces(if (DraftReader.ownOnly(app)) mineOf(left) else left)
+        val worth = mineOf(left).toMap()
+        send(Answer(board, picks = picks, worth = worth))
         if (mine != ticket || team.isEmpty() || board.enemies.isEmpty()) return
-        chance(board, key, team)?.let { send(Answer(board, picks = picks, chance = it)) }
+        val chance = chance(board, key, team)
+        if (chance != null) send(Answer(board, picks = picks, chance = chance, worth = worth))
+        if (mine != ticket || board.mine == null || team.size < 3 || board.enemies.size < 3) return
+        plan(board.mine, board.enemies)?.let { send(Answer(board, chance = chance, plan = it)) }
     }
 
     private fun picks(board: DraftReader.Board, map: String, team: List<Int>): List<Pair<Int, Double>> {
@@ -94,8 +108,11 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         }?.takeIf { it.isNotEmpty() } ?: offline(map)?.let { (d, b) ->
             b.pool.map { it to Outdraft.worth(d, b, it, board.enemies) }.sortedByDescending { it.second }
         }.orEmpty()
-        val left = all.filter { it.first !in board.taken - setOfNotNull(board.mine) }
-        val roster = Owned.last(app)?.takeIf { DraftReader.ownOnly(app) } ?: return left
+        return all.filter { it.first !in board.taken - setOfNotNull(board.mine) }
+    }
+
+    private fun mineOf(left: List<Pair<Int, Double>>): List<Pair<Int, Double>> {
+        val roster = Owned.last(app) ?: return left
         // Nothing of theirs in the list: everyone's picks say more than an empty strip.
         return left.filter { roster.canPick(it.first) }.ifEmpty { left }
     }
@@ -104,6 +121,28 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val reply = Http.get("${Http.SITE}/api/bubble/chance?${query(map)}${list("mine", team)}${list("theirs", board.enemies)}")
         if (reply.code == 200) return runCatching { JSONObject(reply.body!!).let { if (it.isNull("chance")) null else it.getDouble("chance") } }.getOrNull()
         return offline(map)?.let { (d, b) -> Outdraft.chance(d, b, team, board.enemies) }
+    }
+
+    private fun plan(me: Int, foes: List<Int>): Plan? {
+        val rows = Http.get("${Http.SITE}/api/bubble/match?me=$me${list("foes", foes)}" + (DraftReader.rank(app)?.let { "&rank=$it" } ?: "")).takeIf { it.code == 200 }?.body?.let { body ->
+            runCatching { JSONObject(body).getJSONArray("foes").let { a -> (0 until a.length()).map { i -> a.getJSONObject(i).let { it.getInt("id") to it.getDouble("edge") } } } }.getOrNull()
+        }.orEmpty()
+        val build = Http.get("${Http.SITE}/api/v1/brawler-build/$me").takeIf { it.code == 200 }?.body?.let { runCatching { build(JSONObject(it)) }.getOrNull() }.orEmpty()
+        return Plan(
+            hard = faces(rows.filter { it.second <= -EDGE }.sortedBy { it.second }.take(2)),
+            easy = faces(rows.filter { it.second >= EDGE }.sortedByDescending { it.second }.take(2)),
+            build = build,
+        ).takeIf { !it.empty }
+    }
+
+    private fun build(j: JSONObject): List<Face> {
+        val gears = j.optJSONArray("gears")
+        val parts = listOfNotNull(j.optJSONObject("gadget"), j.optJSONObject("starPower")) + (0 until (gears?.length() ?: 0)).mapNotNull { gears?.optJSONObject(it) }
+        return parts.mapNotNull { p ->
+            val url = p.optString("imageUrl").takeIf { it.startsWith("http") } ?: return@mapNotNull null
+            // Without its picture there is nothing to show for it.
+            runCatching { Widgets.badge(app, url) }.getOrNull()?.let { Face(p.optInt("itemId"), p.optString("name"), 0.0, it) }
+        }
     }
 
     private fun offline(map: String): Pair<Outdraft.Data, Outdraft.Board>? {
@@ -128,6 +167,8 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         private const val SHOWN = 6
         private const val DEBOUNCE_MS = 200L
         private const val MIN_BAN = 0.03
+        /** A matchup worth naming: a point and a half of win rate. */
+        private const val EDGE = 0.015
 
         /** The Ranked maps for the reader's own list, as the panel sends them, and each one's other names. */
         fun mapList(data: MapGuide.Data): Pair<String, Map<String, List<String>>> = JSONArray().apply {

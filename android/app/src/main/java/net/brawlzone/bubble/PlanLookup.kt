@@ -65,7 +65,8 @@ object PlanLookup {
         }
     }
 
-    private fun fetch(tag: String, lang: String): Plan? {
+    /** Off the main thread. */
+    fun fetch(tag: String, lang: String): Plan? {
         // The sentences are written on the server, in the app's language.
         val json = JSONObject(Http.text("${Http.SITE}/api/bubble/plan?tag=$tag&lang=$lang"))
         if (json.has("error")) return null

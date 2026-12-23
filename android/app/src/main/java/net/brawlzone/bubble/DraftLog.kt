@@ -3,6 +3,7 @@ package net.brawlzone.bubble
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
 /**
  * The drafts the reader read (2.5), on this phone only: the map, both teams,
@@ -19,6 +20,8 @@ internal object DraftLog {
         val chance: Double,
         /** The strip's best picks before the last brawler came in; empty when it had none. */
         val best: List<Int>,
+        /** The player's pick, 0-100 (score); null when it could not be told. */
+        val score: Int? = null,
     ) {
         val followed: Boolean? get() = if (mine == null || best.isEmpty()) null else mine in best
     }
@@ -32,6 +35,18 @@ internal object DraftLog {
     private var draft = -1
     private var best: List<Int> = emptyList()
     private var startedAt = 0L
+    /** What each brawler was worth when the player's pick was last changed: later enemies do not count against it. */
+    private var worth: Map<Int, Double> = emptyMap()
+    private var mine: Int? = null
+    private var score: Int? = null
+
+    /** A hundred is the best brawler they could take there; each point of win rate left behind takes five off. */
+    fun score(pick: Int, worth: Map<Int, Double>): Int? {
+        val own = worth[pick] ?: return null
+        val best = worth.values.maxOrNull() ?: return null
+        return (100 - (best - own) * 100 * PER_POINT).roundToInt().coerceIn(0, 100)
+    }
+    private const val PER_POINT = 5
 
     /** On the main thread, for every answer the strip gets. */
     fun note(context: Context, a: DraftHelp.Answer) {
@@ -40,12 +55,18 @@ internal object DraftLog {
             draft = b.draft
             best = emptyList()
             startedAt = System.currentTimeMillis()
+            worth = emptyMap()
+            mine = null
+            score = null
         }
+        if (a.worth.isNotEmpty() && (b.mine == null || b.mine != mine || score == null)) worth = a.worth
+        if (b.mine == null || b.mine != mine || score == null) score = b.mine?.let { score(it, worth) }
+        mine = b.mine
         if (a.picks.isNotEmpty()) best = a.picks.take(5).map { it.id }
         val chance = a.chance ?: return
         val team = b.allies + listOfNotNull(b.mine)
         if (b.map == null || team.size < 3 || b.enemies.size < 3) return
-        val row = Row(startedAt, b.map, b.mine, team, b.enemies, chance, best)
+        val row = Row(startedAt, b.map, b.mine, team, b.enemies, chance, best, score)
         save(context, listOf(row) + all(context).filter { it.at != startedAt })
     }
 
@@ -54,7 +75,7 @@ internal object DraftLog {
         val a = JSONArray(DraftReader.prefs(context).getString(KEY, "[]"))
         fun ids(j: JSONObject, key: String) = j.getJSONArray(key).let { l -> (0 until l.length()).map { l.getInt(it) } }
         (0 until a.length()).map { i ->
-            a.getJSONObject(i).let { Row(it.getLong("at"), it.getString("map"), it.optInt("me").takeIf { id -> id != 0 }, ids(it, "team"), ids(it, "foes"), it.getDouble("c"), ids(it, "best")) }
+            a.getJSONObject(i).let { Row(it.getLong("at"), it.getString("map"), it.optInt("me").takeIf { id -> id != 0 }, ids(it, "team"), ids(it, "foes"), it.getDouble("c"), ids(it, "best"), if (it.has("s")) it.getInt("s") else null) }
         }
     }.getOrDefault(emptyList())
 
@@ -62,7 +83,7 @@ internal object DraftLog {
         val a = JSONArray()
         for (r in rows.take(KEEP)) a.put(
             JSONObject().put("at", r.at).put("map", r.map).put("me", r.mine ?: 0).put("team", JSONArray(r.team))
-                .put("foes", JSONArray(r.foes)).put("c", r.chance).put("best", JSONArray(r.best)),
+                .put("foes", JSONArray(r.foes)).put("c", r.chance).put("best", JSONArray(r.best)).putOpt("s", r.score),
         )
         DraftReader.prefs(context).edit().putString(KEY, a.toString()).apply()
     }

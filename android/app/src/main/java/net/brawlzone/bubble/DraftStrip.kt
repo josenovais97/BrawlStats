@@ -96,7 +96,7 @@ internal class DraftStrip(
         }
         // The player's own may still change (DraftHelp).
         val gone = b.taken - setOfNotNull(b.mine)
-        show(DraftHelp.Answer(b, a.picks.filter { it.id !in gone }, a.bans.filter { it.id !in gone }, a.chance.takeIf { !b.asks(a.board) }, a.maps), screenW)
+        show(DraftHelp.Answer(b, a.picks.filter { it.id !in gone }, a.bans.filter { it.id !in gone }, a.chance.takeIf { !b.asks(a.board) }, a.maps, a.plan.takeIf { !b.asks(a.board) }), screenW)
     }
 
     fun remove() {
@@ -113,7 +113,7 @@ internal class DraftStrip(
     private fun fill(a: DraftHelp.Answer, height: Int, room: Int): Boolean {
         val banning = a.board.banning == true
         val faces = if (banning) a.bans else a.picks
-        if (faces.isEmpty() && a.chance == null && a.board.map != null) return false
+        if (faces.isEmpty() && a.chance == null && a.plan == null && a.board.map != null) return false
         val line = row ?: build()
         line.removeAllViews()
         val inner = height - dp(8)
@@ -138,6 +138,18 @@ internal class DraftStrip(
             v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
             if (i > 0 && used + v.measuredWidth + dp(8) + keep > room) break
             add(v)
+        }
+        a.plan?.let { p ->
+            /** Its word and pictures, or nothing of it when they do not all fit. */
+            fun part(word: Int, color: Int, faces: List<DraftHelp.Face>) {
+                if (faces.isEmpty()) return
+                val views = listOf(label(text(word), color)) + faces.map { picture(it, inner) }
+                val wide = views.sumOf { it.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED); it.measuredWidth + dp(6) }
+                if (used + wide + keep <= room) for (v in views) add(v, 6)
+            }
+            part(R.string.strip_watch, RED, p.hard)
+            part(R.string.strip_go, GREEN, p.easy)
+            part(R.string.strip_build, GOLD, p.build)
         }
         chance?.let { add(it, 4) }
         return true
@@ -188,6 +200,18 @@ internal class DraftStrip(
         background = GradientDrawable().apply { cornerRadius = dp(6).toFloat(); setColor(0xFF2A3358.toInt()) }
         setPadding(dp(9), dp(6), dp(9), dp(6))
         setOnClickListener { onTap() }
+    }
+
+    /** Fixed size: a plain picture has none of its own to measure. */
+    private fun picture(f: DraftHelp.Face, size: Int): View = LinearLayout(context).apply {
+        contentDescription = f.name
+        if (f.art == null) addView(word(f.name, Color.WHITE)) else addView(
+            ImageView(context).apply {
+                setImageBitmap(f.art)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+            },
+            LinearLayout.LayoutParams(size, size),
+        )
     }
 
     private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int) = LinearLayout(context).apply {

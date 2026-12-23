@@ -273,6 +273,11 @@
             android:exported="false" />
 
         <!-- The draft reader's page (2.5): a sample, its switches, the drafts it read. -->
+        <!-- 2.5: what costs the player Ranked matches. -->
+        <activity
+            android:name=".StuckActivity"
+            android:exported="false" />
+
         <activity
             android:name=".ReaderActivity"
             android:exported="false" />

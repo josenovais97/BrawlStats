@@ -195,7 +195,48 @@ class OnboardingActivity : AppCompatActivity() {
             tagSaved = true
             paint()
             cardReady(tag)
+            stuckReady(tag)
         }
+    }
+
+    /** 2.5: what costs them matches, from the games the site already has: the reason to have put the tag in. */
+    private fun stuckReady(tag: String) {
+        val app = applicationContext
+        Thread {
+            runCatching { Battles.fetch(app) }
+            val read = runCatching { Stuck.read(Battles.matches(Battles.of(app, tag).filter { it.ranked }), emptyMap()) }.getOrNull()
+            val first = read?.problems?.firstOrNull() ?: return@Thread
+            val meta = Battles.meta(app)
+            runOnUiThread {
+                if (isFinishing || isDestroyed || Account.tag(this) != tag) return@runOnUiThread
+                val card = findViewById<android.widget.LinearLayout>(R.id.onb_card)
+                val parent = card.parent as android.widget.LinearLayout
+                parent.findViewWithTag<View>("stuck")?.let { parent.removeView(it) }
+                val row = Ui.row(this, 12).apply {
+                    this.tag = "stuck"
+                    setBackgroundResource(R.drawable.chip)
+                    val p = Ui.px(this@OnboardingActivity, 10)
+                    setPadding(p, p, p, p)
+                    isClickable = true
+                    isFocusable = true
+                    addView(StuckUi.picture(this@OnboardingActivity, meta, first, 52))
+                    addView(
+                        Ui.column(this@OnboardingActivity, 2).apply {
+                            addView(Ui.text(this@OnboardingActivity, getString(R.string.stuck_title), 16f, Ui.GOLD, bold = true))
+                            addView(Ui.text(this@OnboardingActivity, StuckUi.title(this@OnboardingActivity, meta, first), 13.5f, lines = 2))
+                        },
+                        android.widget.LinearLayout.LayoutParams(0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f),
+                    )
+                    addView(Ui.icon(this@OnboardingActivity, R.drawable.ic_next, 20))
+                    setOnClickListener { StuckActivity.open(this@OnboardingActivity, "setup") }
+                }
+                parent.addView(
+                    row, parent.indexOfChild(card) + 1,
+                    android.widget.LinearLayout.LayoutParams(android.widget.LinearLayout.LayoutParams.MATCH_PARENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Ui.px(this@OnboardingActivity, 10) },
+                )
+                GameType.apply(this, row)
+            }
+        }.start()
     }
 
     /** 2.0: the new player's card, as soon as the site has made it: something to open in the first minute. */

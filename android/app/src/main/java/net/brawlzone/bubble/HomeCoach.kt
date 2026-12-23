@@ -18,6 +18,41 @@ import org.json.JSONObject
 /** What stands out: the site's reading against others first, then the phone's own. */
 internal fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) {
     val box = findViewById<LinearLayout>(R.id.home_coach)
+    // 2.5: the report leads, with its biggest line, once there are matches enough. Counted off the main thread.
+    if (tag.isNotEmpty()) {
+        val app = applicationContext
+        Thread {
+            val read = runCatching { Stuck.read(Battles.matches(Battles.of(app, tag).filter { it.ranked }), Coach.of(app, tag)) }.getOrNull()
+            val meta = Battles.meta(app)
+            runOnUiThread {
+                if (isFinishing || isDestroyed || Account.tag(this) != tag || read == null || read.all.games < Stuck.MIN) return@runOnUiThread
+                box.findViewWithTag<View>("stuck")?.let { box.removeView(it) }
+                val first = read.problems.firstOrNull()
+                val card = Ui.card(this, 10).apply {
+                    this.tag = "stuck"
+                    addView(Ui.heading(this@paintHomeCoach, R.drawable.pin_angry, getString(R.string.stuck_title)))
+                    addView(
+                        Ui.row(this@paintHomeCoach, 12).apply {
+                            if (first != null) addView(StuckUi.picture(this@paintHomeCoach, meta, first, 48))
+                            addView(
+                                Ui.column(this@paintHomeCoach, 2).apply {
+                                    addView(Ui.text(this@paintHomeCoach, first?.let { StuckUi.title(this@paintHomeCoach, meta, it) } ?: getString(R.string.stuck_none), 15.5f, bold = first != null))
+                                    if (first != null) addView(Ui.text(this@paintHomeCoach, StuckUi.numbers(this@paintHomeCoach, first), 13f, Ui.MUTED))
+                                }.grow(),
+                            )
+                            addView(Ui.icon(this@paintHomeCoach, R.drawable.ic_next, 20))
+                        },
+                    )
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener { StuckActivity.open(this@paintHomeCoach, "home") }
+                }
+                box.addView(card, 0, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = Ui.px(this@paintHomeCoach, 10) })
+                box.visibility = View.VISIBLE
+                gameType(card)
+            }
+        }.start()
+    }
     box.removeAllViews()
     val lines = coachLines(season).toMutableList()
     // 2026-12-02: the brawler that beats the player most leads (Rivals; the bubble offers it as a ban).

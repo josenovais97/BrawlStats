@@ -148,10 +148,12 @@ class SupporterActivity : AppCompatActivity() {
         look.price = Ads.price()
         handler.removeCallbacks(look)
         handler.postDelayed(look, 500)
+        demo?.play()
     }
 
     override fun onPause() {
         handler.removeCallbacks(look)
+        demo?.stop()
         // Looked at, not bought: the app behind this page goes back to its own colours.
         if (isFinishing) Skins.trying = null
         super.onPause()
@@ -173,8 +175,9 @@ class SupporterActivity : AppCompatActivity() {
         // a Supporter sees their perks at work, anyone else what is already waiting
         // for them and the free app beside the Supporter one.
         if (active) hub() else {
-            waiting()
+            showcase()
             compare()
+            waiting()
         }
         cards()
         skins()
@@ -290,6 +293,21 @@ class SupporterActivity : AppCompatActivity() {
         }.start()
     }
 
+    /** 2.5: the draft reader and the match plan at work, before anything else: the reason to buy. */
+    private var demo: ReaderDemo? = null
+
+    private fun showcase() {
+        if (!DraftReader.supported()) return
+        val card = Ui.card(this, 11)
+        card.addView(Ui.heading(this, R.drawable.fk_draft, getString(R.string.reader_title)))
+        card.addView(Ui.text(this, getString(R.string.sup_reader_plan), 14f))
+        val stage = Ui.column(this, 11)
+        card.addView(stage)
+        content.addView(card.below(12))
+        demo?.stop()
+        demo = ReaderDemo(this, stage).also { it.load() }
+    }
+
     /** The free app beside the Supporter one (1.53), a line per difference. */
     private fun compare() {
         val card = Ui.card(this, 0)
@@ -321,6 +339,10 @@ class SupporterActivity : AppCompatActivity() {
         )
         line("", getString(R.string.cmp_free), getString(R.string.cmp_sup), head = true)
         val rows = listOf(
+            Triple(getString(R.string.reader_title), "–", "✓"),
+            Triple(getString(R.string.plan_title), "–", "✓"),
+            Triple(getString(R.string.score_title), "–", "✓"),
+            Triple(getString(R.string.stuck_title), getString(R.string.stuck_cmp_free), getString(R.string.stuck_cmp_sup)),
             Triple(getString(R.string.cmp_ads), getString(R.string.cmp_ads_free), getString(R.string.cmp_ads_sup)),
             Triple(getString(R.string.cmp_games), getString(R.string.cmp_games_free), getString(R.string.cmp_games_sup)),
             Triple(getString(R.string.cmp_giveaway), getString(R.string.cmp_giveaway_free), getString(R.string.cmp_giveaway_sup)),

@@ -691,6 +691,8 @@ class BubbleService : Service() {
                 when (intent?.getStringExtra("page")) {
                     "maps" -> MapsActivity::class.java
                     "reader" -> ReaderActivity::class.java
+                    "stuck" -> StuckActivity::class.java
+                    "supporter" -> SupporterActivity::class.java
                     else -> null
                 }?.let { startActivity(Intent(this, it).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             }
