@@ -113,14 +113,7 @@ class DraftReader(
         private const val KEY_STRIP = "strip"
         private const val KEY_OWN = "own"
         private const val KEY_RANK = "rank"
-        private const val KEY_FREE = "free_used"
         private const val KEY_DRAFTS = "drafts"
-
-        /**
-         * Drafts anyone may have read before the reader asks for Bubble
-         * Supporter. 0: none, Supporters only (the owner's call to change).
-         */
-        const val FREE_DRAFTS = 0
 
         const val ACTION_GRANTED = "net.brawlzone.bubble.READER_GRANTED"
         const val ACTION_DENIED = "net.brawlzone.bubble.READER_DENIED"
@@ -165,9 +158,8 @@ class DraftReader(
         /** Bubble Supporters (test builds: everyone). */
         private fun member(context: Context): Boolean = Supporter.active(context) || BuildConfig.BUILD_TYPE == "qa"
 
-        fun freeLeft(context: Context): Int = (FREE_DRAFTS - prefs(context).getInt(KEY_FREE, 0)).coerceAtLeast(0)
-
-        fun allowed(context: Context): Boolean = supported() && (member(context) || freeLeft(context) > 0)
+        /** Supporters only, with no free tries (owner, 2026-12-23). */
+        fun allowed(context: Context): Boolean = supported() && member(context)
 
         /** 2.5: the strip of picks on the game's own draft screen. */
         fun strip(context: Context): Boolean = prefs(context).getBoolean(KEY_STRIP, true)
@@ -811,13 +803,6 @@ class DraftReader(
     }
 
     private fun newDraft() {
-        if (FREE_DRAFTS > 0 && !member(context)) {
-            if (freeLeft(context) == 0) {
-                main.post { stop(Status.LOCKED) }
-                return
-            }
-            prefs(context).edit().putInt(KEY_FREE, prefs(context).getInt(KEY_FREE, 0) + 1).apply()
-        }
         prefs(context).edit().putInt(KEY_DRAFTS, drafts(context) + 1).apply()
         sessionDrafts++
         banning = null
