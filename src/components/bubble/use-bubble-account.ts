@@ -42,7 +42,11 @@ export interface BubbleAccount {
   hide: boolean;
   /** Null until a roster is known — and permanently null with no tag set. */
   owned: Map<number, OwnedBrawler> | null;
+  /** The season's free Ranked brawlers, which everyone can pick. */
+  free: number[];
 }
+
+const NO_FREE: number[] = [];
 
 const NONE: BubbleAccount = {
   tag: null,
@@ -53,6 +57,7 @@ const NONE: BubbleAccount = {
   filter: 'all',
   hide: false,
   owned: null,
+  free: NO_FREE,
 };
 
 function toMap(roster: CachedRoster): Map<number, OwnedBrawler> {
@@ -91,19 +96,20 @@ export function useBubbleAccount(): BubbleAccount {
             filter,
             hide,
             owned: toMap(cached),
+            free: cached.free ?? NO_FREE,
           }
-        : { tag, name: null, iconUrl: null, rankName: null, elo: null, filter, hide, owned: null },
+        : { tag, name: null, iconUrl: null, rankName: null, elo: null, filter, hide, owned: null, free: NO_FREE },
     );
     // A cache from before the rank (or, since 2026-11-06, the elo) was stored
     // is refreshed once for it.
     // Since 2026-12-17 also once for the unlocked items the brawler sheet ticks off.
     const items = cached ? cached.brawlers.length === 0 || 'gadgets' in cached.brawlers[0] : false;
-    if (cached && !isStale(cached) && 'rankName' in cached && 'elo' in cached && items) return;
+    if (cached && !isStale(cached) && 'rankName' in cached && 'elo' in cached && 'free' in cached && items) return;
 
     let cancelled = false;
     fetch(`/api/bubble/roster?tag=${encodeURIComponent(tag)}`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((data: { tag: string; name: string; iconUrl?: string; rankName?: string | null; elo?: number | null; brawlers: OwnedBrawler[] } | null) => {
+      .then((data: { tag: string; name: string; iconUrl?: string; rankName?: string | null; elo?: number | null; free?: number[]; brawlers: OwnedBrawler[] } | null) => {
         if (cancelled || !data?.brawlers) return;
         const roster: CachedRoster = { ...data, fetchedAt: Date.now() };
         writeRoster(roster);
@@ -116,6 +122,7 @@ export function useBubbleAccount(): BubbleAccount {
           filter,
           hide,
           owned: toMap(roster),
+          free: roster.free ?? NO_FREE,
         });
       })
       .catch(() => {

@@ -49,6 +49,8 @@ export interface CachedRoster {
   rankName?: string | null;
   /** Current Ranked elo, for rank progress. Absent on caches from before 2026-11-06. */
   elo?: number | null;
+  /** The season's free Ranked brawlers. Absent on caches from before 2026-12-23. */
+  free?: number[];
   brawlers: OwnedBrawler[];
   /** When this was fetched, so the panel can refresh it without a timer. */
   fetchedAt: number;

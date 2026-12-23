@@ -108,6 +108,9 @@ const STORED_DRAFT = 'brawlzone.bubble.draft';
  */
 const DRAFT_TTL_MS = 30 * 60 * 1000;
 
+/** Suggestions listed under the board. */
+const LISTED = 14;
+
 export function PanelDraft({
   modes,
   roster,
@@ -127,7 +130,8 @@ export function PanelDraft({
 
   // The player's own Ranked rank, when their tag is set: the rank the draft
   // answers for unless one was chosen on the Meta tab (see panelBracket).
-  const ownRank = useBubbleAccount().rankName;
+  const account = useBubbleAccount();
+  const ownRank = account.rankName;
   const [picking, setPicking] = useState<Slot | null>(null);
   // The enemy whose counters are open, if any.
   const [inspect, setInspect] = useState<number | null>(null);
@@ -191,6 +195,12 @@ export function PanelDraft({
         setPicking(null);
         setInspect(null);
       }
+      // The mode shows by the plate's colour before the map does (2.5), and in
+      // games whose map names the reader cannot tell: its maps are one tap away.
+      if (p.status === 'draft' && p.mode && !p.map && withMaps.some((m) => m.key === p.mode)) {
+        setMode(p.mode);
+        setMap((prev) => (prev && prev.mode !== p.mode ? null : prev));
+      }
       // The map the reader saw on the plate (or one the player named for this plate before).
       if (p.status === 'draft' && p.map) {
         for (const m of withMaps) {
@@ -214,6 +224,9 @@ export function PanelDraft({
   );
   const reader = useDraftReader(rosterIds, onReading, readerMaps);
   const reading = reader.status === 'draft' && reader.payload !== null;
+  // The strip in the game (2.5) answers for the same rank as this tab.
+  const { rank: tellRank } = reader;
+  useEffect(() => tellRank(panelBracket(ownRank)), [tellRank, ownRank]);
 
   /* The draft in progress, so closing the bubble does not empty the board. */
   useEffect(() => {
@@ -338,7 +351,8 @@ export function PanelDraft({
    */
   useEffect(() => {
     if (!map) return;
-    const params = new URLSearchParams({ map: map.mapName });
+    // Far enough down that five the player can field are among them.
+    const params = new URLSearchParams({ map: map.mapName, n: '60' });
     if (picked.enemies.length) params.set('enemies', picked.enemies.join(','));
     if (picked.allies.length) params.set('allies', picked.allies.join(','));
     if (picked.bans.length) params.set('bans', picked.bans.join(','));
@@ -372,6 +386,20 @@ export function PanelDraft({
       controller.abort();
     };
   }, [map, picked, ownRank]);
+
+  /*
+   * What the player can pick in Ranked: Power 11, or free this season. Null
+   * without a tag. The strip on top holds only those; the list keeps
+   * everyone, the rest dimmed.
+   */
+  const canPick = useMemo(() => {
+    const { owned, free } = account;
+    return owned ? (id: number) => (owned.get(id)?.power ?? 0) >= 11 || free.includes(id) : null;
+  }, [account]);
+  const mineFirst = useMemo(() => {
+    const own = canPick && picks ? picks.filter((p) => canPick(p.brawlerId)) : [];
+    return own.length > 0 ? own : picks;
+  }, [canPick, picks]);
 
   const chooseMap = (m: PanelMap) => {
     setMap(m);
@@ -688,7 +716,7 @@ export function PanelDraft({
             The top five sit above everything, one tap tries one; the full list
             with its reasons stays below.
           */}
-          <BestStrip picks={picks} loading={loading} byId={byId} mine={mine} onTry={(id) => setMine(mine === id ? null : id)} />
+          <BestStrip picks={mineFirst} loading={loading} byId={byId} mine={mine} onTry={(id) => setMine(mine === id ? null : id)} />
           {/*
             One row, not three cards.
 
@@ -820,7 +848,7 @@ export function PanelDraft({
           {/* Before the enemy has picked: what is hard to punish here. */}
           {picked.enemies.length === 0 && safe.length > 0 ? <SafePicks safe={safe} byId={byId} /> : null}
 
-          <Suggestions picks={picks} loading={loading} byId={byId} mine={mine} onTry={(id) => setMine(mine === id ? null : id)} />
+          <Suggestions picks={picks && picks.slice(0, LISTED)} canPick={canPick} loading={loading} byId={byId} mine={mine} onTry={(id) => setMine(mine === id ? null : id)} />
         </>
       )}
     </div>
@@ -1120,12 +1148,15 @@ function SafePicks({ safe, byId }: { safe: SafePick[]; byId: Map<number, LocalBr
 
 function Suggestions({
   picks,
+  canPick,
   loading,
   byId,
   mine,
   onTry,
 }: {
   picks: Suggestion[] | null;
+  /** Null when the player's brawlers are not known. */
+  canPick: ((id: number) => boolean) | null;
   loading: boolean;
   byId: Map<number, LocalBrawler>;
   /** The pick being tried in the gold slot (1.43). */
@@ -1157,7 +1188,7 @@ function Suggestions({
               type="button"
               onClick={() => onTry(pick.brawlerId)}
               aria-pressed={mine === pick.brawlerId}
-              className={`flex w-full items-center gap-2 px-2 py-1 text-start ${mine === pick.brawlerId ? 'bg-brand/15 shadow-[inset_3px_0_0_var(--brand)]' : ''}`}
+              className={`flex w-full items-center gap-2 px-2 py-1 text-start ${canPick && !canPick(pick.brawlerId) ? 'opacity-45' : ''} ${mine === pick.brawlerId ? 'bg-brand/15 shadow-[inset_3px_0_0_var(--brand)]' : ''}`}
             >
             <span
               aria-hidden
