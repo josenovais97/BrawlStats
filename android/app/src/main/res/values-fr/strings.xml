@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">Les meilleurs choix pendant le draft, puis un plan pour le match : de qui te méfier, qui viser et ton build.</string>
     <string name="news_stuck">Pourquoi je suis bloqué ? Vois ce qui te coûte des victoires en Classé</string>
     <string name="news_plan">Un plan pour chaque match et une note pour chaque draft</string>
+    <string name="stuck_link">Vois ce qui te coûte des victoires en Classé</string>
 </resources>

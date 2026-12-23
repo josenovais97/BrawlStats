@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">选人时给出最佳选择，然后是比赛计划：小心谁、针对谁、你的配装。</string>
     <string name="news_stuck">为什么我上不去？看看排位赛中是什么让你输</string>
     <string name="news_plan">每场比赛的计划，每次选人的评分</string>
+    <string name="stuck_link">看看排位赛中是什么让你输</string>
 </resources>

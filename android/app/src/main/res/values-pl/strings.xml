@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">Najlepsze wybory podczas draftu, a potem plan na mecz: na kogo uważać, kogo atakować i twój build.</string>
     <string name="news_stuck">Czemu stoję w miejscu? Zobacz, co kosztuje cię wygrane w meczach rankingowych</string>
     <string name="news_plan">Plan na każdy mecz i ocena każdego draftu</string>
+    <string name="stuck_link">Zobacz, co kosztuje cię wygrane w meczach rankingowych</string>
 </resources>

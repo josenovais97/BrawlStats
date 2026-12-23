@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">As melhores escolhas durante o draft e depois um plano para a partida: com quem ter cuidado, quem atacar e sua build.</string>
     <string name="news_stuck">Por que eu não subo? Veja o que te custa vitórias na Ranqueada</string>
     <string name="news_plan">Um plano para cada partida e uma nota para cada draft</string>
+    <string name="stuck_link">Veja o que te custa vitórias na Ranqueada</string>
 </resources>

@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">Beste Picks während des Drafts, danach ein Plan fürs Match: vor wem du aufpassen musst, wen du angreifst und dein Build.</string>
     <string name="news_stuck">Warum hänge ich fest? Sieh, was dich in Ranked Siege kostet</string>
     <string name="news_plan">Ein Plan für jedes Match und eine Note für jeden Draft</string>
+    <string name="stuck_link">Sieh, was dich in Ranked Siege kostet</string>
 </resources>

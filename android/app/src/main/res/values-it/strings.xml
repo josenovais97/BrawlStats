@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">Le scelte migliori durante il draft, poi un piano per la partita: a chi stare attento, chi puntare e la tua build.</string>
     <string name="news_stuck">Perché sono bloccato? Guarda cosa ti costa vittorie in Classificata</string>
     <string name="news_plan">Un piano per ogni partita e un voto per ogni draft</string>
+    <string name="stuck_link">Guarda cosa ti costa vittorie in Classificata</string>
 </resources>

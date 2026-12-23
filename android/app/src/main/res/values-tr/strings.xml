@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">Draft sırasında en iyi seçimler, sonra maç planı: kime dikkat edeceğin, kimi hedef alacağın ve build\'in.</string>
     <string name="news_stuck">Neden takıldım? Aşamalı\'da neyin galibiyet kaybettirdiğini gör</string>
     <string name="news_plan">Her maç için bir plan, her draft için bir puan</string>
+    <string name="stuck_link">Aşamalı\'da neyin galibiyet kaybettirdiğini gör</string>
 </resources>

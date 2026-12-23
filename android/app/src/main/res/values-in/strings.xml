@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">Pick terbaik saat draft, lalu rencana untuk pertandingan: siapa yang harus diwaspadai, siapa yang diserang, dan build-mu.</string>
     <string name="news_stuck">Kenapa aku mentok? Lihat apa yang membuatmu kalah di Berperingkat</string>
     <string name="news_plan">Rencana untuk tiap pertandingan dan skor untuk tiap draft</string>
+    <string name="stuck_link">Lihat apa yang membuatmu kalah di Berperingkat</string>
 </resources>

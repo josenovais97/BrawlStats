@@ -163,6 +163,7 @@ internal object CoachUi {
             return
         }
         val record = BattleSums.of(matches.flatMap { it.games }).brawlers
+        if (own) list.addView(StuckUi.link(activity, "coach").below(14))
         list.addView(drafts(activity, sum, own).below(14))
 
         if (sum.picks.isNotEmpty()) list.addView(

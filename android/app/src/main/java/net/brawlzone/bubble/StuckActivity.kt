@@ -228,6 +228,24 @@ internal object StuckUi {
         Stuck.Kind.TILT -> a.getString(R.string.stuck_tilt)
     }
 
+    /** The way to the report from another page. */
+    fun link(a: Activity, from: String): View = Ui.row(a, 12).apply {
+        setBackgroundResource(R.drawable.card_surface)
+        val p = Ui.px(a, 12)
+        setPadding(p, p, p, p)
+        isClickable = true
+        isFocusable = true
+        addView(Ui.icon(a, R.drawable.pin_angry, 38))
+        addView(
+            Ui.column(a, 2).apply {
+                addView(Ui.text(a, a.getString(R.string.stuck_title), 16f, bold = true, lines = 1))
+                addView(Ui.text(a, a.getString(R.string.stuck_link), 13f, Ui.MUTED, lines = 2))
+            }.grow(),
+        )
+        addView(Ui.icon(a, R.drawable.ic_next, 20))
+        setOnClickListener { StuckActivity.open(a, from) }
+    }
+
     /** "3 of 11 won. Your other matches: 58%" */
     fun numbers(a: Activity, p: Stuck.Problem): String = a.getString(if (p.kind == Stuck.Kind.DEATHS) R.string.stuck_numbers_games else R.string.stuck_numbers, p.here.wins, p.here.games, BattleUi.percent(a, p.other))
 

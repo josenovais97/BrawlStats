@@ -1302,4 +1302,5 @@
     <string name="sup_reader_plan">Best picks while you draft, then a plan for the match: who to watch, who to go for and your build.</string>
     <string name="news_stuck">Why am I stuck? See what costs you wins in Ranked</string>
     <string name="news_plan">A plan for every match and a score for every draft</string>
+    <string name="stuck_link">See what costs you wins in Ranked</string>
 </resources>

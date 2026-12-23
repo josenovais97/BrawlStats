@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">De beste picks tijdens je draft, daarna een plan voor het potje: voor wie je oppast, wie je aanvalt en je build.</string>
     <string name="news_stuck">Waarom zit ik vast? Zie wat je winst kost in Ranked</string>
     <string name="news_plan">Een plan voor elk potje en een score voor elke draft</string>
+    <string name="stuck_link">Zie wat je winst kost in Ranked</string>
 </resources>

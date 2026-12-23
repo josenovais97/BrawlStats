@@ -1293,4 +1293,5 @@
     <string name="sup_reader_plan">Parhaat valinnat draftin aikana ja sitten suunnitelma otteluun: ketä varoa, kenen kimppuun käydä ja buildisi.</string>
     <string name="news_stuck">Miksi olen jumissa? Katso, mikä vie voittoja rankatuissa</string>
     <string name="news_plan">Suunnitelma joka otteluun ja pisteet joka draftista</string>
+    <string name="stuck_link">Katso, mikä vie voittoja rankatuissa</string>
 </resources>
