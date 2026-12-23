@@ -18,6 +18,10 @@ import {
  * map's picks at that rank and the matchups measured there. Anything too
  * thin at the rank falls back to every rank rather than disappearing.
  *
+ * `n` (optional, 14 without it, at most 60) is how many picks come back: the
+ * Bubble asks for more since 2.5, to leave out the ones the player does not
+ * have and still show a full list.
+ *
  * What to pick, given a map and who has already been taken.
  *
  * The same three numbers the site's draft helper adds up — the brawler's
@@ -36,6 +40,7 @@ import {
 
 /** Enough for a draft; the tail is brawlers nobody is choosing. */
 const RETURN = 14;
+const MOST = 60;
 
 /** Guards the query: a draft has three enemies and two team-mates, plus bans. */
 const MAX_IDS = 12;
@@ -59,6 +64,8 @@ export async function GET(request: NextRequest) {
     const allies = ids(params.get('allies'));
     const taken = new Set([...ids(params.get('bans')), ...enemies, ...allies]);
     const bracket = bracketBySlug(params.get('rank'))?.id;
+    const asked = Number(params.get('n'));
+    const count = Number.isInteger(asked) && asked > 0 ? Math.min(asked, MOST) : RETURN;
 
     /*
      * The map first, because it is the floor everything else adjusts. `only`
@@ -105,7 +112,7 @@ export async function GET(request: NextRequest) {
         };
       })
       .sort((a, b) => b.total - a.total)
-      .slice(0, RETURN);
+      .slice(0, count);
 
     /*
      * Safe first picks, only while the enemy has picked nothing: once they

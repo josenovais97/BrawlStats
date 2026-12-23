@@ -211,6 +211,8 @@ object DraftLayout {
         val place: DraftRows.Place? = null,
         /** The mode its plate's colour says, in the site's key (gemGrab); null for the old strip or no such colour. */
         val colorMode: String? = null,
+        /** Bans being made (true) or picks (false), by the backdrop; null for the old strip or when it cannot be told. */
+        val banning: Boolean? = null,
     )
 
     /** Team panel colours, matched with a tolerance for compression. */

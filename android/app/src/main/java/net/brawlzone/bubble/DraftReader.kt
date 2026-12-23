@@ -61,6 +61,30 @@ class DraftReader(
         fun hideOverlays(hide: Boolean)
         /** The reader's state changed (the bubble's mark). */
         fun onStatus(status: Status)
+        /** 2.5: the draft on the screen now, for the strip of picks in the game; null when it is gone. */
+        fun onBoard(board: Board?)
+    }
+
+    /** The draft as the reader shows it, and where the game draws it (screen pixels). */
+    data class Board(
+        val draft: Int,
+        val bans: List<Int>,
+        /** The teammates' brawlers, and the player's own once it shows. */
+        val allies: List<Int>,
+        val mine: Int?,
+        val enemies: List<Int>,
+        val mode: String?,
+        val map: String?,
+        /** Bans being made, or picks; null when it cannot be told. */
+        val banning: Boolean?,
+        /** The game's height, and its draft column's left and top. */
+        val unit: Int,
+        val left: Int,
+        val top: Int,
+    ) {
+        val taken: Set<Int> get() = (bans + allies + enemies + listOfNotNull(mine)).toSet()
+        /** The same question for the numbers: everything but the places. */
+        fun asks(o: Board?): Boolean = o == null || draft != o.draft || taken != o.taken || mine != o.mine || mode != o.mode || map != o.map || banning != o.banning
     }
 
     enum class Status(val key: String) {
@@ -85,6 +109,18 @@ class DraftReader(
         private const val PREFS = "brawlzone-reader"
         private const val KEY_ON = "on"
         private const val KEY_ASKED = "explained"
+        private const val KEY_MAPS = "maps"
+        private const val KEY_STRIP = "strip"
+        private const val KEY_OWN = "own"
+        private const val KEY_RANK = "rank"
+        private const val KEY_FREE = "free_used"
+        private const val KEY_DRAFTS = "drafts"
+
+        /**
+         * Drafts anyone may have read before the reader asks for Bubble
+         * Supporter. 0: none, Supporters only (the owner's call to change).
+         */
+        const val FREE_DRAFTS = 0
 
         const val ACTION_GRANTED = "net.brawlzone.bubble.READER_GRANTED"
         const val ACTION_DENIED = "net.brawlzone.bubble.READER_DENIED"
@@ -126,8 +162,42 @@ class DraftReader(
 
         fun supported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
 
-        fun allowed(context: Context): Boolean =
-            supported() && (Supporter.active(context) || BuildConfig.BUILD_TYPE == "qa")
+        /** Bubble Supporters (test builds: everyone). */
+        private fun member(context: Context): Boolean = Supporter.active(context) || BuildConfig.BUILD_TYPE == "qa"
+
+        fun freeLeft(context: Context): Int = (FREE_DRAFTS - prefs(context).getInt(KEY_FREE, 0)).coerceAtLeast(0)
+
+        fun allowed(context: Context): Boolean = supported() && (member(context) || freeLeft(context) > 0)
+
+        /** 2.5: the strip of picks on the game's own draft screen. */
+        fun strip(context: Context): Boolean = prefs(context).getBoolean(KEY_STRIP, true)
+
+        fun setStrip(context: Context, on: Boolean) {
+            prefs(context).edit().putBoolean(KEY_STRIP, on).apply()
+            Stats.event(context, "app_reader_strip", mapOf("on" to on))
+        }
+
+        /** 2.5: picks only from the brawlers the player can field in Ranked. */
+        fun ownOnly(context: Context): Boolean = prefs(context).getBoolean(KEY_OWN, true)
+
+        fun setOwnOnly(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_OWN, on).apply()
+
+        /** The rank the panel answers for ("mythic", or "all"), so the strip shows the same numbers. */
+        fun setRank(context: Context, slug: String) = prefs(context).edit().putString(KEY_RANK, slug).apply()
+
+        fun rank(context: Context): String? {
+            prefs(context).getString(KEY_RANK, null)?.let { return it.takeIf { r -> r != "all" } }
+            val at = Me.last(context)?.rankIndex ?: return null
+            return when { at < 0 -> null; at >= 18 -> "masters"; at >= 15 -> "legendary"; at >= 12 -> "mythic"; else -> "diamond" }
+        }
+
+        /** Drafts read on this phone so far. */
+        fun drafts(context: Context): Int = prefs(context).getInt(KEY_DRAFTS, 0)
+
+        /** What the reader is doing now, for the app's own page about it; null while the bubble is not up. */
+        @Volatile
+        var now: Status? = null
+            private set
 
         fun wanted(context: Context): Boolean = prefs(context).getBoolean(KEY_ON, false)
 
@@ -381,12 +451,41 @@ class DraftReader(
 
     private val extraRoster = java.util.Collections.synchronizedSet(HashSet<Int>())
 
-    /** Brawler ids the page knows (a brawler newer than the app's list). */
-    /** Map names to match the plate against (drawn on the art thread: it takes a few milliseconds). */
+    private var mapsJson: String? = null
+
+    /**
+     * Map names to match the plate against (drawn on the art thread: it takes
+     * a few milliseconds). From the panel's Draft tab, and kept: before 2.5 a
+     * bubble whose Draft tab had not been opened knew no maps at all.
+     */
     fun setMaps(json: String) {
-        prep.post { runCatching { vision.setMaps(json) }.onFailure { Log.w(TAG, "maps failed", it) } }
+        prep.post {
+            if (json == mapsJson) return@post
+            runCatching { vision.setMaps(json) }.onFailure { Log.w(TAG, "maps failed", it) }.onSuccess {
+                mapsJson = json
+                prefs(context).edit().putString(KEY_MAPS, json).apply()
+            }
+        }
     }
 
+    /** On the art thread: the list of last time, or the Ranked maps Outdraft knows. */
+    private fun ensureMaps() {
+        if (mapsJson != null) return
+        val kept = prefs(context).getString(KEY_MAPS, null)
+        if (kept != null) {
+            runCatching { vision.setMaps(kept) }.onSuccess { mapsJson = kept }.onFailure { Log.w(TAG, "kept maps failed", it) }
+        }
+        val rank = Outdraft.RANKS.first()
+        val data = Outdraft.last(context, rank)?.takeIf { !Outdraft.stale(context, rank) } ?: Outdraft.fetch(context, rank) ?: return
+        // The page's own list is newer than anything here; Outdraft's stands in until it comes.
+        if (mapsJson != null) return
+        val json = JSONArray().apply {
+            for ((mode, boards) in data.boards.groupBy { it.mode }) put(JSONObject().put("mode", mode).put("maps", JSONArray(boards.map { it.key })))
+        }.toString()
+        runCatching { vision.setMaps(json) }.onSuccess { mapsJson = json }.onFailure { Log.w(TAG, "own maps failed", it) }
+    }
+
+    /** Brawler ids the page knows (a brawler newer than the app's list). */
     fun addRoster(ids: List<Int>) {
         if (extraRoster.addAll(ids.filter { it in 16_000_000..16_999_999 })) prepareSoon()
     }
@@ -395,6 +494,7 @@ class DraftReader(
         if (preparing) return
         preparing = true
         prep.post {
+            runCatching { ensureMaps() }
             val ids = (roster() + extraRoster.toList()).distinct()
             if (ids.isEmpty() || !vision.needsPrepare(ids)) {
                 preparing = false

@@ -393,6 +393,40 @@ object DraftRows {
         return mode.takeIf { away <= 12f }
     }
 
+    /** The backdrop round the brawler grid while bans are made (dark red), and while brawlers are picked (slate blue). */
+    private const val BAN_BACK = 0x410E13
+    private const val PICK_BACK = 0x2A2F4C
+
+    /**
+     * Whether bans are being made now, or picks: the game turns the whole
+     * backdrop red for the bans. Null when too little of it is in sight.
+     */
+    fun banning(frame: DraftCore.Image, at: Place, shift: Float = 0f): Boolean? {
+        var ban = 0
+        var pick = 0
+        fun look(x: Int, y: Int) {
+            if (x < 0 || y < 0 || x >= frame.width || y >= frame.height) return
+            val c = frame.pixels[y * frame.width + x]
+            fun near(o: Int) = kotlin.math.abs(((c shr 16) and 0xFF) - ((o shr 16) and 0xFF)) <= 14 &&
+                kotlin.math.abs(((c shr 8) and 0xFF) - ((o shr 8) and 0xFF)) <= 14 &&
+                kotlin.math.abs((c and 0xFF) - (o and 0xFF)) <= 14
+            if (near(BAN_BACK)) ban++ else if (near(PICK_BACK)) pick++
+        }
+        // Between the plate and the search, and between the column and the grid.
+        for (i in 0 until 8) for (v in floatArrayOf(0.02f, 0.05f, 0.09f)) look(at.x(1.36f + 0.04f * i + shift), at.y(v))
+        for (i in 0 until 8) {
+            val v = 0.30f + 0.08f * i
+            val edge = EDGE_X - EDGE_LEAN * (v - EDGE_Y)
+            look(at.x(edge + 0.03f), at.y(v))
+            look(at.x(edge + 0.06f), at.y(v))
+        }
+        return when {
+            ban >= 4 && ban >= 3 * pick -> true
+            pick >= 4 && pick >= 3 * ban -> false
+            else -> null
+        }
+    }
+
     private fun vivid(p: Int): Boolean {
         val r = (p shr 16) and 0xFF
         val g = (p shr 8) and 0xFF
@@ -471,6 +505,7 @@ object DraftRows {
             rows = true,
             place = at,
             colorMode = modeOf(plate.color),
+            banning = banning(frame, at, plate.shift),
         )
     }
 

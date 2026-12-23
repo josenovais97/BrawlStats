@@ -233,6 +233,14 @@ class DraftRowsTest {
         )) assertEquals("%08X".format(color), mode, DraftRows.modeOf(color.toInt()))
     }
 
+    /** Bans or picks, by the colour the game gives the whole backdrop. */
+    @Test
+    fun bansOrPicks() {
+        for ((name, ban) in listOf("draft-rows.jpg" to false, "draft-rows-mythic.jpg" to false, "draft-rows-prepick.jpg" to true)) {
+            assertEquals(name, ban, located(name).second.banning)
+        }
+    }
+
     /** Where the column was last is kept while it has not moved, and trusted while something hides its edge. */
     @Test
     fun theColumnStaysPut() {
