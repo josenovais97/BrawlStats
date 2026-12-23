@@ -149,14 +149,7 @@ internal class DraftStrip(
             return true
         }
         // Whose matches the numbers are from: tap for another rank.
-        if (a.ranks.size > 1 && a.plan == null) add(
-            (if (a.badge != null) picture(DraftHelp.Face(0, a.ranks.toMap()[a.rank].orEmpty(), 0.0, a.badge), inner) else chip(a.ranks.toMap()[a.rank].orEmpty()) {}).apply {
-                setOnClickListener {
-                    choosing = true
-                    answer?.let { show(it, screen) }
-                }
-            }, 6,
-        )
+        if (a.ranks.size > 1 && a.plan == null) add(rankButton(a, inner))
         a.mine?.takeIf { !banning }?.let {
             add(label(text(R.string.you), GREEN))
             add(face(it, inner, first = false, tone = GREEN))
@@ -240,6 +233,24 @@ internal class DraftStrip(
         background = GradientDrawable().apply { cornerRadius = dp(6).toFloat(); setColor(if (on) GOLD else 0xFF2A3358.toInt()) }
         setPadding(dp(9), dp(6), dp(9), dp(6))
         setOnClickListener { onTap() }
+    }
+
+    /** The rank's badge with an arrow, the bar's whole height to tap: right beside it a tap opens the panel. */
+    private fun rankButton(a: DraftHelp.Answer, size: Int): View = LinearLayout(context).apply {
+        val name = a.ranks.toMap()[a.rank].orEmpty()
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = size + dp(6)
+        minimumWidth = dp(52)
+        contentDescription = name
+        background = GradientDrawable().apply { cornerRadius = dp(7).toFloat(); setColor(0xFF2A3358.toInt()) }
+        setPadding(dp(8), 0, dp(8), 0)
+        addView(picture(DraftHelp.Face(0, name, 0.0, a.badge), size))
+        addView(word("\u25BE", 0xFFB9C2E8.toInt(), 14f), LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(5) })
+        setOnClickListener {
+            choosing = true
+            answer?.let { show(it, screen) }
+        }
     }
 
     /** Fixed size: a plain picture has none of its own to measure. */
