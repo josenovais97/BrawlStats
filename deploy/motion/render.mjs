@@ -12,7 +12,7 @@ import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 const [mode, dir, out, ...frames] = process.argv.slice(2);
 const plan = JSON.parse(fs.readFileSync(path.join(dir, 'plan.json'), 'utf8'));
 const ids = {modes: 'Modes', ranks: 'Ranks', stop: 'Stop', giveaway: 'Giveaway', gwdraw: 'Draw', worlds: 'Worlds', numbers: 'Worlds', story: 'Story', drops: 'Drops', wrapped: 'Wrapped', roastmains: 'RoastMains', daily: 'Daily', broken: 'Broken', newbrawler: 'NewBrawler', whatsnew: 'WhatsNew', weekly: 'Weekly', bubblepromo: 'BubblePromo', appfilm: 'AppFilm', appnew: 'AppNew',
-  ranktier: 'RankTier', higherlower: 'HigherLower', hiddenop: 'HiddenOp', wrrace: 'WinRace', pickrow: 'PickRow', maptier: 'MapTier', outdraft: 'OutDraft'};
+  ranktier: 'RankTier', higherlower: 'HigherLower', hiddenop: 'HiddenOp', wrrace: 'WinRace', pickrow: 'PickRow', maptier: 'MapTier', stuck: 'Stuck', outdraft: 'OutDraft'};
 const id = plan.kind.endsWith('quiz') ? 'Quiz' : ids[plan.kind] || 'Countdown';
 const here = path.dirname(new URL(import.meta.url).pathname);
 const serveUrl = await bundle({entryPoint: path.join(here, 'src/index.ts'), publicDir: path.resolve(dir, 'public')});
@@ -31,7 +31,10 @@ if (mode === 'stills') {
   }
 } else {
   let last = 0;
-  await renderMedia({composition, serveUrl, inputProps, codec: 'h264', crf: 18, muted: true, outputLocation: out, concurrency,
+  // stuck is 60 fps under film grain: at 18 it came to ~62 MB, and TikTok takes
+  // one upload piece up to 64 MB (brawlzone-tiktok sends one).
+  const crf = inputProps.plan?.kind === 'stuck' ? 21 : 18;
+  await renderMedia({composition, serveUrl, inputProps, codec: 'h264', crf, muted: true, outputLocation: out, concurrency,
     onProgress: ({progress}) => { if (progress - last >= 0.1) { last = progress; console.log(`rendered ${Math.round(progress * 100)}%`); } }});
 }
 console.log(id, mode, 'done', composition.durationInFrames, 'frames');

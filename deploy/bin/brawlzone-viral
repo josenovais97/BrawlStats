@@ -6,6 +6,7 @@
 #   brawlzone-viral [--no-post] extra|everyrank|classrank|stop|drops|whatsnew|rankedrefresh|seasonclimb
 #   brawlzone-viral [--no-post] ranktier|higherlower|hiddenop|wrrace|pickrow
 #   [MAPTIER='Hot Potato'] brawlzone-viral [--no-post] maptier   (one map's tier list per rank)
+#   [STUCK_MAP='Hot Potato'] brawlzone-viral [--no-post] stuck   ("Stuck in Ranked?", the Bubble app)
 #   WRAPPED_TAG=<tag> brawlzone-viral [--no-post] wrapped
 #   brawlzone-viral [--no-post] roastmains
 #   brawlzone-viral [--no-post] newbrawler <dir>
@@ -56,6 +57,13 @@
 # at 18:10): the site's own Zoom puzzle as a teaser, fetched from the live
 # /api/brawldle/picture, which never names the answer. YouTube, Instagram and
 # Discord only (TIKTOK=0), into $PUBLIC/<date>-daily.
+#
+# `stuck` is "Stuck in Ranked?" (2026-12-22, owner: two or three app videos a
+# week, "please programate that"): brawlzone-viral-app, Mon, Wed and Fri at
+# 17:00. One Ranked map at Mythic, a pick people make a lot that loses there,
+# the Bubble's own best pick photographed on the real panel, then the app over
+# the owner's draft. Into $PUBLIC/<date>-stuck; $ROOT/skip-stuck-<date> skips
+# a day (a hand-made app video has it). No fallback: a failure posts nothing.
 #
 # The posting is brawlzone-tiktok's `viral` mode: one TikTok inbox upload,
 # then the same file to YouTube, Instagram and Discord, then the mail with
@@ -131,8 +139,8 @@ if [ "$kind" = extra ]; then
 fi
 
 [ -n "$plan" ] && { echo "$kind"; exit 0; }
-case "$kind" in quiz|shadowquiz|zoomquiz|skinquiz|iconquiz|broken|ranks|modes|newbrawler|daily|everyrank|classrank|stop|giveaway|drops|whatsnew|rankedrefresh|seasonclimb|wrapped|roastmains|newseason|bubblepromo|appfilm|appnew|ranktier|higherlower|hiddenop|wrrace|pickrow|gwdraw|worlds|numbers|maptier) ;;
-  *) die "::error::unknown format '$kind' (quiz, shadowquiz, zoomquiz, skinquiz, iconquiz, broken, ranks, modes, newbrawler, daily, extra, everyrank, classrank, stop, giveaway, drops, whatsnew, rankedrefresh, seasonclimb, wrapped, roastmains, newseason, bubblepromo, appfilm, appnew, ranktier, higherlower, hiddenop, wrrace, pickrow, gwdraw, worlds, numbers or maptier)" ;; esac
+case "$kind" in quiz|shadowquiz|zoomquiz|skinquiz|iconquiz|broken|ranks|modes|newbrawler|daily|everyrank|classrank|stop|giveaway|drops|whatsnew|rankedrefresh|seasonclimb|wrapped|roastmains|newseason|bubblepromo|appfilm|appnew|ranktier|higherlower|hiddenop|wrrace|pickrow|gwdraw|worlds|numbers|maptier|stuck) ;;
+  *) die "::error::unknown format '$kind' (quiz, shadowquiz, zoomquiz, skinquiz, iconquiz, broken, ranks, modes, newbrawler, daily, extra, everyrank, classrank, stop, giveaway, drops, whatsnew, rankedrefresh, seasonclimb, wrapped, roastmains, newseason, bubblepromo, appfilm, appnew, ranktier, higherlower, hiddenop, wrrace, pickrow, gwdraw, worlds, numbers, maptier or stuck)" ;; esac
 
 if [ "$kind" = newbrawler ]; then
   OUT="${2:-}"
@@ -194,6 +202,31 @@ elif [ "$kind" = maptier ]; then
     2> "$CACHE/data.err" | grep '^{' > "$ROOT/maptiers.json.new"
   [ -s "$ROOT/maptiers.json.new" ] || die "::error::scripts/map-tiers.ts printed nothing: $(tail -c 400 "$CACHE/data.err")"
   mv "$ROOT/maptiers.json.new" "$ROOT/maptiers.json"
+elif [ "$kind" = stuck ]; then
+  # The maps' numbers as the tier list Short reads them (map-tiers.ts): its
+  # 15:30 run that day, or Tuesday's on Wednesday (no tier list then). Read
+  # again only when older than that, never from a work copy (compose project).
+  OUT="$PUBLIC/$DAY-stuck"
+  DATA_IN=/data/maptiers.json
+  PREV=-
+  if [ -e "$ROOT/skip-stuck-$DAY" ]; then
+    echo "skip-stuck-$DAY is set: a hand-made app video has today"
+    exit 0
+  fi
+  # Not beside the sampler (its 16:17 run ends ~16:52-16:55): Chromium and an
+  # encode on the box's two cores with it slow the site. Up to 30 minutes.
+  for _ in $(seq 60); do
+    [ "$(systemctl is-active brawlzone-sampler.service)" = activating ] \
+      || [ "$(docker inspect -f '{{.State.Running}}' brawlzone-sampler-job 2>/dev/null)" = true ] || break
+    sleep 30
+  done
+  if [ -z "$(find "$ROOT/maptiers.json" -mmin -1800 2>/dev/null)" ]; then
+    mkdir -p "$CACHE"
+    (cd "$REPO" && docker compose run --rm -T sampler node --import tsx --conditions=react-server scripts/map-tiers.ts) \
+      2> "$CACHE/data.err" | grep '^{' > "$ROOT/maptiers.json.new"
+    [ -s "$ROOT/maptiers.json.new" ] || die "::error::scripts/map-tiers.ts printed nothing: $(tail -c 400 "$CACHE/data.err")"
+    mv "$ROOT/maptiers.json.new" "$ROOT/maptiers.json"
+  fi
 elif [ "$kind" = daily ]; then
   OUT="$PUBLIC/$DAY-daily"
   DATA_IN=/out/daily.json
@@ -216,7 +249,10 @@ mkdir -p "$ROOT/history" "$CACHE/models" "$CACHE/faces" "$OUT" || die "::error::
 # others so the two videos of a day differ. TRACK=<name> overrides.
 TRACK=${TRACK:-$(python3 - "$REPO/deploy/viral/tracks.json" "$kind" <<'PY'
 import datetime, json, sys
-names = sorted(json.load(open(sys.argv[1])))
+tracks = json.load(open(sys.argv[1]))
+if sys.argv[2] == 'stuck':  # its drop is the bubble's tap (Stuck.tsx), so always its own
+    print('drumorbass'); sys.exit()
+names = sorted(k for k, v in tracks.items() if v.get('rotate', True))
 extra = sys.argv[2] in ('broken', 'ranks', 'modes', 'stop', 'everyrank', 'classrank', 'giveaway', 'drops', 'whatsnew', 'rankedrefresh', 'seasonclimb', 'wrapped', 'roastmains', 'newseason', 'bubblepromo', 'appfilm', 'appnew',
                         'ranktier', 'higherlower', 'hiddenop', 'wrrace', 'worlds', 'numbers')
 print(names[(datetime.date.today().toordinal() + extra) % len(names)])
@@ -276,7 +312,7 @@ if [ "$kind" = wrapped ]; then
     "$SITE/player/${WRAPPED_TAG#\#}/season-story/en" || die "::error::could not fetch the Season Wrapped card for that tag"
 fi
 
-if [ "$kind" != newbrawler ] && [ "$kind" != daily ] && [ "$kind" != gwdraw ] && [ "$kind" != worlds ] && [ "$kind" != numbers ] && [ "$kind" != maptier ]; then
+if [ "$kind" != newbrawler ] && [ "$kind" != daily ] && [ "$kind" != gwdraw ] && [ "$kind" != worlds ] && [ "$kind" != numbers ] && [ "$kind" != maptier ] && [ "$kind" != stuck ]; then
 
 # ---------------------------------------------------------------- data
 cd "$REPO" || die "::error::no checkout at $REPO"
@@ -474,7 +510,7 @@ if gem and cached_from('/cache/drops/gems.png') != gem:
         print(f"no gem icon: {e}")
 PY
 [ "$(find "$CACHE/faces" -name '*.png' | wc -l)" -gt 50 ] || die "::error::brawler portraits could not be fetched"
-fi  # not newbrawler, daily, gwdraw, worlds, numbers or maptier
+fi  # not newbrawler, daily, gwdraw, worlds, numbers, maptier or stuck
 
 # ---------------------------------------------------------------- render
 # The Remotion look (2026-11-13, owner: "the design is still the same... make
@@ -483,7 +519,7 @@ fi  # not newbrawler, daily, gwdraw, worlds, numbers or maptier
 # it does for the Pillow frames (picks, clues, timeline) and Remotion only
 # draws it. Anything failing on that side falls back to the Pillow frames, so
 # a broken render never costs a post.
-MOTION_KINDS=" quiz shadowquiz zoomquiz skinquiz iconquiz everyrank classrank seasonclimb modes ranks stop giveaway drops wrapped roastmains daily broken whatsnew newbrawler newseason bubblepromo appfilm appnew ranktier higherlower hiddenop wrrace pickrow gwdraw worlds numbers maptier "
+MOTION_KINDS=" quiz shadowquiz zoomquiz skinquiz iconquiz everyrank classrank seasonclimb modes ranks stop giveaway drops wrapped roastmains daily broken whatsnew newbrawler newseason bubblepromo appfilm appnew ranktier higherlower hiddenop wrrace pickrow gwdraw worlds numbers maptier stuck "
 SHELL_BIN="$MOTION_APP/node_modules/.remotion/chrome-headless-shell/linux-arm64/chrome-headless-shell-linux-arm64/headless_shell"
 motion_ready () {
   [ -e "$ROOT/motion-on" ] || return 1
@@ -499,28 +535,59 @@ motion_ready () {
 }
 motion_plan () { # kind, app end (1 or nothing)
   rm -rf "$OUT/public" "$OUT/plan.json"
-  docker run --rm --cpus=1.8 --user "$(id -u):$(id -g)" -e ASSETS=/cache -e TRACK="$TRACK" -e WORLDS="${WORLDS:-}" -e NUMBERS="${NUMBERS:-}" -e MAPTIER="${MAPTIER:-}" -e VOICE="${VOICE:-}" -e VOICE_SPEED="${VOICE_SPEED:-}" -e APP_END="${2:-}" \
+  docker run --rm --cpus=1.8 --user "$(id -u):$(id -g)" -e ASSETS=/cache -e TRACK="$TRACK" -e WORLDS="${WORLDS:-}" -e NUMBERS="${NUMBERS:-}" -e MAPTIER="${MAPTIER:-}" -e STUCK_STAGE="${STUCK_STAGE:-}" -e STUCK_SKIP="${STUCK_SKIP:-}" -e STUCK_MAP="${STUCK_MAP:-}" -e VOICE="${VOICE:-}" -e VOICE_SPEED="${VOICE_SPEED:-}" -e APP_END="${2:-}" \
     -v "$REPO/deploy/viral:/code:ro" -v "$CACHE:/cache" -v "$ROOT:/data" -v "$OUT:/out" -w /code \
     "$PYTHON_IMAGE" sh -c "PYTHONPATH=/cache/py python make.py $1 $DATA_IN $PREV /data/state.json /out --plan" \
     > "$CACHE/make-0.log" 2>&1
 }
+# Playwright for photographing the Bubble panel (app_shots, stuck_plan).
+pw_ready () {
+  [ -d "$CACHE/pw/node_modules/playwright" ] && return 0
+  mkdir -p "$CACHE/pw"
+  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -v "$CACHE/pw:/pw" -w /pw "$NODE_IMAGE" \
+    npm i --no-audit --no-fund --silent playwright@1.49.1
+}
 # The Bubble app at the end (2026-12-15, owner): the owner's recorded draft and
 # the app's real panel on the video's own map at each rank, photographed now.
 app_shots () {
-  if [ ! -d "$CACHE/pw/node_modules/playwright" ]; then
-    mkdir -p "$CACHE/pw"
-    docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -v "$CACHE/pw:/pw" -w /pw "$NODE_IMAGE" \
-      npm i --no-audit --no-fund --silent playwright@1.49.1 || return 1
-  fi
+  pw_ready || return 1
   mkdir -p "$OUT/public/app" && cp "$REPO"/deploy/viral/bubble-end/* "$OUT/public/app/" || return 1
   timeout 180 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$CACHE/pw:/pw:ro" -v "$REPO/deploy/viral:/code:ro" -v "$OUT:/out" \
     "$PLAYWRIGHT_IMAGE" node /code/bubble-shots.mjs /out
+}
+# "Stuck in Ranked?": make.py picks the map and the trap (pick.json), the panel
+# is photographed on that map at Mythic (its best pick is the video's), then
+# make.py plans the rest. Exit 6 from either make.py stage or a failed photo:
+# that map does not work today, up to three maps are tried.
+stuck_plan () {
+  local i rc skip="" map
+  pw_ready > /dev/null 2>&1 || return 1
+  for i in 1 2 3; do
+    rm -f "$OUT/pick.json" "$OUT/panel.json" "$OUT/app-mythic.png"
+    STUCK_STAGE=pick STUCK_SKIP="$skip" motion_plan stuck; rc=$?
+    if [ "$rc" != 0 ] || [ ! -s "$OUT/pick.json" ]; then [ "$rc" = 0 ] && rc=1; return "$rc"; fi
+    map=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["map"])' "$OUT/pick.json")
+    if timeout 180 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$CACHE/pw:/pw:ro" -v "$REPO/deploy/viral:/code:ro" -v "$OUT:/out" \
+         "$PLAYWRIGHT_IMAGE" node /code/stuck-shots.mjs /out > "$CACHE/app-shots.log" 2>&1; then
+      STUCK_STAGE=plan motion_plan stuck; rc=$?
+      [ "$rc" = 6 ] || return "$rc"
+      echo "stuck: $map does not work today: $(tail -n 1 "$CACHE/make-0.log")"
+    else
+      echo "stuck: the panel could not be photographed on $map: $(grep -m1 -i error "$CACHE/app-shots.log" | cut -c1-200)"
+    fi
+    skip="$skip|$map"
+  done
+  return 1
 }
 motion_draw () { # kind: 0 drawn into $OUT/silent.mp4, 3 nothing to say today, else failed
   rm -f "$OUT/silent.mp4"
   local rc app=""
   [ "$1" = maptier ] && [ ! -e "$ROOT/app-end-off" ] && app=1
-  motion_plan "$1" "$app"; rc=$?
+  if [ "$1" = stuck ]; then
+    stuck_plan; rc=$?
+  else
+    motion_plan "$1" "$app"; rc=$?
+  fi
   [ "$rc" = 0 ] || return "$rc"
   if [ -n "$app" ] && ! app_shots > "$CACHE/app-shots.log" 2>&1; then
     echo "motion: the panel could not be photographed, old ending: $(grep -m1 -i error "$CACHE/app-shots.log" | cut -c1-200)"
@@ -563,6 +630,7 @@ draw () { # kind
     local mrc
     motion_draw "$1"; mrc=$?
     { [ "$mrc" = 0 ] || [ "$mrc" = 3 ]; } && return "$mrc"
+    [ "$1" = stuck ] && return "$mrc"  # Remotion only, and no stand-in: the job stops and says so
     echo "drawing $1 with Pillow instead"
     # Say so by mail: the 2026-11-14..16 fallbacks sat in this log for three days.
     [ -x /usr/local/bin/brawlzone-alert ] && {
@@ -617,7 +685,7 @@ if [ "$rc" = 3 ] && { [ "$kind" = classrank ] || [ "$kind" = stop ] || [ "$kind"
     [ "$rc" = 3 ] || break
     why=$(tail -n 1 "$CACHE/make-0.log")
   done
-elif [ "$rc" = 3 ] && [ "$kind" != quiz ] && [ "$kind" != newbrawler ] && [ "$kind" != daily ] && [ "$kind" != everyrank ]; then
+elif [ "$rc" = 3 ] && [ "$kind" != quiz ] && [ "$kind" != newbrawler ] && [ "$kind" != daily ] && [ "$kind" != everyrank ] && [ "$kind" != stuck ]; then
   echo "$(tail -n 1 "$CACHE/make-0.log"); drawing the quiz instead"
   [ "$kind" = maptier ] && DATA_IN=$(newest_snapshot)
   kind=quiz; draw quiz; rc=$?
@@ -644,7 +712,11 @@ if [ -s "$OUT/voice.wav" ]; then
   # de-esser) and the whole mix mastered to -14 LUFS, the level the
   # platforms play everything at (v4, 2026-11-19).
   audio_in=(-i voice.wav)
-  music="[1:a]aresample=44100,volume=0.55,afade=t=in:d=0.15,afade=t=out:st=$FADE:d=1.5[m];[2:a]aresample=44100,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.3:g=3,equalizer=f=10000:t=h:w=4000:g=2,acompressor=threshold=-21dB:ratio=3:attack=4:release=90:makeup=5dB,deesser=i=0.35,asplit=2[v][vk];[m][vk]sidechaincompress=threshold=0.02:ratio=9:attack=10:release=380[md]"
+  # stuck's drum and bass is loud after its drop: at this mix the voice sat
+  # 2-3 dB over it there. 1.8 lifts it and, as the sidechain key, ducks the
+  # music further: 11-13 dB over it (2026-12-22).
+  vgain=""; [ "$kind" = stuck ] && vgain="volume=1.8,"
+  music="[1:a]aresample=44100,volume=0.55,afade=t=in:d=0.15,afade=t=out:st=$FADE:d=1.5[m];[2:a]aresample=44100,highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.3:g=3,equalizer=f=10000:t=h:w=4000:g=2,acompressor=threshold=-21dB:ratio=3:attack=4:release=90:makeup=5dB,deesser=i=0.35,${vgain}asplit=2[v][vk];[m][vk]sidechaincompress=threshold=0.02:ratio=9:attack=10:release=380[md]"
   if [ -s "$OUT/sfx.wav" ]; then
     audio_in+=(-i sfx.wav)
     graph="$music;[3:a]aresample=44100,volume=0.9[s];[md][v][s]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]"
@@ -662,16 +734,18 @@ docker run --rm --user "$(id -u):$(id -g)" --entrypoint ffmpeg -v "$OUT:/w" -v "
   -map 0:v -map '[a]' -t "$DUR" "${video_out[@]}" -c:a aac -b:a 160k \
   -movflags +faststart video.mp4 \
   || die "::error::ffmpeg could not encode the video"
-# The cover TikTok's manifest points at: a frame from the first reveal.
+# The cover TikTok's manifest points at: a frame from the first reveal, or
+# where meta.json says (stuck: its hook).
 if [ -s "$OUT/silent.mp4" ]; then
+  COVER_AT=$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print(round(m.get("cover", m["duration"] / 4), 2))' "$OUT/meta.json")
   docker run --rm --user "$(id -u):$(id -g)" --entrypoint ffmpeg -v "$OUT:/w" -w /w "$FFMPEG_IMAGE" \
-    -hide_banner -loglevel error -y -ss "$(python3 -c "print(round($DUR / 4, 2))")" -i silent.mp4 -frames:v 1 -q:v 3 cover.jpg \
+    -hide_banner -loglevel error -y -ss "$COVER_AT" -i silent.mp4 -frames:v 1 -q:v 3 cover.jpg \
     || die "::error::ffmpeg could not take the cover"
 else
   cp "$OUT/frames/$(printf '%04d' $((frames / 4)))".jpg "$OUT/cover.jpg"
 fi
 rm -rf "$OUT/frames" "$OUT/public" "$OUT/silent.mp4"
-rm -f "$OUT"/zoom-*.webp "$OUT/shadow.webp" "$OUT/voice.wav" "$OUT/sfx.wav"
+rm -f "$OUT"/zoom-*.webp "$OUT/shadow.webp" "$OUT/voice.wav" "$OUT/sfx.wav" "$OUT/app-mythic.png"
 [ "$kind" = gwdraw ] && rm -f "$OUT/plan.json"  # every entrant's name is in it
 
 # The manifest brawlzone-tiktok reads, and the YouTube titles in Portuguese
@@ -719,5 +793,7 @@ if meta.get('worlds'):  # the World Finals episodes already out
     state.setdefault('worlds', []).append(meta['worlds'])
 if meta.get('map'):  # the maps shown so far, so every one gets its turn
     state.setdefault('maptier_maps', []).append(meta['map'])
+if meta.get('stuck'):  # the same for "Stuck in Ranked?"
+    state.setdefault('stuck_maps', []).append(meta['stuck'])
 json.dump(state, open(path + '.tmp', 'w')); os.replace(path + '.tmp', path)
 PY

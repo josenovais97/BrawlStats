@@ -1,0 +1,13 @@
+[Unit]
+Description=BrawlZone: the "Stuck in Ranked?" Short (the Bubble app, TikTok inbox, YouTube, Instagram)
+After=docker.service network-online.target
+OnFailure=brawlzone-alert@%n.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+# Up to 30 minutes for the sampler, the map numbers if stale, the panel
+# photographed, the voice, a GitHub render (the box's own as fallback,
+# ~25 min), an encode, three uploads.
+TimeoutStartSec=5400
+ExecStart=/usr/local/bin/brawlzone-run viral-app /usr/local/bin/brawlzone-viral stuck

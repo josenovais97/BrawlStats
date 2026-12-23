@@ -249,7 +249,7 @@ DUR=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["duration"
 FADE=$(python3 -c "print(max(0, $DUR - 1.2))")
 mapfile -t TR < <(python3 - "$REPO/deploy/viral/tracks.json" "$kind" <<'PY'
 import datetime, json, sys
-t = json.load(open(sys.argv[1])); names = sorted(t)
+t = json.load(open(sys.argv[1])); names = sorted(k for k, v in t.items() if v.get('rotate', True))  # (drumorbass: the stuck Short's own)
 x = t[names[(datetime.date.today().toordinal() + len(sys.argv[2])) % len(names)]]
 print(x['file']); print(x['start'])
 PY
