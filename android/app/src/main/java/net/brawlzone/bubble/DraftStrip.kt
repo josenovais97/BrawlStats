@@ -133,7 +133,10 @@ internal class DraftStrip(
         line.removeAllViews()
         val inner = height - dp(8)
         var used = dp(8)
-        fun add(v: View, space: Int = 8) {
+        val own = a.mine?.takeIf { !banning }
+        // With the player's own pick on it too, the bar is short of room: the picks come before words and gaps.
+        val tight = own != null && faces.size > 1
+        fun add(v: View, space: Int = if (tight) 5 else 8) {
             v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
             line.addView(v, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(space) })
             used += v.measuredWidth + dp(space)
@@ -149,10 +152,10 @@ internal class DraftStrip(
             return true
         }
         // Whose matches the numbers are from: tap for another rank.
-        if (a.ranks.size > 1 && a.plan == null) add(rankButton(a, inner))
-        a.mine?.takeIf { !banning }?.let {
-            add(label(text(R.string.you), GREEN))
-            add(face(it, inner, first = false, tone = GREEN))
+        if (a.ranks.size > 1 && a.plan == null) add(rankButton(a, inner, arrow = !tight))
+        own?.let {
+            if (!tight) add(label(text(R.string.you), GREEN))
+            add(face(it, inner, first = true, tone = GREEN, frame = GREEN))
         }
         if (faces.isNotEmpty()) add(label(text(if (banning) R.string.strip_ban else R.string.strip_pick), if (banning) RED else GOLD))
         val chance = a.chance?.let { c ->
@@ -162,7 +165,7 @@ internal class DraftStrip(
         for ((i, f) in faces.withIndex()) {
             val v = face(f, inner, first = i == 0 && !banning, tone = if (banning) RED_TEXT else if (i == 0) GOLD else Color.WHITE)
             v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
-            if (i > 0 && used + v.measuredWidth + dp(8) + keep > room) break
+            if (i > 0 && used + v.measuredWidth + dp(if (tight) 5 else 8) + keep > room) break
             add(v)
         }
         a.plan?.let { p ->
@@ -237,17 +240,18 @@ internal class DraftStrip(
     }
 
     /** The rank's badge with an arrow, the bar's whole height to tap: right beside it a tap opens the panel. */
-    private fun rankButton(a: DraftHelp.Answer, size: Int): View = LinearLayout(context).apply {
+    private fun rankButton(a: DraftHelp.Answer, size: Int, arrow: Boolean): View = LinearLayout(context).apply {
         val name = a.ranks.toMap()[a.rank].orEmpty()
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         minimumHeight = size + dp(6)
-        minimumWidth = dp(52)
+        minimumWidth = dp(if (arrow) 52 else 40)
+        gravity = Gravity.CENTER
         contentDescription = name
         background = GradientDrawable().apply { cornerRadius = dp(7).toFloat(); setColor(0xFF2A3358.toInt()) }
-        setPadding(dp(8), 0, dp(8), 0)
+        setPadding(dp(if (arrow) 8 else 5), 0, dp(if (arrow) 8 else 5), 0)
         addView(picture(DraftHelp.Face(0, name, 0.0, a.badge), size))
-        addView(word("\u25BE", 0xFFB9C2E8.toInt(), 14f), LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(5) })
+        if (arrow) addView(word("\u25BE", 0xFFB9C2E8.toInt(), 14f), LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(5) })
         setOnClickListener {
             choosing = true
             answer?.let { show(it, screen) }
@@ -266,7 +270,7 @@ internal class DraftStrip(
         )
     }
 
-    private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int) = LinearLayout(context).apply {
+    private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int, frame: Int = GOLD) = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         val rate = if (f.rate < 0) "" else "${(f.rate * 100).roundToInt()}%"
@@ -277,9 +281,9 @@ internal class DraftStrip(
                 setImageBitmap(f.art)
                 scaleType = ImageView.ScaleType.CENTER_CROP
                 setPadding(rim, rim, rim, rim)
-                background = GradientDrawable().apply { cornerRadius = dp(5).toFloat(); setColor(if (first) GOLD else 0xFF05070F.toInt()) }
+                background = GradientDrawable().apply { cornerRadius = dp(5).toFloat(); setColor(if (first) frame else 0xFF05070F.toInt()) }
             },
-            LinearLayout.LayoutParams(size, size).apply { marginEnd = dp(5) },
+            LinearLayout.LayoutParams(size, size).apply { marginEnd = dp(4) },
         )
         // Without its picture a number means nobody.
         val said = if (f.art == null && f.name.isNotEmpty()) "${f.name} $rate".trim() else rate
