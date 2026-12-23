@@ -209,6 +209,8 @@ object DraftLayout {
         val rows: Boolean = false,
         /** Where its left column was found; null for the old strip. */
         val place: DraftRows.Place? = null,
+        /** The mode its plate's colour says, in the site's key (gemGrab); null for the old strip or no such colour. */
+        val colorMode: String? = null,
     )
 
     /** Team panel colours, matched with a tolerance for compression. */

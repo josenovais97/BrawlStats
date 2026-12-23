@@ -307,13 +307,17 @@ object DraftRows {
         return found.sortedByDescending { it.third }.take(8).map { it.first to it.second }
     }
 
+    /** The mode and map plate: how far right of its usual place it is, in units, and its colour. */
+    class Plate(val shift: Float, val color: Int?)
+
     /**
-     * How far right of its usual place the mode and map plate is, in units.
-     * It hangs off the column on every phone seen so far; its flat strip under
-     * the text says so, or says where it is instead.
+     * The plate hangs off the column on every phone seen so far; its flat
+     * strip under the text says so, or says where it is instead. That strip
+     * is also the mode's own colour, whatever language the game is in.
      */
-    private fun plateShift(frame: DraftCore.Image, at: Place): Float {
-        val ends = ArrayList<Float>(3)
+    fun plate(frame: DraftCore.Image, at: Place): Plate {
+        PLATE_FLAT.toList().mapNotNull { flat(frame, at, it) }.takeIf { it.size >= 2 }?.let { return Plate(0f, it[it.size / 2]) }
+        val ends = ArrayList<Pair<Float, Int>>(3)
         val from = at.x(0.80f).coerceAtLeast(0)
         val to = at.x(2.20f).coerceAtMost(frame.width - 1)
         for (v in PLATE_FLAT) {
@@ -327,17 +331,66 @@ object DraftRows {
                 val c = frame.pixels[row + x]
                 if (!vivid(c)) { x++; continue }
                 var e = x
-                while (e + 1 <= to && close(c, frame.pixels[row + e + 1])) e++
+                while (e < to && close(c, frame.pixels[row + e + 1])) e++
                 if (e - x > bestLength) { bestLength = e - x; bestEnd = e }
                 x = e + 1
             }
-            if (bestLength >= at.unit * 0.30f && bestLength <= at.unit * 0.60f) ends += (bestEnd - at.left) / at.unit
+            if (bestLength >= at.unit * 0.30f && bestLength <= at.unit * 0.60f) {
+                ends += (bestEnd - at.left) / at.unit to frame.pixels[row + bestEnd - bestLength / 2]
+            }
         }
-        if (ends.size < 2) return 0f
-        ends.sort()
-        if (ends.last() - ends.first() > 0.012f) return 0f
-        val shift = ends[ends.size / 2] - PLATE_RIGHT
-        return if (kotlin.math.abs(shift) < 0.006f) 0f else shift
+        if (ends.size < 2) return Plate(0f, null)
+        ends.sortBy { it.first }
+        if (ends.last().first - ends.first().first > 0.012f) return Plate(0f, null)
+        val (end, color) = ends[ends.size / 2]
+        val shift = end - PLATE_RIGHT
+        return Plate(if (kotlin.math.abs(shift) < 0.006f) 0f else shift, color)
+    }
+
+    /**
+     * The plate's colour along one line of its strip, at its usual place: one
+     * vivid colour over nearly all of it (a pixel here and there is off in a
+     * compressed frame), and another one right after its end.
+     */
+    private fun flat(frame: DraftCore.Image, at: Place, v: Float): Int? {
+        val y = at.y(v)
+        val x0 = at.x(PLATE_RIGHT - 0.34f)
+        val x1 = at.x(PLATE_RIGHT - 0.012f)
+        val past = at.x(PLATE_RIGHT + 0.016f)
+        if (y < 0 || y >= frame.height || x0 < 0 || past >= frame.width) return null
+        val row = y * frame.width
+        // The strip's middle pixel by brightness: a real one of its pixels, never a stray.
+        val c = (x0..x1 step 3).map { frame.pixels[row + it] }.sortedBy { ((it shr 16) and 0xFF) * 3 + ((it shr 8) and 0xFF) * 6 + (it and 0xFF) }.let { it[it.size / 2] }
+        if (!vivid(c) || close(c, frame.pixels[row + past])) return null
+        val same = (x0..x1).count { close(c, frame.pixels[row + it]) }
+        return c.takeIf { same >= (x1 - x0 + 1) * 0.92f }
+    }
+
+    /** Each mode's plate colour as a hue, measured on drafts and on the matchmaking wheel: 28 degrees apart or more. */
+    private val MODE_HUES = mapOf(
+        "knockout" to 28f, "bounty" to 192f, "brawlBall" to 230f, "gemGrab" to 270f, "heist" to 300f, "hotZone" to 346f,
+    )
+
+    /**
+     * The mode by its plate's colour (2.5): the map's name is only read in
+     * Latin letters, but the colour says which four or five maps it can be in
+     * a game in any language. Null when the colour is nobody's.
+     */
+    fun modeOf(color: Int?): String? {
+        if (color == null) return null
+        val r = ((color shr 16) and 0xFF) / 255f
+        val g = ((color shr 8) and 0xFF) / 255f
+        val b = (color and 0xFF) / 255f
+        val top = maxOf(r, g, b)
+        val d = top - minOf(r, g, b)
+        if (d < 0.2f) return null
+        val hue = 60f * when (top) {
+            r -> ((g - b) / d + 6f) % 6f
+            g -> (b - r) / d + 2f
+            else -> (r - g) / d + 4f
+        }
+        val (mode, away) = MODE_HUES.map { (m, h) -> m to kotlin.math.abs(hue - h).let { minOf(it, 360f - it) } }.minBy { it.second }
+        return mode.takeIf { away <= 12f }
     }
 
     private fun vivid(p: Int): Boolean {
@@ -396,17 +449,17 @@ object DraftRows {
         for (rect in allies + enemies) if (DraftCore.detail(frame, rect) >= DraftCore.MIN_DETAIL) textured++
         if (textured < 2) reasons += "card zone is flat ($textured/6 textured)"
 
-        val slide = plateShift(frame, at)
-        fun plate(y0: Float, y1: Float) = DraftCore.Rect(at.x(PLATE_X0 + slide), at.y(y0), at.x(PLATE_X1 + slide), at.y(y1))
-        val plateMap = plate(PLATE_SPLIT, PLATE_Y1)
+        val plate = plate(frame, at)
+        fun line(y0: Float, y1: Float) = DraftCore.Rect(at.x(PLATE_X0 + plate.shift), at.y(y0), at.x(PLATE_X1 + plate.shift), at.y(y1))
+        val plateMap = line(PLATE_SPLIT, PLATE_Y1)
 
         return DraftLayout.Located(
             bans = bans,
             allies = allies,
             enemies = enemies,
             allyLabels = edges,
-            plateText = plate(PLATE_Y0, PLATE_Y1),
-            plateMode = plate(PLATE_Y0, PLATE_SPLIT),
+            plateText = line(PLATE_Y0, PLATE_Y1),
+            plateMode = line(PLATE_Y0, PLATE_SPLIT),
             plateMap = plateMap,
             content = DraftLayout.contentRect(frame),
             unit = at.unit.toInt(),
@@ -417,6 +470,7 @@ object DraftRows {
             reasons = reasons,
             rows = true,
             place = at,
+            colorMode = modeOf(plate.color),
         )
     }
 

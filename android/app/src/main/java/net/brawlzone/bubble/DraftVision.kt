@@ -503,7 +503,7 @@ class DraftVision(private val context: Context) {
         return Reading(
             layout = at,
             self = DraftLayout.selfIndex(frame, at),
-            mode = if (plateHidden) null else named?.second ?: recall(frame, at.plateMode, PLATE_MODE_KEY, t),
+            mode = if (plateHidden) null else named?.second ?: recall(frame, at.plateMode, PLATE_MODE_KEY, t) ?: at.colorMode,
             map = if (plateHidden) null else named?.first ?: recall(frame, at.plateMap, PLATE_MAP_KEY, t),
             bans = bans,
             allies = allies,

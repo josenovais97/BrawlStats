@@ -221,6 +221,18 @@ class DraftRowsTest {
         }
     }
 
+    /** The plate's colour is the mode, in a game in any language. */
+    @Test
+    fun theModeByItsColour() {
+        assertEquals("gemGrab", located("draft-rows.jpg").second.colorMode)
+        assertEquals("knockout", located("draft-rows-mythic.jpg").second.colorMode)
+        // Measured on other drafts and on the matchmaking wheel.
+        for ((color, mode) in listOf(
+            0xFF00CCFD to "bounty", 0xFFCC46CC to "heist", 0xFFD870D8 to "heist", 0xFFDC5070 to "hotZone", 0xFFE06080 to "hotZone",
+            0xFF909CDA to "brawlBall", 0xFF8998D3 to "brawlBall", 0xFF753BBD to "gemGrab", 0xFF22AA44 to null, 0xFF3C4048 to null,
+        )) assertEquals("%08X".format(color), mode, DraftRows.modeOf(color.toInt()))
+    }
+
     /** Where the column was last is kept while it has not moved, and trusted while something hides its edge. */
     @Test
     fun theColumnStaysPut() {
