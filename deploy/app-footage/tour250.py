@@ -326,9 +326,28 @@ def more(p):
 PART = os.environ.get('PART', 's_')
 supporter_mode(PART == 's_')
 if os.path.exists(f'{HERE}/only-stats'):
-    stop(); front(14); nav('feed', wait=12)
-    tap_xy(539, 760, wait=8); page(PART + 'c_stats', 7)
-    tap_xy(857, 760, wait=6); page(PART + 'c_coach', 3)
+    stop(); front(20); nav('squad', wait=10); nav('home', wait=8); nav('feed', wait=14); top()
+    shot(PART + 'c_before')
+    # The buttons sit where the friends row and the status bar leave them: the gold one is found in the picture.
+    def gold():
+        raw = adb('exec-out', 'screencap', raw=True)
+        w, h = int.from_bytes(raw[0:4], 'little'), int.from_bytes(raw[4:8], 'little')
+        start = len(raw) - w * h * 4
+        def lit(y):
+            r, g, b = raw[start + (y * w + 72) * 4:start + (y * w + 72) * 4 + 3]
+            return r > 240 and 180 < g < 215 and b < 90
+        rows = [y for y in range(200, 1100) if lit(y)]
+        # Two gold things in this strip: the filter chip, then the view button under it.
+        groups = []
+        for y in rows:
+            if groups and y - groups[-1][-1] <= 3: groups[-1].append(y)
+            else: groups.append([y])
+        groups = [g for g in groups if len(g) > 40]
+        say('gold', [(g[0], g[-1]) for g in groups])
+        return (groups[-1][0] + groups[-1][-1]) // 2 if groups else 760
+    Y = gold()
+    tap_xy(539, Y, wait=8); page(PART + 'c_stats', 7)
+    tap_xy(857, Y, wait=6); page(PART + 'c_coach', 3)
 else:
     walk(PART)
     more(PART)
