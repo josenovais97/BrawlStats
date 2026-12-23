@@ -41,7 +41,10 @@ def shot(name):
 def nodes(tries=3):
     for _ in range(tries):
         sh('rm -f /sdcard/u.xml')  # a screen that never stops moving gives no dump: not the last one's
-        sh('uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1', t=25)
+        try:
+            sh('timeout 12 uiautomator dump --compressed /sdcard/u.xml >/dev/null 2>&1', t=20)
+        except subprocess.TimeoutExpired:
+            continue
         x = adb('exec-out', 'cat', '/sdcard/u.xml')
         try:
             return list(ET.fromstring(x[x.index('<?xml'):] if '<?xml' in x else x).iter('node'))
@@ -181,7 +184,7 @@ yesterday = time.strftime('%Y-%m-%d', time.localtime(time.time() - 86400))
 prefs('brawlzone-account', f'<string name="tag">{own}</string>')
 prefs('brawlzone-friends', '<string name="tags">' + html.escape(json.dumps(friends)) + '</string>')
 prefs('brawlzone-ads', f'<boolean name="removed" value="true" />\n<string name="token">qa-test-{own}</string>')
-prefs('brawlzone-bubble-look', '<string name="ring">phoenix</string>\n<string name="size">large</string>')
+prefs('brawlzone-bubble-look', '<string name="ring">phoenix</string>\n<string name="size">large</string>\n<boolean name="winter_snow" value="false" />')
 prefs('brawlzone-gifts', f'<string name="cal_day">{yesterday}</string>\n<int name="cal_count" value="5" />')
 prefs('brawlzone-start', '<boolean name="hidden" value="true" />\n<boolean name="done" value="true" />')
 prefs('brawlzone-onboarding', '<boolean name="done" value="true" />')
@@ -244,15 +247,15 @@ def walk(p):
     step(p + 'home', lambda: (nav('home', wait=5), page(p + 'a_home', 5)))
     def season():
         nav('season', wait=5); page(p + 'b_rank', 6)
-        tap(has='Stats', wait=4); page(p + 'b_stats', 4)
-        tap(has='Brawlers', wait=4); page(p + 'b_brawlers', 3)
+        tap(has='Stats', wait=4, xy=(539, 551)); page(p + 'b_stats', 4)
+        tap(has='Brawlers', wait=4, xy=(864, 551)); page(p + 'b_brawlers', 3)
         tap(has='Rank', wait=3)
     step(p + 'season', season)
     def battles():
         nav('feed', wait=10); page(p + 'c_list', 3)
-        tap(has='Stats', wait=6, xy=(539, 726)); page(p + 'c_stats', 4)
-        tap(has='Coach', wait=6); page(p + 'c_coach', 2)
-        tap(has='Matches', wait=4)
+        tap(has='Stats', wait=6, xy=(539, 800)); page(p + 'c_stats', 4)
+        tap(has='Coach', wait=6, xy=(857, 800)); page(p + 'c_coach', 2)
+        tap(has='Matches', wait=4, xy=(222, 800))
     step(p + 'battles', battles)
     def squad():
         nav('squad', wait=6); page(p + 'd_squad', 5)
@@ -301,7 +304,7 @@ def walk(p):
 
 def more(p):
     """The pages with an activity of their own."""
-    for name, act, n, wait in (('k_stuck', 'StuckActivity', 2, 10), ('l_maps', 'MapsActivity', 1, 6), ('m_reader', 'ReaderActivity', 1, 14), ('n_levels', 'LevelsActivity', 2, 7),
+    for name, act, n, wait in (('k_stuck', 'StuckActivity', 2, 10), ('l_maps', 'MapsActivity', 1, 6), ('l_pool', 'PoolActivity', 2, 12), ('m_reader', 'ReaderActivity', 1, 14), ('n_levels', 'LevelsActivity', 2, 7),
                                ('o_weekly', 'WeeklyActivity', 1, 7), ('p_outdraft', 'OutdraftActivity', 1, 7), ('q_year', 'YearActivity', 0, 8), ('r_card', 'PlayerCardActivity', 4, 8)):
         def one():
             sh(f"am start -n {PKG}/{APP}.{act} --es from tour --es tag {own}"); time.sleep(wait)
