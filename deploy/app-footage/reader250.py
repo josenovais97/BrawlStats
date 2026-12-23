@@ -321,14 +321,6 @@ sh(f'am startservice -n {SVC} -a {APP}.TOGGLE_PANEL')
 time.sleep(4)
 shot('06b_panel_closed')
 
-# The match plan, with all six in: three enemies added to the draft on screen.
-OUT_D = json.load(open(f'{HERE}/outdraft-mythic.json'))
-all_b = [x['id'] if isinstance(x, dict) else x for x in OUT_D['brawlers']]
-free = sorted((i for i in all_b if i not in (p.get('allies') or []) and i not in (p.get('bans') or [])), key=lambda i: OUT_D['vs'][all_b.index(SHADE)][all_b.index(i)]) if SHADE in all_b else IDS[-3:]
-six = [free[0], free[1], free[-1]]
-sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {','.join(map(str, six))} --es map Undermine")
-time.sleep(12)
-shot('06c_plan')
 
 # ------------------------------------------------------------------ the screen locking and back
 sh('input keyevent 26')
@@ -376,6 +368,16 @@ if ok2:
 sh(f'am startservice -n {SVC} -a {APP}.TOGGLE_PANEL')
 time.sleep(5)
 shot('08_new_draft')
+
+# The match plan, with all six in: the player's hardest two and easiest enemy, in the kept numbers.
+OUT_D = json.load(open(f'{HERE}/outdraft-mythic.json'))
+ALL_B = [x['id'] if isinstance(x, dict) else x for x in OUT_D['brawlers']]
+row = OUT_D['vs'][ALL_B.index(SPIKE)]
+free = sorted((i for i in ALL_B if i not in MYTHIC), key=lambda i: row[ALL_B.index(i)])
+say('plan enemies', [(i, row[ALL_B.index(i)]) for i in (free[0], free[1], free[-1])])
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {free[0]},{free[1]},{free[-1]} --es map Undermine")
+time.sleep(12)
+shot('08c_plan')
 sh('input keyevent 3')
 time.sleep(5)
 shot('09_home_no_strip')
