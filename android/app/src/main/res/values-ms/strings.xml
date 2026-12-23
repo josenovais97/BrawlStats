@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Kenapa saya tersekat? Lihat apa yang membuat anda kalah dalam Berperingkat</string>
     <string name="news_plan">Pelan untuk setiap perlawanan dan skor untuk setiap draf</string>
     <string name="stuck_link">Lihat apa yang membuat anda kalah dalam Berperingkat</string>
+    <string name="pool_title">Semakan peta</string>
+    <string name="pool_link">Peta yang anda sudah bersedia dan siapa perlu dipelajari</string>
+    <string name="pool_ready">Bersedia di %1$d daripada %2$d peta</string>
+    <string name="pool_means">Bersedia: anda main brawler yang kuat di situ.</string>
+    <string name="pool_learn">Pelajari ini seterusnya</string>
+    <string name="pool_then">Selepas itu</string>
+    <string name="pool_maps">peta</string>
+    <string name="pool_raise">Perlu Kuasa 11 dahulu</string>
+    <string name="pool_none">Anda tiada pilihan kuat</string>
+    <string name="pool_try">Anda ada, tetapi tidak memainkannya</string>
+    <string name="pool_good">Anda bersedia</string>
+    <string name="pool_full">Anda bersedia di semua peta.</string>
+    <string name="pool_see">Lihat seluruh pelan</string>
+    <string name="pool_lead">Pelan penuh ada dalam Bubble Supporter.</string>
+    <string name="pool_tag">Tambah tag pemain anda untuk lihat peta mana yang anda sudah bersedia.</string>
+    <string name="pool_cmp_free">Brawler seterusnya</string>
+    <string name="pool_cmp_sup">Seluruh pelan</string>
+    <string name="form_title">Prestasi anda</string>
+    <string name="form_note">Setiap titik ialah kadar menang anda dalam %1$d perlawanan berturut-turut.</string>
+    <string name="battles_own_bans">Apabila anda melarang mereka</string>
 </resources>

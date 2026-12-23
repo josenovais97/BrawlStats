@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Neden takıldım? Aşamalı\'da neyin galibiyet kaybettirdiğini gör</string>
     <string name="news_plan">Her maç için bir plan, her draft için bir puan</string>
     <string name="stuck_link">Aşamalı\'da neyin galibiyet kaybettirdiğini gör</string>
+    <string name="pool_title">Harita kontrolü</string>
+    <string name="pool_link">Hazır olduğun haritalar ve sırada öğrenmen gereken savaşçı</string>
+    <string name="pool_ready">%2$d haritadan %1$d tanesinde hazırsın</string>
+    <string name="pool_means">Hazır: orada güçlü olan bir savaşçıyı oynuyorsun.</string>
+    <string name="pool_learn">Sırada bunu öğren</string>
+    <string name="pool_then">Ondan sonra</string>
+    <string name="pool_maps">harita</string>
+    <string name="pool_raise">Önce Güç 11 gerekiyor</string>
+    <string name="pool_none">Güçlü bir seçeneğin yok</string>
+    <string name="pool_try">Bir tane var ama oynamıyorsun</string>
+    <string name="pool_good">Hazırsın</string>
+    <string name="pool_full">Her haritada hazırsın.</string>
+    <string name="pool_see">Planın tamamını gör</string>
+    <string name="pool_lead">Planın tamamı Bubble Supporter ile gelir.</string>
+    <string name="pool_tag">Hangi haritalarda hazır olduğunu görmek için oyuncu etiketini ekle.</string>
+    <string name="pool_cmp_free">Sıradaki savaşçı</string>
+    <string name="pool_cmp_sup">Planın tamamı</string>
+    <string name="form_title">Formun</string>
+    <string name="form_note">Her nokta, art arda %1$d maçtaki galibiyet oranın.</string>
+    <string name="battles_own_bans">Sen yasakladığında</string>
 </resources>

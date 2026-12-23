@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import net.brawlzone.bubble.Ui.grow
 
 /**
- * "Your pool" (2.5, MapPool): the Ranked maps the player is ready for, the
+ * "Map check" (2.5, MapPool): the Ranked maps the player is ready for, the
  * ones they are not, and who to learn next. Everyone sees every map and the
  * first brawler to learn; a Supporter sees the whole plan.
  */

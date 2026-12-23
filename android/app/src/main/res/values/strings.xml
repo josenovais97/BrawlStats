@@ -1305,7 +1305,7 @@
     <string name="stuck_link">See what costs you wins in Ranked</string>
 
     <!-- 2.5: your pool, your form, your own bans. -->
-    <string name="pool_title">Your pool</string>
+    <string name="pool_title">Map check</string>
     <string name="pool_link">The maps you are ready for, and who to learn next</string>
     <string name="pool_ready">Ready on %1$d of %2$d maps</string>
     <string name="pool_means">Ready: you play a brawler that is strong there.</string>
@@ -1320,6 +1320,8 @@
     <string name="pool_see">See the whole plan</string>
     <string name="pool_lead">The whole learning plan comes with Bubble Supporter.</string>
     <string name="pool_tag">Add your player tag to see which maps you are ready for.</string>
+    <string name="pool_cmp_free">Next brawler</string>
+    <string name="pool_cmp_sup">Whole plan</string>
     <string name="form_title">Your form</string>
     <string name="form_note">Each point is your win rate over %1$d matches in a row.</string>
     <string name="battles_own_bans">When you ban them</string>

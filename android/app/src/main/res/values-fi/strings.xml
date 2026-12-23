@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Miksi olen jumissa? Katso, mikä vie voittoja rankatuissa</string>
     <string name="news_plan">Suunnitelma joka otteluun ja pisteet joka draftista</string>
     <string name="stuck_link">Katso, mikä vie voittoja rankatuissa</string>
+    <string name="pool_title">Karttatarkistus</string>
+    <string name="pool_link">Kartat, joihin olet valmis, ja kenet opetella seuraavaksi</string>
+    <string name="pool_ready">Valmis %1$d/%2$d kartalla</string>
+    <string name="pool_means">Valmis: pelaat brawlerilla, joka on siellä vahva.</string>
+    <string name="pool_learn">Opettele tämä seuraavaksi</string>
+    <string name="pool_then">Ja sen jälkeen</string>
+    <string name="pool_maps">karttaa</string>
+    <string name="pool_raise">Tarvitsee ensin voiman 11</string>
+    <string name="pool_none">Sinulla ei ole vahvaa valintaa</string>
+    <string name="pool_try">Sinulla on yksi, mutta et pelaa sillä</string>
+    <string name="pool_good">Olet valmis</string>
+    <string name="pool_full">Olet valmis joka kartalla.</string>
+    <string name="pool_see">Näytä koko suunnitelma</string>
+    <string name="pool_lead">Koko suunnitelma kuuluu Bubble Supporteriin.</string>
+    <string name="pool_tag">Lisää pelaajatunnuksesi, niin näet, mihin karttoihin olet valmis.</string>
+    <string name="pool_cmp_free">Seuraava brawler</string>
+    <string name="pool_cmp_sup">Koko suunnitelma</string>
+    <string name="form_title">Vireesi</string>
+    <string name="form_note">Jokainen piste on voittoprosenttisi %1$d peräkkäisessä ottelussa.</string>
+    <string name="battles_own_bans">Kun estät heidät</string>
 </resources>

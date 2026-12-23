@@ -1294,4 +1294,24 @@
     <string name="news_stuck">為什麼我上不去？看看排位賽中是什麼讓你輸</string>
     <string name="news_plan">每場比賽的計畫，每次選角的評分</string>
     <string name="stuck_link">看看排位賽中是什麼讓你輸</string>
+    <string name="pool_title">地圖體檢</string>
+    <string name="pool_link">你準備好的地圖，以及接下來該練誰</string>
+    <string name="pool_ready">%2$d 張地圖中 %1$d 張已準備好</string>
+    <string name="pool_means">已準備好：你會玩在那裡很強的英雄。</string>
+    <string name="pool_learn">接下來練這個</string>
+    <string name="pool_then">之後</string>
+    <string name="pool_maps">張地圖</string>
+    <string name="pool_raise">需要先升到 11 級</string>
+    <string name="pool_none">你沒有強勢選擇</string>
+    <string name="pool_try">你有，但沒在玩</string>
+    <string name="pool_good">你準備好了</string>
+    <string name="pool_full">所有地圖你都準備好了。</string>
+    <string name="pool_see">查看完整計畫</string>
+    <string name="pool_lead">完整計畫包含在 Bubble Supporter 中。</string>
+    <string name="pool_tag">加入你的玩家標籤，看看你準備好了哪些地圖。</string>
+    <string name="pool_cmp_free">下一個英雄</string>
+    <string name="pool_cmp_sup">完整計畫</string>
+    <string name="form_title">你的狀態</string>
+    <string name="form_note">每個點是你連續 %1$d 場比賽的勝率。</string>
+    <string name="battles_own_bans">你禁用他們時</string>
 </resources>

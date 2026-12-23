@@ -1294,4 +1294,24 @@
     <string name="news_stuck">为什么我上不去？看看排位赛中是什么让你输</string>
     <string name="news_plan">每场比赛的计划，每次选人的评分</string>
     <string name="stuck_link">看看排位赛中是什么让你输</string>
+    <string name="pool_title">地图体检</string>
+    <string name="pool_link">你准备好的地图，以及接下来该练谁</string>
+    <string name="pool_ready">%2$d 张地图中 %1$d 张已准备好</string>
+    <string name="pool_means">已准备好：你会玩在那里很强的英雄。</string>
+    <string name="pool_learn">接下来练这个</string>
+    <string name="pool_then">之后</string>
+    <string name="pool_maps">张地图</string>
+    <string name="pool_raise">需要先升到 11 级</string>
+    <string name="pool_none">你没有强势选择</string>
+    <string name="pool_try">你有，但没在玩</string>
+    <string name="pool_good">你准备好了</string>
+    <string name="pool_full">所有地图你都准备好了。</string>
+    <string name="pool_see">查看完整计划</string>
+    <string name="pool_lead">完整计划包含在 Bubble Supporter 中。</string>
+    <string name="pool_tag">添加你的玩家标签，看看你准备好了哪些地图。</string>
+    <string name="pool_cmp_free">下一个英雄</string>
+    <string name="pool_cmp_sup">完整计划</string>
+    <string name="form_title">你的状态</string>
+    <string name="form_note">每个点是你连续 %1$d 场比赛的胜率。</string>
+    <string name="battles_own_bans">你禁用他们时</string>
 </resources>

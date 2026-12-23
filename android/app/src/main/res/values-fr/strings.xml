@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Pourquoi je suis bloqué ? Vois ce qui te coûte des victoires en Classé</string>
     <string name="news_plan">Un plan pour chaque match et une note pour chaque draft</string>
     <string name="stuck_link">Vois ce qui te coûte des victoires en Classé</string>
+    <string name="pool_title">Bilan des cartes</string>
+    <string name="pool_link">Les cartes où tu es prêt et qui apprendre ensuite</string>
+    <string name="pool_ready">Prêt sur %1$d cartes sur %2$d</string>
+    <string name="pool_means">Prêt : tu joues un brawler qui est fort ici.</string>
+    <string name="pool_learn">À apprendre ensuite</string>
+    <string name="pool_then">Et après</string>
+    <string name="pool_maps">cartes</string>
+    <string name="pool_raise">Puissance 11 requise d’abord</string>
+    <string name="pool_none">Tu n’as aucun choix fort</string>
+    <string name="pool_try">Tu en as un, mais tu ne le joues pas</string>
+    <string name="pool_good">Tu es prêt</string>
+    <string name="pool_full">Tu es prêt sur toutes les cartes.</string>
+    <string name="pool_see">Voir tout le plan</string>
+    <string name="pool_lead">Le plan complet est inclus dans Bubble Supporter.</string>
+    <string name="pool_tag">Ajoute ton tag de joueur pour voir sur quelles cartes tu es prêt.</string>
+    <string name="pool_cmp_free">Prochain brawler</string>
+    <string name="pool_cmp_sup">Plan complet</string>
+    <string name="form_title">Ta forme</string>
+    <string name="form_note">Chaque point est ton taux de victoire sur %1$d matchs d’affilée.</string>
+    <string name="battles_own_bans">Quand tu les bannis</string>
 </resources>

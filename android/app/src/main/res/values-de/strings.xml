@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Warum hänge ich fest? Sieh, was dich in Ranked Siege kostet</string>
     <string name="news_plan">Ein Plan für jedes Match und eine Note für jeden Draft</string>
     <string name="stuck_link">Sieh, was dich in Ranked Siege kostet</string>
+    <string name="pool_title">Map-Check</string>
+    <string name="pool_link">Für welche Maps du bereit bist und wen du als Nächstes lernst</string>
+    <string name="pool_ready">Bereit auf %1$d von %2$d Maps</string>
+    <string name="pool_means">Bereit: Du spielst einen Brawler, der dort stark ist.</string>
+    <string name="pool_learn">Lern den als Nächstes</string>
+    <string name="pool_then">Und danach</string>
+    <string name="pool_maps">Maps</string>
+    <string name="pool_raise">Braucht erst Stufe 11</string>
+    <string name="pool_none">Du hast keinen starken Pick</string>
+    <string name="pool_try">Du hast einen, spielst ihn aber nicht</string>
+    <string name="pool_good">Du bist bereit</string>
+    <string name="pool_full">Du bist auf jeder Map bereit.</string>
+    <string name="pool_see">Ganzen Plan ansehen</string>
+    <string name="pool_lead">Den ganzen Lernplan gibt es mit Bubble Supporter.</string>
+    <string name="pool_tag">Füge deinen Spieler-Tag hinzu, um zu sehen, für welche Maps du bereit bist.</string>
+    <string name="pool_cmp_free">Nächster Brawler</string>
+    <string name="pool_cmp_sup">Ganzer Plan</string>
+    <string name="form_title">Deine Form</string>
+    <string name="form_note">Jeder Punkt ist deine Siegquote über %1$d Matches am Stück.</string>
+    <string name="battles_own_bans">Wenn du sie sperrst</string>
 </resources>

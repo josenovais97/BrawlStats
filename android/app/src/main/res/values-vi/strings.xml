@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Vì sao mình kẹt hạng? Xem điều gì khiến bạn thua trong Xếp hạng</string>
     <string name="news_plan">Kế hoạch cho mỗi trận và điểm cho mỗi draft</string>
     <string name="stuck_link">Xem điều gì khiến bạn thua trong Xếp hạng</string>
+    <string name="pool_title">Kiểm tra bản đồ</string>
+    <string name="pool_link">Bản đồ bạn đã sẵn sàng và brawler nên học tiếp</string>
+    <string name="pool_ready">Sẵn sàng ở %1$d/%2$d bản đồ</string>
+    <string name="pool_means">Sẵn sàng: bạn chơi một brawler mạnh ở đó.</string>
+    <string name="pool_learn">Học brawler này tiếp theo</string>
+    <string name="pool_then">Và sau đó</string>
+    <string name="pool_maps">bản đồ</string>
+    <string name="pool_raise">Cần Sức mạnh 11 trước</string>
+    <string name="pool_none">Bạn chưa có lựa chọn mạnh</string>
+    <string name="pool_try">Bạn có, nhưng không chơi</string>
+    <string name="pool_good">Bạn đã sẵn sàng</string>
+    <string name="pool_full">Bạn đã sẵn sàng ở mọi bản đồ.</string>
+    <string name="pool_see">Xem toàn bộ kế hoạch</string>
+    <string name="pool_lead">Toàn bộ kế hoạch có trong Bubble Supporter.</string>
+    <string name="pool_tag">Thêm tag người chơi để xem bạn đã sẵn sàng ở bản đồ nào.</string>
+    <string name="pool_cmp_free">Brawler tiếp theo</string>
+    <string name="pool_cmp_sup">Toàn bộ kế hoạch</string>
+    <string name="form_title">Phong độ của bạn</string>
+    <string name="form_note">Mỗi điểm là tỷ lệ thắng của bạn trong %1$d trận liên tiếp.</string>
+    <string name="battles_own_bans">Khi bạn cấm họ</string>
 </resources>

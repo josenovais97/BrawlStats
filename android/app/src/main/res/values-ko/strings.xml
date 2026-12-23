@@ -1294,4 +1294,24 @@
     <string name="news_stuck">왜 점수가 안 오를까? 경쟁전 패배 원인 보기</string>
     <string name="news_plan">모든 경기의 플랜과 모든 드래프트의 점수</string>
     <string name="stuck_link">경쟁전 패배 원인 보기</string>
+    <string name="pool_title">맵 점검</string>
+    <string name="pool_link">준비된 맵과 다음에 익힐 브롤러</string>
+    <string name="pool_ready">맵 %2$d개 중 %1$d개 준비 완료</string>
+    <string name="pool_means">준비 완료: 그 맵에서 강한 브롤러를 쓰고 있어요.</string>
+    <string name="pool_learn">다음에 익힐 브롤러</string>
+    <string name="pool_then">그다음</string>
+    <string name="pool_maps">맵</string>
+    <string name="pool_raise">먼저 파워 11이 필요해요</string>
+    <string name="pool_none">강한 픽이 없어요</string>
+    <string name="pool_try">있지만 쓰지 않아요</string>
+    <string name="pool_good">준비 완료</string>
+    <string name="pool_full">모든 맵이 준비됐어요.</string>
+    <string name="pool_see">전체 계획 보기</string>
+    <string name="pool_lead">전체 계획은 Bubble Supporter에 포함돼요.</string>
+    <string name="pool_tag">플레이어 태그를 추가하면 어떤 맵이 준비됐는지 볼 수 있어요.</string>
+    <string name="pool_cmp_free">다음 브롤러</string>
+    <string name="pool_cmp_sup">전체 계획</string>
+    <string name="form_title">최근 폼</string>
+    <string name="form_note">각 점은 연속 %1$d경기의 승률이에요.</string>
+    <string name="battles_own_bans">내가 금지했을 때</string>
 </resources>

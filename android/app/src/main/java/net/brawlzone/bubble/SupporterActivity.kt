@@ -343,6 +343,7 @@ class SupporterActivity : AppCompatActivity() {
             Triple(getString(R.string.plan_title), "–", "✓"),
             Triple(getString(R.string.score_title), "–", "✓"),
             Triple(getString(R.string.stuck_title), getString(R.string.stuck_cmp_free), getString(R.string.stuck_cmp_sup)),
+            Triple(getString(R.string.pool_title), getString(R.string.pool_cmp_free), getString(R.string.pool_cmp_sup)),
             Triple(getString(R.string.cmp_ads), getString(R.string.cmp_ads_free), getString(R.string.cmp_ads_sup)),
             Triple(getString(R.string.cmp_games), getString(R.string.cmp_games_free), getString(R.string.cmp_games_sup)),
             Triple(getString(R.string.cmp_giveaway), getString(R.string.cmp_giveaway_free), getString(R.string.cmp_giveaway_sup)),

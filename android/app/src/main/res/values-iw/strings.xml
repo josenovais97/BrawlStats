@@ -1294,4 +1294,24 @@
     <string name="news_stuck">למה אני תקוע? ראו מה עולה לכם בניצחונות במשחקי דירוג</string>
     <string name="news_plan">תוכנית לכל משחק וציון לכל דראפט</string>
     <string name="stuck_link">ראו מה עולה לכם בניצחונות במשחקי דירוג</string>
+    <string name="pool_title">בדיקת מפות</string>
+    <string name="pool_link">המפות שאתם מוכנים אליהן ואת מי ללמוד עכשיו</string>
+    <string name="pool_ready">מוכנים ב-%1$d מתוך %2$d מפות</string>
+    <string name="pool_means">מוכנים: אתם משחקים עם בראולר שחזק שם.</string>
+    <string name="pool_learn">ללמוד עכשיו</string>
+    <string name="pool_then">ואחרי זה</string>
+    <string name="pool_maps">מפות</string>
+    <string name="pool_raise">צריך קודם עוצמה 11</string>
+    <string name="pool_none">אין לכם בחירה חזקה</string>
+    <string name="pool_try">יש לכם אחת, אבל אתם לא משחקים איתה</string>
+    <string name="pool_good">אתם מוכנים</string>
+    <string name="pool_full">אתם מוכנים בכל המפות.</string>
+    <string name="pool_see">לראות את כל התוכנית</string>
+    <string name="pool_lead">התוכנית המלאה מגיעה עם Bubble Supporter.</string>
+    <string name="pool_tag">הוסיפו את תג השחקן כדי לראות לאילו מפות אתם מוכנים.</string>
+    <string name="pool_cmp_free">הבראולר הבא</string>
+    <string name="pool_cmp_sup">כל התוכנית</string>
+    <string name="form_title">הכושר שלכם</string>
+    <string name="form_note">כל נקודה היא אחוז הניצחונות שלכם ב-%1$d משחקים ברצף.</string>
+    <string name="battles_own_bans">כשאתם פוסלים אותם</string>
 </resources>

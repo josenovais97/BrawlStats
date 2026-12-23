@@ -1294,4 +1294,24 @@
     <string name="news_stuck">ทำไมฉันถึงติดแรงก์? ดูว่าอะไรทำให้คุณแพ้ในเกมจัดอันดับ</string>
     <string name="news_plan">แผนสำหรับทุกแมตช์และคะแนนสำหรับทุกดราฟต์</string>
     <string name="stuck_link">ดูว่าอะไรทำให้คุณแพ้ในเกมจัดอันดับ</string>
+    <string name="pool_title">เช็กแผนที่</string>
+    <string name="pool_link">แผนที่ที่คุณพร้อม และตัวที่ควรฝึกต่อไป</string>
+    <string name="pool_ready">พร้อม %1$d จาก %2$d แผนที่</string>
+    <string name="pool_means">พร้อม: คุณเล่นบรอว์เลอร์ที่เก่งในแผนที่นั้น</string>
+    <string name="pool_learn">ฝึกตัวนี้ต่อไป</string>
+    <string name="pool_then">หลังจากนั้น</string>
+    <string name="pool_maps">แผนที่</string>
+    <string name="pool_raise">ต้องมีพลัง 11 ก่อน</string>
+    <string name="pool_none">คุณไม่มีตัวเลือกที่เก่ง</string>
+    <string name="pool_try">คุณมี แต่ไม่ได้เล่น</string>
+    <string name="pool_good">คุณพร้อมแล้ว</string>
+    <string name="pool_full">คุณพร้อมทุกแผนที่แล้ว</string>
+    <string name="pool_see">ดูแผนทั้งหมด</string>
+    <string name="pool_lead">แผนฉบับเต็มมากับ Bubble Supporter</string>
+    <string name="pool_tag">เพิ่มแท็กผู้เล่นเพื่อดูว่าคุณพร้อมในแผนที่ไหน</string>
+    <string name="pool_cmp_free">บรอว์เลอร์ตัวต่อไป</string>
+    <string name="pool_cmp_sup">แผนทั้งหมด</string>
+    <string name="form_title">ฟอร์มของคุณ</string>
+    <string name="form_note">แต่ละจุดคืออัตราชนะของคุณใน %1$d แมตช์ติดต่อกัน</string>
+    <string name="battles_own_bans">เมื่อคุณแบนตัวเหล่านี้</string>
 </resources>

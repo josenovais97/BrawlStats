@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Por que eu não subo? Veja o que te custa vitórias na Ranqueada</string>
     <string name="news_plan">Um plano para cada partida e uma nota para cada draft</string>
     <string name="stuck_link">Veja o que te custa vitórias na Ranqueada</string>
+    <string name="pool_title">Raio-x dos mapas</string>
+    <string name="pool_link">Os mapas em que você está pronto e quem aprender agora</string>
+    <string name="pool_ready">Pronto em %1$d de %2$d mapas</string>
+    <string name="pool_means">Pronto: você joga com um brawler que é forte ali.</string>
+    <string name="pool_learn">Aprenda este agora</string>
+    <string name="pool_then">E depois</string>
+    <string name="pool_maps">mapas</string>
+    <string name="pool_raise">Precisa de nível 11 antes</string>
+    <string name="pool_none">Você não tem nenhuma escolha forte</string>
+    <string name="pool_try">Você tem uma, mas não joga com ela</string>
+    <string name="pool_good">Você está pronto</string>
+    <string name="pool_full">Você está pronto em todos os mapas.</string>
+    <string name="pool_see">Ver o plano completo</string>
+    <string name="pool_lead">O plano completo vem com o Bubble Supporter.</string>
+    <string name="pool_tag">Adicione sua tag de jogador para ver em quais mapas você está pronto.</string>
+    <string name="pool_cmp_free">Próximo brawler</string>
+    <string name="pool_cmp_sup">Plano completo</string>
+    <string name="form_title">Sua fase</string>
+    <string name="form_note">Cada ponto é sua taxa de vitórias em %1$d partidas seguidas.</string>
+    <string name="battles_own_bans">Quando você bane eles</string>
 </resources>

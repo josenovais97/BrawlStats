@@ -1294,4 +1294,24 @@
     <string name="news_stuck">なぜ勝てない？ガチバトルの負けの原因を確認</string>
     <string name="news_plan">毎試合のプランと、毎ドラフトのスコア</string>
     <string name="stuck_link">ガチバトルの負けの原因を確認</string>
+    <string name="pool_title">マップ診断</string>
+    <string name="pool_link">準備できているマップと、次に練習するキャラ</string>
+    <string name="pool_ready">%2$dマップ中%1$dマップで準備OK</string>
+    <string name="pool_means">準備OK：そのマップで強いキャラを使っています。</string>
+    <string name="pool_learn">次に練習するキャラ</string>
+    <string name="pool_then">その次</string>
+    <string name="pool_maps">マップ</string>
+    <string name="pool_raise">先にパワー11が必要</string>
+    <string name="pool_none">強いキャラがいません</string>
+    <string name="pool_try">いるのに使っていません</string>
+    <string name="pool_good">準備OK</string>
+    <string name="pool_full">すべてのマップで準備OKです。</string>
+    <string name="pool_see">プランをすべて見る</string>
+    <string name="pool_lead">プラン全体はBubble Supporterで見られます。</string>
+    <string name="pool_tag">プレイヤータグを追加すると、準備できているマップがわかります。</string>
+    <string name="pool_cmp_free">次のキャラ</string>
+    <string name="pool_cmp_sup">プラン全体</string>
+    <string name="form_title">最近の調子</string>
+    <string name="form_note">各点は連続%1$d試合の勝率です。</string>
+    <string name="battles_own_bans">自分が使用禁止にしたとき</string>
 </resources>

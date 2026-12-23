@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Waarom zit ik vast? Zie wat je winst kost in Ranked</string>
     <string name="news_plan">Een plan voor elk potje en een score voor elke draft</string>
     <string name="stuck_link">Zie wat je winst kost in Ranked</string>
+    <string name="pool_title">Mapcheck</string>
+    <string name="pool_link">Voor welke mappen je klaar bent en wie je nu leert</string>
+    <string name="pool_ready">Klaar op %1$d van %2$d mappen</string>
+    <string name="pool_means">Klaar: je speelt een brawler die daar sterk is.</string>
+    <string name="pool_learn">Leer deze als volgende</string>
+    <string name="pool_then">En daarna</string>
+    <string name="pool_maps">mappen</string>
+    <string name="pool_raise">Heeft eerst Kracht 11 nodig</string>
+    <string name="pool_none">Je hebt geen sterke keuze</string>
+    <string name="pool_try">Je hebt er een, maar speelt hem niet</string>
+    <string name="pool_good">Je bent klaar</string>
+    <string name="pool_full">Je bent klaar op elke map.</string>
+    <string name="pool_see">Hele plan bekijken</string>
+    <string name="pool_lead">Het hele plan zit bij Bubble Supporter.</string>
+    <string name="pool_tag">Voeg je spelerstag toe om te zien voor welke mappen je klaar bent.</string>
+    <string name="pool_cmp_free">Volgende brawler</string>
+    <string name="pool_cmp_sup">Hele plan</string>
+    <string name="form_title">Je vorm</string>
+    <string name="form_note">Elk punt is je winstpercentage over %1$d potjes op rij.</string>
+    <string name="battles_own_bans">Als jij ze blokkeert</string>
 </resources>

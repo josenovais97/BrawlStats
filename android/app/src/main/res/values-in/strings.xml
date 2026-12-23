@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Kenapa aku mentok? Lihat apa yang membuatmu kalah di Berperingkat</string>
     <string name="news_plan">Rencana untuk tiap pertandingan dan skor untuk tiap draft</string>
     <string name="stuck_link">Lihat apa yang membuatmu kalah di Berperingkat</string>
+    <string name="pool_title">Cek map</string>
+    <string name="pool_link">Map yang sudah kamu kuasai dan siapa yang perlu dipelajari</string>
+    <string name="pool_ready">Siap di %1$d dari %2$d map</string>
+    <string name="pool_means">Siap: kamu memainkan brawler yang kuat di sana.</string>
+    <string name="pool_learn">Pelajari ini berikutnya</string>
+    <string name="pool_then">Setelah itu</string>
+    <string name="pool_maps">map</string>
+    <string name="pool_raise">Perlu Power 11 dulu</string>
+    <string name="pool_none">Kamu tidak punya pilihan kuat</string>
+    <string name="pool_try">Kamu punya, tapi tidak memainkannya</string>
+    <string name="pool_good">Kamu siap</string>
+    <string name="pool_full">Kamu siap di semua map.</string>
+    <string name="pool_see">Lihat seluruh rencana</string>
+    <string name="pool_lead">Rencana lengkap ada di Bubble Supporter.</string>
+    <string name="pool_tag">Tambahkan tag pemainmu untuk melihat map mana yang sudah siap.</string>
+    <string name="pool_cmp_free">Brawler berikutnya</string>
+    <string name="pool_cmp_sup">Seluruh rencana</string>
+    <string name="form_title">Performamu</string>
+    <string name="form_note">Setiap titik adalah persentase menangmu dalam %1$d pertandingan berturut-turut.</string>
+    <string name="battles_own_bans">Saat kamu memblokir mereka</string>
 </resources>

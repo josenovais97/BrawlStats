@@ -1,7 +1,7 @@
 package net.brawlzone.bubble
 
 /**
- * "Your pool" (2.5): on which Ranked maps the player has somebody strong they
+ * "Map check" (2.5): on which Ranked maps the player has somebody strong they
  * really play, and who to learn to fill the most of the others. Counted from
  * the map guide (MapGuide), what they can field (Owned) and their own Ranked
  * matches on the phone.

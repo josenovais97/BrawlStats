@@ -1294,4 +1294,24 @@
     <string name="news_stuck">Perché sono bloccato? Guarda cosa ti costa vittorie in Classificata</string>
     <string name="news_plan">Un piano per ogni partita e un voto per ogni draft</string>
     <string name="stuck_link">Guarda cosa ti costa vittorie in Classificata</string>
+    <string name="pool_title">Controllo mappe</string>
+    <string name="pool_link">Le mappe per cui sei pronto e chi imparare ora</string>
+    <string name="pool_ready">Pronto su %1$d mappe su %2$d</string>
+    <string name="pool_means">Pronto: usi un brawler che lì è forte.</string>
+    <string name="pool_learn">Impara questo adesso</string>
+    <string name="pool_then">E dopo</string>
+    <string name="pool_maps">mappe</string>
+    <string name="pool_raise">Prima serve livello 11</string>
+    <string name="pool_none">Non hai nessuna scelta forte</string>
+    <string name="pool_try">Ne hai una, ma non la usi</string>
+    <string name="pool_good">Sei pronto</string>
+    <string name="pool_full">Sei pronto su tutte le mappe.</string>
+    <string name="pool_see">Vedi tutto il piano</string>
+    <string name="pool_lead">Il piano completo è incluso in Bubble Supporter.</string>
+    <string name="pool_tag">Aggiungi il tuo tag giocatore per vedere per quali mappe sei pronto.</string>
+    <string name="pool_cmp_free">Prossimo brawler</string>
+    <string name="pool_cmp_sup">Piano completo</string>
+    <string name="form_title">La tua forma</string>
+    <string name="form_note">Ogni punto è la tua percentuale di vittorie in %1$d partite di fila.</string>
+    <string name="battles_own_bans">Quando li banni tu</string>
 </resources>
