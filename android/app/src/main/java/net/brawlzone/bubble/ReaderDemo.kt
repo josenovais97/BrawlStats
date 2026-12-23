@@ -33,7 +33,7 @@ internal class ReaderDemo(private val a: Activity, private val box: LinearLayout
     fun load() {
         box.visibility = android.view.View.GONE
         val app = a.applicationContext
-        val rank = DraftReader.rank(a) ?: "mythic"
+        val rank = DraftReader.rank(a)
         Thread {
             val d = runCatching { MapGuide.fresh(app, rank) }.getOrNull()
             val found = d?.maps?.map { Sample(d, it) }?.firstOrNull { it.whole }

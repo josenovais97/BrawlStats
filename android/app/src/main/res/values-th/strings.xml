@@ -1314,4 +1314,5 @@
     <string name="form_title">ฟอร์มของคุณ</string>
     <string name="form_note">แต่ละจุดคืออัตราชนะของคุณใน %1$d แมตช์ติดต่อกัน</string>
     <string name="battles_own_bans">เมื่อคุณแบนตัวเหล่านี้</string>
+    <string name="reader_rank_body">ตัวเลือกและการแบนบนแถบมาจากแมตช์ในแรงค์นี้</string>
 </resources>

@@ -1314,4 +1314,5 @@
     <string name="form_title">Vireesi</string>
     <string name="form_note">Jokainen piste on voittoprosenttisi %1$d peräkkäisessä ottelussa.</string>
     <string name="battles_own_bans">Kun estät heidät</string>
+    <string name="reader_rank_body">Palkin valinnat ja estot tulevat tämän tason otteluista.</string>
 </resources>

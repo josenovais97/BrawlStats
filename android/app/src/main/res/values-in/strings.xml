@@ -1314,4 +1314,5 @@
     <string name="form_title">Performamu</string>
     <string name="form_note">Setiap titik adalah persentase menangmu dalam %1$d pertandingan berturut-turut.</string>
     <string name="battles_own_bans">Saat kamu memblokir mereka</string>
+    <string name="reader_rank_body">Pilihan dan ban di bilah berasal dari pertandingan di rank ini.</string>
 </resources>

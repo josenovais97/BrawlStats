@@ -111,8 +111,8 @@ object DraftLayout {
     const val ROW_BLUE = 0xFF0C3CEE.toInt()
     const val PANEL_RED = 0xFF9D0A00.toInt()
 
-    /** Every background a ban head is drawn on, old screen and new. */
-    val ICON_BACKGROUNDS = intArrayOf(TEAM_BLUE, TEAM_RED, ROW_BLUE, PANEL_RED)
+    /** The backgrounds a ban head is drawn on in the old screen; the current one's have their own cut (DraftArt.ban). */
+    val ICON_BACKGROUNDS = intArrayOf(TEAM_BLUE, TEAM_RED)
 
     /**
      * Accept only this far clear of the field. Measured, not guessed.

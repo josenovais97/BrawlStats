@@ -1314,4 +1314,5 @@
     <string name="form_title">Je vorm</string>
     <string name="form_note">Elk punt is je winstpercentage over %1$d potjes op rij.</string>
     <string name="battles_own_bans">Als jij ze blokkeert</string>
+    <string name="reader_rank_body">De keuzes en bans op de balk komen uit potjes op deze rang.</string>
 </resources>

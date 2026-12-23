@@ -509,11 +509,12 @@ object DraftRows {
         )
     }
 
+    /** The outline glows from yellow to white and back. */
     private fun cream(p: Int): Boolean {
         val r = (p shr 16) and 0xFF
         val g = (p shr 8) and 0xFF
         val b = p and 0xFF
-        return r >= 200 && g >= 200 && b in 110..235 && kotlin.math.abs(r - g) <= 30
+        return r >= 200 && g >= 190 && b >= 90 && kotlin.math.abs(r - g) <= 30
     }
 
     /**
@@ -552,5 +553,56 @@ object DraftRows {
             found = i
         }
         return found
+    }
+
+    /** Where a row writes its player's name: under the build, up to the pick number. */
+    private const val NAME_X0 = 0.335f
+    private const val NAME_X1 = 0.645f
+    private const val NAME_Y0 = 0.122f
+    private const val NAME_Y1 = 0.181f
+
+    fun nameBox(at: Place, row: Int): DraftCore.Rect =
+        DraftCore.Rect(at.x(NAME_X0), at.y(ROW_TOP[row] + NAME_Y0), at.x(NAME_X1), at.y(ROW_TOP[row] + NAME_Y1))
+
+    /**
+     * The row with the player's own nickname, [name] as the game's font draws
+     * it: for the moments the outline cannot be seen. Only when one row is
+     * clearly it; a name in letters the font does not have matches none.
+     */
+    fun nameIndex(frame: DraftCore.Image, at: DraftLayout.Located, name: DraftText.Shape): Int? {
+        val place = at.place ?: return null
+        val scores = ROW_TOP.indices.map { i -> DraftText.light(frame, nameBox(place, i))?.let { DraftText.score(it, name) } ?: 0f }
+        val best = scores.indices.maxBy { scores[it] }
+        val second = scores.filterIndexed { i, _ -> i != best }.max()
+        return best.takeIf { scores[it] >= NAME_MIN_SCORE && scores[it] - second >= NAME_MIN_MARGIN }
+    }
+
+    private const val NAME_MIN_SCORE = 0.74f
+    private const val NAME_MIN_MARGIN = 0.20f
+
+    /**
+     * Nobody has chosen in this row: the "?" is drawn in the row's own blues,
+     * and every brawler brings black, white or another colour. Looked at below
+     * the league badge that can hang over the row's corner.
+     */
+    fun nobody(frame: DraftCore.Image, r: DraftCore.Rect): Boolean {
+        var blues = 0
+        var all = 0
+        val step = (r.width / 24).coerceAtLeast(1)
+        var y = r.top + r.height * 56 / 100
+        while (y < r.bottom - r.height / 12) {
+            var x = r.left + r.width / 10
+            while (x < r.right) {
+                if (x in 0 until frame.width && y in 0 until frame.height) {
+                    val c = frame.pixels[y * frame.width + x]
+                    val b = c and 0xFF
+                    all++
+                    if (b >= 80 && b >= ((c shr 16) and 0xFF) + 50 && b >= ((c shr 8) and 0xFF) + 40) blues++
+                }
+                x += step
+            }
+            y += step
+        }
+        return all > 0 && blues * 100 >= all * 97
     }
 }

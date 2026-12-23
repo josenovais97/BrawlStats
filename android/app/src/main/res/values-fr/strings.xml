@@ -1314,4 +1314,5 @@
     <string name="form_title">Ta forme</string>
     <string name="form_note">Chaque point est ton taux de victoire sur %1$d matchs d’affilée.</string>
     <string name="battles_own_bans">Quand tu les bannis</string>
+    <string name="reader_rank_body">Les choix et bannissements de la barre viennent de matchs à ce rang.</string>
 </resources>

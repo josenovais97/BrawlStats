@@ -1314,4 +1314,5 @@
     <string name="form_title">Prestasi anda</string>
     <string name="form_note">Setiap titik ialah kadar menang anda dalam %1$d perlawanan berturut-turut.</string>
     <string name="battles_own_bans">Apabila anda melarang mereka</string>
+    <string name="reader_rank_body">Pilihan dan larangan pada bar datang daripada perlawanan di pangkat ini.</string>
 </resources>

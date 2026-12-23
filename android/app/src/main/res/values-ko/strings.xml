@@ -1314,4 +1314,5 @@
     <string name="form_title">최근 폼</string>
     <string name="form_note">각 점은 연속 %1$d경기의 승률이에요.</string>
     <string name="battles_own_bans">내가 금지했을 때</string>
+    <string name="reader_rank_body">바의 추천 픽과 밴은 이 랭크의 경기를 바탕으로 합니다.</string>
 </resources>

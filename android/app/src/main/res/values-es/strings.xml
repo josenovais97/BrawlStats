@@ -1314,4 +1314,5 @@
     <string name="form_title">Tu forma</string>
     <string name="form_note">Cada punto es tu porcentaje de victorias en %1$d partidas seguidas.</string>
     <string name="battles_own_bans">Cuando los bloqueas tú</string>
+    <string name="reader_rank_body">Las selecciones y los bloqueos de la barra salen de partidas de este rango.</string>
 </resources>

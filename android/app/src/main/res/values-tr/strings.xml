@@ -1314,4 +1314,5 @@
     <string name="form_title">Formun</string>
     <string name="form_note">Her nokta, art arda %1$d maçtaki galibiyet oranın.</string>
     <string name="battles_own_bans">Sen yasakladığında</string>
+    <string name="reader_rank_body">Çubuktaki seçimler ve yasaklar bu rütbedeki maçlardan gelir.</string>
 </resources>

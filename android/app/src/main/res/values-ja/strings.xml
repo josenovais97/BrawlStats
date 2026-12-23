@@ -1314,4 +1314,5 @@
     <string name="form_title">最近の調子</string>
     <string name="form_note">各点は連続%1$d試合の勝率です。</string>
     <string name="battles_own_bans">自分が使用禁止にしたとき</string>
+    <string name="reader_rank_body">バーのピックとBANは、このランクの試合から出しています。</string>
 </resources>

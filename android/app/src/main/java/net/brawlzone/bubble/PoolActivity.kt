@@ -54,7 +54,7 @@ class PoolActivity : AppCompatActivity() {
 
     private fun load() {
         val app = applicationContext
-        val rank = DraftReader.rank(this) ?: "mythic"
+        val rank = DraftReader.rank(this)
         reading = Account.tag(this).isNotEmpty()
         paint()
         if (!reading) return

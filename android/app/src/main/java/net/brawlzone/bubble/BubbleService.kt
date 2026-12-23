@@ -297,6 +297,10 @@ class BubbleService : Service() {
                     this, windows, overlayType(), ::str,
                     onOpen = { openPanelOn("draft") },
                     onMap = { board, map -> reader.learnPlate(board.draft, board.mode, map) },
+                    onRank = { board, slug ->
+                        DraftReader.chooseRank(this, slug, "bar")
+                        help.again(draftNow ?: board)
+                    },
                 ).also { strip = it }
                 s.hide(panel != null)
                 s.show(answer, screenW)

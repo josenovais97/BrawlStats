@@ -1314,4 +1314,5 @@
     <string name="form_title">مستواك</string>
     <string name="form_note">كل نقطة هي نسبة فوزك في %1$d مباريات متتالية.</string>
     <string name="battles_own_bans">عندما تحظرهم</string>
+    <string name="reader_rank_body">الاختيارات والحظر في الشريط مأخوذة من مباريات هذه الرتبة.</string>
 </resources>

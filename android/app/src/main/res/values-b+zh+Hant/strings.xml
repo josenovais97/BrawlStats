@@ -1314,4 +1314,5 @@
     <string name="form_title">你的狀態</string>
     <string name="form_note">每個點是你連續 %1$d 場比賽的勝率。</string>
     <string name="battles_own_bans">你禁用他們時</string>
+    <string name="reader_rank_body">提示列上的選擇和禁用來自這個段位的對戰。</string>
 </resources>

@@ -62,7 +62,7 @@ class DraftRowsTest {
             DraftCoreTest.buildTables()
             // The font the app ships, drawn the way the app draws it.
             val file = listOfNotNull(File("../app/src/main/assets/fonts/LilitaOne-Regular.ttf"), System.getProperty("font")?.let(::File)).first { it.exists() }
-            val font = Font.createFont(Font.TRUETYPE_FONT, file).deriveFont(96f)
+            font = Font.createFont(Font.TRUETYPE_FONT, file).deriveFont(96f)
             val out = HashMap<String, DraftText.Shape>()
             for (name in MAPS) {
                 val img = BufferedImage(96 * name.length, 160, BufferedImage.TYPE_INT_RGB)
@@ -78,20 +78,31 @@ class DraftRowsTest {
             names = out
         }
 
-        private fun ban(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identifyNear(
-            f, at.bans[i], DraftLayout.BAN_QUERIES, DraftCoreTest.icons(),
-            DraftRows.BAN_MIN_SCORE, DraftRows.BAN_MIN_MARGIN, DraftLayout.ICON_N, DraftRows.step(at.unit),
-        )
+        private fun ban(f: DraftCore.Image, at: DraftLayout.Located, i: Int) =
+            DraftArt.readBan(f, at.bans[i], DraftCoreTest.banArt, DraftCoreTest.icons(), DraftRows.step(at.unit))
 
-        private fun ally(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identifyNear(
-            f, at.allies[i], DraftRows.ROW_QUERIES, DraftCoreTest.portraits(),
-            DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN, step = DraftRows.step(at.unit),
-        )
+        private fun ally(f: DraftCore.Image, at: DraftLayout.Located, i: Int) =
+            DraftArt.readRow(f, at.allies[i], DraftRows.ROW_QUERIES, DraftCoreTest.rowArt, DraftCoreTest.portraits(), DraftRows.step(at.unit))
 
-        private fun enemy(f: DraftCore.Image, at: DraftLayout.Located, i: Int) = DraftCore.identifyNear(
-            f, at.enemies[i], DraftLayout.CARD_QUERIES, DraftCoreTest.portraits(),
-            DraftRows.CARD_MIN_SCORE, DraftRows.CARD_MIN_MARGIN, step = DraftRows.step(at.unit),
-        )
+        private fun enemy(f: DraftCore.Image, at: DraftLayout.Located, i: Int) =
+            DraftArt.readCard(f, at.enemies[i], DraftCoreTest.cardArt, DraftCoreTest.portraits(), DraftRows.step(at.unit))
+
+        /** A name as the app draws it to look for it. */
+        private fun drawn(name: String): DraftText.Shape = lines(name).let { (ink, w, h) -> DraftText.drawn(ink, w, h)!! }
+
+        private lateinit var font: Font
+
+        private fun lines(name: String, size: Float = 96f): Triple<FloatArray, Int, Int> {
+            val img = BufferedImage((size * (name.length + 1)).toInt(), (size * 1.7f).toInt(), BufferedImage.TYPE_INT_RGB)
+            val g = img.createGraphics()
+            g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON)
+            g.font = font.deriveFont(size)
+            g.drawString(name, 10, (size * 1.25f).toInt())
+            g.dispose()
+            val px = IntArray(img.width * img.height)
+            img.getRGB(0, 0, img.width, img.height, px, 0, img.width)
+            return Triple(FloatArray(px.size) { (px[it] and 0xFF) / 255f }, img.width, img.height)
+        }
     }
 
     private fun located(name: String): Pair<DraftCore.Image, DraftLayout.Located> {
@@ -325,5 +336,44 @@ class DraftRowsTest {
         val names = mapOf("Mina Rocosa" to shape(200), "Mina Rochosa" to shape(192))
         assertEquals("Mina Rocosa", DraftText.best(shape(200), names) { "Hard Rock Mine" }.name)
         assertEquals(null, DraftText.best(shape(200), names).name)
+    }
+
+    /** A row nobody has chosen in is empty, not something unread; one with a brawler never is. */
+    @Test
+    fun anEmptyRowIsEmpty() {
+        val (f, at) = located("draft-rows-prepick.jpg")
+        assertEquals(listOf(false, true, true), at.allies.map { DraftRows.nobody(f, it) })
+        for (file in listOf("draft-rows.jpg", "draft-rows-mythic.jpg")) {
+            val (g, there) = located(file)
+            assertTrue(file, there.allies.none { DraftRows.nobody(g, it) })
+        }
+    }
+
+    /** The player's nickname, in white or in one of the game's name colours, says which row is theirs. */
+    @Test
+    fun theRowWithThePlayersName() {
+        val names = listOf("Bravo Sam", "xKiraOnTop", "Milo77")
+        for (color in intArrayOf(0xFFFFFF, 0xFFCE33, 0xF98AC8)) for ((mine, name) in names.withIndex()) {
+            val src = DraftCoreTest.frame("draft-rows-mythic.jpg")
+            val at = DraftLayout.locate(src)
+            val img = BufferedImage(src.width, src.height, BufferedImage.TYPE_INT_RGB)
+            img.setRGB(0, 0, src.width, src.height, src.pixels, 0, src.width)
+            val g = img.createGraphics()
+            g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON)
+            for ((i, n) in names.withIndex()) {
+                val box = DraftRows.nameBox(at.place!!, i)
+                g.color = java.awt.Color(0x1A52F5)
+                g.fillRect(box.left, box.top, box.width, box.height)
+                g.font = font.deriveFont(at.unit * 0.040f)
+                g.color = java.awt.Color(color)
+                g.drawString(n, (box.left + box.right) / 2 - g.fontMetrics.stringWidth(n) / 2, box.bottom - box.height / 4)
+            }
+            g.dispose()
+            val px = IntArray(src.width * src.height)
+            img.getRGB(0, 0, src.width, src.height, px, 0, src.width)
+            val f = DraftCore.Image(px, src.width, src.height)
+            assertEquals("$name in %06X".format(color), mine, DraftRows.nameIndex(f, at, drawn(name)))
+            assertNull("nobody by that name", DraftRows.nameIndex(f, at, drawn("Someone Else")))
+        }
     }
 }

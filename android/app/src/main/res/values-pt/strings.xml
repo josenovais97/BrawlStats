@@ -1314,4 +1314,5 @@
     <string name="form_title">Sua fase</string>
     <string name="form_note">Cada ponto é sua taxa de vitórias em %1$d partidas seguidas.</string>
     <string name="battles_own_bans">Quando você bane eles</string>
+    <string name="reader_rank_body">As escolhas e os banimentos da barra vêm de partidas deste rank.</string>
 </resources>

@@ -3,6 +3,7 @@ package net.brawlzone.bubble
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Paint
 import android.util.Base64
 import android.util.Log
 import java.io.File
@@ -57,7 +58,14 @@ class DraftVision(private val context: Context) {
         val icons: Map<Int, List<FloatArray>>,
         /** Plates the reader has confirmed, by kind then by name. */
         val plates: Map<String, Map<String, FloatArray>>,
+        /** The same art cut exactly as the current draft screen draws it (2.5, DraftArt): matched first. */
+        val rowArt: Map<Int, List<FloatArray>> = emptyMap(),
+        val cardArt: Map<Int, List<FloatArray>> = emptyMap(),
+        val banArt: Map<Int, List<FloatArray>> = emptyMap(),
     ) {
+        fun with(portraits: Map<Int, List<FloatArray>> = this.portraits, icons: Map<Int, List<FloatArray>> = this.icons, plates: Map<String, Map<String, FloatArray>> = this.plates) =
+            Tables(portraits, icons, plates, rowArt, cardArt, banArt)
+
         companion object {
             val EMPTY = Tables(emptyMap(), emptyMap(), emptyMap())
         }
@@ -203,6 +211,9 @@ class DraftVision(private val context: Context) {
         // which are appended again at the end from their own store.
         val portraitOut = ConcurrentHashMap<Int, List<FloatArray>>(strip(before.portraits, "p"))
         val iconOut = ConcurrentHashMap<Int, List<FloatArray>>(strip(before.icons, "i"))
+        val rowOut = ConcurrentHashMap<Int, List<FloatArray>>(before.rowArt)
+        val cardOut = ConcurrentHashMap<Int, List<FloatArray>>(before.cardArt)
+        val banOut = ConcurrentHashMap<Int, List<FloatArray>>(before.banArt)
         val corrupt = ConcurrentHashMap.newKeySet<Int>()
 
         val pool = Executors.newFixedThreadPool(FETCH_THREADS)
@@ -212,12 +223,16 @@ class DraftVision(private val context: Context) {
                     runCatching {
                         if (!portraitOut.containsKey(id)) {
                             when (val got = fetch(File(dir, "p$id.png"), PORTRAIT_URL, id)) {
-                                is Fetched.Ok -> portraitOut[id] = DraftCore.variants(
-                                    got.image,
-                                    DraftLayout.PORTRAIT_ZOOMS,
-                                    DraftLayout.PORTRAIT_FX,
-                                    DraftLayout.PORTRAIT_FY,
-                                )
+                                is Fetched.Ok -> {
+                                    rowOut[id] = DraftArt.row(got.image)
+                                    cardOut[id] = DraftArt.card(got.image)
+                                    portraitOut[id] = DraftCore.variants(
+                                        got.image,
+                                        DraftLayout.PORTRAIT_ZOOMS,
+                                        DraftLayout.PORTRAIT_FX,
+                                        DraftLayout.PORTRAIT_FY,
+                                    )
+                                }
                                 Fetched.Corrupt -> corrupt += id
                                 Fetched.Missing -> {}
                             }
@@ -235,6 +250,7 @@ class DraftVision(private val context: Context) {
                                             DraftLayout.ICON_N,
                                         )
                                     }
+                                    banOut[id] = DraftArt.ban(got.image)
                                     iconOut[id] = v
                                 }
                                 Fetched.Corrupt -> corrupt += id
@@ -268,6 +284,9 @@ class DraftVision(private val context: Context) {
                 portraits = merge(portraitOut, learned.portraits),
                 icons = merge(iconOut, learned.icons),
                 plates = loadPlates(),
+                rowArt = HashMap(rowOut),
+                cardArt = HashMap(cardOut),
+                banArt = HashMap(banOut),
             ),
         )
         preparedFor = roster
@@ -460,7 +479,9 @@ class DraftVision(private val context: Context) {
             val qs = if (mask == 0) queries else kept.toTypedArray()
             val sig = slotSignature(frame, rect)
             val k = "$key:$mask"
-            slotCache[k]?.let { (old, match) -> if (sameSlot(old, sig)) return match }
+            // A slot without a name is only skipped while it is the very same picture: a pick still fading in
+            // when it was read looks almost like the finished one, and stayed empty for the whole draft.
+            slotCache[k]?.let { (old, match) -> if (sameSlot(old, sig, strict = match.id == null)) return match }
             val match = read(qs)
             slotCache[k] = sig to match
             return match
@@ -471,27 +492,25 @@ class DraftVision(private val context: Context) {
             if (!c.bansReady) {
                 DraftCore.Match(null, 0f, 0f, DraftCore.Status.UNKNOWN, reason = "icons ${c.icons}/${c.expected}")
             } else slot("b$i", rect, DraftLayout.BAN_QUERIES) { qs ->
-                DraftCore.identifyNear(
+                if (rows) DraftArt.readBan(frame, rect, t.banArt, t.icons, near) else DraftCore.identifyNear(
                     frame, rect, qs, t.icons,
-                    if (rows) DraftRows.BAN_MIN_SCORE else DraftLayout.BAN_MIN_SCORE,
-                    if (rows) DraftRows.BAN_MIN_MARGIN else DraftLayout.BAN_MIN_MARGIN,
+                    DraftLayout.BAN_MIN_SCORE, DraftLayout.BAN_MIN_MARGIN,
                     DraftLayout.ICON_N, near,
                 )
             }
         }
         val allies = at.allies.mapIndexed { i, rect ->
             if (rows) slot("a$i", rect, DraftRows.ROW_QUERIES, partial = true) { qs ->
-                DraftCore.identifyNear(frame, rect, qs, t.portraits, DraftRows.ROW_MIN_SCORE, DraftRows.ROW_MIN_MARGIN, step = near)
+                DraftArt.readRow(frame, rect, qs, t.rowArt, t.portraits, near)
             } else slot("a$i", rect, DraftLayout.CARD_QUERIES) { qs ->
                 DraftCore.identify(frame, rect, qs, t.portraits, DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN)
             }
         }
         val enemies = at.enemies.mapIndexed { i, rect ->
             slot("e$i", rect, DraftLayout.CARD_QUERIES) { qs ->
-                DraftCore.identifyNear(
+                if (rows) DraftArt.readCard(frame, rect, t.cardArt, t.portraits, near) else DraftCore.identifyNear(
                     frame, rect, qs, t.portraits,
-                    if (rows) DraftRows.CARD_MIN_SCORE else DraftLayout.CARD_MIN_SCORE,
-                    if (rows) DraftRows.CARD_MIN_MARGIN else DraftLayout.CARD_MIN_MARGIN,
+                    DraftLayout.CARD_MIN_SCORE, DraftLayout.CARD_MIN_MARGIN,
                     step = near,
                 )
             }
@@ -502,7 +521,8 @@ class DraftVision(private val context: Context) {
         val named = if (plateHidden) null else mapByName(frame, at)
         return Reading(
             layout = at,
-            self = DraftLayout.selfIndex(frame, at),
+            // The outline round the player's row, or their own name in it while the outline cannot be seen.
+            self = DraftLayout.selfIndex(frame, at) ?: nickname?.takeIf { rows }?.let { DraftRows.nameIndex(frame, at, it) },
             mode = if (plateHidden) null else named?.second ?: recall(frame, at.plateMode, PLATE_MODE_KEY, t) ?: at.colorMode,
             map = if (plateHidden) null else named?.first ?: recall(frame, at.plateMap, PLATE_MAP_KEY, t),
             bans = bans,
@@ -534,7 +554,8 @@ class DraftVision(private val context: Context) {
     }
 
     /** The same slot picture: no point moved by more than a little (video compression moves them some). */
-    private fun sameSlot(a: IntArray, b: IntArray): Boolean {
+    private fun sameSlot(a: IntArray, b: IntArray, strict: Boolean = false): Boolean {
+        if (strict) return a.indices.all { kotlin.math.abs(a[it] - b[it]) <= 3 }
         var moved = 0
         for (i in a.indices) {
             val d = kotlin.math.abs(a[i] - b[i])
@@ -542,6 +563,36 @@ class DraftVision(private val context: Context) {
             if (d > 16) moved++
         }
         return moved <= 4
+    }
+
+    /** The player's own nickname as the game's font writes it. Never leaves the phone. */
+    @Volatile
+    private var nickname: DraftText.Shape? = null
+    private var nicknameOf: String? = null
+
+    fun setNickname(name: String?) {
+        if (name == nicknameOf) return
+        nicknameOf = name
+        nickname = name?.trim()?.takeIf { it.length in 2..20 }?.let { n -> pen()?.let { drawn(it, n) } }
+    }
+
+    private fun pen(): Paint? {
+        val face = runCatching { android.graphics.Typeface.createFromAsset(context.assets, "fonts/LilitaOne-Regular.ttf") }.getOrNull() ?: return null
+        return Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = face
+            textSize = 96f
+            color = android.graphics.Color.WHITE
+        }
+    }
+
+    private fun drawn(paint: Paint, name: String): DraftText.Shape? {
+        val w = (paint.measureText(name) + 20).toInt().coerceAtLeast(20)
+        val bmp = Bitmap.createBitmap(w, 160, Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).drawText(name, 10f, 120f, paint)
+        val px = IntArray(w * 160)
+        bmp.getPixels(px, 0, w, 0, 0, w, 160)
+        bmp.recycle()
+        return DraftText.drawn(FloatArray(px.size) { ((px[it] ushr 24) and 0xFF) / 255f }, w, 160)
     }
 
     private fun hits(a: DraftCore.Rect, b: DraftCore.Rect): Boolean =
@@ -590,25 +641,12 @@ class DraftVision(private val context: Context) {
             }
         }
         if (modes.isEmpty() || modes.size > 200) return
-        val face = runCatching { android.graphics.Typeface.createFromAsset(context.assets, "fonts/LilitaOne-Regular.ttf") }.getOrNull() ?: return
-        val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-            typeface = face
-            textSize = 96f
-            color = android.graphics.Color.WHITE
-        }
+        val paint = pen() ?: return
         val shapes = HashMap<String, DraftText.Shape>()
         val of = HashMap<String, String>()
         for (key in modes.keys) of[key] = key
         for (key in modes.keys) for (name in written[key].orEmpty()) if (name.length <= 40) of.putIfAbsent(name, key)
-        for (name in of.keys) {
-            val w = (paint.measureText(name) + 20).toInt().coerceAtLeast(20)
-            val bmp = android.graphics.Bitmap.createBitmap(w, 160, android.graphics.Bitmap.Config.ARGB_8888)
-            android.graphics.Canvas(bmp).drawText(name, 10f, 120f, paint)
-            val px = IntArray(w * 160)
-            bmp.getPixels(px, 0, w, 0, 0, w, 160)
-            bmp.recycle()
-            DraftText.drawn(FloatArray(px.size) { ((px[it] ushr 24) and 0xFF) / 255f }, w, 160)?.let { shapes[name] = it }
-        }
+        for (name in of.keys) drawn(paint, name)?.let { shapes[name] = it }
         mapShapes = shapes
         mapOf = of
         mapModes = modes
@@ -666,7 +704,7 @@ class DraftVision(private val context: Context) {
         for ((k, v) in tables.plates) plates[k] = HashMap(v)
         if (modeKey != null && storePlate(frame, at.plateMode, PLATE_MODE_KEY, modeKey, plates)) any = true
         if (mapName != null && storePlate(frame, at.plateMap, PLATE_MAP_KEY, mapName, plates)) any = true
-        if (any) publish(Tables(tables.portraits, tables.icons, plates))
+        if (any) publish(tables.with(plates = plates))
         return any
     }
 
@@ -770,8 +808,7 @@ class DraftVision(private val context: Context) {
         while (list.size > base + MAX_LEARNED) list.removeAt(base)
         next[brawlerId] = list
         publish(
-            if (bans) Tables(current.portraits, next, current.plates)
-            else Tables(next, current.icons, current.plates),
+            if (bans) current.with(icons = next) else current.with(portraits = next),
         )
         saveLearned(if (bans) "i" else "p", brawlerId, d, kind, index, scanId)
         return true
@@ -791,7 +828,7 @@ class DraftVision(private val context: Context) {
         editor.apply()
         // Rebuild without the learned entries: the CDN tables are what remain.
         val t = tables
-        publish(Tables(strip(t.portraits, "p"), strip(t.icons, "i"), emptyMap()))
+        publish(t.with(strip(t.portraits, "p"), strip(t.icons, "i"), emptyMap()))
         return n
     }
 

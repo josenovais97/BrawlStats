@@ -43,6 +43,10 @@ class DraftCoreTest {
         private lateinit var portraits: Map<Int, List<FloatArray>>
         private lateinit var icons: Map<Int, List<FloatArray>>
         private lateinit var roster: List<Int>
+        /** The art cut as the current screen draws it (DraftArt). */
+        lateinit var rowArt: Map<Int, List<FloatArray>>
+        lateinit var cardArt: Map<Int, List<FloatArray>>
+        lateinit var banArt: Map<Int, List<FloatArray>>
 
         /**
          * The whole roster, because the margin is the point.
@@ -59,9 +63,14 @@ class DraftCoreTest {
             assertTrue("roster looks too small: ${roster.size}", roster.size > 80)
 
             val p = HashMap<Int, List<FloatArray>>()
+            val rows = HashMap<Int, List<FloatArray>>()
+            val cards = HashMap<Int, List<FloatArray>>()
+            val heads = HashMap<Int, List<FloatArray>>()
             val i = HashMap<Int, List<FloatArray>>()
             for (id in roster) {
                 download(File(cache, "p$id.png"), PORTRAIT, id)?.let {
+                    rows[id] = DraftArt.row(it)
+                    cards[id] = DraftArt.card(it)
                     p[id] = DraftCore.variants(
                         it,
                         DraftLayout.PORTRAIT_ZOOMS,
@@ -70,6 +79,7 @@ class DraftCoreTest {
                     )
                 }
                 download(File(cache, "i$id.png"), ICON, id)?.let { art ->
+                    heads[id] = DraftArt.ban(art)
                     val v = ArrayList<FloatArray>()
                     for (bg in DraftLayout.ICON_BACKGROUNDS) {
                         v += DraftCore.variants(
@@ -85,6 +95,9 @@ class DraftCoreTest {
             }
             portraits = p
             icons = i
+            rowArt = rows
+            cardArt = cards
+            banArt = heads
             assertTrue("portraits: ${p.size}", p.size > 80)
             assertTrue("icons: ${i.size}", i.size > 80)
         }

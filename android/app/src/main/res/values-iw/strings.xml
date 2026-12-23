@@ -1314,4 +1314,5 @@
     <string name="form_title">הכושר שלכם</string>
     <string name="form_note">כל נקודה היא אחוז הניצחונות שלכם ב-%1$d משחקים ברצף.</string>
     <string name="battles_own_bans">כשאתם פוסלים אותם</string>
+    <string name="reader_rank_body">הבחירות והחסימות בסרגל מגיעות ממשחקים בדרגה הזו.</string>
 </resources>

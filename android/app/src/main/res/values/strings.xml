@@ -1325,4 +1325,5 @@
     <string name="form_title">Your form</string>
     <string name="form_note">Each point is your win rate over %1$d matches in a row.</string>
     <string name="battles_own_bans">When you ban them</string>
+    <string name="reader_rank_body">Picks and bans on the bar come from matches at this rank.</string>
 </resources>

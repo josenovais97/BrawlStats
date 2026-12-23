@@ -29,7 +29,12 @@ object DraftText {
      * Soft, not on/off: at capture size a letter's stroke is two or three
      * pixels, and its edge pixels carry half the shape.
      */
-    fun mask(frame: DraftCore.Image, r: DraftCore.Rect): Shape? {
+    fun mask(frame: DraftCore.Image, r: DraftCore.Rect): Shape? = read(frame, r) { p -> min((p shr 16) and 0xFF, min((p shr 8) and 0xFF, p and 0xFF)) }
+
+    /** The same on a blue row, where a player's name can be white, yellow, orange or pink: whatever is red enough is text. */
+    fun light(frame: DraftCore.Image, r: DraftCore.Rect): Shape? = read(frame, r) { p -> (p shr 16) and 0xFF }
+
+    private inline fun read(frame: DraftCore.Image, r: DraftCore.Rect, bright: (Int) -> Int): Shape? {
         val x0 = r.left.coerceIn(0, frame.width)
         val x1 = r.right.coerceIn(x0, frame.width)
         val y0 = r.top.coerceIn(0, frame.height)
@@ -40,7 +45,7 @@ object DraftText {
         val ink = FloatArray(w * h)
         for (y in 0 until h) for (x in 0 until w) {
             val p = frame.pixels[(y0 + y) * frame.width + x0 + x]
-            val m = min((p shr 16) and 0xFF, min((p shr 8) and 0xFF, p and 0xFF))
+            val m = bright(p)
             ink[y * w + x] = ((m - INK_FROM) / (INK_TO - INK_FROM)).coerceIn(0f, 1f)
         }
         return shape(ink, w, h, minPixels = h * 3)

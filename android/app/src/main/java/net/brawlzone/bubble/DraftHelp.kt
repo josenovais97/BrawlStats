@@ -35,6 +35,13 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val plan: Plan? = null,
         /** Every brawler the player could take here and what it is worth, for the draft's score (DraftLog). */
         val worth: Map<Int, Double> = emptyMap(),
+        /** The player's own choice so far, and what it is worth here. */
+        val mine: Face? = null,
+        /** Whose matches the numbers are from (a rank's slug), and that rank's badge. */
+        val rank: String = "",
+        val badge: Bitmap? = null,
+        /** Every rank there is to choose, by slug, with its name. */
+        val ranks: List<Pair<String, String>> = emptyList(),
     )
 
     private val app = context.applicationContext
@@ -63,24 +70,37 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         }, DEBOUNCE_MS)
     }
 
+    /** The rank was changed: the same draft, asked again. */
+    fun again(board: DraftReader.Board) {
+        asked = null
+        update(board)
+    }
+
     fun close() {
         ticket++
         net.shutdownNow()
     }
 
-    private fun rank(): String = DraftReader.rank(app) ?: "mythic"
+    private fun rank(): String = DraftReader.rank(app)
 
     private fun ask(board: DraftReader.Board, mine: Int) {
+        val rank = rank()
+        val guide = MapGuide.last(app, rank) ?: MapGuide.fresh(app, rank)
+        val badge = runCatching { Widgets.badge(app, guide?.ranks?.get(rank)?.icon) }.getOrNull()
+        val ranks = MapGuide.RANKS.mapNotNull { slug -> guide?.ranks?.get(slug)?.let { slug to it.name } }
         fun send(a: Answer) = main.post { if (mine == ticket) onAnswer(a) }
-        val guide = MapGuide.last(app, rank())
+        fun answer(picks: List<Face> = emptyList(), bans: List<Face> = emptyList(), chance: Double? = null, maps: List<Pair<String, String>> = emptyList(), plan: Plan? = null, worth: Map<Int, Double> = emptyMap(), own: Face? = null) =
+            Answer(board, picks, bans, chance, maps, plan, worth, own, rank, badge, ranks)
         val key = board.map
         if (key == null) {
-            send(Answer(board, maps = guide?.maps?.filter { it.mode == board.mode }?.map { it.key to it.name }.orEmpty()))
+            send(answer(maps = guide?.maps?.filter { it.mode == board.mode }?.map { it.key to it.name }.orEmpty()))
             return
         }
         val here = guide?.map(key)
-        if (board.banning == true) {
-            send(Answer(board, bans = faces(here?.bans.orEmpty().filter { it.first !in board.taken && it.second >= MIN_BAN })))
+        // Bans or picks is not known yet (the first second or two): better nothing than the wrong one.
+        if (board.banning == null) return
+        if (board.banning) {
+            send(answer(bans = faces(here?.bans.orEmpty().filter { it.first !in board.taken && it.first !in board.maybe && it.second >= MIN_BAN })))
             return
         }
         val team = board.allies + listOfNotNull(board.mine)
@@ -88,14 +108,16 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         // counts as still open, and stays in the list. Six in: nothing left to pick, only how it stands.
         val open = board.allies.size < 3 && team.size + board.enemies.size < 6
         val left = if (open) picks(board, key, board.allies) else emptyList()
-        val picks = faces(if (DraftReader.ownOnly(app)) mineOf(left) else left)
+        // Their own choice stands first, with what it is worth; the others after it.
+        val own = left.firstOrNull { it.first == board.mine }?.let { faces(listOf(it)).first() }
+        val picks = faces((if (DraftReader.ownOnly(app)) mineOf(left) else left).filter { it.first != board.mine })
         val worth = mineOf(left).toMap()
-        send(Answer(board, picks = picks, worth = worth))
+        send(answer(picks, worth = worth, own = own))
         if (mine != ticket || team.isEmpty() || board.enemies.isEmpty()) return
         val chance = chance(board, key, team)
-        if (chance != null) send(Answer(board, picks = picks, chance = chance, worth = worth))
+        if (chance != null) send(answer(picks, chance = chance, worth = worth, own = own))
         if (mine != ticket || board.mine == null || team.size < 3 || board.enemies.size < 3) return
-        plan(key, board.mine, board.enemies)?.let { send(Answer(board, chance = chance, plan = it)) }
+        plan(key, board.mine, board.enemies)?.let { send(answer(chance = chance, plan = it)) }
     }
 
     private fun picks(board: DraftReader.Board, map: String, team: List<Int>): List<Pair<Int, Double>> {
@@ -108,7 +130,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         }?.takeIf { it.isNotEmpty() } ?: offline(map)?.let { (d, b) ->
             b.pool.map { it to Outdraft.worth(d, b, it, board.enemies) }.sortedByDescending { it.second }
         }.orEmpty()
-        return all.filter { it.first !in board.taken - setOfNotNull(board.mine) }
+        return all.filter { it.first !in board.gone }
     }
 
     private fun mineOf(left: List<Pair<Int, Double>>): List<Pair<Int, Double>> {
@@ -124,7 +146,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
     }
 
     private fun plan(map: String, me: Int, foes: List<Int>): Plan? {
-        val rows = Http.get("${Http.SITE}/api/bubble/match?me=$me${list("foes", foes)}" + (DraftReader.rank(app)?.let { "&rank=$it" } ?: "")).takeIf { it.code == 200 }?.body?.let { body ->
+        val rows = Http.get("${Http.SITE}/api/bubble/match?me=$me${list("foes", foes)}" + "&rank=${rank()}").takeIf { it.code == 200 }?.body?.let { body ->
             runCatching { JSONObject(body).getJSONArray("foes").let { a -> (0 until a.length()).map { i -> a.getJSONObject(i).let { it.getInt("id") to it.getDouble("edge") } } } }.getOrNull()
         } ?: offline(map)?.let { (d, b) -> foes.map { it to Outdraft.worth(d, b, me, listOf(it)) - Outdraft.worth(d, b, me, emptyList()) } }.orEmpty()
         val build = Http.get("${Http.SITE}/api/v1/brawler-build/$me").takeIf { it.code == 200 }?.body?.let { runCatching { build(JSONObject(it)) }.getOrNull() }.orEmpty()
@@ -152,7 +174,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
     }
 
     private fun query(map: String): String =
-        "map=" + java.net.URLEncoder.encode(map, "UTF-8") + (DraftReader.rank(app)?.let { "&rank=$it" } ?: "")
+        "map=" + java.net.URLEncoder.encode(map, "UTF-8") + "&rank=${rank()}"
 
     private fun list(name: String, ids: List<Int>): String = if (ids.isEmpty()) "" else "&$name=${ids.joinToString(",")}"
 

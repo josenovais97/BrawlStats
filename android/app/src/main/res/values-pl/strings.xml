@@ -1314,4 +1314,5 @@
     <string name="form_title">Twoja forma</string>
     <string name="form_note">Każdy punkt to twój procent wygranych w %1$d meczach z rzędu.</string>
     <string name="battles_own_bans">Gdy ich blokujesz</string>
+    <string name="reader_rank_body">Wybory i blokady na pasku pochodzą z meczów na tej randze.</string>
 </resources>

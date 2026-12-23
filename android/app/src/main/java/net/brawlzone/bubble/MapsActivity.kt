@@ -43,7 +43,7 @@ class MapsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        rank = savedInstanceState?.getString("rank") ?: DraftReader.rank(this) ?: "mythic"
+        rank = savedInstanceState?.getString("rank") ?: DraftReader.rank(this)
         mode = savedInstanceState?.getString("mode")
         open = savedInstanceState?.getString("open")
         page = Page(this, getString(R.string.mapguide_title))

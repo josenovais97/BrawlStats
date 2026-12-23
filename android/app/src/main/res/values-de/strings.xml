@@ -1314,4 +1314,5 @@
     <string name="form_title">Deine Form</string>
     <string name="form_note">Jeder Punkt ist deine Siegquote über %1$d Matches am Stück.</string>
     <string name="battles_own_bans">Wenn du sie sperrst</string>
+    <string name="reader_rank_body">Picks und Sperren in der Leiste kommen aus Matches in diesem Rang.</string>
 </resources>

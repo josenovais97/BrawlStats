@@ -55,7 +55,7 @@ class StuckActivity : AppCompatActivity() {
     private fun load() {
         val app = applicationContext
         val tag = Account.tag(this)
-        val rank = DraftReader.rank(this) ?: "mythic"
+        val rank = DraftReader.rank(this)
         if (tag.isEmpty()) {
             reading = false
             paint()

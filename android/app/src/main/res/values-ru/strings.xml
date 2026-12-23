@@ -1314,4 +1314,5 @@
     <string name="form_title">Твоя форма</string>
     <string name="form_note">Каждая точка: доля побед за %1$d матчей подряд.</string>
     <string name="battles_own_bans">Когда ты их запрещаешь</string>
+    <string name="reader_rank_body">Выбор и запреты на панели взяты из матчей этого ранга.</string>
 </resources>

@@ -77,14 +77,18 @@ class DraftReader(
         val map: String?,
         /** Bans being made, or picks; null when it cannot be told. */
         val banning: Boolean?,
+        /** Who the bans not read for sure look like: never shown, only kept out of the picks. */
+        val maybe: Set<Int>,
         /** The game's height, and its draft column's left and top. */
         val unit: Int,
         val left: Int,
         val top: Int,
     ) {
         val taken: Set<Int> get() = (bans + allies + enemies + listOfNotNull(mine)).toSet()
+        /** Nobody the player can still pick. Their own choice may still change, so it stays open, unless it is banned. */
+        val gone: Set<Int> get() = (bans + allies + enemies).toSet() + maybe
         /** The same question for the numbers: everything but the places. */
-        fun asks(o: Board?): Boolean = o == null || draft != o.draft || taken != o.taken || mine != o.mine || mode != o.mode || map != o.map || banning != o.banning
+        fun asks(o: Board?): Boolean = o == null || draft != o.draft || taken != o.taken || mine != o.mine || maybe != o.maybe || mode != o.mode || map != o.map || banning != o.banning
     }
 
     enum class Status(val key: String) {
@@ -113,6 +117,7 @@ class DraftReader(
         private const val KEY_STRIP = "strip"
         private const val KEY_OWN = "own"
         private const val KEY_RANK = "rank"
+        private const val KEY_CHOSEN = "rank-chosen"
         private const val KEY_DRAFTS = "drafts"
 
         const val ACTION_GRANTED = "net.brawlzone.bubble.READER_GRANTED"
@@ -134,6 +139,8 @@ class DraftReader(
         private const val SAME_FRAME = 3
         /** No new frame for this long: the screen is still, and the last read stands. */
         private const val STABLE_MS = 1000L
+        /** Empty this many looks in a row, and a teammate's row is empty again. */
+        private const val GONE_READS = 3
         /** A first read this sure is shown without waiting for a second. */
         private const val SURE_SCORE = 0.85f
         private const val SURE_MARGIN = 0.30f
@@ -174,13 +181,31 @@ class DraftReader(
 
         fun setOwnOnly(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_OWN, on).apply()
 
-        /** The rank the panel answers for ("mythic", or "all"), so the strip shows the same numbers. */
-        fun setRank(context: Context, slug: String) = prefs(context).edit().putString(KEY_RANK, slug).apply()
+        /**
+         * The rank whose matches the picks and bans come from: the one chosen
+         * on the reader's page or on the bar, else the player's own.
+         */
+        fun rank(context: Context): String = chosenRank(context) ?: ownRank(context) ?: "mythic"
 
-        fun rank(context: Context): String? {
-            prefs(context).getString(KEY_RANK, null)?.let { return it.takeIf { r -> r != "all" } }
+        fun chosenRank(context: Context): String? = prefs(context).getString(KEY_CHOSEN, null)?.takeIf { it in MapGuide.RANKS }
+
+        /** Null when the player has no tag here or no rank yet. */
+        fun ownRank(context: Context): String? {
             val at = Me.last(context)?.rankIndex ?: return null
             return when { at < 0 -> null; at >= 18 -> "masters"; at >= 15 -> "legendary"; at >= 12 -> "mythic"; else -> "diamond" }
+        }
+
+        fun chooseRank(context: Context, slug: String?, from: String) {
+            prefs(context).edit().putString(KEY_CHOSEN, slug).apply()
+            Stats.event(context, "app_reader_rank", mapOf("rank" to (slug ?: "own"), "from" to from))
+        }
+
+        /** The panel's rank, sent every time it opens: a new one that is not the player's own was chosen there, and counts here too. */
+        fun setRank(context: Context, slug: String) {
+            val p = prefs(context)
+            if (slug == p.getString(KEY_RANK, null)) return
+            p.edit().putString(KEY_RANK, slug).apply()
+            if (slug in MapGuide.RANKS && slug != ownRank(context)) p.edit().putString(KEY_CHOSEN, slug).apply()
         }
 
         /** Drafts read on this phone so far. */
@@ -230,12 +255,25 @@ class DraftReader(
         var shown: Int? = null
         var pending: Int? = null
         var seen = 0
+        /** Who an unnamed read looks like, seen twice (DraftArt.guess). */
+        var guess: Int? = null
+        /** Looks in a row that saw nobody there. */
+        var none = 0
+
+        fun clear() {
+            shown = null
+            pending = null
+            seen = 0
+            guess = null
+            none = 0
+        }
     }
 
     private val bans = List(6) { Slot() }
     private val allies = List(3) { Slot() }
     private val enemies = List(3) { Slot() }
     private var self: Int? = null
+    private var selfPending: Int? = null
     private var mode: String? = null
     private var map: String? = null
     private var lastPlate: Pair<String, String?>? = null
@@ -277,7 +315,7 @@ class DraftReader(
 
     /** Where the game draws its draft, on the screen: height, left, top. */
     private var place: Triple<Int, Int, Int>? = null
-    private var banning: Boolean? = null
+    private var phase = DraftPhase()
     private var lastBoard: Board? = null
     /** Looks in a row without the draft: two and the strip goes, long before the draft is over. */
     private var away = 0
@@ -290,13 +328,17 @@ class DraftReader(
     private fun showBoard() {
         val at = place
         val i = self
+        // Nobody can play a banned brawler: one still standing in a row was only wished for.
+        val banned = bans.mapNotNull { it.shown }.toSet()
+        fun Slot.pick(): Int? = shown?.takeIf { it !in banned }
         val board = if (!running || !inDraft || at == null) null else Board(
             draft = draft,
             bans = bans.mapNotNull { it.shown },
-            allies = allies.filterIndexed { n, _ -> n != i }.mapNotNull { it.shown },
-            mine = i?.let { allies.getOrNull(it)?.shown },
-            enemies = enemies.mapNotNull { it.shown },
-            mode = mode, map = map, banning = banning,
+            allies = allies.filterIndexed { n, _ -> n != i }.mapNotNull { it.pick() },
+            mine = i?.let { allies.getOrNull(it)?.pick() },
+            enemies = enemies.mapNotNull { it.pick() },
+            mode = mode, map = map, banning = phase.banning,
+            maybe = bans.mapNotNull { b -> b.guess.takeIf { b.shown == null } }.toSet(),
             unit = at.first, left = at.second, top = at.third,
         )
         if (board == lastBoard) return
@@ -673,7 +715,6 @@ class DraftReader(
             place = Triple((it.unit / scale).toInt(), (it.left / scale).toInt(), (it.top / scale).toInt())
             sessionShift = ((it.left - reading.layout.content.left) * 1000 / it.unit).toInt()
         }
-        reading.layout.banning?.let { banning = it }
         // A frame with our panel in it tells which kind of sharing this is.
         scene.panel?.let { panel ->
             val r = DraftCore.Rect(
@@ -805,15 +846,13 @@ class DraftReader(
     private fun newDraft() {
         prefs(context).edit().putInt(KEY_DRAFTS, drafts(context) + 1).apply()
         sessionDrafts++
-        banning = null
+        phase = DraftPhase()
         draft++
         ReaderLog.note(context, "draft $draft started")
-        for (slot in bans + allies + enemies) {
-            slot.shown = null
-            slot.pending = null
-            slot.seen = 0
-        }
+        for (slot in bans + allies + enemies) slot.clear()
         self = null
+        selfPending = null
+        vision.setNickname(Me.last(context)?.name)
         mode = null
         map = null
         lastPlate = null
@@ -871,7 +910,9 @@ class DraftReader(
                 when (m.status) {
                     DraftCore.Status.RECOGNIZED -> {
                         val id = m.id ?: continue
-                        if (slot.pending == id) slot.seen++ else {
+                        slot.none = 0
+                        slot.guess = null
+                        if (slot.pending == id && slot.seen > 0) slot.seen++ else {
                             slot.pending = id
                             slot.seen = 1
                         }
@@ -890,10 +931,22 @@ class DraftReader(
                     DraftCore.Status.EMPTY -> {
                         slot.pending = null
                         slot.seen = 0
+                        // A teammate's wish taken back: the row is empty again, not still theirs.
+                        if (kind == "ally" && slot.shown != null && ++slot.none >= GONE_READS) {
+                            slot.clear()
+                            changed = true
+                        }
                     }
                     // Dark in the game itself (a dialog, the game's own overlay): kept, not ours to uncover.
                     DraftCore.Status.OCCLUDED -> {}
-                    DraftCore.Status.UNKNOWN -> {}
+                    DraftCore.Status.UNKNOWN -> if (kind == "ban") {
+                        val like = DraftArt.guess(m)
+                        if (like != null && like == slot.pending && slot.shown == null) slot.guess = like
+                        if (like != null && like != slot.pending) {
+                            slot.pending = like
+                            slot.seen = 0
+                        }
+                    }
                 }
             }
         }
@@ -902,10 +955,12 @@ class DraftReader(
         feed("enemy", enemies, reading.enemies, reading.layout.enemies)
         waitingUnder = waiting
 
-        // Every pick empty twice while picks were shown: the next draft already began.
-        val picksEmpty = (reading.allies + reading.enemies).all { it.status == DraftCore.Status.EMPTY }
-        val anyShown = (allies + enemies).any { it.shown != null }
-        if (picksEmpty && anyShown) {
+        // Every pick and every ban gone twice while some were shown: the next draft already began.
+        // (Only the picks gone is teammates changing their minds.)
+        val picksEmpty = (reading.allies + reading.enemies).all { it.id == null && (it.status == DraftCore.Status.EMPTY || DraftArt.guess(it) == null) && it.status != DraftCore.Status.OCCLUDED }
+        val bansGone = reading.bans.all { it.id == null && DraftArt.guess(it) == null && it.status != DraftCore.Status.OCCLUDED }
+        val anyShown = enemies.any { it.shown != null } || bans.any { it.shown != null }
+        if (picksEmpty && bansGone && anyShown) {
             if (++emptyReads >= 2) {
                 newDraft()
                 changed = true
@@ -914,7 +969,9 @@ class DraftReader(
             emptyReads = 0
         }
 
-        reading.self?.let { if (it != self) { self = it; changed = true } }
+        // The player's row does not change in a draft: a different one needs a second look.
+        reading.self?.let { if (it != self && (self == null || selfPending == it)) { self = it; changed = true }; selfPending = it }
+        phase.see(reading.layout.banning, SystemClock.elapsedRealtime(), enemies.any { it.shown != null })
         // A map (and its mode) shows after two reads in a row agree, like a slot.
         // A look with our panel over the plate saw nothing there and changes nothing.
         if (!reading.plateHidden) {
@@ -983,7 +1040,7 @@ class DraftReader(
 
     // ---- the panel ---------------------------------------------------------
 
-    private fun ids(slots: List<Slot>) = JSONArray().apply { for (s in slots) put(s.shown ?: JSONObject.NULL) }
+    private fun ids(slots: List<Slot>, without: List<Int> = emptyList()) = JSONArray().apply { for (s in slots) put(s.shown?.takeIf { it !in without } ?: JSONObject.NULL) }
 
     private fun payload(): String = JSONObject()
         .put("v", 1)
@@ -992,8 +1049,8 @@ class DraftReader(
         .put("draft", draft)
         .put("seq", ++seq)
         .put("bans", ids(bans))
-        .put("allies", ids(allies))
-        .put("enemies", ids(enemies))
+        .put("allies", ids(allies, bans.mapNotNull { it.shown }))
+        .put("enemies", ids(enemies, bans.mapNotNull { it.shown }))
         .put("self", self ?: JSONObject.NULL)
         .put("mode", mode ?: JSONObject.NULL)
         .put("map", map ?: JSONObject.NULL)

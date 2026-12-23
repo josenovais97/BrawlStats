@@ -74,10 +74,35 @@ class ReaderActivity : AppCompatActivity() {
                     addView(switch(R.string.reader_own, R.string.reader_own_body, DraftReader.ownOnly(this@ReaderActivity)) { DraftReader.setOwnOnly(this@ReaderActivity, it) })
                 }, gap(14),
             )
+            ranks(box)
             box.addView(Ui.text(this, getString(R.string.reader_how), 14f, Ui.MUTED), gap(10))
         }
         if (allowed) drafts(box)
         FeedView.gameType(this, box)
+    }
+
+    /** Whose matches the picks and bans come from. */
+    private fun ranks(box: LinearLayout) {
+        val now = DraftReader.rank(this)
+        val chosen = DraftReader.chosenRank(this)
+        val named = MapGuide.last(this, now)?.ranks.orEmpty()
+        fun name(slug: String) = named[slug]?.name?.takeIf { it.isNotEmpty() } ?: slug.replaceFirstChar { it.uppercase() }
+        fun choose(slug: String?) {
+            DraftReader.chooseRank(this, slug, "page")
+            paint()
+        }
+        box.addView(
+            Ui.card(this, 10).apply {
+                addView(Ui.text(context, getString(R.string.season_page_rank), 15.5f, bold = true))
+                addView(Ui.text(context, getString(R.string.reader_rank_body), 13f, Ui.MUTED))
+                addView(
+                    Ui.strip(context, 8) {
+                        addView(Ui.chip(context, DraftReader.ownRank(context)?.let { "${getString(R.string.widget_rank_name)}: ${name(it)}" } ?: getString(R.string.widget_rank_name), chosen == null) { choose(null) })
+                        for (slug in MapGuide.RANKS) addView(Ui.chip(context, name(slug), slug == chosen) { choose(slug) })
+                    },
+                )
+            }, gap(10),
+        )
     }
 
     private fun gap(dp: Int) = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Ui.px(this@ReaderActivity, dp) }
@@ -121,7 +146,7 @@ class ReaderActivity : AppCompatActivity() {
             }, gap(10),
         )
         val all = Brawlers.all(this).associateBy { it.id }
-        val guide = MapGuide.last(this, DraftReader.rank(this) ?: "mythic")
+        val guide = MapGuide.last(this, DraftReader.rank(this))
         scores(box, ended, guide)
         for ((r, won) in ended.take(SHOWN)) box.addView(
             Ui.card(this, 8).apply {

@@ -32,6 +32,8 @@ internal class DraftStrip(
     private val onOpen: () -> Unit,
     /** The player named the map on the plate. */
     private val onMap: (DraftReader.Board, String) -> Unit,
+    /** The player chose whose matches the numbers come from; null is their own rank. */
+    private val onRank: (DraftReader.Board, String?) -> Unit,
 ) {
     private val density = context.resources.displayMetrics.density
     private fun dp(v: Number) = (v.toFloat() * density).roundToInt()
@@ -41,6 +43,9 @@ internal class DraftStrip(
     private var params: WindowManager.LayoutParams? = null
     private var answer: DraftHelp.Answer? = null
     private var hidden = false
+    /** The ranks are shown in place of the picks, to choose one. */
+    private var choosing = false
+    private var screen = 0
 
     /** Where it stands on the screen, for the reader to leave out. */
     fun rect(): Rect? {
@@ -57,6 +62,7 @@ internal class DraftStrip(
 
     fun show(a: DraftHelp.Answer, screenW: Int) {
         answer = a
+        screen = screenW
         val b = a.board
         val height = (b.unit * HEIGHT).roundToInt().coerceIn(dp(28), dp(52))
         val left = b.left + (b.unit * FROM).roundToInt()
@@ -94,9 +100,17 @@ internal class DraftStrip(
             remove()
             return
         }
-        // The player's own may still change (DraftHelp).
-        val gone = b.taken - setOfNotNull(b.mine)
-        show(DraftHelp.Answer(b, a.picks.filter { it.id !in gone }, a.bans.filter { it.id !in gone }, a.chance.takeIf { !b.asks(a.board) }, a.maps, a.plan.takeIf { !b.asks(a.board) }), screenW)
+        val gone = b.gone + setOfNotNull(b.mine)
+        val same = !b.asks(a.board)
+        // A choice changed to another of the picks: its number is known already.
+        val own = (listOfNotNull(a.mine) + a.picks).firstOrNull { it.id == b.mine && it.id !in b.gone }
+        show(
+            DraftHelp.Answer(
+                b, a.picks.filter { it.id !in gone }, a.bans.filter { it.id !in gone }, a.chance.takeIf { same }, a.maps, a.plan.takeIf { same },
+                mine = own, rank = a.rank, badge = a.badge, ranks = a.ranks,
+            ),
+            screenW,
+        )
     }
 
     fun remove() {
@@ -107,13 +121,14 @@ internal class DraftStrip(
         }
         root = null
         row = null
+        choosing = false
     }
 
     /** False when there is nothing to say. */
     private fun fill(a: DraftHelp.Answer, height: Int, room: Int): Boolean {
         val banning = a.board.banning == true
         val faces = if (banning) a.bans else a.picks
-        if (faces.isEmpty() && a.chance == null && a.plan == null && a.board.map != null) return false
+        if (faces.isEmpty() && a.mine == null && a.chance == null && a.plan == null && a.board.map != null) return false
         val line = row ?: build()
         line.removeAllViews()
         val inner = height - dp(8)
@@ -127,6 +142,24 @@ internal class DraftStrip(
             add(label(text(R.string.strip_map), GOLD))
             for ((key, name) in a.maps) add(chip(name) { onMap(a.board, key) }, 6)
             return true
+        }
+        if (choosing) {
+            for ((slug, name) in a.ranks) add(chip(name, on = slug == a.rank) { chose(a, slug) }, 6)
+            add(chip(text(R.string.widget_rank_name)) { chose(a, null) }, 6)
+            return true
+        }
+        // Whose matches the numbers are from: tap for another rank.
+        if (a.ranks.size > 1 && a.plan == null) add(
+            (if (a.badge != null) picture(DraftHelp.Face(0, a.ranks.toMap()[a.rank].orEmpty(), 0.0, a.badge), inner) else chip(a.ranks.toMap()[a.rank].orEmpty()) {}).apply {
+                setOnClickListener {
+                    choosing = true
+                    answer?.let { show(it, screen) }
+                }
+            }, 6,
+        )
+        a.mine?.takeIf { !banning }?.let {
+            add(label(text(R.string.you), GREEN))
+            add(face(it, inner, first = false, tone = GREEN))
         }
         if (faces.isNotEmpty()) add(label(text(if (banning) R.string.strip_ban else R.string.strip_pick), if (banning) RED else GOLD))
         val chance = a.chance?.let { c ->
@@ -153,6 +186,12 @@ internal class DraftStrip(
         }
         chance?.let { add(it, 4) }
         return true
+    }
+
+    private fun chose(a: DraftHelp.Answer, slug: String?) {
+        choosing = false
+        onRank(a.board, slug)
+        answer?.let { show(it, screen) }
     }
 
     private fun build(): LinearLayout {
@@ -196,8 +235,9 @@ internal class DraftStrip(
         setPadding(dp(8), dp(5), dp(8), dp(5))
     }
 
-    private fun chip(value: String, onTap: () -> Unit) = word(value, Color.WHITE, 12f).apply {
-        background = GradientDrawable().apply { cornerRadius = dp(6).toFloat(); setColor(0xFF2A3358.toInt()) }
+    private fun chip(value: String, on: Boolean = false, onTap: () -> Unit) = word(value, if (on) 0xFF14182B.toInt() else Color.WHITE, 12f).apply {
+        if (on) setShadowLayer(0f, 0f, 0f, 0)
+        background = GradientDrawable().apply { cornerRadius = dp(6).toFloat(); setColor(if (on) GOLD else 0xFF2A3358.toInt()) }
         setPadding(dp(9), dp(6), dp(9), dp(6))
         setOnClickListener { onTap() }
     }

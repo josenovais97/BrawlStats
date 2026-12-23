@@ -1314,4 +1314,5 @@
     <string name="form_title">Phong độ của bạn</string>
     <string name="form_note">Mỗi điểm là tỷ lệ thắng của bạn trong %1$d trận liên tiếp.</string>
     <string name="battles_own_bans">Khi bạn cấm họ</string>
+    <string name="reader_rank_body">Lựa chọn và cấm trên thanh lấy từ các trận ở hạng này.</string>
 </resources>
