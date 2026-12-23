@@ -2001,7 +2001,7 @@ class HomeActivity : AppCompatActivity() {
             if (view is TextView && view !is EditText && view.typeface?.isBold == true) {
                 view.typeface = display
                 if (view.textSize >= large) {
-                    view.setShadowLayer(1f, 0f, drop, Color.parseColor("#CC050A1F"))
+                    Ui.shade(view, drop)
                 }
             }
         }

@@ -320,7 +320,7 @@ private fun MainActivity.paintStats(box: LinearLayout, data: SeasonData.Data?) {
         box.addView(
             Ui.card(this, 12).apply {
                 below(12)
-                addView(Ui.text(this@paintStats, getString(R.string.coach_title), 17f, bold = true))
+                addView(Ui.heading(this@paintStats, R.drawable.pin_brain, getString(R.string.coach_title)))
                 for (line in lines) addView(coachRow(line.first, line.second, line.third))
             },
         )

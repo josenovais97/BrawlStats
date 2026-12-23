@@ -26,7 +26,7 @@ object GameType {
             if (view is ViewGroup) for (i in 0 until view.childCount) walk(view.getChildAt(i))
             if (view is TextView && view !is EditText && view.typeface?.isBold == true) {
                 view.typeface = display
-                if (view.textSize >= large) view.setShadowLayer(1f, 0f, drop, Color.parseColor("#CC050A1F"))
+                if (view.textSize >= large) Ui.shade(view, drop)
             }
         }
         walk(root)

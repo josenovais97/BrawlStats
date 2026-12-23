@@ -34,6 +34,8 @@ class OnboardingActivity : AppCompatActivity() {
 
     private var tagSkipped = false
     private var tagSaved = false
+    /** A finished tag step opened again by its title (2.5). */
+    private var tagOpen = false
     /** The step lit last, so the page moves only when one is done. */
     private var shownStep = 0
     private lateinit var tagField: EditText
@@ -108,6 +110,7 @@ class OnboardingActivity : AppCompatActivity() {
         findViewById<Button>(R.id.onb_skip_tag).setOnClickListener {
             Stats.once(this, "app_onb_tag_skip")
             tagSkipped = true
+            tagOpen = false
             paint()
         }
         clip.setOnClickListener {
@@ -147,7 +150,7 @@ class OnboardingActivity : AppCompatActivity() {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         // Android lets an app read the clipboard only while it has focus.
-        if (!hasFocus || tagSaved || tagField.text.isNotBlank()) return
+        if (!hasFocus || tagSaved || tagSkipped || tagField.text.isNotBlank()) return
         val found = ClipTag.find(this) ?: return
         clip.tag = found
         clip.text = getString(R.string.onb_paste, "#$found")
@@ -179,6 +182,7 @@ class OnboardingActivity : AppCompatActivity() {
                 tagStatus.text = getString(R.string.tag_unavailable)
                 clip.visibility = View.GONE
                 tagSaved = true
+                tagOpen = false
                 paint()
                 return@lookupStatus
             }
@@ -193,6 +197,7 @@ class OnboardingActivity : AppCompatActivity() {
             tagStatus.text = "✓ " + result.name
             clip.visibility = View.GONE
             tagSaved = true
+            tagOpen = false
             paint()
             cardReady(tag)
             stuckReady(tag)
@@ -279,13 +284,24 @@ class OnboardingActivity : AppCompatActivity() {
         badge(R.id.onb_badge2, "2", tagSaved)
         badge(R.id.onb_badge3, "3", false)
         findViewById<Button>(R.id.onb_allow).visibility = if (one) View.GONE else View.VISIBLE
+        // 2.5: a finished step is its title and tick, so the next button is on the screen without scrolling.
+        fold(R.id.onb_step1, one, emptySet())
+        fold(R.id.onb_step2, two && !tagOpen, setOf(R.id.onb_tag_status, R.id.onb_card))
+        findViewById<android.widget.LinearLayout>(R.id.onb_step2).getChildAt(0).apply {
+            setOnClickListener {
+                if (!tagSaved && !tagSkipped) return@setOnClickListener
+                tagOpen = !tagOpen
+                paint()
+            }
+            isClickable = two
+        }
         val current = when {
             !one -> R.id.onb_step1
             !two -> R.id.onb_step2
             else -> R.id.onb_step3
         }
         for (id in listOf(R.id.onb_step1, R.id.onb_step2, R.id.onb_step3)) {
-            findViewById<View>(id).alpha = if (id == current) 1f else 0.6f
+            findViewById<View>(id).alpha = if (id == current || (id == R.id.onb_step2 && tagOpen)) 1f else 0.7f
         }
         // A step done (2.5): the next one comes to the reader; on a small phone its button was below the screen.
         if (shownStep != 0 && shownStep != current) {
@@ -301,6 +317,21 @@ class OnboardingActivity : AppCompatActivity() {
             }, 350)
         }
         shownStep = current
+    }
+
+    /** What a folded step hid, so opening it shows that again and nothing else. */
+    private val folded = HashMap<Int, List<View>>()
+
+    private fun fold(id: Int, on: Boolean, keep: Set<Int>) {
+        val step = findViewById<android.widget.LinearLayout>(id)
+        if (on) {
+            val hide = (1 until step.childCount).map { step.getChildAt(it) }
+                .filter { it.visibility == View.VISIBLE && it.id !in keep && it.tag != "stuck" }
+            hide.forEach { it.visibility = View.GONE }
+            folded[id] = folded[id].orEmpty() + hide
+        } else {
+            folded.remove(id)?.forEach { it.visibility = View.VISIBLE }
+        }
     }
 
     private fun badge(id: Int, number: String, done: Boolean) {

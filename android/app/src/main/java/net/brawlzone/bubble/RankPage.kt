@@ -111,6 +111,21 @@ private fun MainActivity.chartCard(box: LinearLayout, me: Me.Data, all: List<Pai
         weekAgo to b.second + ((next.second - b.second) * (weekAgo - b.first).toDouble() / (next.first - b.first).coerceAtLeast(1)).toInt()
     }
     val list = if (RankPage.week) listOfNotNull(edge) + inWeek else all
+    // 2.5: nothing to draw in either range is one short line, not an empty card with two buttons.
+    if (all.size < 2) {
+        box.addView(
+            Ui.card(this, 0).apply {
+                addView(
+                    Ui.row(this@chartCard, 12).apply {
+                        gravity = Gravity.CENTER_VERTICAL
+                        addView(Ui.icon(this@chartCard, R.drawable.fk_up, 34))
+                        addView(Ui.text(this@chartCard, getString(R.string.rank_graph_soon), 14f, Ui.MUTED, lines = 3).grow())
+                    },
+                )
+            }.below(12),
+        )
+        return
+    }
     box.addView(
         Ui.card(this, 10).apply {
             addView(
@@ -208,9 +223,9 @@ private fun MainActivity.climbCard(box: LinearLayout, me: Me.Data, points: List<
         layoutDirection = View.LAYOUT_DIRECTION_LTR
         background = Ui.rounded(this@climbCard, Ui.OUTLINE, 14, 0)
         clipToOutline = true
-        addView(view, android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, Ui.px(this@climbCard, 232)))
+        addView(view, android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, Ui.px(this@climbCard, 204)))
     }
-    card.addView(strip, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this, 232)))
+    card.addView(strip, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this, 204)))
     card.addView(line)
     box.addView(card.below(12))
     strip.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {

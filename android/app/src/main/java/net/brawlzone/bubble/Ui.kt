@@ -170,6 +170,13 @@ internal object Ui {
             setOnClickListener { onTap() }
         }
 
+    /** The game's drop shadow under large light letters. Dark letters on gold get none: it only smudged them (2.5). */
+    fun shade(view: TextView, drop: Float) {
+        val c = view.currentTextColor
+        val light = 0.299 * ((c shr 16) and 0xFF) + 0.587 * ((c shr 8) and 0xFF) + 0.114 * (c and 0xFF)
+        if (light < 110) view.setShadowLayer(0f, 0f, 0f, 0) else view.setShadowLayer(1f, 0f, drop, 0xCC050A1F.toInt())
+    }
+
     /** The big gold button, or the blue one. */
     fun button(context: Context, label: CharSequence, gold: Boolean = true, onTap: () -> Unit): TextView =
         text(context, label, 15f, if (gold) context.getColor(R.color.brand_ink) else 0xFFFFFFFF.toInt(), bold = true, lines = 1).apply {

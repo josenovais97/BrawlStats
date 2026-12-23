@@ -180,44 +180,48 @@ internal fun MainActivity.paintHomeWinter() {
     }
     box.visibility = View.VISIBLE
     val ring = Rings.SNOWFALL
+    val put = {
+        Winter.putAway(this)
+        paintHomeWinter()
+    }
+    // 2.5: one row, like the other cards here; it used to push the day's tiles off the screen.
     box.addView(
-        Ui.column(this, 10).apply {
+        Ui.row(this, 10).apply {
+            gravity = Gravity.CENTER_VERTICAL
             background = android.graphics.drawable.GradientDrawable(
                 android.graphics.drawable.GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF2C7BC9.toInt(), 0xFF173A86.toInt()),
             ).apply {
-                cornerRadius = Ui.px(this@paintHomeWinter, 20).toFloat()
-                setStroke(Ui.px(this@paintHomeWinter, 3), 0xFFD6F1FF.toInt())
+                cornerRadius = Ui.px(this@paintHomeWinter, 18).toFloat()
+                setStroke(Ui.px(this@paintHomeWinter, 2), 0xFFD6F1FF.toInt())
             }
-            val p = Ui.px(this@paintHomeWinter, 14)
-            setPadding(p, p, p, p)
+            setPaddingRelative(Ui.px(this@paintHomeWinter, 10), Ui.px(this@paintHomeWinter, 8), Ui.px(this@paintHomeWinter, 4), Ui.px(this@paintHomeWinter, 8))
+            addView(Rings.preview(this@paintHomeWinter, ring, Ui.px(this@paintHomeWinter, 44), spin = true))
             addView(
-                Ui.row(this@paintHomeWinter, 14).apply {
-                    gravity = Gravity.CENTER_VERTICAL
-                    addView(Rings.preview(this@paintHomeWinter, ring, Ui.px(this@paintHomeWinter, 56), spin = true))
-                    addView(
-                        Ui.column(this@paintHomeWinter, 2).apply {
-                            addView(Ui.text(this@paintHomeWinter, getString(R.string.winter_gift), 18f, bold = true, lines = 2))
-                            addView(Ui.text(this@paintHomeWinter, getString(R.string.winter_gift_body, getString(ring.name)), 13.5f, 0xFFE3F3FF.toInt(), lines = 3))
-                        }.grow(),
-                    )
-                },
+                Ui.column(this@paintHomeWinter, 2).apply {
+                    addView(Ui.text(this@paintHomeWinter, getString(R.string.winter_gift), 16f, bold = true, lines = 2))
+                    addView(Ui.text(this@paintHomeWinter, getString(R.string.winter_gift_body, getString(ring.name)), 13f, 0xFFE3F3FF.toInt(), lines = 3))
+                }.grow(),
             )
             addView(
-                Ui.row(this@paintHomeWinter, 8).apply {
-                    addView(
-                        Ui.button(this@paintHomeWinter, getString(R.string.news_ok), gold = false) {
-                            Winter.putAway(this@paintHomeWinter)
-                            paintHomeWinter()
-                        }.grow(),
-                    )
-                    addView(
-                        Ui.button(this@paintHomeWinter, getString(R.string.ring_equip)) {
-                            BubbleLook.setRing(this@paintHomeWinter, ring.id)
-                            Stats.event(this@paintHomeWinter, "app_winter_wear")
-                            Winter.putAway(this@paintHomeWinter)
-                            paintHomeWinter()
-                        }.grow(),
-                    )
+                Ui.button(this@paintHomeWinter, getString(R.string.ring_equip)) {
+                    BubbleLook.setRing(this@paintHomeWinter, ring.id)
+                    Stats.event(this@paintHomeWinter, "app_winter_wear")
+                    put()
+                }.apply {
+                    minHeight = Ui.px(this@paintHomeWinter, 42)
+                    textSize = 14f
+                    setPadding(Ui.px(this@paintHomeWinter, 16), Ui.px(this@paintHomeWinter, 6), Ui.px(this@paintHomeWinter, 16), Ui.px(this@paintHomeWinter, 8))
+                },
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT),
+            )
+            addView(
+                Ui.icon(this@paintHomeWinter, R.drawable.ic_close, 40, 0xFFE3F3FF.toInt()).apply {
+                    val p = Ui.px(this@paintHomeWinter, 11)
+                    setPadding(p, p, p, p)
+                    contentDescription = getString(R.string.news_ok)
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener { put() }
                 },
             )
         },

@@ -158,7 +158,7 @@ class LevelsActivity : AppCompatActivity() {
 
     /** The three best, the total of every level, and how many stand in each metal. */
     private fun hero(won: List<Levels.Standing>): View {
-        val (frame, body) = Ui.hero(this, BattleUi.mix(won.first().tier.mid, 0xFF1B2A6B.toInt(), 0.34f))
+        val (frame, body) = Ui.hero(this, podiumColor(won.first().tier))
         podium = frame
         val narrow = Ui.room(this) < 350
         val big = if (narrow) 108 else 126
@@ -199,6 +199,14 @@ class LevelsActivity : AppCompatActivity() {
             }.below(4),
         )
         return frame
+    }
+
+    /** The podium's own colour (2.5): mixed with the page's blue, gold came out as mud. */
+    private fun podiumColor(t: Levels.Tier): Int = when (t.from) {
+        15 -> 0xFF1487A8.toInt()
+        10 -> 0xFF9A5B0C.toInt()
+        5 -> 0xFF44598F.toInt()
+        else -> 0xFF7A4022.toInt()
     }
 
     /** One metal and how many brawlers stand in it. */

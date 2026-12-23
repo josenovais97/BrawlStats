@@ -14,6 +14,11 @@
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
         <item name="android:windowBackground">@color/background</item>
+        <!-- 2.5: switches, cursors and progress in the app's gold; Android's own teal showed through before. -->
+        <item name="colorAccent">@color/brand</item>
+        <item name="android:colorAccent">@color/brand</item>
+        <item name="colorControlActivated">@color/brand</item>
+        <item name="android:colorControlActivated">@color/brand</item>
         <item name="alertDialogTheme">@style/Theme.BrawlZone.Dialog</item>
         <item name="android:alertDialogTheme">@style/Theme.BrawlZone.Dialog</item>
     </style>

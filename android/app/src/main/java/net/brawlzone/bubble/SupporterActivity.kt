@@ -176,8 +176,9 @@ class SupporterActivity : AppCompatActivity() {
         // for them and the free app beside the Supporter one.
         if (active) hub() else {
             showcase()
-            compare()
+            // 2.5: their own games and draws first, then the table.
             waiting()
+            compare()
         }
         cards()
         skins()
@@ -308,6 +309,9 @@ class SupporterActivity : AppCompatActivity() {
         demo = ReaderDemo(this, stage).also { it.load() }
     }
 
+    /** Every line of the table asked for. */
+    private var allRows = false
+
     /** The free app beside the Supporter one (1.53), a line per difference. */
     private fun compare() {
         val card = Ui.card(this, 0)
@@ -357,9 +361,23 @@ class SupporterActivity : AppCompatActivity() {
             Triple(getString(R.string.cmp_rings), getString(R.string.cmp_rings_free), getString(R.string.cmp_rings_sup, Rings.SUPPORTERS.size)),
             Triple(getString(R.string.cmp_profile), getString(R.string.cmp_profile_free), getString(R.string.cmp_profile_sup)),
         )
-        for ((label, free, sup) in rows) {
+        fun add(some: List<Triple<String, String, String>>) = some.forEach { (label, free, sup) ->
             card.addView(Ui.line(this))
             line(label, free, sup)
+        }
+        // 2.5: the eight that matter most, the rest behind a tap: seventeen rows hid everything under them.
+        val first = 8
+        add(if (allRows) rows else rows.take(first))
+        if (!allRows) {
+            lateinit var more: View
+            more = Ui.button(this, "${getString(R.string.widget_rewards_link)} (${whole(rows.size)})", gold = false) {
+                allRows = true
+                Stats.event(this, "app_sup_table")
+                card.removeView(more)
+                add(rows.drop(first))
+                FeedView.gameType(this, card)
+            }
+            card.addView(more.below(12))
         }
         content.addView(card.below(12))
     }
@@ -376,7 +394,7 @@ class SupporterActivity : AppCompatActivity() {
         }
         body.clipChildren = false
         body.clipToPadding = false
-        body.addView(stage, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this, 168)))
+        body.addView(stage, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.px(this, if (active || welcome) 168 else 138)))
         val name = Me.last(this)?.name ?: getString(R.string.you)
         body.addView(Ui.text(this, name, 21f, Ui.GOLD, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
         if (welcome) body.addView(Ui.text(this, getString(R.string.sup_welcome), 19f, 0xFFFFFFFF.toInt(), bold = true).apply { gravity = Gravity.CENTER })
