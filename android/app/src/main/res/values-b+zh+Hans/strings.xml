@@ -1248,8 +1248,8 @@
     <string name="news_guide">地图指南：每张排位地图的最佳选择、禁用和三人组</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">为什么我上不去？</string>
-    <string name="stuck_matches">你最近的 %1$d 场排位</string>
-    <string name="stuck_more_games">再打 %1$d 场排位，就能看到是什么让你输。</string>
+    <string name="stuck_matches">你最近的 %1$d 场排位赛</string>
+    <string name="stuck_more_games">再打 %1$d 场排位赛，就能看到是什么让你输。</string>
     <string name="stuck_none">你的比赛没有明显问题。</string>
     <string name="stuck_first">你最大的问题</string>
     <string name="stuck_rest">还有什么让你输</string>
@@ -1291,6 +1291,6 @@
     <string name="score_lost">输：%1$d。阵容较弱：%2$d。输在对局：%3$d。</string>
     <string name="score_maps">你选得最差的地图</string>
     <string name="sup_reader_plan">选人时给出最佳选择，然后是比赛计划：小心谁、针对谁、你的配装。</string>
-    <string name="news_stuck">为什么我上不去？看看排位中是什么让你输</string>
+    <string name="news_stuck">为什么我上不去？看看排位赛中是什么让你输</string>
     <string name="news_plan">每场比赛的计划，每次选人的评分</string>
 </resources>

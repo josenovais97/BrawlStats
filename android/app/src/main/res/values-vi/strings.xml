@@ -1248,8 +1248,8 @@
     <string name="news_guide">Cẩm nang bản đồ: lựa chọn, lượt cấm và bộ ba tốt nhất cho mọi bản đồ Xếp hạng</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">Vì sao mình kẹt hạng?</string>
-    <string name="stuck_matches">%1$d trận Ranked gần nhất của bạn</string>
-    <string name="stuck_more_games">Chơi thêm %1$d trận Ranked để xem điều gì khiến bạn thua.</string>
+    <string name="stuck_matches">%1$d trận Xếp hạng gần nhất của bạn</string>
+    <string name="stuck_more_games">Chơi thêm %1$d trận Xếp hạng để xem điều gì khiến bạn thua.</string>
     <string name="stuck_none">Không có gì nổi bật trong các trận của bạn.</string>
     <string name="stuck_first">Vấn đề lớn nhất của bạn</string>
     <string name="stuck_rest">Điều khác khiến bạn thua</string>
@@ -1291,6 +1291,6 @@
     <string name="score_lost">Trận thua: %1$d. Do draft yếu hơn: %2$d. Trong trận: %3$d.</string>
     <string name="score_maps">Bản đồ bạn chọn kém nhất</string>
     <string name="sup_reader_plan">Lựa chọn tốt nhất khi draft, rồi kế hoạch cho trận: coi chừng ai, nhắm vào ai và build của bạn.</string>
-    <string name="news_stuck">Vì sao mình kẹt hạng? Xem điều gì khiến bạn thua trong Ranked</string>
+    <string name="news_stuck">Vì sao mình kẹt hạng? Xem điều gì khiến bạn thua trong Xếp hạng</string>
     <string name="news_plan">Kế hoạch cho mỗi trận và điểm cho mỗi draft</string>
 </resources>

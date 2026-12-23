@@ -1248,8 +1248,8 @@
     <string name="news_guide">Harita rehberi: her Dereceli haritada en iyi seçimler, yasaklar ve üçlüler</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">Neden takıldım?</string>
-    <string name="stuck_matches">Son %1$d Ranked maçın</string>
-    <string name="stuck_more_games">Sana neyin galibiyet kaybettirdiğini görmek için %1$d Ranked maçı daha oyna.</string>
+    <string name="stuck_matches">Son %1$d Aşamalı maçın</string>
+    <string name="stuck_more_games">Sana neyin galibiyet kaybettirdiğini görmek için %1$d Aşamalı maçı daha oyna.</string>
     <string name="stuck_none">Maçlarında öne çıkan bir şey yok.</string>
     <string name="stuck_first">En büyük sorunun</string>
     <string name="stuck_rest">Galibiyet kaybettiren diğer şeyler</string>
@@ -1291,6 +1291,6 @@
     <string name="score_lost">Yenilgiler: %1$d. Daha zayıf draftla: %2$d. Oyunda: %3$d.</string>
     <string name="score_maps">En kötü seçim yaptığın haritalar</string>
     <string name="sup_reader_plan">Draft sırasında en iyi seçimler, sonra maç planı: kime dikkat edeceğin, kimi hedef alacağın ve build\'in.</string>
-    <string name="news_stuck">Neden takıldım? Ranked\'da neyin galibiyet kaybettirdiğini gör</string>
+    <string name="news_stuck">Neden takıldım? Aşamalı\'da neyin galibiyet kaybettirdiğini gör</string>
     <string name="news_plan">Her maç için bir plan, her draft için bir puan</string>
 </resources>

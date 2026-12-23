@@ -1248,8 +1248,8 @@
     <string name="news_guide">Guida alle mappe: scelte migliori, ban e trii su ogni mappa Ranked</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">Perché sono bloccato?</string>
-    <string name="stuck_matches">Le tue ultime %1$d partite Ranked</string>
-    <string name="stuck_more_games">Gioca altre %1$d partite Ranked per vedere cosa ti costa vittorie.</string>
+    <string name="stuck_matches">Le tue ultime %1$d partite Classificate</string>
+    <string name="stuck_more_games">Gioca altre %1$d partite Classificate per vedere cosa ti costa vittorie.</string>
     <string name="stuck_none">Niente di particolare nelle tue partite.</string>
     <string name="stuck_first">Il tuo problema più grande</string>
     <string name="stuck_rest">Cos\'altro ti costa vittorie</string>
@@ -1291,6 +1291,6 @@
     <string name="score_lost">Sconfitte: %1$d. Con il draft più debole: %2$d. In gioco: %3$d.</string>
     <string name="score_maps">Mappe in cui scegli peggio</string>
     <string name="sup_reader_plan">Le scelte migliori durante il draft, poi un piano per la partita: a chi stare attento, chi puntare e la tua build.</string>
-    <string name="news_stuck">Perché sono bloccato? Guarda cosa ti costa vittorie in Ranked</string>
+    <string name="news_stuck">Perché sono bloccato? Guarda cosa ti costa vittorie in Classificata</string>
     <string name="news_plan">Un piano per ogni partita e un voto per ogni draft</string>
 </resources>

@@ -1249,7 +1249,7 @@
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">Warum hänge ich fest?</string>
     <string name="stuck_matches">Deine letzten %1$d Ranked-Matches</string>
-    <string name="stuck_more_games">Spiele noch %1$d Ranked-Matches, um zu sehen, was dich Siege kostet.</string>
+    <string name="stuck_more_games">Spiel noch %1$d Ranked-Matches, um zu sehen, was dich Siege kostet.</string>
     <string name="stuck_none">In deinen Matches fällt nichts auf.</string>
     <string name="stuck_first">Dein größtes Problem</string>
     <string name="stuck_rest">Was dich noch Siege kostet</string>
@@ -1258,8 +1258,8 @@
     <string name="stuck_lead">Den ganzen Bericht gibt es mit Bubble Supporter.</string>
     <string name="stuck_tag">Füge deinen Spieler-Tag hinzu, um zu sehen, was dich Siege kostet.</string>
     <string name="stuck_tag_go">Tag hinzufügen</string>
-    <string name="stuck_fix_brawler">Spiele eine Weile etwas anderes.</string>
-    <string name="stuck_fix_instead">Spiele lieber diese</string>
+    <string name="stuck_fix_brawler">Spiel eine Weile etwas anderes.</string>
+    <string name="stuck_fix_instead">Spiel lieber diese</string>
     <string name="stuck_fix_draft">Schau dir vor deiner Wahl die besten Picks der Map an.</string>
     <string name="stuck_fix_foe">Banne ihn, wenn du kannst.</string>
     <string name="stuck_fix_deaths">Mit höchstens %1$d Toden gewinnst du %2$s.</string>

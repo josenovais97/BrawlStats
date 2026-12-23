@@ -1248,8 +1248,8 @@
     <string name="news_guide">Гид по картам: лучшие пики, баны и трио на каждой ранговой карте</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">Почему я застрял?</string>
-    <string name="stuck_matches">Последние матчи Ranked: %1$d</string>
-    <string name="stuck_more_games">Сыграй ещё матчей Ranked: %1$d, и увидишь, что мешает тебе побеждать.</string>
+    <string name="stuck_matches">Последние ранговые бои: %1$d</string>
+    <string name="stuck_more_games">Сыграй ещё %1$d ранговых боёв и увидишь, что мешает тебе побеждать.</string>
     <string name="stuck_none">В твоих матчах ничего не выделяется.</string>
     <string name="stuck_first">Твоя главная проблема</string>
     <string name="stuck_rest">Что ещё мешает побеждать</string>
@@ -1291,6 +1291,6 @@
     <string name="score_lost">Поражений: %1$d. С более слабым драфтом: %2$d. В самой игре: %3$d.</string>
     <string name="score_maps">Карты с худшими пиками</string>
     <string name="sup_reader_plan">Лучшие пики во время драфта, а потом план на матч: кого беречься, кого атаковать и твой билд.</string>
-    <string name="news_stuck">Почему я застрял? Узнай, что мешает побеждать в Ranked</string>
+    <string name="news_stuck">Почему я застрял? Узнай, что мешает побеждать в ранговых боях</string>
     <string name="news_plan">План на каждый матч и оценка каждого драфта</string>
 </resources>

@@ -1248,8 +1248,8 @@
     <string name="news_guide">دليل الخرائط: أفضل الاختيارات والحظر والثلاثيات في كل خريطة مصنفة</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">لماذا لا أتقدم؟</string>
-    <string name="stuck_matches">آخر %1$d من مبارياتك في Ranked</string>
-    <string name="stuck_more_games">العب %1$d مباريات Ranked أخرى لترى ما يكلفك الانتصارات.</string>
+    <string name="stuck_matches">آخر %1$d من مبارياتك المصنفة</string>
+    <string name="stuck_more_games">العب %1$d مباريات مصنفة أخرى لترى ما يكلفك الانتصارات.</string>
     <string name="stuck_none">لا شيء بارز في مبارياتك.</string>
     <string name="stuck_first">أكبر مشكلة لديك</string>
     <string name="stuck_rest">ما يكلفك الانتصارات أيضًا</string>
@@ -1291,6 +1291,6 @@
     <string name="score_lost">الخسائر: %1$d. بتشكيلة أضعف: %2$d. داخل اللعب: %3$d.</string>
     <string name="score_maps">الخرائط الأسوأ في اختياراتك</string>
     <string name="sup_reader_plan">أفضل الاختيارات أثناء الاختيار، ثم خطة للمباراة: ممن تحذر، ومن تستهدف، وتجهيزك.</string>
-    <string name="news_stuck">لماذا لا أتقدم؟ شاهد ما يكلفك الانتصارات في Ranked</string>
+    <string name="news_stuck">لماذا لا أتقدم؟ شاهد ما يكلفك الانتصارات في المباريات المصنفة</string>
     <string name="news_plan">خطة لكل مباراة وتقييم لكل اختيار</string>
 </resources>

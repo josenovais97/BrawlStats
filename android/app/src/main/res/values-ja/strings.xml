@@ -1248,8 +1248,8 @@
     <string name="news_guide">マップガイド：ガチバトル全マップのおすすめピック、バン、トリオ</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">なぜ勝てない？</string>
-    <string name="stuck_matches">直近のランク戦%1$d試合</string>
-    <string name="stuck_more_games">あと%1$d試合ランク戦をプレイすると、負けの原因がわかります。</string>
+    <string name="stuck_matches">直近のガチバトル%1$d試合</string>
+    <string name="stuck_more_games">あと%1$d試合ガチバトルをプレイすると、負けの原因がわかります。</string>
     <string name="stuck_none">試合に目立った問題はありません。</string>
     <string name="stuck_first">いちばんの問題</string>
     <string name="stuck_rest">ほかの負けの原因</string>
@@ -1291,6 +1291,6 @@
     <string name="score_lost">負け：%1$d。不利なドラフト：%2$d。試合内容：%3$d。</string>
     <string name="score_maps">ピックが苦手なマップ</string>
     <string name="sup_reader_plan">ドラフト中はおすすめピック、その後は試合プラン：注意する敵、狙う敵、ビルド。</string>
-    <string name="news_stuck">なぜ勝てない？ランク戦の負けの原因を確認</string>
+    <string name="news_stuck">なぜ勝てない？ガチバトルの負けの原因を確認</string>
     <string name="news_plan">毎試合のプランと、毎ドラフトのスコア</string>
 </resources>

@@ -1248,8 +1248,8 @@
     <string name="news_guide">Karttaopas: parhaat valinnat, estot ja triot jokaiselle Ranked-kartalle</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">Miksi olen jumissa?</string>
-    <string name="stuck_matches">Viimeiset %1$d Ranked-otteluasi</string>
-    <string name="stuck_more_games">Pelaa vielä %1$d Ranked-ottelua, niin näet, mikä vie sinulta voittoja.</string>
+    <string name="stuck_matches">Viimeiset %1$d rankattua otteluasi</string>
+    <string name="stuck_more_games">Pelaa vielä %1$d rankattua ottelua, niin näet, mikä vie sinulta voittoja.</string>
     <string name="stuck_none">Otteluistasi ei erotu mitään.</string>
     <string name="stuck_first">Suurin ongelmasi</string>
     <string name="stuck_rest">Mikä muu vie voittoja</string>
@@ -1291,6 +1291,6 @@
     <string name="score_lost">Tappiot: %1$d. Heikommalla draftilla: %2$d. Pelissä: %3$d.</string>
     <string name="score_maps">Kartat, joilla valitset huonoiten</string>
     <string name="sup_reader_plan">Parhaat valinnat draftin aikana ja sitten suunnitelma otteluun: ketä varoa, kenen kimppuun käydä ja buildisi.</string>
-    <string name="news_stuck">Miksi olen jumissa? Katso, mikä vie voittoja Rankedissa</string>
+    <string name="news_stuck">Miksi olen jumissa? Katso, mikä vie voittoja rankatuissa</string>
     <string name="news_plan">Suunnitelma joka otteluun ja pisteet joka draftista</string>
 </resources>

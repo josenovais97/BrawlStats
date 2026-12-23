@@ -1248,8 +1248,8 @@
     <string name="news_guide">คู่มือแผนที่: ตัวเลือก การแบน และทริโอที่ดีที่สุดในทุกแผนที่แรงก์</string>
     <!-- 2.5: the report, the match plan and the draft score. -->
     <string name="stuck_title">ทำไมฉันถึงติดแรงก์?</string>
-    <string name="stuck_matches">Ranked %1$d แมตช์ล่าสุดของคุณ</string>
-    <string name="stuck_more_games">เล่น Ranked อีก %1$d แมตช์เพื่อดูว่าอะไรทำให้คุณแพ้</string>
+    <string name="stuck_matches">จัดอันดับ %1$d เกมล่าสุดของคุณ</string>
+    <string name="stuck_more_games">เล่น เกมจัดอันดับอีก %1$d เกมเพื่อดูว่าอะไรทำให้คุณแพ้</string>
     <string name="stuck_none">ไม่มีอะไรโดดเด่นในแมตช์ของคุณ</string>
     <string name="stuck_first">ปัญหาใหญ่ที่สุดของคุณ</string>
     <string name="stuck_rest">อย่างอื่นที่ทำให้คุณแพ้</string>
@@ -1265,9 +1265,9 @@
     <string name="stuck_fix_deaths">ถ้าตายไม่เกิน %1$d ครั้ง คุณชนะ %2$s</string>
     <string name="stuck_fix_tilt">พักหลังแพ้สองครั้งติดกัน</string>
     <string name="stuck_fix_map">ดูคู่มือแผนที่ก่อนเลือก</string>
-    <string name="stuck_a_brawler">บรอลเลอร์ที่คุณเล่น</string>
+    <string name="stuck_a_brawler">บรอว์เลอร์ที่คุณเล่น</string>
     <string name="stuck_a_map">แผนที่</string>
-    <string name="stuck_a_foe">บรอลเลอร์ศัตรู</string>
+    <string name="stuck_a_foe">บรอว์เลอร์ศัตรู</string>
     <string name="stuck_a_deaths">การตายของคุณ</string>
     <string name="stuck_a_tilt">เล่นต่อหลังแพ้</string>
     <string name="stuck_brawler">คุณแพ้เมื่อใช้ %1$s</string>
@@ -1285,12 +1285,12 @@
     <string name="strip_build">บิลด์</string>
     <string name="plan_title">แผนการแข่ง</string>
     <string name="score_title">คะแนนดราฟต์</string>
-    <string name="score_body">100 หมายถึงคุณเลือกบรอลเลอร์ที่ดีที่สุดเท่าที่ทำได้</string>
+    <string name="score_body">100 หมายถึงคุณเลือกบรอว์เลอร์ที่ดีที่สุดเท่าที่ทำได้</string>
     <string name="score_pick">ตัวที่คุณเลือก: %1$d</string>
     <string name="score_change">%1$s เทียบกับดราฟต์ก่อนหน้า</string>
     <string name="score_lost">แพ้: %1$d ดราฟต์อ่อนกว่า: %2$d ในเกม: %3$d</string>
     <string name="score_maps">แผนที่ที่คุณเลือกได้แย่ที่สุด</string>
     <string name="sup_reader_plan">ตัวเลือกที่ดีที่สุดระหว่างดราฟต์ แล้วตามด้วยแผนการแข่ง: ต้องระวังใคร เล็งใคร และบิลด์ของคุณ</string>
-    <string name="news_stuck">ทำไมฉันถึงติดแรงก์? ดูว่าอะไรทำให้คุณแพ้ใน Ranked</string>
+    <string name="news_stuck">ทำไมฉันถึงติดแรงก์? ดูว่าอะไรทำให้คุณแพ้ในเกมจัดอันดับ</string>
     <string name="news_plan">แผนสำหรับทุกแมตช์และคะแนนสำหรับทุกดราฟต์</string>
 </resources>
