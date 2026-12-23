@@ -326,7 +326,8 @@ private fun MainActivity.goalCard(box: LinearLayout, tag: String) {
 private fun MainActivity.rankUpCard(box: LinearLayout, me: Me.Data) {
     val m = RankUp.current(this, me.tag) ?: return
     val gold = Supporter.active(this)
-    val accent = if (gold) Supporter.GOLD else Ui.rankColor(m.index)
+    // The rank's colours are made to stand behind white words: as a frame on dark blue they need light.
+    val accent = if (gold) Supporter.GOLD else BattleUi.mix(0xFFFFFFFF.toInt(), Ui.rankColor(m.index), 0.45f)
     val season = Season.current(this, me.tag)?.takeIf { it.games > 0 && (m.season == null || it.number == m.season) }
     val day = Instant.ofEpochMilli(m.at).atZone(ZoneId.systemDefault()).toLocalDate()
     box.addView(

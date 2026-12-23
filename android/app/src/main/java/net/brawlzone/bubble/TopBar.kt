@@ -71,6 +71,7 @@ internal fun MainActivity.paintTopBar() {
     title.setTextColor(if (home && me != null && Supporter.badgeShown(this)) Supporter.GOLD else getColor(R.color.foreground))
     val line = if (!home) null else me?.rank ?: getString(R.string.tagline_short)
     sub.visibility = if (line == null) View.GONE else View.VISIBLE
+    sub.maxLines = if (me?.rank != null) 1 else 2
     sub.text = line ?: ""
 }
 
@@ -80,7 +81,9 @@ internal fun MainActivity.wireTopBar() {
     findViewById<View>(R.id.top_supporter).setOnClickListener { SupporterActivity.open(this, if (Supporter.active(this)) "top_crown_sup" else "top_crown") }
     findViewById<View>(R.id.top_back).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
     findViewById<View>(R.id.top_who).setOnClickListener {
-        if (tab == Tabs.HOME && Account.tag(this).isNotEmpty()) selectTab(Tabs.PROFILE)
+        if (tab != Tabs.HOME) return@setOnClickListener
+        // Nobody yet (2.5): the way to become somebody.
+        if (Account.tag(this).isNotEmpty()) selectTab(Tabs.PROFILE) else findViewById<View>(R.id.setup_cta).performClick()
     }
 }
 

@@ -393,7 +393,9 @@ internal object WeeklyUi {
 
     /** How the week stands, in a line: the maps left, or the points. */
     fun line(context: Context): String {
-        val week = Weekly.board(context)?.week ?: return context.getString(R.string.wk_sub)
+        val week = Weekly.board(context)?.week 
+            // The first sentence: the tile has no room for the second.
+            ?: return context.getString(R.string.wk_sub).split(Regex("(?<=[.。])")).first()
         val drafts = Weekly.drafts(context, week)
         return if (drafts.size < Weekly.MAPS) "${context.getString(R.string.wk_left)}: ${BattleUi.whole(context, Weekly.MAPS - drafts.size)}"
         else "${context.getString(R.string.wk_points)}: ${BattleUi.whole(context, drafts.values.sumOf { it.points })}"
