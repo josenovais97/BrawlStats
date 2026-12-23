@@ -182,12 +182,13 @@ for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderAct
     if act == 'ReaderActivity':
         time.sleep(9)
         shot(name + '_demo')
-    sh('input swipe 540 1700 540 500 300')
-    time.sleep(2)
+    sh('input swipe 540 1700 540 500 600')
+    time.sleep(4)
     shot(name + '_down')
 
-sh(f'am stopservice -n {SVC}')
+# Stopped whole, so the switches written below are read afresh.
 sh('input keyevent 3')
+sh(f'am force-stop {PKG}')
 time.sleep(3)
 
 # The screen at the screenshot's size: 1560x720 in landscape, at the same dp size as before.
