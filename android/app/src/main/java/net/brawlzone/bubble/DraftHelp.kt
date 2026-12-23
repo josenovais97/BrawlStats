@@ -75,8 +75,10 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
             return
         }
         val team = board.allies + listOfNotNull(board.mine)
-        // Six brawlers in: nothing left to pick, only how it stands.
-        val picks = if (team.size >= 3) emptyList() else faces(picks(board, key, team))
+        // The game shows the brawler the player is only looking at ("PICK?") as it shows a locked one, so theirs
+        // counts as still open, and stays in the list. Six in: nothing left to pick, only how it stands.
+        val open = board.allies.size < 3 && team.size + board.enemies.size < 6
+        val picks = if (open) faces(picks(board, key, board.allies)) else emptyList()
         send(Answer(board, picks = picks))
         if (mine != ticket || team.isEmpty() || board.enemies.isEmpty()) return
         chance(board, key, team)?.let { send(Answer(board, picks = picks, chance = it)) }
@@ -92,7 +94,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         }?.takeIf { it.isNotEmpty() } ?: offline(map)?.let { (d, b) ->
             b.pool.map { it to Outdraft.worth(d, b, it, board.enemies) }.sortedByDescending { it.second }
         }.orEmpty()
-        val left = all.filter { it.first !in board.taken }
+        val left = all.filter { it.first !in board.taken - setOfNotNull(board.mine) }
         val roster = Owned.last(app)?.takeIf { DraftReader.ownOnly(app) } ?: return left
         // Nothing of theirs in the list: everyone's picks say more than an empty strip.
         return left.filter { roster.canPick(it.first) }.ifEmpty { left }

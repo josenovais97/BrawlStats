@@ -17,7 +17,7 @@ internal object DraftLog {
         val team: List<Int>,
         val foes: List<Int>,
         val chance: Double,
-        /** The strip's best picks just before the player's own; empty when it had none. */
+        /** The strip's best picks before the last brawler came in; empty when it had none. */
         val best: List<Int>,
     ) {
         val followed: Boolean? get() = if (mine == null || best.isEmpty()) null else mine in best
@@ -28,7 +28,7 @@ internal object DraftLog {
     /** A match is on the battle log at most this long after its draft. */
     private const val MATCH_MS = 15 * 60 * 1000L
 
-    /** The draft running: its number in this session, and the picks shown last while the player had none. */
+    /** The draft running: its number in this session, and the picks shown last. */
     private var draft = -1
     private var best: List<Int> = emptyList()
     private var startedAt = 0L
@@ -41,7 +41,7 @@ internal object DraftLog {
             best = emptyList()
             startedAt = System.currentTimeMillis()
         }
-        if (b.mine == null && a.picks.isNotEmpty()) best = a.picks.take(5).map { it.id }
+        if (a.picks.isNotEmpty()) best = a.picks.take(5).map { it.id }
         val chance = a.chance ?: return
         val team = b.allies + listOfNotNull(b.mine)
         if (b.map == null || team.size < 3 || b.enemies.size < 3) return

@@ -94,7 +94,8 @@ internal class DraftStrip(
             remove()
             return
         }
-        val gone = b.taken
+        // The player's own may still change (DraftHelp).
+        val gone = b.taken - setOfNotNull(b.mine)
         show(DraftHelp.Answer(b, a.picks.filter { it.id !in gone }, a.bans.filter { it.id !in gone }, a.chance.takeIf { !b.asks(a.board) }, a.maps), screenW)
     }
 
