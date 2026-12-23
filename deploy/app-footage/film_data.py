@@ -217,6 +217,10 @@ def battles(tag, streak_win, streak_len, first_ago, mains_, tier, matches=22, ba
         mine_b = [BID[random.choice(mains_)]] + [b for b in pool[:5]][:2]
         foes_b = [b for b in pool[5:] if b not in mine_b][:3]
         bans = [b for b in random.sample(ALL_B, 12) if b not in mine_b + foes_b][:6]
+        # The player's own ban is one of a few, as a real one is, so "When you ban them" has something to say.
+        fav = [BID[n] for n in ('Edgar', 'Crow', 'Chuck') if n in BID and BID[n] not in mine_b + foes_b + bans]
+        if fav and bans:
+            bans[0] = fav[i % len(fav)]
         if ranked and tier >= 13:
             win = streak_win if left > 0 else random.random() < base
             score = [win, win] if (random.random() < 0.55 or left > 0) else random.choice([[win, not win, win], [not win, win, win]])

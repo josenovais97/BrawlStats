@@ -172,6 +172,12 @@ film['routes'] = [r for r in film['routes'] if r['path'] not in ('/api/bubble/ke
     {'path': '/api/bubble/kept', 'body': kept},
     {'path': '/api/bubble/prize', 'body': {'prizes': [PRIZE]}},
 ]
+# Map check needs what the player owns: some of the maps' best picks at Power 11, not all.
+picks = sorted({p[0] for m in json.load(open(f'{HERE}/maps-mythic.json'))['maps'] for p in m['p']})
+for r in film['routes']:
+    if r['path'] == '/api/bubble/roster':
+        r['body']['brawlers'] = [{'id': b, 'power': 11 if i % 7 == 0 else 9} for i, b in enumerate(picks)]
+        r['body']['free'] = picks[3:4]
 json.dump(film, open('film.json', 'w'))
 private_file('film.json', 'film.json')
 coach_files()
@@ -203,6 +209,11 @@ NAV = {'home': 88, 'season': 268, 'builds': 448, 'feed': 628, 'squad': 808, 'pro
 
 
 def nav(name, wait=3.5):
+    for _ in range(3):  # a stray tap can have opened a page over the tabs
+        if 'MainActivity' in sh('dumpsys activity activities | grep -m1 topResumedActivity'):
+            break
+        say('not on the tabs, going back')
+        sh('input keyevent 4'); time.sleep(1.5)
     tap(f'nav_{name}', wait=wait, xy=(NAV[name], NAV_Y))
 
 
