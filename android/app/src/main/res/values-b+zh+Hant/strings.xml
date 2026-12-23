@@ -1244,6 +1244,6 @@
     <string name="reader_won">勝利</string>
     <string name="reader_lost">失敗</string>
     <string name="reader_title">選角讀取</string>
-    <string name="news_reader">選角讀取：在選角畫面直接顯示最佳選擇，支援各種手機</string>
+    <string name="news_reader">選角讀取：在選角畫面直接顯示最佳選擇</string>
     <string name="news_guide">地圖指南：每張排位地圖的最佳選擇、禁用和三人組</string>
 </resources>

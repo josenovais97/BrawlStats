@@ -1244,6 +1244,6 @@
     <string name="reader_won">ชนะ</string>
     <string name="reader_lost">แพ้</string>
     <string name="reader_title">ตัวอ่านดราฟต์</string>
-    <string name="news_reader">ตัวอ่านดราฟต์: ตัวเลือกที่ดีที่สุดบนหน้าจอแบนพิก ใช้ได้ทุกเครื่อง</string>
+    <string name="news_reader">ตัวอ่านดราฟต์: ตัวเลือกที่ดีที่สุดบนหน้าจอแบนพิก</string>
     <string name="news_guide">คู่มือแผนที่: ตัวเลือก การแบน และทริโอที่ดีที่สุดในทุกแผนที่แรงก์</string>
 </resources>

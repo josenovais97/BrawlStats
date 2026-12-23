@@ -1244,6 +1244,6 @@
     <string name="reader_won">Gewonnen</string>
     <string name="reader_lost">Verloren</string>
     <string name="reader_title">Draftlezer</string>
-    <string name="news_reader">Draftlezer: beste picks op het draftscherm zelf, op elke telefoon</string>
+    <string name="news_reader">Draftlezer: beste picks op het draftscherm zelf</string>
     <string name="news_guide">Mapgids: beste picks, bans en trio\'s op elke Ranked-map</string>
 </resources>

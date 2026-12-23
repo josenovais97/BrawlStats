@@ -1244,6 +1244,6 @@
     <string name="reader_won">Gagné</string>
     <string name="reader_lost">Perdu</string>
     <string name="reader_title">Lecteur de draft</string>
-    <string name="news_reader">Lecteur de draft : les meilleurs choix sur l\'écran de draft, sur tous les téléphones</string>
+    <string name="news_reader">Lecteur de draft : les meilleurs choix sur l\'écran de draft</string>
     <string name="news_guide">Guide des cartes : meilleurs choix, bans et trios sur chaque carte Ranked</string>
 </resources>

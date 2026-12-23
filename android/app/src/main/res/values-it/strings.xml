@@ -1244,6 +1244,6 @@
     <string name="reader_won">Vinta</string>
     <string name="reader_lost">Persa</string>
     <string name="reader_title">Lettore del draft</string>
-    <string name="news_reader">Lettore del draft: le scelte migliori sulla schermata del draft, su ogni telefono</string>
+    <string name="news_reader">Lettore del draft: le scelte migliori sulla schermata del draft</string>
     <string name="news_guide">Guida alle mappe: scelte migliori, ban e trii su ogni mappa Ranked</string>
 </resources>

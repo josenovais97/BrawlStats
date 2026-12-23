@@ -1244,6 +1244,6 @@
     <string name="reader_won">Thắng</string>
     <string name="reader_lost">Thua</string>
     <string name="reader_title">Đọc lượt chọn</string>
-    <string name="news_reader">Đọc lượt chọn: lựa chọn tốt nhất ngay trên màn hình cấm chọn, trên mọi điện thoại</string>
+    <string name="news_reader">Đọc lượt chọn: lựa chọn tốt nhất ngay trên màn hình cấm chọn</string>
     <string name="news_guide">Cẩm nang bản đồ: lựa chọn, lượt cấm và bộ ba tốt nhất cho mọi bản đồ Xếp hạng</string>
 </resources>

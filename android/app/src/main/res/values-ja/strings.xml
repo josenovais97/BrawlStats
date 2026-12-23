@@ -1244,6 +1244,6 @@
     <string name="reader_won">勝ち</string>
     <string name="reader_lost">負け</string>
     <string name="reader_title">ドラフト読み取り</string>
-    <string name="news_reader">ドラフト読み取り：おすすめピックをドラフト画面に直接表示、どのスマホでも</string>
+    <string name="news_reader">ドラフト読み取り：おすすめピックをドラフト画面に直接表示</string>
     <string name="news_guide">マップガイド：ガチバトル全マップのおすすめピック、バン、トリオ</string>
 </resources>

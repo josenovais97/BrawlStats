@@ -1244,6 +1244,6 @@
     <string name="reader_won">ניצחון</string>
     <string name="reader_lost">הפסד</string>
     <string name="reader_title">קורא הדראפט</string>
-    <string name="news_reader">קורא הדראפט: הבחירות הטובות על מסך הדראפט עצמו, בכל טלפון</string>
+    <string name="news_reader">קורא הדראפט: הבחירות הטובות על מסך הדראפט עצמו</string>
     <string name="news_guide">מדריך מפות: בחירות, פסילות ושלישיות מובילות בכל מפה מדורגת</string>
 </resources>

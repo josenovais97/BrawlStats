@@ -1244,6 +1244,6 @@
     <string name="reader_won">胜利</string>
     <string name="reader_lost">失败</string>
     <string name="reader_title">选角读取</string>
-    <string name="news_reader">选角读取：在选人界面直接显示最佳选择，支持各种手机</string>
+    <string name="news_reader">选角读取：在选人界面直接显示最佳选择</string>
     <string name="news_guide">地图指南：每张排位地图的最佳选择、禁用和三人组</string>
 </resources>

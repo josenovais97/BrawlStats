@@ -1244,6 +1244,6 @@
     <string name="reader_won">Voitto</string>
     <string name="reader_lost">Tappio</string>
     <string name="reader_title">Draftin lukija</string>
-    <string name="news_reader">Draftin lukija: parhaat valinnat suoraan draft-ruudulla, kaikilla puhelimilla</string>
+    <string name="news_reader">Draftin lukija: parhaat valinnat suoraan draft-ruudulla</string>
     <string name="news_guide">Karttaopas: parhaat valinnat, estot ja triot jokaiselle Ranked-kartalle</string>
 </resources>

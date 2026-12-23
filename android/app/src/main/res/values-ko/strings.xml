@@ -1244,6 +1244,6 @@
     <string name="reader_won">승리</string>
     <string name="reader_lost">패배</string>
     <string name="reader_title">드래프트 읽기</string>
-    <string name="news_reader">드래프트 읽기: 모든 휴대폰에서 밴픽 화면에 바로 추천 픽 표시</string>
+    <string name="news_reader">드래프트 읽기: 밴픽 화면에 바로 추천 픽 표시</string>
     <string name="news_guide">맵 가이드: 모든 경쟁전 맵의 추천 픽, 밴, 트리오</string>
 </resources>
