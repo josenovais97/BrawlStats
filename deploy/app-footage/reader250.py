@@ -369,6 +369,22 @@ sh(f'am startservice -n {SVC} -a {APP}.TOGGLE_PANEL')
 time.sleep(5)
 shot('08_new_draft')
 
+# The bar's rank badge: a tap shows the ranks, a tap on one asks again and shows its badge.
+adb('shell', 'input', 'tap', '782', '685')
+time.sleep(2)
+shot('08a_ranks')
+ns = texts('08a_ranks')
+chip = find(ns, 'Legendary')
+# The bar never takes the focus, so its texts are usually not listed: then a place along it.
+if chip is not None:
+    tap_node(chip, wait=6)
+else:
+    sh('input tap 960 685')
+    time.sleep(6)
+shot('08a_chosen')
+chosen = sh(f'run-as {PKG} cat shared_prefs/brawlzone-reader.xml')
+result('a rank chosen on the bar is kept', '"rank-chosen">' in chosen, chosen[-300:].replace('\n', ' '))
+
 # The match plan, with all six in: the player's hardest two and easiest enemy, in the kept numbers.
 OUT_D = json.load(open(f'{HERE}/outdraft-mythic.json'))
 ALL_B = [x['id'] if isinstance(x, dict) else x for x in OUT_D['brawlers']]
