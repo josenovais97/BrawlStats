@@ -314,11 +314,15 @@ sh(f'am stopservice -n {SVC}')
 sh('wm size reset; wm density reset; settings put system user_rotation 0')
 time.sleep(3)
 for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderActivity', 0)):
+    # Android lets an app open its own page only while it is in front.
+    sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
+    time.sleep(5)
+    shot(name + '_before')
     say(sh(f'run-as {PKG} am start --user 0 -n {PKG}/{APP}.{act}').strip()[-200:])
     time.sleep(6)
     shot(name)
     ns = texts(name)
-    result(f'{act} opened', any(n.get('package') == PKG for n in ns), '')
+    result(f'{act} opened', act in sh('dumpsys activity activities | grep -i topResumed'), '')
     if taps:
         m = find(ns, 'Undermine', 'New Horizons', 'Out In The Open')
         if m is not None:
