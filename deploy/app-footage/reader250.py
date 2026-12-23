@@ -162,14 +162,31 @@ adb('logcat', '-c')
 sh('settings put system accelerometer_rotation 0; settings put system user_rotation 0')
 time.sleep(3)
 put(f'{HERE}/maps-mythic.json', 'files/maps-mythic-en.json')
+# Forty made-up Ranked games of nobody: one brawler and one map lose, one enemy wins.
+GUIDE = json.load(open(f'{HERE}/maps-mythic.json'))
+IDS = [b['id'] for b in GUIDE['brawlers']]
+games = []
+now = time.time() - 3600
+for i in range(40):
+    bad = i % 4 == 0
+    at = time.strftime('%Y%m%dT%H%M%S.000Z', time.gmtime(now - i * 7200))
+    games.append({'t': at, 'kind': 'R', 'win': (i % 12 == 0) if bad else i % 3 != 0, 'm': GUIDE['maps'][0]['m'], 'mk': GUIDE['maps'][0 if bad else 1 + i % 5]['k'], 's': 95, 'vt': None,
+                  'mine': [{'b': IDS[4] if bad else IDS[5 + i % 2], 'r': 5, 'k': 1, 'd': 3, 'dm': 9000, 'you': 1}, {'b': IDS[8], 'r': 5}, {'b': IDS[9], 'r': 5}],
+                  'foes': [{'b': IDS[12 if bad else 13 + i % 7], 'r': 5}, {'b': IDS[21 + i % 5], 'r': 5}, {'b': IDS[27 + i % 5], 'r': 5}]})
+json.dump(games, open('g.json', 'w'))
+json.dump({'brawlers': {str(b['id']): {'n': b['n'], 'i': b['i']} for b in GUIDE['brawlers']}}, open('n.json', 'w'))
+put('g.json', 'files/battles/00000.json')
+put('n.json', 'files/battles/names-en.json')
+prefs('brawlzone-account', '<string name="tag">00000</string>')
 sh(f'am start-foreground-service -n {SVC}')
 time.sleep(6)
-for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderActivity', 0)):
+for name, act, page in (('10_maps', 'MapsActivity', 'maps'), ('11_reader', 'ReaderActivity', 'reader'), ('12_stuck', 'StuckActivity', 'stuck'), ('13_supporter', 'SupporterActivity', 'supporter')):
+    taps = page == 'maps'
     # Android lets an app open its own page only while it is in front.
     sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
     time.sleep(5)
     shot(name + '_before')
-    say(sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es page {'maps' if taps else 'reader'}").strip()[-200:])
+    say(sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es page {page}").strip()[-200:])
     time.sleep(6)
     shot(name)
     ns = texts(name)
@@ -182,9 +199,17 @@ for name, act, taps in (('10_maps', 'MapsActivity', 1), ('11_reader', 'ReaderAct
     if act == 'ReaderActivity':
         time.sleep(9)
         shot(name + '_demo')
-    sh('input swipe 540 1700 540 500 600')
-    time.sleep(4)
-    shot(name + '_down')
+    if page in ('maps', 'stuck', 'supporter'):
+        time.sleep(8)
+        a = ' '.join(str(n.get('text')) for n in texts(name + '_still'))
+        shot(name + '_still')
+        sh('input swipe 540 1700 540 500 900')
+        time.sleep(4)
+        shot(name + '_down')
+        b = ' '.join(str(n.get('text')) for n in texts(name + '_moved'))
+        result(f'{act} scrolls', a != b, b[:160])
+    if page == 'stuck':
+        result('report names a problem', 'You lose' in a or 'You lose' in b, a[:300])
 
 # Stopped whole, so the switches written below are read afresh.
 sh('input keyevent 3')
@@ -293,6 +318,12 @@ result('board kept with the panel open', bool(p) and 'last' not in p and set(x f
 sh(f'am startservice -n {SVC} -a {APP}.TOGGLE_PANEL')
 time.sleep(4)
 shot('06b_panel_closed')
+
+# The match plan, with all six in: three enemies added to the draft on screen.
+six = [i for i in IDS if i not in (p.get('allies') or []) and i not in (p.get('bans') or [])][:3]
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {','.join(map(str, six))} --es map Undermine")
+time.sleep(12)
+shot('06c_plan')
 
 # ------------------------------------------------------------------ the screen locking and back
 sh('input keyevent 26')
