@@ -427,7 +427,7 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
             }.below(12),
         )
         // 2.5: the matches behind it.
-        if (d.tag == Account.tag(this)) rest.addView(StuckUi.link(this, "card").below(12))
+        if (mine) rest.addView(StuckUi.link(this, "card").below(12))
     }
 
     /** The player's card in each foil. A Supporter wears the one they tap; anyone else sees their own card in it. */
