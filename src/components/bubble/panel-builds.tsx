@@ -99,6 +99,19 @@ export function PanelBuilds({
 
   const byIdAll = useMemo(() => new Map(all.map((b) => [b.brawlerId, b])), [all]);
 
+  // App 2.5: a brawler tapped on the app's Home opens its build here.
+  useEffect(() => {
+    if (!standalone) return;
+    const w = window as unknown as { __bzOpenBuild?: (id: number) => void };
+    w.__bzOpenBuild = (id) => {
+      const b = byIdAll.get(id);
+      if (b && open?.brawlerId !== id) toggle(b);
+    };
+    return () => {
+      delete w.__bzOpenBuild;
+    };
+  });
+
   // "Mine" only once the account's brawlers are known; without a tag it would
   // be a switch that empties the grid.
   const canFilterMine = Boolean(account.owned && account.owned.size > 0);

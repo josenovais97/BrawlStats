@@ -291,6 +291,7 @@ class BubbleService : Service() {
     private val help: DraftHelp by lazy {
         helpReady = true
         DraftHelp(this, handler) { answer ->
+            runCatching { DraftLog.note(this, answer) }
             if (draftNow != null && DraftReader.strip(this)) {
                 val s = strip ?: DraftStrip(
                     this, windows, overlayType(), ::str,
@@ -305,12 +306,12 @@ class BubbleService : Service() {
 
     private fun onDraft(board: DraftReader.Board?) {
         draftNow = board
-        if (board == null || !landscape || !DraftReader.strip(this)) {
+        if (board == null || !landscape) {
             strip?.remove()
             if (helpReady) help.update(null)
             return
         }
-        strip?.board(board, screenW)
+        if (DraftReader.strip(this)) strip?.board(board, screenW) else strip?.remove()
         help.update(board)
     }
 
@@ -2482,16 +2483,6 @@ class BubbleService : Service() {
         @JavascriptInterface
         fun readerRank(slug: String) {
             if (slug == "all" || slug in MapGuide.RANKS) DraftReader.setRank(this@BubbleService, slug)
-        }
-
-        /** 2.5: whether the picks show on the draft screen, and the switch for it. */
-        @JavascriptInterface
-        fun readerStrip(): Boolean = DraftReader.strip(this@BubbleService)
-
-        @JavascriptInterface
-        fun setReaderStrip(on: Boolean) {
-            DraftReader.setStrip(this@BubbleService, on)
-            handler.post { onDraft(draftNow) }
         }
 
         @JavascriptInterface

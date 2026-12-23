@@ -267,6 +267,16 @@
             android:name=".LevelsActivity"
             android:exported="false" />
 
+        <!-- Every Ranked map (2.5): picks, bans, trios, the player's record. -->
+        <activity
+            android:name=".MapsActivity"
+            android:exported="false" />
+
+        <!-- The draft reader's page (2.5): a sample, its switches, the drafts it read. -->
+        <activity
+            android:name=".ReaderActivity"
+            android:exported="false" />
+
         <!-- Outdraft the Bubble (2.1): a draft against the app. Turning the phone does not start it over. -->
         <activity
             android:name=".OutdraftActivity"

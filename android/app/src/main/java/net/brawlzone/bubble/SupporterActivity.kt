@@ -605,7 +605,14 @@ class SupporterActivity : AppCompatActivity() {
             for ((icon, text) in rows.filter { active || it.second !in inTable }) addView(
                 Ui.row(this@SupporterActivity, 11).apply {
                     addView(Ui.icon(this@SupporterActivity, icon, 28))
+                    // 2.5: the reader can be seen at work before buying.
+                    if (text == R.string.sup_reader) {
+                        isClickable = true
+                        isFocusable = true
+                        setOnClickListener { ReaderActivity.open(this@SupporterActivity, "supporter") }
+                    }
                     addView(Ui.text(this@SupporterActivity, if (text == R.string.sup_friends_see) getString(text, Friends.MAX_SUPPORTER) else getString(text), 14f).grow())
+                    if (text == R.string.sup_reader) addView(Ui.icon(this@SupporterActivity, R.drawable.ic_next, 20))
                 },
             )
         }

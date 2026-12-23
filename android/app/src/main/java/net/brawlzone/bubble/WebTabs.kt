@@ -163,6 +163,17 @@ internal class WebTabs(private val activity: MainActivity) {
         }
     }
 
+    /** One brawler's build in the Builds tab (2.5, a face on Home). */
+    fun openBuild(id: Int) {
+        val page = pages.getValue(Tabs.BUILDS)
+        // The page sets the handler once it runs, so ask for a few seconds.
+        val js = "(function(n){var i=setInterval(function(){if(window.__bzOpenBuild){window.__bzOpenBuild($id);clearInterval(i)}else if(--n<0)clearInterval(i)},150)})(40);"
+        val ready = page.web != null && page.url != null && !page.failed
+        if (!ready) page.onLoaded = { if (!page.failed) page.web?.evaluateJavascript(js, null) }
+        activity.selectTab(Tabs.BUILDS)
+        if (ready) page.web?.evaluateJavascript(js, null)
+    }
+
     /**
      * Whether pull to refresh should leave the gesture to the page. Builds
      * never refreshes that way: its brawler sheet scrolls inside the page,

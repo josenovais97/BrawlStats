@@ -1,0 +1,177 @@
+package net.brawlzone.bubble
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import androidx.appcompat.app.AppCompatActivity
+import net.brawlzone.bubble.Ui.grow
+import kotlin.math.roundToInt
+
+/**
+ * Every Ranked map (2.5, MapGuide): who to pick, who to ban, the trios that
+ * win and how the player does there, at the rank they choose. For everyone.
+ */
+class MapsActivity : AppCompatActivity() {
+
+    companion object {
+        private const val FROM = "from"
+        private const val FACES = 5
+
+        fun open(context: Context, from: String) = context.startActivity(Intent(context, MapsActivity::class.java).putExtra(FROM, from))
+    }
+
+    private lateinit var page: Page
+    private var rank = "mythic"
+    private var mode: String? = null
+    private var open: String? = null
+    private var data: MapGuide.Data? = null
+    private var failed = false
+
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Skins.wrap(newBase))
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        rank = savedInstanceState?.getString("rank") ?: DraftReader.rank(this) ?: "mythic"
+        mode = savedInstanceState?.getString("mode")
+        open = savedInstanceState?.getString("open")
+        page = Page(this, getString(R.string.mapguide_title))
+        if (savedInstanceState == null) Stats.event(this, "app_maps_open", mapOf("from" to (intent.getStringExtra(FROM) ?: "")))
+        load()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("rank", rank)
+        outState.putString("mode", mode)
+        outState.putString("open", open)
+    }
+
+    private fun load() {
+        val app = applicationContext
+        val asked = rank
+        data = MapGuide.last(this, asked)
+        failed = false
+        paint()
+        if (data != null && !MapGuide.stale(this, asked)) return
+        Thread {
+            val got = runCatching { MapGuide.fetch(app, asked) }.getOrNull()
+            runOnUiThread {
+                if (isFinishing || isDestroyed || asked != rank) return@runOnUiThread
+                data = got
+                failed = got == null
+                paint()
+            }
+        }.start()
+    }
+
+    private fun paint() {
+        val box = page.content
+        box.removeAllViews()
+        val d = data
+        if (d == null) {
+            if (failed) {
+                box.addView(Ui.text(this, getString(R.string.mapguide_offline), 14f, Ui.MUTED))
+                box.addView(Ui.button(this, getString(R.string.panel_retry), gold = false) { load() })
+            } else box.addView(Ui.skeleton(this, listOf(44, 44, 120, 120, 120)))
+            FeedView.gameType(this, box)
+            return
+        }
+        box.addView(
+            Ui.strip(this, 8) {
+                for (slug in MapGuide.RANKS) d.ranks[slug]?.let { r ->
+                    addView(Ui.chip(this@MapsActivity, r.name, slug == rank) {
+                        if (slug != rank) {
+                            rank = slug
+                            Stats.event(this@MapsActivity, "app_maps_rank", mapOf("rank" to slug))
+                            load()
+                        }
+                    })
+                }
+            }, gap(6),
+        )
+        box.addView(
+            Ui.strip(this, 8) {
+                addView(Ui.chip(this@MapsActivity, getString(R.string.battles_all), mode == null) { mode = null; paint() })
+                for ((key, m) in d.modes) if (d.maps.any { it.mode == key }) addView(Ui.chip(this@MapsActivity, m.name, mode == key) { mode = key; paint() })
+            }, gap(10),
+        )
+        val mine = Tally.battles(this, Account.tag(this)).filter { it.mapKey != null }.groupBy { MapGuide.plain(it.mapKey!!) }
+        for (m in d.maps.filter { mode == null || it.mode == mode }) box.addView(card(d, m, mine[MapGuide.plain(m.key)].orEmpty()), gap(12))
+        FeedView.gameType(this, box)
+    }
+
+    private fun gap(dp: Int) = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Ui.px(this@MapsActivity, dp) }
+
+    private fun card(d: MapGuide.Data, m: MapGuide.Entry, games: List<Tally.Battle>): View = Ui.card(this, 12).apply {
+        val on = m.key == open
+        isClickable = true
+        isFocusable = true
+        setOnClickListener {
+            open = if (on) null else m.key
+            if (!on) Stats.event(this@MapsActivity, "app_maps_map", mapOf("map" to m.key))
+            paint()
+        }
+        addView(
+            Ui.row(this@MapsActivity, 12).apply {
+                val art = Ui.image(this@MapsActivity, 52, 10)
+                addView(art)
+                Ui.load(this@MapsActivity, art, m.picture)
+                addView(
+                    Ui.column(this@MapsActivity, 2).apply {
+                        addView(Ui.text(this@MapsActivity, m.name, 16.5f, bold = true, lines = 2))
+                        val wins = games.count { it.win }
+                        val here = if (games.isEmpty()) null else getString(R.string.mapguide_you, wins, games.size - wins)
+                        addView(Ui.text(this@MapsActivity, listOfNotNull(d.modes[m.mode]?.name, here).joinToString(" · "), 13f, Ui.MUTED, lines = 1))
+                    }.grow(),
+                )
+                val icon = Ui.image(this@MapsActivity, 28, 0).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+                addView(icon)
+                Ui.load(this@MapsActivity, icon, d.modes[m.mode]?.icon)
+            },
+        )
+        if (on) addView(Ui.caption(this@MapsActivity, getString(R.string.mapguide_picks)))
+        addView(faces(d, m.picks.take(FACES).map { it.id to it.rate }, BattleUi.WIN))
+        if (!on) return@apply
+        if (m.picks.size > FACES) addView(faces(d, m.picks.drop(FACES).take(FACES).map { it.id to it.rate }, BattleUi.WIN))
+        if (m.bans.isNotEmpty()) {
+            addView(Ui.caption(this@MapsActivity, getString(R.string.mapguide_bans)))
+            addView(faces(d, m.bans.take(FACES), 0xFFFF8797.toInt()))
+        }
+        if (m.trios.isNotEmpty()) {
+            addView(Ui.caption(this@MapsActivity, getString(R.string.mapguide_trios)))
+            for (t in m.trios.take(3)) addView(
+                Ui.row(this@MapsActivity, 8).apply {
+                    for (id in t.ids) addView(face(d, id, 42))
+                    addView(View(this@MapsActivity).grow())
+                    addView(Ui.text(this@MapsActivity, BattleUi.percent(this@MapsActivity, t.rate), 15f, BattleUi.WIN, bold = true))
+                },
+            )
+        }
+        addView(Ui.button(this@MapsActivity, getString(R.string.mapguide_practise), gold = false) { OutdraftActivity.open(this@MapsActivity, "maps") })
+    }
+
+    private fun face(d: MapGuide.Data, id: Int, size: Int): ImageView = Ui.image(this, size, 10).apply {
+        background = Ui.rounded(this@MapsActivity, getColor(R.color.surface_3), 10)
+        contentDescription = d.brawlers[id]?.name
+        Ui.load(this@MapsActivity, this, d.brawlers[id]?.icon)
+    }
+
+    /** Five to a row at the same width, however many there are. */
+    private fun faces(d: MapGuide.Data, rows: List<Pair<Int, Double>>, color: Int): View = Ui.row(this, 6).apply {
+        gravity = Gravity.TOP
+        for ((id, rate) in rows) addView(
+            Ui.column(this@MapsActivity, 3).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                addView(face(d, id, 48))
+                addView(Ui.text(this@MapsActivity, d.brawlers[id]?.name.orEmpty(), 11.5f, BattleUi.INK, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+                addView(Ui.text(this@MapsActivity, "${(rate * 100).roundToInt()}%", 12.5f, color, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
+            }.grow(),
+        )
+        repeat(FACES - rows.size) { addView(View(this@MapsActivity).grow()) }
+    }
+}

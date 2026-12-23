@@ -277,6 +277,9 @@ internal fun MainActivity.paintHomePicks() {
                     for (p in top) addView(
                         Ui.column(this@paintHomePicks, 3).apply {
                             gravity = Gravity.CENTER_HORIZONTAL
+                            isClickable = true
+                            isFocusable = true
+                            setOnClickListener { webTabs.openBuild(p.brawlerId) }
                             val face = Ui.image(this@paintHomePicks, 54, 13)
                             face.background = Ui.rounded(this@paintHomePicks, getColor(R.color.surface_3), 13, 2, if (p.tier == "S") Ui.GOLD else Ui.OUTLINE)
                             addView(face)
@@ -287,6 +290,7 @@ internal fun MainActivity.paintHomePicks() {
                     )
                 },
             )
+            addView(Ui.button(this@paintHomePicks, getString(R.string.mapguide_all), gold = false) { MapsActivity.open(this@paintHomePicks, "home") })
         },
     )
     gameType(box)

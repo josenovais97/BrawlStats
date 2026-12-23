@@ -119,6 +119,7 @@ internal fun MainActivity.paintSettingsPages() {
         menu.addView(
             Ui.card(this, 0).apply {
                 setPadding(0, 0, 0, 0)
+                addView(plainRow(R.drawable.fk_draft, getString(R.string.reader_title), getString(R.string.reader_row)) { ReaderActivity.open(this@paintSettingsPages, "settings") })
                 addView(plainRow(R.drawable.fk_eyes, getString(R.string.overlay_title), getString(R.string.overlay_sub)) { pickOverlay() })
             }.below(12),
         )
