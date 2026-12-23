@@ -21,6 +21,9 @@ class MapsActivity : AppCompatActivity() {
     companion object {
         private const val FROM = "from"
         private const val FACES = 5
+        /** Maps drawn at once; the rest follow, a few a frame, so the page answers a finger from the start. */
+        private const val AT_ONCE = 4
+        private const val A_FRAME = 2
 
         fun open(context: Context, from: String) = context.startActivity(Intent(context, MapsActivity::class.java).putExtra(FROM, from))
     }
@@ -31,6 +34,10 @@ class MapsActivity : AppCompatActivity() {
     private var open: String? = null
     private var data: MapGuide.Data? = null
     private var failed = false
+    /** Each map's card on the page, so a tap redraws only the ones that change. */
+    private val cards = LinkedHashMap<String, android.view.ViewGroup>()
+    private var painting = 0
+    private var mine: Map<String, List<Tally.Battle>> = emptyMap()
 
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Skins.wrap(newBase))
 
@@ -72,6 +79,8 @@ class MapsActivity : AppCompatActivity() {
     private fun paint() {
         val box = page.content
         box.removeAllViews()
+        cards.clear()
+        val round = ++painting
         val d = data
         if (d == null) {
             if (failed) {
@@ -100,9 +109,28 @@ class MapsActivity : AppCompatActivity() {
                 for ((key, m) in d.modes) if (d.maps.any { it.mode == key }) addView(Ui.chip(this@MapsActivity, m.name, mode == key) { mode = key; paint() })
             }, gap(10),
         )
-        val mine = Tally.battles(this, Account.tag(this)).filter { it.mapKey != null }.groupBy { MapGuide.plain(it.mapKey!!) }
-        for (m in d.maps.filter { mode == null || it.mode == mode }) box.addView(card(d, m, mine[MapGuide.plain(m.key)].orEmpty()), gap(12))
+        mine = Tally.battles(this, Account.tag(this)).filter { it.mapKey != null }.groupBy { MapGuide.plain(it.mapKey!!) }
         FeedView.gameType(this, box)
+        add(d, d.maps.filter { mode == null || it.mode == mode }, round, AT_ONCE)
+    }
+
+    /** The first [n] of [left] now, the others from the next frame on; stops when the page was painted again. */
+    private fun add(d: MapGuide.Data, left: List<MapGuide.Entry>, round: Int, n: Int) {
+        if (round != painting || isFinishing || isDestroyed) return
+        for (m in left.take(n)) {
+            val frame = FrameLayout(this)
+            cards[m.key] = frame
+            page.content.addView(frame, gap(12))
+            fill(d, m)
+        }
+        if (left.size > n) page.content.post { add(d, left.drop(n), round, A_FRAME) }
+    }
+
+    private fun fill(d: MapGuide.Data, m: MapGuide.Entry) {
+        val frame = cards[m.key] ?: return
+        frame.removeAllViews()
+        frame.addView(card(d, m, mine[MapGuide.plain(m.key)].orEmpty()))
+        FeedView.gameType(this, frame)
     }
 
     private fun gap(dp: Int) = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Ui.px(this@MapsActivity, dp) }
@@ -112,9 +140,11 @@ class MapsActivity : AppCompatActivity() {
         isClickable = true
         isFocusable = true
         setOnClickListener {
+            val before = open
             open = if (on) null else m.key
             if (!on) Stats.event(this@MapsActivity, "app_maps_map", mapOf("map" to m.key))
-            paint()
+            fill(d, m)
+            if (before != null && before != m.key) d.map(before)?.let { fill(d, it) }
         }
         addView(
             Ui.row(this@MapsActivity, 12).apply {

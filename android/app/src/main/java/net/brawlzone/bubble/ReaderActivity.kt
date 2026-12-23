@@ -161,7 +161,7 @@ class ReaderActivity : AppCompatActivity() {
                     Ui.column(context, 1).apply {
                         gravity = Gravity.CENTER_HORIZONTAL
                         addView(face(g.d, if (on) p.id else 0, 34))
-                        addView(Ui.text(context, if (on) "${(p.rate * 100).roundToInt()}%" else "", 12f, BattleUi.WIN, bold = true, lines = 1))
+                        addView(Ui.text(context, if (on) "${(p.rate * 100).roundToInt()}%" else "", 12f, BattleUi.WIN, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
                     }.grow(),
                 )
             },
