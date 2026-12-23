@@ -687,6 +687,12 @@ class BubbleService : Service() {
             // 2.4, test build: the map list the panel sends, for a phone that cannot load the panel.
             ACTION_TEST_MAPS -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
                 intent?.getStringExtra("json")?.takeIf { it.length <= 20_000 }?.let { reader.setMaps(it) }
+                // The emulator check cannot open the app's own pages from outside.
+                when (intent?.getStringExtra("page")) {
+                    "maps" -> MapsActivity::class.java
+                    "reader" -> ReaderActivity::class.java
+                    else -> null
+                }?.let { startActivity(Intent(this, it).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             }
             ACTION_TEST_REVIEW -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
                 val app = applicationContext
