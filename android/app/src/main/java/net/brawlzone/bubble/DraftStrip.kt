@@ -1,0 +1,222 @@
+package net.brawlzone.bubble
+
+import android.content.Context
+import android.graphics.Color
+import android.graphics.PixelFormat
+import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.view.View
+import android.view.WindowManager
+import android.widget.HorizontalScrollView
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import kotlin.math.roundToInt
+
+/**
+ * The best picks on the game's own draft screen (2.5). The draft reader knows
+ * where the game draws the draft, and the band under the brawler grid is
+ * empty in all of it: this line stands there, so a pick is read without
+ * opening the panel over the grid it is made on.
+ *
+ * Bans while bans are made, picks while brawlers are picked, the draft's
+ * chance once both sides have one. It covers nothing of the game's and takes
+ * no touch outside itself; a tap opens the panel's Draft tab.
+ */
+internal class DraftStrip(
+    private val context: Context,
+    private val windows: WindowManager,
+    private val overlayType: Int,
+    private val text: (Int) -> String,
+    private val onOpen: () -> Unit,
+    /** The player named the map on the plate. */
+    private val onMap: (DraftReader.Board, String) -> Unit,
+) {
+    private val density = context.resources.displayMetrics.density
+    private fun dp(v: Number) = (v.toFloat() * density).roundToInt()
+
+    private var root: HorizontalScrollView? = null
+    private var row: LinearLayout? = null
+    private var params: WindowManager.LayoutParams? = null
+    private var answer: DraftHelp.Answer? = null
+    private var hidden = false
+
+    /** Where it stands on the screen, for the reader to leave out. */
+    fun rect(): Rect? {
+        val v = root?.takeIf { it.visibility == View.VISIBLE && it.width > 0 } ?: return null
+        val p = params ?: return null
+        return Rect(p.x, p.y, p.x + v.width, p.y + v.height)
+    }
+
+    /** Out of sight for a moment (the panel is open, a clean look), without losing what it says. */
+    fun hide(away: Boolean) {
+        hidden = away
+        root?.visibility = if (away) View.INVISIBLE else View.VISIBLE
+    }
+
+    fun show(a: DraftHelp.Answer, screenW: Int) {
+        answer = a
+        val b = a.board
+        val height = (b.unit * HEIGHT).roundToInt().coerceIn(dp(28), dp(52))
+        val left = b.left + (b.unit * FROM).roundToInt()
+        val room = screenW - (b.unit * CHAT).roundToInt() - left
+        if (room < dp(120) || !fill(a, height, room)) {
+            remove()
+            return
+        }
+        val p = params ?: WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT, height, overlayType,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT,
+        ).also {
+            it.gravity = Gravity.TOP or Gravity.LEFT
+            params = it
+        }
+        p.x = left
+        p.y = b.top + (b.unit * TOP).roundToInt()
+        p.height = height
+        val view = root ?: return
+        view.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
+        if (view.isAttachedToWindow) {
+            runCatching { windows.updateViewLayout(view, p) }
+        } else {
+            view.alpha = 0f
+            runCatching { windows.addView(view, p) }.onSuccess { view.animate().alpha(1f).setDuration(160).start() }.onFailure { root = null }
+        }
+    }
+
+    /** At once, before the new numbers: nobody who was just banned or picked, and nothing from the draft before. */
+    fun board(b: DraftReader.Board, screenW: Int) {
+        val a = answer ?: return
+        if (a.board.draft != b.draft || a.board.map != b.map || a.board.banning != b.banning) {
+            remove()
+            return
+        }
+        val gone = b.taken
+        show(DraftHelp.Answer(b, a.picks.filter { it.id !in gone }, a.bans.filter { it.id !in gone }, a.chance.takeIf { !b.asks(a.board) }, a.maps), screenW)
+    }
+
+    fun remove() {
+        answer = null
+        root?.let { v ->
+            v.animate().cancel()
+            runCatching { windows.removeView(v) }
+        }
+        root = null
+        row = null
+    }
+
+    /** False when there is nothing to say. */
+    private fun fill(a: DraftHelp.Answer, height: Int, room: Int): Boolean {
+        val banning = a.board.banning == true
+        val faces = if (banning) a.bans else a.picks
+        if (faces.isEmpty() && a.chance == null && a.board.map != null) return false
+        val line = row ?: build()
+        line.removeAllViews()
+        val inner = height - dp(8)
+        var used = dp(8)
+        fun add(v: View, space: Int = 8) {
+            v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            line.addView(v, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(space) })
+            used += v.measuredWidth + dp(space)
+        }
+        if (a.board.map == null) {
+            add(label(text(R.string.strip_map), GOLD))
+            for ((key, name) in a.maps) add(chip(name) { onMap(a.board, key) }, 6)
+            return true
+        }
+        if (faces.isNotEmpty()) add(label(text(if (banning) R.string.strip_ban else R.string.strip_pick), if (banning) RED else GOLD))
+        val chance = a.chance?.let { c ->
+            word(text(R.string.strip_team) + "  " + (c * 100).roundToInt() + "%", if (c >= 0.5) GREEN else RED_TEXT).apply { measure(0, 0) }
+        }
+        val keep = chance?.let { it.measuredWidth + dp(12) } ?: 0
+        for ((i, f) in faces.withIndex()) {
+            val v = face(f, inner, first = i == 0 && !banning, tone = if (banning) RED_TEXT else if (i == 0) GOLD else Color.WHITE)
+            v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            if (i > 0 && used + v.measuredWidth + dp(8) + keep > room) break
+            add(v)
+        }
+        chance?.let { add(it, 4) }
+        return true
+    }
+
+    private fun build(): LinearLayout {
+        val line = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+            setPadding(dp(4), 0, dp(4), 0)
+            isClickable = true
+            setOnClickListener { onOpen() }
+        }
+        root = HorizontalScrollView(context).apply {
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+            isFillViewport = true
+            background = GradientDrawable().apply {
+                cornerRadius = dp(9).toFloat()
+                setColor(0xF0101426.toInt())
+                setStroke(dp(1.5), 0xFF05070F.toInt())
+            }
+            clipToOutline = true
+            addView(line, android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT))
+        }
+        row = line
+        return line
+    }
+
+    private fun word(value: String, color: Int, size: Float = 13f) = TextView(context).apply {
+        this.text = value
+        setTextColor(color)
+        textSize = size
+        typeface = android.graphics.Typeface.DEFAULT_BOLD
+        maxLines = 1
+        includeFontPadding = false
+        GameType.apply(context, this)
+    }
+
+    private fun label(value: String, color: Int) = word(value, 0xFF14182B.toInt(), 12f).apply {
+        setShadowLayer(0f, 0f, 0f, 0)
+        background = GradientDrawable().apply { cornerRadius = dp(6).toFloat(); setColor(color) }
+        setPadding(dp(8), dp(5), dp(8), dp(5))
+    }
+
+    private fun chip(value: String, onTap: () -> Unit) = word(value, Color.WHITE, 12f).apply {
+        background = GradientDrawable().apply { cornerRadius = dp(6).toFloat(); setColor(0xFF2A3358.toInt()) }
+        setPadding(dp(9), dp(6), dp(9), dp(6))
+        setOnClickListener { onTap() }
+    }
+
+    private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int) = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        contentDescription = "${f.name} ${(f.rate * 100).roundToInt()}%"
+        val rim = dp(if (first) 2 else 1)
+        addView(
+            ImageView(context).apply {
+                setImageBitmap(f.art)
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                setPadding(rim, rim, rim, rim)
+                background = GradientDrawable().apply { cornerRadius = dp(5).toFloat(); setColor(if (first) GOLD else 0xFF05070F.toInt()) }
+            },
+            LinearLayout.LayoutParams(size, size).apply { marginEnd = dp(5) },
+        )
+        // Without its picture a number means nobody.
+        addView(word(if (f.art == null && f.name.isNotEmpty()) "${f.name} ${(f.rate * 100).roundToInt()}%" else "${(f.rate * 100).roundToInt()}%", tone))
+    }
+
+    companion object {
+        /** In the game's heights, measured on recorded drafts: the band under the grid, right of PRE PICK, left of the chat. */
+        private const val TOP = 0.912f
+        private const val HEIGHT = 0.080f
+        private const val FROM = 1.045f
+        private const val CHAT = 0.20f
+
+        private val GOLD = 0xFFFFC53D.toInt()
+        private val RED = 0xFFFF6B7D.toInt()
+        private val RED_TEXT = 0xFFFF8797.toInt()
+        private val GREEN = 0xFF4EE09A.toInt()
+    }
+}

@@ -280,6 +280,63 @@ class DraftReader(
     private var lastReading: DraftVision.Reading? = null
     private var lastCounts = 0L
     private var lastConfirmed = false
+
+    // ---- the strip in the game, and what a session came to (2.5) ------------
+
+    /** Where the game draws its draft, on the screen: height, left, top. */
+    private var place: Triple<Int, Int, Int>? = null
+    private var banning: Boolean? = null
+    private var lastBoard: Board? = null
+    /** Looks in a row without the draft: two and the strip goes, long before the draft is over. */
+    private var away = 0
+    private var sessionDrafts = 0
+    private var sessionNamed = 0
+    private var sessionMaps = 0
+    /** The column's place in thousandths of the game's height: whether other phones are found where they should be. */
+    private var sessionShift: Int? = null
+
+    private fun showBoard() {
+        val at = place
+        val i = self
+        val board = if (!running || !inDraft || at == null) null else Board(
+            draft = draft,
+            bans = bans.mapNotNull { it.shown },
+            allies = allies.filterIndexed { n, _ -> n != i }.mapNotNull { it.shown },
+            mine = i?.let { allies.getOrNull(it)?.shown },
+            enemies = enemies.mapNotNull { it.shown },
+            mode = mode, map = map, banning = banning,
+            unit = at.first, left = at.second, top = at.third,
+        )
+        if (board == lastBoard) return
+        lastBoard = board
+        main.post { host.onBoard(board) }
+    }
+
+    private fun hideBoard() {
+        if (lastBoard == null) return
+        lastBoard = null
+        main.post { host.onBoard(null) }
+    }
+
+    private fun lookedAway() {
+        if (++away == 2) hideBoard()
+    }
+
+    /** What a session came to, in counts only. */
+    private fun report(why: String) = work.post {
+        hideBoard()
+        if (grantedAt == 0L) return@post
+        val secs = (SystemClock.elapsedRealtime() - grantedAt) / 1000
+        grantedAt = 0L
+        Stats.event(
+            context, "app_reader_end",
+            mapOf("why" to why, "secs" to secs, "drafts" to sessionDrafts, "named" to sessionNamed, "maps" to sessionMaps, "shift" to (sessionShift ?: -1)),
+        )
+        sessionDrafts = 0
+        sessionNamed = 0
+        sessionMaps = 0
+        sessionShift = null
+    }
     /** The last full look found the draft (or our panel over it). */
     private var lastLookDraft = false
 
@@ -412,6 +469,7 @@ class DraftReader(
         Log.i(TAG, "session ${lost.id} ended by the system after ${alive}ms")
         session = null
         running = false
+        report("system")
         host.foreground(false)
         setStatus(Status.STOPPED)
     }
@@ -422,12 +480,14 @@ class DraftReader(
         session?.retire()
         val had = session != null
         session = null
+        if (had) report(next.key)
         if (had) host.foreground(false)
         setStatus(next)
     }
 
     fun destroy() {
         stop(Status.OFF)
+        now = null
         thread.quitSafely()
         prepThread.quitSafely()
     }
@@ -468,20 +528,22 @@ class DraftReader(
         }
     }
 
-    /** On the art thread: the list of last time, or the Ranked maps Outdraft knows. */
+    private var mapsReady = false
+
+    /** On the art thread, once: the list of last time, or the site's Ranked maps. */
     private fun ensureMaps() {
-        if (mapsJson != null) return
+        if (mapsReady) return
+        mapsReady = true
         val kept = prefs(context).getString(KEY_MAPS, null)
-        if (kept != null) {
+        if (kept != null && mapsJson == null) {
             runCatching { vision.setMaps(kept) }.onSuccess { mapsJson = kept }.onFailure { Log.w(TAG, "kept maps failed", it) }
         }
-        val rank = Outdraft.RANKS.first()
-        val data = Outdraft.last(context, rank)?.takeIf { !Outdraft.stale(context, rank) } ?: Outdraft.fetch(context, rank) ?: return
-        // The page's own list is newer than anything here; Outdraft's stands in until it comes.
+        // The guide also has every map's name as the game writes it in other languages.
+        val guide = MapGuide.fresh(context, rank(context) ?: "mythic") ?: return
+        val (json, written) = DraftHelp.mapList(guide)
+        runCatching { vision.setWritten(written) }.onFailure { Log.w(TAG, "map names failed", it) }
+        // The page's own list stands when there is one.
         if (mapsJson != null) return
-        val json = JSONArray().apply {
-            for ((mode, boards) in data.boards.groupBy { it.mode }) put(JSONObject().put("mode", mode).put("maps", JSONArray(boards.map { it.key })))
-        }.toString()
         runCatching { vision.setMaps(json) }.onSuccess { mapsJson = json }.onFailure { Log.w(TAG, "own maps failed", it) }
     }
 
@@ -580,6 +642,7 @@ class DraftReader(
             // The same picture as the last look, and that look was the draft (or our
             // panel over it): the draft is still on screen. A still home screen
             // after a draft is not a draft.
+            if (s.unchanged && !lastLookDraft) lookedAway()
             if (s.unchanged && inDraft && lastLookDraft) {
                 lastDraftAt = now
                 // Still for a second: what the last read saw is what is on screen,
@@ -607,11 +670,18 @@ class DraftReader(
             val panelOver = scene.panel != null && overlaysInFrame != false
             lastLookDraft = inDraft && panelOver
             lastReading = null
+            if (!panelOver) lookedAway()
             if (inDraft && panelOver) lastDraftAt = now
             else if (inDraft && now - lastDraftAt > DRAFT_GONE_MS) endDraft()
             return Look.READ
         }
         lastLookDraft = true
+        away = 0
+        reading.layout.place?.let {
+            place = Triple((it.unit / scale).toInt(), (it.left / scale).toInt(), (it.top / scale).toInt())
+            sessionShift = ((it.left - reading.layout.content.left) * 1000 / it.unit).toInt()
+        }
+        reading.layout.banning?.let { banning = it }
         // A frame with our panel in it tells which kind of sharing this is.
         scene.panel?.let { panel ->
             val r = DraftCore.Rect(
@@ -741,6 +811,16 @@ class DraftReader(
     }
 
     private fun newDraft() {
+        if (FREE_DRAFTS > 0 && !member(context)) {
+            if (freeLeft(context) == 0) {
+                main.post { stop(Status.LOCKED) }
+                return
+            }
+            prefs(context).edit().putInt(KEY_FREE, prefs(context).getInt(KEY_FREE, 0) + 1).apply()
+        }
+        prefs(context).edit().putInt(KEY_DRAFTS, drafts(context) + 1).apply()
+        sessionDrafts++
+        banning = null
         draft++
         ReaderLog.note(context, "draft $draft started")
         for (slot in bans + allies + enemies) {
@@ -761,6 +841,7 @@ class DraftReader(
     private fun endDraft() {
         ReaderLog.note(context, "draft $draft ended")
         inDraft = false
+        hideBoard()
         main.post { if (session?.live == true) setStatus(Status.WAITING) }
     }
 
@@ -811,6 +892,7 @@ class DraftReader(
                         }
                         val sure = m.best >= SURE_SCORE && m.margin >= SURE_MARGIN
                         if ((slot.seen >= 2 || sure) && slot.shown != id) {
+                            if (slot.shown == null) sessionNamed++
                             slot.shown = id
                             changed = true
                             ReaderLog.shown(
@@ -854,6 +936,7 @@ class DraftReader(
             val plate = reading.map?.let { it to reading.mode }
             if (plate != null && plate.first != map) {
                 if (plate == lastPlate) {
+                    if (map == null) sessionMaps++
                     map = plate.first
                     plate.second?.let { mode = it }
                     changed = true
@@ -869,6 +952,7 @@ class DraftReader(
             changed = true
         }
         if (changed) push()
+        showBoard()
     }
 
     private fun overlap(a: DraftCore.Rect, b: DraftCore.Rect): Boolean =
@@ -957,6 +1041,7 @@ class DraftReader(
     private fun setStatus(next: Status) {
         val changed = status != next
         status = next
+        now = next
         if (changed) {
             host.onStatus(next)
             pushStatus()
@@ -1007,10 +1092,12 @@ class DraftReader(
         work.post {
             if (draftId != draft) return@post
             val image = lastImage ?: return@post
-            if (vision.learnPlate(image, modeKey, mapName)) {
-                if (modeKey != null) mode = modeKey
-                if (mapName != null) map = mapName
-            }
+            runCatching { vision.learnPlate(image, modeKey, mapName) }
+            // The player's word stands for this draft whether or not the plate could be learned.
+            if (modeKey != null) mode = modeKey
+            if (mapName != null) map = mapName
+            push()
+            showBoard()
         }
     }
 }

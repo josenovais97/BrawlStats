@@ -317,4 +317,13 @@ class DraftRowsTest {
         val m = DraftText.best(DraftText.mask(f, at.plateMap)!!, names - "Goldarm Gulch")
         assertNull("matched %s at %.2f/%.2f".format(m.name, m.best, m.margin), m.name)
     }
+
+    /** Another language's name for the same map does not make the map unsure; another map's near twin does. */
+    @Test
+    fun twoNamesOfOneMap() {
+        fun shape(tail: Int) = DraftText.shape(FloatArray(200 * 20) { i -> if ((i % 200) / 10 % 2 == 0 && (i % 200) < tail) 1f else 0f }, 200, 20, 10)!!
+        val names = mapOf("Mina Rocosa" to shape(200), "Mina Rochosa" to shape(192))
+        assertEquals("Mina Rocosa", DraftText.best(shape(200), names) { "Hard Rock Mine" }.name)
+        assertEquals(null, DraftText.best(shape(200), names).name)
+    }
 }

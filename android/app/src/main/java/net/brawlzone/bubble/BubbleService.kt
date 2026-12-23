@@ -252,6 +252,7 @@ class BubbleService : Service() {
                     android.graphics.Rect(it.x, it.y, it.x + it.width, it.y + it.height)
                 },
                 panelRect(),
+                if (panel == null) strip?.rect() else null,
             )
 
             override fun panelRect(): android.graphics.Rect? {
@@ -272,10 +273,45 @@ class BubbleService : Service() {
                 val v = if (hide) View.INVISIBLE else View.VISIBLE
                 panel?.visibility = v
                 bubble?.visibility = v
+                strip?.hide(hide || panel != null)
             }
 
-            override fun onStatus(status: DraftReader.Status) {}
+            override fun onStatus(status: DraftReader.Status) {
+                if (status == DraftReader.Status.WAITING) help.warm()
+            }
+
+            override fun onBoard(board: DraftReader.Board?) = onDraft(board)
         })
+    }
+
+    /** 2.5: the picks on the game's own draft screen (DraftStrip), and where they come from. */
+    private var strip: DraftStrip? = null
+    private var draftNow: DraftReader.Board? = null
+    private var helpReady = false
+    private val help: DraftHelp by lazy {
+        helpReady = true
+        DraftHelp(this, handler) { answer ->
+            if (draftNow != null && DraftReader.strip(this)) {
+                val s = strip ?: DraftStrip(
+                    this, windows, overlayType(), ::str,
+                    onOpen = { openPanelOn("draft") },
+                    onMap = { board, map -> reader.learnPlate(board.draft, board.mode, map) },
+                ).also { strip = it }
+                s.hide(panel != null)
+                s.show(answer, screenW)
+            }
+        }
+    }
+
+    private fun onDraft(board: DraftReader.Board?) {
+        draftNow = board
+        if (board == null || !landscape || !DraftReader.strip(this)) {
+            strip?.remove()
+            if (helpReady) help.update(null)
+            return
+        }
+        strip?.board(board, screenW)
+        help.update(board)
     }
 
     override fun onCreate() {
@@ -667,6 +703,9 @@ class BubbleService : Service() {
     override fun onDestroy() {
         running = false
         if (readerReady) runCatching { reader.destroy() }
+        strip?.remove()
+        strip = null
+        if (helpReady) runCatching { help.close() }
         hideQuickMenu()
         hideTiltCard()
         runCatching { fx.clear() }
@@ -1397,7 +1436,9 @@ class BubbleService : Service() {
         // everything it reads with the panel open.
         if (landscape && readerReady && reader.capturing) {
             val top = (screenH * 0.115f).roundToInt() + gap
-            val boardRight = (screenH * 0.80f).roundToInt() + gap
+            // Where the reader found the draft's column: it moves with the phone's cut-out.
+            val column = draftNow
+            val boardRight = (if (column != null) column.left + (column.unit * 0.82f).roundToInt() else (screenH * 0.80f).roundToInt()) + gap
             val bubbleLeft = bp.x + bp.width / 2 < screenW / 2
             var right = if (bubbleLeft) screenW - gap else bp.x - gap
             var width = minOf(w, right - boardRight)
@@ -1505,6 +1546,7 @@ class BubbleService : Service() {
         }
         panel = null
         panelParams = null
+        strip?.hide(false)
     }
 
     /** Lets go of the kept panel and its WebView. Only when the service ends. */
@@ -1542,6 +1584,7 @@ class BubbleService : Service() {
         panel = null
         panelParams = null
         val generation = ++panelGeneration
+        strip?.hide(false)
         Log.d(TAG, "collapsePanel: animating out")
 
         val bp = bubbleParams
@@ -1942,6 +1985,8 @@ class BubbleService : Service() {
      */
     private fun showPanel() {
         val params = bubbleParams ?: return
+        // The panel has the whole draft; the strip waits under it.
+        strip?.hide(true)
         // 1.47: the report note and effects make way for the panel.
         runCatching { fx.clear() }
         // One more draft with the bubble, for the review prompt (1.40).
@@ -2431,6 +2476,22 @@ class BubbleService : Service() {
         @JavascriptInterface
         fun readerPlate(draft: Int, mode: String?, map: String?) {
             handler.post { reader.learnPlate(draft, mode?.takeIf { it.isNotEmpty() }, map?.takeIf { it.isNotEmpty() }) }
+        }
+
+        /** 2.5: the rank the panel answers for, so the strip in the game shows the same numbers. */
+        @JavascriptInterface
+        fun readerRank(slug: String) {
+            if (slug == "all" || slug in MapGuide.RANKS) DraftReader.setRank(this@BubbleService, slug)
+        }
+
+        /** 2.5: whether the picks show on the draft screen, and the switch for it. */
+        @JavascriptInterface
+        fun readerStrip(): Boolean = DraftReader.strip(this@BubbleService)
+
+        @JavascriptInterface
+        fun setReaderStrip(on: Boolean) {
+            DraftReader.setStrip(this@BubbleService, on)
+            handler.post { onDraft(draftNow) }
         }
 
         @JavascriptInterface

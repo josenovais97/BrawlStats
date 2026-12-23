@@ -1221,4 +1221,8 @@
     <string name="overlay_clear">See-through</string>
     <string name="overlay_locked">%1$s · Supporter</string>
     <string name="overlay_sup_lead">The overlay\'s colours come with Bubble Supporter.</string>
+    <string name="strip_pick">Pick</string>
+    <string name="strip_ban">Ban</string>
+    <string name="strip_map">Which map?</string>
+    <string name="strip_team">Your team</string>
 </resources>

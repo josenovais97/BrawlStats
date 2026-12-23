@@ -13,8 +13,9 @@ import kotlin.math.sqrt
  * pixels cut to their bounding box, stretched to a fixed grid, correlated.
  * Measured margins are under MIN_SCORE below.
  *
- * A game in a language that translates map names matches nothing, and the
- * map stays empty (the player's own tap still teaches the plate).
+ * The game translates map names: each map is drawn in every language the game
+ * writes in this font. In the others the map stays empty (the plate's colour
+ * says its mode, and the player's own tap teaches the plate).
  */
 object DraftText {
     private const val GH = 24
@@ -137,18 +138,13 @@ object DraftText {
     const val MIN_SCORE = 0.70f
     const val MIN_MARGIN = 0.25f
 
-    fun best(line: Shape, names: Map<String, Shape>): Match {
-        var bestName: String? = null
-        var best = -2f
-        var second = -2f
-        for ((name, shape) in names) {
-            val s = score(line, shape)
-            if (s > best) {
-                second = best
-                best = s
-                bestName = name
-            } else if (s > second) second = s
-        }
+    /** [of]: what a name stands for. Two names of one map (another language's) are not rivals. */
+    fun best(line: Shape, names: Map<String, Shape>, of: (String) -> String = { it }): Match {
+        val scored = names.map { (name, shape) -> name to score(line, shape) }
+        val top = scored.maxByOrNull { it.second }
+        val bestName = top?.first
+        val best = top?.second ?: -2f
+        val second = scored.filter { bestName != null && of(it.first) != of(bestName) }.maxOfOrNull { it.second } ?: -2f
         if (bestName == null) return Match(null, 0f, 0f)
         val margin = if (second < -1f) best else best - second
         return Match(if (best >= MIN_SCORE && margin >= MIN_MARGIN) bestName else null, best, margin)

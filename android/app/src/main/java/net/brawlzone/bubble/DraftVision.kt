@@ -558,6 +558,20 @@ class DraftVision(private val context: Context) {
 
     private var mapsKey: String? = null
 
+    /** What a drawn name stands for: the map's English name. */
+    @Volatile
+    private var mapOf: Map<String, String> = emptyMap()
+
+    private var written: Map<String, List<String>> = emptyMap()
+
+    /** Each map's name in the game's other languages (2.5): the plate shows the one the game is played in. */
+    @Synchronized
+    fun setWritten(names: Map<String, List<String>>) {
+        if (names == written) return
+        written = names
+        mapsKey?.let { mapsKey = null; setMaps(it) }
+    }
+
     /** [{"mode":"gemGrab","maps":["Undermine",...]},...] from the panel. */
     @Synchronized
     fun setMaps(json: String) {
@@ -583,7 +597,10 @@ class DraftVision(private val context: Context) {
             color = android.graphics.Color.WHITE
         }
         val shapes = HashMap<String, DraftText.Shape>()
-        for (name in modes.keys) {
+        val of = HashMap<String, String>()
+        for (key in modes.keys) of[key] = key
+        for (key in modes.keys) for (name in written[key].orEmpty()) if (name.length <= 40) of.putIfAbsent(name, key)
+        for (name in of.keys) {
             val w = (paint.measureText(name) + 20).toInt().coerceAtLeast(20)
             val bmp = android.graphics.Bitmap.createBitmap(w, 160, android.graphics.Bitmap.Config.ARGB_8888)
             android.graphics.Canvas(bmp).drawText(name, 10f, 120f, paint)
@@ -593,6 +610,7 @@ class DraftVision(private val context: Context) {
             DraftText.drawn(FloatArray(px.size) { ((px[it] ushr 24) and 0xFF) / 255f }, w, 160)?.let { shapes[name] = it }
         }
         mapShapes = shapes
+        mapOf = of
         mapModes = modes
         mapsKey = json
     }
@@ -603,9 +621,13 @@ class DraftVision(private val context: Context) {
         val shapes = mapShapes
         if (shapes.isEmpty()) return null
         val line = DraftText.mask(frame, at.plateMap) ?: return null
-        val name = DraftText.best(line, shapes).name ?: return null
-        val mode = mapModes[name] ?: return null
-        return name to mode
+        val of = mapOf
+        val modes = mapModes
+        // The plate's colour says which mode's maps it can be at all.
+        val names = shapes.filterKeys { at.colorMode == null || modes[of[it]] == at.colorMode }.ifEmpty { shapes }
+        val key = DraftText.best(line, names) { of[it] ?: it }.name?.let { of[it] } ?: return null
+        val mode = modes[key] ?: return null
+        return key to mode
     }
 
     // ---- the mode plate -----------------------------------------------------
