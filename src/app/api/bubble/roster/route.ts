@@ -1,5 +1,6 @@
 import { cdnPlayerIconUrl } from '@/lib/brawlapi';
 import { getPlayer } from '@/lib/bs-api';
+import { getSeasonState } from '@/lib/ranked-seasons';
 import { normalizeTag } from '@/lib/tags';
 import { recordLookup } from '@/lib/stats';
 import { lastBubble, rememberBubble } from '@/lib/bubble-last';
@@ -74,7 +75,11 @@ export async function GET(request: Request) {
     /* Never let the sampling side-effect fail the reply. */
   });
 
+  // The season's free brawlers: anyone can field them in Ranked, maxed (2.5).
+  const season = await getSeasonState().catch(() => null);
+
   const body = {
+      free: season?.current?.brawlers.map((b) => b.id) ?? [],
       tag: normalizeTag(player.tag),
       name: player.name,
       /*

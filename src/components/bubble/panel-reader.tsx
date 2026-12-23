@@ -22,6 +22,8 @@ interface ReaderBridge {
   readerMaps?: (json: string) => void;
   readerLearn?: (draft: number, kind: string, index: number, id: number) => void;
   readerPlate?: (draft: number, mode: string, map: string) => void;
+  /** App 2.5: the rank this page answers for. */
+  readerRank?: (slug: string) => void;
 }
 
 type ReaderWindow = Window & { BrawlZoneApp?: ReaderBridge; __bzReader?: (p: unknown) => void };
@@ -52,6 +54,7 @@ export interface DraftReaderHandle {
   unlock: () => void;
   learn: (draft: number, kind: 'bans' | 'allies' | 'enemies', index: number, id: number) => void;
   plate: (draft: number, mode: string, map: string) => void;
+  rank: (slug: string | null) => void;
 }
 
 /**
@@ -140,8 +143,17 @@ export function useDraftReader(
     setTimeout(() => setInfo(readInfo()), 300);
   }, []);
 
+  const rank = useCallback((slug: string | null) => {
+    try {
+      bridge()?.readerRank?.(slug ?? 'all');
+    } catch {
+      // ignored
+    }
+  }, []);
+
   return {
     info,
+    rank,
     status: payload?.status ?? info?.status ?? null,
     payload,
     setOn: (on) => call((b) => b.readerSet?.(on)),
@@ -196,6 +208,7 @@ export function ReaderBar({ reader }: { reader: DraftReaderHandle }) {
       action = button(t('reader.now'), reader.now);
     } else {
       line = t('reader.reading');
+      action = button(t('reader.turnOff'), () => reader.setOn(false));
     }
   } else {
     live = true;
