@@ -383,7 +383,7 @@ chip = find(ns, 'Legendary')
 if chip is not None:
     tap_node(chip, wait=6)
 else:
-    sh('input tap 960 675')
+    sh('input tap 1030 675')
     time.sleep(6)
 shot('08a_chosen')
 chosen = sh(f'run-as {PKG} cat shared_prefs/brawlzone-reader.xml')
