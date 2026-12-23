@@ -281,7 +281,8 @@ internal object StuckUi {
                         addView(Ui.text(a, BattleUi.brawler(a, meta, id), 12f, bold = true, lines = 1).apply { gravity = Gravity.CENTER })
                     }.grow(),
                 )
-                for (i in fix.faces.size until 4) addView(View(a).grow())
+                // No height of its own: a plain view takes all there is.
+                for (i in fix.faces.size until 4) addView(View(a), LinearLayout.LayoutParams(0, 0, 1f))
             },
         )
     }
