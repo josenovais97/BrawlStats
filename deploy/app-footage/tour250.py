@@ -264,9 +264,9 @@ def walk(p):
     step(p + 'season', season)
     def battles():
         nav('feed', wait=10); page(p + 'c_list', 3)
-        tap(has='Stats', wait=6, xy=(539, 800)); page(p + 'c_stats', 4)
-        tap(has='Coach', wait=6, xy=(857, 800)); page(p + 'c_coach', 2)
-        tap(has='Matches', wait=4, xy=(222, 800))
+        tap(has='Stats', wait=6, xy=(539, 760)); page(p + 'c_stats', 4)
+        tap(has='Coach', wait=6, xy=(857, 760)); page(p + 'c_coach', 2)
+        tap(has='Matches', wait=4, xy=(222, 760))
     step(p + 'battles', battles)
     def squad():
         nav('squad', wait=6); page(p + 'd_squad', 5)
@@ -325,8 +325,13 @@ def more(p):
 
 PART = os.environ.get('PART', 's_')
 supporter_mode(PART == 's_')
-walk(PART)
-more(PART)
+if os.path.exists(f'{HERE}/only-stats'):
+    stop(); front(14); nav('feed', wait=12)
+    tap_xy(539, 760, wait=8); page(PART + 'c_stats', 7)
+    tap_xy(857, 760, wait=6); page(PART + 'c_coach', 3)
+else:
+    walk(PART)
+    more(PART)
 
 
 def onboarding():
