@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: google_apis_playstore, script: reader260.py, tag: app-260-foot-shots, apk: bubble-wip-260 }
+          - { image: google_apis_playstore, script: reader260.py, tag: app-260-foot-shots, apk: bubble-next-260 }
     steps:
       - uses: actions/checkout@v5
 
@@ -58,6 +58,9 @@ jobs:
             echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -f -n phone -k "system-images;android-34;${{ matrix.image }};x86_64" -d pixel_7
             ls -la "$ANDROID_AVD_HOME"
             printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+            # The adb key before the emulator boots: a Play image only lets in a key it saw at boot ("device unauthorized" otherwise).
+            "$SDK/platform-tools/adb" start-server
+            ls -la "$HOME/.android" | grep adbkey || true
             nohup "$SDK/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swangle_indirect -cores 4 -memory 4096 > out/emulator.log 2>&1 &
             timeout 500 "$SDK/platform-tools/adb" wait-for-device
             for i in $(seq 1 120); do
