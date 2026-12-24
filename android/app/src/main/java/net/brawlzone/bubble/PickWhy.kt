@@ -35,7 +35,7 @@ internal object PickWhy {
     const val FLOOR = 0.50
     /** How many of their most-trophy brawlers are looked at. */
     const val TOP = 5
-    /** A map number worth naming. */
+    /** A map win rate worth naming: two points over even. */
     const val STRONG = 0.52
 
     /**
@@ -61,8 +61,10 @@ internal object PickWhy {
      * brawlers they have the most trophies with, most first; [safest]: the
      * site's safest first pick, while the enemy has shown nothing.
      *
-     * Each reason is said once: a second "Counters Gigi" tells nothing new, so
-     * a later pick says its next one or none.
+     * A pick says a reason not said yet if it has one, so the bar tells more
+     * than "Counters Gigi" five times. With nothing new, it says its first one
+     * again: the pick does counter Gigi, and an empty space under the best pick
+     * reads as if there were no reason (2026-12-24 emulator run).
      */
     fun choose(shown: List<Option>, all: List<Option>, best: List<Int>, safest: Int?, limit: Int): List<Pair<Option, Why?>> {
         val first = shown.firstOrNull() ?: return emptyList()
@@ -70,7 +72,6 @@ internal object PickWhy {
             all.firstOrNull { it.id == id }?.takeIf { it.total >= first.total - CLOSE && it.total >= FLOOR }
         }
         val order = (if (yours == null || yours.id == first.id) shown else listOf(first, yours) + shown.drop(1).filter { it.id != yours.id }).take(limit)
-        val strongest = order.filter { (it.map ?: 0.0) >= STRONG }.maxByOrNull { it.map ?: 0.0 }?.id
         val said = HashSet<Why>()
         return order.mapIndexed { i, o ->
             val theirs = yours != null && o.id == yours.id
@@ -80,11 +81,11 @@ internal object PickWhy {
                 Why(Kind.COUNTERS, o.beats).takeIf { o.beats != 0 && o.beatsBy >= EDGE },
                 Why(Kind.SAFEST).takeIf { o.id == safest },
                 Why(Kind.FITS, o.fits).takeIf { o.fits != 0 && o.fitsBy >= EDGE },
-                Why(Kind.MAP).takeIf { o.id == strongest },
-                // The best pick is theirs too: said when there is nothing more to say.
+                // The best pick is theirs too: worth more than the map, which most picks share.
                 Why(Kind.YOURS).takeIf { theirs && i == 0 },
+                Why(Kind.MAP).takeIf { (o.map ?: 0.0) >= STRONG },
             )
-            o to options.firstOrNull { it !in said }?.also { said += it }
+            o to (options.firstOrNull { it !in said } ?: options.firstOrNull())?.also { said += it }
         }
     }
 }

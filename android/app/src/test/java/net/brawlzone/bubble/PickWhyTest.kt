@@ -56,31 +56,42 @@ class PickWhyTest {
         assertEquals(Why(Kind.COUNTERS, 40), why(r, 1))
         val plain = listOf(Option(1, 0.58)) + list.drop(1).map { it.copy(map = null) }
         assertEquals(Why(Kind.YOURS), why(PickWhy.choose(plain.take(6), plain, listOf(1), null, 6), 1))
+        // Theirs says so before the map does, which most picks could say.
+        val r2 = PickWhy.choose(list.take(6), list, listOf(1), null, 6)
+        assertEquals(Why(Kind.YOURS), why(r2, 1))
+        assertEquals(Why(Kind.MAP), why(r2, 2))
     }
 
     @Test
-    fun reasonsComeInOrderAndEachIsSaidOnce() {
+    fun aNewReasonComesFirstAndOneSaidIsSaidAgainRatherThanNothing() {
         val l = listOf(
             Option(1, 0.58, map = 0.56, beats = 40, beatsBy = 0.025),
             Option(2, 0.57, map = 0.50, beats = 40, beatsBy = 0.03, fits = 50, fitsBy = 0.021),
-            Option(3, 0.56, map = 0.50, beats = 40, beatsBy = 0.04),
-            Option(4, 0.55, map = 0.50, fits = 50, fitsBy = 0.019),
+            Option(3, 0.56, map = 0.53, beats = 40, beatsBy = 0.04),
+            Option(4, 0.555, map = 0.50, beats = 40, beatsBy = 0.05),
+            Option(5, 0.55, map = 0.50, fits = 50, fitsBy = 0.019),
         )
         val r = PickWhy.choose(l, l, best = emptyList(), safest = null, limit = 6)
         assertEquals(Why(Kind.COUNTERS, 40), why(r, 1))
+        // Its counter is said already: its fit is new.
         assertEquals(Why(Kind.FITS, 50), why(r, 2))
-        // Its counter is said already, and it has nothing else.
-        assertNull(why(r, 3))
-        // Under two points: not named.
-        assertNull(why(r, 4))
+        assertEquals(Why(Kind.MAP), why(r, 3))
+        // Nothing new to say: it does counter him, so it says so again.
+        assertEquals(Why(Kind.COUNTERS, 40), why(r, 4))
+        // Under two points and an even map: nothing to name.
+        assertNull(why(r, 5))
     }
 
     @Test
-    fun theSafestAndTheStrongestOnTheMap() {
+    fun theSafestAndStrongOnTheMap() {
         val r = PickWhy.choose(list.take(6), list, best = emptyList(), safest = 2, limit = 6)
         assertEquals(Why(Kind.MAP), why(r, 1))
         assertEquals(Why(Kind.SAFEST), why(r, 2))
-        assertNull(why(r, 3))
+        // 52% and up on the map: strong there, said by each.
+        assertEquals(Why(Kind.MAP), why(r, 3))
+        assertEquals(Why(Kind.MAP), why(r, 4))
+        assertNull(why(r, 5))
+        assertNull(why(r, 6))
         // No map number worth naming: no map reason.
         val weak = list.map { it.copy(map = 0.50) }
         assertNull(why(PickWhy.choose(weak.take(6), weak, emptyList(), null, 6), 1))
