@@ -23,6 +23,11 @@ import {
  * Bubble asks for more since 2.5, to leave out the ones the player does not
  * have and still show a full list.
  *
+ * `mine` (optional, one brawler id, 2.6) is the brawler the player is about to
+ * lock: it comes back as `mine`, scored like the picks, wherever it stands, so
+ * the Bubble can say a word on it ("Good pick", "Rico counters it") even when
+ * it is far down the list.
+ *
  * What to pick, given a map and who has already been taken.
  *
  * The same three numbers the site's draft helper adds up — the brawler's
@@ -56,13 +61,17 @@ const REASON_SHRINK = 60;
 
 type Named = readonly (readonly [number, Map<number, CounterScore>])[];
 
-function strongest(named: Named, brawlerId: number): { brawlerId: number; edge: number } | null {
+/**
+ * The named brawler with the biggest shrunk edge for this one: above zero
+ * ([sign] 1, what it beats or fits) or below it ([sign] -1, what beats it).
+ */
+function strongest(named: Named, brawlerId: number, sign: 1 | -1 = 1): { brawlerId: number; edge: number } | null {
   let top: { brawlerId: number; edge: number } | null = null;
   for (const [other, scores] of named) {
     const score = scores.get(brawlerId);
     if (!score || score.decidedSampleSize <= 0) continue;
     const edge = (score.edge * score.decidedSampleSize) / (score.decidedSampleSize + REASON_SHRINK);
-    if (edge > 0 && (!top || edge > top.edge)) top = { brawlerId: other, edge: Math.round(edge * 10000) / 10000 };
+    if (edge * sign > 0 && (!top || edge * sign > top.edge * sign)) top = { brawlerId: other, edge: Math.round(edge * 10000) / 10000 };
   }
   return top;
 }
@@ -88,6 +97,7 @@ export async function GET(request: NextRequest) {
     const bracket = bracketBySlug(params.get('rank'))?.id;
     const asked = Number(params.get('n'));
     const count = Number.isInteger(asked) && asked > 0 ? Math.min(asked, MOST) : RETURN;
+    const mine = ids(params.get('mine'))[0];
 
     /*
      * The map first, because it is the floor everything else adjusts. `only`
@@ -120,7 +130,7 @@ export async function GET(request: NextRequest) {
       Promise.all(allies.map(async (id) => [id, await getAllyScores([id], 21, bracket).catch(() => empty)] as const)),
     ]);
 
-    const picks = map.picks
+    const scored = map.picks
       .filter((pick) => !taken.has(pick.brawlerId))
       .map((pick) => {
         const counter = counters.get(pick.brawlerId);
@@ -134,6 +144,7 @@ export async function GET(request: NextRequest) {
           allyEdge: synergy?.edge ?? null,
           beats: strongest(perEnemy, pick.brawlerId),
           fits: strongest(perAlly, pick.brawlerId),
+          losesTo: strongest(perEnemy, pick.brawlerId, -1),
           /*
            * Simply added, and that is deliberate.
            *
@@ -145,8 +156,8 @@ export async function GET(request: NextRequest) {
           total: pick.score + (counter?.edge ?? 0) + (synergy?.edge ?? 0),
         };
       })
-      .sort((a, b) => b.total - a.total)
-      .slice(0, count);
+      .sort((a, b) => b.total - a.total);
+    const picks = scored.slice(0, count);
 
     /*
      * Safe first picks, only while the enemy has picked nothing: once they
@@ -158,7 +169,10 @@ export async function GET(request: NextRequest) {
         ? await getSafePicks(map.picks.filter((p) => !taken.has(p.brawlerId)), bracket).catch(() => [])
         : [];
 
-    return okResponse({ mapName: map.mapName, mode: map.mode, picks, safe }, 300);
+    return okResponse(
+      { mapName: map.mapName, mode: map.mode, picks, safe, mine: mine ? (scored.find((p) => p.brawlerId === mine) ?? null) : null },
+      300,
+    );
   } catch (error) {
     return errorResponse(error);
   }

@@ -97,9 +97,6 @@ export async function GET(request: Request) {
       brawlers: player.brawlers.map((b) => ({
         id: b.id,
         power: b.power,
-        // The brawlers the player is good with (2.6): the draft bar names one
-        // when it is also good on the map.
-        trophies: b.trophies,
         // `hyperCharges` is absent for a brawler with none, and an empty array
         // for one that has the ability but has not unlocked it. Both mean the
         // same thing to the filter: you cannot field a hypercharge.
