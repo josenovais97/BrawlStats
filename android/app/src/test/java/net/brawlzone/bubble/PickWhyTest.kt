@@ -8,14 +8,15 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PickWhyTest {
+    /** Best first; 7 is seventh but within three points of the best, 8 is losing. */
     private val list = listOf(
         Option(1, 0.58, map = 0.56),
-        Option(2, 0.57, map = 0.54),
-        Option(3, 0.56, map = 0.53),
-        Option(4, 0.555, map = 0.52),
-        Option(5, 0.55, map = 0.51),
-        Option(6, 0.54, map = 0.50),
-        Option(7, 0.53, map = 0.50),
+        Option(2, 0.575, map = 0.54),
+        Option(3, 0.57, map = 0.53),
+        Option(4, 0.565, map = 0.52),
+        Option(5, 0.56, map = 0.51),
+        Option(6, 0.555, map = 0.50),
+        Option(7, 0.552, map = 0.50),
         Option(8, 0.49, map = 0.48),
     )
 
