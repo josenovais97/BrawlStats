@@ -9,7 +9,7 @@ the panel. There is no game here: the test build's backdrop screen
 with the player names scrambled, and the screen is set to that screenshot's
 own size so the capture is the picture. Results in out/result.txt.
 """
-import json, os, re, subprocess, time
+import json, os, re, subprocess, time, urllib.request
 from xml.etree import ElementTree as ET
 
 PKG = 'net.brawlzone.bubble.test'
@@ -408,8 +408,45 @@ shot('08_new_draft')
 sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map Undermine")
 time.sleep(6)
 shot('08a_you')
+
+# 2.6: a word on the brawler the player is about to lock, on this board (the site's numbers, as the bar asks them).
+OUT_D = json.load(open(f'{HERE}/outdraft-mythic.json'))
+ALL_B = [x['id'] if isinstance(x, dict) else x for x in OUT_D['brawlers']]
+row = OUT_D['vs'][ALL_B.index(SPIKE)]
+free = sorted((i for i in ALL_B if i not in MYTHIC), key=lambda i: row[ALL_B.index(i)])
+BEST, HARD = 16000031, free[0]
+try:
+    q2 = f'map=Undermine&rank=mythic&allies={LILY},{BROCK}&enemies={RICO}&bans={HANK},{EDGAR},{MICO},{PIERCE},{PEARL},{GROM}&n=60'
+    req = urllib.request.Request(f'https://brawlzone.net/api/v1/draft-suggest?{q2}', headers={'User-Agent': 'BrawlZoneBubble'})
+    P2 = json.load(urllib.request.urlopen(req, timeout=20))['picks']
+    BEST = next(p['brawlerId'] for p in P2 if p['brawlerId'] != SPIKE)
+    say('08 board, best first', [(round(p['total'], 3), p['brawlerId']) for p in P2[:5]], 'Spike', next((round(p['total'], 3) for p in P2 if p['brawlerId'] == SPIKE), None))
+except Exception as e:
+    say('site not reached for the 08 board:', e)
+# The best pick by the numbers: "Good pick" (green).
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map Undermine --es mine {BEST}")
+time.sleep(6)
+shot('08d_good')
+# The brawler they win with, close to the best: "You win 13 of 20" (gold).
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map Undermine --es mine {GOOD}")
+time.sleep(6)
+shot('08e_yours')
+# The bans: the enemy brawler they lose to most comes second, "Beats you 5 of 8" (red).
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes none --es map Undermine --es banning 1")
+time.sleep(6)
+shot('08f_bans')
+# Spike against the enemy that beats it hardest: "<name> counters it" (red, the site's losesTo).
+say('hardest on Spike', HARD, row[ALL_B.index(HARD)])
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {HARD} --es map Undermine --es mine {SPIKE}")
+time.sleep(6)
+shot('08g_countered')
+# Back to the board of 08a, for the rank badge.
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map Undermine --es mine {SPIKE}")
+time.sleep(6)
+
 # The bar's rank badge: a tap shows the ranks, a tap on one asks again and shows its badge.
-adb('shell', 'input', 'tap', '764', '675')
+# The bar starts at 0.80 of the game's height since 2.6 (it was 1.045), so both taps are 176 px left of where they were.
+adb('shell', 'input', 'tap', '600', '675')
 time.sleep(2)
 shot('08a_ranks')
 ns = texts('08a_ranks')
@@ -418,17 +455,13 @@ chip = find(ns, 'Legendary')
 if chip is not None:
     tap_node(chip, wait=6)
 else:
-    sh('input tap 1030 675')
+    sh('input tap 854 675')
     time.sleep(6)
 shot('08a_chosen')
 chosen = sh(f'run-as {PKG} cat shared_prefs/brawlzone-reader.xml')
 result('a rank chosen on the bar is kept', '"rank-chosen">' in chosen, chosen[-300:].replace('\n', ' '))
 
 # The match plan, with all six in: the player's hardest two and easiest enemy, in the kept numbers.
-OUT_D = json.load(open(f'{HERE}/outdraft-mythic.json'))
-ALL_B = [x['id'] if isinstance(x, dict) else x for x in OUT_D['brawlers']]
-row = OUT_D['vs'][ALL_B.index(SPIKE)]
-free = sorted((i for i in ALL_B if i not in MYTHIC), key=lambda i: row[ALL_B.index(i)])
 say('plan enemies', [(i, row[ALL_B.index(i)]) for i in (free[0], free[1], free[-1])])
 sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {free[0]},{free[1]},{free[-1]} --es map Undermine")
 time.sleep(12)
