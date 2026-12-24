@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server';
 import { errorResponse, okResponse } from '@/lib/route-helpers';
 import { bracketBySlug } from '@/lib/rank-brackets';
 import {
+  type CounterScore,
   RANKED_MAP_WINDOW_DAYS,
   getAllyScores,
   getBracketMapPicks,
@@ -44,6 +45,27 @@ const MOST = 60;
 
 /** Guards the query: a draft has three enemies and two team-mates, plus bans. */
 const MAX_IDS = 12;
+
+/**
+ * The Bubble's reason under a pick (2.6): the one enemy it beats hardest and
+ * the one team-mate it fits best. Each edge is shrunk toward zero by its
+ * sample, as the safe picks' are, so one thinly measured matchup does not name
+ * itself. Null when nothing named is on its side.
+ */
+const REASON_SHRINK = 60;
+
+type Named = readonly (readonly [number, Map<number, CounterScore>])[];
+
+function strongest(named: Named, brawlerId: number): { brawlerId: number; edge: number } | null {
+  let top: { brawlerId: number; edge: number } | null = null;
+  for (const [other, scores] of named) {
+    const score = scores.get(brawlerId);
+    if (!score || score.decidedSampleSize <= 0) continue;
+    const edge = (score.edge * score.decidedSampleSize) / (score.decidedSampleSize + REASON_SHRINK);
+    if (edge > 0 && (!top || edge > top.edge)) top = { brawlerId: other, edge: Math.round(edge * 10000) / 10000 };
+  }
+  return top;
+}
 
 function ids(raw: string | null): number[] {
   if (!raw) return [];
@@ -88,6 +110,16 @@ export async function GET(request: NextRequest) {
     const map = rankMap ?? maps.find((m) => m.mapName === mapName) ?? maps[0];
     if (!map) return okResponse({ mapName, picks: [] });
 
+    /*
+     * One named brawler at a time, for the reasons. The matrices are cached by
+     * the calls above, so these are sums in memory, not queries.
+     */
+    const empty = new Map<number, CounterScore>();
+    const [perEnemy, perAlly] = await Promise.all([
+      Promise.all(enemies.map(async (id) => [id, await getCounterScores([id], 21, bracket).catch(() => empty)] as const)),
+      Promise.all(allies.map(async (id) => [id, await getAllyScores([id], 21, bracket).catch(() => empty)] as const)),
+    ]);
+
     const picks = map.picks
       .filter((pick) => !taken.has(pick.brawlerId))
       .map((pick) => {
@@ -100,6 +132,8 @@ export async function GET(request: NextRequest) {
           battles: pick.decidedSampleSize,
           counterEdge: counter?.edge ?? null,
           allyEdge: synergy?.edge ?? null,
+          beats: strongest(perEnemy, pick.brawlerId),
+          fits: strongest(perAlly, pick.brawlerId),
           /*
            * Simply added, and that is deliberate.
            *
