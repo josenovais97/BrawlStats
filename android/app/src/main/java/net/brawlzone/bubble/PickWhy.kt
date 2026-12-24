@@ -39,6 +39,19 @@ internal object PickWhy {
     const val STRONG = 0.52
 
     /**
+     * Whether a reason still holds once the board changed, before the new
+     * numbers come: a counter needs that enemy still in, a fit that team-mate,
+     * the safest pick an enemy side nobody has picked on yet. The bar drops the
+     * others at once (owner: "the picks need to be always updating").
+     */
+    fun holds(why: Why?, enemies: Collection<Int>, allies: Collection<Int>): Boolean = when (why?.kind) {
+        null, Kind.MAP, Kind.YOURS -> true
+        Kind.COUNTERS -> why.who in enemies
+        Kind.FITS -> why.who in allies
+        Kind.SAFEST -> enemies.isEmpty()
+    }
+
+    /**
      * The picks in the bar's order with their reasons. [shown]: best first, what
      * the bar would show; [all]: every pick still open that the player can
      * field, for theirs to come from beyond the first few; [best]: the

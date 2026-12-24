@@ -109,9 +109,11 @@ internal class DraftStrip(
         val same = !b.asks(a.board)
         // A choice changed to another of the picks: its number is known already.
         val own = (listOfNotNull(a.mine) + a.picks).firstOrNull { it.id == b.mine && it.id !in b.gone }
+        // 2.6: a reason about a brawler who is no longer there goes now, not with the next numbers.
+        fun fresh(f: DraftHelp.Face) = if (PickWhy.holds(f.why, b.enemies, b.allies)) f else DraftHelp.Face(f.id, f.name, f.rate, f.art)
         show(
             DraftHelp.Answer(
-                b, a.picks.filter { it.id !in gone }, a.bans.filter { it.id !in gone }, a.chance.takeIf { same }, a.maps, a.plan.takeIf { same },
+                b, a.picks.filter { it.id !in gone }.map(::fresh), a.bans.filter { it.id !in gone }, a.chance.takeIf { same }, a.maps, a.plan.takeIf { same },
                 mine = own, rank = a.rank, badge = a.badge, ranks = a.ranks,
             ),
             screenW,
