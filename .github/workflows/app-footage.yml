@@ -8,13 +8,13 @@ name: App footage
 
 on:
   push:
-    branches: [app-250-foot]
+    branches: [app-260-foot]
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-250-foot
+  group: app-260-foot
   cancel-in-progress: true
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: google_apis_playstore, script: reader250.py, tag: app-250-foot-shots, apk: bubble-next-250 }
+          - { image: google_apis_playstore, script: reader260.py, tag: app-260-foot-shots, apk: bubble-wip-260 }
     steps:
       - uses: actions/checkout@v5
 
