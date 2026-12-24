@@ -189,6 +189,20 @@ UNDER = next(m for m in OD['maps'] if m['k'] == 'Undermine')
 GONE = {RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS}
 OPEN = sorted(((r, i) for i, r in zip(UNDER['pool'], UNDER['rate']) if i not in GONE), reverse=True)
 GOOD = next((i for r, i in OPEN[3:] if r >= OPEN[0][0] - 30 and r >= 500), OPEN[1][1])
+# The bar takes the site's numbers when it reaches it (it did on 2026-12-24), and those differ from
+# Outdraft's: the same question the app asks (Shade is the player's own row), and the lowest of the
+# first six within three points of the best, so it is seen moving up beside it.
+try:
+    import urllib.request
+    q = f'map=Undermine&rank=mythic&allies={MORTIS},{FROGS}&bans={RICO},{EDGAR},{EMZ},{LUMI}&n=60'
+    req = urllib.request.Request(f'https://brawlzone.net/api/v1/draft-suggest?{q}', headers={'User-Agent': 'BrawlZoneBubble'})
+    SITE = [(p['total'], p['brawlerId']) for p in json.load(urllib.request.urlopen(req, timeout=20))['picks'] if p['brawlerId'] not in GONE][:6]
+    near = [i for t, i in SITE[1:] if t >= SITE[0][0] - 0.03 and t >= 0.5]
+    if near:
+        GOOD = near[-1]
+    say('site picks', SITE, 'trophy brawler from them:', bool(near))
+except Exception as e:
+    say('site not reached for the trophy brawler:', e)
 json.dump({'tag': '00000', 'p': [b['id'] for b in OD['brawlers']], 'f': [], 't': {str(GOOD): 900, str(MORTIS): 400}}, open('roster.json', 'w'))
 put('roster.json', 'files/roster.json')
 say('trophy brawler', GOOD, 'open here, best first', OPEN[:7])
