@@ -44,11 +44,14 @@ internal object PickWhy {
      * the safest pick an enemy side nobody has picked on yet. The bar drops the
      * others at once (owner: "the picks need to be always updating").
      */
-    fun holds(why: Why?, enemies: Collection<Int>, allies: Collection<Int>): Boolean = when (why?.kind) {
-        null, Kind.MAP, Kind.YOURS -> true
-        Kind.COUNTERS -> why.who in enemies
-        Kind.FITS -> why.who in allies
-        Kind.SAFEST -> enemies.isEmpty()
+    fun holds(why: Why?, enemies: Collection<Int>, allies: Collection<Int>): Boolean {
+        if (why == null) return true
+        return when (why.kind) {
+            Kind.MAP, Kind.YOURS -> true
+            Kind.COUNTERS -> why.who in enemies
+            Kind.FITS -> why.who in allies
+            Kind.SAFEST -> enemies.isEmpty()
+        }
     }
 
     /**

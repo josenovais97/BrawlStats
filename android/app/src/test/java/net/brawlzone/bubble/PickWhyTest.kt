@@ -4,7 +4,9 @@ import net.brawlzone.bubble.PickWhy.Kind
 import net.brawlzone.bubble.PickWhy.Option
 import net.brawlzone.bubble.PickWhy.Why
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PickWhyTest {
@@ -82,6 +84,21 @@ class PickWhyTest {
         // No map number worth naming: no map reason.
         val weak = list.map { it.copy(map = 0.50) }
         assertNull(why(PickWhy.choose(weak.take(6), weak, emptyList(), null, 6), 1))
+    }
+
+    @Test
+    fun aReasonGoesTheMomentItStopsHolding() {
+        assertTrue(PickWhy.holds(Why(Kind.COUNTERS, 40), listOf(40, 41), emptyList()))
+        // The enemy read as 40 was someone else: no more "Counters" him.
+        assertFalse(PickWhy.holds(Why(Kind.COUNTERS, 40), listOf(41), emptyList()))
+        assertTrue(PickWhy.holds(Why(Kind.FITS, 50), emptyList(), listOf(50)))
+        assertFalse(PickWhy.holds(Why(Kind.FITS, 50), emptyList(), listOf(51)))
+        // Safest only while the enemy has picked nobody.
+        assertTrue(PickWhy.holds(Why(Kind.SAFEST), emptyList(), listOf(51)))
+        assertFalse(PickWhy.holds(Why(Kind.SAFEST), listOf(40), emptyList()))
+        assertTrue(PickWhy.holds(Why(Kind.MAP), listOf(40), listOf(50)))
+        assertTrue(PickWhy.holds(Why(Kind.YOURS), listOf(40), listOf(50)))
+        assertTrue(PickWhy.holds(null, listOf(40), listOf(50)))
     }
 
     @Test
