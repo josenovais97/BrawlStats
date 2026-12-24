@@ -137,8 +137,14 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val all = Http.get("${Http.SITE}/api/v1/draft-suggest?$q").takeIf { it.code == 200 }?.body?.let { body ->
             runCatching { read(JSONObject(body)) }.getOrNull()
         }?.takeIf { it.options.isNotEmpty() } ?: offline(map)?.let { (d, b) ->
-            // Away from the network: the numbers Outdraft keeps, without reasons.
-            Left(b.pool.map { PickWhy.Option(it, Outdraft.worth(d, b, it, board.enemies)) }.sortedByDescending { it.total }, emptyList())
+            // Away from the network: the numbers Outdraft keeps, its map rates and matchups giving the reasons they can.
+            Left(
+                b.pool.map { id ->
+                    val beats = board.enemies.maxByOrNull { d.edge(id, it) }?.takeIf { d.edge(id, it) > 0 }
+                    PickWhy.Option(id, Outdraft.worth(d, b, id, board.enemies), map = b.rate[id], beats = beats ?: 0, beatsBy = beats?.let { d.edge(id, it) } ?: 0.0)
+                }.sortedByDescending { it.total },
+                emptyList(),
+            )
         } ?: Left(emptyList(), emptyList())
         return Left(all.options.filter { it.id !in board.gone }, all.safe.filter { it !in board.gone })
     }
