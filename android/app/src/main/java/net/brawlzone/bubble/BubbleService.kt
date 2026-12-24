@@ -777,11 +777,17 @@ class BubbleService : Service() {
             // 2.4, test build: the map list the panel sends, for a phone that cannot load the panel.
             ACTION_TEST_MAPS -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
                 intent?.getStringExtra("json")?.takeIf { it.length <= 20_000 }?.let { reader.setMaps(it) }
-                // The emulator check has no draft with all six in: the one on screen, with these enemies and this map.
+                // The emulator check has no draft with all six in: the one on screen, with these enemies ("none": no
+                // enemy yet) and this map; since 2.6 also another brawler of the player's ("mine"), or the bans ("banning" 1).
                 intent?.getStringExtra("foes")?.let { ids ->
                     draftNow?.let { b ->
                         val foes = ids.split(',').mapNotNull { it.toIntOrNull() }
-                        onDraft(b.copy(enemies = foes, map = intent.getStringExtra("map") ?: b.map, banning = false))
+                        onDraft(
+                            b.copy(
+                                enemies = foes, map = intent.getStringExtra("map") ?: b.map, banning = intent.getStringExtra("banning") == "1",
+                                mine = intent.getStringExtra("mine")?.toIntOrNull() ?: b.mine,
+                            ),
+                        )
                     }
                 }
                 // The emulator check cannot open the app's own pages from outside.

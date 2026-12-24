@@ -23,11 +23,6 @@ import {
  * Bubble asks for more since 2.5, to leave out the ones the player does not
  * have and still show a full list.
  *
- * `mine` (optional, one brawler id, 2.6) is the brawler the player is about to
- * lock: it comes back as `mine`, scored like the picks, wherever it stands, so
- * the Bubble can say a word on it ("Good pick", "Rico counters it") even when
- * it is far down the list.
- *
  * What to pick, given a map and who has already been taken.
  *
  * The same three numbers the site's draft helper adds up — the brawler's
@@ -97,7 +92,6 @@ export async function GET(request: NextRequest) {
     const bracket = bracketBySlug(params.get('rank'))?.id;
     const asked = Number(params.get('n'));
     const count = Number.isInteger(asked) && asked > 0 ? Math.min(asked, MOST) : RETURN;
-    const mine = ids(params.get('mine'))[0];
 
     /*
      * The map first, because it is the floor everything else adjusts. `only`
@@ -130,7 +124,7 @@ export async function GET(request: NextRequest) {
       Promise.all(allies.map(async (id) => [id, await getAllyScores([id], 21, bracket).catch(() => empty)] as const)),
     ]);
 
-    const scored = map.picks
+    const picks = map.picks
       .filter((pick) => !taken.has(pick.brawlerId))
       .map((pick) => {
         const counter = counters.get(pick.brawlerId);
@@ -156,8 +150,8 @@ export async function GET(request: NextRequest) {
           total: pick.score + (counter?.edge ?? 0) + (synergy?.edge ?? 0),
         };
       })
-      .sort((a, b) => b.total - a.total);
-    const picks = scored.slice(0, count);
+      .sort((a, b) => b.total - a.total)
+      .slice(0, count);
 
     /*
      * Safe first picks, only while the enemy has picked nothing: once they
@@ -169,10 +163,7 @@ export async function GET(request: NextRequest) {
         ? await getSafePicks(map.picks.filter((p) => !taken.has(p.brawlerId)), bracket).catch(() => [])
         : [];
 
-    return okResponse(
-      { mapName: map.mapName, mode: map.mode, picks, safe, mine: mine ? (scored.find((p) => p.brawlerId === mine) ?? null) : null },
-      300,
-    );
+    return okResponse({ mapName: map.mapName, mode: map.mode, picks, safe }, 300);
   } catch (error) {
     return errorResponse(error);
   }
