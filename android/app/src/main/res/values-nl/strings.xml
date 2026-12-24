@@ -1315,4 +1315,13 @@
     <string name="form_note">Elk punt is je winstpercentage over %1$d potjes op rij.</string>
     <string name="battles_own_bans">Als jij ze blokkeert</string>
     <string name="reader_rank_body">De keuzes en bans op de balk komen uit potjes op deze rang.</string>
+    <string name="why_counters">Sterk tegen %1$s</string>
+    <string name="why_safest">Veiligste keuze</string>
+    <string name="why_fits">Past bij %1$s</string>
+    <string name="why_map">Sterk op deze map</string>
+    <string name="why_yours">Hier ben je goed in</string>
+    <string name="reader_led">Leest de draft</string>
+    <string name="news_led">Een oranje lampje op de bubbel terwijl hij je draft leest</string>
+    <string name="news_why">Een reden onder elke pick, zoals Sterk tegen Gigi of Veiligste keuze</string>
+    <string name="news_yours">Je beste brawlers verschijnen als ze goed zijn op de map</string>
 </resources>

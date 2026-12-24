@@ -1315,4 +1315,13 @@
     <string name="form_note">Mỗi điểm là tỷ lệ thắng của bạn trong %1$d trận liên tiếp.</string>
     <string name="battles_own_bans">Khi bạn cấm họ</string>
     <string name="reader_rank_body">Lựa chọn và cấm trên thanh lấy từ các trận ở hạng này.</string>
+    <string name="why_counters">Khắc chế %1$s</string>
+    <string name="why_safest">Lựa chọn an toàn nhất</string>
+    <string name="why_fits">Hợp với %1$s</string>
+    <string name="why_map">Mạnh ở bản đồ này</string>
+    <string name="why_yours">Bạn chơi tốt con này</string>
+    <string name="reader_led">Đang đọc lượt cấm chọn</string>
+    <string name="news_led">Đèn cam trên bong bóng khi nó đọc lượt cấm chọn của bạn</string>
+    <string name="news_why">Lý do dưới mỗi lựa chọn, như Khắc chế Gigi hay Lựa chọn an toàn nhất</string>
+    <string name="news_yours">Brawler giỏi nhất của bạn hiện ra khi chúng mạnh ở bản đồ</string>
 </resources>

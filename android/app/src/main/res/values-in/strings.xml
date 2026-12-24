@@ -1315,4 +1315,13 @@
     <string name="form_note">Setiap titik adalah persentase menangmu dalam %1$d pertandingan berturut-turut.</string>
     <string name="battles_own_bans">Saat kamu memblokir mereka</string>
     <string name="reader_rank_body">Pilihan dan ban di bilah berasal dari pertandingan di rank ini.</string>
+    <string name="why_counters">Counter %1$s</string>
+    <string name="why_safest">Pilihan teraman</string>
+    <string name="why_fits">Cocok dengan %1$s</string>
+    <string name="why_map">Kuat di map ini</string>
+    <string name="why_yours">Kamu jago pakai ini</string>
+    <string name="reader_led">Membaca draft</string>
+    <string name="news_led">Lampu oranye di gelembung saat sedang membaca draft-mu</string>
+    <string name="news_why">Alasan di bawah tiap pilihan, seperti Counter Gigi atau Pilihan teraman</string>
+    <string name="news_yours">Brawler terbaikmu muncul saat mereka bagus di map ini</string>
 </resources>

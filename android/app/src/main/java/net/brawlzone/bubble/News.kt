@@ -25,7 +25,9 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 73
+    private const val WRITTEN_FOR = 74
+    /** 2.5's versionCode: whoever comes from before it gets 2.5's lines under 2.6's. */
+    private const val STRIP_CAME = 73
     /** 2.4's versionCode: whoever comes from before it gets 2.3's lines under 2.5's. */
     private const val READER_CAME = 72
     /** 2.2's versionCode: whoever comes from before it gets 2.2's lines under 2.3's. */
@@ -38,12 +40,17 @@ object News {
         val older = from < LEVELS_CAME
         val before22 = from < LINES_CAME
         val before24 = from < READER_CAME
+        val before25 = from < STRIP_CAME
         return listOfNotNull(
+            // 2.6 (2026-12-24): a reason under each pick, the brawler they are good with, the reading light.
+            Triple(R.drawable.fk_draft, context.getString(R.string.news_why), true),
+            Triple(R.drawable.ic_brawlers, context.getString(R.string.news_yours), true),
+            Triple(R.drawable.shortcut_bubble, context.getString(R.string.news_led), true),
             // 2.5 (2026-12-23): the reader works on every phone and shows its picks in the game; the map guide.
-            Triple(R.drawable.pin_angry, context.getString(R.string.news_stuck), false),
-            Triple(R.drawable.fk_draft, context.getString(R.string.news_reader), true),
-            Triple(R.drawable.fk_target, context.getString(R.string.news_plan), true),
-            Triple(R.drawable.fk_map, context.getString(R.string.news_guide), false),
+            Triple(R.drawable.pin_angry, context.getString(R.string.news_stuck), false).takeIf { before25 },
+            Triple(R.drawable.fk_draft, context.getString(R.string.news_reader), true).takeIf { before25 },
+            Triple(R.drawable.fk_target, context.getString(R.string.news_plan), true).takeIf { before25 },
+            Triple(R.drawable.fk_map, context.getString(R.string.news_guide), false).takeIf { before25 },
             // 2.3 (2026-12-17).
             Triple(R.drawable.fk_up, context.getString(R.string.news_rankup), false).takeIf { before24 },
             Triple(R.drawable.fk_supporter, context.getString(R.string.rankup_gold), true).takeIf { before24 },

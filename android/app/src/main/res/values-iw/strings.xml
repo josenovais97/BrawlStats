@@ -1315,4 +1315,13 @@
     <string name="form_note">כל נקודה היא אחוז הניצחונות שלכם ב-%1$d משחקים ברצף.</string>
     <string name="battles_own_bans">כשאתם פוסלים אותם</string>
     <string name="reader_rank_body">הבחירות והחסימות בסרגל מגיעות ממשחקים בדרגה הזו.</string>
+    <string name="why_counters">חזק נגד %1$s</string>
+    <string name="why_safest">הבחירה הבטוחה</string>
+    <string name="why_fits">מתאים עם %1$s</string>
+    <string name="why_map">חזק במפה הזאת</string>
+    <string name="why_yours">החוזקה שלך</string>
+    <string name="reader_led">קורא את הדראפט</string>
+    <string name="news_led">נורה כתומה על הבועה בזמן שהיא קוראת את הדראפט</string>
+    <string name="news_why">סיבה מתחת לכל בחירה, כמו חזק נגד Gigi או הבחירה הבטוחה</string>
+    <string name="news_yours">הבראולרים הכי טובים שלך מופיעים כשהם טובים במפה</string>
 </resources>

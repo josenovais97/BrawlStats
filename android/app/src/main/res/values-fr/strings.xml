@@ -1315,4 +1315,13 @@
     <string name="form_note">Chaque point est ton taux de victoire sur %1$d matchs d’affilée.</string>
     <string name="battles_own_bans">Quand tu les bannis</string>
     <string name="reader_rank_body">Les choix et bannissements de la barre viennent de matchs à ce rang.</string>
+    <string name="why_counters">Bon contre %1$s</string>
+    <string name="why_safest">Choix le plus sûr</string>
+    <string name="why_fits">Va bien avec %1$s</string>
+    <string name="why_map">Fort sur cette carte</string>
+    <string name="why_yours">Ton point fort</string>
+    <string name="reader_led">Lecture du draft</string>
+    <string name="news_led">Une lumière orange sur la bulle pendant qu’elle lit ton draft</string>
+    <string name="news_why">Une raison sous chaque choix, comme Bon contre Gigi ou Choix le plus sûr</string>
+    <string name="news_yours">Tes meilleurs brawlers apparaissent quand ils sont bons sur la carte</string>
 </resources>

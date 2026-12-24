@@ -1315,4 +1315,13 @@
     <string name="form_note">各点は連続%1$d試合の勝率です。</string>
     <string name="battles_own_bans">自分が使用禁止にしたとき</string>
     <string name="reader_rank_body">バーのピックとBANは、このランクの試合から出しています。</string>
+    <string name="why_counters">%1$sに強い</string>
+    <string name="why_safest">いちばん安全</string>
+    <string name="why_fits">%1$sと好相性</string>
+    <string name="why_map">このマップで強い</string>
+    <string name="why_yours">得意キャラ</string>
+    <string name="reader_led">ドラフトを読み取り中</string>
+    <string name="news_led">ドラフトを読み取っている間、バブルにオレンジのランプ</string>
+    <string name="news_why">各ピックの下に理由：「Gigiに強い」「いちばん安全」など</string>
+    <string name="news_yours">得意キャラがそのマップで強ければ候補に出ます</string>
 </resources>

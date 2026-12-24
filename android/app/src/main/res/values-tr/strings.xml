@@ -1315,4 +1315,13 @@
     <string name="form_note">Her nokta, art arda %1$d maçtaki galibiyet oranın.</string>
     <string name="battles_own_bans">Sen yasakladığında</string>
     <string name="reader_rank_body">Çubuktaki seçimler ve yasaklar bu rütbedeki maçlardan gelir.</string>
+    <string name="why_counters">%1$s karşısında güçlü</string>
+    <string name="why_safest">En güvenli seçim</string>
+    <string name="why_fits">%1$s ile uyumlu</string>
+    <string name="why_map">Bu haritada güçlü</string>
+    <string name="why_yours">Bunda iyisin</string>
+    <string name="reader_led">Draft okunuyor</string>
+    <string name="news_led">Baloncuk draftını okurken turuncu bir ışık yanar</string>
+    <string name="news_why">Her seçimin altında bir neden: Gigi karşısında güçlü, En güvenli seçim gibi</string>
+    <string name="news_yours">En iyi savaşçıların haritada iyiyse karşına çıkar</string>
 </resources>

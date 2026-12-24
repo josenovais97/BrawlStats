@@ -1315,4 +1315,13 @@
     <string name="form_note">Cada punto es tu porcentaje de victorias en %1$d partidas seguidas.</string>
     <string name="battles_own_bans">Cuando los bloqueas tú</string>
     <string name="reader_rank_body">Las selecciones y los bloqueos de la barra salen de partidas de este rango.</string>
+    <string name="why_counters">Bueno contra %1$s</string>
+    <string name="why_safest">Elección más segura</string>
+    <string name="why_fits">Combina con %1$s</string>
+    <string name="why_map">Fuerte en este mapa</string>
+    <string name="why_yours">Se te da bien</string>
+    <string name="reader_led">Leyendo el draft</string>
+    <string name="news_led">Una luz naranja en la burbuja mientras lee tu draft</string>
+    <string name="news_why">Un motivo bajo cada elección, como Bueno contra Gigi o Elección más segura</string>
+    <string name="news_yours">Tus mejores brawlers aparecen cuando son buenos en el mapa</string>
 </resources>

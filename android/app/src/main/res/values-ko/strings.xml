@@ -1315,4 +1315,13 @@
     <string name="form_note">각 점은 연속 %1$d경기의 승률이에요.</string>
     <string name="battles_own_bans">내가 금지했을 때</string>
     <string name="reader_rank_body">바의 추천 픽과 밴은 이 랭크의 경기를 바탕으로 합니다.</string>
+    <string name="why_counters">%1$s 카운터</string>
+    <string name="why_safest">가장 안전한 픽</string>
+    <string name="why_fits">궁합: %1$s</string>
+    <string name="why_map">이 맵에서 강함</string>
+    <string name="why_yours">잘 다루는 브롤러</string>
+    <string name="reader_led">드래프트 읽는 중</string>
+    <string name="news_led">드래프트를 읽는 동안 버블에 주황색 불빛</string>
+    <string name="news_why">픽마다 이유 표시: Gigi 카운터, 가장 안전한 픽 등</string>
+    <string name="news_yours">잘 다루는 브롤러가 그 맵에서 좋으면 함께 추천</string>
 </resources>

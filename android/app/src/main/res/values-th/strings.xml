@@ -1315,4 +1315,13 @@
     <string name="form_note">แต่ละจุดคืออัตราชนะของคุณใน %1$d แมตช์ติดต่อกัน</string>
     <string name="battles_own_bans">เมื่อคุณแบนตัวเหล่านี้</string>
     <string name="reader_rank_body">ตัวเลือกและการแบนบนแถบมาจากแมตช์ในแรงค์นี้</string>
+    <string name="why_counters">แก้ทาง %1$s</string>
+    <string name="why_safest">ปลอดภัยที่สุด</string>
+    <string name="why_fits">เข้ากับ %1$s</string>
+    <string name="why_map">แกร่งในแมพนี้</string>
+    <string name="why_yours">ตัวที่คุณถนัด</string>
+    <string name="reader_led">กำลังอ่านดราฟต์</string>
+    <string name="news_led">ไฟสีส้มบนบับเบิลขณะกำลังอ่านดราฟต์ของคุณ</string>
+    <string name="news_why">มีเหตุผลใต้ตัวเลือก เช่น แก้ทาง Gigi หรือ ปลอดภัยที่สุด</string>
+    <string name="news_yours">บรอว์เลอร์ที่คุณถนัดจะขึ้นมาเมื่อเก่งในแมพนั้น</string>
 </resources>

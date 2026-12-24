@@ -1315,4 +1315,13 @@
     <string name="form_note">Каждая точка: доля побед за %1$d матчей подряд.</string>
     <string name="battles_own_bans">Когда ты их запрещаешь</string>
     <string name="reader_rank_body">Выбор и запреты на панели взяты из матчей этого ранга.</string>
+    <string name="why_counters">Контрит %1$s</string>
+    <string name="why_safest">Надёжнее всех</string>
+    <string name="why_fits">Синергия: %1$s</string>
+    <string name="why_map">Сильный пик на карте</string>
+    <string name="why_yours">Твой конёк</string>
+    <string name="reader_led">Читаю драфт</string>
+    <string name="news_led">Оранжевый огонёк на пузыре, пока он читает твой драфт</string>
+    <string name="news_why">Причина под каждым пиком: Контрит Gigi, Надёжнее всех и другие</string>
+    <string name="news_yours">Твои лучшие бойцы появляются, когда они хороши на карте</string>
 </resources>

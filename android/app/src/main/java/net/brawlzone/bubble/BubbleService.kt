@@ -278,6 +278,9 @@ class BubbleService : Service() {
 
             override fun onStatus(status: DraftReader.Status) {
                 if (status == DraftReader.Status.WAITING) help.warm()
+                // Views on the main thread, whichever thread the status changed on; posts keep their order.
+                val reading = status == DraftReader.Status.DRAFT
+                handler.post { paintReadingLed(reading) }
             }
 
             override fun onBoard(board: DraftReader.Board?) = onDraft(board)
@@ -485,7 +488,10 @@ class BubbleService : Service() {
         val host = bubble as? FrameLayout ?: return
         reviewBadge?.let { host.removeView(it) }
         reviewBadge = null
-        if (reviewPending == null) return
+        if (reviewPending == null) {
+            if (readingOn) paintReadingLed()
+            return
+        }
         host.clipToPadding = false
         host.clipChildren = false
         val size = dp(18)
@@ -509,6 +515,7 @@ class BubbleService : Service() {
         }
         host.addView(dot, lp)
         reviewBadge = dot
+        if (readingOn) paintReadingLed()
     }
 
     /**
@@ -555,6 +562,85 @@ class BubbleService : Service() {
         ).apply { bottomMargin = -dp(5) }
         host.addView(pill, lp)
         sessionBadge = pill
+    }
+
+    /** 2.6: the orange light on the bubble while the draft reader reads a draft. */
+    private var readingLed: View? = null
+    private var readingPulse: ValueAnimator? = null
+    private var readingOn = false
+
+    /**
+     * 2.6 (owner, 2026-12-24: "a small indicator when it's reading the map like
+     * a orange led light"): lit and breathing while the draft reader reads a
+     * draft, out the moment it stops. On the top corner facing the screen, so
+     * it shows with the bubble tucked half off the edge; on the other one when
+     * the result badge has that corner. A view of its own: it stays bright
+     * while the bubble rests and fades.
+     */
+    private fun paintReadingLed(on: Boolean = readingOn) {
+        readingOn = on
+        readingPulse?.cancel()
+        readingPulse = null
+        val host = bubble as? FrameLayout
+        readingLed?.let { led -> (led.parent as? FrameLayout)?.removeView(led) }
+        readingLed = null
+        if (!on || host == null) return
+        val params = bubbleParams ?: return
+        // Absolute sides: the bubble's edge is a place on the screen, whatever the language's direction.
+        val onLeftEdge = params.x + params.width / 2 < screenW / 2
+        val badgeRight = host.layoutDirection != View.LAYOUT_DIRECTION_RTL
+        val right = if (reviewBadge != null && badgeRight == onLeftEdge) !onLeftEdge else onLeftEdge
+        val glowSize = dp(18)
+        val dotSize = dp(10)
+        val glow = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(0x99FF9A1F.toInt())
+            }
+        }
+        val dot = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setGradientType(GradientDrawable.RADIAL_GRADIENT)
+                setGradientRadius(dotSize * 0.62f)
+                setColors(intArrayOf(0xFFFFE6B5.toInt(), 0xFFFF9A1F.toInt(), 0xFFE56500.toInt()))
+                setStroke(dp(1.5), 0xFF050A1F.toInt())
+            }
+        }
+        val led = FrameLayout(this).apply {
+            elevation = dp(10).toFloat()
+            outlineProvider = null
+            contentDescription = str(R.string.reader_led)
+            addView(glow, FrameLayout.LayoutParams(glowSize, glowSize, Gravity.CENTER))
+            addView(dot, FrameLayout.LayoutParams(dotSize, dotSize, Gravity.CENTER))
+        }
+        host.clipToPadding = false
+        host.clipChildren = false
+        host.addView(
+            led,
+            FrameLayout.LayoutParams(glowSize, glowSize, Gravity.TOP or (if (right) Gravity.RIGHT else Gravity.LEFT)).apply {
+                topMargin = -dp(5)
+                if (right) {
+                    rightMargin = -dp(5)
+                } else {
+                    leftMargin = -dp(5)
+                }
+            },
+        )
+        readingLed = led
+        readingPulse = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 650
+            repeatMode = ValueAnimator.REVERSE
+            repeatCount = ValueAnimator.INFINITE
+            addUpdateListener {
+                val v = it.animatedValue as Float
+                glow.alpha = 0.15f + 0.65f * v
+                glow.scaleX = 0.7f + 0.3f * v
+                glow.scaleY = glow.scaleX
+                dot.alpha = 0.75f + 0.25f * v
+            }
+            start()
+        }
     }
 
     /** One pulse: a bounce, and a ring in the result's colour growing out and fading. */
@@ -737,6 +823,8 @@ class BubbleService : Service() {
         runCatching { installWatcher?.let { unregisterReceiver(it) } }
         installWatcher = null
         handler.removeCallbacksAndMessages(null)
+        readingPulse?.cancel()
+        readingPulse = null
         destroyPanel()
         hideCloseTarget()
         bubble?.let { runCatching { windows.removeView(it) } }
@@ -933,7 +1021,10 @@ class BubbleService : Service() {
                             buzz(host, "success")
                             stopSelf()
                         }
-                        dragging -> snapToEdge(host, params)
+                        dragging -> {
+                            snapToEdge(host, params)
+                            if (readingOn) paintReadingLed()
+                        }
                         else -> {
                             buzz(host)
                             togglePanel()
@@ -958,6 +1049,8 @@ class BubbleService : Service() {
                 paintSessionBadge(runCatching { Review.session(this) }.getOrNull())
                 // 1.48: the streak look, back on above the (re)built bubble.
                 applyStreak(runCatching { Review.streak(this) }.getOrNull(), force = true)
+                // 2.6: and the reading light, if a draft is being read.
+                paintReadingLed()
             }
             .onFailure {
                 bubble = null

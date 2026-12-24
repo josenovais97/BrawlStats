@@ -1315,4 +1315,13 @@
     <string name="form_note">每個點是你連續 %1$d 場比賽的勝率。</string>
     <string name="battles_own_bans">你禁用他們時</string>
     <string name="reader_rank_body">提示列上的選擇和禁用來自這個段位的對戰。</string>
+    <string name="why_counters">克制%1$s</string>
+    <string name="why_safest">最穩的選擇</string>
+    <string name="why_fits">和%1$s很搭</string>
+    <string name="why_map">這張地圖強勢</string>
+    <string name="why_yours">你的拿手英雄</string>
+    <string name="reader_led">正在讀取選角</string>
+    <string name="news_led">讀取選角時，懸浮球上會亮起橘色小燈</string>
+    <string name="news_why">每個選擇下面都有理由，例如克制Gigi、最穩的選擇</string>
+    <string name="news_yours">你的拿手英雄在這張地圖表現好時也會推薦</string>
 </resources>

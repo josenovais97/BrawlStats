@@ -1315,4 +1315,13 @@
     <string name="form_note">Jokainen piste on voittoprosenttisi %1$d peräkkäisessä ottelussa.</string>
     <string name="battles_own_bans">Kun estät heidät</string>
     <string name="reader_rank_body">Palkin valinnat ja estot tulevat tämän tason otteluista.</string>
+    <string name="why_counters">Vahva vs. %1$s</string>
+    <string name="why_safest">Varmin valinta</string>
+    <string name="why_fits">Sopii yhteen: %1$s</string>
+    <string name="why_map">Vahva tällä kartalla</string>
+    <string name="why_yours">Hallitset tämän</string>
+    <string name="reader_led">Luen draftia</string>
+    <string name="news_led">Oranssi valo kuplassa, kun se lukee draftiasi</string>
+    <string name="news_why">Syy jokaisen valinnan alla, kuten Vahva vs. Gigi tai Varmin valinta</string>
+    <string name="news_yours">Parhaat rämäpääsi näkyvät, kun ne ovat hyviä kartalla</string>
 </resources>

@@ -1315,4 +1315,13 @@
     <string name="form_note">كل نقطة هي نسبة فوزك في %1$d مباريات متتالية.</string>
     <string name="battles_own_bans">عندما تحظرهم</string>
     <string name="reader_rank_body">الاختيارات والحظر في الشريط مأخوذة من مباريات هذه الرتبة.</string>
+    <string name="why_counters">يتفوق على %1$s</string>
+    <string name="why_safest">الخيار الأكثر أمانًا</string>
+    <string name="why_fits">ينسجم مع %1$s</string>
+    <string name="why_map">قوي في هذه الخريطة</string>
+    <string name="why_yours">أنت ماهر به</string>
+    <string name="reader_led">جارٍ قراءة الاختيار</string>
+    <string name="news_led">ضوء برتقالي على الفقاعة أثناء قراءة الاختيار</string>
+    <string name="news_why">سبب تحت كل اختيار، مثل يتفوق على Gigi أو الخيار الأكثر أمانًا</string>
+    <string name="news_yours">أفضل أبطالك يظهرون عندما يكونون أقوياء في الخريطة</string>
 </resources>

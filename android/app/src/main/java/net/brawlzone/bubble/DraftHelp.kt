@@ -17,7 +17,11 @@ import java.util.concurrent.Executors
  */
 internal class DraftHelp(context: Context, private val main: Handler, private val onAnswer: (Answer) -> Unit) {
 
-    class Face(val id: Int, val name: String, val rate: Double, val art: Bitmap?)
+    /** [why]: what the bar says under it (2.6), [whyName] the brawler that names. */
+    class Face(val id: Int, val name: String, val rate: Double, val art: Bitmap?, val why: PickWhy.Why? = null, val whyName: String = "")
+
+    /** The picks left, best first, and the site's safest first picks (only while the enemy has shown nothing). */
+    private class Left(val options: List<PickWhy.Option>, val safe: List<Int>)
 
     /** The match plan: who is hard on the player's brawler, who is easy, and its build's pictures. */
     class Plan(val hard: List<Face>, val easy: List<Face>, val build: List<Face>) {
@@ -107,12 +111,19 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         // The game shows the brawler the player is only looking at ("PICK?") as it shows a locked one, so theirs
         // counts as still open, and stays in the list. Six in: nothing left to pick, only how it stands.
         val open = board.allies.size < 3 && team.size + board.enemies.size < 6
-        val left = if (open) picks(board, key, board.allies) else emptyList()
+        val left = if (open) picks(board, key, board.allies) else Left(emptyList(), emptyList())
         // Their own choice stands first, with what it is worth; the others after it.
         // A brawler too few play here has no number: it is still theirs, shown without one.
-        val own = board.mine?.takeIf { open && it !in board.gone }?.let { m -> faces(listOf(left.firstOrNull { it.first == m } ?: (m to UNKNOWN))).first() }
-        val picks = faces((if (DraftReader.ownOnly(app)) mineOf(left) else left).filter { it.first != board.mine })
-        val worth = mineOf(left).toMap()
+        val own = board.mine?.takeIf { open && it !in board.gone }?.let { m -> faces(listOf(m to (left.options.firstOrNull { it.id == m }?.total ?: UNKNOWN))).first() }
+        val theirs = mineOf(left.options).filter { it.id != board.mine }
+        val shown = if (DraftReader.ownOnly(app)) theirs else left.options.filter { it.id != board.mine }
+        // 2.6: a reason under each pick, and the brawler they are good with beside the best one (PickWhy).
+        val chosen = PickWhy.choose(
+            shown.take(SHOWN), theirs, Owned.last(app)?.best(PickWhy.TOP).orEmpty(),
+            left.safe.firstOrNull { s -> shown.any { it.id == s } }, SHOWN,
+        )
+        val picks = faces(chosen.map { it.first.id to it.first.total }, chosen.mapNotNull { (o, w) -> w?.let { o.id to it } }.toMap())
+        val worth = mineOf(left.options).associate { it.id to it.total }
         send(answer(picks, worth = worth, own = own))
         if (mine != ticket || team.isEmpty() || board.enemies.isEmpty()) return
         val chance = chance(board, key, team)
@@ -121,23 +132,42 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         plan(key, board.mine, board.enemies)?.let { send(answer(chance = chance, plan = it)) }
     }
 
-    private fun picks(board: DraftReader.Board, map: String, team: List<Int>): List<Pair<Int, Double>> {
+    private fun picks(board: DraftReader.Board, map: String, team: List<Int>): Left {
         val q = query(map) + list("enemies", board.enemies) + list("allies", team) + list("bans", board.bans) + "&n=60"
         val all = Http.get("${Http.SITE}/api/v1/draft-suggest?$q").takeIf { it.code == 200 }?.body?.let { body ->
-            runCatching {
-                val a = JSONObject(body).getJSONArray("picks")
-                (0 until a.length()).map { i -> a.getJSONObject(i).let { it.getInt("brawlerId") to it.getDouble("total") } }
-            }.getOrNull()
-        }?.takeIf { it.isNotEmpty() } ?: offline(map)?.let { (d, b) ->
-            b.pool.map { it to Outdraft.worth(d, b, it, board.enemies) }.sortedByDescending { it.second }
-        }.orEmpty()
-        return all.filter { it.first !in board.gone }
+            runCatching { read(JSONObject(body)) }.getOrNull()
+        }?.takeIf { it.options.isNotEmpty() } ?: offline(map)?.let { (d, b) ->
+            // Away from the network: the numbers Outdraft keeps, without reasons.
+            Left(b.pool.map { PickWhy.Option(it, Outdraft.worth(d, b, it, board.enemies)) }.sortedByDescending { it.total }, emptyList())
+        } ?: Left(emptyList(), emptyList())
+        return Left(all.options.filter { it.id !in board.gone }, all.safe.filter { it !in board.gone })
     }
 
-    private fun mineOf(left: List<Pair<Int, Double>>): List<Pair<Int, Double>> {
+    /** The site's answer; `beats` and `fits` only since 2.6, so a site without them gives picks without those reasons. */
+    private fun read(j: JSONObject): Left {
+        val a = j.getJSONArray("picks")
+        val options = (0 until a.length()).map { i ->
+            val o = a.getJSONObject(i)
+            val beats = o.optJSONObject("beats")
+            val fits = o.optJSONObject("fits")
+            PickWhy.Option(
+                o.getInt("brawlerId"),
+                o.getDouble("total"),
+                map = if (o.isNull("mapScore")) null else o.optDouble("mapScore").takeIf { !it.isNaN() },
+                beats = beats?.optInt("brawlerId") ?: 0,
+                beatsBy = beats?.optDouble("edge", 0.0) ?: 0.0,
+                fits = fits?.optInt("brawlerId") ?: 0,
+                fitsBy = fits?.optDouble("edge", 0.0) ?: 0.0,
+            )
+        }
+        val safe = j.optJSONArray("safe")?.let { s -> (0 until s.length()).mapNotNull { s.optJSONObject(it)?.optInt("brawlerId")?.takeIf { id -> id > 0 } } }.orEmpty()
+        return Left(options, safe)
+    }
+
+    private fun mineOf(left: List<PickWhy.Option>): List<PickWhy.Option> {
         val roster = Owned.last(app) ?: return left
         // Nothing of theirs in the list: everyone's picks say more than an empty strip.
-        return left.filter { roster.canPick(it.first) }.ifEmpty { left }
+        return left.filter { roster.canPick(it.id) }.ifEmpty { left }
     }
 
     private fun chance(board: DraftReader.Board, map: String, team: List<Int>): Double? {
@@ -179,10 +209,16 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
 
     private fun list(name: String, ids: List<Int>): String = if (ids.isEmpty()) "" else "&$name=${ids.joinToString(",")}"
 
-    private fun faces(rows: List<Pair<Int, Double>>): List<Face> {
+    private fun faces(rows: List<Pair<Int, Double>>, why: Map<Int, PickWhy.Why> = emptyMap()): List<Face> {
         // The guide carries names and pictures too, for a phone that has no list of brawlers yet.
         val all = MapGuide.last(app, rank())?.brawlers.orEmpty() + Brawlers.all(app).associateBy { it.id }
-        return rows.take(SHOWN).map { (id, rate) -> Face(id, all[id]?.name.orEmpty(), rate, runCatching { Widgets.badge(app, all[id]?.icon) }.getOrNull()) }
+        return rows.take(SHOWN).map { (id, rate) ->
+            val w = why[id]
+            Face(
+                id, all[id]?.name.orEmpty(), rate, runCatching { Widgets.badge(app, all[id]?.icon) }.getOrNull(),
+                w, w?.who?.takeIf { it > 0 }?.let { all[it]?.name }.orEmpty(),
+            )
+        }
     }
 
     companion object {

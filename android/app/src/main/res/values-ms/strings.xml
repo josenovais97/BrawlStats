@@ -1315,4 +1315,13 @@
     <string name="form_note">Setiap titik ialah kadar menang anda dalam %1$d perlawanan berturut-turut.</string>
     <string name="battles_own_bans">Apabila anda melarang mereka</string>
     <string name="reader_rank_body">Pilihan dan larangan pada bar datang daripada perlawanan di pangkat ini.</string>
+    <string name="why_counters">Counter %1$s</string>
+    <string name="why_safest">Pilihan paling selamat</string>
+    <string name="why_fits">Serasi dengan %1$s</string>
+    <string name="why_map">Kuat di peta ini</string>
+    <string name="why_yours">Anda hebat guna ini</string>
+    <string name="reader_led">Membaca draf</string>
+    <string name="news_led">Lampu oren pada gelembung semasa ia membaca draf anda</string>
+    <string name="news_why">Sebab di bawah setiap pilihan, seperti Counter Gigi atau Pilihan paling selamat</string>
+    <string name="news_yours">Brawler terbaik anda muncul apabila mereka bagus di peta</string>
 </resources>

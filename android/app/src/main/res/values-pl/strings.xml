@@ -1315,4 +1315,13 @@
     <string name="form_note">Każdy punkt to twój procent wygranych w %1$d meczach z rzędu.</string>
     <string name="battles_own_bans">Gdy ich blokujesz</string>
     <string name="reader_rank_body">Wybory i blokady na pasku pochodzą z meczów na tej randze.</string>
+    <string name="why_counters">Kontruje %1$s</string>
+    <string name="why_safest">Najpewniejszy wybór</string>
+    <string name="why_fits">Pasuje do %1$s</string>
+    <string name="why_map">Mocny na tej mapie</string>
+    <string name="why_yours">Twoja mocna strona</string>
+    <string name="reader_led">Czytam draft</string>
+    <string name="news_led">Pomarańczowe światełko na bańce, gdy czyta twój draft</string>
+    <string name="news_why">Powód pod każdym wyborem, np. Kontruje Gigi albo Najpewniejszy wybór</string>
+    <string name="news_yours">Twoi najlepsi zadymiarze pojawiają się, gdy są dobrzy na mapie</string>
 </resources>
