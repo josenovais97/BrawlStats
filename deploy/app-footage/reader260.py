@@ -168,30 +168,16 @@ put(f'{HERE}/maps-mythic.json', 'files/maps-mythic-en.json')
 # Forty made-up Ranked games of nobody: one brawler and one map lose, one enemy wins.
 GUIDE = json.load(open(f'{HERE}/maps-mythic.json'))
 IDS = [b['id'] for b in GUIDE['brawlers']]
-games = []
-now = time.time() - 3600
-for i in range(40):
-    bad = i % 4 == 0
-    at = time.strftime('%Y%m%dT%H%M%S.000Z', time.gmtime(now - i * 7200))
-    games.append({'t': at, 'kind': 'R', 'win': (i % 12 == 0) if bad else i % 3 != 0, 'm': GUIDE['maps'][0]['m'], 'mk': GUIDE['maps'][0 if bad else 1 + i % 5]['k'], 's': 95, 'vt': None,
-                  'mine': [{'b': IDS[4] if bad else IDS[5 + i % 2], 'r': 5, 'k': 1, 'd': 3, 'dm': 9000, 'you': 1}, {'b': IDS[8], 'r': 5}, {'b': IDS[9], 'r': 5}],
-                  'foes': [{'b': IDS[12 if bad else 13 + i % 7], 'r': 5}, {'b': IDS[21 + i % 5], 'r': 5}, {'b': IDS[27 + i % 5], 'r': 5}]})
-json.dump(games, open('g.json', 'w'))
-json.dump({'brawlers': {str(b['id']): {'n': b['n'], 'i': b['i']} for b in GUIDE['brawlers']}}, open('n.json', 'w'))
-put('g.json', 'files/battles/00000.json')
-put('n.json', 'files/battles/names-en.json')
-prefs('brawlzone-account', '<string name="tag">00000</string>')
 
-# 2.6: a roster of nobody with everyone at Power 11, and the most trophies on a pick
-# close to the best one on Undermine with no enemy in yet (the Diamond board below).
+# 2.6: the brawler the player wins with ("You win 7 of 10") is one close to the best pick on Undermine with no
+# enemy in yet (the Diamond board below). The bar takes the site's numbers when it reaches it (it did on 2026-12-24),
+# and those differ from Outdraft's: the same question the app asks (Shade is the player's own row), and the lowest
+# of the first six within three points of the best, so it is seen moving up beside it.
 OD = json.load(open(f'{HERE}/outdraft-mythic.json'))
 UNDER = next(m for m in OD['maps'] if m['k'] == 'Undermine')
 GONE = {RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS}
 OPEN = sorted(((r, i) for i, r in zip(UNDER['pool'], UNDER['rate']) if i not in GONE), reverse=True)
 GOOD = next((i for r, i in OPEN[3:] if r >= OPEN[0][0] - 30 and r >= 500), OPEN[1][1])
-# The bar takes the site's numbers when it reaches it (it did on 2026-12-24), and those differ from
-# Outdraft's: the same question the app asks (Shade is the player's own row), and the lowest of the
-# first six within three points of the best, so it is seen moving up beside it.
 try:
     import urllib.request
     q = f'map=Undermine&rank=mythic&allies={MORTIS},{FROGS}&bans={RICO},{EDGAR},{EMZ},{LUMI}&n=60'
@@ -200,12 +186,31 @@ try:
     near = [i for t, i in SITE[1:] if t >= SITE[0][0] - 0.03 and t >= 0.5]
     if near:
         GOOD = near[-1]
-    say('site picks', SITE, 'trophy brawler from them:', bool(near))
+    say('site picks', SITE, 'brawler they win with from them:', bool(near))
 except Exception as e:
-    say('site not reached for the trophy brawler:', e)
-json.dump({'tag': '00000', 'p': [b['id'] for b in OD['brawlers']], 'f': [], 't': {str(GOOD): 900, str(MORTIS): 400}}, open('roster.json', 'w'))
+    say('site not reached for the brawler they win with:', e)
+OTHER = next(i for i in IDS[5:] if i != GOOD and i not in GONE)
+
+# 40 Ranked games: one brawler that loses (the report's problem), and GOOD and OTHER that win two of three.
+games = []
+now = time.time() - 3600
+for i in range(40):
+    bad = i % 4 == 0
+    at = time.strftime('%Y%m%dT%H%M%S.000Z', time.gmtime(now - i * 7200))
+    games.append({'t': at, 'kind': 'R', 'win': (i % 12 == 0) if bad else i % 3 != 0, 'm': GUIDE['maps'][0]['m'], 'mk': GUIDE['maps'][0 if bad else 1 + i % 5]['k'], 's': 95, 'vt': None,
+                  'mine': [{'b': IDS[4] if bad else (GOOD if i % 2 else OTHER), 'r': 5, 'k': 1, 'd': 3, 'dm': 9000, 'you': 1}, {'b': IDS[8], 'r': 5}, {'b': IDS[9], 'r': 5}],
+                  'foes': [{'b': IDS[12 if bad else 13 + i % 7], 'r': 5}, {'b': IDS[21 + i % 5], 'r': 5}, {'b': IDS[27 + i % 5], 'r': 5}]})
+json.dump(games, open('g.json', 'w'))
+json.dump({'brawlers': {str(b['id']): {'n': b['n'], 'i': b['i']} for b in GUIDE['brawlers']}}, open('n.json', 'w'))
+put('g.json', 'files/battles/00000.json')
+put('n.json', 'files/battles/names-en.json')
+prefs('brawlzone-account', '<string name="tag">00000</string>')
+mine = [g for g in games if g['mine'][0]['b'] == GOOD]
+say('brawler they win with', GOOD, sum(1 for g in mine if g['win']), 'of', len(mine), '; open here, best first', OPEN[:7])
+
+# A roster of nobody with everyone at Power 11.
+json.dump({'tag': '00000', 'p': [b['id'] for b in OD['brawlers']], 'f': []}, open('roster.json', 'w'))
 put('roster.json', 'files/roster.json')
-say('trophy brawler', GOOD, 'open here, best first', OPEN[:7])
 sh(f'am start-foreground-service -n {SVC}')
 time.sleep(6)
 for name, act, page in (('10_maps', 'MapsActivity', 'maps'), ('11_reader', 'ReaderActivity', 'reader'), ('12_stuck', 'StuckActivity', 'stuck'), ('13_supporter', 'SupporterActivity', 'supporter')):
