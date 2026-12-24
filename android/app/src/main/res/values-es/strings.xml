@@ -1319,9 +1319,14 @@
     <string name="why_safest">Elección más segura</string>
     <string name="why_fits">Combina con %1$s</string>
     <string name="why_map">Fuerte en este mapa</string>
-    <string name="why_yours">Se te da bien</string>
+    <string name="why_yours">Ganas %1$d de %2$d</string>
     <string name="reader_led">Leyendo el draft</string>
     <string name="news_led">Una luz naranja en la burbuja mientras lee tu draft</string>
     <string name="news_why">Un motivo bajo cada elección, como Bueno contra Gigi o Elección más segura</string>
-    <string name="news_yours">Tus mejores brawlers aparecen cuando son buenos en el mapa</string>
+    <string name="news_yours">Tu récord en Ranked bajo las elecciones y los bans, como Ganas 7 de 10</string>
+    <string name="why_beats_you">Te gana %1$d de %2$d</string>
+    <string name="why_good">Buena elección</string>
+    <string name="why_countered">Pierde contra %1$s</string>
+    <string name="why_weak">Débil en este mapa</string>
+    <string name="news_check">Antes de confirmar: Buena elección, o contra quién pierde</string>
 </resources>

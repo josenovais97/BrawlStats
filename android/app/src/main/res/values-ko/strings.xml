@@ -1319,9 +1319,14 @@
     <string name="why_safest">가장 안전한 픽</string>
     <string name="why_fits">궁합: %1$s</string>
     <string name="why_map">이 맵에서 강함</string>
-    <string name="why_yours">잘 다루는 브롤러</string>
+    <string name="why_yours">%2$d판 %1$d승</string>
     <string name="reader_led">드래프트 읽는 중</string>
     <string name="news_led">드래프트를 읽는 동안 버블에 주황색 불빛</string>
     <string name="news_why">픽마다 이유 표시: Gigi 카운터, 가장 안전한 픽 등</string>
-    <string name="news_yours">잘 다루는 브롤러가 그 맵에서 좋으면 함께 추천</string>
+    <string name="news_yours">픽과 밴 아래에 경쟁전 전적 표시: 10판 7승 등</string>
+    <string name="why_beats_you">%2$d판 %1$d패</string>
+    <string name="why_good">좋은 픽</string>
+    <string name="why_countered">%1$s에게 약함</string>
+    <string name="why_weak">이 맵에서 약함</string>
+    <string name="news_check">확정 전에: 좋은 픽인지, 누구에게 약한지</string>
 </resources>

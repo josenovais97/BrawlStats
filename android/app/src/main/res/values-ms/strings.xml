@@ -1319,9 +1319,14 @@
     <string name="why_safest">Pilihan paling selamat</string>
     <string name="why_fits">Serasi dengan %1$s</string>
     <string name="why_map">Kuat di peta ini</string>
-    <string name="why_yours">Anda hebat guna ini</string>
+    <string name="why_yours">Anda menang %1$d daripada %2$d</string>
     <string name="reader_led">Membaca draf</string>
     <string name="news_led">Lampu oren pada gelembung semasa ia membaca draf anda</string>
     <string name="news_why">Sebab di bawah setiap pilihan, seperti Counter Gigi atau Pilihan paling selamat</string>
-    <string name="news_yours">Brawler terbaik anda muncul apabila mereka bagus di peta</string>
+    <string name="news_yours">Rekod Berperingkat anda di bawah pilihan dan larangan, seperti Anda menang 7 daripada 10</string>
+    <string name="why_beats_you">Menewaskan anda %1$d daripada %2$d</string>
+    <string name="why_good">Pilihan baik</string>
+    <string name="why_countered">Kalah kepada %1$s</string>
+    <string name="why_weak">Lemah di peta ini</string>
+    <string name="news_check">Sebelum mengunci: Pilihan baik, atau kalah kepada siapa</string>
 </resources>

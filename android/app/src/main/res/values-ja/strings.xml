@@ -1319,9 +1319,14 @@
     <string name="why_safest">いちばん安全</string>
     <string name="why_fits">%1$sと好相性</string>
     <string name="why_map">このマップで強い</string>
-    <string name="why_yours">得意キャラ</string>
+    <string name="why_yours">%2$d戦%1$d勝</string>
     <string name="reader_led">ドラフトを読み取り中</string>
     <string name="news_led">ドラフトを読み取っている間、バブルにオレンジのランプ</string>
     <string name="news_why">各ピックの下に理由：「Gigiに強い」「いちばん安全」など</string>
-    <string name="news_yours">得意キャラがそのマップで強ければ候補に出ます</string>
+    <string name="news_yours">ピックとバンの下にガチバトルの戦績：「10戦7勝」など</string>
+    <string name="why_beats_you">%2$d戦%1$d敗</string>
+    <string name="why_good">いい選択</string>
+    <string name="why_countered">%1$sに弱い</string>
+    <string name="why_weak">このマップで弱い</string>
+    <string name="news_check">確定の前に：「いい選択」や、苦手な相手</string>
 </resources>

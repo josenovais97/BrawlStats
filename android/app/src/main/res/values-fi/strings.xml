@@ -1319,9 +1319,14 @@
     <string name="why_safest">Varmin valinta</string>
     <string name="why_fits">Sopii yhteen: %1$s</string>
     <string name="why_map">Vahva tällä kartalla</string>
-    <string name="why_yours">Hallitset tämän</string>
+    <string name="why_yours">Voitat %1$d/%2$d</string>
     <string name="reader_led">Luen draftia</string>
     <string name="news_led">Oranssi valo kuplassa, kun se lukee draftiasi</string>
     <string name="news_why">Syy jokaisen valinnan alla, kuten Vahva vs. Gigi tai Varmin valinta</string>
-    <string name="news_yours">Parhaat rämäpääsi näkyvät, kun ne ovat hyviä kartalla</string>
+    <string name="news_yours">Rankattujen otteluidesi tulos valintojen ja estojen alla, kuten Voitat 7/10</string>
+    <string name="why_beats_you">Voittaa sinut %1$d/%2$d</string>
+    <string name="why_good">Hyvä valinta</string>
+    <string name="why_countered">Heikko vs. %1$s</string>
+    <string name="why_weak">Heikko tällä kartalla</string>
+    <string name="news_check">Ennen lukitusta: Hyvä valinta, tai kenelle se häviää</string>
 </resources>

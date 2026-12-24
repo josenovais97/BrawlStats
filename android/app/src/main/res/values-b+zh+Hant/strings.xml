@@ -1319,9 +1319,14 @@
     <string name="why_safest">最穩的選擇</string>
     <string name="why_fits">和%1$s很搭</string>
     <string name="why_map">這張地圖強勢</string>
-    <string name="why_yours">你的拿手英雄</string>
+    <string name="why_yours">%2$d場贏%1$d場</string>
     <string name="reader_led">正在讀取選角</string>
     <string name="news_led">讀取選角時，懸浮球上會亮起橘色小燈</string>
     <string name="news_why">每個選擇下面都有理由，例如克制Gigi、最穩的選擇</string>
-    <string name="news_yours">你的拿手英雄在這張地圖表現好時也會推薦</string>
+    <string name="news_yours">選擇和禁用下面顯示你的排位賽戰績，例如10場贏7場</string>
+    <string name="why_beats_you">%2$d場輸它%1$d場</string>
+    <string name="why_good">好選擇</string>
+    <string name="why_countered">被%1$s克制</string>
+    <string name="why_weak">這張地圖弱勢</string>
+    <string name="news_check">鎖定之前：好選擇，或者被誰克制</string>
 </resources>

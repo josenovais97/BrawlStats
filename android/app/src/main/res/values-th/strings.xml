@@ -1319,9 +1319,14 @@
     <string name="why_safest">ปลอดภัยที่สุด</string>
     <string name="why_fits">เข้ากับ %1$s</string>
     <string name="why_map">แกร่งในแมพนี้</string>
-    <string name="why_yours">ตัวที่คุณถนัด</string>
+    <string name="why_yours">คุณชนะ %1$d จาก %2$d</string>
     <string name="reader_led">กำลังอ่านดราฟต์</string>
     <string name="news_led">ไฟสีส้มบนบับเบิลขณะกำลังอ่านดราฟต์ของคุณ</string>
     <string name="news_why">มีเหตุผลใต้ตัวเลือก เช่น แก้ทาง Gigi หรือ ปลอดภัยที่สุด</string>
-    <string name="news_yours">บรอว์เลอร์ที่คุณถนัดจะขึ้นมาเมื่อเก่งในแมพนั้น</string>
+    <string name="news_yours">สถิติจัดอันดับของคุณใต้ตัวเลือกและแบน เช่น คุณชนะ 7 จาก 10</string>
+    <string name="why_beats_you">ชนะคุณ %1$d จาก %2$d</string>
+    <string name="why_good">เลือกดีแล้ว</string>
+    <string name="why_countered">แพ้ทาง %1$s</string>
+    <string name="why_weak">อ่อนในแมพนี้</string>
+    <string name="news_check">ก่อนล็อก: เลือกดีแล้ว หรือแพ้ทางใคร</string>
 </resources>

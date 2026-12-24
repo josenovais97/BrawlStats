@@ -1319,9 +1319,14 @@
     <string name="why_safest">Надёжнее всех</string>
     <string name="why_fits">Синергия: %1$s</string>
     <string name="why_map">Сильный пик на карте</string>
-    <string name="why_yours">Твой конёк</string>
+    <string name="why_yours">Побед: %1$d из %2$d</string>
     <string name="reader_led">Читаю драфт</string>
     <string name="news_led">Оранжевый огонёк на пузыре, пока он читает твой драфт</string>
     <string name="news_why">Причина под каждым пиком: Контрит Gigi, Надёжнее всех и другие</string>
-    <string name="news_yours">Твои лучшие бойцы появляются, когда они хороши на карте</string>
+    <string name="news_yours">Твоя статистика в ранговых боях под пиками и банами, например Побед: 7 из 10</string>
+    <string name="why_beats_you">Побеждает тебя: %1$d из %2$d</string>
+    <string name="why_good">Хороший пик</string>
+    <string name="why_countered">Проигрывает %1$s</string>
+    <string name="why_weak">Слабый пик на карте</string>
+    <string name="news_check">Перед выбором: Хороший пик или кому он проигрывает</string>
 </resources>

@@ -1319,9 +1319,14 @@
     <string name="why_safest">Choix le plus sûr</string>
     <string name="why_fits">Va bien avec %1$s</string>
     <string name="why_map">Fort sur cette carte</string>
-    <string name="why_yours">Ton point fort</string>
+    <string name="why_yours">Tu gagnes %1$d sur %2$d</string>
     <string name="reader_led">Lecture du draft</string>
     <string name="news_led">Une lumière orange sur la bulle pendant qu’elle lit ton draft</string>
     <string name="news_why">Une raison sous chaque choix, comme Bon contre Gigi ou Choix le plus sûr</string>
-    <string name="news_yours">Tes meilleurs brawlers apparaissent quand ils sont bons sur la carte</string>
+    <string name="news_yours">Ton bilan en Classé sous les choix et les bans, comme Tu gagnes 7 sur 10</string>
+    <string name="why_beats_you">Te bat %1$d sur %2$d</string>
+    <string name="why_good">Bon choix</string>
+    <string name="why_countered">Perd contre %1$s</string>
+    <string name="why_weak">Faible sur cette carte</string>
+    <string name="news_check">Avant de valider : Bon choix, ou contre qui il perd</string>
 </resources>

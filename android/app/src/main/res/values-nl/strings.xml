@@ -1319,9 +1319,14 @@
     <string name="why_safest">Veiligste keuze</string>
     <string name="why_fits">Past bij %1$s</string>
     <string name="why_map">Sterk op deze map</string>
-    <string name="why_yours">Hier ben je goed in</string>
+    <string name="why_yours">Je wint %1$d van %2$d</string>
     <string name="reader_led">Leest de draft</string>
     <string name="news_led">Een oranje lampje op de bubbel terwijl hij je draft leest</string>
     <string name="news_why">Een reden onder elke pick, zoals Sterk tegen Gigi of Veiligste keuze</string>
-    <string name="news_yours">Je beste brawlers verschijnen als ze goed zijn op de map</string>
+    <string name="news_yours">Je Ranked-record onder picks en bans, zoals Je wint 7 van 10</string>
+    <string name="why_beats_you">Verslaat je %1$d van %2$d</string>
+    <string name="why_good">Goede keuze</string>
+    <string name="why_countered">Verliest van %1$s</string>
+    <string name="why_weak">Zwak op deze map</string>
+    <string name="news_check">Voor je vastlegt: Goede keuze, of van wie hij verliest</string>
 </resources>

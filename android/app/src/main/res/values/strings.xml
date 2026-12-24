@@ -1330,9 +1330,14 @@
     <string name="why_safest">Safest pick</string>
     <string name="why_fits">Works with %1$s</string>
     <string name="why_map">Strong on this map</string>
-    <string name="why_yours">You’re good with it</string>
+    <string name="why_yours">You win %1$d of %2$d</string>
     <string name="reader_led">Reading the draft</string>
     <string name="news_led">An orange light on the bubble while it reads your draft</string>
     <string name="news_why">A reason under each pick, like Counters Gigi or Safest pick</string>
-    <string name="news_yours">Your best brawlers show up when they’re good on the map</string>
+    <string name="news_yours">Your Ranked record under picks and bans, like You win 7 of 10</string>
+    <string name="why_beats_you">Beats you %1$d of %2$d</string>
+    <string name="why_good">Good pick</string>
+    <string name="why_countered">%1$s counters it</string>
+    <string name="why_weak">Weak on this map</string>
+    <string name="news_check">Before you lock in: Good pick, or who counters it</string>
 </resources>

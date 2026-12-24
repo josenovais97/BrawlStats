@@ -1319,9 +1319,14 @@
     <string name="why_safest">Najpewniejszy wybór</string>
     <string name="why_fits">Pasuje do %1$s</string>
     <string name="why_map">Mocny na tej mapie</string>
-    <string name="why_yours">Twoja mocna strona</string>
+    <string name="why_yours">Wygrywasz %1$d z %2$d</string>
     <string name="reader_led">Czytam draft</string>
     <string name="news_led">Pomarańczowe światełko na bańce, gdy czyta twój draft</string>
     <string name="news_why">Powód pod każdym wyborem, np. Kontruje Gigi albo Najpewniejszy wybór</string>
-    <string name="news_yours">Twoi najlepsi zadymiarze pojawiają się, gdy są dobrzy na mapie</string>
+    <string name="news_yours">Twój bilans w meczach rankingowych pod wyborami i banami, np. Wygrywasz 7 z 10</string>
+    <string name="why_beats_you">Pokonuje cię %1$d z %2$d</string>
+    <string name="why_good">Dobry wybór</string>
+    <string name="why_countered">Przegrywa z %1$s</string>
+    <string name="why_weak">Słaby na tej mapie</string>
+    <string name="news_check">Przed zatwierdzeniem: Dobry wybór albo z kim przegrywa</string>
 </resources>

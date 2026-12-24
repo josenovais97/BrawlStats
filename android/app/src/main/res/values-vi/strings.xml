@@ -1319,9 +1319,14 @@
     <string name="why_safest">Lựa chọn an toàn nhất</string>
     <string name="why_fits">Hợp với %1$s</string>
     <string name="why_map">Mạnh ở bản đồ này</string>
-    <string name="why_yours">Bạn chơi tốt con này</string>
+    <string name="why_yours">Bạn thắng %1$d/%2$d trận</string>
     <string name="reader_led">Đang đọc lượt cấm chọn</string>
     <string name="news_led">Đèn cam trên bong bóng khi nó đọc lượt cấm chọn của bạn</string>
     <string name="news_why">Lý do dưới mỗi lựa chọn, như Khắc chế Gigi hay Lựa chọn an toàn nhất</string>
-    <string name="news_yours">Brawler giỏi nhất của bạn hiện ra khi chúng mạnh ở bản đồ</string>
+    <string name="news_yours">Thành tích Xếp hạng của bạn dưới lựa chọn và lượt cấm, như Bạn thắng 7/10 trận</string>
+    <string name="why_beats_you">Thắng bạn %1$d/%2$d trận</string>
+    <string name="why_good">Lựa chọn tốt</string>
+    <string name="why_countered">Bị %1$s khắc chế</string>
+    <string name="why_weak">Yếu ở bản đồ này</string>
+    <string name="news_check">Trước khi chốt: Lựa chọn tốt, hoặc bị ai khắc chế</string>
 </resources>

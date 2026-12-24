@@ -1319,9 +1319,14 @@
     <string name="why_safest">הבחירה הבטוחה</string>
     <string name="why_fits">מתאים עם %1$s</string>
     <string name="why_map">חזק במפה הזאת</string>
-    <string name="why_yours">החוזקה שלך</string>
+    <string name="why_yours">ניצחת %1$d מתוך %2$d</string>
     <string name="reader_led">קורא את הדראפט</string>
     <string name="news_led">נורה כתומה על הבועה בזמן שהיא קוראת את הדראפט</string>
     <string name="news_why">סיבה מתחת לכל בחירה, כמו חזק נגד Gigi או הבחירה הבטוחה</string>
-    <string name="news_yours">הבראולרים הכי טובים שלך מופיעים כשהם טובים במפה</string>
+    <string name="news_yours">המאזן שלכם בדירוג מתחת לבחירות ולפסילות, כמו ניצחת 7 מתוך 10</string>
+    <string name="why_beats_you">ניצח אותך %1$d מתוך %2$d</string>
+    <string name="why_good">בחירה טובה</string>
+    <string name="why_countered">חלש נגד %1$s</string>
+    <string name="why_weak">חלש במפה הזאת</string>
+    <string name="news_check">לפני הנעילה: בחירה טובה, או נגד מי הוא חלש</string>
 </resources>

@@ -1319,9 +1319,14 @@
     <string name="why_safest">Pilihan teraman</string>
     <string name="why_fits">Cocok dengan %1$s</string>
     <string name="why_map">Kuat di map ini</string>
-    <string name="why_yours">Kamu jago pakai ini</string>
+    <string name="why_yours">Kamu menang %1$d dari %2$d</string>
     <string name="reader_led">Membaca draft</string>
     <string name="news_led">Lampu oranye di gelembung saat sedang membaca draft-mu</string>
     <string name="news_why">Alasan di bawah tiap pilihan, seperti Counter Gigi atau Pilihan teraman</string>
-    <string name="news_yours">Brawler terbaikmu muncul saat mereka bagus di map ini</string>
+    <string name="news_yours">Rekor Berperingkat-mu di bawah pilihan dan ban, seperti Kamu menang 7 dari 10</string>
+    <string name="why_beats_you">Mengalahkanmu %1$d dari %2$d</string>
+    <string name="why_good">Pilihan bagus</string>
+    <string name="why_countered">Kalah dari %1$s</string>
+    <string name="why_weak">Lemah di map ini</string>
+    <string name="news_check">Sebelum mengunci: Pilihan bagus, atau kalah dari siapa</string>
 </resources>

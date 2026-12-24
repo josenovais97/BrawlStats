@@ -109,12 +109,14 @@ internal class DraftStrip(
         val same = !b.asks(a.board)
         // A choice changed to another of the picks: its number is known already.
         val own = (listOfNotNull(a.mine) + a.picks).firstOrNull { it.id == b.mine && it.id !in b.gone }
+            // A pick's reason is not a word on their choice: that comes with the next numbers.
+            ?.let { if (it === a.mine) it else DraftHelp.Face(it.id, it.name, it.rate, it.art) }
         // 2.6: a reason about a brawler who is no longer there goes now, not with the next numbers.
         fun fresh(f: DraftHelp.Face) = if (PickWhy.holds(f.why, b.enemies, b.allies)) f else DraftHelp.Face(f.id, f.name, f.rate, f.art)
         show(
             DraftHelp.Answer(
                 b, a.picks.filter { it.id !in gone }.map(::fresh), a.bans.filter { it.id !in gone }, a.chance.takeIf { same }, a.maps, a.plan.takeIf { same },
-                mine = own, rank = a.rank, badge = a.badge, ranks = a.ranks,
+                mine = own?.let(::fresh), rank = a.rank, badge = a.badge, ranks = a.ranks,
             ),
             screenW,
         )
@@ -162,7 +164,14 @@ internal class DraftStrip(
         if (a.ranks.size > 1 && a.plan == null) add(rankButton(a, inner, arrow = !tight))
         own?.let {
             if (!tight) add(label(text(R.string.you), GREEN))
-            add(face(it, inner, first = true, tone = GREEN, frame = GREEN))
+            // 2.6: a word on the brawler they are about to lock (PickWhy.check), or the face alone when it does not fit.
+            val word = reason(it)
+            var v = face(it, inner, first = true, tone = GREEN, frame = GREEN, why = word, tall = height)
+            if (word != null) {
+                v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+                if (used + v.measuredWidth + dp(8) > room / 2) v = face(it, inner, first = true, tone = GREEN, frame = GREEN)
+            }
+            add(v)
         }
         if (faces.isNotEmpty()) add(label(text(if (banning) R.string.strip_ban else R.string.strip_pick), if (banning) RED else GOLD))
         val chance = a.chance?.let { c ->
@@ -174,7 +183,7 @@ internal class DraftStrip(
             fun make(why: String?) = face(f, inner, first = i == 0 && !banning, tone = if (banning) RED_TEXT else if (i == 0) GOLD else Color.WHITE, why = why, tall = height).apply {
                 measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
             }
-            val why = if (banning) null else reason(f)
+            val why = reason(f)
             var v = make(why)
             // No room for its reason: the pick without it, rather than one pick fewer.
             if (why != null && used + v.measuredWidth + gap + keep > room) v = make(null)
@@ -287,13 +296,26 @@ internal class DraftStrip(
     private fun reason(f: DraftHelp.Face): String? {
         val w = f.why ?: return null
         fun named(id: Int) = f.whyName.takeIf { it.isNotBlank() }?.let { text(id).replace("%1\$s", it) }
+        fun counted(id: Int) = text(id).replace("%1\$d", w.count.toString()).replace("%2\$d", w.of.toString())
         return when (w.kind) {
             PickWhy.Kind.COUNTERS -> named(R.string.why_counters)
             PickWhy.Kind.FITS -> named(R.string.why_fits)
             PickWhy.Kind.SAFEST -> text(R.string.why_safest)
             PickWhy.Kind.MAP -> text(R.string.why_map)
-            PickWhy.Kind.YOURS -> text(R.string.why_yours)
+            PickWhy.Kind.YOURS -> counted(R.string.why_yours)
+            PickWhy.Kind.GOOD -> text(R.string.why_good)
+            PickWhy.Kind.COUNTERED -> named(R.string.why_countered)
+            PickWhy.Kind.WEAK -> text(R.string.why_weak)
+            PickWhy.Kind.BEATS_YOU -> counted(R.string.why_beats_you)
         }
+    }
+
+    /** A reason's colour: theirs in gold, a good word in green, a warning in red, the rest quiet. */
+    private fun tint(kind: PickWhy.Kind?): Int = when (kind) {
+        PickWhy.Kind.YOURS -> GOLD
+        PickWhy.Kind.GOOD -> GREEN
+        PickWhy.Kind.COUNTERED, PickWhy.Kind.WEAK, PickWhy.Kind.BEATS_YOU -> RED_TEXT
+        else -> WHY
     }
 
     /** [why] under the number, both sized to the bar's height [tall] so the two lines always fit in it. */
@@ -326,7 +348,7 @@ internal class DraftStrip(
                 gravity = Gravity.CENTER_VERTICAL
                 if (said.isNotEmpty()) addView(word(said, tone).apply { setTextSize(TypedValue.COMPLEX_UNIT_PX, px(13f, 0.40f)) })
                 addView(
-                    word(why, if (f.why?.kind == PickWhy.Kind.YOURS) GOLD else WHY).apply {
+                    word(why, tint(f.why?.kind)).apply {
                         setTextSize(TypedValue.COMPLEX_UNIT_PX, px(10.5f, 0.30f))
                         maxWidth = dp(WHY_WIDE)
                         ellipsize = TextUtils.TruncateAt.END
@@ -337,11 +359,13 @@ internal class DraftStrip(
     }
 
     companion object {
-        /** In the game's heights, measured on recorded drafts: the band under the grid, right of PRE PICK, left of the chat. */
+        /** In the game's heights, measured on recorded drafts: the band under the grid, right of the enemy panel, left of the chat. */
         private const val TOP = 0.912f
         private const val HEIGHT = 0.080f
-        private const val FROM = 1.045f
-        private const val CHAT = 0.20f
+        // 2.6 (owner: "You have lots of space"): from just right of the enemy panel to just left of the chat, measured
+        // on three recorded drafts (the panel ends at 0.75-0.78 of the height, the chat starts 0.14 from the right).
+        private const val FROM = 0.80f
+        private const val CHAT = 0.155f
 
         private val GOLD = 0xFFFFC53D.toInt()
         private val RED = 0xFFFF6B7D.toInt()

@@ -1319,9 +1319,14 @@
     <string name="why_safest">Sicherste Wahl</string>
     <string name="why_fits">Passt zu %1$s</string>
     <string name="why_map">Stark auf dieser Map</string>
-    <string name="why_yours">Liegt dir</string>
+    <string name="why_yours">Du gewinnst %1$d von %2$d</string>
     <string name="reader_led">Liest den Draft</string>
     <string name="news_led">Ein oranges Licht an der Bubble, während sie deinen Draft liest</string>
     <string name="news_why">Ein Grund unter jedem Pick, etwa Kontert Gigi oder Sicherste Wahl</string>
-    <string name="news_yours">Deine besten Brawler tauchen auf, wenn sie auf der Map gut sind</string>
+    <string name="news_yours">Deine Ranked-Bilanz unter Picks und Bans, etwa Du gewinnst 7 von 10</string>
+    <string name="why_beats_you">Schlägt dich %1$d von %2$d</string>
+    <string name="why_good">Gute Wahl</string>
+    <string name="why_countered">Verliert gegen %1$s</string>
+    <string name="why_weak">Schwach auf dieser Map</string>
+    <string name="news_check">Vor dem Festlegen: Gute Wahl, oder gegen wen er verliert</string>
 </resources>

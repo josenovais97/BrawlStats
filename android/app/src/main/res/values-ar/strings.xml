@@ -1319,9 +1319,14 @@
     <string name="why_safest">الخيار الأكثر أمانًا</string>
     <string name="why_fits">ينسجم مع %1$s</string>
     <string name="why_map">قوي في هذه الخريطة</string>
-    <string name="why_yours">أنت ماهر به</string>
+    <string name="why_yours">فزت في %1$d من %2$d</string>
     <string name="reader_led">جارٍ قراءة الاختيار</string>
     <string name="news_led">ضوء برتقالي على الفقاعة أثناء قراءة الاختيار</string>
     <string name="news_why">سبب تحت كل اختيار، مثل يتفوق على Gigi أو الخيار الأكثر أمانًا</string>
-    <string name="news_yours">أفضل أبطالك يظهرون عندما يكونون أقوياء في الخريطة</string>
+    <string name="news_yours">سجلك في المباريات المصنفة تحت الاختيارات والحظر، مثل فزت في 7 من 10</string>
+    <string name="why_beats_you">هزمك %1$d من %2$d</string>
+    <string name="why_good">اختيار جيد</string>
+    <string name="why_countered">يخسر أمام %1$s</string>
+    <string name="why_weak">ضعيف في هذه الخريطة</string>
+    <string name="news_check">قبل التثبيت: اختيار جيد، أو أمام من يخسر</string>
 </resources>

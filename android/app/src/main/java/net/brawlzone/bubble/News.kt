@@ -42,9 +42,10 @@ object News {
         val before24 = from < READER_CAME
         val before25 = from < STRIP_CAME
         return listOfNotNull(
-            // 2.6 (2026-12-24): a reason under each pick, the brawler they are good with, the reading light.
+            // 2.6 (2026-12-24): a reason under each pick, their own Ranked record, a word before they lock in, the reading light.
             Triple(R.drawable.fk_draft, context.getString(R.string.news_why), true),
-            Triple(R.drawable.ic_brawlers, context.getString(R.string.news_yours), true),
+            Triple(R.drawable.fk_battles, context.getString(R.string.news_yours), true),
+            Triple(R.drawable.fk_aim, context.getString(R.string.news_check), true),
             Triple(R.drawable.shortcut_bubble, context.getString(R.string.news_led), true),
             // 2.5 (2026-12-23): the reader works on every phone and shows its picks in the game; the map guide.
             Triple(R.drawable.pin_angry, context.getString(R.string.news_stuck), false).takeIf { before25 },

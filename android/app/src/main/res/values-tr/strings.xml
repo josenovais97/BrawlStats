@@ -1319,9 +1319,14 @@
     <string name="why_safest">En güvenli seçim</string>
     <string name="why_fits">%1$s ile uyumlu</string>
     <string name="why_map">Bu haritada güçlü</string>
-    <string name="why_yours">Bunda iyisin</string>
+    <string name="why_yours">%2$d maçta %1$d galibiyet</string>
     <string name="reader_led">Draft okunuyor</string>
     <string name="news_led">Baloncuk draftını okurken turuncu bir ışık yanar</string>
     <string name="news_why">Her seçimin altında bir neden: Gigi karşısında güçlü, En güvenli seçim gibi</string>
-    <string name="news_yours">En iyi savaşçıların haritada iyiyse karşına çıkar</string>
+    <string name="news_yours">Aşamalı geçmişin seçimlerin ve yasakların altında, 10 maçta 7 galibiyet gibi</string>
+    <string name="why_beats_you">Seni %2$d maçta %1$d kez yendi</string>
+    <string name="why_good">İyi seçim</string>
+    <string name="why_countered">%1$s karşısında zayıf</string>
+    <string name="why_weak">Bu haritada zayıf</string>
+    <string name="news_check">Kilitlemeden önce: İyi seçim ya da kime karşı zayıf</string>
 </resources>
