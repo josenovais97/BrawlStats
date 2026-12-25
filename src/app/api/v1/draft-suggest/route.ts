@@ -56,13 +56,17 @@ const REASON_SHRINK = 60;
 
 type Named = readonly (readonly [number, Map<number, CounterScore>])[];
 
-function strongest(named: Named, brawlerId: number): { brawlerId: number; edge: number } | null {
+/**
+ * The named brawler with the biggest shrunk edge for this one: above zero
+ * ([sign] 1, what it beats or fits) or below it ([sign] -1, what beats it).
+ */
+function strongest(named: Named, brawlerId: number, sign: 1 | -1 = 1): { brawlerId: number; edge: number } | null {
   let top: { brawlerId: number; edge: number } | null = null;
   for (const [other, scores] of named) {
     const score = scores.get(brawlerId);
     if (!score || score.decidedSampleSize <= 0) continue;
     const edge = (score.edge * score.decidedSampleSize) / (score.decidedSampleSize + REASON_SHRINK);
-    if (edge > 0 && (!top || edge > top.edge)) top = { brawlerId: other, edge: Math.round(edge * 10000) / 10000 };
+    if (edge * sign > 0 && (!top || edge * sign > top.edge * sign)) top = { brawlerId: other, edge: Math.round(edge * 10000) / 10000 };
   }
   return top;
 }
@@ -134,6 +138,7 @@ export async function GET(request: NextRequest) {
           allyEdge: synergy?.edge ?? null,
           beats: strongest(perEnemy, pick.brawlerId),
           fits: strongest(perAlly, pick.brawlerId),
+          losesTo: strongest(perEnemy, pick.brawlerId, -1),
           /*
            * Simply added, and that is deliberate.
            *
