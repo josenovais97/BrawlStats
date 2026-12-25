@@ -20,8 +20,12 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
     /** [why]: what the bar says under it (2.6), [whyName] the brawler that names. */
     class Face(val id: Int, val name: String, val rate: Double, val art: Bitmap?, val why: PickWhy.Why? = null, val whyName: String = "")
 
-    /** The picks left, best first, and the site's safest first picks (only while the enemy has shown nothing). */
-    private class Left(val options: List<PickWhy.Option>, val safe: List<Int>)
+    /**
+     * The picks left, best first, the site's safest first picks (only while the
+     * enemy has shown nothing), and the player's own brawler when it is not
+     * among the picks (2.6: below average on the map, which the picks leave out).
+     */
+    private class Left(val options: List<PickWhy.Option>, val safe: List<Int>, val mine: PickWhy.Option? = null)
 
     /** The match plan: who is hard on the player's brawler, who is easy, and its build's pictures. */
     class Plan(val hard: List<Face>, val easy: List<Face>, val build: List<Face>) {
@@ -127,13 +131,14 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         // Their own choice stands first, with what it is worth and a word on it (2.6: PickWhy.check); the others after it.
         // A brawler too few play here has no number: it is still theirs, shown without one.
         val own = board.mine?.takeIf { open && it !in board.gone }?.let { m ->
-            val o = left.options.firstOrNull { it.id == m }
-            // Beyond the site's list (the 60 best on this map): only a warning, from the numbers the phone keeps.
+            // Owner, 2026-12-25: the number was missing on their own pick. The site scores it even below average.
+            val o = left.options.firstOrNull { it.id == m } ?: left.mine?.takeIf { it.id == m }
+            // Nothing from the site (away from the network): only a warning, from the numbers the phone keeps.
             val why = if (o != null) PickWhy.check(o, chosen.firstOrNull()?.first?.total, withEach[m])
             else PickWhy.warn(offline(key)?.let { (d, b) -> local(d, b, m, board.enemies).takeIf { m in b.pool } })
             faces(listOf(m to (o?.total ?: UNKNOWN)), why?.let { mapOf(m to it) }.orEmpty()).first()
         }
-        val worth = mineOf(left.options).associate { it.id to it.total }
+        val worth = (mineOf(left.options) + listOfNotNull(left.mine)).associate { it.id to it.total }
         send(answer(picks, worth = worth, own = own))
         if (mine != ticket || team.isEmpty() || board.enemies.isEmpty()) return
         val chance = chance(board, key, team)
@@ -143,7 +148,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
     }
 
     private fun picks(board: DraftReader.Board, map: String, team: List<Int>): Left {
-        val q = query(map) + list("enemies", board.enemies) + list("allies", team) + list("bans", board.bans) + "&n=60"
+        val q = query(map) + list("enemies", board.enemies) + list("allies", team) + list("bans", board.bans) + list("mine", listOfNotNull(board.mine)) + "&n=60"
         val all = Http.get("${Http.SITE}/api/v1/draft-suggest?$q").takeIf { it.code == 200 }?.body?.let { body ->
             runCatching { read(JSONObject(body)) }.getOrNull()
         }?.takeIf { it.options.isNotEmpty() } ?: offline(map)?.let { (d, b) ->
@@ -152,7 +157,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
                 b.pool.map { local(d, b, it, board.enemies) }.sortedByDescending { it.total }, emptyList(),
             )
         } ?: Left(emptyList(), emptyList())
-        return Left(all.options.filter { it.id !in board.gone }, all.safe.filter { it !in board.gone })
+        return Left(all.options.filter { it.id !in board.gone }, all.safe.filter { it !in board.gone }, all.mine)
     }
 
     /** A pick from the numbers Outdraft keeps on the phone: its map rate, its worth against [enemies], and its best and worst matchups. */
@@ -166,7 +171,10 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         )
     }
 
-    /** The site's answer; `beats`, `fits` and `losesTo` only since 2.6, so a site without them gives picks without those reasons. */
+    /**
+     * The site's answer. `beats`, `fits`, `losesTo` and `mine` only since 2.6, so
+     * a site without them gives picks without those reasons.
+     */
     private fun read(j: JSONObject): Left {
         fun option(o: JSONObject): PickWhy.Option {
             val beats = o.optJSONObject("beats")
@@ -187,7 +195,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val a = j.getJSONArray("picks")
         val options = (0 until a.length()).map { option(a.getJSONObject(it)) }
         val safe = j.optJSONArray("safe")?.let { s -> (0 until s.length()).mapNotNull { s.optJSONObject(it)?.optInt("brawlerId")?.takeIf { id -> id > 0 } } }.orEmpty()
-        return Left(options, safe)
+        return Left(options, safe, j.optJSONObject("mine")?.let { runCatching { option(it) }.getOrNull() })
     }
 
     /**

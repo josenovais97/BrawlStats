@@ -5306,6 +5306,25 @@ export async function getBracketMapPicks(
   return cachedBracketMapPicks(bracket, perMap, windowDays);
 }
 
+/*
+ * One map's every brawler at one rank, below-average ones too (Bubble 2.6,
+ * 2026-12-25): the draft bar shows the player's own pick with its number
+ * wherever it stands, and warns when it is weak there. The picks above keep
+ * only the brawlers over 50%, so the bar showed no number on about three
+ * quarters of the roster. The same estimate as the picks; only that map's
+ * list is kept, so an entry stays small. One grouped read per rank and map,
+ * about half a second, and only when the player's brawler is not a pick.
+ */
+const cachedBracketMapEveryone = cachedRead(
+  'bracket-map-everyone',
+  async (bracket: number, mapName: string, windowDays: number) =>
+    (await computeBracketMapPicks(bracket, Infinity, windowDays, true)).find((m) => m.mapName === mapName)?.picks ?? [],
+);
+
+export async function getBracketMapEveryone(bracket: number, mapName: string): Promise<RankedMapPick[]> {
+  return cachedBracketMapEveryone(bracket, mapName, RANKED_MAP_WINDOW_DAYS);
+}
+
 /**
  * Brawler rates over a fixed historical range, for the patch scoreboard.
  *

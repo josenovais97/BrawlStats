@@ -6,11 +6,13 @@ import {
   type CounterScore,
   RANKED_MAP_WINDOW_DAYS,
   getAllyScores,
+  getBracketMapEveryone,
   getBracketMapPicks,
   getCounterScores,
   getRankedMapPicks,
   getSafePicks,
 } from '@/lib/stats';
+import type { RankedMapPick } from '@/types/stats';
 
 /**
  * GET /api/v1/draft-suggest?map=Belle%27s%20Rock&enemies=1,2&allies=3&bans=4,5&rank=legendary
@@ -22,6 +24,12 @@ import {
  * `n` (optional, 14 without it, at most 60) is how many picks come back: the
  * Bubble asks for more since 2.5, to leave out the ones the player does not
  * have and still show a full list.
+ *
+ * `mine` (optional, one brawler id, Bubble 2.6) is the brawler the player is
+ * about to lock. When it is not among the picks (below average on the map, or
+ * seldom played at the rank) it comes back as `mine`, scored like a pick from
+ * the rank's whole list of the map, so the bar can still show its number and
+ * warn about it. Only for a map with a list at the rank.
  *
  * What to pick, given a map and who has already been taken.
  *
@@ -92,6 +100,7 @@ export async function GET(request: NextRequest) {
     const bracket = bracketBySlug(params.get('rank'))?.id;
     const asked = Number(params.get('n'));
     const count = Number.isInteger(asked) && asked > 0 ? Math.min(asked, MOST) : RETURN;
+    const mine = ids(params.get('mine'))[0];
 
     /*
      * The map first, because it is the floor everything else adjusts. `only`
@@ -124,34 +133,41 @@ export async function GET(request: NextRequest) {
       Promise.all(allies.map(async (id) => [id, await getAllyScores([id], 21, bracket).catch(() => empty)] as const)),
     ]);
 
+    const score = (pick: RankedMapPick) => {
+      const counter = counters.get(pick.brawlerId);
+      const synergy = synergies.get(pick.brawlerId);
+      return {
+        brawlerId: pick.brawlerId,
+        brawlerName: pick.brawlerName,
+        mapScore: pick.score,
+        battles: pick.decidedSampleSize,
+        counterEdge: counter?.edge ?? null,
+        allyEdge: synergy?.edge ?? null,
+        beats: strongest(perEnemy, pick.brawlerId),
+        fits: strongest(perAlly, pick.brawlerId),
+        losesTo: strongest(perEnemy, pick.brawlerId, -1),
+        /*
+         * Simply added, and that is deliberate.
+         *
+         * Half a point of counter edge is worth about as much as half a point
+         * of map score. Nothing subtler is defensible on samples this size,
+         * and all three are measured the same way — against the brawler's own
+         * overall rate — so they are already on one scale.
+         */
+        total: pick.score + (counter?.edge ?? 0) + (synergy?.edge ?? 0),
+      };
+    };
     const picks = map.picks
       .filter((pick) => !taken.has(pick.brawlerId))
-      .map((pick) => {
-        const counter = counters.get(pick.brawlerId);
-        const synergy = synergies.get(pick.brawlerId);
-        return {
-          brawlerId: pick.brawlerId,
-          brawlerName: pick.brawlerName,
-          mapScore: pick.score,
-          battles: pick.decidedSampleSize,
-          counterEdge: counter?.edge ?? null,
-          allyEdge: synergy?.edge ?? null,
-          beats: strongest(perEnemy, pick.brawlerId),
-          fits: strongest(perAlly, pick.brawlerId),
-          losesTo: strongest(perEnemy, pick.brawlerId, -1),
-          /*
-           * Simply added, and that is deliberate.
-           *
-           * Half a point of counter edge is worth about as much as half a point
-           * of map score. Nothing subtler is defensible on samples this size,
-           * and all three are measured the same way — against the brawler's own
-           * overall rate — so they are already on one scale.
-           */
-          total: pick.score + (counter?.edge ?? 0) + (synergy?.edge ?? 0),
-        };
-      })
+      .map(score)
       .sort((a, b) => b.total - a.total)
       .slice(0, count);
+
+    // The player's own brawler when it is not a pick: from the rank's whole list of the map (see `mine` above).
+    const own =
+      mine && bracket !== undefined && map === rankMap && !taken.has(mine) && !picks.some((p) => p.brawlerId === mine)
+        ? (await getBracketMapEveryone(bracket, map.mapName).catch(() => [])).find((p) => p.brawlerId === mine)
+        : undefined;
 
     /*
      * Safe first picks, only while the enemy has picked nothing: once they
@@ -163,7 +179,7 @@ export async function GET(request: NextRequest) {
         ? await getSafePicks(map.picks.filter((p) => !taken.has(p.brawlerId)), bracket).catch(() => [])
         : [];
 
-    return okResponse({ mapName: map.mapName, mode: map.mode, picks, safe }, 300);
+    return okResponse({ mapName: map.mapName, mode: map.mode, picks, safe, ...(own ? { mine: score(own) } : {}) }, 300);
   } catch (error) {
     return errorResponse(error);
   }
