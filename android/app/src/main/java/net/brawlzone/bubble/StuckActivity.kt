@@ -37,7 +37,7 @@ class StuckActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        page = Page(this, getString(R.string.stuck_title))
+        page = Page(this, getString(R.string.stuck_title), Triple(R.drawable.ic_share, getString(R.string.streak_share)) { share() })
         active = Supporter.active(this)
         paint()
         load()
@@ -127,18 +127,13 @@ class StuckActivity : AppCompatActivity() {
             list.isEmpty() && !reading -> box.addView(Ui.text(this, getString(R.string.stuck_none), 15f), gap(16))
             list.isNotEmpty() -> {
                 box.addView(Ui.heading(this, R.drawable.pin_angry, getString(R.string.stuck_first)), gap(18))
-                val first = StuckUi.card(this, m.meta, list.first(), fix(m, list.first()))
+                val first = StuckUi.card(this, m.meta, list.first(), fix(m, list.first())).also { opens(it, m, list.first()) }
                 box.addView(first, gap(8))
-                box.addView(
-                    Ui.button(this, getString(R.string.streak_share), gold = false) {
-                        Stats.event(this, "app_stuck_share", mapOf("kind" to list.first().kind.name.lowercase()))
-                        ViewShot.share(this, first, "stuck", getString(R.string.stuck_title))
-                    }, gap(10),
-                )
+                lead = first
                 val rest = list.drop(1)
                 if (rest.isNotEmpty()) {
                     box.addView(Ui.heading(this, null, getString(R.string.stuck_rest)), gap(20))
-                    if (active) for (p in rest) box.addView(StuckUi.card(this, m.meta, p, fix(m, p)), gap(10))
+                    if (active) for (p in rest) box.addView(StuckUi.card(this, m.meta, p, fix(m, p)).also { opens(it, m, p) }, gap(10))
                     else box.addView(locked(rest), gap(8))
                 }
             }
@@ -164,6 +159,41 @@ class StuckActivity : AppCompatActivity() {
         }
         box.addView(PoolUi.link(this, "stuck"), gap(20))
         if (reading) box.addView(Ui.text(this, getString(R.string.coach_reading), 12.5f, Ui.MUTED).apply { gravity = Gravity.CENTER }, gap(14))
+    }
+
+    /** The card with the biggest problem, for the share button. */
+    private var lead: View? = null
+
+    private fun share() {
+        val card = lead ?: return
+        val first = model?.read?.problems?.firstOrNull() ?: return
+        Stats.event(this, "app_stuck_share", mapOf("kind" to first.kind.name.lowercase()))
+        ViewShot.share(this, card, "stuck", getString(R.string.stuck_title))
+    }
+
+    /** 2.6: a problem opens what it is about: the map in the guide, or the brawler's own matches. */
+    private fun opens(card: View, m: Model, p: Stuck.Problem) {
+        val go: () -> Unit = when {
+            p.kind == Stuck.Kind.MAP -> m.guide?.map(p.map)?.key?.let { key -> { MapsActivity.open(this, "stuck", key) } } ?: return
+            p.kind == Stuck.Kind.BRAWLER && p.id != 0 -> {
+                {
+                    BattleHistory.who = null
+                    BattleHistory.brawler = p.id
+                    BattleHistory.map = null
+                    startActivity(
+                        Intent(this, HomeActivity::class.java).setAction(Tabs.ACTION_OPEN_BESTS)
+                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                    )
+                }
+            }
+            else -> return
+        }
+        card.isClickable = true
+        card.isFocusable = true
+        card.setOnClickListener {
+            Stats.event(this, "app_stuck_tap", mapOf("kind" to p.kind.name.lowercase()))
+            go()
+        }
     }
 
     /** What the others are about, without saying who: the page behind the button has them. */
