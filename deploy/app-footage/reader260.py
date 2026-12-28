@@ -470,6 +470,48 @@ sh('input keyevent 3')
 time.sleep(5)
 shot('09_home_no_strip')
 
+# ------------------------------------------------------------------ one tap from the app (2.6)
+# A Supporter who never turned the reader on: the button on the Supporter page and on the reader's page.
+sh(f'am force-stop {PKG}')
+sh('wm size reset; wm density reset; settings put system user_rotation 0')
+time.sleep(3)
+prefs('brawlzone-ads', '<boolean name="removed" value="true" /><string name="token">qa-test-00000</string>')
+prefs('brawlzone-reader', '<boolean name="on" value="false" />')
+sh(f'am start-foreground-service -n {SVC}')
+time.sleep(6)
+for name, page in (('14_sup_start', 'supporter'), ('15_reader_start', 'reader')):
+    sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
+    time.sleep(5)
+    sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es page {page}")
+    time.sleep(7)
+    shot(name)
+ns = texts('15_reader_start')
+b = find(ns, 'Turn on the draft reader')
+result('turn-on button on the reader page', b is not None)
+if b is not None:
+    adb('logcat', '-c')
+    tap_node(b, wait=5)
+    shot('16_turned_on')
+    ns = texts('16_turned_on')
+    go = find(ns, 'Continue')
+    result('one tap brings the question', go is not None)
+    if go is not None:
+        tap_node(go, wait=3)
+        ns = texts('17_android')
+        spin = next((n for n in ns if n.get('class') == 'android.widget.Spinner'), None)
+        if spin is not None:
+            tap_node(spin, wait=2)
+            whole = find(nodes(), 'Entire screen', 'Share entire screen', 'entire screen')
+            if whole is not None:
+                tap_node(whole, wait=2)
+            ns = nodes()
+        start = find(ns, 'Start', 'Share screen', 'Start now', 'Start recording')
+        if start is not None:
+            tap_node(start, wait=5)
+        shot('18_reading')
+        got = wait_payload(lambda q: q.get('status') in ('preparing', 'waiting', 'draft'), 60)
+        result('reading after one tap from the app', bool(got) and 'last' not in got, json.dumps(got)[:200])
+
 # ------------------------------------------------------------------ crashes and the log
 crash = adb('logcat', '-d', '-b', 'crash', t=60)
 result('no crash', PKG not in crash and APP + '.' not in crash, crash[-600:].replace('\n', ' | '))
