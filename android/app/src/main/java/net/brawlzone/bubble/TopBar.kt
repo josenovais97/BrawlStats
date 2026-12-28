@@ -162,7 +162,8 @@ internal fun MainActivity.homeGrid(tiles: List<HomeTile>): LinearLayout = Ui.col
     for (pair in tiles.chunked(2)) addView(
         Ui.row(this@homeGrid, 10).apply {
             gravity = Gravity.TOP
-            for (t in pair) addView(homeTile(t), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
+            // Alone on its row it is wide enough for less height.
+            for (t in pair) addView(homeTile(t).apply { if (pair.size == 1) minimumHeight = Ui.px(this@homeGrid, 80) }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
         },
     )
 }

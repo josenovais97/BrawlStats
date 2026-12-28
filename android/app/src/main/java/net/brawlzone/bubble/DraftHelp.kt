@@ -56,6 +56,8 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
     private val net = Executors.newSingleThreadExecutor()
     @Volatile private var ticket = 0
     private var asked: DraftReader.Board? = null
+    /** Since when a draft with something in it has stood there without its map's name. */
+    private var noMapSince = 0L
 
     /** Ahead of the first draft: the maps, the bans and the player's brawlers. */
     fun warm() = net.execute {
@@ -67,15 +69,20 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         if (board == null) {
             ticket++
             asked = null
+            noMapSince = 0L
             return
         }
         if (!board.asks(asked)) return
         asked = board
         val mine = ++ticket
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (board.map != null || !started(board)) noMapSince = 0L else if (noMapSince == 0L) noMapSince = now
+        // Loading, or the map's name still on its way: nothing to say yet, and no question.
+        val wait = mapWait(board, noMapSince, now) ?: return
         // A burst of slots is one question.
         main.postDelayed({
             if (mine == ticket) net.execute { if (mine == ticket) runCatching { ask(board, mine) } }
-        }, DEBOUNCE_MS)
+        }, wait)
     }
 
     /** The rank was changed: the same draft, asked again. */
@@ -272,6 +279,22 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         /** More than fits on any phone; the strip shows what it has room for. */
         private const val SHOWN = 6
         private const val DEBOUNCE_MS = 200L
+        /** "Which map?" only once the reader has had this long to read it. */
+        const val ASK_MAP_MS = 10_000L
+
+        /** Somebody is banned or picked: a draft, not the game loading. */
+        fun started(b: DraftReader.Board) = b.bans.isNotEmpty() || b.enemies.isNotEmpty()
+
+        /**
+         * How long before the bar answers, or null for not at all. It asked
+         * "Which map?" at once while the game was still loading (owner,
+         * 2026-12-28), about a map the reader names a moment later.
+         */
+        fun mapWait(b: DraftReader.Board, since: Long, now: Long): Long? = when {
+            b.map != null -> DEBOUNCE_MS
+            !started(b) -> null
+            else -> maxOf(DEBOUNCE_MS, ASK_MAP_MS - (now - since))
+        }
         /** How far back the player's own games count for the bar: a season and a half. */
         private const val RECORD_DAYS = 90L
         private const val DAY_MS = 24 * 60 * 60 * 1000L
