@@ -204,6 +204,7 @@ private fun MainActivity.supporterCard(): View {
         return card
     }
     val perks = listOfNotNull(
+        (R.drawable.fk_draft to getString(R.string.sup_reader)).takeIf { DraftReader.supported() },
         (R.drawable.fk_podium to getString(R.string.sup_year)).takeIf { YearReview.yearOn(java.time.LocalDate.now()) != null },
         R.drawable.fk_battles to getString(R.string.sup_kept),
         R.drawable.fk_gift to getString(R.string.sup_giveaway),

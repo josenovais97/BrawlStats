@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Meilleurs choix, bans et chance de ton équipe, sous les brawlers.</string>
     <string name="reader_own">Seulement mes brawlers jouables</string>
     <string name="reader_own_body">Pouvoir 11 et les brawlers gratuits de la saison.</string>
-    <string name="reader_how">Pour le lancer, ouvre la bulle dans Brawl Stars, va dans l\'onglet Draft et touche Activer.</string>
+    <string name="reader_how">Android demande de partager ton écran à chaque lancement de la bulle. Tu peux désactiver le lecteur dans l\'onglet Draft.</string>
     <string name="reader_sample">Exemple</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Ennemis</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Les stats des 7 ou 30 derniers jours, et de chaque carte</string>
     <string name="news_yourmaps">Tes meilleurs brawlers sur chaque carte en Classé</string>
     <string name="news_duo">Touche un ami pour voir combien vous gagnez ensemble</string>
+    <string name="reader_turn_on">Activer le lecteur de draft</string>
 </resources>

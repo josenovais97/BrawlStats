@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Beste picks, bans en de kans van je team, onder de brawlers.</string>
     <string name="reader_own">Alleen brawlers die ik kan spelen</string>
     <string name="reader_own_body">Power 11 en de gratis brawlers van het seizoen.</string>
-    <string name="reader_how">Starten: open de bubbel in Brawl Stars, ga naar het tabblad Draft en tik op Aanzetten.</string>
+    <string name="reader_how">Android vraagt om je scherm te delen telkens als de bubbel start. Je zet de lezer uit op het tabblad Draft.</string>
     <string name="reader_sample">Voorbeeld</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Tegenstanders</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Statistieken van de laatste 7 of 30 dagen en per map</string>
     <string name="news_yourmaps">Jouw beste brawlers op elke Ranked-map</string>
     <string name="news_duo">Tik op een vriend en zie hoe vaak jullie samen winnen</string>
+    <string name="reader_turn_on">Zet de draftlezer aan</string>
 </resources>

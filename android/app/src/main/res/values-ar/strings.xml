@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">أفضل الاختيارات والحظر وفرصة فريقك، أسفل المقاتلين.</string>
     <string name="reader_own">فقط من يمكنني اللعب بهم</string>
     <string name="reader_own_body">القوة 11 ومقاتلو الموسم المجانيون.</string>
-    <string name="reader_how">للبدء، افتح الفقاعة في Brawl Stars، وانتقل إلى تبويب الاختيار، ثم اضغط تشغيل.</string>
+    <string name="reader_how">يطلب Android مشاركة الشاشة في كل مرة تبدأ فيها الفقاعة. يمكنك إيقاف القارئ من تبويب الاختيار.</string>
     <string name="reader_sample">مثال</string>
     <string name="reader_bans">الحظر</string>
     <string name="reader_foes">الخصوم</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">إحصائيات آخر 7 أيام أو 30 يومًا، ولكل خريطة</string>
     <string name="news_yourmaps">أفضل أبطالك في كل خريطة مصنّفة</string>
     <string name="news_duo">اضغط على صديق لترى كم مرة تفوزان معًا</string>
+    <string name="reader_turn_on">تشغيل قارئ الاختيارات</string>
 </resources>

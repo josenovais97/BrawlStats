@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Pilihan terbaik, ban, dan peluang timmu, di bawah para brawler.</string>
     <string name="reader_own">Hanya brawler yang bisa kumainkan</string>
     <string name="reader_own_body">Power 11 dan brawler gratis musim ini.</string>
-    <string name="reader_how">Untuk mulai, buka gelembung di Brawl Stars, buka tab Draft, lalu ketuk Nyalakan.</string>
+    <string name="reader_how">Android meminta berbagi layar setiap kali gelembung dibuka. Kamu bisa mematikan pembaca di tab Draft.</string>
     <string name="reader_sample">Contoh</string>
     <string name="reader_bans">Ban</string>
     <string name="reader_foes">Musuh</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Statistik 7 atau 30 hari terakhir, dan setiap map</string>
     <string name="news_yourmaps">Brawler terbaikmu di setiap map Berperingkat</string>
     <string name="news_duo">Ketuk teman untuk melihat seberapa sering kalian menang bersama</string>
+    <string name="reader_turn_on">Nyalakan pembaca draft</string>
 </resources>

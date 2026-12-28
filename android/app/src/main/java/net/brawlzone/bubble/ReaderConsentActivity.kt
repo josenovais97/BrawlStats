@@ -65,6 +65,9 @@ class ReaderConsentActivity : AppCompatActivity() {
                         .putExtra(DraftReader.EXTRA_DATA, data),
                 )
             }
+            // Turned on from the app (2.6): on to the game. One app shared: Android opened it already.
+            if (DraftReader.playAfter) Shortcuts.openGame(this)
+            DraftReader.playAfter = false
             close()
         } else {
             deny()
@@ -72,6 +75,7 @@ class ReaderConsentActivity : AppCompatActivity() {
     }
 
     private fun deny() {
+        DraftReader.playAfter = false
         runCatching { startService(Intent(this, BubbleService::class.java).setAction(DraftReader.ACTION_DENIED)) }
         close()
     }

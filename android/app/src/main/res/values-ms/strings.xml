@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Pilihan terbaik, larangan dan peluang pasukan anda, di bawah brawler.</string>
     <string name="reader_own">Hanya brawler yang saya boleh main</string>
     <string name="reader_own_body">Kuasa 11 dan brawler percuma musim ini.</string>
-    <string name="reader_how">Untuk mula, buka gelembung dalam Brawl Stars, pergi ke tab Draf dan ketik Hidupkan.</string>
+    <string name="reader_how">Android meminta kongsi skrin setiap kali gelembung dibuka. Anda boleh matikan pembaca di tab Draf.</string>
     <string name="reader_sample">Contoh</string>
     <string name="reader_bans">Larangan</string>
     <string name="reader_foes">Musuh</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Statistik 7 atau 30 hari lepas, dan setiap peta</string>
     <string name="news_yourmaps">Brawler terbaik anda di setiap peta Berperingkat</string>
     <string name="news_duo">Ketik rakan untuk melihat kekerapan anda menang bersama</string>
+    <string name="reader_turn_on">Hidupkan pembaca draf</string>
 </resources>

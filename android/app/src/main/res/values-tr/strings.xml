@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">En iyi seçimler, yasaklar ve takımının şansı, savaşçıların altında.</string>
     <string name="reader_own">Sadece oynayabildiklerim</string>
     <string name="reader_own_body">Güç 11 ve sezonun ücretsiz savaşçıları.</string>
-    <string name="reader_how">Başlatmak için Brawl Stars\'ta baloncuğu aç, Draft sekmesine git ve Aç\'a dokun.</string>
+    <string name="reader_how">Baloncuk her açıldığında Android ekranını paylaşmanı ister. Okuyucuyu Draft sekmesinden kapatabilirsin.</string>
     <string name="reader_sample">Örnek</string>
     <string name="reader_bans">Yasaklar</string>
     <string name="reader_foes">Rakipler</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Son 7 veya 30 günün ve her haritanın istatistikleri</string>
     <string name="news_yourmaps">Her Aşamalı haritasında senin en iyi savaşçıların</string>
     <string name="news_duo">Birlikte ne kadar kazandığınızı görmek için bir arkadaşına dokun</string>
+    <string name="reader_turn_on">Draft okuyucuyu aç</string>
 </resources>

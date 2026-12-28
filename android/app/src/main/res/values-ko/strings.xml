@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">브롤러 아래에 추천 픽, 밴, 우리 팀 승률을 보여줘요.</string>
     <string name="reader_own">내가 쓸 수 있는 브롤러만</string>
     <string name="reader_own_body">파워 11과 이번 시즌 무료 브롤러.</string>
-    <string name="reader_how">시작하려면 브롤스타즈에서 버블을 열고 밴픽 탭에서 켜기를 누르세요.</string>
+    <string name="reader_how">버블을 시작할 때마다 Android가 화면 공유를 요청합니다. 밴픽 탭에서 끌 수 있어요.</string>
     <string name="reader_sample">예시</string>
     <string name="reader_bans">밴</string>
     <string name="reader_foes">상대</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">최근 7일, 30일과 맵별 전투 통계</string>
     <string name="news_yourmaps">경쟁전 맵마다 내 최고 브롤러</string>
     <string name="news_duo">친구를 누르면 함께 이긴 횟수를 볼 수 있어요</string>
+    <string name="reader_turn_on">드래프트 읽기 켜기</string>
 </resources>

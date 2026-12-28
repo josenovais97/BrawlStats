@@ -741,6 +741,7 @@ class BubbleService : Service() {
             ACTION_STOP -> stopSelf()
             // 2.4: the answer to "share your screen?" (ReaderConsentActivity).
             DraftReader.ACTION_GRANTED -> if (bubble != null) reader.onGranted(intent!!) else enterForeground(false)
+            DraftReader.ACTION_TURN_ON -> if (bubble != null) reader.turnOn()
             DraftReader.ACTION_DENIED -> if (bubble != null) reader.onDenied()
             // From the notification's Panel action: the same thing as tapping
             // the bubble, for a reader whose hand is already in the shade.

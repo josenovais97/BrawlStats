@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">ตัวเลือกที่ดีที่สุด การแบน และโอกาสของทีมคุณ ใต้บรอว์เลอร์</string>
     <string name="reader_own">เฉพาะบรอว์เลอร์ที่ฉันเล่นได้</string>
     <string name="reader_own_body">พาวเวอร์ 11 และบรอว์เลอร์ฟรีของซีซัน</string>
-    <string name="reader_how">วิธีเริ่ม: เปิดบับเบิลใน Brawl Stars ไปที่แท็บแบนพิก แล้วแตะเปิด</string>
+    <string name="reader_how">Android จะขอแชร์หน้าจอทุกครั้งที่เปิดบับเบิล ปิดตัวอ่านได้ที่แท็บแบนพิก</string>
     <string name="reader_sample">ตัวอย่าง</string>
     <string name="reader_bans">แบน</string>
     <string name="reader_foes">ศัตรู</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">สถิติ 7 หรือ 30 วันล่าสุด และของแต่ละแผนที่</string>
     <string name="news_yourmaps">บรอว์เลอร์ที่ดีที่สุดของคุณในทุกแผนที่จัดอันดับ</string>
     <string name="news_duo">แตะเพื่อนเพื่อดูว่าชนะด้วยกันบ่อยแค่ไหน</string>
+    <string name="reader_turn_on">เปิดตัวอ่านดราฟต์</string>
 </resources>

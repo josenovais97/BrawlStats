@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">キャラ一覧の下に、おすすめピック、バン、チームの勝率を表示。</string>
     <string name="reader_own">自分が使えるキャラのみ</string>
     <string name="reader_own_body">パワー11と今シーズンの無料キャラ。</string>
-    <string name="reader_how">始めるには、ブロスタでバブルを開き、「ドラフト」タブで「オン」をタップ。</string>
+    <string name="reader_how">バブルを起動するたびに、Androidが画面共有の許可を求めます。「ドラフト」タブでオフにできます。</string>
     <string name="reader_sample">例</string>
     <string name="reader_bans">バン</string>
     <string name="reader_foes">敵</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">直近7日・30日とマップごとの戦績</string>
     <string name="news_yourmaps">ガチバトル各マップでの自分のベストキャラ</string>
     <string name="news_duo">フレンドをタップすると、一緒に勝った回数が見られる</string>
+    <string name="reader_turn_on">ドラフト読み取りをオンにする</string>
 </resources>

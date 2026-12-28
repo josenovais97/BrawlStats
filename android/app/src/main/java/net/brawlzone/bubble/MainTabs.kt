@@ -293,6 +293,8 @@ internal fun MainActivity.paintAdsOffer() {
     val price = Ads.price()
     val today = java.time.LocalDate.now()
     val perks = listOfNotNull(
+        // 2.6: what most buyers come for, first and every other time.
+        getString(R.string.sup_reader).takeIf { DraftReader.supported() },
         getString(R.string.sup_year).takeIf { YearReview.yearOn(today) != null },
         getString(R.string.sup_kept),
         getString(R.string.sup_giveaway),
@@ -304,7 +306,7 @@ internal fun MainActivity.paintAdsOffer() {
         getString(R.string.sup_profile),
         getString(R.string.sup_xp),
     )
-    // 1.53: what is already waiting for this player comes first, on alternate days.
+    // 1.53: what is already waiting for this player takes its turn with the perks.
     val tag = Account.tag(this)
     val mine = listOfNotNull(
         HomeYear.data?.takeIf { it.second == tag }?.first?.let { y ->
@@ -312,8 +314,8 @@ internal fun MainActivity.paintAdsOffer() {
         },
         tag.takeIf { it.isNotEmpty() }?.let { Season.archived(this, it).size }?.takeIf { it > 0 }?.let { getString(R.string.sup_wait_seasons, it) },
     )
-    val perk = if (mine.isNotEmpty() && today.toEpochDay() % 2 == 0L) mine[((today.toEpochDay() / 2) % mine.size).toInt()]
-        else perks[(today.toEpochDay() % perks.size).toInt()]
+    val perk = if (today.toEpochDay() % 2 == 0L && DraftReader.supported()) perks[0]
+        else (mine + perks.drop(if (DraftReader.supported()) 1 else 0)).let { it[((today.toEpochDay() / 2) % it.size).toInt()] }
     val gold = android.text.SpannableString(perk).apply {
         setSpan(android.text.style.ForegroundColorSpan(Ui.GOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)

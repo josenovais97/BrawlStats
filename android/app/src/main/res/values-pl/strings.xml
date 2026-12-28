@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Najlepsze wybory, bany i szansa twojej drużyny, pod brawlerami.</string>
     <string name="reader_own">Tylko brawlerzy, którymi mogę grać</string>
     <string name="reader_own_body">Moc 11 i darmowi brawlerzy sezonu.</string>
-    <string name="reader_how">Aby zacząć, otwórz bańkę w Brawl Stars, przejdź do karty Draft i dotknij Włącz.</string>
+    <string name="reader_how">Android prosi o udostępnienie ekranu przy każdym uruchomieniu bańki. Czytnik wyłączysz na karcie Draft.</string>
     <string name="reader_sample">Przykład</string>
     <string name="reader_bans">Bany</string>
     <string name="reader_foes">Przeciwnicy</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Statystyki z ostatnich 7 lub 30 dni i dla każdej mapy</string>
     <string name="news_yourmaps">Twoi najlepsi brawlerzy na każdej mapie rankingowej</string>
     <string name="news_duo">Dotknij znajomego, aby zobaczyć, jak często razem wygrywacie</string>
+    <string name="reader_turn_on">Włącz czytnik draftu</string>
 </resources>

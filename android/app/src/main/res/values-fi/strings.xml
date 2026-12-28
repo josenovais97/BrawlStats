@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Parhaat valinnat, estot ja tiimisi mahdollisuus brawlerien alla.</string>
     <string name="reader_own">Vain brawlerit, joita voin pelata</string>
     <string name="reader_own_body">Voima 11 ja kauden ilmaiset brawlerit.</string>
-    <string name="reader_how">Aloita avaamalla kupla Brawl Starsissa, siirry Draft-välilehdelle ja napauta Päälle.</string>
+    <string name="reader_how">Android pyytää jakamaan näytön aina, kun kupla käynnistyy. Voit sammuttaa lukijan Draft-välilehdellä.</string>
     <string name="reader_sample">Esimerkki</string>
     <string name="reader_bans">Estot</string>
     <string name="reader_foes">Viholliset</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Tilastot 7 tai 30 viime päivältä ja jokaiselta kartalta</string>
     <string name="news_yourmaps">Omat parhaat brawlerisi jokaisella rankatulla kartalla</string>
     <string name="news_duo">Napauta kaveria, niin näet, kuinka usein voitatte yhdessä</string>
+    <string name="reader_turn_on">Käynnistä draftin lukija</string>
 </resources>

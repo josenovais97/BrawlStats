@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Scelte migliori, ban e probabilità della tua squadra, sotto i brawler.</string>
     <string name="reader_own">Solo brawler che posso giocare</string>
     <string name="reader_own_body">Livello 11 e i brawler gratis della stagione.</string>
-    <string name="reader_how">Per avviarlo, apri la bolla in Brawl Stars, vai alla scheda Draft e tocca Attiva.</string>
+    <string name="reader_how">Android chiede di condividere lo schermo ogni volta che si apre la bolla. Puoi disattivare il lettore nella scheda Draft.</string>
     <string name="reader_sample">Esempio</string>
     <string name="reader_bans">Ban</string>
     <string name="reader_foes">Nemici</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Statistiche degli ultimi 7 o 30 giorni e di ogni mappa</string>
     <string name="news_yourmaps">I tuoi brawler migliori su ogni mappa Classificata</string>
     <string name="news_duo">Tocca un amico per vedere quanto vincete insieme</string>
+    <string name="reader_turn_on">Attiva il lettore del draft</string>
 </resources>

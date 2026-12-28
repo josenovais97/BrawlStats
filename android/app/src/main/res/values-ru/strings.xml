@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Лучшие пики, баны и шанс твоей команды под бойцами.</string>
     <string name="reader_own">Только мои доступные бойцы</string>
     <string name="reader_own_body">11-я сила и бесплатные бойцы сезона.</string>
-    <string name="reader_how">Чтобы начать, открой пузырь в Brawl Stars, перейди на вкладку «Драфт» и нажми «Включить».</string>
+    <string name="reader_how">Android просит доступ к экрану при каждом запуске пузыря. Выключить чтение можно на вкладке «Драфт».</string>
     <string name="reader_sample">Пример</string>
     <string name="reader_bans">Баны</string>
     <string name="reader_foes">Враги</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Статистика за 7 или 30 дней и по каждой карте</string>
     <string name="news_yourmaps">Твои лучшие бойцы на каждой ранговой карте</string>
     <string name="news_duo">Нажми на друга и узнай, как часто вы побеждаете вместе</string>
+    <string name="reader_turn_on">Включить чтение драфта</string>
 </resources>

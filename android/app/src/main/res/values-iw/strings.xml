@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">הבחירות הטובות, פסילות והסיכוי של הקבוצה, מתחת לבראולרים.</string>
     <string name="reader_own">רק בראולרים שאפשר לשחק איתם</string>
     <string name="reader_own_body">עוצמה 11 והבראולרים החינמיים של העונה.</string>
-    <string name="reader_how">כדי להתחיל, פותחים את הבועה ב-Brawl Stars, עוברים ללשונית דראפט ומקישים על הפעלה.</string>
+    <string name="reader_how">בכל הפעלה של הבועה Android מבקש לשתף את המסך. אפשר לכבות את הקורא בלשונית דראפט.</string>
     <string name="reader_sample">דוגמה</string>
     <string name="reader_bans">פסילות</string>
     <string name="reader_foes">יריבים</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">סטטיסטיקה של 7 או 30 הימים האחרונים ושל כל מפה</string>
     <string name="news_yourmaps">הברולרים הכי טובים שלכם בכל מפה מדורגת</string>
     <string name="news_duo">הקישו על חבר כדי לראות כמה אתם מנצחים יחד</string>
+    <string name="reader_turn_on">הפעלת קורא הדראפט</string>
 </resources>

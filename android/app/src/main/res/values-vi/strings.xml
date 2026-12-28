@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Lựa chọn tốt nhất, lượt cấm và cơ hội của đội bạn, bên dưới các brawler.</string>
     <string name="reader_own">Chỉ brawler tôi chơi được</string>
     <string name="reader_own_body">Sức mạnh 11 và các brawler miễn phí của mùa.</string>
-    <string name="reader_how">Để bắt đầu, mở bong bóng trong Brawl Stars, vào thẻ Cấm chọn rồi chạm Bật.</string>
+    <string name="reader_how">Android hỏi chia sẻ màn hình mỗi khi bong bóng khởi động. Bạn có thể tắt tính năng này ở thẻ Cấm chọn.</string>
     <string name="reader_sample">Ví dụ</string>
     <string name="reader_bans">Lượt cấm</string>
     <string name="reader_foes">Đối thủ</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Thống kê 7 hoặc 30 ngày qua và từng bản đồ</string>
     <string name="news_yourmaps">Brawler tốt nhất của bạn trên mọi bản đồ Xếp hạng</string>
     <string name="news_duo">Chạm vào một người bạn để xem hai bạn thắng cùng nhau bao nhiêu</string>
+    <string name="reader_turn_on">Bật tính năng đọc lượt chọn</string>
 </resources>

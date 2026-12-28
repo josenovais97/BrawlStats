@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Melhores escolhas, bans e a chance do seu time, embaixo dos brawlers.</string>
     <string name="reader_own">Só brawlers que posso jogar</string>
     <string name="reader_own_body">Nível 11 e os brawlers grátis da temporada.</string>
-    <string name="reader_how">Para começar, abra a bolha no Brawl Stars, vá na aba Draft e toque em Ligar.</string>
+    <string name="reader_how">O Android pede para compartilhar a tela sempre que a bolha abre. Você pode desligar o leitor na aba Draft.</string>
     <string name="reader_sample">Exemplo</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Inimigos</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Estatísticas dos últimos 7 ou 30 dias, e de cada mapa</string>
     <string name="news_yourmaps">Seus melhores brawlers em cada mapa da Ranqueada</string>
     <string name="news_duo">Toque em um amigo para ver quanto vocês vencem juntos</string>
+    <string name="reader_turn_on">Ligar o leitor de draft</string>
 </resources>

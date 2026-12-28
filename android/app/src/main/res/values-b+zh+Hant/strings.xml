@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">在英雄列表下方顯示最佳選擇、禁用和你隊伍的勝率。</string>
     <string name="reader_own">只顯示我能用的英雄</string>
     <string name="reader_own_body">11 級英雄和本賽季免費英雄。</string>
-    <string name="reader_how">開始方法：在荒野亂鬥中開啟懸浮球，前往「選角」頁，點一下「開啟」。</string>
+    <string name="reader_how">每次啟動懸浮球時，Android 都會要求分享螢幕。可在「選角」頁關閉讀取。</string>
     <string name="reader_sample">範例</string>
     <string name="reader_bans">禁用</string>
     <string name="reader_foes">敵方</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">最近7天或30天以及每張地圖的戰績</string>
     <string name="news_yourmaps">你在每張排位地圖上的最佳英雄</string>
     <string name="news_duo">點一位好友，看看你們一起贏了多少</string>
+    <string name="reader_turn_on">開啟選角讀取</string>
 </resources>

@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Mejores elecciones, bans y la probabilidad de tu equipo, debajo de los brawlers.</string>
     <string name="reader_own">Solo brawlers que puedo jugar</string>
     <string name="reader_own_body">Nivel 11 y los brawlers gratis de la temporada.</string>
-    <string name="reader_how">Para empezar, abre la burbuja en Brawl Stars, ve a la pestaña Draft y toca Activar.</string>
+    <string name="reader_how">Android pide compartir la pantalla cada vez que se abre la burbuja. Puedes desactivar el lector en la pestaña Draft.</string>
     <string name="reader_sample">Ejemplo</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Enemigos</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Estadísticas de los últimos 7 o 30 días, y de cada mapa</string>
     <string name="news_yourmaps">Tus mejores brawlers en cada mapa de Ranked</string>
     <string name="news_duo">Toca a un amigo para ver cuánto ganáis juntos</string>
+    <string name="reader_turn_on">Activar el lector de draft</string>
 </resources>

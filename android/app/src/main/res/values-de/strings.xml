@@ -1229,7 +1229,7 @@
     <string name="reader_strip_body">Beste Picks, Bans und die Chance deines Teams, unter den Brawlern.</string>
     <string name="reader_own">Nur Brawler, die ich spielen kann</string>
     <string name="reader_own_body">Power 11 und die Gratis-Brawler der Saison.</string>
-    <string name="reader_how">So startest du ihn: Öffne die Bubble in Brawl Stars, geh auf den Tab Draft und tippe auf Einschalten.</string>
+    <string name="reader_how">Android fragt bei jedem Start der Bubble, ob du deinen Bildschirm teilst. Ausschalten kannst du den Leser im Tab Draft.</string>
     <string name="reader_sample">Beispiel</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Gegner</string>
@@ -1338,4 +1338,5 @@
     <string name="news_parts">Kampfstatistik der letzten 7 oder 30 Tage und für jede Map</string>
     <string name="news_yourmaps">Deine besten Brawler auf jeder Ranked-Map</string>
     <string name="news_duo">Tippe auf einen Freund und sieh, wie oft ihr zusammen gewinnt</string>
+    <string name="reader_turn_on">Draft-Leser einschalten</string>
 </resources>
