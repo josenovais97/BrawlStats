@@ -1351,4 +1351,5 @@
     <string name="news_duo">Tap a friend to see how often you win together</string>
     <string name="reader_turn_on">Turn on the draft reader</string>
     <string name="lost_reader">The draft reader shows better picks while you draft.</string>
+    <string name="onb_step1_row">Find this in the list, tap it and turn it on</string>
 </resources>

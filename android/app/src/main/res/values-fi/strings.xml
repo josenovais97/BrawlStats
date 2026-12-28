@@ -1340,4 +1340,5 @@
     <string name="news_duo">Napauta kaveria, niin näet, kuinka usein voitatte yhdessä</string>
     <string name="reader_turn_on">Käynnistä draftin lukija</string>
     <string name="lost_reader">Draftin lukija näyttää parempia valintoja draftin aikana.</string>
+    <string name="onb_step1_row">Etsi tämä luettelosta, napauta ja ota käyttöön</string>
 </resources>

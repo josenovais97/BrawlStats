@@ -1340,4 +1340,5 @@
     <string name="news_duo">친구를 누르면 함께 이긴 횟수를 볼 수 있어요</string>
     <string name="reader_turn_on">드래프트 읽기 켜기</string>
     <string name="lost_reader">드래프트 읽기는 밴픽 중에 더 좋은 픽을 보여줘요.</string>
+    <string name="onb_step1_row">목록에서 이 앱을 찾아 누르고 켜 주세요</string>
 </resources>

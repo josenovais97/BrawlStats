@@ -1340,4 +1340,5 @@
     <string name="news_duo">Toque em um amigo para ver quanto vocês vencem juntos</string>
     <string name="reader_turn_on">Ligar o leitor de draft</string>
     <string name="lost_reader">O leitor de draft mostra escolhas melhores durante o draft.</string>
+    <string name="onb_step1_row">Encontre na lista, toque e ative</string>
 </resources>

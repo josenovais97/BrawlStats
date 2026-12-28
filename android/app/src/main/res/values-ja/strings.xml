@@ -1340,4 +1340,5 @@
     <string name="news_duo">フレンドをタップすると、一緒に勝った回数が見られる</string>
     <string name="reader_turn_on">ドラフト読み取りをオンにする</string>
     <string name="lost_reader">ドラフト読み取りは、ドラフト中により良いピックを表示します。</string>
+    <string name="onb_step1_row">一覧でこれを探し、タップしてオンにしてください</string>
 </resources>

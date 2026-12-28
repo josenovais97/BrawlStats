@@ -1340,4 +1340,5 @@
     <string name="news_duo">点一位好友，看看你们一起赢了多少</string>
     <string name="reader_turn_on">开启选角读取</string>
     <string name="lost_reader">选角读取会在选人时显示更好的选择。</string>
+    <string name="onb_step1_row">在列表中找到它，点按并开启</string>
 </resources>

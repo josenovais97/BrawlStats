@@ -1340,4 +1340,5 @@
     <string name="news_duo">Tippe auf einen Freund und sieh, wie oft ihr zusammen gewinnt</string>
     <string name="reader_turn_on">Draft-Leser einschalten</string>
     <string name="lost_reader">Der Draft-Leser zeigt dir bessere Picks, während du draftest.</string>
+    <string name="onb_step1_row">Such das in der Liste, tippe darauf und schalte es ein</string>
 </resources>

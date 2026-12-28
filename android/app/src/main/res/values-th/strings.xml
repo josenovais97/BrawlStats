@@ -1340,4 +1340,5 @@
     <string name="news_duo">แตะเพื่อนเพื่อดูว่าชนะด้วยกันบ่อยแค่ไหน</string>
     <string name="reader_turn_on">เปิดตัวอ่านดราฟต์</string>
     <string name="lost_reader">ตัวอ่านดราฟต์แสดงตัวเลือกที่ดีกว่าระหว่างแบนพิก</string>
+    <string name="onb_step1_row">หารายการนี้ในรายชื่อ แตะแล้วเปิดใช้</string>
 </resources>

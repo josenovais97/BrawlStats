@@ -1340,4 +1340,5 @@
     <string name="news_duo">Chạm vào một người bạn để xem hai bạn thắng cùng nhau bao nhiêu</string>
     <string name="reader_turn_on">Bật tính năng đọc lượt chọn</string>
     <string name="lost_reader">Tính năng đọc lượt chọn gợi ý tướng tốt hơn ngay khi bạn cấm chọn.</string>
+    <string name="onb_step1_row">Tìm mục này trong danh sách, chạm vào và bật lên</string>
 </resources>

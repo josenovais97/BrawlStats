@@ -1340,4 +1340,5 @@
     <string name="news_duo">اضغط على صديق لترى كم مرة تفوزان معًا</string>
     <string name="reader_turn_on">تشغيل قارئ الاختيارات</string>
     <string name="lost_reader">يعرض قارئ الاختيارات اختيارات أفضل أثناء الاختيار.</string>
+    <string name="onb_step1_row">ابحث عن هذا في القائمة، ثم اضغط عليه وفعّله</string>
 </resources>

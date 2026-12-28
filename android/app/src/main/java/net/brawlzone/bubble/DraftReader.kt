@@ -140,11 +140,7 @@ class DraftReader(
             Stats.event(activity, "app_reader_start", mapOf("from" to from, "live" to live))
             if (live && BubbleService.running) return Shortcuts.openGame(activity)
             if (!android.provider.Settings.canDrawOverlays(activity)) {
-                runCatching {
-                    activity.startActivity(
-                        Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:${activity.packageName}")),
-                    )
-                }
+                OverlayAsk.open(activity) { turnOn(activity, from) }
                 return
             }
             playAfter = true

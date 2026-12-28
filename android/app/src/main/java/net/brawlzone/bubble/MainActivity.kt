@@ -1125,12 +1125,7 @@ class HomeActivity : AppCompatActivity() {
              */
             asked = true
             stopService(Intent(this, BubbleService::class.java))
-            startActivity(
-                Intent(
-                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                    Uri.parse("package:$packageName"),
-                ),
-            )
+            OverlayAsk.open(this) { startBubble(game) }
             return
         }
         startForegroundService(Intent(this, BubbleService::class.java))
