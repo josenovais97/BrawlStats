@@ -1340,4 +1340,16 @@
     <string name="why_countered">%1$s counters it</string>
     <string name="why_weak">Weak on this map</string>
     <string name="news_check">Before you lock in: Good pick, or who counters it</string>
+    <string name="home_maps">Best picks by map</string>
+    <string name="map_yours">Your best here</string>
+    <string name="stats_overview">Overview</string>
+    <string name="stats_rivals">Rivals</string>
+    <string name="period_week">7 days</string>
+    <string name="period_month">30 days</string>
+    <string name="battles_map_hint">Tap a map for your own matches there</string>
+    <string name="stats_more">Your maps and brawlers</string>
+    <string name="news_home">Best picks for every Ranked map, on Home</string>
+    <string name="news_parts">Battle stats for the last 7 or 30 days, and for each map</string>
+    <string name="news_yourmaps">Your own best brawlers on every Ranked map</string>
+    <string name="news_duo">Tap a friend to see how often you win together</string>
 </resources>

@@ -117,6 +117,16 @@ internal fun MainActivity.friendSheet(row: Friends.Row) {
         )
     }
 
+    // 2.6: the games on the same team, and how they went.
+    val together = Battles.of(this, Account.tag(this)).filter { g -> g.win != null && g.mine.any { !it.you && it.tag == tag } }
+    if (together.size >= 2) content.addView(
+        Ui.row(this, 9).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(Ui.icon(this@friendSheet, R.drawable.fk_club, 26))
+            addView(Ui.text(this@friendSheet, getString(R.string.mates_line, together.size, together.count { it.win == true }), 14f, bold = true, lines = 2).grow())
+        }.below(12),
+    )
+
     // A reaction on the run, while it lasts.
     if (streak != null) {
         val id = FriendMarks.postId(tag, streak)

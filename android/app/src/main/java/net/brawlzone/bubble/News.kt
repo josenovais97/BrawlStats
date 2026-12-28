@@ -47,6 +47,11 @@ object News {
             Triple(R.drawable.fk_battles, context.getString(R.string.news_yours), true),
             Triple(R.drawable.fk_aim, context.getString(R.string.news_check), true),
             Triple(R.drawable.shortcut_bubble, context.getString(R.string.news_led), true),
+            // 2.6 (2026-12-28), for everyone: the page by page round.
+            Triple(R.drawable.fk_map, context.getString(R.string.news_home), false),
+            Triple(R.drawable.fk_podium, context.getString(R.string.news_parts), false),
+            Triple(R.drawable.ic_brawlers, context.getString(R.string.news_yourmaps), false),
+            Triple(R.drawable.fk_club, context.getString(R.string.news_duo), false),
             // 2.5 (2026-12-23): the reader works on every phone and shows its picks in the game; the map guide.
             Triple(R.drawable.pin_angry, context.getString(R.string.news_stuck), false).takeIf { before25 },
             Triple(R.drawable.fk_draft, context.getString(R.string.news_reader), true).takeIf { before25 },

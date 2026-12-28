@@ -103,7 +103,11 @@ internal object Tabs {
         ACTION_OPEN_SEASON -> SEASON
         ACTION_OPEN_SQUAD -> SQUAD
         ACTION_OPEN_BATTLES -> FEED
-        ACTION_OPEN_BESTS -> FEED.also { BattleHistory.view = BattleHistory.STATS }
+        ACTION_OPEN_BESTS -> FEED.also {
+            BattleHistory.view = BattleHistory.STATS
+            BattleHistory.part = BattleHistory.OVER
+            BattleHistory.days = 0
+        }
         ACTION_OPEN_PROFILE -> PROFILE
         ACTION_OPEN_GIVEAWAY -> GIVEAWAY
         else -> null
@@ -238,20 +242,19 @@ private fun MainActivity.paintPin() {
  */
 /**
  * Profile views on Home (1.47, owner 2026-12-02): how many people opened the
- * player's brawlzone.net profile this week (lib/profile-views on the site).
- * A Supporter sees the number and last week's; anyone else sees the card
- * locked, and a tap is the offer. Play build only.
+ * player's brawlzone.net profile this week (lib/profile-views on the site),
+ * and last week's. Supporters only; 2.6 took the locked card off everyone
+ * else's Home (twelve taps and no sale in two weeks).
  */
 private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
     val box = findViewById<LinearLayout>(R.id.home_views) ?: return
     box.removeAllViews()
     val views = me?.views
-    if (!Ads.SOLD || tag.isEmpty() || views == null) {
+    if (!Ads.SOLD || tag.isEmpty() || views == null || !Supporter.active(this)) {
         box.visibility = View.GONE
         return
     }
     box.visibility = View.VISIBLE
-    val open = Supporter.active(this)
     val fmt = java.text.NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this)))
     val card = Ui.card(this, 4)
     card.addView(
@@ -261,20 +264,14 @@ private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
             addView(
                 Ui.column(this@paintHomeViews).apply {
                     addView(Ui.text(this@paintHomeViews, getString(R.string.views_title), 13f, Ui.MUTED, bold = true, lines = 1))
-                    addView(Ui.text(this@paintHomeViews, if (open) fmt.format(views.week) else "🔒 ••", 26f, Ui.GOLD, bold = true, lines = 1))
+                    addView(Ui.text(this@paintHomeViews, fmt.format(views.week), 26f, Ui.GOLD, bold = true, lines = 1))
                 }.grow(),
             )
-            if (open) addView(Ui.text(this@paintHomeViews, getString(R.string.views_last, fmt.format(views.previous)), 12.5f, Ui.MUTED, lines = 1))
+            addView(Ui.text(this@paintHomeViews, getString(R.string.views_last, fmt.format(views.previous)), 12.5f, Ui.MUTED, lines = 1))
         },
     )
     // 2026-12-02: the kudos visitors gave the gold profile this week.
-    val kudos = me?.kudos
-    if (open && kudos != null) card.addView(Ui.text(this, getString(R.string.home_kudos, fmt.format(kudos.week)), 13f, Ui.MUTED))
-    if (!open) {
-        card.addView(Ui.text(this, getString(R.string.views_locked), 12.5f, Ui.MUTED))
-        card.isClickable = true
-        card.setOnClickListener { supporterOffer("profile_views", getString(R.string.views_locked)) }
-    }
+    me?.kudos?.let { card.addView(Ui.text(this, getString(R.string.home_kudos, fmt.format(it.week)), 13f, Ui.MUTED)) }
     box.addView(card)
 }
 

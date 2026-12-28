@@ -122,21 +122,13 @@ internal fun MainActivity.paintWeekRecap(me: Me.Data?, tag: String) {
             val pretty = name.lowercase().split(' ').joinToString(" ") { w -> w.replaceFirstChar { it.titlecase() } }
             getString(R.string.week_best, pretty)
         },
-        s.stars.takeIf { it > 0 }?.let { "⭐ " + getString(R.string.recap_stars, it) },
+        s.stars.takeIf { it > 0 }?.let { getString(R.string.recap_stars, it) },
     )
     if (extras.isNotEmpty()) card.addView(Ui.text(this, extras.joinToString(" · "), 13f, Ui.MUTED))
     val views = me?.views
-    if (Ads.SOLD && views != null) {
+    if (Ads.SOLD && views != null && Supporter.active(this)) {
         val fmt = NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this)))
-        if (Supporter.active(this)) {
-            card.addView(Ui.text(this, getString(R.string.week_social, fmt.format(views.week), fmt.format(me?.kudos?.week ?: 0)), 13f, Ui.MUTED))
-        } else {
-            card.addView(
-                Ui.text(this, getString(R.string.week_social_locked), 13f, Ui.MUTED).apply {
-                    setOnClickListener { supporterOffer("week_recap", getString(R.string.views_locked)) }
-                },
-            )
-        }
+        card.addView(Ui.text(this, getString(R.string.week_social, fmt.format(views.week), fmt.format(me?.kudos?.week ?: 0)), 13f, Ui.MUTED))
     }
     box.addView(card)
 }

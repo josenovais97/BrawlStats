@@ -1329,4 +1329,16 @@
     <string name="why_countered">%1$s에게 약함</string>
     <string name="why_weak">이 맵에서 약함</string>
     <string name="news_check">확정 전에: 좋은 픽인지, 누구에게 약한지</string>
+    <string name="home_maps">맵별 추천 픽</string>
+    <string name="map_yours">여기서 내 최고 브롤러</string>
+    <string name="stats_overview">요약</string>
+    <string name="stats_rivals">라이벌</string>
+    <string name="period_week">7일</string>
+    <string name="period_month">30일</string>
+    <string name="battles_map_hint">맵을 누르면 그 맵의 내 경기를 볼 수 있어요</string>
+    <string name="stats_more">내 맵과 브롤러</string>
+    <string name="news_home">모든 경쟁전 맵의 추천 픽을 홈에서</string>
+    <string name="news_parts">최근 7일, 30일과 맵별 전투 통계</string>
+    <string name="news_yourmaps">경쟁전 맵마다 내 최고 브롤러</string>
+    <string name="news_duo">친구를 누르면 함께 이긴 횟수를 볼 수 있어요</string>
 </resources>

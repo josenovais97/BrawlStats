@@ -1329,4 +1329,16 @@
     <string name="why_countered">Heikko vs. %1$s</string>
     <string name="why_weak">Heikko tällä kartalla</string>
     <string name="news_check">Ennen lukitusta: Hyvä valinta, tai kenelle se häviää</string>
+    <string name="home_maps">Parhaat valinnat kartoittain</string>
+    <string name="map_yours">Omat parhaasi täällä</string>
+    <string name="stats_overview">Yhteenveto</string>
+    <string name="stats_rivals">Kilpailijat</string>
+    <string name="period_week">7 päivää</string>
+    <string name="period_month">30 päivää</string>
+    <string name="battles_map_hint">Napauta karttaa, niin näet ottelusi siellä</string>
+    <string name="stats_more">Omat karttasi ja brawlerisi</string>
+    <string name="news_home">Parhaat valinnat jokaiselle rankatulle kartalle Koti-sivulla</string>
+    <string name="news_parts">Tilastot 7 tai 30 viime päivältä ja jokaiselta kartalta</string>
+    <string name="news_yourmaps">Omat parhaat brawlerisi jokaisella rankatulla kartalla</string>
+    <string name="news_duo">Napauta kaveria, niin näet, kuinka usein voitatte yhdessä</string>
 </resources>

@@ -1329,4 +1329,16 @@
     <string name="why_countered">يخسر أمام %1$s</string>
     <string name="why_weak">ضعيف في هذه الخريطة</string>
     <string name="news_check">قبل التثبيت: اختيار جيد، أو أمام من يخسر</string>
+    <string name="home_maps">أفضل الاختيارات لكل خريطة</string>
+    <string name="map_yours">الأفضل لك هنا</string>
+    <string name="stats_overview">نظرة عامة</string>
+    <string name="stats_rivals">المنافسون</string>
+    <string name="period_week">7 أيام</string>
+    <string name="period_month">30 يومًا</string>
+    <string name="battles_map_hint">اضغط على خريطة لترى مبارياتك فيها</string>
+    <string name="stats_more">خرائطك وأبطالك</string>
+    <string name="news_home">أفضل الاختيارات لكل خريطة مصنّفة، في الرئيسية</string>
+    <string name="news_parts">إحصائيات آخر 7 أيام أو 30 يومًا، ولكل خريطة</string>
+    <string name="news_yourmaps">أفضل أبطالك في كل خريطة مصنّفة</string>
+    <string name="news_duo">اضغط على صديق لترى كم مرة تفوزان معًا</string>
 </resources>

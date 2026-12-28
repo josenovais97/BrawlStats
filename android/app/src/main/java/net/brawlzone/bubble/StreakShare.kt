@@ -8,8 +8,8 @@ import net.brawlzone.bubble.Ui.grow
 
 /**
  * The win streak on Home (1.48, owner 2026-12-09: "streak share card"): on
- * three Ranked wins in a row or more, a card with the run and a Share button
- * that opens the site's story image of it (`/api/bubble/card?kind=streak`):
+ * three Ranked wins in a row or more, a line with the run; a tap on it (a Share
+ * button until 2.6) opens the site's story image of it (`/api/bubble/card?kind=streak`):
  * the number on a flame, the brawlers it was won with, the rank. Gone when
  * the run ends or cools off (Review.streak, 90 minutes), as the bubble's
  * fire does.
@@ -34,28 +34,23 @@ internal fun MainActivity.paintHomeStreak() {
             cornerRadius = Ui.px(this@paintHomeStreak, 18).toFloat()
             setStroke(Ui.px(this@paintHomeStreak, 2), accent and 0x00FFFFFF or 0x88000000.toInt())
         }
-        setPadding(Ui.px(this@paintHomeStreak, 14), Ui.px(this@paintHomeStreak, 12), Ui.px(this@paintHomeStreak, 12), Ui.px(this@paintHomeStreak, 12))
+        setPadding(Ui.px(this@paintHomeStreak, 14), Ui.px(this@paintHomeStreak, 9), Ui.px(this@paintHomeStreak, 14), Ui.px(this@paintHomeStreak, 9))
     }
     card.addView(
-        Ui.icon(this, if (hot) R.drawable.fk_streak else R.drawable.fk_fire, 46),
+        Ui.icon(this, if (hot) R.drawable.fk_streak else R.drawable.fk_fire, 32),
     )
-    val words = Ui.column(this, 2)
-    words.addView(Ui.text(this, getString(R.string.streak_wins, run.count), 17f, accent, bold = true, lines = 2))
-    words.addView(Ui.text(this, getString(R.string.streak_share_body), 13f, Ui.MUTED, lines = 2))
-    card.addView(words.grow())
-    lateinit var share: android.widget.TextView
-    share = Ui.button(this, getString(R.string.streak_share)) {
+    card.addView(Ui.text(this, getString(R.string.streak_wins, run.count), 17f, accent, bold = true, lines = 2).grow())
+    card.addView(Ui.icon(this, R.drawable.ic_share, 22))
+    card.isClickable = true
+    card.isFocusable = true
+    card.contentDescription = getString(R.string.streak_wins, run.count) + ". " + getString(R.string.streak_share)
+    card.setOnClickListener {
         Stats.event(this, "app_streak_share", mapOf("n" to run.count))
         Share.streak(this, run) { busy ->
-            share.isEnabled = !busy
-            share.alpha = if (busy) 0.6f else 1f
+            card.isEnabled = !busy
+            card.alpha = if (busy) 0.6f else 1f
         }
-    }.apply {
-        minHeight = Ui.px(this@paintHomeStreak, 42)
-        textSize = 14f
-        setPadding(Ui.px(this@paintHomeStreak, 16), Ui.px(this@paintHomeStreak, 6), Ui.px(this@paintHomeStreak, 16), Ui.px(this@paintHomeStreak, 8))
     }
-    card.addView(share, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     box.addView(card)
     gameType(box)
 }

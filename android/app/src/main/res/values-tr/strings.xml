@@ -1329,4 +1329,16 @@
     <string name="why_countered">%1$s karşısında zayıf</string>
     <string name="why_weak">Bu haritada zayıf</string>
     <string name="news_check">Kilitlemeden önce: İyi seçim ya da kime karşı zayıf</string>
+    <string name="home_maps">Haritaya göre en iyi seçimler</string>
+    <string name="map_yours">Buradaki en iyilerin</string>
+    <string name="stats_overview">Özet</string>
+    <string name="stats_rivals">Rakipler</string>
+    <string name="period_week">7 gün</string>
+    <string name="period_month">30 gün</string>
+    <string name="battles_map_hint">Oradaki maçların için bir haritaya dokun</string>
+    <string name="stats_more">Haritaların ve savaşçıların</string>
+    <string name="news_home">Her Aşamalı haritası için en iyi seçimler, ana sayfada</string>
+    <string name="news_parts">Son 7 veya 30 günün ve her haritanın istatistikleri</string>
+    <string name="news_yourmaps">Her Aşamalı haritasında senin en iyi savaşçıların</string>
+    <string name="news_duo">Birlikte ne kadar kazandığınızı görmek için bir arkadaşına dokun</string>
 </resources>

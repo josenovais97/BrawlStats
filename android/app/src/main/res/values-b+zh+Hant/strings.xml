@@ -1329,4 +1329,16 @@
     <string name="why_countered">被%1$s克制</string>
     <string name="why_weak">這張地圖弱勢</string>
     <string name="news_check">鎖定之前：好選擇，或者被誰克制</string>
+    <string name="home_maps">各地圖最佳選擇</string>
+    <string name="map_yours">你在這裡的最佳英雄</string>
+    <string name="stats_overview">總覽</string>
+    <string name="stats_rivals">對手</string>
+    <string name="period_week">7天</string>
+    <string name="period_month">30天</string>
+    <string name="battles_map_hint">點一張地圖，查看你在那裡的比賽</string>
+    <string name="stats_more">你的地圖和英雄</string>
+    <string name="news_home">首頁直接顯示每張排位地圖的最佳選擇</string>
+    <string name="news_parts">最近7天或30天以及每張地圖的戰績</string>
+    <string name="news_yourmaps">你在每張排位地圖上的最佳英雄</string>
+    <string name="news_duo">點一位好友，看看你們一起贏了多少</string>
 </resources>

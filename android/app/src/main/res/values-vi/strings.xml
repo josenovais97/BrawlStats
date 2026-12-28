@@ -1329,4 +1329,16 @@
     <string name="why_countered">Bị %1$s khắc chế</string>
     <string name="why_weak">Yếu ở bản đồ này</string>
     <string name="news_check">Trước khi chốt: Lựa chọn tốt, hoặc bị ai khắc chế</string>
+    <string name="home_maps">Lựa chọn tốt nhất theo bản đồ</string>
+    <string name="map_yours">Tốt nhất của bạn ở đây</string>
+    <string name="stats_overview">Tổng quan</string>
+    <string name="stats_rivals">Đối thủ</string>
+    <string name="period_week">7 ngày</string>
+    <string name="period_month">30 ngày</string>
+    <string name="battles_map_hint">Chạm vào bản đồ để xem các trận của bạn ở đó</string>
+    <string name="stats_more">Bản đồ và brawler của bạn</string>
+    <string name="news_home">Lựa chọn tốt nhất cho mọi bản đồ Xếp hạng, ngay ở Trang chủ</string>
+    <string name="news_parts">Thống kê 7 hoặc 30 ngày qua và từng bản đồ</string>
+    <string name="news_yourmaps">Brawler tốt nhất của bạn trên mọi bản đồ Xếp hạng</string>
+    <string name="news_duo">Chạm vào một người bạn để xem hai bạn thắng cùng nhau bao nhiêu</string>
 </resources>

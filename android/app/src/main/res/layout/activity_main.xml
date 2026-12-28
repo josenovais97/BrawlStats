@@ -441,6 +441,15 @@
                     android:orientation="vertical"
                     android:visibility="gone" />
 
+                <!-- 1.50: the best Ranked picks now, by mode. -->
+                <LinearLayout
+                    android:id="@+id/home_picks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <!-- 1.50: the daily challenge, the giveaway, the pass and the free reward. -->
                 <LinearLayout
                     android:id="@+id/home_tiles"
@@ -448,15 +457,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:orientation="vertical" />
-
-                <LinearLayout
-                    android:id="@+id/home_coach"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="vertical"
-                    android:visibility="gone" />
-
 
                 <!-- 1.53: the year in review (YearReview), December 10 to January 31. -->
                 <LinearLayout
@@ -466,83 +466,6 @@
                     android:layout_marginTop="16dp"
                     android:orientation="vertical"
                     android:visibility="gone" />
-
-                <!-- 2.1: brawler levels (Levels): what went up, then the closest to a level. -->
-                <LinearLayout
-                    android:id="@+id/home_levels"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="vertical"
-                    android:visibility="gone" />
-
-                <!-- 1.48: the daily gift (Gifts): today's gift, one video each, up to three a day. -->
-                <LinearLayout
-                    android:id="@+id/gift_card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/card_surface"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="12dp"
-                    android:paddingTop="10dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="10dp"
-                    android:visibility="gone">
-
-                    <FrameLayout
-                        android:id="@+id/gift_card_art"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/gift_card_caption"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:letterSpacing="0.12"
-                            android:textColor="@color/brand"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/gift_card_title"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textColor="@color/foreground"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <!-- 1.48: the seven days of the gift calendar (Gifts.paintDays). -->
-                        <LinearLayout
-                            android:id="@+id/gift_card_days"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:visibility="gone" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/gift_card_watch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:textColor="@color/brand"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
 
                 <!--
                     1.46: Bubble Supporter (Play build). 1.52: right under today's tiles and
@@ -616,15 +539,6 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- 1.50: the best Ranked picks now, by mode. -->
-                <LinearLayout
-                    android:id="@+id/home_picks"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="vertical"
-                    android:visibility="gone" />
-
                 <!-- 1.50: friends, whoever plays now first. -->
                 <LinearLayout
                     android:id="@+id/home_squad"
@@ -634,8 +548,91 @@
                     android:orientation="vertical"
                     android:visibility="gone" />
 
+                <LinearLayout
+                    android:id="@+id/home_coach"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
+                <!-- 1.48: the daily gift (Gifts): today's gift, one video each, up to three a day. -->
+                <LinearLayout
+                    android:id="@+id/gift_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/card_surface"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="10dp"
+                    android:visibility="gone">
+
+                    <FrameLayout
+                        android:id="@+id/gift_card_art"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/gift_card_caption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.12"
+                            android:textColor="@color/brand"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/gift_card_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/foreground"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <!-- 1.48: the seven days of the gift calendar (Gifts.paintDays). -->
+                        <LinearLayout
+                            android:id="@+id/gift_card_days"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/gift_card_watch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textColor="@color/brand"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
 
+                <!-- 2.1: brawler levels (Levels): what went up, then the closest to a level. -->
+                <LinearLayout
+                    android:id="@+id/home_levels"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <!-- 1.47: last week in Ranked (WeekRecap), shown all week until hidden. -->
                 <LinearLayout
@@ -646,7 +643,6 @@
                     android:orientation="vertical"
                     android:visibility="gone" />
 
-
                 <!-- 1.47: brawlzone.net profile views this week (Supporters; others see it locked). -->
                 <LinearLayout
                     android:id="@+id/home_views"
@@ -655,7 +651,6 @@
                     android:layout_marginTop="14dp"
                     android:orientation="vertical"
                     android:visibility="gone" />
-
 
                 <!-- 1.43: after the first session, offer Play as a home-screen icon. -->
                 <LinearLayout
@@ -1208,6 +1203,7 @@
                         android:orientation="horizontal">
                         <TextView
                             android:id="@+id/share_rank"
+                            android:visibility="gone"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
@@ -1228,7 +1224,6 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:layout_marginStart="10dp"
                             android:background="@drawable/btn_gold"
                             android:gravity="center"
                             android:maxLines="1"
@@ -1299,6 +1294,7 @@
                     <!-- 1.41: the whole season on the profile's Ranked tab, in the browser. -->
                     <TextView
                         android:id="@+id/open_site_season"
+                        android:visibility="gone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
@@ -1580,15 +1576,6 @@
                     android:orientation="vertical"
                     android:visibility="gone" />
 
-                <!-- 2.1: the player's whole club by elo (Club), with a way to hide it. -->
-                <LinearLayout
-                    android:id="@+id/squad_club"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:orientation="vertical"
-                    android:visibility="gone" />
-
                 <!-- 1.45: the week as a table (wins, K/D, kills), and you against one friend. -->
                 <LinearLayout
                     android:id="@+id/squad_table"
@@ -1598,7 +1585,6 @@
                     android:orientation="vertical"
                     android:visibility="gone" />
 
-
                 <LinearLayout
                     android:id="@+id/squad_versus"
                     android:layout_width="match_parent"
@@ -1607,16 +1593,47 @@
                     android:orientation="vertical"
                     android:visibility="gone" />
 
-
-                <!-- 2026-12-02: friend challenges, first to N Ranked wins (Challenges). -->
-                <LinearLayout
-                    android:id="@+id/squad_challenges"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/mates_caption"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="vertical"
+                    android:layout_marginTop="26dp"
+                    android:letterSpacing="0.12"
+                    android:text="@string/mates_caption"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
                     android:visibility="gone" />
 
+                <!-- 1.43: players on this account's team twice or more lately, one tap to add. -->
+                <LinearLayout
+                    android:id="@+id/mates_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/card_surface"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="6dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/mates_rows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <!-- 2.1: the player's whole club by elo (Club), with a way to hide it. -->
+                <LinearLayout
+                    android:id="@+id/squad_club"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <!--
                   Friends and rivals (1.40): up to five tags, a ladder by elo with each
@@ -1634,7 +1651,6 @@
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:visibility="gone" />
-
 
                 <LinearLayout
                     android:id="@+id/friends_card"
@@ -1810,6 +1826,15 @@
                         android:visibility="gone" />
                 </LinearLayout>
 
+                <!-- 2026-12-02: friend challenges, first to N Ranked wins (Challenges). -->
+                <LinearLayout
+                    android:id="@+id/squad_challenges"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
                 <!-- 1.50: the squad feed's newest posts (the Feed tab before; FeedActivity has them all). -->
                 <LinearLayout
                     android:id="@+id/squad_news"
@@ -1819,40 +1844,6 @@
                     android:orientation="vertical"
                     android:visibility="gone" />
 
-
-                <TextView
-                    android:id="@+id/mates_caption"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="26dp"
-                    android:letterSpacing="0.12"
-                    android:text="@string/mates_caption"
-                    android:textColor="@color/muted"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
-
-
-                <!-- 1.43: players on this account's team twice or more lately, one tap to add. -->
-                <LinearLayout
-                    android:id="@+id/mates_card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:background="@drawable/card_surface"
-                    android:orientation="vertical"
-                    android:paddingStart="14dp"
-                    android:paddingTop="6dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="6dp"
-                    android:visibility="gone">
-
-                    <LinearLayout
-                        android:id="@+id/mates_rows"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-                </LinearLayout>
             </LinearLayout>
         </ScrollView>
 

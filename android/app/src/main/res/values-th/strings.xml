@@ -1329,4 +1329,16 @@
     <string name="why_countered">แพ้ทาง %1$s</string>
     <string name="why_weak">อ่อนในแมพนี้</string>
     <string name="news_check">ก่อนล็อก: เลือกดีแล้ว หรือแพ้ทางใคร</string>
+    <string name="home_maps">ตัวเลือกที่ดีที่สุดตามแผนที่</string>
+    <string name="map_yours">ตัวที่ดีที่สุดของคุณที่นี่</string>
+    <string name="stats_overview">ภาพรวม</string>
+    <string name="stats_rivals">คู่แข่ง</string>
+    <string name="period_week">7 วัน</string>
+    <string name="period_month">30 วัน</string>
+    <string name="battles_map_hint">แตะแผนที่เพื่อดูแมตช์ของคุณที่นั่น</string>
+    <string name="stats_more">แผนที่และบรอว์เลอร์ของคุณ</string>
+    <string name="news_home">ตัวเลือกที่ดีที่สุดของทุกแผนที่จัดอันดับ ที่หน้าหลัก</string>
+    <string name="news_parts">สถิติ 7 หรือ 30 วันล่าสุด และของแต่ละแผนที่</string>
+    <string name="news_yourmaps">บรอว์เลอร์ที่ดีที่สุดของคุณในทุกแผนที่จัดอันดับ</string>
+    <string name="news_duo">แตะเพื่อนเพื่อดูว่าชนะด้วยกันบ่อยแค่ไหน</string>
 </resources>

@@ -1329,4 +1329,16 @@
     <string name="why_countered">Kalah kepada %1$s</string>
     <string name="why_weak">Lemah di peta ini</string>
     <string name="news_check">Sebelum mengunci: Pilihan baik, atau kalah kepada siapa</string>
+    <string name="home_maps">Pilihan terbaik ikut peta</string>
+    <string name="map_yours">Terbaik anda di sini</string>
+    <string name="stats_overview">Ringkasan</string>
+    <string name="stats_rivals">Pesaing</string>
+    <string name="period_week">7 hari</string>
+    <string name="period_month">30 hari</string>
+    <string name="battles_map_hint">Ketik peta untuk melihat perlawanan anda di situ</string>
+    <string name="stats_more">Peta dan brawler anda</string>
+    <string name="news_home">Pilihan terbaik untuk setiap peta Berperingkat, di Utama</string>
+    <string name="news_parts">Statistik 7 atau 30 hari lepas, dan setiap peta</string>
+    <string name="news_yourmaps">Brawler terbaik anda di setiap peta Berperingkat</string>
+    <string name="news_duo">Ketik rakan untuk melihat kekerapan anda menang bersama</string>
 </resources>

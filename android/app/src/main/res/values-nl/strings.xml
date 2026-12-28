@@ -1329,4 +1329,16 @@
     <string name="why_countered">Verliest van %1$s</string>
     <string name="why_weak">Zwak op deze map</string>
     <string name="news_check">Voor je vastlegt: Goede keuze, of van wie hij verliest</string>
+    <string name="home_maps">Beste picks per map</string>
+    <string name="map_yours">Jouw beste hier</string>
+    <string name="stats_overview">Overzicht</string>
+    <string name="stats_rivals">Rivalen</string>
+    <string name="period_week">7 dagen</string>
+    <string name="period_month">30 dagen</string>
+    <string name="battles_map_hint">Tik op een map voor jouw matches daar</string>
+    <string name="stats_more">Jouw maps en brawlers</string>
+    <string name="news_home">De beste picks voor elke Ranked-map, op Start</string>
+    <string name="news_parts">Statistieken van de laatste 7 of 30 dagen en per map</string>
+    <string name="news_yourmaps">Jouw beste brawlers op elke Ranked-map</string>
+    <string name="news_duo">Tik op een vriend en zie hoe vaak jullie samen winnen</string>
 </resources>

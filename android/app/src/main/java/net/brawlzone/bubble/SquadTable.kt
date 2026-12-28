@@ -41,6 +41,9 @@ internal object SquadTable {
         GAMES(R.string.battles_list, R.drawable.fk_battles),
     }
 
+    /** The six tiles over the board: who leads each, and what a tap ranks the squad by. */
+    val PICKS = listOf(Stat.ELO, Stat.WINS, Stat.RATE, Stat.KD, Stat.STARS, Stat.DAMAGE)
+
     data class Row(
         val data: Me.Data, val you: Boolean, val wins: Int, val games: Int,
         val fought: Int, val kills: Int, val deaths: Int, val stars: Int, val deathless: Int, val damage: Long, val healing: Long, val healed: Int,
@@ -146,11 +149,12 @@ internal fun MainActivity.paintSquadTable() {
     )
 
     // Who leads what. Stats nobody has numbers for are left out.
-    val crowned = listOf(SquadTable.Stat.WINS, SquadTable.Stat.RATE, SquadTable.Stat.KD, SquadTable.Stat.STARS, SquadTable.Stat.DAMAGE, SquadTable.Stat.HEALING)
+    val crowned = SquadTable.PICKS
         .mapNotNull { stat -> SquadTable.ranked(rows, stat).first().takeIf { (it.value(stat) ?: 0.0) > 0 }?.let { stat to it } }
     if (crowned.isNotEmpty()) box.addView(BattleUi.tiles(this, crowned.map { (stat, r) -> leaderTile(stat, r) }).below(12))
 
-    val stats = SquadTable.Stat.values().filter { stat -> rows.any { (it.value(stat) ?: 0.0) > 0 } }
+    // 2.6: a tile picks what the squad is ranked by; ten chips under them said the same again.
+    val stats = crowned.map { it.first }
     if (SquadTable.sort !in stats) SquadTable.sort = stats.firstOrNull() ?: SquadTable.Stat.WINS
     val stat = SquadTable.sort
     val ranked = SquadTable.ranked(rows, stat)
@@ -158,20 +162,7 @@ internal fun MainActivity.paintSquadTable() {
     box.addView(
         Ui.card(this, 0).apply {
             setPadding(Ui.px(this@paintSquadTable, 12), Ui.px(this@paintSquadTable, 12), Ui.px(this@paintSquadTable, 12), Ui.px(this@paintSquadTable, 8))
-            val strip = Ui.strip(this@paintSquadTable, 6) {
-                for (s in stats) addView(
-                    Ui.chip(this@paintSquadTable, Icons.line(this@paintSquadTable, s.icon, " " + getString(s.label), Ui.px(this@paintSquadTable, 14).toFloat()), s == stat) {
-                        pickStat(s)
-                    }.apply {
-                        minHeight = Ui.px(this@paintSquadTable, 40)
-                        tag = s
-                    },
-                )
-            }
-            addView(strip)
-            // The open stat stays in sight after the list is drawn again.
-            strip.post { strip.findViewWithTag<View>(stat)?.let { strip.scrollTo((it.left - Ui.px(this@paintSquadTable, 60)).coerceAtLeast(0), 0) } }
-            for ((i, r) in ranked.withIndex()) addView(boardRow(i, r, stat, best).below(if (i == 0) 10 else 4))
+            for ((i, r) in ranked.withIndex()) addView(boardRow(i, r, stat, best).below(if (i == 0) 0 else 4))
         }.below(12),
     )
     gameType(box)
@@ -179,6 +170,11 @@ internal fun MainActivity.paintSquadTable() {
     val me = rows.first { it.you }
     val friends = ranked.filter { !it.you }
     val friend = friends.firstOrNull { it.data.tag == SquadTable.against } ?: friends.first()
+    // 2.6: only once a friend's Compare was tapped; it stood there for everyone and three phones used it.
+    if (SquadTable.against == null) {
+        versus.visibility = View.GONE
+        return
+    }
     versus.visibility = View.VISIBLE
     if (friends.size > 1) versus.addView(
         Ui.strip(this, 8) {

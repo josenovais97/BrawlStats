@@ -1329,4 +1329,16 @@
     <string name="why_countered">חלש נגד %1$s</string>
     <string name="why_weak">חלש במפה הזאת</string>
     <string name="news_check">לפני הנעילה: בחירה טובה, או נגד מי הוא חלש</string>
+    <string name="home_maps">הבחירות הטובות לפי מפה</string>
+    <string name="map_yours">הטובים שלכם כאן</string>
+    <string name="stats_overview">סקירה</string>
+    <string name="stats_rivals">יריבים</string>
+    <string name="period_week">7 ימים</string>
+    <string name="period_month">30 ימים</string>
+    <string name="battles_map_hint">הקישו על מפה כדי לראות את המשחקים שלכם בה</string>
+    <string name="stats_more">המפות והברולרים שלכם</string>
+    <string name="news_home">הבחירות הטובות לכל מפה מדורגת, בבית</string>
+    <string name="news_parts">סטטיסטיקה של 7 או 30 הימים האחרונים ושל כל מפה</string>
+    <string name="news_yourmaps">הברולרים הכי טובים שלכם בכל מפה מדורגת</string>
+    <string name="news_duo">הקישו על חבר כדי לראות כמה אתם מנצחים יחד</string>
 </resources>

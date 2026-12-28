@@ -1329,4 +1329,16 @@
     <string name="why_countered">%1$sに弱い</string>
     <string name="why_weak">このマップで弱い</string>
     <string name="news_check">確定の前に：「いい選択」や、苦手な相手</string>
+    <string name="home_maps">マップ別おすすめピック</string>
+    <string name="map_yours">ここでの自分のベスト</string>
+    <string name="stats_overview">概要</string>
+    <string name="stats_rivals">ライバル</string>
+    <string name="period_week">7日間</string>
+    <string name="period_month">30日間</string>
+    <string name="battles_map_hint">マップをタップすると、そこでの自分の試合が見られる</string>
+    <string name="stats_more">自分のマップとキャラ</string>
+    <string name="news_home">ガチバトル全マップのおすすめピックをホームに表示</string>
+    <string name="news_parts">直近7日・30日とマップごとの戦績</string>
+    <string name="news_yourmaps">ガチバトル各マップでの自分のベストキャラ</string>
+    <string name="news_duo">フレンドをタップすると、一緒に勝った回数が見られる</string>
 </resources>
