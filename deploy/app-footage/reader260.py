@@ -581,6 +581,26 @@ if b is not None:
         got = wait_payload(lambda q: q.get('status') in ('preparing', 'waiting', 'draft'), 60)
         result('reading after one tap from the app', bool(got) and 'last' not in got, json.dumps(got)[:200])
 
+# ------------------------------------------------------------------ first setup (2.6)
+# A phone that never allowed the bubble: the row to look for, Android's page, and back by itself once it is on.
+sh(f'am force-stop {PKG}; appops set {PKG} SYSTEM_ALERT_WINDOW deny')
+prefs('brawlzone-onboarding', '<boolean name="done" value="false" />')
+sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
+time.sleep(6)
+shot('22_setup')
+allow = find(texts('22_setup'), 'Allow')
+result('Allow is on the first screen of the setup', allow is not None)
+if allow is not None:
+    tap_node(allow, wait=5)
+    shot('23_android_list')
+    top = sh('dumpsys activity activities | grep -i topResumed')
+    result('Android\'s page opens', 'settings' in top.lower(), top[:160])
+    sh(f'appops set {PKG} SYSTEM_ALERT_WINDOW allow')
+    time.sleep(6)
+    shot('24_back')
+    top = sh('dumpsys activity activities | grep -i topResumed')
+    result('back in the app by itself', 'OnboardingActivity' in top, top[:160])
+
 # ------------------------------------------------------------------ crashes and the log
 crash = adb('logcat', '-d', '-b', 'crash', t=60)
 result('no crash', PKG not in crash and APP + '.' not in crash, crash[-600:].replace('\n', ' | '))
