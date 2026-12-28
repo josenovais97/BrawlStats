@@ -423,6 +423,10 @@ try:
     say('08 board, best first', [(round(p['total'], 3), p['brawlerId']) for p in P2[:5]], 'Spike', next((round(p['total'], 3) for p in P2 if p['brawlerId'] == SPIKE), None))
 except Exception as e:
     say('site not reached for the 08 board:', e)
+# For the store: the game's own map (Goldarm Gulch), with their Rico in, exactly as it stands on the screen.
+sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map 'Goldarm Gulch' --es mine {SPIKE}")
+time.sleep(7)
+shot('20_store_draft')
 # The best pick by the numbers: "Good pick" (green).
 sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map Undermine --es mine {BEST}")
 time.sleep(6)
@@ -470,23 +474,64 @@ sh('input keyevent 3')
 time.sleep(5)
 shot('09_home_no_strip')
 
+# ------------------------------------------------------------------ after a loss (2.6)
+# A free player whose newest match is a loss that a better pick would have helped: Home says so.
+sh(f'am force-stop {PKG}')
+sh('input keyevent 3; wm size reset; wm density reset; settings put system accelerometer_rotation 0; settings put system user_rotation 0; cmd window user-rotation lock 0')
+time.sleep(5)
+say('rotation', sh('dumpsys display | grep -m1 -o "rotation [0-9]"').strip())
+lost = dict(games[1], t=time.strftime('%Y%m%dT%H%M%S.000Z', time.gmtime(time.time() - 600)), win=False)
+lost['mine'] = [dict(x, r=5) for x in lost['mine']]
+json.dump([lost] + games, open('g2.json', 'w'))
+put('g2.json', 'files/battles/00000.json')
+had = lost['mine'][0]['b']
+json.dump({lost['t']: {'chance': 44.2, 'pick': {'id': had, 'chance': 44.2}, 'better': [{'id': LILY if had != LILY else SPIKE, 'chance': 57.6}]}}, open('c2.json', 'w'))
+put('c2.json', 'files/battles/coach-00000.json')
+prefs('brawlzone-ads', '<boolean name="removed" value="false" /><int name="ad_days" value="3" />')
+prefs('brawlzone-onboarding', '<boolean name="done" value="true" />')
+prefs('brawlzone-welcome', '<boolean name="bubble_used" value="true" />')
+sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
+time.sleep(14)
+shot('19_home')
+n = None
+for i in range(4):
+    n = find(texts(f'19_home_{i}'), 'Get the draft reader')
+    if n is not None:
+        break
+    sh('input swipe 540 1700 540 1100 700')
+    time.sleep(2)
+time.sleep(2)
+shot('19_home_lost')
+result('a better pick for the last loss on Home', n is not None)
+n = find(nodes(), 'Get the draft reader')
+if n is not None:
+    tap_node(n, wait=5)
+    shot('19_offer')
+    result('it opens the Supporter page', 'SupporterActivity' in sh('dumpsys activity activities | grep -i topResumed'))
+
 # ------------------------------------------------------------------ one tap from the app (2.6)
 # A Supporter who never turned the reader on: the button on the Supporter page and on the reader's page.
 sh(f'am force-stop {PKG}')
-sh('wm size reset; wm density reset; settings put system user_rotation 0')
-time.sleep(3)
+sh('input keyevent 3; wm size reset; wm density reset; settings put system accelerometer_rotation 0; settings put system user_rotation 0; cmd window user-rotation lock 0')
+time.sleep(5)
+say('rotation', sh('dumpsys display | grep -m1 -o "rotation [0-9]"').strip())
 prefs('brawlzone-ads', '<boolean name="removed" value="true" /><string name="token">qa-test-00000</string>')
 prefs('brawlzone-reader', '<boolean name="on" value="false" />')
 sh(f'am start-foreground-service -n {SVC}')
 time.sleep(6)
-for name, page in (('14_sup_start', 'supporter'), ('15_reader_start', 'reader')):
+for name, page in (('21_stuck_sup', 'stuck'), ('14_sup_start', 'supporter'), ('15_reader_start', 'reader')):
     sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60)
     time.sleep(5)
     sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es page {page}")
     time.sleep(7)
     shot(name)
-ns = texts('15_reader_start')
-b = find(ns, 'Turn on the draft reader')
+for i in range(4):
+    ns = texts('15_reader_start')
+    b = find(ns, 'Turn on the draft reader')
+    if b is not None:
+        break
+    sh('input swipe 540 900 540 400 700')
+    time.sleep(2)
 result('turn-on button on the reader page', b is not None)
 if b is not None:
     adb('logcat', '-c')
