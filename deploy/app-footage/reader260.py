@@ -424,9 +424,6 @@ try:
 except Exception as e:
     say('site not reached for the 08 board:', e)
 # For the store: the game's own map (Goldarm Gulch), with their Rico in, exactly as it stands on the screen.
-sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map 'Goldarm Gulch' --es mine {SPIKE}")
-time.sleep(7)
-shot('20_store_draft')
 # The best pick by the numbers: "Good pick" (green).
 sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map Undermine --es mine {BEST}")
 time.sleep(6)
@@ -470,16 +467,45 @@ say('plan enemies', [(i, row[ALL_B.index(i)]) for i in (free[0], free[1], free[-
 sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {free[0]},{free[1]},{free[-1]} --es map Undermine")
 time.sleep(12)
 shot('08c_plan')
+# One bar only (2.6): the numbers and the chance come close together, and the second once left a first bar behind.
+def windows():
+    return len(re.findall(r'Window #\d+ Window\{[^}]*' + re.escape(PKG) + r'\}', sh('dumpsys window windows')))
+one = windows()
+for i in range(6):
+    for m_ in ('Hideout', 'Undermine'):
+        sh(f"am startservice -n {SVC} -a {APP}.TEST_MAPS --es foes {RICO} --es map '{m_}' --es mine {SPIKE}")
+        time.sleep(1.5)
+time.sleep(5)
+shot('20_one_bar')
+result('one bar after quick changes', one > 0 and windows() <= one, f'{one} -> {windows()}')
 sh('input keyevent 3')
 time.sleep(5)
 shot('09_home_no_strip')
 
+
+def upright():
+    """Home in portrait at the phone's own size: checked on a picture, since the settings alone did not always turn it."""
+    import struct
+    sh('input keyevent 3; wm size reset; wm density reset')
+    for how in ('settings put system accelerometer_rotation 0; settings put system user_rotation 0',
+                'cmd window user-rotation lock 1; sleep 2; cmd window user-rotation lock 0',
+                'cmd window fixed-to-user-rotation enabled; cmd window user-rotation lock 0',
+                'wm size 1080x2400; wm density 420; settings put system user_rotation 0'):
+        sh(how); time.sleep(3)
+        sh(f'am start -W -n {PKG}/{APP}.MainActivity', t=60); time.sleep(4)
+        shot('_upright')
+        with open(f'{OUT}/_upright.png', 'rb') as f:
+            w, h = struct.unpack('>II', f.read(24)[16:24])
+        say('upright', w, h, how[:50])
+        if h > w:
+            break
+    result('portrait again', h > w, f'{w}x{h}')
+    sh(f'am force-stop {PKG}'); time.sleep(2)
+
 # ------------------------------------------------------------------ after a loss (2.6)
 # A free player whose newest match is a loss that a better pick would have helped: Home says so.
 sh(f'am force-stop {PKG}')
-sh('input keyevent 3; wm size reset; wm density reset; settings put system accelerometer_rotation 0; settings put system user_rotation 0; cmd window user-rotation lock 0')
-time.sleep(5)
-say('rotation', sh('dumpsys display | grep -m1 -o "rotation [0-9]"').strip())
+upright()
 lost = dict(games[1], t=time.strftime('%Y%m%dT%H%M%S.000Z', time.gmtime(time.time() - 600)), win=False)
 lost['mine'] = [dict(x, r=5) for x in lost['mine']]
 json.dump([lost] + games, open('g2.json', 'w'))
@@ -512,9 +538,7 @@ if n is not None:
 # ------------------------------------------------------------------ one tap from the app (2.6)
 # A Supporter who never turned the reader on: the button on the Supporter page and on the reader's page.
 sh(f'am force-stop {PKG}')
-sh('input keyevent 3; wm size reset; wm density reset; settings put system accelerometer_rotation 0; settings put system user_rotation 0; cmd window user-rotation lock 0')
-time.sleep(5)
-say('rotation', sh('dumpsys display | grep -m1 -o "rotation [0-9]"').strip())
+upright()
 prefs('brawlzone-ads', '<boolean name="removed" value="true" /><string name="token">qa-test-00000</string>')
 prefs('brawlzone-reader', '<boolean name="on" value="false" />')
 sh(f'am start-foreground-service -n {SVC}')
