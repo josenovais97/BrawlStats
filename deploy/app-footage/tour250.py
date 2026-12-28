@@ -265,6 +265,10 @@ def walk(p):
     def battles():
         nav('feed', wait=10); page(p + 'c_list', 3)
         tap(has='Stats', wait=6, xy=(539, 760)); page(p + 'c_stats', 4)
+        # 2.6: the other parts of Stats; the row stands under the view buttons.
+        for part, x in (('Brawlers', 415), ('Maps', 665), ('Rivals', 910)):
+            top(); tap(has=part, wait=4, xy=(x, 890)); page(p + 'c_' + part.lower(), 2)
+        top()
         tap(has='Coach', wait=6, xy=(857, 760)); page(p + 'c_coach', 2)
         tap(has='Matches', wait=4, xy=(222, 760))
     step(p + 'battles', battles)
@@ -331,8 +335,11 @@ if os.path.exists(f'{HERE}/only-stats'):
     # The app's own way in: the Stats view, whatever stands above the buttons.
     sh(f'am start -n {ACT} -a net.brawlzone.bubble.OPEN_BESTS'); time.sleep(10); page(PART + 'c_stats', 7)
 else:
-    walk(PART)
-    more(PART)
+    if os.environ.get('HALF', 'walk') == 'walk':
+        walk(PART)
+    else:
+        front(12)
+        more(PART)
 
 
 def onboarding():
