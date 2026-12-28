@@ -196,6 +196,21 @@ class BattleActivity : AppCompatActivity() {
         val score = if (m.set) "${m.wins}–${m.losses}" else if (g.place > 0) "#${g.place}" else null
         if (score != null) body.addView(Ui.text(this, score, 46f, bold = true, lines = 1).apply { includeFontPadding = false })
         body.addView(Ui.text(this, BattleUi.map(meta, g.map) ?: "", 18f, bold = true, lines = 2))
+        // 2.6: a Ranked map opens in the guide.
+        val guide = MapGuide.last(this, DraftReader.rank(this))?.map(g.map)
+        if (g.ranked && guide != null) {
+            body.addView(
+                Ui.row(this, 5).apply {
+                    addView(Ui.text(this@BattleActivity, getString(R.string.mapguide_picks), 14f, Ui.GOLD, bold = true, lines = 1).apply {
+                        layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                    })
+                    addView(Ui.icon(this@BattleActivity, R.drawable.ic_next, 14))
+                },
+            )
+            frame.isClickable = true
+            frame.isFocusable = true
+            frame.setOnClickListener { MapsActivity.open(this, "match", guide.key) }
+        }
         body.addView(
             Ui.row(this, 6).apply {
                 BattleUi.modeIcon(this@BattleActivity, meta, g.mode)?.let { url ->
@@ -466,6 +481,11 @@ class BattleActivity : AppCompatActivity() {
         fun paint(read: Coach.Read?) {
             if (read == null) return
             holder.addView(CoachUi.card(this, meta, m.games, m.win, read, sums, tag == Account.tag(this)).below(12))
+            // 2.6: the coach said who was better; the reader says it in time.
+            if (m.win == false && m.first.ranked && tag == Account.tag(this) && LostPick.better(read) != null && LostPick.offered(this)) {
+                holder.addView(LostPick.line(this).below(12))
+                Stats.event(this, "app_lost_pick", mapOf("from" to "match"))
+            }
         }
         val app = applicationContext
         val known = Coach.of(app, tag)

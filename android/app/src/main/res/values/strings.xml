@@ -644,7 +644,6 @@
     <string name="wall_hidden">Your Supporter badge is off, so you aren\'t shown here.</string>
     <string name="wall_since">since %1$s</string>
     <string name="views_title">Profile views this week</string>
-    <string name="views_locked">See how many people opened your brawlzone.net profile this week.</string>
     <string name="views_last">Last week: %1$s</string>
     <string name="badge_wall">You\'re also on the Supporter wall.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -668,7 +667,6 @@
     <string name="week_summary">Games: %1$d · Wins: %2$d · %3$s</string>
     <string name="week_best">Best brawler: %s</string>
     <string name="week_social">👀 Profile views: %1$s · 🔥 Kudos: %2$s</string>
-    <string name="week_social_locked">🔒 Profile views and kudos are for Supporters</string>
     <string name="home_kudos">🔥 Kudos this week: %s</string>
     <string name="theme_title">Profile theme</string>
     <string name="theme_ruby">Ruby</string>
@@ -742,7 +740,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d wins in a row</string>
     <string name="streak_losses">%1$d losses in a row</string>
-    <string name="streak_share_body">Share it before it ends</string>
     <string name="streak_share">Share</string>
     <string name="friend_profile">View profile</string>
     <string name="friend_compare">Compare</string>
@@ -1242,7 +1239,7 @@
     <string name="reader_strip_body">Best picks, bans and your team\'s chance, under the brawlers.</string>
     <string name="reader_own">Only brawlers I can play</string>
     <string name="reader_own_body">Power 11, and the season\'s free brawlers.</string>
-    <string name="reader_how">To start it, open the bubble in Brawl Stars, go to the Draft tab and tap Turn on.</string>
+    <string name="reader_how">Android asks to share your screen each time the bubble starts. You can turn the reader off on the Draft tab.</string>
     <string name="reader_sample">Example</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Enemies</string>
@@ -1326,4 +1323,33 @@
     <string name="form_note">Each point is your win rate over %1$d matches in a row.</string>
     <string name="battles_own_bans">When you ban them</string>
     <string name="reader_rank_body">Picks and bans on the bar come from matches at this rank.</string>
+    <string name="why_counters">Counters %1$s</string>
+    <string name="why_safest">Safest pick</string>
+    <string name="why_fits">Works with %1$s</string>
+    <string name="why_map">Strong on this map</string>
+    <string name="why_yours">You win %1$d of %2$d</string>
+    <string name="reader_led">Reading the draft</string>
+    <string name="news_led">An orange light on the bubble while it reads your draft</string>
+    <string name="news_why">A reason under each pick, like Counters Gigi or Safest pick</string>
+    <string name="news_yours">Your Ranked record under picks and bans, like You win 7 of 10</string>
+    <string name="why_beats_you">Beats you %1$d of %2$d</string>
+    <string name="why_good">Good pick</string>
+    <string name="why_countered">%1$s counters it</string>
+    <string name="why_weak">Weak on this map</string>
+    <string name="news_check">Before you lock in: Good pick, or who counters it</string>
+    <string name="home_maps">Best picks by map</string>
+    <string name="map_yours">Your best here</string>
+    <string name="stats_overview">Overview</string>
+    <string name="stats_rivals">Rivals</string>
+    <string name="period_week">7 days</string>
+    <string name="period_month">30 days</string>
+    <string name="battles_map_hint">Tap a map for your own matches there</string>
+    <string name="stats_more">Your maps and brawlers</string>
+    <string name="news_home">Best picks for every Ranked map, on Home</string>
+    <string name="news_parts">Battle stats for the last 7 or 30 days, and for each map</string>
+    <string name="news_yourmaps">Your own best brawlers on every Ranked map</string>
+    <string name="news_duo">Tap a friend to see how often you win together</string>
+    <string name="reader_turn_on">Turn on the draft reader</string>
+    <string name="lost_reader">The draft reader shows better picks while you draft.</string>
+    <string name="onb_step1_row">Find this in the list, tap it and turn it on</string>
 </resources>

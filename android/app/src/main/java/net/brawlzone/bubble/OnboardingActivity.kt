@@ -2,7 +2,6 @@ package net.brawlzone.bubble
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -102,9 +101,17 @@ class OnboardingActivity : AppCompatActivity() {
             Stats.once(this, "app_onb_allow_tap")
             // Overlay toggles are disabled while anything draws over the screen.
             stopService(Intent(this, BubbleService::class.java))
-            runCatching {
-                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
-            }
+            OverlayAsk.open(this)
+        }
+        // 2.6: what to tap on Android's page, right above the button that opens it.
+        findViewById<android.widget.LinearLayout>(R.id.onb_step1).apply {
+            val row = OverlayAsk.row(this@OnboardingActivity)
+            addView(
+                row,
+                indexOfChild(findViewById(R.id.onb_allow)),
+                android.widget.LinearLayout.LayoutParams(android.widget.LinearLayout.LayoutParams.MATCH_PARENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Ui.px(this@OnboardingActivity, 12) },
+            )
+            GameType.apply(this@OnboardingActivity, row)
         }
         findViewById<Button>(R.id.onb_save_tag).setOnClickListener { saveTag(tagField.text.toString()) }
         findViewById<Button>(R.id.onb_skip_tag).setOnClickListener {

@@ -637,7 +637,6 @@
     <string name="wall_hidden">Je Supporter-badge staat uit, dus je staat hier niet tussen.</string>
     <string name="wall_since">sinds %1$s</string>
     <string name="views_title">Profielweergaven deze week</string>
-    <string name="views_locked">Zie hoeveel mensen je brawlzone.net-profiel deze week hebben geopend.</string>
     <string name="views_last">Vorige week: %1$s</string>
     <string name="badge_wall">Je staat ook op de Supporter-muur.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Potjes: %1$d · Zeges: %2$d · %3$s</string>
     <string name="week_best">Beste brawler: %s</string>
     <string name="week_social">👀 Profielweergaven: %1$s · 🔥 Kudos: %2$s</string>
-    <string name="week_social_locked">🔒 Profielweergaven en kudos zijn voor Supporters</string>
     <string name="home_kudos">🔥 Kudos deze week: %s</string>
     <string name="theme_title">Profielthema</string>
     <string name="theme_ruby">Robijn</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d overwinningen op rij</string>
     <string name="streak_losses">%1$d nederlagen op rij</string>
-    <string name="streak_share_body">Deel hem voordat hij eindigt</string>
     <string name="streak_share">Delen</string>
     <string name="friend_profile">Profiel bekijken</string>
     <string name="friend_compare">Vergelijken</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">Beste picks, bans en de kans van je team, onder de brawlers.</string>
     <string name="reader_own">Alleen brawlers die ik kan spelen</string>
     <string name="reader_own_body">Power 11 en de gratis brawlers van het seizoen.</string>
-    <string name="reader_how">Starten: open de bubbel in Brawl Stars, ga naar het tabblad Draft en tik op Aanzetten.</string>
+    <string name="reader_how">Android vraagt om je scherm te delen telkens als de bubbel start. Je zet de lezer uit op het tabblad Draft.</string>
     <string name="reader_sample">Voorbeeld</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Tegenstanders</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Elk punt is je winstpercentage over %1$d potjes op rij.</string>
     <string name="battles_own_bans">Als jij ze blokkeert</string>
     <string name="reader_rank_body">De keuzes en bans op de balk komen uit potjes op deze rang.</string>
+    <string name="why_counters">Sterk tegen %1$s</string>
+    <string name="why_safest">Veiligste keuze</string>
+    <string name="why_fits">Past bij %1$s</string>
+    <string name="why_map">Sterk op deze map</string>
+    <string name="why_yours">Je wint %1$d van %2$d</string>
+    <string name="reader_led">Leest de draft</string>
+    <string name="news_led">Een oranje lampje op de bubbel terwijl hij je draft leest</string>
+    <string name="news_why">Een reden onder elke pick, zoals Sterk tegen Gigi of Veiligste keuze</string>
+    <string name="news_yours">Je Ranked-record onder picks en bans, zoals Je wint 7 van 10</string>
+    <string name="why_beats_you">Verslaat je %1$d van %2$d</string>
+    <string name="why_good">Goede keuze</string>
+    <string name="why_countered">Verliest van %1$s</string>
+    <string name="why_weak">Zwak op deze map</string>
+    <string name="news_check">Voor je vastlegt: Goede keuze, of van wie hij verliest</string>
+    <string name="home_maps">Beste picks per map</string>
+    <string name="map_yours">Jouw beste hier</string>
+    <string name="stats_overview">Overzicht</string>
+    <string name="stats_rivals">Rivalen</string>
+    <string name="period_week">7 dagen</string>
+    <string name="period_month">30 dagen</string>
+    <string name="battles_map_hint">Tik op een map voor jouw matches daar</string>
+    <string name="stats_more">Jouw maps en brawlers</string>
+    <string name="news_home">De beste picks voor elke Ranked-map, op Start</string>
+    <string name="news_parts">Statistieken van de laatste 7 of 30 dagen en per map</string>
+    <string name="news_yourmaps">Jouw beste brawlers op elke Ranked-map</string>
+    <string name="news_duo">Tik op een vriend en zie hoe vaak jullie samen winnen</string>
+    <string name="reader_turn_on">Zet de draftlezer aan</string>
+    <string name="lost_reader">De draftlezer toont betere picks terwijl je draft.</string>
+    <string name="onb_step1_row">Zoek dit in de lijst, tik erop en zet het aan</string>
 </resources>

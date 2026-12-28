@@ -637,7 +637,6 @@
     <string name="wall_hidden">Tukijamerkkisi on pois päältä, joten sinua ei näytetä täällä.</string>
     <string name="wall_since">alkaen %1$s</string>
     <string name="views_title">Profiilin katselut tällä viikolla</string>
-    <string name="views_locked">Katso, moniko avasi brawlzone.net-profiilisi tällä viikolla.</string>
     <string name="views_last">Viime viikko: %1$s</string>
     <string name="badge_wall">Olet myös tukijoiden seinällä.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Pelit: %1$d · Voitot: %2$d · %3$s</string>
     <string name="week_best">Paras brawler: %s</string>
     <string name="week_social">👀 Profiilin katselut: %1$s · 🔥 Kehut: %2$s</string>
-    <string name="week_social_locked">🔒 Profiilin katselut ja kehut ovat tukijoille</string>
     <string name="home_kudos">🔥 Kehut tällä viikolla: %s</string>
     <string name="theme_title">Profiilin teema</string>
     <string name="theme_ruby">Rubiini</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d voittoa putkeen</string>
     <string name="streak_losses">%1$d tappiota putkeen</string>
-    <string name="streak_share_body">Jaa se ennen kuin se loppuu</string>
     <string name="streak_share">Jaa</string>
     <string name="friend_profile">Näytä profiili</string>
     <string name="friend_compare">Vertaa</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">Parhaat valinnat, estot ja tiimisi mahdollisuus brawlerien alla.</string>
     <string name="reader_own">Vain brawlerit, joita voin pelata</string>
     <string name="reader_own_body">Voima 11 ja kauden ilmaiset brawlerit.</string>
-    <string name="reader_how">Aloita avaamalla kupla Brawl Starsissa, siirry Draft-välilehdelle ja napauta Päälle.</string>
+    <string name="reader_how">Android pyytää jakamaan näytön aina, kun kupla käynnistyy. Voit sammuttaa lukijan Draft-välilehdellä.</string>
     <string name="reader_sample">Esimerkki</string>
     <string name="reader_bans">Estot</string>
     <string name="reader_foes">Viholliset</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Jokainen piste on voittoprosenttisi %1$d peräkkäisessä ottelussa.</string>
     <string name="battles_own_bans">Kun estät heidät</string>
     <string name="reader_rank_body">Palkin valinnat ja estot tulevat tämän tason otteluista.</string>
+    <string name="why_counters">Vahva vs. %1$s</string>
+    <string name="why_safest">Varmin valinta</string>
+    <string name="why_fits">Sopii yhteen: %1$s</string>
+    <string name="why_map">Vahva tällä kartalla</string>
+    <string name="why_yours">Voitat %1$d/%2$d</string>
+    <string name="reader_led">Luen draftia</string>
+    <string name="news_led">Oranssi valo kuplassa, kun se lukee draftiasi</string>
+    <string name="news_why">Syy jokaisen valinnan alla, kuten Vahva vs. Gigi tai Varmin valinta</string>
+    <string name="news_yours">Rankattujen otteluidesi tulos valintojen ja estojen alla, kuten Voitat 7/10</string>
+    <string name="why_beats_you">Voittaa sinut %1$d/%2$d</string>
+    <string name="why_good">Hyvä valinta</string>
+    <string name="why_countered">Heikko vs. %1$s</string>
+    <string name="why_weak">Heikko tällä kartalla</string>
+    <string name="news_check">Ennen lukitusta: Hyvä valinta, tai kenelle se häviää</string>
+    <string name="home_maps">Parhaat valinnat kartoittain</string>
+    <string name="map_yours">Omat parhaasi täällä</string>
+    <string name="stats_overview">Yhteenveto</string>
+    <string name="stats_rivals">Kilpailijat</string>
+    <string name="period_week">7 päivää</string>
+    <string name="period_month">30 päivää</string>
+    <string name="battles_map_hint">Napauta karttaa, niin näet ottelusi siellä</string>
+    <string name="stats_more">Omat karttasi ja brawlerisi</string>
+    <string name="news_home">Parhaat valinnat jokaiselle rankatulle kartalle Koti-sivulla</string>
+    <string name="news_parts">Tilastot 7 tai 30 viime päivältä ja jokaiselta kartalta</string>
+    <string name="news_yourmaps">Omat parhaat brawlerisi jokaisella rankatulla kartalla</string>
+    <string name="news_duo">Napauta kaveria, niin näet, kuinka usein voitatte yhdessä</string>
+    <string name="reader_turn_on">Käynnistä draftin lukija</string>
+    <string name="lost_reader">Draftin lukija näyttää parempia valintoja draftin aikana.</string>
+    <string name="onb_step1_row">Etsi tämä luettelosta, napauta ja ota käyttöön</string>
 </resources>

@@ -199,6 +199,12 @@ class PoolActivity : AppCompatActivity() {
     private fun row(m: Model, s: MapPool.Spot): View = Ui.row(this, 11).apply {
         minimumHeight = Ui.px(context, 62)
         val e = m.guide.map(s.map)
+        // 2.6: a map opens in the guide, with who to pick and ban there.
+        if (e != null) {
+            isClickable = true
+            isFocusable = true
+            setOnClickListener { MapsActivity.open(this@PoolActivity, "pool", e.key) }
+        }
         addView(Ui.image(context, 42, 9).also { Ui.load(this@PoolActivity, it, e?.picture) })
         addView(
             Ui.column(context, 1).apply {

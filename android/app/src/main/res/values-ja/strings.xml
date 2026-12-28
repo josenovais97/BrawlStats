@@ -637,7 +637,6 @@
     <string name="wall_hidden">サポーターバッジがオフなので、ここには表示されません。</string>
     <string name="wall_since">%1$sから</string>
     <string name="views_title">今週のプロフィール閲覧数</string>
-    <string name="views_locked">今週あなたのbrawlzone.netプロフィールを何人が開いたか見られます。</string>
     <string name="views_last">先週：%1$s</string>
     <string name="badge_wall">サポーターウォールにも表示されます。</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">試合：%1$d · 勝利：%2$d · %3$s</string>
     <string name="week_best">ベストキャラ：%s</string>
     <string name="week_social">👀 プロフィール閲覧：%1$s · 🔥 いいね：%2$s</string>
-    <string name="week_social_locked">🔒 プロフィール閲覧といいねはサポーター限定</string>
     <string name="home_kudos">🔥 今週のいいね：%s</string>
     <string name="theme_title">プロフィールテーマ</string>
     <string name="theme_ruby">ルビー</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d連勝</string>
     <string name="streak_losses">%1$d連敗</string>
-    <string name="streak_share_body">終わる前にシェアしよう</string>
     <string name="streak_share">シェア</string>
     <string name="friend_profile">プロフィールを見る</string>
     <string name="friend_compare">比べる</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">キャラ一覧の下に、おすすめピック、バン、チームの勝率を表示。</string>
     <string name="reader_own">自分が使えるキャラのみ</string>
     <string name="reader_own_body">パワー11と今シーズンの無料キャラ。</string>
-    <string name="reader_how">始めるには、ブロスタでバブルを開き、「ドラフト」タブで「オン」をタップ。</string>
+    <string name="reader_how">バブルを起動するたびに、Androidが画面共有の許可を求めます。「ドラフト」タブでオフにできます。</string>
     <string name="reader_sample">例</string>
     <string name="reader_bans">バン</string>
     <string name="reader_foes">敵</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">各点は連続%1$d試合の勝率です。</string>
     <string name="battles_own_bans">自分が使用禁止にしたとき</string>
     <string name="reader_rank_body">バーのピックとBANは、このランクの試合から出しています。</string>
+    <string name="why_counters">%1$sに強い</string>
+    <string name="why_safest">いちばん安全</string>
+    <string name="why_fits">%1$sと好相性</string>
+    <string name="why_map">このマップで強い</string>
+    <string name="why_yours">%2$d戦%1$d勝</string>
+    <string name="reader_led">ドラフトを読み取り中</string>
+    <string name="news_led">ドラフトを読み取っている間、バブルにオレンジのランプ</string>
+    <string name="news_why">各ピックの下に理由：「Gigiに強い」「いちばん安全」など</string>
+    <string name="news_yours">ピックとバンの下にガチバトルの戦績：「10戦7勝」など</string>
+    <string name="why_beats_you">%2$d戦%1$d敗</string>
+    <string name="why_good">いい選択</string>
+    <string name="why_countered">%1$sに弱い</string>
+    <string name="why_weak">このマップで弱い</string>
+    <string name="news_check">確定の前に：「いい選択」や、苦手な相手</string>
+    <string name="home_maps">マップ別おすすめピック</string>
+    <string name="map_yours">ここでの自分のベスト</string>
+    <string name="stats_overview">概要</string>
+    <string name="stats_rivals">ライバル</string>
+    <string name="period_week">7日間</string>
+    <string name="period_month">30日間</string>
+    <string name="battles_map_hint">マップをタップすると、そこでの自分の試合が見られる</string>
+    <string name="stats_more">自分のマップとキャラ</string>
+    <string name="news_home">ガチバトル全マップのおすすめピックをホームに表示</string>
+    <string name="news_parts">直近7日・30日とマップごとの戦績</string>
+    <string name="news_yourmaps">ガチバトル各マップでの自分のベストキャラ</string>
+    <string name="news_duo">フレンドをタップすると、一緒に勝った回数が見られる</string>
+    <string name="reader_turn_on">ドラフト読み取りをオンにする</string>
+    <string name="lost_reader">ドラフト読み取りは、ドラフト中により良いピックを表示します。</string>
+    <string name="onb_step1_row">一覧でこれを探し、タップしてオンにしてください</string>
 </resources>

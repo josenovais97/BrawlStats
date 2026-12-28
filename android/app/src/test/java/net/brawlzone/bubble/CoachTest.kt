@@ -33,4 +33,20 @@ class CoachTest {
         assertFalse(Coach.can(game(listOf(base + 1, 0, base + 11), listOf(base + 2, base + 60, base + 9))))
         assertFalse(Coach.can(game(listOf(base + 1, base + 4), listOf(base + 2, base + 60))))
     }
+
+    @Test
+    fun theLostPickCardIsForAFreshLossAClearlyBetterPickWouldHaveHelped() {
+        val g = game(listOf(base + 1, base + 4, base + 11), listOf(base + 2, base + 60, base + 9)).copy(at = 1_000_000L)
+        // A set below Mythic is one game, so the loss stands on its own.
+        val m = Battles.Match(listOf(g.copy(mine = g.mine.map { it.copy(rank = 5) })))
+        assertEquals(m, LostPick.last(listOf(m), 1_000_000L + 60_000))
+        assertEquals(null, LostPick.last(listOf(m), 1_000_000L + LostPick.FRESH_MS + 1))
+        val won = Battles.Match(listOf(m.first.copy(at = 2_000_000L, win = true)))
+        assertEquals(null, LostPick.last(listOf(m, won), 2_100_000L))
+        fun pick(id: Int, chance: Double) = Coach.Pick(id, chance, null, emptyList(), null)
+        fun read(vararg better: Coach.Pick) = Coach.Read(44.0, pick(base + 1, 44.0), null, better.toList(), null)
+        assertEquals(base + 3, LostPick.better(read(pick(base + 8, 50.0), pick(base + 3, 58.0)))?.id)
+        assertEquals(null, LostPick.better(read(pick(base + 8, 46.0))))
+        assertEquals(null, LostPick.better(read()))
+    }
 }

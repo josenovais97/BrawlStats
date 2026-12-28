@@ -637,7 +637,6 @@
     <string name="wall_hidden">Seu selo de Apoiador está desligado, então você não aparece aqui.</string>
     <string name="wall_since">desde %1$s</string>
     <string name="views_title">Visitas ao perfil nesta semana</string>
-    <string name="views_locked">Veja quantas pessoas abriram seu perfil no brawlzone.net nesta semana.</string>
     <string name="views_last">Semana passada: %1$s</string>
     <string name="badge_wall">Você também aparece no mural de Apoiadores.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Partidas: %1$d · Vitórias: %2$d · %3$s</string>
     <string name="week_best">Melhor brawler: %s</string>
     <string name="week_social">👀 Visitas ao perfil: %1$s · 🔥 Kudos: %2$s</string>
-    <string name="week_social_locked">🔒 Visitas ao perfil e kudos são para Apoiadores</string>
     <string name="home_kudos">🔥 Kudos nesta semana: %s</string>
     <string name="theme_title">Tema do perfil</string>
     <string name="theme_ruby">Rubi</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d vitórias seguidas</string>
     <string name="streak_losses">%1$d derrotas seguidas</string>
-    <string name="streak_share_body">Compartilhe antes que acabe</string>
     <string name="streak_share">Compartilhar</string>
     <string name="friend_profile">Ver perfil</string>
     <string name="friend_compare">Comparar</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">Melhores escolhas, bans e a chance do seu time, embaixo dos brawlers.</string>
     <string name="reader_own">Só brawlers que posso jogar</string>
     <string name="reader_own_body">Nível 11 e os brawlers grátis da temporada.</string>
-    <string name="reader_how">Para começar, abra a bolha no Brawl Stars, vá na aba Draft e toque em Ligar.</string>
+    <string name="reader_how">O Android pede para compartilhar a tela sempre que a bolha abre. Você pode desligar o leitor na aba Draft.</string>
     <string name="reader_sample">Exemplo</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Inimigos</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Cada ponto é sua taxa de vitórias em %1$d partidas seguidas.</string>
     <string name="battles_own_bans">Quando você bane eles</string>
     <string name="reader_rank_body">As escolhas e os banimentos da barra vêm de partidas deste rank.</string>
+    <string name="why_counters">Bom contra %1$s</string>
+    <string name="why_safest">Escolha mais segura</string>
+    <string name="why_fits">Combina com %1$s</string>
+    <string name="why_map">Forte neste mapa</string>
+    <string name="why_yours">Você vence %1$d de %2$d</string>
+    <string name="reader_led">Lendo o draft</string>
+    <string name="news_led">Uma luz laranja na bolha enquanto ela lê seu draft</string>
+    <string name="news_why">Um motivo embaixo de cada escolha, como Bom contra Gigi ou Escolha mais segura</string>
+    <string name="news_yours">Seu histórico na Ranqueada embaixo das escolhas e dos bans, como Você vence 7 de 10</string>
+    <string name="why_beats_you">Te vence %1$d de %2$d</string>
+    <string name="why_good">Boa escolha</string>
+    <string name="why_countered">Perde para %1$s</string>
+    <string name="why_weak">Fraco neste mapa</string>
+    <string name="news_check">Antes de confirmar: Boa escolha, ou para quem ele perde</string>
+    <string name="home_maps">Melhores escolhas por mapa</string>
+    <string name="map_yours">Seus melhores aqui</string>
+    <string name="stats_overview">Resumo</string>
+    <string name="stats_rivals">Rivais</string>
+    <string name="period_week">7 dias</string>
+    <string name="period_month">30 dias</string>
+    <string name="battles_map_hint">Toque em um mapa para ver suas partidas nele</string>
+    <string name="stats_more">Seus mapas e brawlers</string>
+    <string name="news_home">As melhores escolhas de cada mapa da Ranqueada, no Início</string>
+    <string name="news_parts">Estatísticas dos últimos 7 ou 30 dias, e de cada mapa</string>
+    <string name="news_yourmaps">Seus melhores brawlers em cada mapa da Ranqueada</string>
+    <string name="news_duo">Toque em um amigo para ver quanto vocês vencem juntos</string>
+    <string name="reader_turn_on">Ligar o leitor de draft</string>
+    <string name="lost_reader">O leitor de draft mostra escolhas melhores durante o draft.</string>
+    <string name="onb_step1_row">Encontre na lista, toque e ative</string>
 </resources>

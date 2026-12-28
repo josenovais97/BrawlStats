@@ -119,7 +119,6 @@ internal fun MainActivity.paintSettingsPages() {
         menu.addView(
             Ui.card(this, 0).apply {
                 setPadding(0, 0, 0, 0)
-                addView(plainRow(R.drawable.fk_draft, getString(R.string.reader_title), getString(R.string.reader_row)) { ReaderActivity.open(this@paintSettingsPages, "settings") })
                 addView(plainRow(R.drawable.fk_eyes, getString(R.string.overlay_title), getString(R.string.overlay_sub)) { pickOverlay() })
             }.below(12),
         )
@@ -138,6 +137,12 @@ internal fun MainActivity.paintSettingsPages() {
                 HomeTile(groupTitle(i), summary(i), SettingsPages.ICONS[i], SettingsPages.COLORS[i]) { openSettingsGroup(i) }
             },
         ).below(12),
+    )
+    menu.addView(
+        Ui.card(this, 0).apply {
+            setPadding(0, 0, 0, 0)
+            addView(plainRow(R.drawable.fk_target, getString(R.string.reader_title), getString(R.string.reader_row)) { ReaderActivity.open(this@paintSettingsPages, "settings") })
+        }.below(12),
     )
     if (Ads.SOLD) {
         menu.addView(supporterCard().below(12))
@@ -199,6 +204,7 @@ private fun MainActivity.supporterCard(): View {
         return card
     }
     val perks = listOfNotNull(
+        (R.drawable.fk_draft to getString(R.string.sup_reader)).takeIf { DraftReader.supported() },
         (R.drawable.fk_podium to getString(R.string.sup_year)).takeIf { YearReview.yearOn(java.time.LocalDate.now()) != null },
         R.drawable.fk_battles to getString(R.string.sup_kept),
         R.drawable.fk_gift to getString(R.string.sup_giveaway),

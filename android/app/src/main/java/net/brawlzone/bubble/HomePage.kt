@@ -26,6 +26,8 @@ internal object HomePage {
     var mode: String? = null
     /** The player's card is on its way. */
     var asking = false
+    /** The map guide is being asked for. */
+    var readingMaps = false
 }
 
 /** The rank, and the way to everything behind it. */
@@ -230,6 +232,11 @@ internal fun MainActivity.paintHomeTiles() {
         Outdraft.best(this).let { if (it > 0) "${getString(R.string.od_best)}: $it" else getString(R.string.od_sub) },
         R.drawable.fk_draft, 0xFFB0324A.toInt(), lit = Outdraft.played(this) == 0,
     ) { OutdraftActivity.open(this, "home") }
+    // 2.6: the draft reader had a page only Settings led to.
+    if (DraftReader.supported()) tiles += HomeTile(
+        getString(R.string.reader_title), getString(R.string.reader_row),
+        R.drawable.fk_target, 0xFF17705F.toInt(),
+    ) { ReaderActivity.open(this, "home") }
     box.removeAllViews()
     box.addView(homeGrid(tiles))
     gameType(box)
@@ -290,6 +297,10 @@ internal fun MainActivity.paintHomePicks() {
                     )
                 },
             )
+            homeMaps(open?.key)?.let {
+                addView(Ui.caption(this@paintHomePicks, getString(R.string.home_maps)))
+                addView(it)
+            }
             addView(
                 Ui.row(this@paintHomePicks, 8).apply {
                     addView(Ui.button(this@paintHomePicks, getString(R.string.mapguide_all), gold = false) { MapsActivity.open(this@paintHomePicks, "home") }.grow())
@@ -299,6 +310,59 @@ internal fun MainActivity.paintHomePicks() {
         },
     )
     gameType(box)
+}
+
+/**
+ * The mode's Ranked maps, each with its three best picks (2.6): a draft is on
+ * one map, and the list above is over all of them. With every mode open, the
+ * maps the player was on last. A tap opens the map in the guide.
+ */
+private fun MainActivity.homeMaps(mode: String?): View? {
+    val rank = DraftReader.rank(this)
+    if (MapGuide.stale(this, rank) && !HomePage.readingMaps) {
+        HomePage.readingMaps = true
+        val app = applicationContext
+        val had = MapGuide.last(this, rank)
+        Thread {
+            val got = runCatching { MapGuide.fetch(app, rank) }.getOrNull()
+            runOnUiThread {
+                // Still stale without an answer: the next open of the app asks again, not the next paint.
+                if (got != null && got !== had) {
+                    HomePage.readingMaps = false
+                    if (!isFinishing && !isDestroyed) paintHomePicks()
+                }
+            }
+        }.start()
+    }
+    val guide = MapGuide.last(this, rank) ?: return null
+    val maps = if (mode != null) guide.maps.filter { it.mode == mode }
+    else Tally.battles(this, Account.tag(this)).sortedByDescending { it.at }.mapNotNull { it.mapKey }.distinct().mapNotNull { guide.map(it) }.distinct().take(6)
+    if (maps.isEmpty()) return null
+    return Ui.strip(this, 8) {
+        for (m in maps) addView(
+            Ui.column(this@homeMaps, 6).apply {
+                layoutParams = LinearLayout.LayoutParams(Ui.px(this@homeMaps, 138), LinearLayout.LayoutParams.WRAP_CONTENT)
+                background = Ui.rounded(this@homeMaps, getColor(R.color.surface_2), 14)
+                val p = Ui.px(this@homeMaps, 9)
+                setPadding(p, p, p, p)
+                isClickable = true
+                isFocusable = true
+                contentDescription = m.name
+                setOnClickListener {
+                    Stats.event(this@homeMaps, "app_home_map", mapOf("map" to m.key))
+                    MapsActivity.open(this@homeMaps, "home_map", m.key)
+                }
+                addView(Ui.text(this@homeMaps, m.name, 13f, bold = true, lines = 1))
+                addView(
+                    Ui.row(this@homeMaps, 5).apply {
+                        for (pick in m.picks.take(3)) addView(
+                            Ui.image(this@homeMaps, 36, 9).also { Ui.load(this@homeMaps, it, guide.brawlers[pick.id]?.icon) },
+                        )
+                    },
+                )
+            },
+        )
+    }
 }
 
 private fun MainActivity.pickMode(key: String?) {

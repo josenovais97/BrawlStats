@@ -5,6 +5,8 @@ import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
+import android.text.TextUtils
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
@@ -23,6 +25,9 @@ import kotlin.math.roundToInt
  * Bans while bans are made, picks while brawlers are picked, the draft's
  * chance once both sides have one. It covers nothing of the game's and takes
  * no touch outside itself; a tap opens the panel's Draft tab.
+ *
+ * 2.6: a pick says why under its number ("Counters Gigi", "Safest pick"), as
+ * room allows: a pick that would not fit with its reason comes without it.
  */
 internal class DraftStrip(
     private val context: Context,
@@ -40,6 +45,8 @@ internal class DraftStrip(
 
     private var root: HorizontalScrollView? = null
     private var row: LinearLayout? = null
+    /** The view the window manager has. */
+    private var added: View? = null
     private var params: WindowManager.LayoutParams? = null
     private var answer: DraftHelp.Answer? = null
     private var hidden = false
@@ -85,11 +92,13 @@ internal class DraftStrip(
         p.height = height
         val view = root ?: return
         view.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
-        if (view.isAttachedToWindow) {
+        // Added counts from addView on: the view reads as attached only a frame later, and an answer that came
+        // in between added it again, failed, and left the first bar on the screen under the next one.
+        if (added === view) {
             runCatching { windows.updateViewLayout(view, p) }
         } else {
             view.alpha = 0f
-            runCatching { windows.addView(view, p) }.onSuccess { view.animate().alpha(1f).setDuration(160).start() }.onFailure { root = null }
+            runCatching { windows.addView(view, p) }.onSuccess { added = view; view.animate().alpha(1f).setDuration(160).start() }.onFailure { root = null }
         }
     }
 
@@ -104,10 +113,14 @@ internal class DraftStrip(
         val same = !b.asks(a.board)
         // A choice changed to another of the picks: its number is known already.
         val own = (listOfNotNull(a.mine) + a.picks).firstOrNull { it.id == b.mine && it.id !in b.gone }
+            // A pick's reason is not a word on their choice: that comes with the next numbers.
+            ?.let { if (it === a.mine) it else DraftHelp.Face(it.id, it.name, it.rate, it.art) }
+        // 2.6: a reason about a brawler who is no longer there goes now, not with the next numbers.
+        fun fresh(f: DraftHelp.Face) = if (PickWhy.holds(f.why, b.enemies, b.allies)) f else DraftHelp.Face(f.id, f.name, f.rate, f.art)
         show(
             DraftHelp.Answer(
-                b, a.picks.filter { it.id !in gone }, a.bans.filter { it.id !in gone }, a.chance.takeIf { same }, a.maps, a.plan.takeIf { same },
-                mine = own, rank = a.rank, badge = a.badge, ranks = a.ranks,
+                b, a.picks.filter { it.id !in gone }.map(::fresh), a.bans.filter { it.id !in gone }, a.chance.takeIf { same }, a.maps, a.plan.takeIf { same },
+                mine = own?.let(::fresh), rank = a.rank, badge = a.badge, ranks = a.ranks,
             ),
             screenW,
         )
@@ -119,6 +132,7 @@ internal class DraftStrip(
             v.animate().cancel()
             runCatching { windows.removeView(v) }
         }
+        added = null
         root = null
         row = null
         choosing = false
@@ -155,17 +169,30 @@ internal class DraftStrip(
         if (a.ranks.size > 1 && a.plan == null) add(rankButton(a, inner, arrow = !tight))
         own?.let {
             if (!tight) add(label(text(R.string.you), GREEN))
-            add(face(it, inner, first = true, tone = GREEN, frame = GREEN))
+            // 2.6: a word on the brawler they are about to lock (PickWhy.check), or the face alone when it does not fit.
+            val word = reason(it)
+            var v = face(it, inner, first = true, tone = GREEN, frame = GREEN, why = word, tall = height)
+            if (word != null) {
+                v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+                if (used + v.measuredWidth + dp(8) > room / 2) v = face(it, inner, first = true, tone = GREEN, frame = GREEN)
+            }
+            add(v)
         }
         if (faces.isNotEmpty()) add(label(text(if (banning) R.string.strip_ban else R.string.strip_pick), if (banning) RED else GOLD))
         val chance = a.chance?.let { c ->
             word(text(R.string.strip_team) + "  " + (c * 100).roundToInt() + "%", if (c >= 0.5) GREEN else RED_TEXT).apply { measure(0, 0) }
         }
         val keep = chance?.let { it.measuredWidth + dp(12) } ?: 0
+        val gap = dp(if (tight) 5 else 8)
         for ((i, f) in faces.withIndex()) {
-            val v = face(f, inner, first = i == 0 && !banning, tone = if (banning) RED_TEXT else if (i == 0) GOLD else Color.WHITE)
-            v.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
-            if (i > 0 && used + v.measuredWidth + dp(if (tight) 5 else 8) + keep > room) break
+            fun make(why: String?) = face(f, inner, first = i == 0 && !banning, tone = if (banning) RED_TEXT else if (i == 0) GOLD else Color.WHITE, why = why, tall = height).apply {
+                measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
+            }
+            val why = reason(f)
+            var v = make(why)
+            // No room for its reason: the pick without it, rather than one pick fewer.
+            if (why != null && used + v.measuredWidth + gap + keep > room) v = make(null)
+            if (i > 0 && used + v.measuredWidth + gap + keep > room) break
             add(v)
         }
         a.plan?.let { p ->
@@ -270,11 +297,38 @@ internal class DraftStrip(
         )
     }
 
-    private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int, frame: Int = GOLD) = LinearLayout(context).apply {
+    /** What it says under the pick's number (2.6), or null: a reason naming a brawler needs its name. */
+    private fun reason(f: DraftHelp.Face): String? {
+        val w = f.why ?: return null
+        fun named(id: Int) = f.whyName.takeIf { it.isNotBlank() }?.let { text(id).replace("%1\$s", it) }
+        fun counted(id: Int) = text(id).replace("%1\$d", w.count.toString()).replace("%2\$d", w.of.toString())
+        return when (w.kind) {
+            PickWhy.Kind.COUNTERS -> named(R.string.why_counters)
+            PickWhy.Kind.FITS -> named(R.string.why_fits)
+            PickWhy.Kind.SAFEST -> text(R.string.why_safest)
+            PickWhy.Kind.MAP -> text(R.string.why_map)
+            PickWhy.Kind.YOURS -> counted(R.string.why_yours)
+            PickWhy.Kind.GOOD -> text(R.string.why_good)
+            PickWhy.Kind.COUNTERED -> named(R.string.why_countered)
+            PickWhy.Kind.WEAK -> text(R.string.why_weak)
+            PickWhy.Kind.BEATS_YOU -> counted(R.string.why_beats_you)
+        }
+    }
+
+    /** A reason's colour: theirs in gold, a good word in green, a warning in red, the rest quiet. */
+    private fun tint(kind: PickWhy.Kind?): Int = when (kind) {
+        PickWhy.Kind.YOURS -> GOLD
+        PickWhy.Kind.GOOD -> GREEN
+        PickWhy.Kind.COUNTERED, PickWhy.Kind.WEAK, PickWhy.Kind.BEATS_YOU -> RED_TEXT
+        else -> WHY
+    }
+
+    /** [why] under the number, both sized to the bar's height [tall] so the two lines always fit in it. */
+    private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int, frame: Int = GOLD, why: String? = null, tall: Int = 0) = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         val rate = if (f.rate < 0) "" else "${(f.rate * 100).roundToInt()}%"
-        contentDescription = "${f.name} $rate".trim()
+        contentDescription = listOf(f.name, rate, why.orEmpty()).filter { it.isNotEmpty() }.joinToString(" ")
         val rim = dp(if (first) 2 else 1)
         addView(
             ImageView(context).apply {
@@ -287,19 +341,44 @@ internal class DraftStrip(
         )
         // Without its picture a number means nobody.
         val said = if (f.art == null && f.name.isNotEmpty()) "${f.name} $rate".trim() else rate
-        if (said.isNotEmpty()) addView(word(said, tone))
+        if (why == null) {
+            if (said.isNotEmpty()) addView(word(said, tone))
+            return@apply
+        }
+        val metrics = context.resources.displayMetrics
+        fun px(sp: Float, share: Float) = minOf(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, metrics), tall * share)
+        addView(
+            LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_VERTICAL
+                if (said.isNotEmpty()) addView(word(said, tone).apply { setTextSize(TypedValue.COMPLEX_UNIT_PX, px(13f, 0.40f)) })
+                addView(
+                    word(why, tint(f.why?.kind)).apply {
+                        setTextSize(TypedValue.COMPLEX_UNIT_PX, px(10.5f, 0.30f))
+                        maxWidth = dp(WHY_WIDE)
+                        ellipsize = TextUtils.TruncateAt.END
+                    },
+                )
+            },
+        )
     }
 
     companion object {
-        /** In the game's heights, measured on recorded drafts: the band under the grid, right of PRE PICK, left of the chat. */
+        /** In the game's heights, measured on recorded drafts: the band under the grid, right of the enemy panel, left of the chat. */
         private const val TOP = 0.912f
         private const val HEIGHT = 0.080f
-        private const val FROM = 1.045f
-        private const val CHAT = 0.20f
+        // 2.6 (owner: "You have lots of space"): from just right of the enemy panel to just left of the chat, measured
+        // on three recorded drafts (the panel ends at 0.75-0.78 of the height, the chat starts 0.14 from the right).
+        private const val FROM = 0.80f
+        private const val CHAT = 0.155f
 
         private val GOLD = 0xFFFFC53D.toInt()
         private val RED = 0xFFFF6B7D.toInt()
         private val RED_TEXT = 0xFFFF8797.toInt()
         private val GREEN = 0xFF4EE09A.toInt()
+        /** A reason's colour: quieter than the number above it. */
+        private val WHY = 0xFFB3BEEA.toInt()
+        /** The widest a reason gets before it is cut short. */
+        private const val WHY_WIDE = 100
     }
 }

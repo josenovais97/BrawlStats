@@ -103,7 +103,11 @@ internal object Tabs {
         ACTION_OPEN_SEASON -> SEASON
         ACTION_OPEN_SQUAD -> SQUAD
         ACTION_OPEN_BATTLES -> FEED
-        ACTION_OPEN_BESTS -> FEED.also { BattleHistory.view = BattleHistory.STATS }
+        ACTION_OPEN_BESTS -> FEED.also {
+            BattleHistory.view = BattleHistory.STATS
+            BattleHistory.part = BattleHistory.OVER
+            BattleHistory.days = 0
+        }
         ACTION_OPEN_PROFILE -> PROFILE
         ACTION_OPEN_GIVEAWAY -> GIVEAWAY
         else -> null
@@ -189,6 +193,7 @@ internal fun MainActivity.paintHome() {
     paintHomeViews(me, tag)
     paintPin()
     paintAdsOffer()
+    LostPick.home(this, tag)
 }
 
 /** The ring row under the bubble look (1.43): what the bubble wears; the pass picks it. */
@@ -238,20 +243,19 @@ private fun MainActivity.paintPin() {
  */
 /**
  * Profile views on Home (1.47, owner 2026-12-02): how many people opened the
- * player's brawlzone.net profile this week (lib/profile-views on the site).
- * A Supporter sees the number and last week's; anyone else sees the card
- * locked, and a tap is the offer. Play build only.
+ * player's brawlzone.net profile this week (lib/profile-views on the site),
+ * and last week's. Supporters only; 2.6 took the locked card off everyone
+ * else's Home (twelve taps and no sale in two weeks).
  */
 private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
     val box = findViewById<LinearLayout>(R.id.home_views) ?: return
     box.removeAllViews()
     val views = me?.views
-    if (!Ads.SOLD || tag.isEmpty() || views == null) {
+    if (!Ads.SOLD || tag.isEmpty() || views == null || !Supporter.active(this)) {
         box.visibility = View.GONE
         return
     }
     box.visibility = View.VISIBLE
-    val open = Supporter.active(this)
     val fmt = java.text.NumberFormat.getIntegerInstance(AppLang.locale(AppLang.current(this)))
     val card = Ui.card(this, 4)
     card.addView(
@@ -261,20 +265,14 @@ private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
             addView(
                 Ui.column(this@paintHomeViews).apply {
                     addView(Ui.text(this@paintHomeViews, getString(R.string.views_title), 13f, Ui.MUTED, bold = true, lines = 1))
-                    addView(Ui.text(this@paintHomeViews, if (open) fmt.format(views.week) else "🔒 ••", 26f, Ui.GOLD, bold = true, lines = 1))
+                    addView(Ui.text(this@paintHomeViews, fmt.format(views.week), 26f, Ui.GOLD, bold = true, lines = 1))
                 }.grow(),
             )
-            if (open) addView(Ui.text(this@paintHomeViews, getString(R.string.views_last, fmt.format(views.previous)), 12.5f, Ui.MUTED, lines = 1))
+            addView(Ui.text(this@paintHomeViews, getString(R.string.views_last, fmt.format(views.previous)), 12.5f, Ui.MUTED, lines = 1))
         },
     )
     // 2026-12-02: the kudos visitors gave the gold profile this week.
-    val kudos = me?.kudos
-    if (open && kudos != null) card.addView(Ui.text(this, getString(R.string.home_kudos, fmt.format(kudos.week)), 13f, Ui.MUTED))
-    if (!open) {
-        card.addView(Ui.text(this, getString(R.string.views_locked), 12.5f, Ui.MUTED))
-        card.isClickable = true
-        card.setOnClickListener { supporterOffer("profile_views", getString(R.string.views_locked)) }
-    }
+    me?.kudos?.let { card.addView(Ui.text(this, getString(R.string.home_kudos, fmt.format(it.week)), 13f, Ui.MUTED)) }
     box.addView(card)
 }
 
@@ -284,6 +282,7 @@ internal fun MainActivity.paintAdsOffer() {
     // 1.52: from the first ad, once the bubble has been used. It waited for a second
     // day with ads, and nearly half of new phones open the app on one day only.
     val show = Ads.SOLD && !Ads.removed(this) && Ads.adDays(this) >= 1 && Welcome.wasBubbleUsed(this) &&
+        findViewById<View>(R.id.home_lost)?.visibility != View.VISIBLE &&
         System.currentTimeMillis() >= prefs.getLong(Tabs.KEY_ADS_OFFER_UNTIL, 0L)
     card.visibility = if (show) View.VISIBLE else View.GONE
     if (!show) return
@@ -296,6 +295,8 @@ internal fun MainActivity.paintAdsOffer() {
     val price = Ads.price()
     val today = java.time.LocalDate.now()
     val perks = listOfNotNull(
+        // 2.6: what most buyers come for, first and every other time.
+        getString(R.string.sup_reader).takeIf { DraftReader.supported() },
         getString(R.string.sup_year).takeIf { YearReview.yearOn(today) != null },
         getString(R.string.sup_kept),
         getString(R.string.sup_giveaway),
@@ -307,7 +308,7 @@ internal fun MainActivity.paintAdsOffer() {
         getString(R.string.sup_profile),
         getString(R.string.sup_xp),
     )
-    // 1.53: what is already waiting for this player comes first, on alternate days.
+    // 1.53: what is already waiting for this player takes its turn with the perks.
     val tag = Account.tag(this)
     val mine = listOfNotNull(
         HomeYear.data?.takeIf { it.second == tag }?.first?.let { y ->
@@ -315,8 +316,8 @@ internal fun MainActivity.paintAdsOffer() {
         },
         tag.takeIf { it.isNotEmpty() }?.let { Season.archived(this, it).size }?.takeIf { it > 0 }?.let { getString(R.string.sup_wait_seasons, it) },
     )
-    val perk = if (mine.isNotEmpty() && today.toEpochDay() % 2 == 0L) mine[((today.toEpochDay() / 2) % mine.size).toInt()]
-        else perks[(today.toEpochDay() % perks.size).toInt()]
+    val perk = if (today.toEpochDay() % 2 == 0L && DraftReader.supported()) perks[0]
+        else (mine + perks.drop(if (DraftReader.supported()) 1 else 0)).let { it[((today.toEpochDay() / 2) % it.size).toInt()] }
     val gold = android.text.SpannableString(perk).apply {
         setSpan(android.text.style.ForegroundColorSpan(Ui.GOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)

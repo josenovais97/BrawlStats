@@ -637,7 +637,6 @@
     <string name="wall_hidden">Dein Unterstützer-Abzeichen ist aus, deshalb wirst du hier nicht gezeigt.</string>
     <string name="wall_since">seit %1$s</string>
     <string name="views_title">Profilaufrufe diese Woche</string>
-    <string name="views_locked">Sieh, wie viele Leute diese Woche dein brawlzone.net-Profil geöffnet haben.</string>
     <string name="views_last">Letzte Woche: %1$s</string>
     <string name="badge_wall">Du stehst auch an der Unterstützer-Wand.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Spiele: %1$d · Siege: %2$d · %3$s</string>
     <string name="week_best">Bester Brawler: %s</string>
     <string name="week_social">👀 Profilaufrufe: %1$s · 🔥 Kudos: %2$s</string>
-    <string name="week_social_locked">🔒 Profilaufrufe und Kudos gibt es für Unterstützer</string>
     <string name="home_kudos">🔥 Kudos diese Woche: %s</string>
     <string name="theme_title">Profil-Design</string>
     <string name="theme_ruby">Rubin</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d Siege in Folge</string>
     <string name="streak_losses">%1$d Niederlagen in Folge</string>
-    <string name="streak_share_body">Teile sie, bevor sie endet</string>
     <string name="streak_share">Teilen</string>
     <string name="friend_profile">Profil ansehen</string>
     <string name="friend_compare">Vergleichen</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">Beste Picks, Bans und die Chance deines Teams, unter den Brawlern.</string>
     <string name="reader_own">Nur Brawler, die ich spielen kann</string>
     <string name="reader_own_body">Power 11 und die Gratis-Brawler der Saison.</string>
-    <string name="reader_how">So startest du ihn: Öffne die Bubble in Brawl Stars, geh auf den Tab Draft und tippe auf Einschalten.</string>
+    <string name="reader_how">Android fragt bei jedem Start der Bubble, ob du deinen Bildschirm teilst. Ausschalten kannst du den Leser im Tab Draft.</string>
     <string name="reader_sample">Beispiel</string>
     <string name="reader_bans">Bans</string>
     <string name="reader_foes">Gegner</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Jeder Punkt ist deine Siegquote über %1$d Matches am Stück.</string>
     <string name="battles_own_bans">Wenn du sie sperrst</string>
     <string name="reader_rank_body">Picks und Sperren in der Leiste kommen aus Matches in diesem Rang.</string>
+    <string name="why_counters">Kontert %1$s</string>
+    <string name="why_safest">Sicherste Wahl</string>
+    <string name="why_fits">Passt zu %1$s</string>
+    <string name="why_map">Stark auf dieser Map</string>
+    <string name="why_yours">Du gewinnst %1$d von %2$d</string>
+    <string name="reader_led">Liest den Draft</string>
+    <string name="news_led">Ein oranges Licht an der Bubble, während sie deinen Draft liest</string>
+    <string name="news_why">Ein Grund unter jedem Pick, etwa Kontert Gigi oder Sicherste Wahl</string>
+    <string name="news_yours">Deine Ranked-Bilanz unter Picks und Bans, etwa Du gewinnst 7 von 10</string>
+    <string name="why_beats_you">Schlägt dich %1$d von %2$d</string>
+    <string name="why_good">Gute Wahl</string>
+    <string name="why_countered">Verliert gegen %1$s</string>
+    <string name="why_weak">Schwach auf dieser Map</string>
+    <string name="news_check">Vor dem Festlegen: Gute Wahl, oder gegen wen er verliert</string>
+    <string name="home_maps">Beste Picks pro Map</string>
+    <string name="map_yours">Deine Besten hier</string>
+    <string name="stats_overview">Übersicht</string>
+    <string name="stats_rivals">Rivalen</string>
+    <string name="period_week">7 Tage</string>
+    <string name="period_month">30 Tage</string>
+    <string name="battles_map_hint">Tippe auf eine Map für deine Matches dort</string>
+    <string name="stats_more">Deine Maps und Brawler</string>
+    <string name="news_home">Die besten Picks für jede Ranked-Map, auf der Startseite</string>
+    <string name="news_parts">Kampfstatistik der letzten 7 oder 30 Tage und für jede Map</string>
+    <string name="news_yourmaps">Deine besten Brawler auf jeder Ranked-Map</string>
+    <string name="news_duo">Tippe auf einen Freund und sieh, wie oft ihr zusammen gewinnt</string>
+    <string name="reader_turn_on">Draft-Leser einschalten</string>
+    <string name="lost_reader">Der Draft-Leser zeigt dir bessere Picks, während du draftest.</string>
+    <string name="onb_step1_row">Such das in der Liste, tippe darauf und schalte es ein</string>
 </resources>

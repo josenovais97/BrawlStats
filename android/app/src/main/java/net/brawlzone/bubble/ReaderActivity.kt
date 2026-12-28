@@ -68,6 +68,10 @@ class ReaderActivity : AppCompatActivity() {
             box.addView(Ui.button(this, getString(R.string.reader_get)) { SupporterActivity.open(this, "reader_page") }, gap(14))
         } else {
             box.addView(
+                Ui.button(this, getString(if (DraftReader.live) R.string.play_button else R.string.reader_turn_on)) { DraftReader.turnOn(this, "page") }, gap(14),
+            )
+            box.addView(Ui.text(this, getString(R.string.reader_how), 13f, Ui.MUTED), gap(8))
+            box.addView(
                 Ui.card(this, 14).apply {
                     addView(switch(R.string.reader_strip, R.string.reader_strip_body, DraftReader.strip(this@ReaderActivity)) { DraftReader.setStrip(this@ReaderActivity, it) })
                     addView(Ui.line(this@ReaderActivity))
@@ -75,7 +79,6 @@ class ReaderActivity : AppCompatActivity() {
                 }, gap(14),
             )
             ranks(box)
-            box.addView(Ui.text(this, getString(R.string.reader_how), 14f, Ui.MUTED), gap(10))
         }
         if (allowed) drafts(box)
         FeedView.gameType(this, box)

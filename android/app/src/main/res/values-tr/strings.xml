@@ -637,7 +637,6 @@
     <string name="wall_hidden">Destekçi rozetin kapalı, bu yüzden burada görünmüyorsun.</string>
     <string name="wall_since">%1$s tarihinden beri</string>
     <string name="views_title">Bu haftaki profil görüntülenmeleri</string>
-    <string name="views_locked">Bu hafta brawlzone.net profilini kaç kişinin açtığını gör.</string>
     <string name="views_last">Geçen hafta: %1$s</string>
     <string name="badge_wall">Destekçi duvarında da görünürsün.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Maç: %1$d · Galibiyet: %2$d · %3$s</string>
     <string name="week_best">En iyi savaşçı: %s</string>
     <string name="week_social">👀 Profil görüntülenmesi: %1$s · 🔥 Tebrik: %2$s</string>
-    <string name="week_social_locked">🔒 Profil görüntülenmeleri ve tebrikler Destekçiler için</string>
     <string name="home_kudos">🔥 Bu haftaki tebrikler: %s</string>
     <string name="theme_title">Profil teması</string>
     <string name="theme_ruby">Yakut</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">Üst üste %1$d galibiyet</string>
     <string name="streak_losses">Üst üste %1$d mağlubiyet</string>
-    <string name="streak_share_body">Bitmeden paylaş</string>
     <string name="streak_share">Paylaş</string>
     <string name="friend_profile">Profili gör</string>
     <string name="friend_compare">Karşılaştır</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">En iyi seçimler, yasaklar ve takımının şansı, savaşçıların altında.</string>
     <string name="reader_own">Sadece oynayabildiklerim</string>
     <string name="reader_own_body">Güç 11 ve sezonun ücretsiz savaşçıları.</string>
-    <string name="reader_how">Başlatmak için Brawl Stars\'ta baloncuğu aç, Draft sekmesine git ve Aç\'a dokun.</string>
+    <string name="reader_how">Baloncuk her açıldığında Android ekranını paylaşmanı ister. Okuyucuyu Draft sekmesinden kapatabilirsin.</string>
     <string name="reader_sample">Örnek</string>
     <string name="reader_bans">Yasaklar</string>
     <string name="reader_foes">Rakipler</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Her nokta, art arda %1$d maçtaki galibiyet oranın.</string>
     <string name="battles_own_bans">Sen yasakladığında</string>
     <string name="reader_rank_body">Çubuktaki seçimler ve yasaklar bu rütbedeki maçlardan gelir.</string>
+    <string name="why_counters">%1$s karşısında güçlü</string>
+    <string name="why_safest">En güvenli seçim</string>
+    <string name="why_fits">%1$s ile uyumlu</string>
+    <string name="why_map">Bu haritada güçlü</string>
+    <string name="why_yours">%2$d maçta %1$d galibiyet</string>
+    <string name="reader_led">Draft okunuyor</string>
+    <string name="news_led">Baloncuk draftını okurken turuncu bir ışık yanar</string>
+    <string name="news_why">Her seçimin altında bir neden: Gigi karşısında güçlü, En güvenli seçim gibi</string>
+    <string name="news_yours">Aşamalı geçmişin seçimlerin ve yasakların altında, 10 maçta 7 galibiyet gibi</string>
+    <string name="why_beats_you">Seni %2$d maçta %1$d kez yendi</string>
+    <string name="why_good">İyi seçim</string>
+    <string name="why_countered">%1$s karşısında zayıf</string>
+    <string name="why_weak">Bu haritada zayıf</string>
+    <string name="news_check">Kilitlemeden önce: İyi seçim ya da kime karşı zayıf</string>
+    <string name="home_maps">Haritaya göre en iyi seçimler</string>
+    <string name="map_yours">Buradaki en iyilerin</string>
+    <string name="stats_overview">Özet</string>
+    <string name="stats_rivals">Rakipler</string>
+    <string name="period_week">7 gün</string>
+    <string name="period_month">30 gün</string>
+    <string name="battles_map_hint">Oradaki maçların için bir haritaya dokun</string>
+    <string name="stats_more">Haritaların ve savaşçıların</string>
+    <string name="news_home">Her Aşamalı haritası için en iyi seçimler, ana sayfada</string>
+    <string name="news_parts">Son 7 veya 30 günün ve her haritanın istatistikleri</string>
+    <string name="news_yourmaps">Her Aşamalı haritasında senin en iyi savaşçıların</string>
+    <string name="news_duo">Birlikte ne kadar kazandığınızı görmek için bir arkadaşına dokun</string>
+    <string name="reader_turn_on">Draft okuyucuyu aç</string>
+    <string name="lost_reader">Draft okuyucu, draft sırasında daha iyi seçimleri gösterir.</string>
+    <string name="onb_step1_row">Bunu listede bul, dokun ve aç</string>
 </resources>

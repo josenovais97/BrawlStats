@@ -122,6 +122,31 @@ class DraftReader(
 
         const val ACTION_GRANTED = "net.brawlzone.bubble.READER_GRANTED"
         const val ACTION_DENIED = "net.brawlzone.bubble.READER_DENIED"
+        const val ACTION_TURN_ON = "net.brawlzone.bubble.READER_ON"
+
+        /** 2.6: turned on from a page of the app: the game opens once Android's question is answered yes. */
+        @Volatile
+        var playAfter = false
+
+        /** Reading, or ready to: the app's button is then the game itself. */
+        val live: Boolean get() = now == Status.PREPARING || now == Status.WAITING || now == Status.DRAFT
+
+        /**
+         * One tap from the app (2.6): starts the bubble, asks Android, opens the
+         * game. Before, buyers had to find the Draft tab over the game first.
+         */
+        fun turnOn(activity: android.app.Activity, from: String) {
+            if (!allowed(activity)) return
+            Stats.event(activity, "app_reader_start", mapOf("from" to from, "live" to live))
+            if (live && BubbleService.running) return Shortcuts.openGame(activity)
+            if (!android.provider.Settings.canDrawOverlays(activity)) {
+                OverlayAsk.open(activity) { turnOn(activity, from) }
+                return
+            }
+            playAfter = true
+            runCatching { activity.startForegroundService(Intent(activity, BubbleService::class.java).setAction(ACTION_TURN_ON)) }
+                .onFailure { playAfter = false }
+        }
         const val EXTRA_CODE = "code"
         const val EXTRA_DATA = "data"
 
@@ -320,6 +345,8 @@ class DraftReader(
     /** Looks in a row without the draft: two and the strip goes, long before the draft is over. */
     private var away = 0
     private var sessionDrafts = 0
+    /** This draft is in the counts. Not before something in it was read: the screens between the games of a match look like a draft with nothing in it. */
+    private var counted = false
     private var sessionNamed = 0
     private var sessionMaps = 0
     /** The column's place in thousandths of the game's height: whether other phones are found where they should be. */
@@ -397,6 +424,12 @@ class DraftReader(
         prefs(context).edit().putBoolean(KEY_ON, on).apply()
         Stats.event(context, "app_reader", mapOf("on" to on))
         if (on) askNow() else stop(Status.OFF)
+    }
+
+    /** The app's own button: a tap is a fresh try, whatever happened to earlier sessions. */
+    fun turnOn() {
+        quickLosses = 0
+        setWanted(true)
     }
 
     /** As the bubble starts: if the player wants the reader, Android's question now, before any draft. */
@@ -844,8 +877,7 @@ class DraftReader(
     }
 
     private fun newDraft() {
-        prefs(context).edit().putInt(KEY_DRAFTS, drafts(context) + 1).apply()
-        sessionDrafts++
+        counted = false
         phase = DraftPhase()
         draft++
         ReaderLog.note(context, "draft $draft started")
@@ -992,6 +1024,11 @@ class DraftReader(
         if (hidden != covered) {
             covered = hidden
             changed = true
+        }
+        if (!counted && (map != null || bans.any { it.shown != null } || enemies.any { it.shown != null })) {
+            counted = true
+            prefs(context).edit().putInt(KEY_DRAFTS, drafts(context) + 1).apply()
+            sessionDrafts++
         }
         if (changed) push()
         showBoard()

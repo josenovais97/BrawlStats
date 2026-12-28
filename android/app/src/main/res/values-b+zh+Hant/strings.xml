@@ -637,7 +637,6 @@
     <string name="wall_hidden">你的支持者徽章已關閉，所以這裡不顯示你。</string>
     <string name="wall_since">自 %1$s</string>
     <string name="views_title">本週個人頁面瀏覽次數</string>
-    <string name="views_locked">看看本週有多少人打開了你的 brawlzone.net 個人頁面。</string>
     <string name="views_last">上週：%1$s</string>
     <string name="badge_wall">你也會出現在支持者牆上。</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">對戰：%1$d · 勝場：%2$d · %3$s</string>
     <string name="week_best">最佳英雄：%s</string>
     <string name="week_social">👀 個人頁面瀏覽：%1$s · 🔥 讚：%2$s</string>
-    <string name="week_social_locked">🔒 個人頁面瀏覽和讚僅限支持者</string>
     <string name="home_kudos">🔥 本週讚數：%s</string>
     <string name="theme_title">個人頁面主題</string>
     <string name="theme_ruby">紅寶石</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d 連勝</string>
     <string name="streak_losses">%1$d 連敗</string>
-    <string name="streak_share_body">趁還沒斷，快分享</string>
     <string name="streak_share">分享</string>
     <string name="friend_profile">查看資料</string>
     <string name="friend_compare">比較</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">在英雄列表下方顯示最佳選擇、禁用和你隊伍的勝率。</string>
     <string name="reader_own">只顯示我能用的英雄</string>
     <string name="reader_own_body">11 級英雄和本賽季免費英雄。</string>
-    <string name="reader_how">開始方法：在荒野亂鬥中開啟懸浮球，前往「選角」頁，點一下「開啟」。</string>
+    <string name="reader_how">每次啟動懸浮球時，Android 都會要求分享螢幕。可在「選角」頁關閉讀取。</string>
     <string name="reader_sample">範例</string>
     <string name="reader_bans">禁用</string>
     <string name="reader_foes">敵方</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">每個點是你連續 %1$d 場比賽的勝率。</string>
     <string name="battles_own_bans">你禁用他們時</string>
     <string name="reader_rank_body">提示列上的選擇和禁用來自這個段位的對戰。</string>
+    <string name="why_counters">克制%1$s</string>
+    <string name="why_safest">最穩的選擇</string>
+    <string name="why_fits">和%1$s很搭</string>
+    <string name="why_map">這張地圖強勢</string>
+    <string name="why_yours">%2$d場贏%1$d場</string>
+    <string name="reader_led">正在讀取選角</string>
+    <string name="news_led">讀取選角時，懸浮球上會亮起橘色小燈</string>
+    <string name="news_why">每個選擇下面都有理由，例如克制Gigi、最穩的選擇</string>
+    <string name="news_yours">選擇和禁用下面顯示你的排位賽戰績，例如10場贏7場</string>
+    <string name="why_beats_you">%2$d場輸它%1$d場</string>
+    <string name="why_good">好選擇</string>
+    <string name="why_countered">被%1$s克制</string>
+    <string name="why_weak">這張地圖弱勢</string>
+    <string name="news_check">鎖定之前：好選擇，或者被誰克制</string>
+    <string name="home_maps">各地圖最佳選擇</string>
+    <string name="map_yours">你在這裡的最佳英雄</string>
+    <string name="stats_overview">總覽</string>
+    <string name="stats_rivals">對手</string>
+    <string name="period_week">7天</string>
+    <string name="period_month">30天</string>
+    <string name="battles_map_hint">點一張地圖，查看你在那裡的比賽</string>
+    <string name="stats_more">你的地圖和英雄</string>
+    <string name="news_home">首頁直接顯示每張排位地圖的最佳選擇</string>
+    <string name="news_parts">最近7天或30天以及每張地圖的戰績</string>
+    <string name="news_yourmaps">你在每張排位地圖上的最佳英雄</string>
+    <string name="news_duo">點一位好友，看看你們一起贏了多少</string>
+    <string name="reader_turn_on">開啟選角讀取</string>
+    <string name="lost_reader">選角讀取會在選角時顯示更好的選擇。</string>
+    <string name="onb_step1_row">在清單中找到它，點按並開啟</string>
 </resources>

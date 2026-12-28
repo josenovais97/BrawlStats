@@ -25,13 +25,20 @@ class MapsActivity : AppCompatActivity() {
         private const val AT_ONCE = 4
         private const val A_FRAME = 2
 
-        fun open(context: Context, from: String) = context.startActivity(Intent(context, MapsActivity::class.java).putExtra(FROM, from))
+        private const val MAP = "map"
+        /** Games with a brawler on a map before it can be one of the player's best there. */
+        private const val ENOUGH = 3
+
+        /** With [map], that map's card first and open. */
+        fun open(context: Context, from: String, map: String? = null) = context.startActivity(Intent(context, MapsActivity::class.java).putExtra(FROM, from).putExtra(MAP, map))
     }
 
     private lateinit var page: Page
     private var rank = "mythic"
     private var mode: String? = null
     private var open: String? = null
+    /** The map the page was opened for: it stands first. */
+    private var lead: String? = null
     private var data: MapGuide.Data? = null
     private var failed = false
     /** Each map's card on the page, so a tap redraws only the ones that change. */
@@ -45,7 +52,8 @@ class MapsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         rank = savedInstanceState?.getString("rank") ?: DraftReader.rank(this)
         mode = savedInstanceState?.getString("mode")
-        open = savedInstanceState?.getString("open")
+        lead = intent.getStringExtra(MAP)
+        open = if (savedInstanceState == null) lead else savedInstanceState.getString("open")
         page = Page(this, getString(R.string.mapguide_title))
         if (savedInstanceState == null) Stats.event(this, "app_maps_open", mapOf("from" to (intent.getStringExtra(FROM) ?: "")))
         load()
@@ -114,7 +122,7 @@ class MapsActivity : AppCompatActivity() {
         if (Account.tag(this).isNotEmpty()) box.addView(PoolUi.link(this, "maps"), gap(12))
         mine = Tally.battles(this, Account.tag(this)).filter { it.mapKey != null }.groupBy { MapGuide.plain(it.mapKey!!) }
         FeedView.gameType(this, box)
-        add(d, d.maps.filter { mode == null || it.mode == mode }, round, AT_ONCE)
+        add(d, d.maps.filter { mode == null || it.mode == mode }.sortedByDescending { it.key == lead }, round, AT_ONCE)
     }
 
     /** The first [n] of [left] now, the others from the next frame on; stops when the page was painted again. */
@@ -171,6 +179,14 @@ class MapsActivity : AppCompatActivity() {
         addView(faces(d, m.picks.take(FACES).map { it.id to it.rate }, BattleUi.WIN))
         if (!on) return@apply
         if (m.picks.size > FACES) addView(faces(d, m.picks.drop(FACES).take(FACES).map { it.id to it.rate }, BattleUi.WIN))
+        // 2.6: the player's own best brawlers on this map.
+        val own = games.filter { it.bid > 0 }.groupBy { it.bid }.filter { it.value.size >= ENOUGH }
+            .map { (id, list) -> Triple(id, list.count { it.win }.toDouble() / list.size, list.size) }
+            .sortedWith(compareByDescending<Triple<Int, Double, Int>> { it.second }.thenByDescending { it.third })
+        if (own.isNotEmpty()) {
+            addView(Ui.caption(this@MapsActivity, getString(R.string.map_yours)))
+            addView(faces(d, own.take(FACES).map { it.first to it.second }, Ui.GOLD))
+        }
         if (m.bans.isNotEmpty()) {
             addView(Ui.caption(this@MapsActivity, getString(R.string.mapguide_bans)))
             addView(faces(d, m.bans.take(FACES), 0xFFFF8797.toInt()))

@@ -429,6 +429,8 @@ internal object LevelSheet {
                 dialog.dismiss()
                 BattleHistory.who = null
                 BattleHistory.brawler = s.id
+                BattleHistory.map = null
+                BattleHistory.part = BattleHistory.OVER
                 BattleHistory.view = BattleHistory.LIST
                 BattleHistory.shown = BattleHistory.PAGE
                 activity.startActivity(Intent(activity, MainActivity::class.java).setAction(Tabs.ACTION_OPEN_BATTLES).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))

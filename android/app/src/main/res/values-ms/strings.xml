@@ -637,7 +637,6 @@
     <string name="wall_hidden">Lencana Penyokong anda dimatikan, jadi anda tidak ditunjukkan di sini.</string>
     <string name="wall_since">sejak %1$s</string>
     <string name="views_title">Tontonan profil minggu ini</string>
-    <string name="views_locked">Lihat berapa ramai orang membuka profil brawlzone.net anda minggu ini.</string>
     <string name="views_last">Minggu lepas: %1$s</string>
     <string name="badge_wall">Anda juga ada di dinding Penyokong.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Perlawanan: %1$d · Menang: %2$d · %3$s</string>
     <string name="week_best">Brawler terbaik: %s</string>
     <string name="week_social">👀 Tontonan profil: %1$s · 🔥 Pujian: %2$s</string>
-    <string name="week_social_locked">🔒 Tontonan profil dan pujian untuk Penyokong</string>
     <string name="home_kudos">🔥 Pujian minggu ini: %s</string>
     <string name="theme_title">Tema profil</string>
     <string name="theme_ruby">Delima</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d kemenangan berturut-turut</string>
     <string name="streak_losses">%1$d kekalahan berturut-turut</string>
-    <string name="streak_share_body">Kongsi sebelum ia tamat</string>
     <string name="streak_share">Kongsi</string>
     <string name="friend_profile">Lihat profil</string>
     <string name="friend_compare">Bandingkan</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">Pilihan terbaik, larangan dan peluang pasukan anda, di bawah brawler.</string>
     <string name="reader_own">Hanya brawler yang saya boleh main</string>
     <string name="reader_own_body">Kuasa 11 dan brawler percuma musim ini.</string>
-    <string name="reader_how">Untuk mula, buka gelembung dalam Brawl Stars, pergi ke tab Draf dan ketik Hidupkan.</string>
+    <string name="reader_how">Android meminta kongsi skrin setiap kali gelembung dibuka. Anda boleh matikan pembaca di tab Draf.</string>
     <string name="reader_sample">Contoh</string>
     <string name="reader_bans">Larangan</string>
     <string name="reader_foes">Musuh</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Setiap titik ialah kadar menang anda dalam %1$d perlawanan berturut-turut.</string>
     <string name="battles_own_bans">Apabila anda melarang mereka</string>
     <string name="reader_rank_body">Pilihan dan larangan pada bar datang daripada perlawanan di pangkat ini.</string>
+    <string name="why_counters">Counter %1$s</string>
+    <string name="why_safest">Pilihan paling selamat</string>
+    <string name="why_fits">Serasi dengan %1$s</string>
+    <string name="why_map">Kuat di peta ini</string>
+    <string name="why_yours">Anda menang %1$d daripada %2$d</string>
+    <string name="reader_led">Membaca draf</string>
+    <string name="news_led">Lampu oren pada gelembung semasa ia membaca draf anda</string>
+    <string name="news_why">Sebab di bawah setiap pilihan, seperti Counter Gigi atau Pilihan paling selamat</string>
+    <string name="news_yours">Rekod Berperingkat anda di bawah pilihan dan larangan, seperti Anda menang 7 daripada 10</string>
+    <string name="why_beats_you">Menewaskan anda %1$d daripada %2$d</string>
+    <string name="why_good">Pilihan baik</string>
+    <string name="why_countered">Kalah kepada %1$s</string>
+    <string name="why_weak">Lemah di peta ini</string>
+    <string name="news_check">Sebelum mengunci: Pilihan baik, atau kalah kepada siapa</string>
+    <string name="home_maps">Pilihan terbaik ikut peta</string>
+    <string name="map_yours">Terbaik anda di sini</string>
+    <string name="stats_overview">Ringkasan</string>
+    <string name="stats_rivals">Pesaing</string>
+    <string name="period_week">7 hari</string>
+    <string name="period_month">30 hari</string>
+    <string name="battles_map_hint">Ketik peta untuk melihat perlawanan anda di situ</string>
+    <string name="stats_more">Peta dan brawler anda</string>
+    <string name="news_home">Pilihan terbaik untuk setiap peta Berperingkat, di Utama</string>
+    <string name="news_parts">Statistik 7 atau 30 hari lepas, dan setiap peta</string>
+    <string name="news_yourmaps">Brawler terbaik anda di setiap peta Berperingkat</string>
+    <string name="news_duo">Ketik rakan untuk melihat kekerapan anda menang bersama</string>
+    <string name="reader_turn_on">Hidupkan pembaca draf</string>
+    <string name="lost_reader">Pembaca draf menunjukkan pilihan yang lebih baik semasa draf.</string>
+    <string name="onb_step1_row">Cari ini dalam senarai, ketik dan hidupkan</string>
 </resources>

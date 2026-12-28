@@ -152,7 +152,7 @@ internal fun MainActivity.paintSeasonPages() {
 }
 
 /** One of the three page names, a bar under the open one. */
-private fun MainActivity.pageTab(label: String, on: Boolean, onTap: () -> Unit): View = Ui.column(this).apply {
+internal fun MainActivity.pageTab(label: String, on: Boolean, onTap: () -> Unit): View = Ui.column(this).apply {
     isClickable = true
     isFocusable = true
     isSelected = on
@@ -178,7 +178,8 @@ private fun MainActivity.paintSeasonShare(number: Int?, lastNumber: Int?) {
     if (number != null) wrapped.text = getString(R.string.season_card_n, number)
     wrapped.setOnClickListener { Share.season(this, SeasonPages.NOW) { busy -> seasonCardBusy(wrapped, busy, number) } }
     findViewById<TextView>(R.id.share_last)?.apply {
-        visibility = if (lastNumber != null) View.VISIBLE else View.GONE
+        // 2.6: the last season's card has its button on the last season's page.
+        visibility = View.GONE
         if (lastNumber != null) text = getString(R.string.season_card_n, lastNumber)
         setOnClickListener { Share.season(this@paintSeasonShare, SeasonPages.LAST) { busy -> seasonCardBusy(this, busy, lastNumber) } }
     }
@@ -315,7 +316,8 @@ private fun MainActivity.paintStats(box: LinearLayout, data: SeasonData.Data?) {
     // 1.49: best-of-three sets and the player's maps, from the games the phone kept.
     paintSetsAndMaps(box, data)
 
-    val lines = coachLines(data)
+    // 2.6: the running season's maps and coach were second copies of Battle History's; the way there is a button.
+    val lines = if (data.which == SeasonPages.LAST) coachLines(data) else emptyList()
     if (lines.isNotEmpty()) {
         box.addView(
             Ui.card(this, 12).apply {
@@ -352,6 +354,15 @@ private fun MainActivity.paintStats(box: LinearLayout, data: SeasonData.Data?) {
             },
         )
     }
+    if (data.which == SeasonPages.NOW && data.games > 0) box.addView(
+        Ui.button(this, getString(R.string.stats_more), gold = false) {
+            BattleHistory.who = null
+            BattleHistory.view = BattleHistory.STATS
+            BattleHistory.part = BattleHistory.MAPS
+            Stats.event(this, "app_season_more")
+            selectTab(Tabs.FEED)
+        }.below(12),
+    )
     gameType(box)
 }
 
@@ -521,6 +532,8 @@ private fun MainActivity.paintBrawlers(box: LinearLayout, data: SeasonData.Data?
 private fun MainActivity.openBrawlerGames(id: Int) {
     BattleHistory.who = null
     BattleHistory.brawler = id
+    BattleHistory.map = null
+    BattleHistory.part = BattleHistory.OVER
     BattleHistory.view = BattleHistory.STATS
     BattleHistory.shown = BattleHistory.PAGE
     Stats.event(this, "app_season_brawler")
@@ -663,7 +676,7 @@ private fun MainActivity.paintSetsAndMaps(box: LinearLayout, data: SeasonData.Da
         .map { (_, list) -> MapRow(list.last().map ?: list.last().mapKey!!, list.last().mode, list.count { it.win }, list.size) }
         .filter { it.games >= 3 }
         .sortedWith(compareByDescending<MapRow> { it.wins.toDouble() / it.games }.thenByDescending { it.games })
-    if (maps.size >= 2) {
+    if (maps.size >= 2 && data.which == SeasonPages.LAST) {
         val shown = if (maps.size <= 7) maps else maps.take(4) + maps.takeLast(3)
         val icons = Me.last(this)?.modeIcons.orEmpty()
         box.addView(

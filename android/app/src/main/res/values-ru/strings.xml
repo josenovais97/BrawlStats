@@ -637,7 +637,6 @@
     <string name="wall_hidden">Твой значок спонсора выключен, поэтому тебя здесь нет.</string>
     <string name="wall_since">с %1$s</string>
     <string name="views_title">Просмотры профиля за неделю</string>
-    <string name="views_locked">Узнай, сколько человек открыли твой профиль на brawlzone.net за эту неделю.</string>
     <string name="views_last">Прошлая неделя: %1$s</string>
     <string name="badge_wall">Ты также есть на стене спонсоров.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Игры: %1$d · Победы: %2$d · %3$s</string>
     <string name="week_best">Лучший боец: %s</string>
     <string name="week_social">👀 Просмотры профиля: %1$s · 🔥 Реакции: %2$s</string>
-    <string name="week_social_locked">🔒 Просмотры профиля и реакции — для спонсоров</string>
     <string name="home_kudos">🔥 Реакции за неделю: %s</string>
     <string name="theme_title">Тема профиля</string>
     <string name="theme_ruby">Рубин</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">Победная серия: %1$d</string>
     <string name="streak_losses">Серия поражений: %1$d</string>
-    <string name="streak_share_body">Поделись, пока она не прервалась</string>
     <string name="streak_share">Поделиться</string>
     <string name="friend_profile">Открыть профиль</string>
     <string name="friend_compare">Сравнить</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">Лучшие пики, баны и шанс твоей команды под бойцами.</string>
     <string name="reader_own">Только мои доступные бойцы</string>
     <string name="reader_own_body">11-я сила и бесплатные бойцы сезона.</string>
-    <string name="reader_how">Чтобы начать, открой пузырь в Brawl Stars, перейди на вкладку «Драфт» и нажми «Включить».</string>
+    <string name="reader_how">Android просит доступ к экрану при каждом запуске пузыря. Выключить чтение можно на вкладке «Драфт».</string>
     <string name="reader_sample">Пример</string>
     <string name="reader_bans">Баны</string>
     <string name="reader_foes">Враги</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Каждая точка: доля побед за %1$d матчей подряд.</string>
     <string name="battles_own_bans">Когда ты их запрещаешь</string>
     <string name="reader_rank_body">Выбор и запреты на панели взяты из матчей этого ранга.</string>
+    <string name="why_counters">Контрит %1$s</string>
+    <string name="why_safest">Надёжнее всех</string>
+    <string name="why_fits">Синергия: %1$s</string>
+    <string name="why_map">Сильный пик на карте</string>
+    <string name="why_yours">Побед: %1$d из %2$d</string>
+    <string name="reader_led">Читаю драфт</string>
+    <string name="news_led">Оранжевый огонёк на пузыре, пока он читает твой драфт</string>
+    <string name="news_why">Причина под каждым пиком: Контрит Gigi, Надёжнее всех и другие</string>
+    <string name="news_yours">Твоя статистика в ранговых боях под пиками и банами, например Побед: 7 из 10</string>
+    <string name="why_beats_you">Побеждает тебя: %1$d из %2$d</string>
+    <string name="why_good">Хороший пик</string>
+    <string name="why_countered">Проигрывает %1$s</string>
+    <string name="why_weak">Слабый пик на карте</string>
+    <string name="news_check">Перед выбором: Хороший пик или кому он проигрывает</string>
+    <string name="home_maps">Лучшие пики по картам</string>
+    <string name="map_yours">Твои лучшие здесь</string>
+    <string name="stats_overview">Обзор</string>
+    <string name="stats_rivals">Соперники</string>
+    <string name="period_week">7 дней</string>
+    <string name="period_month">30 дней</string>
+    <string name="battles_map_hint">Нажми на карту, чтобы увидеть свои матчи на ней</string>
+    <string name="stats_more">Твои карты и бойцы</string>
+    <string name="news_home">Лучшие пики для каждой ранговой карты на главной</string>
+    <string name="news_parts">Статистика за 7 или 30 дней и по каждой карте</string>
+    <string name="news_yourmaps">Твои лучшие бойцы на каждой ранговой карте</string>
+    <string name="news_duo">Нажми на друга и узнай, как часто вы побеждаете вместе</string>
+    <string name="reader_turn_on">Включить чтение драфта</string>
+    <string name="lost_reader">Чтение драфта показывает лучшие пики прямо во время драфта.</string>
+    <string name="onb_step1_row">Найди в списке, нажми и включи</string>
 </resources>

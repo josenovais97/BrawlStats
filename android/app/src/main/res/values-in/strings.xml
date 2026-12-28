@@ -637,7 +637,6 @@
     <string name="wall_hidden">Lencana Pendukungmu mati, jadi kamu tidak ditampilkan di sini.</string>
     <string name="wall_since">sejak %1$s</string>
     <string name="views_title">Kunjungan profil minggu ini</string>
-    <string name="views_locked">Lihat berapa orang yang membuka profil brawlzone.net-mu minggu ini.</string>
     <string name="views_last">Minggu lalu: %1$s</string>
     <string name="badge_wall">Kamu juga tampil di dinding Pendukung.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Pertandingan: %1$d · Menang: %2$d · %3$s</string>
     <string name="week_best">Brawler terbaik: %s</string>
     <string name="week_social">👀 Kunjungan profil: %1$s · 🔥 Pujian: %2$s</string>
-    <string name="week_social_locked">🔒 Kunjungan profil dan pujian khusus Pendukung</string>
     <string name="home_kudos">🔥 Pujian minggu ini: %s</string>
     <string name="theme_title">Tema profil</string>
     <string name="theme_ruby">Rubi</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d kemenangan beruntun</string>
     <string name="streak_losses">%1$d kekalahan beruntun</string>
-    <string name="streak_share_body">Bagikan sebelum berakhir</string>
     <string name="streak_share">Bagikan</string>
     <string name="friend_profile">Lihat profil</string>
     <string name="friend_compare">Bandingkan</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">Pilihan terbaik, ban, dan peluang timmu, di bawah para brawler.</string>
     <string name="reader_own">Hanya brawler yang bisa kumainkan</string>
     <string name="reader_own_body">Power 11 dan brawler gratis musim ini.</string>
-    <string name="reader_how">Untuk mulai, buka gelembung di Brawl Stars, buka tab Draft, lalu ketuk Nyalakan.</string>
+    <string name="reader_how">Android meminta berbagi layar setiap kali gelembung dibuka. Kamu bisa mematikan pembaca di tab Draft.</string>
     <string name="reader_sample">Contoh</string>
     <string name="reader_bans">Ban</string>
     <string name="reader_foes">Musuh</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Setiap titik adalah persentase menangmu dalam %1$d pertandingan berturut-turut.</string>
     <string name="battles_own_bans">Saat kamu memblokir mereka</string>
     <string name="reader_rank_body">Pilihan dan ban di bilah berasal dari pertandingan di rank ini.</string>
+    <string name="why_counters">Counter %1$s</string>
+    <string name="why_safest">Pilihan teraman</string>
+    <string name="why_fits">Cocok dengan %1$s</string>
+    <string name="why_map">Kuat di map ini</string>
+    <string name="why_yours">Kamu menang %1$d dari %2$d</string>
+    <string name="reader_led">Membaca draft</string>
+    <string name="news_led">Lampu oranye di gelembung saat sedang membaca draft-mu</string>
+    <string name="news_why">Alasan di bawah tiap pilihan, seperti Counter Gigi atau Pilihan teraman</string>
+    <string name="news_yours">Rekor Berperingkat-mu di bawah pilihan dan ban, seperti Kamu menang 7 dari 10</string>
+    <string name="why_beats_you">Mengalahkanmu %1$d dari %2$d</string>
+    <string name="why_good">Pilihan bagus</string>
+    <string name="why_countered">Kalah dari %1$s</string>
+    <string name="why_weak">Lemah di map ini</string>
+    <string name="news_check">Sebelum mengunci: Pilihan bagus, atau kalah dari siapa</string>
+    <string name="home_maps">Pilihan terbaik per map</string>
+    <string name="map_yours">Terbaikmu di sini</string>
+    <string name="stats_overview">Ringkasan</string>
+    <string name="stats_rivals">Rival</string>
+    <string name="period_week">7 hari</string>
+    <string name="period_month">30 hari</string>
+    <string name="battles_map_hint">Ketuk map untuk melihat pertandinganmu di sana</string>
+    <string name="stats_more">Map dan brawler milikmu</string>
+    <string name="news_home">Pilihan terbaik untuk setiap map Berperingkat, di Beranda</string>
+    <string name="news_parts">Statistik 7 atau 30 hari terakhir, dan setiap map</string>
+    <string name="news_yourmaps">Brawler terbaikmu di setiap map Berperingkat</string>
+    <string name="news_duo">Ketuk teman untuk melihat seberapa sering kalian menang bersama</string>
+    <string name="reader_turn_on">Nyalakan pembaca draft</string>
+    <string name="lost_reader">Pembaca draft menampilkan pilihan yang lebih baik saat kamu draft.</string>
+    <string name="onb_step1_row">Cari ini di daftar, ketuk, lalu aktifkan</string>
 </resources>

@@ -637,7 +637,6 @@
     <string name="wall_hidden">شارة الداعم لديك مطفأة، لذلك لا تظهر هنا.</string>
     <string name="wall_since">منذ %1$s</string>
     <string name="views_title">مشاهدات الملف الشخصي هذا الأسبوع</string>
-    <string name="views_locked">اعرف كم شخصًا فتح ملفك على brawlzone.net هذا الأسبوع.</string>
     <string name="views_last">الأسبوع الماضي: %1$s</string>
     <string name="badge_wall">وتظهر أيضًا على جدار الداعمين.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">المباريات: %1$d · الانتصارات: %2$d · %3$s</string>
     <string name="week_best">أفضل مقاتل: %s</string>
     <string name="week_social">👀 مشاهدات الملف: %1$s · 🔥 التشجيعات: %2$s</string>
-    <string name="week_social_locked">🔒 مشاهدات الملف والتشجيعات للداعمين</string>
     <string name="home_kudos">🔥 التشجيعات هذا الأسبوع: %s</string>
     <string name="theme_title">سمة الملف الشخصي</string>
     <string name="theme_ruby">ياقوتي</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">سلسلة انتصارات: %1$d</string>
     <string name="streak_losses">سلسلة خسارات: %1$d</string>
-    <string name="streak_share_body">شاركها قبل أن تنتهي</string>
     <string name="streak_share">مشاركة</string>
     <string name="friend_profile">عرض الملف</string>
     <string name="friend_compare">مقارنة</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">أفضل الاختيارات والحظر وفرصة فريقك، أسفل المقاتلين.</string>
     <string name="reader_own">فقط من يمكنني اللعب بهم</string>
     <string name="reader_own_body">القوة 11 ومقاتلو الموسم المجانيون.</string>
-    <string name="reader_how">للبدء، افتح الفقاعة في Brawl Stars، وانتقل إلى تبويب الاختيار، ثم اضغط تشغيل.</string>
+    <string name="reader_how">يطلب Android مشاركة الشاشة في كل مرة تبدأ فيها الفقاعة. يمكنك إيقاف القارئ من تبويب الاختيار.</string>
     <string name="reader_sample">مثال</string>
     <string name="reader_bans">الحظر</string>
     <string name="reader_foes">الخصوم</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">كل نقطة هي نسبة فوزك في %1$d مباريات متتالية.</string>
     <string name="battles_own_bans">عندما تحظرهم</string>
     <string name="reader_rank_body">الاختيارات والحظر في الشريط مأخوذة من مباريات هذه الرتبة.</string>
+    <string name="why_counters">يتفوق على %1$s</string>
+    <string name="why_safest">الخيار الأكثر أمانًا</string>
+    <string name="why_fits">ينسجم مع %1$s</string>
+    <string name="why_map">قوي في هذه الخريطة</string>
+    <string name="why_yours">فزت في %1$d من %2$d</string>
+    <string name="reader_led">جارٍ قراءة الاختيار</string>
+    <string name="news_led">ضوء برتقالي على الفقاعة أثناء قراءة الاختيار</string>
+    <string name="news_why">سبب تحت كل اختيار، مثل يتفوق على Gigi أو الخيار الأكثر أمانًا</string>
+    <string name="news_yours">سجلك في المباريات المصنفة تحت الاختيارات والحظر، مثل فزت في 7 من 10</string>
+    <string name="why_beats_you">هزمك %1$d من %2$d</string>
+    <string name="why_good">اختيار جيد</string>
+    <string name="why_countered">يخسر أمام %1$s</string>
+    <string name="why_weak">ضعيف في هذه الخريطة</string>
+    <string name="news_check">قبل التثبيت: اختيار جيد، أو أمام من يخسر</string>
+    <string name="home_maps">أفضل الاختيارات لكل خريطة</string>
+    <string name="map_yours">الأفضل لك هنا</string>
+    <string name="stats_overview">نظرة عامة</string>
+    <string name="stats_rivals">المنافسون</string>
+    <string name="period_week">7 أيام</string>
+    <string name="period_month">30 يومًا</string>
+    <string name="battles_map_hint">اضغط على خريطة لترى مبارياتك فيها</string>
+    <string name="stats_more">خرائطك وأبطالك</string>
+    <string name="news_home">أفضل الاختيارات لكل خريطة مصنّفة، في الرئيسية</string>
+    <string name="news_parts">إحصائيات آخر 7 أيام أو 30 يومًا، ولكل خريطة</string>
+    <string name="news_yourmaps">أفضل أبطالك في كل خريطة مصنّفة</string>
+    <string name="news_duo">اضغط على صديق لترى كم مرة تفوزان معًا</string>
+    <string name="reader_turn_on">تشغيل قارئ الاختيارات</string>
+    <string name="lost_reader">يعرض قارئ الاختيارات اختيارات أفضل أثناء الاختيار.</string>
+    <string name="onb_step1_row">ابحث عن هذا في القائمة، ثم اضغط عليه وفعّله</string>
 </resources>

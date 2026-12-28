@@ -26,7 +26,8 @@ internal fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) 
             val meta = Battles.meta(app)
             runOnUiThread {
                 if (isFinishing || isDestroyed || Account.tag(this) != tag || read == null || read.all.games < Stuck.MIN) return@runOnUiThread
-                box.findViewWithTag<View>("stuck")?.let { box.removeView(it) }
+                // 2.6: one card. The report says what the coach's lines say, with more games behind it.
+                box.removeAllViews()
                 val first = read.problems.firstOrNull()
                 val card = Ui.card(this, 10).apply {
                     this.tag = "stuck"
@@ -47,7 +48,7 @@ internal fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) 
                     isFocusable = true
                     setOnClickListener { StuckActivity.open(this@paintHomeCoach, "home") }
                 }
-                box.addView(card, 0, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = Ui.px(this@paintHomeCoach, 10) })
+                box.addView(card, 0, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
                 box.visibility = View.VISIBLE
                 gameType(card)
             }
@@ -57,7 +58,11 @@ internal fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) 
     val report = box.findViewWithTag<View>("stuck")?.takeIf { box.getTag(R.id.home_coach) == tag }
     box.setTag(R.id.home_coach, tag)
     box.removeAllViews()
-    report?.let { box.addView(it) }
+    if (report != null) {
+        box.addView(report)
+        box.visibility = View.VISIBLE
+        return
+    }
     val lines = coachLines(season).toMutableList()
     // 2026-12-02: the brawler that beats the player most leads (Rivals; the bubble offers it as a ban).
     Rivals.nemesis(this, tag)?.let { n ->
@@ -73,7 +78,7 @@ internal fun MainActivity.paintHomeCoach(season: SeasonData.Data?, tag: String) 
         }
     }
     if (lines.isEmpty()) {
-        box.visibility = if (report != null) View.VISIBLE else View.GONE
+        box.visibility = View.GONE
         return
     }
     box.visibility = View.VISIBLE

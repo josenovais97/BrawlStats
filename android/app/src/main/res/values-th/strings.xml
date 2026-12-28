@@ -637,7 +637,6 @@
     <string name="wall_hidden">ป้ายผู้สนับสนุนของคุณปิดอยู่ จึงไม่แสดงที่นี่</string>
     <string name="wall_since">ตั้งแต่ %1$s</string>
     <string name="views_title">ยอดเข้าชมโปรไฟล์สัปดาห์นี้</string>
-    <string name="views_locked">ดูว่ามีกี่คนเปิดโปรไฟล์ brawlzone.net ของคุณในสัปดาห์นี้</string>
     <string name="views_last">สัปดาห์ที่แล้ว: %1$s</string>
     <string name="badge_wall">คุณยังอยู่บนกำแพงผู้สนับสนุนด้วย</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">เกม: %1$d · ชนะ: %2$d · %3$s</string>
     <string name="week_best">บรอว์เลอร์ที่ดีที่สุด: %s</string>
     <string name="week_social">👀 ยอดเข้าชมโปรไฟล์: %1$s · 🔥 คำชม: %2$s</string>
-    <string name="week_social_locked">🔒 ยอดเข้าชมโปรไฟล์และคำชมสำหรับผู้สนับสนุน</string>
     <string name="home_kudos">🔥 คำชมสัปดาห์นี้: %s</string>
     <string name="theme_title">ธีมโปรไฟล์</string>
     <string name="theme_ruby">ทับทิม</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">ชนะติดกัน %1$d ตา</string>
     <string name="streak_losses">แพ้ติดกัน %1$d ตา</string>
-    <string name="streak_share_body">แชร์ก่อนสตรีคจะจบ</string>
     <string name="streak_share">แชร์</string>
     <string name="friend_profile">ดูโปรไฟล์</string>
     <string name="friend_compare">เปรียบเทียบ</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">ตัวเลือกที่ดีที่สุด การแบน และโอกาสของทีมคุณ ใต้บรอว์เลอร์</string>
     <string name="reader_own">เฉพาะบรอว์เลอร์ที่ฉันเล่นได้</string>
     <string name="reader_own_body">พาวเวอร์ 11 และบรอว์เลอร์ฟรีของซีซัน</string>
-    <string name="reader_how">วิธีเริ่ม: เปิดบับเบิลใน Brawl Stars ไปที่แท็บแบนพิก แล้วแตะเปิด</string>
+    <string name="reader_how">Android จะขอแชร์หน้าจอทุกครั้งที่เปิดบับเบิล ปิดตัวอ่านได้ที่แท็บแบนพิก</string>
     <string name="reader_sample">ตัวอย่าง</string>
     <string name="reader_bans">แบน</string>
     <string name="reader_foes">ศัตรู</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">แต่ละจุดคืออัตราชนะของคุณใน %1$d แมตช์ติดต่อกัน</string>
     <string name="battles_own_bans">เมื่อคุณแบนตัวเหล่านี้</string>
     <string name="reader_rank_body">ตัวเลือกและการแบนบนแถบมาจากแมตช์ในแรงค์นี้</string>
+    <string name="why_counters">แก้ทาง %1$s</string>
+    <string name="why_safest">ปลอดภัยที่สุด</string>
+    <string name="why_fits">เข้ากับ %1$s</string>
+    <string name="why_map">แกร่งในแมพนี้</string>
+    <string name="why_yours">คุณชนะ %1$d จาก %2$d</string>
+    <string name="reader_led">กำลังอ่านดราฟต์</string>
+    <string name="news_led">ไฟสีส้มบนบับเบิลขณะกำลังอ่านดราฟต์ของคุณ</string>
+    <string name="news_why">มีเหตุผลใต้ตัวเลือก เช่น แก้ทาง Gigi หรือ ปลอดภัยที่สุด</string>
+    <string name="news_yours">สถิติจัดอันดับของคุณใต้ตัวเลือกและแบน เช่น คุณชนะ 7 จาก 10</string>
+    <string name="why_beats_you">ชนะคุณ %1$d จาก %2$d</string>
+    <string name="why_good">เลือกดีแล้ว</string>
+    <string name="why_countered">แพ้ทาง %1$s</string>
+    <string name="why_weak">อ่อนในแมพนี้</string>
+    <string name="news_check">ก่อนล็อก: เลือกดีแล้ว หรือแพ้ทางใคร</string>
+    <string name="home_maps">ตัวเลือกที่ดีที่สุดตามแผนที่</string>
+    <string name="map_yours">ตัวที่ดีที่สุดของคุณที่นี่</string>
+    <string name="stats_overview">ภาพรวม</string>
+    <string name="stats_rivals">คู่แข่ง</string>
+    <string name="period_week">7 วัน</string>
+    <string name="period_month">30 วัน</string>
+    <string name="battles_map_hint">แตะแผนที่เพื่อดูแมตช์ของคุณที่นั่น</string>
+    <string name="stats_more">แผนที่และบรอว์เลอร์ของคุณ</string>
+    <string name="news_home">ตัวเลือกที่ดีที่สุดของทุกแผนที่จัดอันดับ ที่หน้าหลัก</string>
+    <string name="news_parts">สถิติ 7 หรือ 30 วันล่าสุด และของแต่ละแผนที่</string>
+    <string name="news_yourmaps">บรอว์เลอร์ที่ดีที่สุดของคุณในทุกแผนที่จัดอันดับ</string>
+    <string name="news_duo">แตะเพื่อนเพื่อดูว่าชนะด้วยกันบ่อยแค่ไหน</string>
+    <string name="reader_turn_on">เปิดตัวอ่านดราฟต์</string>
+    <string name="lost_reader">ตัวอ่านดราฟต์แสดงตัวเลือกที่ดีกว่าระหว่างแบนพิก</string>
+    <string name="onb_step1_row">หารายการนี้ในรายชื่อ แตะแล้วเปิดใช้</string>
 </resources>

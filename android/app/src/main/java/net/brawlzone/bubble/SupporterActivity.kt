@@ -174,7 +174,10 @@ class SupporterActivity : AppCompatActivity() {
         // 1.53 (owner 2026-12-14: "users need to realize it makes sense to buy it"):
         // a Supporter sees their perks at work, anyone else what is already waiting
         // for them and the free app beside the Supporter one.
-        if (active) hub() else {
+        if (active) {
+            readerStart()
+            hub()
+        } else {
             showcase()
             // 2.5: their own games and draws first, then the table.
             waiting()
@@ -307,6 +310,17 @@ class SupporterActivity : AppCompatActivity() {
         content.addView(card.below(12))
         demo?.stop()
         demo = ReaderDemo(this, stage).also { it.load() }
+    }
+
+    /** 2.6: just bought, or never turned on: the draft reader, one tap away, before the rest. */
+    private fun readerStart() {
+        if (!DraftReader.supported() || DraftReader.wanted(this)) return
+        val card = Ui.card(this, 11)
+        card.addView(Ui.heading(this, R.drawable.fk_draft, getString(R.string.reader_title)))
+        card.addView(Ui.text(this, getString(R.string.reader_page_body), 14f))
+        card.addView(Ui.button(this, getString(R.string.reader_turn_on)) { DraftReader.turnOn(this, "supporter") })
+        card.addView(Ui.text(this, getString(R.string.reader_how), 13f, Ui.MUTED))
+        content.addView(card.below(12))
     }
 
     /** Every line of the table asked for. */

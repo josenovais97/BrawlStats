@@ -637,7 +637,6 @@
     <string name="wall_hidden">Twoja odznaka Wspierającego jest wyłączona, więc nie widać cię tutaj.</string>
     <string name="wall_since">od %1$s</string>
     <string name="views_title">Wyświetlenia profilu w tym tygodniu</string>
-    <string name="views_locked">Zobacz, ile osób otworzyło twój profil na brawlzone.net w tym tygodniu.</string>
     <string name="views_last">Zeszły tydzień: %1$s</string>
     <string name="badge_wall">Jesteś też na ścianie Wspierających.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Mecze: %1$d · Wygrane: %2$d · %3$s</string>
     <string name="week_best">Najlepszy zadymiarz: %s</string>
     <string name="week_social">👀 Wyświetlenia profilu: %1$s · 🔥 Brawa: %2$s</string>
-    <string name="week_social_locked">🔒 Wyświetlenia profilu i brawa są dla Wspierających</string>
     <string name="home_kudos">🔥 Brawa w tym tygodniu: %s</string>
     <string name="theme_title">Motyw profilu</string>
     <string name="theme_ruby">Rubin</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">Seria zwycięstw: %1$d</string>
     <string name="streak_losses">Seria porażek: %1$d</string>
-    <string name="streak_share_body">Udostępnij, zanim się skończy</string>
     <string name="streak_share">Udostępnij</string>
     <string name="friend_profile">Zobacz profil</string>
     <string name="friend_compare">Porównaj</string>
@@ -1232,7 +1229,7 @@
     <string name="reader_strip_body">Najlepsze wybory, bany i szansa twojej drużyny, pod brawlerami.</string>
     <string name="reader_own">Tylko brawlerzy, którymi mogę grać</string>
     <string name="reader_own_body">Moc 11 i darmowi brawlerzy sezonu.</string>
-    <string name="reader_how">Aby zacząć, otwórz bańkę w Brawl Stars, przejdź do karty Draft i dotknij Włącz.</string>
+    <string name="reader_how">Android prosi o udostępnienie ekranu przy każdym uruchomieniu bańki. Czytnik wyłączysz na karcie Draft.</string>
     <string name="reader_sample">Przykład</string>
     <string name="reader_bans">Bany</string>
     <string name="reader_foes">Przeciwnicy</string>
@@ -1315,4 +1312,33 @@
     <string name="form_note">Każdy punkt to twój procent wygranych w %1$d meczach z rzędu.</string>
     <string name="battles_own_bans">Gdy ich blokujesz</string>
     <string name="reader_rank_body">Wybory i blokady na pasku pochodzą z meczów na tej randze.</string>
+    <string name="why_counters">Kontruje %1$s</string>
+    <string name="why_safest">Najpewniejszy wybór</string>
+    <string name="why_fits">Pasuje do %1$s</string>
+    <string name="why_map">Mocny na tej mapie</string>
+    <string name="why_yours">Wygrywasz %1$d z %2$d</string>
+    <string name="reader_led">Czytam draft</string>
+    <string name="news_led">Pomarańczowe światełko na bańce, gdy czyta twój draft</string>
+    <string name="news_why">Powód pod każdym wyborem, np. Kontruje Gigi albo Najpewniejszy wybór</string>
+    <string name="news_yours">Twój bilans w meczach rankingowych pod wyborami i banami, np. Wygrywasz 7 z 10</string>
+    <string name="why_beats_you">Pokonuje cię %1$d z %2$d</string>
+    <string name="why_good">Dobry wybór</string>
+    <string name="why_countered">Przegrywa z %1$s</string>
+    <string name="why_weak">Słaby na tej mapie</string>
+    <string name="news_check">Przed zatwierdzeniem: Dobry wybór albo z kim przegrywa</string>
+    <string name="home_maps">Najlepsze wybory na mapy</string>
+    <string name="map_yours">Twoi najlepsi tutaj</string>
+    <string name="stats_overview">Przegląd</string>
+    <string name="stats_rivals">Rywale</string>
+    <string name="period_week">7 dni</string>
+    <string name="period_month">30 dni</string>
+    <string name="battles_map_hint">Dotknij mapy, aby zobaczyć swoje mecze na niej</string>
+    <string name="stats_more">Twoje mapy i brawlerzy</string>
+    <string name="news_home">Najlepsze wybory na każdą mapę rankingową na ekranie Start</string>
+    <string name="news_parts">Statystyki z ostatnich 7 lub 30 dni i dla każdej mapy</string>
+    <string name="news_yourmaps">Twoi najlepsi brawlerzy na każdej mapie rankingowej</string>
+    <string name="news_duo">Dotknij znajomego, aby zobaczyć, jak często razem wygrywacie</string>
+    <string name="reader_turn_on">Włącz czytnik draftu</string>
+    <string name="lost_reader">Czytnik draftu pokazuje lepsze wybory w trakcie draftu.</string>
+    <string name="onb_step1_row">Znajdź to na liście, dotknij i włącz</string>
 </resources>

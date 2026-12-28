@@ -102,6 +102,9 @@ object Ads {
      * "unavailable" on screen, no sale).
      */
     private var buyingSince = 0L
+    /** Play's last answer to a connection or a price, for why Buy failed. */
+    private var lastAnswer = 0
+    private const val BUY_AGAIN_MS = 1_500L
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -788,6 +791,7 @@ object Ads {
                 main.post {
                     connecting = false
                     val ok = result.responseCode == BillingResponseCode.OK
+                    lastAnswer = result.responseCode
                     val calls = waiting.toList()
                     waiting.clear()
                     for ((done, fail) in calls) if (ok) done() else fail()
@@ -795,7 +799,13 @@ object Ads {
             }
 
             override fun onBillingServiceDisconnected() {
-                main.post { connecting = false }
+                // Dropped before it ever answered: whoever waits hears so (2.6; a tap on Buy was left with nothing).
+                main.post {
+                    connecting = false
+                    val calls = waiting.toList()
+                    waiting.clear()
+                    for ((_, fail) in calls) fail()
+                }
             }
         })
     }
@@ -814,6 +824,7 @@ object Ads {
             .build()
         client.queryProductDetailsAsync(params) { result, found ->
             main.post {
+                lastAnswer = result.responseCode
                 if (result.responseCode == BillingResponseCode.OK) {
                     product = found.productDetailsList.firstOrNull { it.productId == PRODUCT }
                     changed?.invoke()
@@ -910,12 +921,28 @@ object Ads {
         val now = SystemClock.elapsedRealtime()
         if (buyingSince != 0L && now - buyingSince < 10_000) return
         buyingSince = now
+        openSheet(activity, app, again = true)
+    }
+
+    /**
+     * Play's sheet. Play often answers a moment later when it did not the first
+     * time (2.6; 9 phones tapped Buy, got an error and never came back), so
+     * one more try before the player hears about it.
+     */
+    private fun openSheet(activity: Activity, app: Context, again: Boolean) {
+        fun failed(result: String) {
+            if (again && !activity.isFinishing && !activity.isDestroyed) {
+                main.postDelayed({ openSheet(activity, app, again = false) }, BUY_AGAIN_MS)
+                return
+            }
+            buyingSince = 0L
+            Stats.event(app, "app_buy_result", mapOf("result" to result, "code" to lastAnswer))
+            say(R.string.ads_unavailable)
+        }
         connect(app, then = {
             val launch = launch@{
                 val details = product ?: run {
-                    buyingSince = 0L
-                    outcome(app, "no_product")
-                    return@launch say(R.string.ads_unavailable)
+                    return@launch failed("no_product")
                 }
                 if (activity.isFinishing || activity.isDestroyed) {
                     buyingSince = 0L
@@ -938,11 +965,7 @@ object Ads {
                 }
             }
             if (product != null) launch() else loadProduct(launch)
-        }, failed = {
-            buyingSince = 0L
-            outcome(app, "no_billing")
-            say(R.string.ads_unavailable)
-        })
+        }, failed = { failed("no_billing") })
     }
 
     /**
