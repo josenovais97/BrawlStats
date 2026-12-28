@@ -637,7 +637,6 @@
     <string name="wall_hidden">Твой значок спонсора выключен, поэтому тебя здесь нет.</string>
     <string name="wall_since">с %1$s</string>
     <string name="views_title">Просмотры профиля за неделю</string>
-    <string name="views_locked">Узнай, сколько человек открыли твой профиль на brawlzone.net за эту неделю.</string>
     <string name="views_last">Прошлая неделя: %1$s</string>
     <string name="badge_wall">Ты также есть на стене спонсоров.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Игры: %1$d · Победы: %2$d · %3$s</string>
     <string name="week_best">Лучший боец: %s</string>
     <string name="week_social">👀 Просмотры профиля: %1$s · 🔥 Реакции: %2$s</string>
-    <string name="week_social_locked">🔒 Просмотры профиля и реакции — для спонсоров</string>
     <string name="home_kudos">🔥 Реакции за неделю: %s</string>
     <string name="theme_title">Тема профиля</string>
     <string name="theme_ruby">Рубин</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">Победная серия: %1$d</string>
     <string name="streak_losses">Серия поражений: %1$d</string>
-    <string name="streak_share_body">Поделись, пока она не прервалась</string>
     <string name="streak_share">Поделиться</string>
     <string name="friend_profile">Открыть профиль</string>
     <string name="friend_compare">Сравнить</string>

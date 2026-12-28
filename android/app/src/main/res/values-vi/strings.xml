@@ -637,7 +637,6 @@
     <string name="wall_hidden">Huy hiệu Người ủng hộ của bạn đang tắt nên bạn không hiện ở đây.</string>
     <string name="wall_since">từ %1$s</string>
     <string name="views_title">Lượt xem hồ sơ tuần này</string>
-    <string name="views_locked">Xem có bao nhiêu người đã mở hồ sơ brawlzone.net của bạn tuần này.</string>
     <string name="views_last">Tuần trước: %1$s</string>
     <string name="badge_wall">Bạn cũng có mặt trên bức tường Người ủng hộ.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Trận: %1$d · Thắng: %2$d · %3$s</string>
     <string name="week_best">Đấu sĩ tốt nhất: %s</string>
     <string name="week_social">👀 Lượt xem hồ sơ: %1$s · 🔥 Lời khen: %2$s</string>
-    <string name="week_social_locked">🔒 Lượt xem hồ sơ và lời khen dành cho Người ủng hộ</string>
     <string name="home_kudos">🔥 Lời khen tuần này: %s</string>
     <string name="theme_title">Chủ đề hồ sơ</string>
     <string name="theme_ruby">Hồng ngọc</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">Thắng %1$d trận liên tiếp</string>
     <string name="streak_losses">Thua %1$d trận liên tiếp</string>
-    <string name="streak_share_body">Chia sẻ trước khi chuỗi kết thúc</string>
     <string name="streak_share">Chia sẻ</string>
     <string name="friend_profile">Xem hồ sơ</string>
     <string name="friend_compare">So sánh</string>

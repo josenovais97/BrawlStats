@@ -637,7 +637,6 @@
     <string name="wall_hidden">شارة الداعم لديك مطفأة، لذلك لا تظهر هنا.</string>
     <string name="wall_since">منذ %1$s</string>
     <string name="views_title">مشاهدات الملف الشخصي هذا الأسبوع</string>
-    <string name="views_locked">اعرف كم شخصًا فتح ملفك على brawlzone.net هذا الأسبوع.</string>
     <string name="views_last">الأسبوع الماضي: %1$s</string>
     <string name="badge_wall">وتظهر أيضًا على جدار الداعمين.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">المباريات: %1$d · الانتصارات: %2$d · %3$s</string>
     <string name="week_best">أفضل مقاتل: %s</string>
     <string name="week_social">👀 مشاهدات الملف: %1$s · 🔥 التشجيعات: %2$s</string>
-    <string name="week_social_locked">🔒 مشاهدات الملف والتشجيعات للداعمين</string>
     <string name="home_kudos">🔥 التشجيعات هذا الأسبوع: %s</string>
     <string name="theme_title">سمة الملف الشخصي</string>
     <string name="theme_ruby">ياقوتي</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">سلسلة انتصارات: %1$d</string>
     <string name="streak_losses">سلسلة خسارات: %1$d</string>
-    <string name="streak_share_body">شاركها قبل أن تنتهي</string>
     <string name="streak_share">مشاركة</string>
     <string name="friend_profile">عرض الملف</string>
     <string name="friend_compare">مقارنة</string>

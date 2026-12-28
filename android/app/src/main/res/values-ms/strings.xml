@@ -637,7 +637,6 @@
     <string name="wall_hidden">Lencana Penyokong anda dimatikan, jadi anda tidak ditunjukkan di sini.</string>
     <string name="wall_since">sejak %1$s</string>
     <string name="views_title">Tontonan profil minggu ini</string>
-    <string name="views_locked">Lihat berapa ramai orang membuka profil brawlzone.net anda minggu ini.</string>
     <string name="views_last">Minggu lepas: %1$s</string>
     <string name="badge_wall">Anda juga ada di dinding Penyokong.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Perlawanan: %1$d · Menang: %2$d · %3$s</string>
     <string name="week_best">Brawler terbaik: %s</string>
     <string name="week_social">👀 Tontonan profil: %1$s · 🔥 Pujian: %2$s</string>
-    <string name="week_social_locked">🔒 Tontonan profil dan pujian untuk Penyokong</string>
     <string name="home_kudos">🔥 Pujian minggu ini: %s</string>
     <string name="theme_title">Tema profil</string>
     <string name="theme_ruby">Delima</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d kemenangan berturut-turut</string>
     <string name="streak_losses">%1$d kekalahan berturut-turut</string>
-    <string name="streak_share_body">Kongsi sebelum ia tamat</string>
     <string name="streak_share">Kongsi</string>
     <string name="friend_profile">Lihat profil</string>
     <string name="friend_compare">Bandingkan</string>

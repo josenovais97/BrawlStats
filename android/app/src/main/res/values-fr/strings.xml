@@ -637,7 +637,6 @@
     <string name="wall_hidden">Ton badge Soutien est désactivé, donc tu n\'apparais pas ici.</string>
     <string name="wall_since">depuis %1$s</string>
     <string name="views_title">Vues du profil cette semaine</string>
-    <string name="views_locked">Vois combien de personnes ont ouvert ton profil brawlzone.net cette semaine.</string>
     <string name="views_last">Semaine dernière : %1$s</string>
     <string name="badge_wall">Tu apparais aussi sur le mur des Soutiens.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Parties : %1$d · Victoires : %2$d · %3$s</string>
     <string name="week_best">Meilleur brawler : %s</string>
     <string name="week_social">👀 Vues du profil : %1$s · 🔥 Kudos : %2$s</string>
-    <string name="week_social_locked">🔒 Les vues du profil et les kudos sont réservés aux Soutiens</string>
     <string name="home_kudos">🔥 Kudos cette semaine : %s</string>
     <string name="theme_title">Thème du profil</string>
     <string name="theme_ruby">Rubis</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d victoires d\'affilée</string>
     <string name="streak_losses">%1$d défaites d\'affilée</string>
-    <string name="streak_share_body">Partage-la avant qu\'elle s\'arrête</string>
     <string name="streak_share">Partager</string>
     <string name="friend_profile">Voir le profil</string>
     <string name="friend_compare">Comparer</string>

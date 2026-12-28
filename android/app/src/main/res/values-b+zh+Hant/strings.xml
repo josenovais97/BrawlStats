@@ -637,7 +637,6 @@
     <string name="wall_hidden">你的支持者徽章已關閉，所以這裡不顯示你。</string>
     <string name="wall_since">自 %1$s</string>
     <string name="views_title">本週個人頁面瀏覽次數</string>
-    <string name="views_locked">看看本週有多少人打開了你的 brawlzone.net 個人頁面。</string>
     <string name="views_last">上週：%1$s</string>
     <string name="badge_wall">你也會出現在支持者牆上。</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">對戰：%1$d · 勝場：%2$d · %3$s</string>
     <string name="week_best">最佳英雄：%s</string>
     <string name="week_social">👀 個人頁面瀏覽：%1$s · 🔥 讚：%2$s</string>
-    <string name="week_social_locked">🔒 個人頁面瀏覽和讚僅限支持者</string>
     <string name="home_kudos">🔥 本週讚數：%s</string>
     <string name="theme_title">個人頁面主題</string>
     <string name="theme_ruby">紅寶石</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d 連勝</string>
     <string name="streak_losses">%1$d 連敗</string>
-    <string name="streak_share_body">趁還沒斷，快分享</string>
     <string name="streak_share">分享</string>
     <string name="friend_profile">查看資料</string>
     <string name="friend_compare">比較</string>

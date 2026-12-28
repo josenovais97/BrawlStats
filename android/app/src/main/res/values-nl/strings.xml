@@ -637,7 +637,6 @@
     <string name="wall_hidden">Je Supporter-badge staat uit, dus je staat hier niet tussen.</string>
     <string name="wall_since">sinds %1$s</string>
     <string name="views_title">Profielweergaven deze week</string>
-    <string name="views_locked">Zie hoeveel mensen je brawlzone.net-profiel deze week hebben geopend.</string>
     <string name="views_last">Vorige week: %1$s</string>
     <string name="badge_wall">Je staat ook op de Supporter-muur.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Potjes: %1$d · Zeges: %2$d · %3$s</string>
     <string name="week_best">Beste brawler: %s</string>
     <string name="week_social">👀 Profielweergaven: %1$s · 🔥 Kudos: %2$s</string>
-    <string name="week_social_locked">🔒 Profielweergaven en kudos zijn voor Supporters</string>
     <string name="home_kudos">🔥 Kudos deze week: %s</string>
     <string name="theme_title">Profielthema</string>
     <string name="theme_ruby">Robijn</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d overwinningen op rij</string>
     <string name="streak_losses">%1$d nederlagen op rij</string>
-    <string name="streak_share_body">Deel hem voordat hij eindigt</string>
     <string name="streak_share">Delen</string>
     <string name="friend_profile">Profiel bekijken</string>
     <string name="friend_compare">Vergelijken</string>

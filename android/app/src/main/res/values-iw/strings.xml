@@ -637,7 +637,6 @@
     <string name="wall_hidden">תג התומך שלכם כבוי, לכן אתם לא מוצגים כאן.</string>
     <string name="wall_since">מאז %1$s</string>
     <string name="views_title">צפיות בפרופיל השבוע</string>
-    <string name="views_locked">ראו כמה אנשים פתחו את הפרופיל שלכם ב־brawlzone.net השבוע.</string>
     <string name="views_last">שבוע שעבר: %1$s</string>
     <string name="badge_wall">אתם מופיעים גם על קיר התומכים.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">משחקים: %1$d · ניצחונות: %2$d · %3$s</string>
     <string name="week_best">הבראולר הכי טוב: %s</string>
     <string name="week_social">👀 צפיות בפרופיל: %1$s · 🔥 כל הכבוד: %2$s</string>
-    <string name="week_social_locked">🔒 צפיות בפרופיל וכל הכבוד הם לתומכים</string>
     <string name="home_kudos">🔥 כל הכבוד השבוע: %s</string>
     <string name="theme_title">ערכת צבעים לפרופיל</string>
     <string name="theme_ruby">אודם</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">%1$d ניצחונות ברצף</string>
     <string name="streak_losses">%1$d הפסדים ברצף</string>
-    <string name="streak_share_body">שתפו לפני שזה נגמר</string>
     <string name="streak_share">שיתוף</string>
     <string name="friend_profile">צפייה בפרופיל</string>
     <string name="friend_compare">השוואה</string>

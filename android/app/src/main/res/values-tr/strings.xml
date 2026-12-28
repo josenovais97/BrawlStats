@@ -637,7 +637,6 @@
     <string name="wall_hidden">Destekçi rozetin kapalı, bu yüzden burada görünmüyorsun.</string>
     <string name="wall_since">%1$s tarihinden beri</string>
     <string name="views_title">Bu haftaki profil görüntülenmeleri</string>
-    <string name="views_locked">Bu hafta brawlzone.net profilini kaç kişinin açtığını gör.</string>
     <string name="views_last">Geçen hafta: %1$s</string>
     <string name="badge_wall">Destekçi duvarında da görünürsün.</string>
     <!-- 2026-12-02: profile cover pick, short profile link. -->
@@ -661,7 +660,6 @@
     <string name="week_summary">Maç: %1$d · Galibiyet: %2$d · %3$s</string>
     <string name="week_best">En iyi savaşçı: %s</string>
     <string name="week_social">👀 Profil görüntülenmesi: %1$s · 🔥 Tebrik: %2$s</string>
-    <string name="week_social_locked">🔒 Profil görüntülenmeleri ve tebrikler Destekçiler için</string>
     <string name="home_kudos">🔥 Bu haftaki tebrikler: %s</string>
     <string name="theme_title">Profil teması</string>
     <string name="theme_ruby">Yakut</string>
@@ -735,7 +733,6 @@
     <!-- 1.48: streak share card (StreakShare), friends on fire and the friend card (FriendSheet), gift calendar (Gifts). -->
     <string name="streak_wins">Üst üste %1$d galibiyet</string>
     <string name="streak_losses">Üst üste %1$d mağlubiyet</string>
-    <string name="streak_share_body">Bitmeden paylaş</string>
     <string name="streak_share">Paylaş</string>
     <string name="friend_profile">Profili gör</string>
     <string name="friend_compare">Karşılaştır</string>
