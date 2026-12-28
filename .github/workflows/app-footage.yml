@@ -8,13 +8,13 @@ name: App footage
 
 on:
   push:
-    branches: [app-260-foot]
+    branches: [app-270-foot]
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-260-foot
+  group: app-270-foot
   cancel-in-progress: true
 
 jobs:
@@ -25,7 +25,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: google_apis_playstore, script: duel260.py, tag: app-260-duel-shots, apk: bubble-wip-260 }
+          - { image: google_apis_playstore, api: 34, script: reader270.py, tag: app-270-a14-shots, apk: bubble-wip-270 }
+          - { image: google_apis, api: 30, script: reader270.py, tag: app-270-a11-shots, apk: bubble-wip-270 }
     steps:
       - uses: actions/checkout@v5
 
@@ -54,8 +55,8 @@ jobs:
             mkdir -p "$ANDROID_AVD_HOME"
             for v in ANDROID_HOME ANDROID_SDK_ROOT ANDROID_USER_HOME ANDROID_AVD_HOME; do echo "$v=${!v}" >> "$GITHUB_ENV"; done
             (yes || true) | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "emulator" "platforms;android-34" "system-images;android-34;${{ matrix.image }};x86_64" | tail -3
-            echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -f -n phone -k "system-images;android-34;${{ matrix.image }};x86_64" -d pixel_7
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "emulator" "platforms;android-${{ matrix.api }}" "system-images;android-${{ matrix.api }};${{ matrix.image }};x86_64" | tail -3
+            echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -f -n phone -k "system-images;android-${{ matrix.api }};${{ matrix.image }};x86_64" -d pixel_7
             ls -la "$ANDROID_AVD_HOME"
             printf 'hw.ramSize=4096\nhw.cpu.ncore=4\nhw.keyboard=yes\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
             # The adb key before the emulator boots: a Play image only lets in a key it saw at boot ("device unauthorized" otherwise).
@@ -77,6 +78,7 @@ jobs:
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/${{ matrix.apk || 'bubble-wip-220' }}/bubble-test.apk"
           curl -fsSL -o old-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk" || true
           mkdir -p out
+          which ffprobe || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg) > /dev/null
           timeout -s INT 2500 python3 -u deploy/app-footage/${{ matrix.script }} 2>&1 | tee out/log.txt
 
       - name: Machine log
