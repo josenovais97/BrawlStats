@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Omat parhaat brawlerisi jokaisella rankatulla kartalla</string>
     <string name="news_duo">Napauta kaveria, niin näet, kuinka usein voitatte yhdessä</string>
     <string name="reader_turn_on">Käynnistä draftin lukija</string>
+    <string name="lost_reader">Draftin lukija näyttää parempia valintoja draftin aikana.</string>
 </resources>

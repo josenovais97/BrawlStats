@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Brawler terbaik anda di setiap peta Berperingkat</string>
     <string name="news_duo">Ketik rakan untuk melihat kekerapan anda menang bersama</string>
     <string name="reader_turn_on">Hidupkan pembaca draf</string>
+    <string name="lost_reader">Pembaca draf menunjukkan pilihan yang lebih baik semasa draf.</string>
 </resources>

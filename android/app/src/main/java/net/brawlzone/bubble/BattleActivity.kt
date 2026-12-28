@@ -481,6 +481,11 @@ class BattleActivity : AppCompatActivity() {
         fun paint(read: Coach.Read?) {
             if (read == null) return
             holder.addView(CoachUi.card(this, meta, m.games, m.win, read, sums, tag == Account.tag(this)).below(12))
+            // 2.6: the coach said who was better; the reader says it in time.
+            if (m.win == false && m.first.ranked && tag == Account.tag(this) && LostPick.better(read) != null && Ads.SOLD && DraftReader.supported() && !DraftReader.allowed(this)) {
+                holder.addView(LostPick.line(this).below(12))
+                Stats.event(this, "app_lost_pick", mapOf("from" to "match"))
+            }
         }
         val app = applicationContext
         val known = Coach.of(app, tag)

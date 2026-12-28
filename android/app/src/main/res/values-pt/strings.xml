@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Seus melhores brawlers em cada mapa da Ranqueada</string>
     <string name="news_duo">Toque em um amigo para ver quanto vocês vencem juntos</string>
     <string name="reader_turn_on">Ligar o leitor de draft</string>
+    <string name="lost_reader">O leitor de draft mostra escolhas melhores durante o draft.</string>
 </resources>

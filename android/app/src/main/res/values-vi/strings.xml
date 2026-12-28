@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Brawler tốt nhất của bạn trên mọi bản đồ Xếp hạng</string>
     <string name="news_duo">Chạm vào một người bạn để xem hai bạn thắng cùng nhau bao nhiêu</string>
     <string name="reader_turn_on">Bật tính năng đọc lượt chọn</string>
+    <string name="lost_reader">Tính năng đọc lượt chọn gợi ý tướng tốt hơn ngay khi bạn cấm chọn.</string>
 </resources>

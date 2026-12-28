@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">你在每張排位地圖上的最佳英雄</string>
     <string name="news_duo">點一位好友，看看你們一起贏了多少</string>
     <string name="reader_turn_on">開啟選角讀取</string>
+    <string name="lost_reader">選角讀取會在選角時顯示更好的選擇。</string>
 </resources>

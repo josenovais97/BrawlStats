@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Tes meilleurs brawlers sur chaque carte en Classé</string>
     <string name="news_duo">Touche un ami pour voir combien vous gagnez ensemble</string>
     <string name="reader_turn_on">Activer le lecteur de draft</string>
+    <string name="lost_reader">Le lecteur de draft te montre de meilleurs choix pendant le draft.</string>
 </resources>

@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">ガチバトル各マップでの自分のベストキャラ</string>
     <string name="news_duo">フレンドをタップすると、一緒に勝った回数が見られる</string>
     <string name="reader_turn_on">ドラフト読み取りをオンにする</string>
+    <string name="lost_reader">ドラフト読み取りは、ドラフト中により良いピックを表示します。</string>
 </resources>

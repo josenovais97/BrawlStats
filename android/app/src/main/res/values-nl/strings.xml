@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Jouw beste brawlers op elke Ranked-map</string>
     <string name="news_duo">Tik op een vriend en zie hoe vaak jullie samen winnen</string>
     <string name="reader_turn_on">Zet de draftlezer aan</string>
+    <string name="lost_reader">De draftlezer toont betere picks terwijl je draft.</string>
 </resources>

@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Tus mejores brawlers en cada mapa de Ranked</string>
     <string name="news_duo">Toca a un amigo para ver cuánto ganáis juntos</string>
     <string name="reader_turn_on">Activar el lector de draft</string>
+    <string name="lost_reader">El lector de draft te muestra mejores elecciones mientras drafteas.</string>
 </resources>

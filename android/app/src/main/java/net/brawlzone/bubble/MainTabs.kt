@@ -193,6 +193,7 @@ internal fun MainActivity.paintHome() {
     paintHomeViews(me, tag)
     paintPin()
     paintAdsOffer()
+    LostPick.home(this, tag)
 }
 
 /** The ring row under the bubble look (1.43): what the bubble wears; the pass picks it. */
@@ -281,6 +282,7 @@ internal fun MainActivity.paintAdsOffer() {
     // 1.52: from the first ad, once the bubble has been used. It waited for a second
     // day with ads, and nearly half of new phones open the app on one day only.
     val show = Ads.SOLD && !Ads.removed(this) && Ads.adDays(this) >= 1 && Welcome.wasBubbleUsed(this) &&
+        findViewById<View>(R.id.home_lost)?.visibility != View.VISIBLE &&
         System.currentTimeMillis() >= prefs.getLong(Tabs.KEY_ADS_OFFER_UNTIL, 0L)
     card.visibility = if (show) View.VISIBLE else View.GONE
     if (!show) return

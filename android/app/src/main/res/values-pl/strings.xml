@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Twoi najlepsi brawlerzy na każdej mapie rankingowej</string>
     <string name="news_duo">Dotknij znajomego, aby zobaczyć, jak często razem wygrywacie</string>
     <string name="reader_turn_on">Włącz czytnik draftu</string>
+    <string name="lost_reader">Czytnik draftu pokazuje lepsze wybory w trakcie draftu.</string>
 </resources>

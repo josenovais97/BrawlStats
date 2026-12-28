@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Her Aşamalı haritasında senin en iyi savaşçıların</string>
     <string name="news_duo">Birlikte ne kadar kazandığınızı görmek için bir arkadaşına dokun</string>
     <string name="reader_turn_on">Draft okuyucuyu aç</string>
+    <string name="lost_reader">Draft okuyucu, draft sırasında daha iyi seçimleri gösterir.</string>
 </resources>

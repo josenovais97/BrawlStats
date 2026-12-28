@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">הברולרים הכי טובים שלכם בכל מפה מדורגת</string>
     <string name="news_duo">הקישו על חבר כדי לראות כמה אתם מנצחים יחד</string>
     <string name="reader_turn_on">הפעלת קורא הדראפט</string>
+    <string name="lost_reader">קורא הדראפט מציג בחירות טובות יותר בזמן הדראפט.</string>
 </resources>

@@ -1339,4 +1339,5 @@
     <string name="news_yourmaps">Твои лучшие бойцы на каждой ранговой карте</string>
     <string name="news_duo">Нажми на друга и узнай, как часто вы побеждаете вместе</string>
     <string name="reader_turn_on">Включить чтение драфта</string>
+    <string name="lost_reader">Чтение драфта показывает лучшие пики прямо во время драфта.</string>
 </resources>
