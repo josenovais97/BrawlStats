@@ -24,8 +24,10 @@ internal object LostPick {
     const val MIN_GAIN = 3.0
 
     fun wanted(context: Context): Boolean =
-        Ads.SOLD && DraftReader.supported() && !DraftReader.allowed(context) &&
-            System.currentTimeMillis() >= prefs(context).getLong(KEY_UNTIL, 0L)
+        offered(context) && System.currentTimeMillis() >= prefs(context).getLong(KEY_UNTIL, 0L)
+
+    /** Not a Supporter, on a phone that can read a draft. */
+    fun offered(context: Context): Boolean = Ads.SOLD && DraftReader.supported() && !Supporter.active(context)
 
     private fun prefs(context: Context) = context.getSharedPreferences(Tabs.PREFS, Context.MODE_PRIVATE)
 
