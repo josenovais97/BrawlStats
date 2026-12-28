@@ -267,7 +267,7 @@ def walk(p):
         tap(has='Stats', wait=6, xy=(539, 760)); page(p + 'c_stats', 4)
         # 2.6: the other parts of Stats; the row stands under the view buttons.
         for part, x in (('Brawlers', 415), ('Maps', 665), ('Rivals', 910)):
-            top(); tap(has=part, wait=4, xy=(x, 890)); page(p + 'c_' + part.lower(), 2)
+            top(); tap(has=part, wait=4, xy=(x, 955)); page(p + 'c_' + part.lower(), 2)
         top()
         tap(has='Coach', wait=6, xy=(857, 760)); page(p + 'c_coach', 2)
         tap(has='Matches', wait=4, xy=(222, 760))
