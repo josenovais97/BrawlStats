@@ -151,7 +151,7 @@ sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
 sh('settings put global stay_on_while_plugged_in 3; input keyevent 82; svc power stayon true')
 sh('settings put secure immersive_mode_confirmations confirmed; cmd uimode night yes; settings put global hide_error_dialogs 1')
 say(sh('pm disable-user --user 0 com.android.vending').strip())
-sh('wm size 720x1616; wm density 280; settings put system accelerometer_rotation 0; settings put system user_rotation 1')
+sh('wm size 1080x2424; wm density 420; settings put system accelerometer_rotation 0; settings put system user_rotation 1')
 time.sleep(3)
 prefs('brawlzone-account', '<string name="tag">00000</string>')
 # The brawlers at Power 11 on the recording's own pick screen.
