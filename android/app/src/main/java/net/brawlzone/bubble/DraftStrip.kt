@@ -45,6 +45,8 @@ internal class DraftStrip(
 
     private var root: HorizontalScrollView? = null
     private var row: LinearLayout? = null
+    /** The view the window manager has. */
+    private var added: View? = null
     private var params: WindowManager.LayoutParams? = null
     private var answer: DraftHelp.Answer? = null
     private var hidden = false
@@ -90,11 +92,13 @@ internal class DraftStrip(
         p.height = height
         val view = root ?: return
         view.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
-        if (view.isAttachedToWindow) {
+        // Added counts from addView on: the view reads as attached only a frame later, and an answer that came
+        // in between added it again, failed, and left the first bar on the screen under the next one.
+        if (added === view) {
             runCatching { windows.updateViewLayout(view, p) }
         } else {
             view.alpha = 0f
-            runCatching { windows.addView(view, p) }.onSuccess { view.animate().alpha(1f).setDuration(160).start() }.onFailure { root = null }
+            runCatching { windows.addView(view, p) }.onSuccess { added = view; view.animate().alpha(1f).setDuration(160).start() }.onFailure { root = null }
         }
     }
 
@@ -128,6 +132,7 @@ internal class DraftStrip(
             v.animate().cancel()
             runCatching { windows.removeView(v) }
         }
+        added = null
         root = null
         row = null
         choosing = false
