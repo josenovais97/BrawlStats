@@ -5931,6 +5931,16 @@ export const RU: Record<string, string> = {
     "Supporter: сияющие рамки.",
   "Fixed a freeze when opening the app.":
     "Исправлено: приложение могло зависнуть при открытии.",
+  "Best picks for every Ranked map, on Home.":
+    "Лучшие пики для каждой карты Ranked на главной.",
+  "After a loss, see who would have been a better pick.":
+    "После поражения видно, кто был бы лучшим пиком.",
+  "Draft reader (Supporters): why each pick is good, a word on your own pick, and it starts with one tap.":
+    "Чтение драфта (Supporter): чем хорош каждый пик, слово о вашем выборе и запуск одним касанием.",
+  "Battle stats for 7 or 30 days, by brawler, map and rival.":
+    "Статистика за 7 или 30 дней: по бойцам, картам и соперникам.",
+  "Shorter, cleaner pages.":
+    "Страницы короче и понятнее.",
   "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
     "Чтение драфта (бета) для Supporter: пузырь сам заполняет баны и пики.",
   "Rank-up card on Season: share the moment you reach a new rank.":

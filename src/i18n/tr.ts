@@ -5930,6 +5930,16 @@ export const TR: Record<string, string> = {
     "Supporter: parlayan çerçeveler.",
   "Fixed a freeze when opening the app.":
     "Düzeltildi: uygulama açılırken donabiliyordu.",
+  "Best picks for every Ranked map, on Home.":
+    "Her Ranked haritası için en iyi seçimler, Ana Sayfa'da.",
+  "After a loss, see who would have been a better pick.":
+    "Yenilgiden sonra kimin daha iyi seçim olacağını gör.",
+  "Draft reader (Supporters): why each pick is good, a word on your own pick, and it starts with one tap.":
+    "Draft okuyucu (Supporter'lar): her seçimin neden iyi olduğu, kendi seçimin için bir not ve tek dokunuşla başlama.",
+  "Battle stats for 7 or 30 days, by brawler, map and rival.":
+    "7 veya 30 günlük istatistikler: brawler, harita ve rakibe göre.",
+  "Shorter, cleaner pages.":
+    "Daha kısa, daha sade sayfalar.",
   "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
     "Supporter'lar için Draft okuyucu (beta): baloncuk yasakları ve seçimleri kendisi doldurur.",
   "Rank-up card on Season: share the moment you reach a new rank.":

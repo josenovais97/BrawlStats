@@ -5930,6 +5930,16 @@ export const PT: Record<string, string> = {
     "Supporters: molduras que brilham.",
   "Fixed a freeze when opening the app.":
     "Corrigido: o app podia travar ao abrir.",
+  "Best picks for every Ranked map, on Home.":
+    "Melhores escolhas de cada mapa da Ranqueada, no Início.",
+  "After a loss, see who would have been a better pick.":
+    "Depois de uma derrota, veja quem teria sido uma escolha melhor.",
+  "Draft reader (Supporters): why each pick is good, a word on your own pick, and it starts with one tap.":
+    "Leitor de draft (Supporters): por que cada escolha é boa, um aviso sobre a sua, e liga com um toque.",
+  "Battle stats for 7 or 30 days, by brawler, map and rival.":
+    "Estatísticas de 7 ou 30 dias, por brawler, mapa e rival.",
+  "Shorter, cleaner pages.":
+    "Páginas mais curtas e limpas.",
   "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
     "Leitor de draft (beta) para Supporters: a bolha preenche os bans e as escolhas sozinha.",
   "Rank-up card on Season: share the moment you reach a new rank.":
