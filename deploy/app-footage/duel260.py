@@ -1,0 +1,222 @@
+"""The owner's own recorded draft (Knockout, Belle's Rock), names painted out, read by the real draft reader."""
+import json, os, re, subprocess, time, urllib.request
+from xml.etree import ElementTree as ET
+
+PKG = 'net.brawlzone.bubble.test'
+APP = 'net.brawlzone.bubble'
+SVC = f'{PKG}/{APP}.BubbleService'
+BACK = f'{PKG}/{APP}.FilmBackdropActivity'
+OUT = 'out'
+HERE = 'deploy/app-footage'
+T0 = time.time()
+RESULTS = []
+
+RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS = 16000004, 16000043, 16000030, 16000091, 16000011, 16000086, 16000111
+LILY, SPIKE, BROCK, HANK, MICO, PIERCE, PEARL, GROM = 16000081, 16000005, 16000003, 16000069, 16000075, 16000099, 16000072, 16000048
+# The game's draft screen since late 2026, from a Pixel 10a, names scrambled, padded to this screen's shape.
+# Diamond, Gem Grab on Undermine: our rows Mortis, Shade, Thunder Frogs; bans Rico, Edgar, Emz / Emz, Lumi, Edgar.
+DIAMOND = {RICO, EDGAR, EMZ, LUMI, MORTIS, SHADE, FROGS}
+# Mythic, Knockout on Goldarm Gulch: Lily, Spike, Brock; their Rico; bans Hank, Edgar, Mico / Pierce, Pearl, Grom.
+MYTHIC = {LILY, SPIKE, BROCK, RICO, HANK, EDGAR, MICO, PIERCE, PEARL, GROM}
+# The Ranked maps as the panel sends them.
+MAPS = json.dumps([
+    {'mode': 'knockout', 'maps': ['Out in the Open', 'Flaring Phoenix', 'New Horizons', 'Belle\'s Rock']},
+    {'mode': 'bounty', 'maps': ['Hideout', 'Dry Season', 'Shooting Star', 'Layer Cake']},
+    {'mode': 'brawlBall', 'maps': ['Center Stage', 'Sneaky Fields', 'Triple Dribble', 'Pinball Dreams']},
+    {'mode': 'gemGrab', 'maps': ['Gem Fort', 'Hard Rock Mine', 'Double Swoosh', 'Undermine']},
+    {'mode': 'heist', 'maps': ['Hot Potato', 'Bridge Too Far', 'Kaboom Canyon', 'Safe Zone']},
+    {'mode': 'hotZone', 'maps': ['Dueling Beetles', 'Open Business', 'Ring of Fire', 'Parallel Plays']},
+], separators=(',', ':'))
+
+
+def adb(*a, raw=False, t=60):
+    r = subprocess.run(['adb', *a], capture_output=True, timeout=t)
+    return r.stdout if raw else r.stdout.decode('utf-8', 'replace')
+
+
+def sh(cmd, t=60):
+    return adb('shell', cmd, t=t)
+
+
+def say(*a):
+    print(time.strftime('%H:%M:%S'), round(time.time() - T0), *a, flush=True)
+
+
+def result(name, ok, detail=''):
+    RESULTS.append(f"{'PASS' if ok else 'FAIL'} {name} {detail}".strip())
+    say('RESULT', RESULTS[-1])
+
+
+def shot(name):
+    png = adb('exec-out', 'screencap', '-p', raw=True)
+    if len(png) > 2000:
+        open(f'{OUT}/{name}.png', 'wb').write(png)
+    say('shot', name, len(png))
+
+
+def nodes():
+    for _ in range(3):
+        sh('rm -f /sdcard/u.xml')
+        try:
+            sh('uiautomator dump /sdcard/u.xml >/dev/null 2>&1', t=25)
+        except subprocess.TimeoutExpired:
+            continue
+        x = adb('exec-out', 'cat', '/sdcard/u.xml')
+        try:
+            return list(ET.fromstring(x[x.index('<?xml'):] if '<?xml' in x else x).iter('node'))
+        except Exception:
+            time.sleep(1)
+    return []
+
+
+def texts(name):
+    ns = nodes()
+    lines = [f"{n.get('class')} | {n.get('resource-id')} | {n.get('text')} | {n.get('content-desc')} | {n.get('bounds')}" for n in ns]
+    open(f'{OUT}/{name}.txt', 'w').write('\n'.join(lines))
+    return ns
+
+
+def centre(n):
+    a, b, c, d = map(int, re.findall(r'-?\d+', n.get('bounds')))
+    return (a + c) // 2, (b + d) // 2
+
+
+def tap_node(n, wait=1.8):
+    x, y = centre(n)
+    sh(f'input tap {x} {y}')
+    time.sleep(wait)
+
+
+def find(ns, *words, cls=None):
+    for w in words:
+        for n in ns:
+            if cls and n.get('class') != cls:
+                continue
+            label = ((n.get('text') or '') + ' ' + (n.get('content-desc') or '')).strip().lower()
+            if label == w.lower() or (len(w) > 6 and w.lower() in label):
+                return n
+    return None
+
+
+def put(local, path):
+    name = os.path.basename(path)
+    adb('push', local, f'/data/local/tmp/{name}', t=120)
+    out = sh(f'chmod 644 /data/local/tmp/{name}; run-as {PKG} mkdir -p {os.path.dirname(path)}; run-as {PKG} cp /data/local/tmp/{name} {path} && echo in')
+    say('put', path, out.strip()[-20:])
+
+
+def prefs(name, body):
+    xml = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n" + body + '\n</map>\n'
+    open(f'{name}.xml', 'w').write(xml)
+    put(f'{name}.xml', f'shared_prefs/{name}.xml')
+
+
+def payloads():
+    log = adb('logcat', '-d', '-v', 'time', '-s', 'BrawlZoneReader:*', t=60)
+    out = []
+    for line in log.splitlines():
+        m = re.search(r'payload (\{.*\})\s*$', line)
+        if m:
+            try:
+                out.append(json.loads(m.group(1)))
+            except Exception:
+                pass
+    return out
+
+
+def wait_payload(test, limit):
+    end = time.time() + limit
+    while time.time() < end:
+        for p in reversed(payloads()):
+            if test(p):
+                return p
+        time.sleep(3)
+    ps = payloads()
+    return None if not ps else {'last': ps[-1]}
+
+
+def service_types():
+    d = sh(f'dumpsys activity services {PKG}', t=60)
+    m = re.findall(r'(?:foregroundServiceType|types)=\S+', d)
+    return ' '.join(sorted(set(m)))[:300]
+
+
+
+EDGAR_ID, GUS, BROCK_ID = 16000043, 16000061, 16000003
+adb('wait-for-device', t=120)
+say(adb('install', '-r', '-g', 'bubble-test.apk', t=180).strip())
+sh('settings put system firebase.test.lab true')
+sh(f'appops set {PKG} SYSTEM_ALERT_WINDOW allow')
+sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
+sh('settings put global stay_on_while_plugged_in 3; input keyevent 82; svc power stayon true')
+sh('settings put secure immersive_mode_confirmations confirmed; cmd uimode night yes; settings put global hide_error_dialogs 1')
+say(sh('pm disable-user --user 0 com.android.vending').strip())
+sh('wm size 720x1616; wm density 280; settings put system accelerometer_rotation 0; settings put system user_rotation 1')
+time.sleep(3)
+prefs('brawlzone-account', '<string name="tag">00000</string>')
+# The brawlers at Power 11 on the recording's own pick screen.
+MINE = json.load(open(f'{HERE}/duel-roster.json'))
+json.dump({'tag': '00000', 'p': MINE, 'f': []}, open('roster.json', 'w'))
+put('roster.json', 'files/roster.json')
+put(f'{HERE}/duel-a.png', 'files/backdrop.png')
+prefs('brawlzone-reader', '<boolean name="on" value="true" /><string name="rank">mythic</string>')
+put(f'{HERE}/maps-mythic.json', 'files/maps-mythic-en.json')
+put(f'{HERE}/outdraft-mythic.json', 'files/outdraft-mythic-en.json')
+adb('logcat', '-c')
+sh(f'am start -W -n {BACK}', t=60)
+time.sleep(3)
+shot('01_backdrop')
+# ------------------------------------------------------------------ the question
+sh(f'am start-foreground-service -n {SVC}')
+time.sleep(7)
+shot('02_explain')
+ns = texts('02_explain')
+go = find(ns, 'Continue')
+result('explanation shown first', go is not None)
+if go is not None:
+    tap_node(go, wait=3)
+shot('03_android')
+ns = texts('03_android')
+# Android 14: one app or the entire screen. The entire screen, as on Android 10-13.
+spin = next((n for n in ns if n.get('class') == 'android.widget.Spinner'), None)
+if spin is not None:
+    tap_node(spin, wait=2)
+    ns = texts('03b_options')
+    whole = find(ns, 'Entire screen', 'Share entire screen', 'entire screen')
+    if whole is not None:
+        tap_node(whole, wait=2)
+    ns = texts('03c_chosen')
+    shot('03c_chosen')
+start = find(ns, 'Start', 'Share screen', 'Start now', 'Start recording')
+result('Android asked to share the screen', start is not None)
+if start is not None:
+    tap_node(start, wait=4)
+shot('04_after_yes')
+
+started = wait_payload(lambda p: p.get('status') in ('preparing', 'waiting', 'draft'), 60)
+result('session started', bool(started) and 'last' not in started, json.dumps(started)[:300])
+types = service_types()
+bits = [int(x, 16) for x in re.findall(r'types=(?:0x)?([0-9a-fA-F]+)', types)]
+# 0x20 is FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION.
+result('foreground with the capture type', any(b & 0x20 for b in bits) or 'mediaProjection' in types, types)
+
+
+rec = subprocess.Popen(['adb', 'shell', 'screenrecord --bit-rate 16000000 --time-limit 100 /sdcard/a.mp4'])
+sh("am startservice -n " + SVC + " -a " + APP + ".TEST_MAPS --es json '" + MAPS.replace("'", "'\\''") + "'")
+p = wait_payload(lambda p: p.get('status') == 'draft' and EDGAR_ID in (p.get('allies') or []) and p.get('map'), 150)
+result('first draft read', bool(p) and 'last' not in p, json.dumps(p)[:500])
+for i in range(6):
+    time.sleep(2)
+    shot(f'05_a{i}')
+texts('05_a')
+put(f'{HERE}/duel-b.png', 'files/backdrop.png')
+sh(f'am start -W -n {BACK} -f 0x10008000', t=60)
+p = wait_payload(lambda p: p.get('status') == 'draft' and BROCK_ID in (p.get('allies') or []), 60)
+result('Brock read', bool(p) and 'last' not in p, json.dumps(p)[:500])
+for i in range(6):
+    time.sleep(2)
+    shot(f'06_b{i}')
+sh('pkill -INT screenrecord'); time.sleep(4)
+adb('pull', '/sdcard/a.mp4', f'{OUT}/a.mp4', t=120)
+open(f'{OUT}/live.txt', 'w').write(adb('logcat', '-d', '-v', 'time', t=120))
+open(f'{OUT}/result.txt', 'w').write('\n'.join(RESULTS) + '\n')
