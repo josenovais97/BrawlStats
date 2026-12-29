@@ -27,6 +27,7 @@ jobs:
         include:
           - { image: google_apis_playstore, api: 34, script: reader270.py, tag: app-270-a14-shots, apk: bubble-wip-270 }
           - { image: google_apis, api: 30, script: reader270.py, tag: app-270-a11-shots, apk: bubble-wip-270 }
+          - { image: google_apis_playstore, api: 34, script: pages270.py, tag: app-270-pages-shots, apk: bubble-wip-270 }
     steps:
       - uses: actions/checkout@v5
 
