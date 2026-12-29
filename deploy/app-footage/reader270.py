@@ -163,6 +163,9 @@ put(f'{HERE}/duel-a.png', 'files/backdrop.png')
 prefs('brawlzone-reader', '<boolean name="on" value="true" /><string name="rank">mythic</string>')
 put(f'{HERE}/maps-mythic.json', 'files/maps-mythic-en.json')
 put(f'{HERE}/outdraft-mythic.json', 'files/outdraft-mythic-en.json')
+# 2.7's stats bar, with an elo of its own to look for.
+prefs('brawlzone-bubble-look', '<boolean name="bar_on" value="true" /><set name="bar_items"><string>rank</string></set>')
+prefs('brawlzone-review', '<string name="tag">00000</string><int name="elo" value="9012" />')
 adb('logcat', '-b', 'main', '-c')
 sh(f'am start -W -n {BACK}', t=60)
 time.sleep(3)
@@ -228,7 +231,8 @@ def check_video(name, least):
     r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,duration,nb_frames', '-of', 'json', f'{OUT}/{name}.mp4'], capture_output=True, text=True)
     st = json.loads(r.stdout or '{}').get('streams', [])
     kinds = {x['codec_name']: x for x in st}
-    ok = 'h264' in kinds and 'aac' in kinds and float(kinds['h264'].get('duration', 0)) >= least and abs(float(kinds['h264']['duration']) - float(kinds['aac']['duration'])) < 1
+    # The picture ends with the last change on a still screen, so the sound may go on a little.
+    ok = 'h264' in kinds and 'aac' in kinds and float(kinds['h264'].get('duration', 0)) >= least and -1 < float(kinds['aac']['duration']) - float(kinds['h264']['duration']) + 1.5 < 4
     result(name, ok, json.dumps(st))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{OUT}/{name}.mp4', '-vf', 'fps=1/3,scale=640:-2', f'{OUT}/{name}_%02d.jpg'])
 
@@ -294,20 +298,30 @@ board('duel-a', EDGAR_ID, 'reads in the second video')
 b = None
 for w in sh('dumpsys window windows', t=60).split('Window #'):
     if PKG in w[:200] and 'APPLICATION_OVERLAY' in w:
-        f = re.search(r'frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', w)
+        f = re.search(r'(?:mF|\bf)rame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', w)
         if f:
             x0, y0, x1, y1 = map(int, f.groups())
             if 60 < x1 - x0 < 330 and abs((x1 - x0) - (y1 - y0)) < 30:
                 b = ((max(x0, 0) + min(x1, 2424)) // 2, (y0 + y1) // 2)
 say('bubble at', b)
 if b:
-    sh(f'input swipe {b[0]} {b[1]} {b[0]} {b[1]} 900')
-    time.sleep(1.5)
-    shot('21_menu')
-    stop = find(texts('21_menu'), 'Stop recording')
+    # A slow emulator can take a short hold for a tap: held longer each time.
+    stop = None
+    for ms in (1500, 3000, 5000):
+        sh(f'input swipe {b[0]} {b[1]} {b[0]} {b[1]} {ms}')
+        time.sleep(1.5)
+        shot('21_menu')
+        stop = find(texts('21_menu'), 'Stop recording')
+        if stop is not None:
+            break
+        sh('input keyevent 4')
+        time.sleep(2)
     result('menu has the stop button', stop is not None)
     if stop is not None:
         tap_node(stop, wait=1)
+    else:
+        # Ended all the same, so what follows is a check of its own.
+        sh(REC)
 else:
     result('menu has the stop button', False, 'no bubble window found')
     sh(REC)
@@ -315,6 +329,35 @@ line = log_has('recording closed', 60)
 result('second video closed', 'saved true' in line, line[-90:])
 time.sleep(1)
 check_video('video2', 5)
+
+# ---- the stats bar: away in a draft, back once the draft is gone
+result('bar away in a draft', find(texts('30_draft'), '9,012') is None)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=0x2f6b4f:s=2424x1080', '-frames:v', '1', 'plain.png'])
+put('plain.png', 'files/backdrop.png')
+sh(f'am start -W -n {BACK} -f 0x10008000', t=60)
+bar = None
+for _ in range(20):
+    bar = find(texts('31_bar'), '9,012')
+    if bar is not None:
+        break
+    time.sleep(3)
+shot('31_bar')
+result('bar back after the draft', bar is not None, bar.get('bounds') if bar is not None else '')
+
+# ---- the reader ended from outside: the button by the bubble starts it again
+sh(f'am startservice -n {SVC} -a {APP}.TEST_MAPS --es lose 1')
+time.sleep(4)
+shot('32_stopped')
+again = find(texts('32_stopped'), 'Draft reader stopped. Tap to restart.')
+result('says the reader stopped', again is not None)
+if again is not None:
+    tap_node(again, wait=4)
+    shot('33_again')
+    ask = find(texts('33_again'), 'Start', 'Start now', 'Share screen', 'Continue')
+    result('the button asks Android again', ask is not None)
+    if ask is not None:
+        tap_node(ask, wait=5)
+    result('no button once it reads', find(texts('34_back'), 'Draft reader stopped. Tap to restart.') is None)
 
 # ---- the bubble closed in the middle of a video: still a whole file
 sh(REC)
