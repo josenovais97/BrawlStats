@@ -381,6 +381,11 @@ if pill is not None:
     time.sleep(4)
     shot('33_again')
     ns = texts('33_again')
+    go = find(ns, 'Continue')
+    if go is not None:
+        tap_node(go, wait=3)
+        shot('33_android')
+        ns = texts('33_android')
     spin = next((n for n in ns if n.get('class') == 'android.widget.Spinner'), None)
     if spin is not None:
         tap_node(spin, wait=2)
@@ -397,6 +402,7 @@ if pill is not None:
 # ---- another app in front, as the game always is: is there still sound?
 sh(REC)
 time.sleep(4)
+shot('35_ask')
 yes = find(texts('35_ask'), 'Start', 'Start now', 'Share screen')
 if yes is not None:
     # One app was shared: a video asks for the whole screen, and starts from our own window.
