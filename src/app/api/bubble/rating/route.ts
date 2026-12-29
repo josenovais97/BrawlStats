@@ -22,7 +22,7 @@ import type { BABrawler } from '@/types/brawlapi';
  * placed among every Ranked player with enough games, and what the card is
  * drawn with (lib/player-rating). Works for any tag, so friends have cards too.
  *
- * `card: null` is a player with too few games; the app then says so. A
+ * `card: null` is a player with too few Ranked games; the app then says so. A
  * Supporter's card takes their profile's theme and cover brawler, which the
  * app already sends (lib/bubble-supporter).
  */
@@ -51,8 +51,9 @@ export async function GET(request: NextRequest) {
   if (!player || !stored) {
     const code = failure ? toApiError(failure).code : 'unknown';
     if (code === 'notFound' || code === 'invalidTag') return Response.json({ error: 'not found' }, { status: 404 });
-    const last = await lastBubble<Record<string, unknown>>('rating', tag);
-    if (last) return Response.json({ ...last, stale: true }, { headers: { 'cache-control': 'no-store' } });
+    const last = await lastBubble<{ card?: { basis?: string } | null }>('rating', tag);
+    // Cards kept from before 2026-12-29 can be from normal battles: those are not shown.
+    if (last) return Response.json({ ...last, card: last.card?.basis === 'log' ? null : last.card, stale: true }, { headers: { 'cache-control': 'no-store' } });
     return Response.json({ error: 'unavailable' }, { status: 503 });
   }
 
@@ -109,7 +110,7 @@ export async function GET(request: NextRequest) {
             },
             type: rating.type,
             games: mine.sums.games,
-            basis: mine.basis,
+            basis: 'ranked',
             // s is the score on the card, t the share of players at or above it ("Top 12%").
             stats: RATING_STATS.map((k) => ({ k, s: rating.stats[k].score, t: Math.max(1, Math.round((1 - rating.stats[k].place) * 100)) })),
           }

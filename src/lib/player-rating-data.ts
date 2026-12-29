@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { getBattleLog } from '@/lib/bs-api';
-import { combatFromLog, NO_COMBAT, addGame, type CombatTotals } from '@/lib/combat';
+import { type CombatTotals } from '@/lib/combat';
 import { MIN_RATING_GAMES, MIN_SCALE_GAMES, RATING_DAYS, poolSize, ratingScale, type RatingScale, type RatingSums } from '@/lib/player-rating';
 import { getPrisma } from '@/lib/prisma';
 import { gamesFromLog, seasonView } from '@/lib/ranked-season';
@@ -104,19 +104,15 @@ export function sumsOf(byBrawler: Map<number, CombatTotals>, average: StoredScal
   return s;
 }
 
-/** Where a card's games come from: four weeks of Ranked, or the last 3v3 games of any kind. */
-export type RatingBasis = 'ranked' | 'log';
-
 export interface PlayerSums {
   sums: RatingSums;
-  basis: RatingBasis;
   /** The most played brawler in those games. */
   main: number | null;
 }
 
 /**
  * One player's games in the window: what the sampler kept plus the live log.
- * Someone with too little Ranked gets a card from the 3v3 games in the log.
+ * Ranked only (owner, 2026-12-29): with too few Ranked games there is no card.
  */
 export async function playerSums(tag: string, average: StoredScale['average']): Promise<PlayerSums | null> {
   const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
@@ -131,20 +127,5 @@ export async function playerSums(tag: string, average: StoredScale['average']): 
   const view = seasonView(data?.rows ?? [], data?.games ?? [], live, now, data?.combat ?? []);
   const most = (m: Map<number, CombatTotals>) => [...m].sort((a, b) => b[1].games - a[1].games)[0]?.[0] ?? null;
   const ranked = sumsOf(view.combat.byBrawler, average, view.games, view.wins);
-  if (ranked.games >= MIN_RATING_GAMES) return { sums: ranked, basis: 'ranked', main: most(view.combat.byBrawler) };
-
-  const byBrawler = new Map<number, CombatTotals>();
-  let decided = 0;
-  let won = 0;
-  for (const e of log) {
-    const combat = e.battle.result && e.battle.teams?.length === 2 ? combatFromLog(e, tag) : null;
-    const me = e.battle.teams?.flat().find((p) => p.tag.replace(/^#/, '').toUpperCase() === tag);
-    if (!combat || !me?.brawler) continue;
-    byBrawler.set(me.brawler.id, addGame(byBrawler.get(me.brawler.id) ?? NO_COMBAT, combat));
-    if (e.battle.result === 'draw') continue;
-    decided += 1;
-    if (e.battle.result === 'victory') won += 1;
-  }
-  const any = sumsOf(byBrawler, average, decided, won);
-  return any.games >= MIN_RATING_GAMES ? { sums: any, basis: 'log', main: most(byBrawler) } : null;
+  return ranked.games >= MIN_RATING_GAMES ? { sums: ranked, main: most(view.combat.byBrawler) } : null;
 }
