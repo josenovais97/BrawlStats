@@ -164,7 +164,7 @@ prefs('brawlzone-reader', '<boolean name="on" value="true" /><string name="rank"
 put(f'{HERE}/maps-mythic.json', 'files/maps-mythic-en.json')
 put(f'{HERE}/outdraft-mythic.json', 'files/outdraft-mythic-en.json')
 # 2.7's stats bar, with an elo of its own to look for.
-prefs('brawlzone-bubble-look', '<boolean name="bar_on" value="true" /><set name="bar_items"><string>rank</string></set>')
+prefs('brawlzone-bubble-look', '<boolean name="bar_on" value="true" /><set name="bar_items"><string>rank</string><string>today</string><string>kd</string></set>')
 prefs('brawlzone-review', '<string name="tag">00000</string><int name="elo" value="9012" />')
 adb('logcat', '-b', 'main', '-c')
 sh(f'am start -W -n {BACK}', t=60)
@@ -345,8 +345,8 @@ time.sleep(1)
 check_video('video2', 5)
 
 # ---- the stats bar: away in a draft, back once the draft is gone
-BAR = lambda w, h: 70 < h < 88 and 120 < w < 900
-PILL = lambda w, h: 88 <= h < 200 and 400 < w < 1000
+BAR = lambda w, h: 122 <= h <= 130 and 120 < w < 1500
+PILL = lambda w, h: 88 <= h < 200 and not 122 <= h <= 130 and 400 < w < 1000
 board('duel-b', BROCK_ID, 'reads after the second video')
 time.sleep(2)
 shot('30_draft')
@@ -361,6 +361,10 @@ for _ in range(15):
         break
     time.sleep(3)
 shot('31_bar')
+HOOK = f'am startservice -n {SVC} -a {APP}.TEST_MAPS '
+sh(HOOK + '--es bar 1955,0,2,-118'); time.sleep(5); shot('31_bar_full')
+sh(HOOK + '--es bar 2055,1,2,-18 --es ended 1'); time.sleep(4); shot('31_bar_won')
+time.sleep(7); shot('31_bar_after')
 result('bar back after the draft', bar is not None, str(bar))
 if bar is not None:
     x, y = (bar[0] + bar[2]) // 2, (bar[1] + bar[3]) // 2
