@@ -5942,6 +5942,16 @@ export const RU: Record<string, string> = {
     "Статистика за 7 или 30 дней: по бойцам, картам и соперникам.",
   "Shorter, cleaner pages.":
     "Страницы короче и понятнее.",
+  "Stats bar: your elo, today's record and K/D over the game. Free.":
+    "Панель статистики: эло, счёт за сегодня и K/D поверх игры. Бесплатно.",
+  "Supporters: record your games, with your stats on the video.":
+    "Supporter: записывай свои бои, статистика будет на видео.",
+  "Draft reader: one tap brings it back if Android stops it, and see how your drafts went.":
+    "Чтение драфта: одно касание вернёт его, если Android остановил, и видно, как прошли драфты.",
+  "Home shows the best picks for the map you played last.":
+    "На главной лучшие пики для последней карты.",
+  "Player Cards count Ranked games only.":
+    "Player Card считает только ранговые бои.",
   "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
     "Чтение драфта (бета) для Supporter: пузырь сам заполняет баны и пики.",
   "Rank-up card on Season: share the moment you reach a new rank.":

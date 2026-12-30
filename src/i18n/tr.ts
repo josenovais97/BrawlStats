@@ -5941,6 +5941,16 @@ export const TR: Record<string, string> = {
     "7 veya 30 günlük istatistikler: brawler, harita ve rakibe göre.",
   "Shorter, cleaner pages.":
     "Daha kısa, daha sade sayfalar.",
+  "Stats bar: your elo, today's record and K/D over the game. Free.":
+    "İstatistik çubuğu: elon, bugünkü skorun ve K/D oranın oyunun üstünde. Ücretsiz.",
+  "Supporters: record your games, with your stats on the video.":
+    "Supporter'lar: maçlarını kaydet, istatistiklerin videoda görünsün.",
+  "Draft reader: one tap brings it back if Android stops it, and see how your drafts went.":
+    "Draft okuyucu: Android durdurursa tek dokunuşla geri gelir; draftlarının nasıl gittiğini gör.",
+  "Home shows the best picks for the map you played last.":
+    "Ana Sayfa son oynadığın haritanın en iyi seçimlerini gösterir.",
+  "Player Cards count Ranked games only.":
+    "Player Card'lar yalnızca Ranked maçlarını sayar.",
   "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
     "Supporter'lar için Draft okuyucu (beta): baloncuk yasakları ve seçimleri kendisi doldurur.",
   "Rank-up card on Season: share the moment you reach a new rank.":

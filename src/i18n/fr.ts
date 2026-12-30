@@ -5942,6 +5942,16 @@ export const FR: Record<string, string> = {
     "Stats sur 7 ou 30 jours, par brawler, map et rival.",
   "Shorter, cleaner pages.":
     "Des pages plus courtes et plus claires.",
+  "Stats bar: your elo, today's record and K/D over the game. Free.":
+    "Barre de stats : ton elo, ton bilan du jour et ton K/D sur le jeu. Gratuit.",
+  "Supporters: record your games, with your stats on the video.":
+    "Supporters : enregistre tes parties, avec tes stats sur la vidéo.",
+  "Draft reader: one tap brings it back if Android stops it, and see how your drafts went.":
+    "Lecteur de draft : un geste le relance si Android l'arrête, et vois comment se sont passés tes drafts.",
+  "Home shows the best picks for the map you played last.":
+    "L'accueil montre les meilleurs choix de ta dernière map.",
+  "Player Cards count Ranked games only.":
+    "Les Player Cards ne comptent que les parties Ranked.",
   "Draft reader (beta) for Supporters: the bubble fills in bans and picks by itself.":
     "Lecteur de draft (bêta) pour les Supporters : la bulle remplit les bans et les choix toute seule.",
   "Rank-up card on Season: share the moment you reach a new rank.":
