@@ -25,12 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: google_apis, script: tour250.py, tag: app-270-tour-s1, apk: bubble-next-270, part: s_, half: walk }
-          - { image: google_apis, script: tour250.py, tag: app-270-tour-s2, apk: bubble-next-270, part: s_, half: rest }
           - { image: google_apis, script: tour250.py, tag: app-270-tour-s3, apk: bubble-next-270, part: s_, half: more }
-          - { image: google_apis, script: tour250.py, tag: app-270-tour-f1, apk: bubble-next-270, part: f_, half: walk }
-          - { image: google_apis, script: tour250.py, tag: app-270-tour-f2, apk: bubble-next-270, part: f_, half: rest }
-          - { image: google_apis, script: tour250.py, tag: app-270-tour-f3, apk: bubble-next-270, part: f_, half: more }
     steps:
       - uses: actions/checkout@v5
 
@@ -79,7 +74,7 @@ jobs:
           curl -fsSL -o bubble-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/${{ matrix.apk || 'bubble-wip-220' }}/bubble-test.apk"
           curl -fsSL -o old-test.apk "https://github.com/$GITHUB_REPOSITORY/releases/download/bubble-wip/bubble-test.apk" || true
           mkdir -p out
-          export PART=${{ matrix.part }} HALF=${{ matrix.half }}
+          export PART=${{ matrix.part }} HALF=${{ matrix.half }} CARD_ONLY=1
           timeout -s INT 2500 python3 -u deploy/app-footage/${{ matrix.script }} 2>&1 | tee out/log.txt
 
       - name: Machine log

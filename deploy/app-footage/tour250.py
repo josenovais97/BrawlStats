@@ -178,6 +178,18 @@ for r in film['routes']:
     if r['path'] == '/api/bubble/roster':
         r['body']['brawlers'] = [{'id': b, 'power': 11 if i % 7 == 0 else 9} for i, b in enumerate(picks)]
         r['body']['free'] = picks[3:4]
+# 2.7.1: Player Cards, the player's and a friend's whose card starts later, and the player's again from that day.
+SINCE = time.strftime('%Y-%m-%d', time.gmtime(time.time() - 86400))
+def card(tag, name, overall, wins, start, games):
+    stats = [{'k': k, 's': v, 't': 40} for k, v in zip(('wins', 'damage', 'kills', 'survival', 'star', 'pool'), (wins, 66, 75, 79, 76, 80))]
+    return {'tag': tag, 'name': name, 'rank': 'Mythic II', 'rankIndex': 13, 'rankIcon': None, 'brawler': None, 'supporter': False, 'theme': None,
+            'players': 10406, 'days': 28, 'card': {'overall': overall, 'v': 2, 'type': 'complete', 'games': games, 'basis': 'ranked', 'from': start,
+            'band': {'from': 72, 'to': 78, 'rank': 'Mythic', 'next': {'rank': 'Legendary', 'from': 79, 'icon': None}}, 'stats': stats}}
+film['routes'] = [
+    {'path': '/api/bubble/rating', 'q': {'tag': own, 'since': SINCE}, 'body': card(own, 'Nova', 75, 86, SINCE, 15)},
+    {'path': '/api/bubble/rating', 'q': {'tag': friends[0]}, 'body': card(friends[0], 'Duo Friend', 75, 86, SINCE, 15)},
+    {'path': '/api/bubble/rating', 'q': {'tag': own}, 'body': card(own, 'Nova', 74, 66, '2026-12-03', 200)},
+] + film['routes']
 json.dump(film, open('film.json', 'w'))
 private_file('film.json', 'film.json')
 coach_files()
@@ -331,10 +343,17 @@ def more(p):
     """The pages with an activity of their own."""
     for name, act, n, wait in (('k_stuck', 'StuckActivity', 2, 10), ('l_maps', 'MapsActivity', 1, 6), ('l_pool', 'PoolActivity', 2, 12), ('m_reader', 'ReaderActivity', 1, 14), ('n_levels', 'LevelsActivity', 2, 7),
                                ('o_weekly', 'WeeklyActivity', 1, 7), ('p_outdraft', 'OutdraftActivity', 1, 7), ('q_year', 'YearActivity', 0, 8), ('r_card', 'PlayerCardActivity', 4, 8), ('t_bar', 'BarActivity', 1, 6)):
+        if os.environ.get('CARD_ONLY') and act != 'PlayerCardActivity':
+            continue
         def one():
             sh(f"am start -n {PKG}/{APP}.{act} --es from tour --es tag {own}"); time.sleep(wait)
             page(p + name, n); back()
         step(p + name, one)
+    # 2.7.1: a friend's card, compared on the same days (needs the player's own card from r_card first).
+    def vs():
+        sh(f"am start -n {PKG}/{APP}.PlayerCardActivity --es from tour --es tag {friends[0]}"); time.sleep(9)
+        page(p + 's_cardvs', 4); back()
+    step(p + 's_cardvs', vs)
 
 
 PART = os.environ.get('PART', 's_')
