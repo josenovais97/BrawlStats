@@ -2,9 +2,10 @@ import 'server-only';
 
 import { getBattleLog } from '@/lib/bs-api';
 import { type CombatTotals } from '@/lib/combat';
+import { gamesSeenInKept } from '@/lib/kept-games';
 import { MIN_RATING_GAMES, MIN_SCALE_GAMES, RATING_DAYS, poolSize, ratingScale, type RatingScale, type RatingSums } from '@/lib/player-rating';
 import { getPrisma } from '@/lib/prisma';
-import { gamesFromLog, seasonView } from '@/lib/ranked-season';
+import { gamesFromLog, mergeGames, seasonView } from '@/lib/ranked-season';
 import { getPlayerRankedSeason, precomputed, windowStartUtc } from '@/lib/stats';
 
 /** What an average player does with a brawler in a game (`damage` a second). */
@@ -111,7 +112,8 @@ export interface PlayerSums {
 }
 
 /**
- * One player's games in the window: what the sampler kept plus the live log.
+ * One player's games in the window: what the sampler kept plus the live log,
+ * or for a player it does not follow, the log plus the Supporters' kept games.
  * Ranked only (owner, 2026-12-29): with too few Ranked games there is no card.
  */
 export async function playerSums(tag: string, average: StoredScale['average']): Promise<PlayerSums | null> {
@@ -124,7 +126,12 @@ export async function playerSums(tag: string, average: StoredScale['average']): 
   ]);
   const since = Date.parse(`${from}T00:00:00Z`);
   const live = gamesFromLog(log, tag).filter((g) => g.time >= since);
-  const view = seasonView(data?.rows ?? [], data?.games ?? [], live, now, data?.combat ?? []);
+  // The log is the last 25 battles. For a player the site does not follow that
+  // was the whole card, so a friend's one good evening stood against four weeks
+  // of the Supporter they always play with (owner, 2026-12-30). The games kept
+  // for Supporters they played with or against fill in the rest of the window.
+  const seen = data?.rows.length ? [] : await gamesSeenInKept(tag, since).catch(() => []);
+  const view = seasonView(data?.rows ?? [], data?.games ?? [], seen.length ? mergeGames(seen, live) : live, now, data?.combat ?? []);
   const most = (m: Map<number, CombatTotals>) => [...m].sort((a, b) => b[1].games - a[1].games)[0]?.[0] ?? null;
   const ranked = sumsOf(view.combat.byBrawler, average, view.games, view.wins);
   return ranked.games >= MIN_RATING_GAMES ? { sums: ranked, main: most(view.combat.byBrawler) } : null;

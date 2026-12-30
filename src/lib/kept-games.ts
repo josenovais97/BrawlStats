@@ -4,6 +4,7 @@ import { isSupporterToken, tokenHash } from '@/lib/bubble-supporter';
 import { isOptedOut } from '@/lib/opted-out';
 import { BAD_STATES, purchaseVerdict } from '@/lib/play-purchase';
 import { getPrisma } from '@/lib/prisma';
+import type { RankedGame } from '@/lib/ranked-season';
 import { getStoredBattles } from '@/lib/stats';
 
 /**
@@ -49,6 +50,37 @@ export function scrubbed(game: BattleGame, hidden: (tag: string) => boolean): Ba
 }
 
 const named = (g: BattleGame) => g.mine.some((p) => p.n !== undefined);
+
+const counted = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
+
+/**
+ * A kept Ranked game as `tag` played it, on either side; null when they are
+ * not in it (by tag: names change) or it was a draw. For Player Cards of
+ * players the site does not follow, whose own log is only 25 battles.
+ */
+export function seenFrom(game: BattleGame, tag: string): RankedGame | null {
+  if (game.kind !== 'R' || typeof game.win !== 'boolean') return null;
+  const time = Date.parse(battleIso(game.t) ?? '');
+  if (!Number.isFinite(time)) return null;
+  const ours = game.mine.find((p) => p.t === tag);
+  const me = ours ?? game.foes.find((p) => p.t === tag);
+  if (!me) return null;
+  const [side, other] = ours ? [game.mine, game.foes] : [game.foes, game.mine];
+  const combat =
+    counted(me.k) && counted(me.d) && counted(me.dm) && counted(me.h) && counted(game.s) && game.s > 0
+      ? { kills: me.k, deaths: me.d, damage: me.dm, healing: me.h, seconds: game.s, star: me.star === 1 }
+      : null;
+  return {
+    time,
+    brawlerId: me.b,
+    win: ours ? game.win : !game.win,
+    mode: game.m ?? '',
+    map: game.mk,
+    allies: side.filter((p) => p !== me).map((p) => p.b),
+    enemies: other.map((p) => p.b),
+    combat,
+  };
+}
 
 /**
  * Registers a Supporter's app: 'ok', 'bad' (no token, opted out) or 'denied'
@@ -209,4 +241,38 @@ export async function prizesFor(tag: string, token: unknown): Promise<WonPrize[]
   const unseen = rows.filter((r) => !r.seenAt).map((r) => r.id);
   if (unseen.length) await prisma.giveawayPrize.updateMany({ where: { id: { in: unseen } }, data: { seenAt: new Date() } });
   return rows.map((r) => ({ giveaway: r.giveaway, draw: r.draw, prize: r.prize, url: r.url, until: r.until.toISOString() }));
+}
+
+/** The most kept games one Player Card reads: four weeks of a heavy player, twice over. */
+const SEEN_LIMIT = 2000;
+
+/**
+ * Every decided Ranked game since `since` (epoch ms) that `tag` played in a
+ * kept archive, from their side, one per game (owner, 2026-12-30: a friend the
+ * site does not follow had a card from their last 25 battles, one good evening
+ * set against four weeks of the Supporter they always play with). Read through
+ * the (tag, at) index of the players kept now: an archive only grows while
+ * its player is kept, so the window's games are all in theirs.
+ */
+export async function gamesSeenInKept(tag: string, since: number): Promise<RankedGame[]> {
+  const prisma = getPrisma();
+  if (!prisma || !tag || isOptedOut(tag)) return [];
+  const rows = await prisma.$queryRaw<{ game: BattleGame }[]>`
+    SELECT game FROM kept_battles
+    WHERE tag IN (SELECT tag FROM kept_players) AND at >= ${new Date(since)}
+      AND game->>'kind' = 'R'
+      AND (jsonb_path_exists(game, '$.mine[*] ? (@.t == $t)', jsonb_build_object('t', ${tag}::text))
+        OR jsonb_path_exists(game, '$.foes[*] ? (@.t == $t)', jsonb_build_object('t', ${tag}::text)))
+    ORDER BY at DESC
+    LIMIT ${SEEN_LIMIT}
+  `;
+  // Two Supporters in one game keep it twice: the copy with numbers stays.
+  const byTime = new Map<number, RankedGame>();
+  for (const { game } of rows) {
+    const g = seenFrom(game, tag);
+    if (!g) continue;
+    const key = Math.round(g.time / 1000);
+    if (!byTime.get(key)?.combat) byTime.set(key, g);
+  }
+  return [...byTime.values()];
 }
