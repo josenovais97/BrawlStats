@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">回應：%1$s 等 %2$d 人</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">懸浮在遊戲上的排位賽強度榜</string>
+    <string name="tagline_short">排位賽選角助手</string>
     <string name="status_on">懸浮球已開啟</string>
     <string name="status_off">懸浮球已關閉</string>
     <string name="status_perm">需要權限</string>
@@ -648,8 +648,6 @@
     <string name="start_title">前 3 天</string>
     <string name="start_reward">完成全部三項，解鎖新秀光環。</string>
     <string name="start_bubble">在對戰中使用懸浮球</string>
-    <string name="start_goal">選一個每日勝場目標</string>
-    <string name="start_share">分享你的段位卡</string>
     <string name="start_claim">領取新秀光環</string>
     <string name="start_claimed">新秀光環已解鎖，已經戴在你的懸浮球上。</string>
     <string name="start_hide">隱藏</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">本週 +%1$d</string>
     <string name="card_down">本週 −%1$d</string>
     <string name="card_same">和上週一樣</string>
-    <string name="card_from_log">來自最近 %1$d 場戰鬥</string>
-    <string name="card_few">打幾場 3v3，卡就準備好了。</string>
+    <string name="card_few">打幾場排位賽，卡就準備好了。</string>
     <string name="card_finish">卡面工藝</string>
     <string name="card_finish_body">隨手機轉動的閃光，好友也能看到。</string>
     <string name="card_finish_get">取得這些卡面</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">開啟選角讀取</string>
     <string name="lost_reader">選角讀取會在選角時顯示更好的選擇。</string>
     <string name="onb_step1_row">在清單中找到它，點按並開啟</string>
+    <string name="record_start">錄影</string>
+    <string name="record_stop">停止錄影</string>
+    <string name="record_title">錄下你的對戰</string>
+    <string name="record_body">把螢幕影片儲存到手機，包含推薦選擇和遊戲聲音。選角讀取會繼續運作。</string>
+    <string name="record_explain">Android 會要求錄製音訊和分享整個螢幕。錄下的是遊戲聲音，絕不會使用你的麥克風。影片只留在你的手機上。跳出的通知會出現在影片裡。</string>
+    <string name="record_on">錄影中。長按泡泡即可停止。</string>
+    <string name="record_saved">影片已儲存到相簿。</string>
+    <string name="record_failed">無法儲存影片。</string>
+    <string name="record_space">剩餘空間不足，無法錄影。</string>
+    <string name="bar_title">數據列</string>
+    <string name="bar_body">在遊戲上方顯示你的段位、戰績和 K/D，可拖到任何位置。</string>
+    <string name="bar_hide">隱藏數據列</string>
+    <string name="bar_recording">錄影時顯示</string>
+    <string name="bar_recording_body">你的數據也會出現在影片裡。</string>
+    <string name="bar_pick">顯示內容</string>
+    <string name="bar_note">比賽結束後顯示分數變化、擊殺和死亡。開啟選角讀取時，選角階段會自動隱藏。</string>
+    <string name="reader_stopped">選角讀取已停止。點一下重新啟動。</string>
+    <string name="start_daily">完成一個每日挑戰</string>
+    <string name="start_battle">在戰鬥紀錄中打開一場比賽</string>
+    <string name="recap_drafts">選角讀取：讀取 %1$d 次，%3$d 場勝 %2$d 場</string>
+    <string name="recap_picked">選用推薦英雄時：%2$d 場勝 %1$d 場</string>
+    <string name="recap_last">你上次遊戲</string>
+    <string name="news_bar">遊戲上方的數據列：分數、今日戰績和 K/D</string>
+    <string name="news_ranked">玩家卡現在只統計排位賽</string>
+    <string name="news_record">使用選角讀取的同時錄下比賽</string>
+    <string name="news_recap">打完後查看你的選角表現</string>
+    <string name="reader_is_on">選角讀取已開啟</string>
+    <string name="reader_is_on_body">選角開始時自動讀取。</string>
+    <string name="reader_is_off">選角讀取已關閉</string>
+    <string name="reader_turn_off">關閉</string>
+    <string name="reader_asks">每次啟動懸浮球時，Android 都會要求分享螢幕。</string>
+    <string name="whynot_title">是什麼讓你停下了？</string>
+    <string name="whynot_price">價格</string>
+    <string name="whynot_what">不太清楚會得到什麼</string>
+    <string name="whynot_pay">無法在 Google Play 付款</string>
+    <string name="whynot_later">只是看看</string>
 </resources>

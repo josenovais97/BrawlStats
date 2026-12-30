@@ -142,6 +142,7 @@ internal fun MainActivity.paintSettingsPages() {
         Ui.card(this, 0).apply {
             setPadding(0, 0, 0, 0)
             addView(plainRow(R.drawable.fk_target, getString(R.string.reader_title), getString(R.string.reader_row)) { ReaderActivity.open(this@paintSettingsPages, "settings") })
+            addView(plainRow(R.drawable.fk_podium, getString(R.string.bar_title), getString(R.string.bar_body)) { BarActivity.open(this@paintSettingsPages, "settings") })
         }.below(12),
     )
     if (Ads.SOLD) {
@@ -437,7 +438,7 @@ private fun MainActivity.pickTheme() {
 }
 
 /** A plain row with a switch at its end (1.47). */
-internal fun MainActivity.switchRow(icon: Int, title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit): View {
+internal fun android.app.Activity.switchRow(icon: Int, title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit): View {
     val row = plainRow(icon, title, sub, null) as android.view.ViewGroup
     row.addView(
         android.widget.Switch(this).apply {
@@ -449,7 +450,7 @@ internal fun MainActivity.switchRow(icon: Int, title: String, sub: String, check
 }
 
 /** A row like the menu's own, for things that are not a group. */
-private fun MainActivity.plainRow(icon: Int, title: String, sub: String, onTap: (() -> Unit)?): View = Ui.row(this, 14).apply {
+internal fun android.app.Activity.plainRow(icon: Int, title: String, sub: String, onTap: (() -> Unit)?): View = Ui.row(this, 14).apply {
     minimumHeight = Ui.px(this@plainRow, 60)
     val p = Ui.px(this@plainRow, 16)
     setPadding(p, Ui.px(this@plainRow, 8), p, Ui.px(this@plainRow, 8))

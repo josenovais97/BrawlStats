@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">รีแอคโดย: %1$s และอีก %2$d คน</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">เทียร์ลิสต์โหมดจัดอันดับบนเกมของคุณ</string>
+    <string name="tagline_short">ตัวช่วยดราฟต์โหมดจัดอันดับ</string>
     <string name="status_on">บับเบิลเปิดอยู่</string>
     <string name="status_off">บับเบิลปิดอยู่</string>
     <string name="status_perm">ต้องการสิทธิ์</string>
@@ -648,8 +648,6 @@
     <string name="start_title">3 วันแรกของคุณ</string>
     <string name="start_reward">ทำครบทั้งสามเพื่อปลดล็อกวงแหวนมือใหม่</string>
     <string name="start_bubble">ใช้บับเบิลระหว่างแมตช์</string>
-    <string name="start_goal">เลือกเป้าหมายชนะต่อวัน</string>
-    <string name="start_share">แชร์การ์ดแรงก์ของคุณ</string>
     <string name="start_claim">รับวงแหวนมือใหม่</string>
     <string name="start_claimed">ปลดล็อกวงแหวนมือใหม่แล้ว ใส่ไว้ที่บับเบิลของคุณแล้ว</string>
     <string name="start_hide">ซ่อน</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d สัปดาห์นี้</string>
     <string name="card_down">−%1$d สัปดาห์นี้</string>
     <string name="card_same">เท่ากับสัปดาห์ก่อน</string>
-    <string name="card_from_log">จาก %1$d แมตช์ล่าสุด</string>
-    <string name="card_few">เล่น 3v3 สักสองสามเกม แล้วการ์ดจะพร้อม</string>
+    <string name="card_few">เล่นเกมจัดอันดับสักสองสามเกม แล้วการ์ดจะพร้อม</string>
     <string name="card_finish">ผิวการ์ด</string>
     <string name="card_finish_body">ฟอยล์ที่ขยับตามโทรศัพท์ เพื่อนก็เห็นด้วย</string>
     <string name="card_finish_get">รับผิวการ์ดเหล่านี้</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">เปิดตัวอ่านดราฟต์</string>
     <string name="lost_reader">ตัวอ่านดราฟต์แสดงตัวเลือกที่ดีกว่าระหว่างแบนพิก</string>
     <string name="onb_step1_row">หารายการนี้ในรายชื่อ แตะแล้วเปิดใช้</string>
+    <string name="record_start">บันทึก</string>
+    <string name="record_stop">หยุดบันทึก</string>
+    <string name="record_title">บันทึกเกมของคุณ</string>
+    <string name="record_body">บันทึกวิดีโอหน้าจอลงในโทรศัพท์ พร้อมตัวเลือกที่แนะนำและเสียงเกม ตัวอ่านดราฟต์ยังทำงานต่อ</string>
+    <string name="record_explain">Android จะขอบันทึกเสียงและแชร์ทั้งหน้าจอ เสียงที่บันทึกคือเสียงเกม ไม่ใช่ไมโครโฟนของคุณ วิดีโอจะอยู่ในโทรศัพท์ของคุณ การแจ้งเตือนที่เด้งขึ้นมาจะติดอยู่ในวิดีโอ</string>
+    <string name="record_on">กำลังบันทึก กดบับเบิลค้างไว้เพื่อหยุด</string>
+    <string name="record_saved">บันทึกวิดีโอลงในแกลเลอรีแล้ว</string>
+    <string name="record_failed">บันทึกวิดีโอไม่ได้</string>
+    <string name="record_space">พื้นที่ว่างไม่พอสำหรับการบันทึก</string>
+    <string name="bar_title">แถบสถิติ</string>
+    <string name="bar_body">แรงก์ ผลแพ้ชนะ และ K/D ของคุณบนหน้าเกม ลากไปวางตรงไหนก็ได้</string>
+    <string name="bar_hide">ซ่อนแถบสถิติ</string>
+    <string name="bar_recording">แสดงเมื่ออัดวิดีโอ</string>
+    <string name="bar_recording_body">ตัวเลขของคุณจะอยู่ในวิดีโอด้วย</string>
+    <string name="bar_pick">แสดงอะไรบ้าง</string>
+    <string name="bar_note">หลังจบเกมจะแสดงเอโลที่เปลี่ยน จำนวนคิล และจำนวนตาย และจะซ่อนตอนดราฟต์เมื่อเปิดตัวอ่านดราฟต์</string>
+    <string name="reader_stopped">ตัวอ่านดราฟต์หยุดทำงาน แตะเพื่อเริ่มใหม่</string>
+    <string name="start_daily">เล่นชาเลนจ์ประจำวันให้จบ</string>
+    <string name="start_battle">เปิดดูหนึ่งเกมในประวัติการต่อสู้</string>
+    <string name="recap_drafts">ตัวอ่านดราฟต์: อ่าน %1$d ดราฟต์ ชนะ %2$d จาก %3$d</string>
+    <string name="recap_picked">เมื่อเลือกตัวที่แนะนำ: ชนะ %1$d จาก %2$d</string>
+    <string name="recap_last">ครั้งล่าสุดที่คุณเล่น</string>
+    <string name="news_bar">แถบสถิติบนหน้าเกม: เอโล ผลวันนี้ และ K/D</string>
+    <string name="news_ranked">การ์ดผู้เล่นนับเฉพาะเกมจัดอันดับแล้ว</string>
+    <string name="news_record">อัดวิดีโอเกมขณะที่ตัวอ่านดราฟต์ทำงาน</string>
+    <string name="news_recap">ดูผลดราฟต์ของคุณหลังเล่นจบ</string>
+    <string name="reader_is_on">ตัวอ่านดราฟต์เปิดอยู่</string>
+    <string name="reader_is_on_body">เริ่มอ่านเมื่อดราฟต์ของคุณเปิดขึ้น</string>
+    <string name="reader_is_off">ตัวอ่านดราฟต์ปิดอยู่</string>
+    <string name="reader_turn_off">ปิด</string>
+    <string name="reader_asks">Android จะขอแชร์หน้าจอทุกครั้งที่เปิดบับเบิล</string>
+    <string name="whynot_title">อะไรทำให้คุณหยุด?</string>
+    <string name="whynot_price">ราคา</string>
+    <string name="whynot_what">ไม่แน่ใจว่าจะได้อะไรบ้าง</string>
+    <string name="whynot_pay">จ่ายผ่าน Google Play ไม่ได้</string>
+    <string name="whynot_later">แค่ดูเฉยๆ</string>
 </resources>

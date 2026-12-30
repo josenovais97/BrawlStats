@@ -41,6 +41,7 @@ object Daily {
         if (mode !in MODES || guesses < 1 || !Regex("\\d{4}-\\d{2}-\\d{2}").matches(day)) return false
         val p = prefs(context)
         if (p.contains(key(day, mode))) return false
+        Start.noteDaily(context)
         val unsent = HashSet(p.getStringSet(KEY_UNSENT, null) ?: emptySet()) + "$day|$mode"
         p.edit().putString(key(day, mode), "${if (solved) 1 else 0}:$guesses").putStringSet(KEY_UNSENT, unsent).apply()
         Stats.event(context, "app_daily_done", mapOf("mode" to mode, "solved" to solved))

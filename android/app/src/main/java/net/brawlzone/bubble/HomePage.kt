@@ -237,6 +237,16 @@ internal fun MainActivity.paintHomeTiles() {
         getString(R.string.reader_title), getString(R.string.reader_row),
         R.drawable.fk_target, 0xFF17705F.toInt(),
     ) { ReaderActivity.open(this, "home") }
+    // 2.7: the player's numbers over the game, free for everyone.
+    tiles += HomeTile(
+        getString(R.string.bar_title), "${getString(R.string.season_page_rank)}, ${getString(R.string.day_today)}, ${getString(R.string.kd)}",
+        R.drawable.fk_podium, 0xFF1C6A8A.toInt(), lit = !GameBar.seen(this),
+    ) { BarActivity.open(this, "home") }
+    // 2.7: with the reader comes recording, a Supporter's.
+    if (DraftReader.supported() && DraftReader.allowed(this)) tiles += HomeTile(
+        getString(R.string.record_title), getString(if (DraftReader.recordingNow) R.string.record_stop else R.string.record_start),
+        R.drawable.fk_eyes, 0xFFA3303F.toInt(), lit = DraftReader.recordingNow,
+    ) { DraftReader.record(this, "home") }
     box.removeAllViews()
     box.addView(homeGrid(tiles))
     gameType(box)

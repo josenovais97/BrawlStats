@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Tepki verenler: %1$s ve %2$d kişi daha</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">Aşamalı tier listesi oyununun üstünde</string>
+    <string name="tagline_short">Aşamalı draft yardımcısı</string>
     <string name="status_on">Baloncuk açık</string>
     <string name="status_off">Baloncuk kapalı</string>
     <string name="status_perm">İzin gerekli</string>
@@ -648,8 +648,6 @@
     <string name="start_title">İlk 3 günün</string>
     <string name="start_reward">Üçünü de yap, Çaylak halkasını aç.</string>
     <string name="start_bubble">Bir maçta baloncuğu kullan</string>
-    <string name="start_goal">Günlük galibiyet hedefi seç</string>
-    <string name="start_share">Rütbe kartını paylaş</string>
     <string name="start_claim">Çaylak halkasını al</string>
     <string name="start_claimed">Çaylak halkası açıldı. Artık baloncuğunda.</string>
     <string name="start_hide">Gizle</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">Bu hafta +%1$d</string>
     <string name="card_down">Bu hafta −%1$d</string>
     <string name="card_same">Geçen haftayla aynı</string>
-    <string name="card_from_log">Son %1$d savaştan</string>
-    <string name="card_few">Birkaç 3v3 maç oyna, kartın hazır olsun.</string>
+    <string name="card_few">Birkaç Aşamalı maç oyna, kartın hazır olsun.</string>
     <string name="card_finish">Kart kaplaması</string>
     <string name="card_finish_body">Telefonunla hareket eden parlak kaplama. Arkadaşların da görür.</string>
     <string name="card_finish_get">Bu kaplamaları al</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Draft okuyucuyu aç</string>
     <string name="lost_reader">Draft okuyucu, draft sırasında daha iyi seçimleri gösterir.</string>
     <string name="onb_step1_row">Bunu listede bul, dokun ve aç</string>
+    <string name="record_start">Kaydet</string>
+    <string name="record_stop">Kaydı durdur</string>
+    <string name="record_title">Maçlarını kaydet</string>
+    <string name="record_body">Ekranının videosunu önerilerle ve oyunun sesiyle telefonuna kaydeder. Draft okuyucu çalışmaya devam eder.</string>
+    <string name="record_explain">Android ses kaydetmek ve tüm ekranını paylaşmak için izin isteyecek. Kaydedilen ses oyunun sesidir, asla mikrofonun değil. Video telefonunda kalır. Ekrana gelen bildirimler videoda görünür.</string>
+    <string name="record_on">Kaydediliyor. Durdurmak için baloncuğa basılı tut.</string>
+    <string name="record_saved">Video galerine kaydedildi.</string>
+    <string name="record_failed">Video kaydedilemedi.</string>
+    <string name="record_space">Kayıt için yeterli boş alan yok.</string>
+    <string name="bar_title">İstatistik çubuğu</string>
+    <string name="bar_body">Rütben, skorun ve K/D oranın oyunun üstünde. İstediğin yere sürükle.</string>
+    <string name="bar_hide">İstatistik çubuğunu gizle</string>
+    <string name="bar_recording">Kayıt yaparken göster</string>
+    <string name="bar_recording_body">Sayıların videoda da görünür.</string>
+    <string name="bar_pick">Neler görünsün</string>
+    <string name="bar_note">Maçtan sonra Elo değişimini, leşlerini ve ölümlerini gösterir. Draft okuyucu açıkken draftlarda gizlenir.</string>
+    <string name="reader_stopped">Draft okuyucu durdu. Yeniden başlatmak için dokun.</string>
+    <string name="start_daily">Bir günlük bulmacayı bitir</string>
+    <string name="start_battle">Savaş Geçmişi\'nde bir maç aç</string>
+    <string name="recap_drafts">Draft okuyucu: %1$d draft okundu, %3$d maçtan %2$d galibiyet</string>
+    <string name="recap_picked">En iyi seçimlerinden biriyle: %2$d maçtan %1$d galibiyet</string>
+    <string name="recap_last">Son oynadığında</string>
+    <string name="news_bar">Oyunun üstünde istatistik çubuğu: Elo, bugünkü skor ve K/D</string>
+    <string name="news_ranked">Oyuncu Kartları artık sadece Aşamalı maçları sayıyor</string>
+    <string name="news_record">Draft okuyucu çalışırken maçlarını kaydet</string>
+    <string name="news_recap">Oynadıktan sonra draftlarının nasıl gittiğini gör</string>
+    <string name="reader_is_on">Draft okuyucu açık</string>
+    <string name="reader_is_on_body">Draftın açılınca başlar.</string>
+    <string name="reader_is_off">Draft okuyucu kapalı</string>
+    <string name="reader_turn_off">Kapat</string>
+    <string name="reader_asks">Baloncuk her açıldığında Android ekranını paylaşmanı ister.</string>
+    <string name="whynot_title">Seni ne durdurdu?</string>
+    <string name="whynot_price">Fiyatı</string>
+    <string name="whynot_what">Ne alacağımdan emin değilim</string>
+    <string name="whynot_pay">Google Play’de ödeme yapamıyorum</string>
+    <string name="whynot_later">Sadece bakıyorum</string>
 </resources>

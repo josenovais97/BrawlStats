@@ -121,6 +121,7 @@ internal object LostPick {
                 }
                 box.visibility = View.VISIBLE
                 a.findViewById<View>(R.id.ads_offer)?.visibility = View.GONE
+                a.findViewById<View>(R.id.home_reader)?.visibility = View.GONE
             }
         }.start()
     }

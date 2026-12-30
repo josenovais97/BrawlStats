@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Đã thả cảm xúc: %1$s và %2$d người khác</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">Bảng xếp hạng tier Xếp hạng trên trò chơi</string>
+    <string name="tagline_short">Trợ lý lượt chọn Xếp hạng</string>
     <string name="status_on">Bong bóng đang bật</string>
     <string name="status_off">Bong bóng đang tắt</string>
     <string name="status_perm">Cần cấp quyền</string>
@@ -648,8 +648,6 @@
     <string name="start_title">3 ngày đầu của bạn</string>
     <string name="start_reward">Làm đủ cả ba để mở khóa vòng Tân binh.</string>
     <string name="start_bubble">Dùng bong bóng trong một trận</string>
-    <string name="start_goal">Chọn mục tiêu thắng mỗi ngày</string>
-    <string name="start_share">Chia sẻ thẻ hạng của bạn</string>
     <string name="start_claim">Nhận vòng Tân binh</string>
     <string name="start_claimed">Đã mở khóa vòng Tân binh. Vòng đã gắn trên bong bóng của bạn.</string>
     <string name="start_hide">Ẩn</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d tuần này</string>
     <string name="card_down">−%1$d tuần này</string>
     <string name="card_same">Như tuần trước</string>
-    <string name="card_from_log">Từ %1$d trận gần nhất</string>
-    <string name="card_few">Chơi vài trận 3v3 là thẻ sẵn sàng.</string>
+    <string name="card_few">Chơi vài trận Xếp hạng là thẻ sẵn sàng.</string>
     <string name="card_finish">Lớp phủ thẻ</string>
     <string name="card_finish_body">Lớp ánh kim chuyển động theo điện thoại. Bạn bè cũng thấy.</string>
     <string name="card_finish_get">Nhận các lớp phủ này</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Bật tính năng đọc lượt chọn</string>
     <string name="lost_reader">Tính năng đọc lượt chọn gợi ý tướng tốt hơn ngay khi bạn cấm chọn.</string>
     <string name="onb_step1_row">Tìm mục này trong danh sách, chạm vào và bật lên</string>
+    <string name="record_start">Quay</string>
+    <string name="record_stop">Dừng quay</string>
+    <string name="record_title">Quay lại trận đấu của bạn</string>
+    <string name="record_body">Lưu video màn hình vào điện thoại, có cả gợi ý chọn và âm thanh trò chơi. Trình đọc draft vẫn hoạt động.</string>
+    <string name="record_explain">Android sẽ hỏi quyền ghi âm và chia sẻ toàn bộ màn hình. Âm thanh là tiếng của trò chơi, không bao giờ là micro của bạn. Video chỉ nằm trên điện thoại của bạn. Thông báo hiện lên sẽ có trong video.</string>
+    <string name="record_on">Đang quay. Giữ bong bóng để dừng.</string>
+    <string name="record_saved">Đã lưu video vào thư viện.</string>
+    <string name="record_failed">Không thể lưu video.</string>
+    <string name="record_space">Không đủ dung lượng trống để quay.</string>
+    <string name="bar_title">Thanh chỉ số</string>
+    <string name="bar_body">Hạng, thành tích và K/D của bạn ngay trên trò chơi. Kéo đến bất cứ đâu.</string>
+    <string name="bar_hide">Ẩn thanh chỉ số</string>
+    <string name="bar_recording">Hiện khi tôi quay video</string>
+    <string name="bar_recording_body">Chỉ số của bạn cũng có trong video.</string>
+    <string name="bar_pick">Hiển thị gì</string>
+    <string name="bar_note">Sau mỗi trận, thanh này hiện Elo thay đổi, số mạng hạ gục và số lần chết. Nó ẩn trong lượt chọn khi Đọc lượt chọn đang bật.</string>
+    <string name="reader_stopped">Đọc lượt chọn đã dừng. Chạm để bật lại.</string>
+    <string name="start_daily">Hoàn thành một thử thách hằng ngày</string>
+    <string name="start_battle">Mở một trận trong Lịch sử trận đấu</string>
+    <string name="recap_drafts">Đọc lượt chọn: %1$d lượt, thắng %2$d/%3$d</string>
+    <string name="recap_picked">Với một trong các lựa chọn tốt nhất: thắng %1$d/%2$d</string>
+    <string name="recap_last">Lần chơi gần nhất</string>
+    <string name="news_bar">Thanh chỉ số trên trò chơi: Elo, thành tích hôm nay và K/D</string>
+    <string name="news_ranked">Thẻ người chơi giờ chỉ tính trận Xếp hạng</string>
+    <string name="news_record">Quay lại trận đấu trong khi Đọc lượt chọn hoạt động</string>
+    <string name="news_recap">Xem các lượt chọn của bạn ra sao sau khi chơi</string>
+    <string name="reader_is_on">Đọc lượt chọn đang bật</string>
+    <string name="reader_is_on_body">Bắt đầu khi lượt chọn của bạn mở ra.</string>
+    <string name="reader_is_off">Đọc lượt chọn đang tắt</string>
+    <string name="reader_turn_off">Tắt</string>
+    <string name="reader_asks">Android hỏi chia sẻ màn hình mỗi khi bong bóng khởi động.</string>
+    <string name="whynot_title">Điều gì khiến bạn dừng lại?</string>
+    <string name="whynot_price">Giá</string>
+    <string name="whynot_what">Mình chưa rõ sẽ nhận được gì</string>
+    <string name="whynot_pay">Mình không thanh toán được trên Google Play</string>
+    <string name="whynot_later">Chỉ xem thôi</string>
 </resources>

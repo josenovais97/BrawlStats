@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Reacties: %1$s en %2$d anderen</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">De Ranked-tierlijst over je spel</string>
+    <string name="tagline_short">Ranked-drafthelper</string>
     <string name="status_on">Bubbel aan</string>
     <string name="status_off">Bubbel uit</string>
     <string name="status_perm">Toestemming nodig</string>
@@ -648,8 +648,6 @@
     <string name="start_title">Je eerste 3 dagen</string>
     <string name="start_reward">Doe alle drie en speel de Rookie-ring vrij.</string>
     <string name="start_bubble">Gebruik de bubbel in een potje</string>
-    <string name="start_goal">Kies een dagelijks winstdoel</string>
-    <string name="start_share">Deel je rangkaart</string>
     <string name="start_claim">Rookie-ring ophalen</string>
     <string name="start_claimed">Rookie-ring vrijgespeeld. Hij zit nu om je bubbel.</string>
     <string name="start_hide">Verbergen</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d deze week</string>
     <string name="card_down">−%1$d deze week</string>
     <string name="card_same">Gelijk aan vorige week</string>
-    <string name="card_from_log">Uit de laatste %1$d gevechten</string>
-    <string name="card_few">Speel een paar 3v3-potjes en de kaart is klaar.</string>
+    <string name="card_few">Speel een paar Ranked-potjes en de kaart is klaar.</string>
     <string name="card_finish">Afwerking van de kaart</string>
     <string name="card_finish_body">Folie die meebeweegt met je telefoon. Vrienden zien het ook.</string>
     <string name="card_finish_get">Neem deze afwerkingen</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Zet de draftlezer aan</string>
     <string name="lost_reader">De draftlezer toont betere picks terwijl je draft.</string>
     <string name="onb_step1_row">Zoek dit in de lijst, tik erop en zet het aan</string>
+    <string name="record_start">Opnemen</string>
+    <string name="record_stop">Opname stoppen</string>
+    <string name="record_title">Neem je potjes op</string>
+    <string name="record_body">Bewaart een video van je scherm op je telefoon, met de picks en het geluid van de game. De draftlezer blijft werken.</string>
+    <string name="record_explain">Android vraagt om audio op te nemen en je hele scherm te delen. De audio is het geluid van de game, nooit je microfoon. De video blijft op je telefoon. Meldingen die verschijnen, staan erin.</string>
+    <string name="record_on">Opname loopt. Houd de bubbel ingedrukt om te stoppen.</string>
+    <string name="record_saved">Video opgeslagen in je galerij.</string>
+    <string name="record_failed">De video kon niet worden opgeslagen.</string>
+    <string name="record_space">Niet genoeg vrije ruimte om op te nemen.</string>
+    <string name="bar_title">Statistiekenbalk</string>
+    <string name="bar_body">Je rang, score en K/D over het spel. Sleep hem waar je wilt.</string>
+    <string name="bar_hide">Statistiekenbalk verbergen</string>
+    <string name="bar_recording">Tonen als ik opneem</string>
+    <string name="bar_recording_body">Je cijfers staan ook in de video.</string>
+    <string name="bar_pick">Wat hij toont</string>
+    <string name="bar_note">Na een potje toont hij je Elo-verschil, kills en deaths. Tijdens drafts is hij weg als de draftlezer aanstaat.</string>
+    <string name="reader_stopped">Draftlezer gestopt. Tik om opnieuw te starten.</string>
+    <string name="start_daily">Voltooi een dagelijkse uitdaging</string>
+    <string name="start_battle">Open een potje in Gevechtsgeschiedenis</string>
+    <string name="recap_drafts">Draftlezer: %1$d drafts gelezen, %2$d van %3$d gewonnen</string>
+    <string name="recap_picked">Met een van de beste picks: %1$d van %2$d gewonnen</string>
+    <string name="recap_last">De laatste keer dat je speelde</string>
+    <string name="news_bar">Statistiekenbalk over het spel: Elo, score van vandaag en K/D</string>
+    <string name="news_ranked">Spelerskaarten tellen nu alleen Ranked</string>
+    <string name="news_record">Neem je potjes op terwijl de draftlezer werkt</string>
+    <string name="news_recap">Zie na het spelen hoe je drafts gingen</string>
+    <string name="reader_is_on">De draftlezer staat aan</string>
+    <string name="reader_is_on_body">Hij begint zodra je draft opent.</string>
+    <string name="reader_is_off">De draftlezer staat uit</string>
+    <string name="reader_turn_off">Uitzetten</string>
+    <string name="reader_asks">Android vraagt om je scherm te delen telkens als de bubbel start.</string>
+    <string name="whynot_title">Wat hield je tegen?</string>
+    <string name="whynot_price">De prijs</string>
+    <string name="whynot_what">Ik weet niet goed wat ik krijg</string>
+    <string name="whynot_pay">Ik kan niet betalen via Google Play</string>
+    <string name="whynot_later">Ik kijk alleen even</string>
 </resources>

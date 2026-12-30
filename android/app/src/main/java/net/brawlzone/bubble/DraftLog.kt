@@ -88,6 +88,31 @@ internal object DraftLog {
         DraftReader.prefs(context).edit().putString(KEY, a.toString()).apply()
     }
 
+    /** Drafts of one stretch of play (2.7): how many ended for sure, and how those with one of the best picks did. */
+    data class Recap(val drafts: Int, val decided: Int, val won: Int, val picked: Int, val pickedWon: Int)
+
+    fun recap(rows: List<Row>, battles: List<Tally.Battle>): Recap {
+        val ended = rows.mapNotNull { r -> won(r, battles)?.let { r to it } }
+        val picked = ended.filter { it.first.followed == true }
+        return Recap(rows.size, ended.size, ended.count { it.second }, picked.size, picked.count { it.second })
+    }
+
+    /** The newest stretch: drafts with no more than [GAP_MS] between one and the next. [rows] come newest first. */
+    fun latest(rows: List<Row>): List<Row> {
+        val n = rows.zipWithNext().indexOfFirst { (a, b) -> a.at - b.at > GAP_MS }
+        return if (n < 0) rows else rows.take(n + 1)
+    }
+
+    private const val GAP_MS = 45 * 60 * 1000L
+    /** Fewer drafts than this, or ended ones, and a recap says nothing. */
+    const val RECAP_LEAST = 3
+
+    /** Its words, or none when there is too little to tell. */
+    fun recapLines(context: Context, r: Recap): List<String> = if (r.decided < RECAP_LEAST) emptyList() else listOfNotNull(
+        context.getString(R.string.recap_drafts, r.drafts, r.won, r.decided),
+        if (r.picked > 0) context.getString(R.string.recap_picked, r.pickedWon, r.picked) else null,
+    )
+
     /** Won, lost, or null when no kept game is surely this draft's. */
     fun won(r: Row, battles: List<Tally.Battle>): Boolean? = battles
         .filter { it.at in r.at..r.at + MATCH_MS && it.mapKey?.let { k -> MapGuide.plain(k) } == MapGuide.plain(r.map) && (r.mine == null || it.bid == r.mine) }

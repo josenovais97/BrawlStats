@@ -328,11 +328,10 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
         FeedView.gameType(this, rest)
     }
 
-    /** "+2 this week", or where the numbers are from when there is too little Ranked. */
+    /** "+2 this week". */
     private fun moved(d: Rating.Data) {
         val change = if (mine) Rating.change(this, tag) else null
         val text = when {
-            d.fromLog -> getString(R.string.card_from_log, d.games)
             change == null -> return
             change > 0 -> getString(R.string.card_up, change)
             change < 0 -> getString(R.string.card_down, -change)

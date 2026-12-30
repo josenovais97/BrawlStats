@@ -1,6 +1,7 @@
 package net.brawlzone.bubble
 
 import android.content.Intent
+import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.os.Build
 import android.os.Bundle
@@ -24,7 +25,37 @@ class ReaderConsentActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState != null) return
-        if (DraftReader.explain(this)) explainThenAsk() else ask()
+        when {
+            recording -> explainRecording()
+            DraftReader.explain(this) -> explainThenAsk()
+            else -> ask()
+        }
+    }
+
+    private val recording get() = intent.getBooleanExtra(DraftReader.EXTRA_RECORD, false)
+
+    /** Before a video (2.7), until the sound question has been answered once: why Android is about to ask twice. */
+    private fun explainRecording() {
+        if (ScreenRecorder.canHear(this) || DraftReader.prefs(this).getBoolean(KEY_SOUND, false)) {
+            ask()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.record_title)
+            .setMessage(R.string.record_explain)
+            .setPositiveButton(R.string.reader_explain_go) { _, _ ->
+                DraftReader.prefs(this).edit().putBoolean(KEY_SOUND, true).apply()
+                requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), SOUND)
+            }
+            .setNegativeButton(R.string.reader_not_now) { _, _ -> deny() }
+            .setOnCancelListener { deny() }
+            .show()
+    }
+
+    /** Yes or no, the video goes on: without it there is just no sound. */
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == SOUND) ask()
     }
 
     private fun explainThenAsk() {
@@ -47,7 +78,15 @@ class ReaderConsentActivity : AppCompatActivity() {
         }
         runCatching {
             @Suppress("DEPRECATION")
-            startActivityForResult(manager.createScreenCaptureIntent(), REQUEST)
+            startActivityForResult(
+                // A video needs the whole screen, or the picks would not be in it.
+                if (recording && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    manager.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+                } else {
+                    manager.createScreenCaptureIntent()
+                },
+                REQUEST,
+            )
         }.onFailure { deny() }
     }
 
@@ -62,7 +101,9 @@ class ReaderConsentActivity : AppCompatActivity() {
                     Intent(this, BubbleService::class.java)
                         .setAction(DraftReader.ACTION_GRANTED)
                         .putExtra(DraftReader.EXTRA_CODE, resultCode)
-                        .putExtra(DraftReader.EXTRA_DATA, data),
+                        .putExtra(DraftReader.EXTRA_DATA, data)
+                        .putExtra(DraftReader.EXTRA_RECORD, recording)
+                        .putExtra(DraftReader.EXTRA_WHOLE, recording || Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE),
                 )
             }
             // Turned on from the app (2.6): on to the game. One app shared: Android opened it already.
@@ -88,5 +129,7 @@ class ReaderConsentActivity : AppCompatActivity() {
 
     private companion object {
         const val REQUEST = 7302
+        const val SOUND = 7303
+        const val KEY_SOUND = "record-sound-asked"
     }
 }

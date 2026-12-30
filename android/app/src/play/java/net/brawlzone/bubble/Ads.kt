@@ -102,6 +102,9 @@ object Ads {
      * "unavailable" on screen, no sale).
      */
     private var buyingSince = 0L
+    /** When Google's sheet was last closed without buying (elapsed ms, 2.7), for SupporterActivity's question. */
+    var closedAt = 0L
+        private set
     /** Play's last answer to a connection or a price, for why Buy failed. */
     private var lastAnswer = 0
     private const val BUY_AGAIN_MS = 1_500L
@@ -758,7 +761,10 @@ object Ads {
                     bought?.forEach { handle(app, it, announce = true) }
                 }
                 BillingResponseCode.ITEM_ALREADY_OWNED -> checkOwned(app) { owned -> if (owned == true) say(R.string.ads_restored) }
-                BillingResponseCode.USER_CANCELED -> outcome(app, "closed")
+                BillingResponseCode.USER_CANCELED -> {
+                    closedAt = android.os.SystemClock.elapsedRealtime()
+                    outcome(app, "closed")
+                }
                 else -> {
                     outcome(app, "error_${result.responseCode}")
                     say(R.string.ads_unavailable)

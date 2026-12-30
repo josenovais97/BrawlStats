@@ -19,7 +19,12 @@ object Http {
 
     const val SITE = "https://brawlzone.net"
 
-    fun open(url: String, readTimeoutMs: Int = 10_000): InputStream {
+    /** A site path ("/fankit/icon/…", as some answers give pictures) made a full address; anything else as it is. */
+    fun full(url: String): String = if (url.startsWith("/") && !url.startsWith("//")) SITE + url else url
+
+    fun open(address: String, readTimeoutMs: Int = 10_000): InputStream {
+        // 2.7: the upgrade plan sent its Fan Kit pictures as paths, and URL() cannot open a path, so they never drew.
+        val url = full(address)
         // Test build, film mode only (Film.kt): made-up players, no network.
         Film.answer(url)?.let { return it.inputStream() }
         return (URL(url).openConnection() as HttpURLConnection).apply {

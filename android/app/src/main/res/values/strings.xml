@@ -367,7 +367,7 @@
     <string name="feed_new">%1$d new</string>
     <string name="feed_pass">%1$s passed %2$s on the squad ladder</string>
     <string name="feed_pass_sub">%1$s elo ahead now 👀</string>
-    <string name="feed_streak">%1$s is on a %2$d-win streak</string>
+    <string name="feed_streak">%1$s has won %2$d in a row</string>
     <string name="feed_streak_sub">Can anyone stop this?</string>
     <string name="feed_tilt">%1$s lost %2$d in a row</string>
     <string name="feed_tilt_sub">Someone check on them 🫠</string>
@@ -398,7 +398,7 @@
     <string name="feed_reacted_more">%1$s and %2$d more reacted</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">The Ranked tier list over your game</string>
+    <string name="tagline_short">Ranked draft helper</string>
     <string name="status_on">Bubble on</string>
     <string name="status_off">Bubble off</string>
     <string name="status_perm">Needs permission</string>
@@ -655,8 +655,6 @@
     <string name="start_title">Your first 3 days</string>
     <string name="start_reward">Do all three to unlock the Rookie ring.</string>
     <string name="start_bubble">Use the bubble in a match</string>
-    <string name="start_goal">Pick a daily win goal</string>
-    <string name="start_share">Share your rank card</string>
     <string name="start_claim">Claim the Rookie ring</string>
     <string name="start_claimed">Rookie ring unlocked. It\'s on your bubble now.</string>
     <string name="start_hide">Hide</string>
@@ -1030,8 +1028,7 @@
     <string name="card_up">+%1$d this week</string>
     <string name="card_down">−%1$d this week</string>
     <string name="card_same">Same as last week</string>
-    <string name="card_from_log">From the last %1$d battles</string>
-    <string name="card_few">Play a few 3v3 games and the card is ready.</string>
+    <string name="card_few">Play a few Ranked games and the card is ready.</string>
     <string name="card_finish">Card finish</string>
     <string name="card_finish_body">Foil that moves with your phone. Friends see it too.</string>
     <string name="card_finish_get">Get these finishes</string>
@@ -1352,4 +1349,40 @@
     <string name="reader_turn_on">Turn on the draft reader</string>
     <string name="lost_reader">The draft reader shows better picks while you draft.</string>
     <string name="onb_step1_row">Find this in the list, tap it and turn it on</string>
+    <string name="record_start">Record</string>
+    <string name="record_stop">Stop recording</string>
+    <string name="record_title">Record your games</string>
+    <string name="record_body">Saves a video of your screen to your phone, with the picks and the game\'s sound. The draft reader keeps working.</string>
+    <string name="record_explain">Android will ask to record audio and to share your whole screen. The audio is the game\'s sound, never your microphone. The video stays on your phone. Notifications that pop up will be in it.</string>
+    <string name="record_on">Recording. Hold the bubble to stop.</string>
+    <string name="record_saved">Video saved to your gallery.</string>
+    <string name="record_failed">The video could not be saved.</string>
+    <string name="record_space">Not enough free space to record.</string>
+    <string name="bar_title">Stats bar</string>
+    <string name="bar_body">Your rank, record and K/D over the game. Drag it anywhere.</string>
+    <string name="bar_hide">Hide stats bar</string>
+    <string name="bar_recording">Show it when I record</string>
+    <string name="bar_recording_body">Your numbers are in the video too.</string>
+    <string name="bar_pick">What it shows</string>
+    <string name="bar_note">After a match it shows your elo change, kills and deaths. It hides in drafts while the draft reader is on.</string>
+    <string name="reader_stopped">Draft reader stopped. Tap to restart.</string>
+    <string name="start_daily">Finish a daily puzzle</string>
+    <string name="start_battle">Open a match in Battle History</string>
+    <string name="recap_drafts">Draft reader: %1$d drafts read, %2$d of %3$d won</string>
+    <string name="recap_picked">With one of its best picks: %1$d of %2$d won</string>
+    <string name="recap_last">Last time you played</string>
+    <string name="news_bar">Stats bar over the game: elo, today\'s record and K/D</string>
+    <string name="news_ranked">Player Cards now count Ranked games only</string>
+    <string name="news_record">Record your games while the draft reader works</string>
+    <string name="news_recap">See how your drafts went after you play</string>
+    <string name="reader_is_on">Draft reader is on</string>
+    <string name="reader_is_on_body">It starts when your draft opens.</string>
+    <string name="reader_is_off">Draft reader is off</string>
+    <string name="reader_turn_off">Turn off</string>
+    <string name="reader_asks">Android asks to share your screen each time the bubble starts.</string>
+    <string name="whynot_title">What stopped you?</string>
+    <string name="whynot_price">The price</string>
+    <string name="whynot_what">I\'m not sure what I get</string>
+    <string name="whynot_pay">I can\'t pay on Google Play</string>
+    <string name="whynot_later">Just looking</string>
 </resources>

@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Reagiram: %1$s e mais %2$d</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">A tier list do Ranqueado sobre o seu jogo</string>
+    <string name="tagline_short">Assistente de draft do Ranqueado</string>
     <string name="status_on">Bolha ligada</string>
     <string name="status_off">Bolha desligada</string>
     <string name="status_perm">Falta uma permissão</string>
@@ -648,8 +648,6 @@
     <string name="start_title">Seus 3 primeiros dias</string>
     <string name="start_reward">Complete os três para desbloquear o anel Novato.</string>
     <string name="start_bubble">Use a bolha numa partida</string>
-    <string name="start_goal">Escolha uma meta diária de vitórias</string>
-    <string name="start_share">Compartilhe seu card de rank</string>
     <string name="start_claim">Pegar o anel Novato</string>
     <string name="start_claimed">Anel Novato desbloqueado. Já está na sua bolha.</string>
     <string name="start_hide">Ocultar</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d esta semana</string>
     <string name="card_down">−%1$d esta semana</string>
     <string name="card_same">Igual à semana passada</string>
-    <string name="card_from_log">Das últimas %1$d batalhas</string>
-    <string name="card_few">Jogue algumas partidas 3v3 e a carta fica pronta.</string>
+    <string name="card_few">Jogue algumas partidas ranqueadas e a carta fica pronta.</string>
     <string name="card_finish">Acabamento da carta</string>
     <string name="card_finish_body">Brilho que se move com o celular. Seus amigos também veem.</string>
     <string name="card_finish_get">Quero estes acabamentos</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Ligar o leitor de draft</string>
     <string name="lost_reader">O leitor de draft mostra escolhas melhores durante o draft.</string>
     <string name="onb_step1_row">Encontre na lista, toque e ative</string>
+    <string name="record_start">Gravar</string>
+    <string name="record_stop">Parar a gravação</string>
+    <string name="record_title">Grave suas partidas</string>
+    <string name="record_body">Salva no celular um vídeo da tela, com as sugestões e o som do jogo. O leitor de draft continua funcionando.</string>
+    <string name="record_explain">O Android vai pedir para gravar áudio e compartilhar a tela inteira. O áudio é o som do jogo, nunca o seu microfone. O vídeo fica no seu celular. As notificações que surgirem vão aparecer nele.</string>
+    <string name="record_on">Gravando. Segure a bolha para parar.</string>
+    <string name="record_saved">Vídeo salvo na sua galeria.</string>
+    <string name="record_failed">Não foi possível salvar o vídeo.</string>
+    <string name="record_space">Não há espaço suficiente para gravar.</string>
+    <string name="bar_title">Barra de números</string>
+    <string name="bar_body">Seu rank, recorde e K/D por cima do jogo. Arraste para onde quiser.</string>
+    <string name="bar_hide">Ocultar barra de números</string>
+    <string name="bar_recording">Mostrar quando eu gravar</string>
+    <string name="bar_recording_body">Seus números também aparecem no vídeo.</string>
+    <string name="bar_pick">O que mostra</string>
+    <string name="bar_note">Depois de uma partida, mostra sua mudança de Elo, abates e mortes. Some nos drafts com o leitor de draft ligado.</string>
+    <string name="reader_stopped">O leitor de draft parou. Toque para reiniciar.</string>
+    <string name="start_daily">Termine um desafio diário</string>
+    <string name="start_battle">Abra uma partida no Histórico de batalhas</string>
+    <string name="recap_drafts">Leitor de draft: %1$d drafts lidos, %2$d de %3$d vitórias</string>
+    <string name="recap_picked">Com um dos melhores picks: %1$d de %2$d vitórias</string>
+    <string name="recap_last">Da última vez que você jogou</string>
+    <string name="news_bar">Barra de números por cima do jogo: Elo, recorde de hoje e K/D</string>
+    <string name="news_ranked">As cartas de jogador agora só contam ranqueadas</string>
+    <string name="news_record">Grave suas partidas com o leitor de draft funcionando</string>
+    <string name="news_recap">Veja como foram seus drafts depois de jogar</string>
+    <string name="reader_is_on">O leitor de draft está ligado</string>
+    <string name="reader_is_on_body">Começa quando seu draft abre.</string>
+    <string name="reader_is_off">O leitor de draft está desligado</string>
+    <string name="reader_turn_off">Desligar</string>
+    <string name="reader_asks">O Android pede para compartilhar a tela sempre que a bolha abre.</string>
+    <string name="whynot_title">O que te fez parar?</string>
+    <string name="whynot_price">O preço</string>
+    <string name="whynot_what">Não sei bem o que vem incluído</string>
+    <string name="whynot_pay">Não consigo pagar no Google Play</string>
+    <string name="whynot_later">Só estava olhando</string>
 </resources>

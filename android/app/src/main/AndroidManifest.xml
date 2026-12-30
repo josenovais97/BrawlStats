@@ -15,6 +15,11 @@
       Android shows that the screen is shared for as long as it is.
     -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!--
+      Recording games (2.7, ScreenRecorder): Android asks for this to capture
+      the game's sound. The microphone is never opened.
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -285,6 +290,11 @@
 
         <activity
             android:name=".ReaderActivity"
+            android:exported="false" />
+
+        <!-- The stats bar's settings (2.7). -->
+        <activity
+            android:name=".BarActivity"
             android:exported="false" />
 
         <!-- Outdraft the Bubble (2.1): a draft against the app. Turning the phone does not start it over. -->

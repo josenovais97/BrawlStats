@@ -41,4 +41,13 @@
     <string name="card_finish_body">Brillo que se mueve con tu celular. Tus amigos también lo ven.</string>
     <string name="met_title">Ya se habían cruzado</string>
     <string name="ad_label">Anuncio</string>
+    <string name="record_start">Grabar</string>
+    <string name="record_stop">Detener la grabación</string>
+    <string name="record_title">Graba tus partidas</string>
+    <string name="record_body">Guarda en tu celular un video de la pantalla, con las recomendaciones y el sonido del juego. El lector de draft sigue funcionando.</string>
+    <string name="record_explain">Android te pedirá grabar audio y compartir toda la pantalla. El audio es el sonido del juego, nunca tu micrófono. El video se queda en tu celular. Las notificaciones que aparezcan saldrán en él.</string>
+    <string name="record_on">Grabando. Mantén presionada la burbuja para detener.</string>
+    <string name="record_saved">Video guardado en tu galería.</string>
+    <string name="record_failed">No se pudo guardar el video.</string>
+    <string name="record_space">No hay espacio suficiente para grabar.</string>
 </resources>

@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">リアクション：%1$sほか%2$d人</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">ゲームの上にガチバトルのティアリスト</string>
+    <string name="tagline_short">ガチバトルのドラフト支援</string>
     <string name="status_on">バブル オン</string>
     <string name="status_off">バブル オフ</string>
     <string name="status_perm">許可が必要</string>
@@ -648,8 +648,6 @@
     <string name="start_title">はじめの3日間</string>
     <string name="start_reward">3つすべてクリアでルーキーリングを獲得。</string>
     <string name="start_bubble">試合中にバブルを使う</string>
-    <string name="start_goal">1日の勝利目標を選ぶ</string>
-    <string name="start_share">ランクカードをシェアする</string>
     <string name="start_claim">ルーキーリングを受け取る</string>
     <string name="start_claimed">ルーキーリングを獲得。バブルに装着しました。</string>
     <string name="start_hide">非表示</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">今週 +%1$d</string>
     <string name="card_down">今週 −%1$d</string>
     <string name="card_same">先週と同じ</string>
-    <string name="card_from_log">直近%1$d戦から</string>
-    <string name="card_few">3対3を何戦か遊ぶとカードができます。</string>
+    <string name="card_few">ガチバトルを何戦か遊ぶとカードができます。</string>
     <string name="card_finish">カードの仕上げ</string>
     <string name="card_finish_body">スマホの動きに合わせて光ります。フレンドにも見えます。</string>
     <string name="card_finish_get">この仕上げを手に入れる</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">ドラフト読み取りをオンにする</string>
     <string name="lost_reader">ドラフト読み取りは、ドラフト中により良いピックを表示します。</string>
     <string name="onb_step1_row">一覧でこれを探し、タップしてオンにしてください</string>
+    <string name="record_start">録画</string>
+    <string name="record_stop">録画を停止</string>
+    <string name="record_title">試合を録画</string>
+    <string name="record_body">おすすめピックとゲームの音が入った画面の動画をスマホに保存します。ドラフトの読み取りはそのまま動きます。</string>
+    <string name="record_explain">Androidが音声の録音と画面全体の共有の許可を求めます。録音するのはゲームの音だけで、マイクは使いません。動画はスマホの中にだけ残ります。表示された通知は動画に映ります。</string>
+    <string name="record_on">録画中です。止めるにはバブルを長押ししてください。</string>
+    <string name="record_saved">動画をギャラリーに保存しました。</string>
+    <string name="record_failed">動画を保存できませんでした。</string>
+    <string name="record_space">録画に必要な空き容量がありません。</string>
+    <string name="bar_title">ステータスバー</string>
+    <string name="bar_body">ランク、戦績、K/Dをゲーム画面に表示。好きな場所へ動かせます。</string>
+    <string name="bar_hide">ステータスバーを隠す</string>
+    <string name="bar_recording">録画中に表示</string>
+    <string name="bar_recording_body">あなたの数字は動画にも入ります。</string>
+    <string name="bar_pick">表示する内容</string>
+    <string name="bar_note">試合後にEloの増減、キル、デスを表示します。ドラフト読み取りがオンのときは、ドラフト中に隠れます。</string>
+    <string name="reader_stopped">ドラフト読み取りが止まりました。タップで再開。</string>
+    <string name="start_daily">デイリーチャレンジを1つ終える</string>
+    <string name="start_battle">バトル履歴で試合を1つ開く</string>
+    <string name="recap_drafts">ドラフト読み取り：%1$d回、%3$d戦%2$d勝</string>
+    <string name="recap_picked">おすすめのピックを選んだとき：%2$d戦%1$d勝</string>
+    <string name="recap_last">前回のプレイ</string>
+    <string name="news_bar">ゲーム画面にステータスバー：Elo、今日の戦績、K/D</string>
+    <string name="news_ranked">プレイヤーカードはガチバトルだけを集計</string>
+    <string name="news_record">ドラフト読み取りを使いながら試合を録画</string>
+    <string name="news_recap">プレイ後にドラフトの結果を確認</string>
+    <string name="reader_is_on">ドラフト読み取りはオンです</string>
+    <string name="reader_is_on_body">ドラフトが始まると読み取ります。</string>
+    <string name="reader_is_off">ドラフト読み取りはオフです</string>
+    <string name="reader_turn_off">オフにする</string>
+    <string name="reader_asks">バブルを起動するたびに、Androidが画面共有の許可を求めます。</string>
+    <string name="whynot_title">やめた理由は？</string>
+    <string name="whynot_price">価格</string>
+    <string name="whynot_what">何がもらえるのかよく分からない</string>
+    <string name="whynot_pay">Google Playで支払えない</string>
+    <string name="whynot_later">見ていただけ</string>
 </resources>

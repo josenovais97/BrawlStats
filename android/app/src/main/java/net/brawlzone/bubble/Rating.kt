@@ -37,12 +37,10 @@ internal object Rating {
         val theme: String?,
         val players: Int,
         val days: Int,
-        /** 0 when there are too few games for a card. */
+        /** 0 when there are too few Ranked games for a card. */
         val overall: Int,
         val type: String,
         val games: Int,
-        /** From the last battles of any kind, because there is too little Ranked. */
-        val fromLog: Boolean,
         val stats: List<Stat>,
         /** Null in an answer from before the rank set the range. */
         val band: Band? = null,
@@ -101,7 +99,8 @@ internal object Rating {
         fun text(o: JSONObject, key: String) = if (o.isNull(key)) null else o.optString(key).takeIf { it.isNotEmpty() }
         val tag = text(j, "tag") ?: return null
         val b = j.optJSONObject("brawler")
-        val c = j.optJSONObject("card")
+        // Ranked only (2.7): an answer kept from before can be from normal battles, and is no card.
+        val c = j.optJSONObject("card")?.takeIf { it.optString("basis") != "log" }
         val stats = c?.optJSONArray("stats")?.let { a ->
             (0 until a.length()).mapNotNull { i ->
                 val s = a.optJSONObject(i) ?: return@mapNotNull null
@@ -126,7 +125,6 @@ internal object Rating {
             overall = c?.optInt("overall", 0)?.coerceIn(0, 99) ?: 0,
             type = c?.optString("type") ?: "complete",
             games = c?.optInt("games", 0) ?: 0,
-            fromLog = c?.optString("basis") == "log",
             stats = known,
             band = c?.optJSONObject("band")?.let { r ->
                 val next = r.optJSONObject("next")

@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">리액션: %1$s 외 %2$d명</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">게임 위에 띄우는 경쟁전 티어표</string>
+    <string name="tagline_short">경쟁전 드래프트 도우미</string>
     <string name="status_on">버블 켜짐</string>
     <string name="status_off">버블 꺼짐</string>
     <string name="status_perm">권한 필요</string>
@@ -648,8 +648,6 @@
     <string name="start_title">첫 3일</string>
     <string name="start_reward">세 가지를 모두 하면 루키 링이 열려요.</string>
     <string name="start_bubble">게임 중에 버블 사용하기</string>
-    <string name="start_goal">하루 승리 목표 정하기</string>
-    <string name="start_share">랭크 카드 공유하기</string>
     <string name="start_claim">루키 링 받기</string>
     <string name="start_claimed">루키 링 획득! 버블에 장착했어요.</string>
     <string name="start_hide">숨기기</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">이번 주 +%1$d</string>
     <string name="card_down">이번 주 −%1$d</string>
     <string name="card_same">지난주와 같아요</string>
-    <string name="card_from_log">최근 %1$d전 기준</string>
-    <string name="card_few">3대3을 몇 판 하면 카드가 준비돼요.</string>
+    <string name="card_few">경쟁전을 몇 판 하면 카드가 준비돼요.</string>
     <string name="card_finish">카드 마감</string>
     <string name="card_finish_body">휴대폰을 따라 움직이는 광택이에요. 친구에게도 보여요.</string>
     <string name="card_finish_get">이 마감 받기</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">드래프트 읽기 켜기</string>
     <string name="lost_reader">드래프트 읽기는 밴픽 중에 더 좋은 픽을 보여줘요.</string>
     <string name="onb_step1_row">목록에서 이 앱을 찾아 누르고 켜 주세요</string>
+    <string name="record_start">녹화</string>
+    <string name="record_stop">녹화 중지</string>
+    <string name="record_title">내 게임 녹화</string>
+    <string name="record_body">추천 픽과 게임 소리가 담긴 화면 영상을 휴대폰에 저장합니다. 드래프트 리더는 계속 작동합니다.</string>
+    <string name="record_explain">Android가 오디오 녹음과 전체 화면 공유 권한을 요청합니다. 녹음되는 것은 게임 소리이며 마이크는 사용하지 않습니다. 영상은 휴대폰에만 남습니다. 화면에 뜨는 알림은 영상에 나옵니다.</string>
+    <string name="record_on">녹화 중입니다. 멈추려면 버블을 길게 누르세요.</string>
+    <string name="record_saved">영상을 갤러리에 저장했습니다.</string>
+    <string name="record_failed">영상을 저장하지 못했습니다.</string>
+    <string name="record_space">녹화할 저장 공간이 부족합니다.</string>
+    <string name="bar_title">기록 바</string>
+    <string name="bar_body">랭크, 전적, K/D를 게임 위에 표시해요. 원하는 곳으로 옮기세요.</string>
+    <string name="bar_hide">기록 바 숨기기</string>
+    <string name="bar_recording">녹화할 때 표시</string>
+    <string name="bar_recording_body">내 숫자가 영상에도 나와요.</string>
+    <string name="bar_pick">표시할 내용</string>
+    <string name="bar_note">게임이 끝나면 엘로 변화, 킬, 데스를 보여줘요. 드래프트 읽기가 켜져 있으면 드래프트 중에는 숨겨져요.</string>
+    <string name="reader_stopped">드래프트 읽기가 멈췄어요. 탭하면 다시 시작해요.</string>
+    <string name="start_daily">데일리 챌린지 하나 끝내기</string>
+    <string name="start_battle">전투 기록에서 게임 하나 열기</string>
+    <string name="recap_drafts">드래프트 읽기: 드래프트 %1$d번, %3$d판 중 %2$d승</string>
+    <string name="recap_picked">추천 픽을 골랐을 때: %2$d판 중 %1$d승</string>
+    <string name="recap_last">지난번 플레이</string>
+    <string name="news_bar">게임 위 기록 바: 엘로, 오늘 전적, K/D</string>
+    <string name="news_ranked">플레이어 카드는 이제 경쟁전만 집계해요</string>
+    <string name="news_record">드래프트 읽기를 쓰면서 게임을 녹화하세요</string>
+    <string name="news_recap">플레이 후 드래프트 결과를 확인하세요</string>
+    <string name="reader_is_on">드래프트 읽기가 켜져 있어요</string>
+    <string name="reader_is_on_body">드래프트가 열리면 시작해요.</string>
+    <string name="reader_is_off">드래프트 읽기가 꺼져 있어요</string>
+    <string name="reader_turn_off">끄기</string>
+    <string name="reader_asks">버블을 시작할 때마다 Android가 화면 공유를 요청합니다.</string>
+    <string name="whynot_title">왜 멈추셨나요?</string>
+    <string name="whynot_price">가격</string>
+    <string name="whynot_what">무엇을 받는지 잘 모르겠어요</string>
+    <string name="whynot_pay">Google Play에서 결제할 수 없어요</string>
+    <string name="whynot_later">그냥 구경 중이에요</string>
 </resources>

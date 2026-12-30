@@ -25,7 +25,9 @@ object News {
     private const val KEY_SEEN = "seen_code"
 
     /** The versionCode the lines below were written for: a later version shows nothing until they are rewritten. */
-    private const val WRITTEN_FOR = 74
+    private const val WRITTEN_FOR = 75
+    /** 2.6's versionCode: whoever comes from before it gets 2.6's lines under 2.7's. */
+    private const val WHY_CAME = 74
     /** 2.5's versionCode: whoever comes from before it gets 2.5's lines under 2.6's. */
     private const val STRIP_CAME = 73
     /** 2.4's versionCode: whoever comes from before it gets 2.3's lines under 2.5's. */
@@ -41,17 +43,23 @@ object News {
         val before22 = from < LINES_CAME
         val before24 = from < READER_CAME
         val before25 = from < STRIP_CAME
+        val before26 = from < WHY_CAME
         return listOfNotNull(
+            // 2.7 (2026-12-29), each opening what it is about (GO): the stats bar, recording, the reader's restart and recap, Ranked-only cards.
+            Triple(R.drawable.fk_podium, context.getString(R.string.news_bar), false),
+            Triple(R.drawable.ic_ranked, context.getString(R.string.news_ranked), false),
+            Triple(R.drawable.fk_eyes, context.getString(R.string.news_record), true),
+            Triple(R.drawable.fk_draft, context.getString(R.string.news_recap), true),
             // 2.6 (2026-12-24): a reason under each pick, their own Ranked record, a word before they lock in, the reading light.
-            Triple(R.drawable.fk_draft, context.getString(R.string.news_why), true),
-            Triple(R.drawable.fk_battles, context.getString(R.string.news_yours), true),
-            Triple(R.drawable.fk_aim, context.getString(R.string.news_check), true),
-            Triple(R.drawable.shortcut_bubble, context.getString(R.string.news_led), true),
+            Triple(R.drawable.fk_draft, context.getString(R.string.news_why), true).takeIf { before26 },
+            Triple(R.drawable.fk_battles, context.getString(R.string.news_yours), true).takeIf { before26 },
+            Triple(R.drawable.fk_aim, context.getString(R.string.news_check), true).takeIf { before26 },
+            Triple(R.drawable.shortcut_bubble, context.getString(R.string.news_led), true).takeIf { before26 },
             // 2.6 (2026-12-28), for everyone: the page by page round.
-            Triple(R.drawable.fk_map, context.getString(R.string.news_home), false),
-            Triple(R.drawable.fk_podium, context.getString(R.string.news_parts), false),
-            Triple(R.drawable.ic_brawlers, context.getString(R.string.news_yourmaps), false),
-            Triple(R.drawable.fk_club, context.getString(R.string.news_duo), false),
+            Triple(R.drawable.fk_map, context.getString(R.string.news_home), false).takeIf { before26 },
+            Triple(R.drawable.fk_podium, context.getString(R.string.news_parts), false).takeIf { before26 },
+            Triple(R.drawable.ic_brawlers, context.getString(R.string.news_yourmaps), false).takeIf { before26 },
+            Triple(R.drawable.fk_club, context.getString(R.string.news_duo), false).takeIf { before26 },
             // 2.5 (2026-12-23): the reader works on every phone and shows its picks in the game; the map guide.
             Triple(R.drawable.pin_angry, context.getString(R.string.news_stuck), false).takeIf { before25 },
             Triple(R.drawable.fk_draft, context.getString(R.string.news_reader), true).takeIf { before25 },
@@ -105,11 +113,27 @@ object News {
                 )
             },
         )
+        // 2.7: a line of this version opens the thing it is about.
+        val go = mapOf<String, () -> Unit>(
+            activity.getString(R.string.news_bar) to { BarActivity.open(activity, "news") },
+            activity.getString(R.string.news_ranked) to { Account.tag(activity).let { if (it.isNotEmpty()) PlayerCardActivity.open(activity, it, "news") } },
+            activity.getString(R.string.news_record) to { ReaderActivity.open(activity, "news") },
+            activity.getString(R.string.news_recap) to { ReaderActivity.open(activity, "news") },
+        )
         for ((icon, text, gold) in lines) content.addView(
             Ui.row(activity, 12).apply {
                 gravity = Gravity.CENTER_VERTICAL
                 addView(Ui.iconTile(activity, icon, 42, if (gold) 0xFF6B4A12.toInt() else activity.getColor(R.color.surface_3)))
                 addView(Ui.text(activity, text, 14.5f, if (gold) 0xFFFFE6A8.toInt() else BattleUi.INK, bold = gold, lines = 3).grow())
+                go[text]?.let { open ->
+                    addView(Ui.icon(activity, R.drawable.ic_next, 18, Ui.MUTED))
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener {
+                        dialog.dismiss()
+                        open()
+                    }
+                }
             },
         )
         if (lines.any { it.third }) content.addView(
@@ -122,9 +146,9 @@ object News {
             }.below(2),
         )
         content.addView(
-            Ui.button(activity, activity.getString(R.string.wk_title), gold = true) {
+            Ui.button(activity, activity.getString(R.string.bar_title), gold = true) {
                 dialog.dismiss()
-                WeeklyActivity.open(activity, "news")
+                BarActivity.open(activity, "news")
             },
         )
         content.addView(

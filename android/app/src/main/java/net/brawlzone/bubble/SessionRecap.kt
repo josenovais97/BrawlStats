@@ -152,6 +152,9 @@ object SessionRecap {
                     ).trim()
             }
         }
+        // 2.7: what the draft reader did in it. A draft begins a few minutes before its game ends.
+        val drafts = DraftLog.all(context).filter { it.at in first - 10 * 60_000L..session.last().at }
+        lines += DraftLog.recapLines(local, DraftLog.recap(drafts, session))
         var run = 0
         var best = 0
         for (b in session) {

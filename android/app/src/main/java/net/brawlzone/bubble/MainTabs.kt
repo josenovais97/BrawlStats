@@ -279,6 +279,14 @@ private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
 internal fun MainActivity.paintAdsOffer() {
     val card = findViewById<View>(R.id.ads_offer) ?: return
     val prefs = getSharedPreferences(Tabs.PREFS, android.content.Context.MODE_PRIVATE)
+    // 2.7: the draft reader shown at work, in place of this card, wherever it can run.
+    val reader = LostPick.wanted(this) && Welcome.wasBubbleUsed(this) &&
+        findViewById<View>(R.id.home_lost)?.visibility != View.VISIBLE &&
+        System.currentTimeMillis() >= prefs.getLong(Tabs.KEY_ADS_OFFER_UNTIL, 0L)
+    if (ReaderCard.paint(this, reader) { prefs.edit().putLong(Tabs.KEY_ADS_OFFER_UNTIL, System.currentTimeMillis() + 5L * 24 * 60 * 60 * 1000).apply() }) {
+        card.visibility = View.GONE
+        return
+    }
     // 1.52: from the first ad, once the bubble has been used. It waited for a second
     // day with ads, and nearly half of new phones open the app on one day only.
     val show = Ads.SOLD && !Ads.removed(this) && Ads.adDays(this) >= 1 && Welcome.wasBubbleUsed(this) &&

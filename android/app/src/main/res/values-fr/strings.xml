@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Réactions : %1$s et %2$d autres</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">La tier list du Classé par-dessus ton jeu</string>
+    <string name="tagline_short">Assistant de draft pour le Classé</string>
     <string name="status_on">Bulle active</string>
     <string name="status_off">Bulle éteinte</string>
     <string name="status_perm">Autorisation requise</string>
@@ -648,8 +648,6 @@
     <string name="start_title">Tes 3 premiers jours</string>
     <string name="start_reward">Fais les trois pour débloquer l\'anneau Recrue.</string>
     <string name="start_bubble">Utilise la bulle en match</string>
-    <string name="start_goal">Choisis un objectif de victoires par jour</string>
-    <string name="start_share">Partage ta carte de rang</string>
     <string name="start_claim">Récupérer l\'anneau Recrue</string>
     <string name="start_claimed">Anneau Recrue débloqué. Il est sur ta bulle.</string>
     <string name="start_hide">Masquer</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d cette semaine</string>
     <string name="card_down">−%1$d cette semaine</string>
     <string name="card_same">Comme la semaine dernière</string>
-    <string name="card_from_log">Sur les %1$d derniers combats</string>
-    <string name="card_few">Joue quelques parties en 3v3 et la carte sera prête.</string>
+    <string name="card_few">Joue quelques matchs en Classé et la carte sera prête.</string>
     <string name="card_finish">Finition de la carte</string>
     <string name="card_finish_body">Un reflet qui bouge avec ton téléphone. Tes amis le voient aussi.</string>
     <string name="card_finish_get">Obtenir ces finitions</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Activer le lecteur de draft</string>
     <string name="lost_reader">Le lecteur de draft te montre de meilleurs choix pendant le draft.</string>
     <string name="onb_step1_row">Trouve-la dans la liste, touche-la et active-la</string>
+    <string name="record_start">Enregistrer</string>
+    <string name="record_stop">Arrêter l\'enregistrement</string>
+    <string name="record_title">Enregistre tes parties</string>
+    <string name="record_body">Enregistre sur ton téléphone une vidéo de l\'écran, avec les picks et le son du jeu. Le lecteur de draft continue de marcher.</string>
+    <string name="record_explain">Android va demander d\'enregistrer le son et de partager tout l\'écran. Le son est celui du jeu, jamais ton micro. La vidéo reste sur ton téléphone. Les notifications qui s\'affichent seront dedans.</string>
+    <string name="record_on">Enregistrement en cours. Appuie longuement sur la bulle pour arrêter.</string>
+    <string name="record_saved">Vidéo enregistrée dans ta galerie.</string>
+    <string name="record_failed">La vidéo n\'a pas pu être enregistrée.</string>
+    <string name="record_space">Pas assez d\'espace libre pour enregistrer.</string>
+    <string name="bar_title">Barre de stats</string>
+    <string name="bar_body">Ton rang, ton bilan et ton K/D par-dessus le jeu. Fais-la glisser où tu veux.</string>
+    <string name="bar_hide">Masquer la barre de stats</string>
+    <string name="bar_recording">L’afficher quand j’enregistre</string>
+    <string name="bar_recording_body">Tes chiffres sont aussi dans la vidéo.</string>
+    <string name="bar_pick">Ce qu’elle montre</string>
+    <string name="bar_note">Après un match, elle montre ton Elo gagné ou perdu, tes kills et tes morts. Elle se cache pendant les drafts si le lecteur de draft est activé.</string>
+    <string name="reader_stopped">Le lecteur de draft s’est arrêté. Touche pour relancer.</string>
+    <string name="start_daily">Termine un défi du jour</string>
+    <string name="start_battle">Ouvre un match dans l’Historique des combats</string>
+    <string name="recap_drafts">Lecteur de draft : %1$d drafts lus, %2$d victoires sur %3$d</string>
+    <string name="recap_picked">Avec un de ses meilleurs picks : %1$d victoires sur %2$d</string>
+    <string name="recap_last">La dernière fois que tu as joué</string>
+    <string name="news_bar">Barre de stats par-dessus le jeu : Elo, bilan du jour et K/D</string>
+    <string name="news_ranked">Les cartes de joueur ne comptent plus que le Classé</string>
+    <string name="news_record">Enregistre tes matchs pendant que le lecteur de draft tourne</string>
+    <string name="news_recap">Vois comment tes drafts se sont passés après avoir joué</string>
+    <string name="reader_is_on">Le lecteur de draft est activé</string>
+    <string name="reader_is_on_body">Il démarre à l’ouverture de ton draft.</string>
+    <string name="reader_is_off">Le lecteur de draft est désactivé</string>
+    <string name="reader_turn_off">Désactiver</string>
+    <string name="reader_asks">Android demande de partager ton écran à chaque lancement de la bulle.</string>
+    <string name="whynot_title">Qu’est-ce qui t’a arrêté ?</string>
+    <string name="whynot_price">Le prix</string>
+    <string name="whynot_what">Je ne sais pas trop ce que ça inclut</string>
+    <string name="whynot_pay">Je ne peux pas payer sur Google Play</string>
+    <string name="whynot_later">Je regarde juste</string>
 </resources>

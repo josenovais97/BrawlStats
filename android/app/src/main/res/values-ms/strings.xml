@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Reaksi: %1$s dan %2$d lagi</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">Senarai tier Berperingkat di atas permainan anda</string>
+    <string name="tagline_short">Pembantu draf Berperingkat</string>
     <string name="status_on">Gelembung aktif</string>
     <string name="status_off">Gelembung mati</string>
     <string name="status_perm">Perlu kebenaran</string>
@@ -648,8 +648,6 @@
     <string name="start_title">3 hari pertama anda</string>
     <string name="start_reward">Siapkan ketiga-tiganya untuk buka cincin Pemula.</string>
     <string name="start_bubble">Guna gelembung dalam perlawanan</string>
-    <string name="start_goal">Pilih sasaran kemenangan harian</string>
-    <string name="start_share">Kongsi kad peringkat anda</string>
     <string name="start_claim">Tuntut cincin Pemula</string>
     <string name="start_claimed">Cincin Pemula dibuka. Ia kini pada gelembung anda.</string>
     <string name="start_hide">Sembunyi</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d minggu ini</string>
     <string name="card_down">−%1$d minggu ini</string>
     <string name="card_same">Sama seperti minggu lepas</string>
-    <string name="card_from_log">Daripada %1$d pertempuran terakhir</string>
-    <string name="card_few">Main beberapa perlawanan 3v3 dan kad akan siap.</string>
+    <string name="card_few">Main beberapa perlawanan Berperingkat dan kad akan siap.</string>
     <string name="card_finish">Kemasan kad</string>
     <string name="card_finish_body">Foil yang bergerak bersama telefon anda. Rakan pun nampak.</string>
     <string name="card_finish_get">Dapatkan kemasan ini</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Hidupkan pembaca draf</string>
     <string name="lost_reader">Pembaca draf menunjukkan pilihan yang lebih baik semasa draf.</string>
     <string name="onb_step1_row">Cari ini dalam senarai, ketik dan hidupkan</string>
+    <string name="record_start">Rakam</string>
+    <string name="record_stop">Hentikan rakaman</string>
+    <string name="record_title">Rakam permainan anda</string>
+    <string name="record_body">Menyimpan video skrin ke telefon anda, dengan cadangan pick dan bunyi permainan. Pembaca draft terus berfungsi.</string>
+    <string name="record_explain">Android akan meminta izin merakam audio dan berkongsi seluruh skrin. Audio itu ialah bunyi permainan, bukan mikrofon anda. Video kekal di telefon anda. Pemberitahuan yang muncul akan ada dalam video.</string>
+    <string name="record_on">Sedang merakam. Tahan gelembung untuk berhenti.</string>
+    <string name="record_saved">Video disimpan ke galeri.</string>
+    <string name="record_failed">Video tidak dapat disimpan.</string>
+    <string name="record_space">Ruang kosong tidak cukup untuk merakam.</string>
+    <string name="bar_title">Bar statistik</string>
+    <string name="bar_body">Rank, rekod dan K/D anda di atas permainan. Seret ke mana-mana.</string>
+    <string name="bar_hide">Sembunyi bar statistik</string>
+    <string name="bar_recording">Tunjuk semasa saya merakam</string>
+    <string name="bar_recording_body">Angka anda juga ada dalam video.</string>
+    <string name="bar_pick">Apa yang ditunjuk</string>
+    <string name="bar_note">Selepas perlawanan, ia menunjukkan perubahan Elo, kill dan kematian anda. Ia tersembunyi semasa draf jika pembaca draf dihidupkan.</string>
+    <string name="reader_stopped">Pembaca draf terhenti. Ketik untuk mula semula.</string>
+    <string name="start_daily">Selesaikan satu cabaran harian</string>
+    <string name="start_battle">Buka satu perlawanan dalam Sejarah Pertarungan</string>
+    <string name="recap_drafts">Pembaca draf: %1$d draf dibaca, menang %2$d daripada %3$d</string>
+    <string name="recap_picked">Dengan salah satu pilihan terbaik: menang %1$d daripada %2$d</string>
+    <string name="recap_last">Kali terakhir anda bermain</string>
+    <string name="news_bar">Bar statistik di atas permainan: Elo, rekod hari ini dan K/D</string>
+    <string name="news_ranked">Kad Pemain kini hanya mengira perlawanan Berperingkat</string>
+    <string name="news_record">Rakam perlawanan anda sambil pembaca draf berfungsi</string>
+    <string name="news_recap">Lihat hasil draf anda selepas bermain</string>
+    <string name="reader_is_on">Pembaca draf dihidupkan</string>
+    <string name="reader_is_on_body">Ia bermula apabila draf anda dibuka.</string>
+    <string name="reader_is_off">Pembaca draf dimatikan</string>
+    <string name="reader_turn_off">Matikan</string>
+    <string name="reader_asks">Android meminta kongsi skrin setiap kali gelembung dibuka.</string>
+    <string name="whynot_title">Apa yang menghalang kamu?</string>
+    <string name="whynot_price">Harganya</string>
+    <string name="whynot_what">Saya tak pasti apa yang saya dapat</string>
+    <string name="whynot_pay">Saya tak boleh bayar di Google Play</string>
+    <string name="whynot_later">Tengok-tengok saja</string>
 </resources>

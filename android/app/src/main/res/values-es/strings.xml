@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Reaccionaron: %1$s y %2$d más</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">La tier list de Competitivo sobre tu juego</string>
+    <string name="tagline_short">Asistente de draft para Competitivo</string>
     <string name="status_on">Burbuja activa</string>
     <string name="status_off">Burbuja apagada</string>
     <string name="status_perm">Falta un permiso</string>
@@ -648,8 +648,6 @@
     <string name="start_title">Tus 3 primeros días</string>
     <string name="start_reward">Completa las tres para desbloquear el anillo Novato.</string>
     <string name="start_bubble">Usa la burbuja en una partida</string>
-    <string name="start_goal">Elige un objetivo diario de victorias</string>
-    <string name="start_share">Comparte tu tarjeta de rango</string>
     <string name="start_claim">Reclamar el anillo Novato</string>
     <string name="start_claimed">Anillo Novato desbloqueado. Ya está en tu burbuja.</string>
     <string name="start_hide">Ocultar</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d esta semana</string>
     <string name="card_down">−%1$d esta semana</string>
     <string name="card_same">Igual que la semana pasada</string>
-    <string name="card_from_log">De las últimas %1$d batallas</string>
-    <string name="card_few">Juega unas partidas 3v3 y la carta estará lista.</string>
+    <string name="card_few">Juega unas partidas de Competitivo y la carta estará lista.</string>
     <string name="card_finish">Acabado de la carta</string>
     <string name="card_finish_body">Brillo que se mueve con tu móvil. Tus amigos también lo ven.</string>
     <string name="card_finish_get">Consigue estos acabados</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Activar el lector de draft</string>
     <string name="lost_reader">El lector de draft te muestra mejores elecciones mientras drafteas.</string>
     <string name="onb_step1_row">Búscala en la lista, tócala y actívala</string>
+    <string name="record_start">Grabar</string>
+    <string name="record_stop">Parar la grabación</string>
+    <string name="record_title">Graba tus partidas</string>
+    <string name="record_body">Guarda en tu móvil un vídeo de la pantalla, con las recomendaciones y el sonido del juego. El lector de draft sigue funcionando.</string>
+    <string name="record_explain">Android te pedirá grabar audio y compartir toda la pantalla. El audio es el sonido del juego, nunca tu micrófono. El vídeo se queda en tu móvil. Las notificaciones que aparezcan saldrán en él.</string>
+    <string name="record_on">Grabando. Mantén pulsada la burbuja para parar.</string>
+    <string name="record_saved">Vídeo guardado en tu galería.</string>
+    <string name="record_failed">No se pudo guardar el vídeo.</string>
+    <string name="record_space">No hay espacio suficiente para grabar.</string>
+    <string name="bar_title">Barra de datos</string>
+    <string name="bar_body">Tu rango, tu récord y tu K/D sobre el juego. Arrástrala donde quieras.</string>
+    <string name="bar_hide">Ocultar barra de datos</string>
+    <string name="bar_recording">Mostrarla cuando grabo</string>
+    <string name="bar_recording_body">Tus números también salen en el vídeo.</string>
+    <string name="bar_pick">Qué muestra</string>
+    <string name="bar_note">Tras una partida muestra tu cambio de Elo, kills y muertes. Se oculta en los drafts con el lector de draft activado.</string>
+    <string name="reader_stopped">El lector de draft se paró. Toca para reiniciarlo.</string>
+    <string name="start_daily">Termina un desafío diario</string>
+    <string name="start_battle">Abre una partida en Historial de batallas</string>
+    <string name="recap_drafts">Lector de draft: %1$d drafts leídos, %2$d de %3$d ganadas</string>
+    <string name="recap_picked">Con uno de sus mejores picks: %1$d de %2$d ganadas</string>
+    <string name="recap_last">La última vez que jugaste</string>
+    <string name="news_bar">Barra de datos sobre el juego: Elo, récord de hoy y K/D</string>
+    <string name="news_ranked">Las cartas de jugador ya solo cuentan Competitivo</string>
+    <string name="news_record">Graba tus partidas mientras funciona el lector de draft</string>
+    <string name="news_recap">Mira cómo te fue en los drafts después de jugar</string>
+    <string name="reader_is_on">El lector de draft está activado</string>
+    <string name="reader_is_on_body">Empieza cuando se abre tu draft.</string>
+    <string name="reader_is_off">El lector de draft está desactivado</string>
+    <string name="reader_turn_off">Desactivar</string>
+    <string name="reader_asks">Android pide compartir la pantalla cada vez que se abre la burbuja.</string>
+    <string name="whynot_title">¿Qué te frenó?</string>
+    <string name="whynot_price">El precio</string>
+    <string name="whynot_what">No tengo claro qué incluye</string>
+    <string name="whynot_pay">No puedo pagar en Google Play</string>
+    <string name="whynot_later">Solo estaba mirando</string>
 </resources>

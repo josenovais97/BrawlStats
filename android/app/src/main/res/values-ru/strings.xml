@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Реакции: %1$s и ещё %2$d</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">Тир-лист ранговых боёв поверх игры</string>
+    <string name="tagline_short">Помощник драфта в ранговых боях</string>
     <string name="status_on">Пузырь включён</string>
     <string name="status_off">Пузырь выключен</string>
     <string name="status_perm">Нужно разрешение</string>
@@ -648,8 +648,6 @@
     <string name="start_title">Твои первые 3 дня</string>
     <string name="start_reward">Выполни все три и открой кольцо Новичка.</string>
     <string name="start_bubble">Используй пузырь в матче</string>
-    <string name="start_goal">Выбери дневную цель по победам</string>
-    <string name="start_share">Поделись карточкой ранга</string>
     <string name="start_claim">Забрать кольцо Новичка</string>
     <string name="start_claimed">Кольцо Новичка открыто. Оно уже на твоём пузыре.</string>
     <string name="start_hide">Скрыть</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d за неделю</string>
     <string name="card_down">−%1$d за неделю</string>
     <string name="card_same">Как на прошлой неделе</string>
-    <string name="card_from_log">По последним боям: %1$d</string>
-    <string name="card_few">Сыграй несколько матчей 3 на 3, и карта будет готова.</string>
+    <string name="card_few">Сыграй несколько ранговых боёв, и карта будет готова.</string>
     <string name="card_finish">Отделка карты</string>
     <string name="card_finish_body">Фольга движется вместе с телефоном. Друзья тоже её видят.</string>
     <string name="card_finish_get">Получить эти отделки</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Включить чтение драфта</string>
     <string name="lost_reader">Чтение драфта показывает лучшие пики прямо во время драфта.</string>
     <string name="onb_step1_row">Найди в списке, нажми и включи</string>
+    <string name="record_start">Записать</string>
+    <string name="record_stop">Остановить запись</string>
+    <string name="record_title">Записывай свои игры</string>
+    <string name="record_body">Сохраняет на телефон видео экрана с подсказками и звуком игры. Чтение драфта продолжает работать.</string>
+    <string name="record_explain">Android попросит разрешение записывать аудио и показывать весь экран. Записывается звук игры, микрофон не используется. Видео остаётся на телефоне. Всплывающие уведомления попадут в видео.</string>
+    <string name="record_on">Идёт запись. Удерживай пузырь, чтобы остановить.</string>
+    <string name="record_saved">Видео сохранено в галерее.</string>
+    <string name="record_failed">Не удалось сохранить видео.</string>
+    <string name="record_space">Недостаточно места для записи.</string>
+    <string name="bar_title">Панель статистики</string>
+    <string name="bar_body">Ранг, счёт и K/D поверх игры. Перетащи куда хочешь.</string>
+    <string name="bar_hide">Скрыть панель статистики</string>
+    <string name="bar_recording">Показывать при записи</string>
+    <string name="bar_recording_body">Твои цифры будут и на видео.</string>
+    <string name="bar_pick">Что показывать</string>
+    <string name="bar_note">После боя показывает изменение Эло, убийства и смерти. Во время драфта скрывается, если включено чтение драфта.</string>
+    <string name="reader_stopped">Чтение драфта остановилось. Нажми, чтобы запустить снова.</string>
+    <string name="start_daily">Пройди ежедневный вызов</string>
+    <string name="start_battle">Открой бой в Истории боёв</string>
+    <string name="recap_drafts">Чтение драфта: драфтов %1$d, побед %2$d из %3$d</string>
+    <string name="recap_picked">С одним из лучших пиков: побед %1$d из %2$d</string>
+    <string name="recap_last">Твоя последняя игра</string>
+    <string name="news_bar">Панель статистики поверх игры: Эло, счёт за сегодня и K/D</string>
+    <string name="news_ranked">Карточки игроков теперь учитывают только ранговые бои</string>
+    <string name="news_record">Записывай бои, пока работает чтение драфта</string>
+    <string name="news_recap">Смотри после игры, как прошли твои драфты</string>
+    <string name="reader_is_on">Чтение драфта включено</string>
+    <string name="reader_is_on_body">Начнётся, когда откроется драфт.</string>
+    <string name="reader_is_off">Чтение драфта выключено</string>
+    <string name="reader_turn_off">Выключить</string>
+    <string name="reader_asks">Android просит доступ к экрану при каждом запуске пузыря.</string>
+    <string name="whynot_title">Что тебя остановило?</string>
+    <string name="whynot_price">Цена</string>
+    <string name="whynot_what">Не до конца понятно, что я получу</string>
+    <string name="whynot_pay">Не могу оплатить в Google Play</string>
+    <string name="whynot_later">Просто смотрю</string>
 </resources>

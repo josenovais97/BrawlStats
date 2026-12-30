@@ -9,25 +9,32 @@ import net.brawlzone.bubble.Ui.grow
 /**
  * The first days' checklist on Home (1.47, owner 2026-12-02): three small
  * things for a new install, each one tap away: use the bubble in a match,
- * pick a daily win goal, share the rank card. All three unlock the Rookie
+ * play the daily puzzle, open a battle. All three unlock the Rookie
  * ring, which nothing else gives. Shown for the first week after install,
  * until the ring is claimed or the card is hidden.
+ *
+ * 2.7: the puzzle and the battle were the win goal and a shared card. Four in
+ * five who did either on their first day came back later (December 2026).
  */
 object Start {
     private const val PREFS = "brawlzone-start"
-    private const val KEY_SHARED = "shared"
+    private const val KEY_DAILY = "daily"
+    private const val KEY_BATTLE = "battle"
     private const val KEY_DONE = "done"
     private const val KEY_HIDDEN = "hidden"
     private const val SHOW_DAYS = 7L
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** Any share card sent (Share.send). */
-    fun noteShared(context: Context) = prefs(context).edit().putBoolean(KEY_SHARED, true).apply()
+    /** A daily puzzle finished (Daily.record). */
+    fun noteDaily(context: Context) = prefs(context).edit().putBoolean(KEY_DAILY, true).apply()
+
+    /** A battle opened from Battle History (BattleActivity). */
+    fun noteBattle(context: Context) = prefs(context).edit().putBoolean(KEY_BATTLE, true).apply()
 
     fun bubbleDone(context: Context) = Welcome.wasBubbleUsed(context)
-    fun goalDone(context: Context) = Goal.chosen(context)
-    fun shareDone(context: Context) = prefs(context).getBoolean(KEY_SHARED, false)
+    fun dailyDone(context: Context) = prefs(context).getBoolean(KEY_DAILY, false)
+    fun battleDone(context: Context) = prefs(context).getBoolean(KEY_BATTLE, false)
 
     fun claimed(context: Context) = prefs(context).getBoolean(KEY_DONE, false)
 
@@ -60,11 +67,8 @@ internal fun MainActivity.paintStart() {
     box.visibility = View.VISIBLE
     val tasks = listOf(
         Triple(getString(R.string.start_bubble), Start.bubbleDone(this)) { findViewById<View>(R.id.start).performClick() },
-        Triple(getString(R.string.start_goal), Start.goalDone(this)) {
-            selectTab(Tabs.SEASON)
-            pickGoal()
-        },
-        Triple(getString(R.string.start_share), Start.shareDone(this)) { Share.rank(this) },
+        Triple(getString(R.string.start_daily), Start.dailyDone(this)) { selectTab(Tabs.DAILY) },
+        Triple(getString(R.string.start_battle), Start.battleDone(this)) { selectTab(Tabs.FEED) },
     )
     val done = tasks.count { it.second }
     val card = Ui.card(this, 10)

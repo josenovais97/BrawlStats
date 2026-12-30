@@ -60,6 +60,7 @@ class BattleActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Start.noteBattle(this)
         Ads.loadBetween(this)
         tag = intent.getStringExtra(TAG) ?: ""
         val wanted = intent.getStringArrayExtra(GAMES).orEmpty().toSet()

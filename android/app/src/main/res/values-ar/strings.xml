@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">تفاعل: %1$s و%2$d آخرون</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">قائمة تصنيف المباريات المصنفة فوق لعبتك</string>
+    <string name="tagline_short">مساعد الاختيارات في المباريات المصنفة</string>
     <string name="status_on">الفقاعة تعمل</string>
     <string name="status_off">الفقاعة متوقفة</string>
     <string name="status_perm">يلزم إذن</string>
@@ -648,8 +648,6 @@
     <string name="start_title">أيامك الثلاثة الأولى</string>
     <string name="start_reward">أنجز الثلاثة لتفتح حلقة المبتدئ.</string>
     <string name="start_bubble">استخدم الفقاعة في مباراة</string>
-    <string name="start_goal">اختر هدف انتصارات يومي</string>
-    <string name="start_share">شارك بطاقة رتبتك</string>
     <string name="start_claim">احصل على حلقة المبتدئ</string>
     <string name="start_claimed">فُتحت حلقة المبتدئ. إنها على فقاعتك الآن.</string>
     <string name="start_hide">إخفاء</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d هذا الأسبوع</string>
     <string name="card_down">−%1$d هذا الأسبوع</string>
     <string name="card_same">مثل الأسبوع الماضي</string>
-    <string name="card_from_log">من آخر %1$d معركة</string>
-    <string name="card_few">العب بضع مباريات 3 ضد 3 وستكون البطاقة جاهزة.</string>
+    <string name="card_few">العب بضع مباريات مصنفة وستكون البطاقة جاهزة.</string>
     <string name="card_finish">مظهر البطاقة</string>
     <string name="card_finish_body">لمعان يتحرك مع هاتفك. أصدقاؤك يرونه أيضاً.</string>
     <string name="card_finish_get">احصل على هذه المظاهر</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">تشغيل قارئ الاختيارات</string>
     <string name="lost_reader">يعرض قارئ الاختيارات اختيارات أفضل أثناء الاختيار.</string>
     <string name="onb_step1_row">ابحث عن هذا في القائمة، ثم اضغط عليه وفعّله</string>
+    <string name="record_start">تسجيل</string>
+    <string name="record_stop">إيقاف التسجيل</string>
+    <string name="record_title">سجّل مبارياتك</string>
+    <string name="record_body">يحفظ فيديو لشاشتك على هاتفك، مع الاختيارات المقترحة وصوت اللعبة. ويستمر قارئ الدرافت في العمل.</string>
+    <string name="record_explain">سيطلب Android إذن تسجيل الصوت ومشاركة الشاشة كاملة. الصوت هو صوت اللعبة، وليس الميكروفون أبدًا. يبقى الفيديو على هاتفك. الإشعارات التي تظهر ستكون فيه.</string>
+    <string name="record_on">جارٍ التسجيل. اضغط مطولًا على الفقاعة للإيقاف.</string>
+    <string name="record_saved">تم حفظ الفيديو في معرض الصور.</string>
+    <string name="record_failed">تعذّر حفظ الفيديو.</string>
+    <string name="record_space">لا توجد مساحة كافية للتسجيل.</string>
+    <string name="bar_title">شريط الإحصائيات</string>
+    <string name="bar_body">رتبتك وسجلك ونسبة K/D فوق اللعبة. اسحبه إلى أي مكان.</string>
+    <string name="bar_hide">إخفاء شريط الإحصائيات</string>
+    <string name="bar_recording">إظهاره عند التسجيل</string>
+    <string name="bar_recording_body">أرقامك تظهر في الفيديو أيضًا.</string>
+    <string name="bar_pick">ما الذي يعرضه</string>
+    <string name="bar_note">بعد المباراة يعرض تغيّر الإيلو والقتلات ومرات الموت. ويختفي أثناء الاختيارات عندما يكون قارئ الاختيارات مفعّلًا.</string>
+    <string name="reader_stopped">توقف قارئ الاختيارات. اضغط لإعادة تشغيله.</string>
+    <string name="start_daily">أكمل تحديًا يوميًا</string>
+    <string name="start_battle">افتح مباراة في سجل المعارك</string>
+    <string name="recap_drafts">قارئ الاختيارات: عدد المرات %1$d، والفوز في %2$d من %3$d</string>
+    <string name="recap_picked">مع أحد أفضل اختياراته: الفوز في %1$d من %2$d</string>
+    <string name="recap_last">آخر مرة لعبت فيها</string>
+    <string name="news_bar">شريط إحصائيات فوق اللعبة: الإيلو وسجل اليوم وK/D</string>
+    <string name="news_ranked">بطاقات اللاعبين تحسب الآن المباريات المصنفة فقط</string>
+    <string name="news_record">سجّل مبارياتك بينما يعمل قارئ الاختيارات</string>
+    <string name="news_recap">شاهد نتائج اختياراتك بعد اللعب</string>
+    <string name="reader_is_on">قارئ الاختيارات يعمل</string>
+    <string name="reader_is_on_body">يبدأ عند فتح شاشة الاختيار.</string>
+    <string name="reader_is_off">قارئ الاختيارات متوقف</string>
+    <string name="reader_turn_off">إيقاف</string>
+    <string name="reader_asks">يطلب Android مشاركة الشاشة في كل مرة تبدأ فيها الفقاعة.</string>
+    <string name="whynot_title">ما الذي أوقفك؟</string>
+    <string name="whynot_price">السعر</string>
+    <string name="whynot_what">لست متأكدًا مما سأحصل عليه</string>
+    <string name="whynot_pay">لا أستطيع الدفع على Google Play</string>
+    <string name="whynot_later">أتصفح فقط</string>
 </resources>

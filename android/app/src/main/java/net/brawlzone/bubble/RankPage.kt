@@ -377,7 +377,9 @@ private fun MainActivity.rankUpCard(box: LinearLayout, me: Me.Data) {
             )
             if (season != null) addView(
                 Ui.row(this@rankUpCard, 16).apply {
-                    addView(BattleUi.stat(this@rankUpCard, R.drawable.fk_battles, getString(R.string.rankup_games, season.games), 13.5f))
+                    // 2.7: the same count as the season tiles under it: whoever counted more of the season (the site, for a phone that came mid-season).
+                    val site = SeasonData.last(this@rankUpCard, SeasonPages.NOW)?.takeIf { it.number == null || it.number == season.number }?.games ?: 0
+                    addView(BattleUi.stat(this@rankUpCard, R.drawable.fk_battles, getString(R.string.rankup_games, maxOf(season.games, site)), 13.5f))
                     season.best?.let { addView(BattleUi.stat(this@rankUpCard, R.drawable.fk_crown, it, 13.5f, if (gold) Supporter.GOLD else BattleUi.INK)) }
                 },
             )

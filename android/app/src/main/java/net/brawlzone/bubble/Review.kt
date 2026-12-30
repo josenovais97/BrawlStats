@@ -159,6 +159,12 @@ object Review {
         return Streak(first.win, run.size, first.at, run.last().at, run.reversed().map { it.bid }.filter { it > 0 })
     }
 
+    /** The elo the last look at the battle log came with (2.7, GameBar), or null. */
+    fun elo(context: Context): Int? {
+        val p = prefs(context)
+        return p.getInt(KEY_ELO, 0).takeIf { it > 0 && p.getString(KEY_TAG, null) == Account.tag(context) }
+    }
+
     /** Today's Ranked record on this phone and the elo moved since the day began (1.41). */
     data class Session(val wins: Int, val losses: Int, val elo: Int?)
 

@@ -7,7 +7,6 @@ import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.SwitchCompat
 import net.brawlzone.bubble.Ui.grow
 import kotlin.math.roundToInt
 
@@ -26,6 +25,9 @@ class ReaderActivity : AppCompatActivity() {
         /** The drafts the score is of. */
         private const val LATEST = 10
         private const val GOOD = 80
+        /** The page's own card: reading, or not. */
+        private val ON = 0xFF1B7A4B.toInt()
+        private val OFF = 0xFF5B2C9A.toInt()
 
         fun open(context: Context, from: String) = context.startActivity(Intent(context, ReaderActivity::class.java).putExtra(FROM, from))
     }
@@ -56,32 +58,119 @@ class ReaderActivity : AppCompatActivity() {
         super.onPause()
     }
 
+    /** The two halves of the page for a Supporter: the reader itself, and the drafts it read. */
+    private var onDrafts = false
+
     private fun paint() {
         val box = page.content
         box.removeAllViews()
-        val allowed = DraftReader.allowed(this)
-        box.addView(stage, gap(8))
-        box.addView(Ui.text(this, getString(R.string.reader_page_body), 15f), gap(14))
-        if (!DraftReader.supported()) {
-            box.addView(Ui.text(this, getString(R.string.reader_old_android), 14f, Ui.MUTED), gap(10))
-        } else if (!allowed) {
-            box.addView(Ui.button(this, getString(R.string.reader_get)) { SupporterActivity.open(this, "reader_page") }, gap(14))
+        if (!DraftReader.supported() || !DraftReader.allowed(this)) {
+            offer(box)
         } else {
-            box.addView(
-                Ui.button(this, getString(if (DraftReader.live) R.string.play_button else R.string.reader_turn_on)) { DraftReader.turnOn(this, "page") }, gap(14),
-            )
-            box.addView(Ui.text(this, getString(R.string.reader_how), 13f, Ui.MUTED), gap(8))
-            box.addView(
-                Ui.card(this, 14).apply {
-                    addView(switch(R.string.reader_strip, R.string.reader_strip_body, DraftReader.strip(this@ReaderActivity)) { DraftReader.setStrip(this@ReaderActivity, it) })
-                    addView(Ui.line(this@ReaderActivity))
-                    addView(switch(R.string.reader_own, R.string.reader_own_body, DraftReader.ownOnly(this@ReaderActivity)) { DraftReader.setOwnOnly(this@ReaderActivity, it) })
-                }, gap(14),
-            )
-            ranks(box)
+            tabs(box)
+            if (onDrafts) drafts(box) else reader(box)
         }
-        if (allowed) drafts(box)
         FeedView.gameType(this, box)
+    }
+
+    private fun tabs(box: LinearLayout) = box.addView(
+        Ui.row(this).apply {
+            background = Ui.rounded(context, Ui.TRACK, 14)
+            val p = Ui.px(context, 4)
+            setPadding(p, p, p, p)
+            for ((v, label) in listOf(false to R.string.reader_title, true to R.string.reader_drafts)) addView(
+                Ui.text(context, getString(label), 15f, if (onDrafts == v) getColor(R.color.brand_ink) else BattleUi.INK, bold = true, lines = 1).apply {
+                    gravity = Gravity.CENTER
+                    minHeight = Ui.px(context, 40)
+                    if (onDrafts == v) background = Ui.rounded(context, Ui.GOLD, 11, 0)
+                    isSelected = onDrafts == v
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener {
+                        if (onDrafts != v) {
+                            onDrafts = v
+                            page.scroll.scrollTo(0, 0)
+                            paint()
+                        }
+                    }
+                }.grow(),
+            )
+        }, gap(8),
+    )
+
+    private fun hero(box: LinearLayout, color: Int, title: String, body: String, below: Int) {
+        val (frame, column) = Ui.hero(this, color)
+        column.minimumHeight = Ui.px(this, 132)
+        column.gravity = Gravity.CENTER_VERTICAL
+        column.addView(Ui.text(this, title, 22f, bold = true))
+        column.addView(Ui.text(this, body, 14f, 0xFFE4EAFF.toInt()))
+        Ui.heroArt(this, frame, SeasonData.last(this, SeasonPages.NOW)?.hero, 150)
+        box.addView(frame, gap(below))
+    }
+
+    /** Not a Supporter, or a phone too old for it: what it does, at work, and the way to it. */
+    private fun offer(box: LinearLayout) {
+        val can = DraftReader.supported()
+        hero(box, OFF, getString(R.string.reader_title), getString(if (can) R.string.reader_page_body else R.string.reader_old_android), 8)
+        if (can) box.addView(Ui.button(this, getString(R.string.reader_get)) { SupporterActivity.open(this, "reader_page") }, gap(12))
+        box.addView(stage, gap(14))
+        if (can) box.addView(
+            flat {
+                addView(plainRow(R.drawable.fk_draft, getString(R.string.reader_strip), getString(R.string.reader_strip_body), null))
+                addView(plainRow(R.drawable.fk_player, getString(R.string.reader_own), getString(R.string.reader_own_body), null))
+                addView(plainRow(R.drawable.fk_eyes, getString(R.string.record_title), getString(R.string.record_body), null))
+            }, gap(12),
+        )
+    }
+
+    private fun reader(box: LinearLayout) {
+        val live = DraftReader.live && BubbleService.running
+        hero(
+            box, if (live) ON else OFF,
+            getString(if (live) R.string.reader_is_on else R.string.reader_is_off),
+            getString(if (live) R.string.reader_is_on_body else R.string.reader_page_body), 12,
+        )
+        box.addView(Ui.button(this, getString(if (live) R.string.play_button else R.string.reader_turn_on)) { DraftReader.turnOn(this, "page") }, gap(12))
+        if (live || DraftReader.wanted(this)) box.addView(
+            Ui.button(this, getString(R.string.reader_turn_off), gold = false) {
+                DraftReader.turnOff(this)
+                // The bubble's service does it, a moment later.
+                box.postDelayed({ if (!isFinishing) paint() }, 500)
+            }, gap(8),
+        )
+        if (!live) box.addView(Ui.text(this, getString(R.string.reader_asks), 13f, Ui.MUTED).apply { gravity = Gravity.CENTER }, gap(8))
+
+        val recording = DraftReader.recordingNow
+        box.addView(
+            homeGrid(
+                listOf(
+                    HomeTile(getString(R.string.record_title), getString(if (recording) R.string.record_stop else R.string.record_start), R.drawable.fk_eyes, 0xFFA3303F.toInt(), lit = recording) {
+                        DraftReader.record(this, "page")
+                        // Stopping is done by the bubble's service, a moment later.
+                        box.postDelayed({ if (!isFinishing) paint() }, 800)
+                    },
+                    HomeTile(getString(R.string.bar_title), "${getString(R.string.season_page_rank)}, ${getString(R.string.day_today)}, ${getString(R.string.kd)}", R.drawable.fk_podium, 0xFF1C6A8A.toInt()) {
+                        BarActivity.open(this, "reader")
+                    },
+                ),
+            ), gap(16),
+        )
+        box.addView(
+            flat {
+                addView(switchRow(R.drawable.fk_draft, getString(R.string.reader_strip), getString(R.string.reader_strip_body), DraftReader.strip(this@ReaderActivity)) { DraftReader.setStrip(this@ReaderActivity, it) })
+                addView(Ui.line(context))
+                addView(switchRow(R.drawable.fk_player, getString(R.string.reader_own), getString(R.string.reader_own_body), DraftReader.ownOnly(this@ReaderActivity)) { DraftReader.setOwnOnly(this@ReaderActivity, it) })
+            }, gap(12),
+        )
+        ranks(box)
+        // What it looks like, until they have seen it on a draft of their own.
+        if (DraftLog.all(this).isEmpty()) box.addView(stage, gap(12))
+    }
+
+    /** A card whose rows bring their own room. */
+    private fun flat(fill: LinearLayout.() -> Unit) = Ui.card(this, 0).apply {
+        setPadding(0, 0, 0, 0)
+        fill()
     }
 
     /** Whose matches the picks and bans come from. */
@@ -96,7 +185,7 @@ class ReaderActivity : AppCompatActivity() {
         }
         box.addView(
             Ui.card(this, 10).apply {
-                addView(Ui.text(context, getString(R.string.season_page_rank), 15.5f, bold = true))
+                addView(Ui.heading(context, R.drawable.fk_podium, getString(R.string.season_page_rank)))
                 addView(Ui.text(context, getString(R.string.reader_rank_body), 13f, Ui.MUTED))
                 addView(
                     Ui.strip(context, 8) {
@@ -110,34 +199,27 @@ class ReaderActivity : AppCompatActivity() {
 
     private fun gap(dp: Int) = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = Ui.px(this@ReaderActivity, dp) }
 
-    private fun switch(title: Int, body: Int, on: Boolean, change: (Boolean) -> Unit): View = Ui.row(this, 12).apply {
-        val s = SwitchCompat(this@ReaderActivity).apply {
-            isChecked = on
-            contentDescription = getString(title)
-            setOnCheckedChangeListener { _, v -> change(v) }
-        }
-        addView(
-            Ui.column(this@ReaderActivity, 2).apply {
-                addView(Ui.text(this@ReaderActivity, getString(title), 15.5f, bold = true))
-                addView(Ui.text(this@ReaderActivity, getString(body), 13f, Ui.MUTED))
-            }.grow(),
-        )
-        addView(s)
-        isClickable = true
-        setOnClickListener { s.toggle() }
-    }
-
     // ---------------------------------------------------------------- the drafts read
 
     private fun drafts(box: LinearLayout) {
         val rows = DraftLog.all(this)
-        box.addView(Ui.heading(this, R.drawable.fk_draft, getString(R.string.reader_drafts)), gap(20))
         if (rows.isEmpty()) {
-            box.addView(Ui.text(this, getString(R.string.reader_drafts_none), 14f, Ui.MUTED), gap(6))
+            box.addView(flat { addView(plainRow(R.drawable.fk_draft, getString(R.string.reader_drafts), getString(R.string.reader_drafts_none), null)) }, gap(12))
             return
         }
         val battles = Tally.battles(this, Account.tag(this))
         val ended = rows.map { it to DraftLog.won(it, battles) }
+        // 2.7: the last time they played, in two lines.
+        val all = Brawlers.all(this).associateBy { it.id }
+        val guide = MapGuide.last(this, DraftReader.rank(this))
+        scores(box, ended, guide)
+        val last = DraftLog.recapLines(this, DraftLog.recap(DraftLog.latest(rows), battles))
+        if (last.isNotEmpty()) box.addView(
+            Ui.card(this, 6).apply {
+                addView(Ui.caption(context, getString(R.string.recap_last)))
+                for ((i, l) in last.withIndex()) addView(Ui.text(context, l, 15f, if (i == 0) BattleUi.INK else BattleUi.WIN, bold = true))
+            }, gap(10),
+        )
         // Only with enough games on both sides does this say anything.
         val with = ended.filter { it.first.followed == true && it.second != null }
         val without = ended.filter { it.first.followed == false && it.second != null }
@@ -148,11 +230,10 @@ class ReaderActivity : AppCompatActivity() {
                 addView(Ui.tile(this@ReaderActivity, share(without), getString(R.string.reader_without)).grow())
             }, gap(10),
         )
-        val all = Brawlers.all(this).associateBy { it.id }
-        val guide = MapGuide.last(this, DraftReader.rank(this))
-        scores(box, ended, guide)
         for ((r, won) in ended.take(SHOWN)) box.addView(
             Ui.card(this, 8).apply {
+                // Won or lost at a glance, on the card's edge.
+                if (won != null) background = Ui.rounded(context, if (won) 0xFF1C3F4E.toInt() else 0xFF3A2650.toInt(), 18, 2, if (won) BattleUi.WIN else BattleUi.LOSE)
                 addView(
                     Ui.row(this@ReaderActivity, 8).apply {
                         addView(Ui.text(this@ReaderActivity, guide?.map(r.map)?.name ?: r.map, 15f, bold = true, lines = 1).grow())
@@ -185,19 +266,14 @@ class ReaderActivity : AppCompatActivity() {
         if (scored.size < 3) return
         fun mean(l: List<Pair<DraftLog.Row, Boolean?>>) = l.sumOf { it.first.score!! } / l.size.toDouble()
         val now = mean(scored.take(LATEST)).roundToInt()
+        val (frame, column) = Ui.hero(this, if (now >= GOOD) ON else 0xFF7A5A12.toInt())
+        column.addView(Ui.text(this, getString(R.string.score_title), 15f, bold = true))
+        column.addView(Ui.text(this, now.toString(), 46f, bold = true, lines = 1))
+        column.addView(Ui.text(this, getString(R.string.score_body), 13f, 0xFFE4EAFF.toInt()))
+        Ui.heroArt(this, frame, SeasonData.last(this, SeasonPages.NOW)?.hero, 150)
+        box.addView(frame, gap(12))
         box.addView(
             Ui.card(this, 10).apply {
-                addView(
-                    Ui.row(context, 12).apply {
-                        addView(Ui.text(context, now.toString(), 40f, if (now >= GOOD) BattleUi.WIN else Ui.GOLD, bold = true, lines = 1))
-                        addView(
-                            Ui.column(context, 2).apply {
-                                addView(Ui.text(context, getString(R.string.score_title), 17f, bold = true))
-                                addView(Ui.text(context, getString(R.string.score_body), 13f, Ui.MUTED))
-                            }.grow(),
-                        )
-                    },
-                )
                 // Against the ones before, once there are as many.
                 val before = scored.drop(LATEST)
                 if (before.size >= ENOUGH) {
@@ -207,12 +283,12 @@ class ReaderActivity : AppCompatActivity() {
                 val lost = ended.filter { it.second == false }
                 if (lost.size >= ENOUGH) {
                     val draft = lost.count { it.first.chance < 0.5 }
-                    addView(Ui.line(context))
+                    if (childCount > 0) addView(Ui.line(context))
                     addView(Ui.text(context, getString(R.string.score_lost, lost.size, draft, lost.size - draft), 14f))
                 }
                 val maps = scored.groupBy { it.first.map }.filterValues { it.size >= 2 }.mapValues { mean(it.value).roundToInt() }.entries.sortedBy { it.value }.filter { it.value < GOOD }.take(3)
                 if (maps.isNotEmpty()) {
-                    addView(Ui.line(context))
+                    if (childCount > 0) addView(Ui.line(context))
                     addView(Ui.caption(context, getString(R.string.score_maps)))
                     for ((map, n) in maps) addView(
                         Ui.row(context, 8).apply {
@@ -221,6 +297,7 @@ class ReaderActivity : AppCompatActivity() {
                         },
                     )
                 }
+                if (childCount == 0) visibility = View.GONE
             }, gap(10),
         )
     }

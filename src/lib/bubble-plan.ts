@@ -3,6 +3,7 @@ import { PLAN_EN, PLAN_TEXT, type PlanText } from '@/lib/bubble-plan-text';
 import { fill } from '@/lib/bubble-ui-en';
 import { formatNumber } from '@/lib/format';
 import { MAX_POWER_LEVEL } from '@/lib/progression';
+import { SITE_URL } from '@/lib/site';
 import type { RosterPlan } from '@/lib/roster-optimizer';
 
 /**
@@ -80,6 +81,8 @@ function baseline({ t }: Voice, covered: number, modes: number, banSafe: number)
     : fill(t.allSafe, { modes });
 }
 
+const absolute = (url: string) => (url.startsWith('http') ? url : `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`);
+
 /**
  * Null when there is nothing worth drawing a card for.
  *
@@ -141,7 +144,8 @@ export function bubblePlan({
     steps: plan.steps.map((step) => ({
       brawlerId: step.brawlerId,
       name: name(step.name),
-      icon: brawlerIconUrl(step.brawlerId),
+      // Fan Kit icons are site paths; the app cannot open a path, only an address.
+      icon: absolute(brawlerIconUrl(step.brawlerId)),
       detail: fill(t.detail, {
         from: step.power,
         to: MAX_POWER_LEVEL,

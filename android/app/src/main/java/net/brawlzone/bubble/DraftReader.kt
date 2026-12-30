@@ -61,6 +61,12 @@ class DraftReader(
         fun hideOverlays(hide: Boolean)
         /** The reader's state changed (the bubble's mark). */
         fun onStatus(status: Status)
+        /** 2.7: Android ended the reading by itself. */
+        fun onLost()
+        /** 2.7: a video started ([on]) or ended. */
+        fun onRecording(on: Boolean)
+        /** 2.7: how a video ended: in the gallery, or not; null when there was no room to start. */
+        fun onRecorded(saved: Boolean?)
         /** 2.5: the draft on the screen now, for the strip of picks in the game; null when it is gone. */
         fun onBoard(board: Board?)
     }
@@ -123,6 +129,7 @@ class DraftReader(
         const val ACTION_GRANTED = "net.brawlzone.bubble.READER_GRANTED"
         const val ACTION_DENIED = "net.brawlzone.bubble.READER_DENIED"
         const val ACTION_TURN_ON = "net.brawlzone.bubble.READER_ON"
+        const val ACTION_TURN_OFF = "net.brawlzone.bubble.READER_OFF"
 
         /** 2.6: turned on from a page of the app: the game opens once Android's question is answered yes. */
         @Volatile
@@ -147,6 +154,36 @@ class DraftReader(
             runCatching { activity.startForegroundService(Intent(activity, BubbleService::class.java).setAction(ACTION_TURN_ON)) }
                 .onFailure { playAfter = false }
         }
+
+        /** 2.7: off from the app's own page; until then only the Draft tab over the game could. */
+        fun turnOff(context: Context) {
+            prefs(context).edit().putBoolean(KEY_ON, false).apply()
+            // With the bubble down there is no session to end.
+            if (BubbleService.running) runCatching { context.startService(Intent(context, BubbleService::class.java).setAction(ACTION_TURN_OFF)) }
+        }
+
+        /** 2.7: starts a video from the app, the way turnOn starts the reader; or ends the one going. */
+        fun record(activity: android.app.Activity, from: String) {
+            if (!allowed(activity)) return
+            Stats.event(activity, "app_record_tap", mapOf("from" to from, "on" to recordingNow))
+            if (!recordingNow && !android.provider.Settings.canDrawOverlays(activity)) {
+                OverlayAsk.open(activity) { record(activity, from) }
+                return
+            }
+            playAfter = !recordingNow
+            runCatching { activity.startForegroundService(Intent(activity, BubbleService::class.java).setAction(ACTION_RECORD)) }
+                .onFailure { playAfter = false }
+        }
+
+        /** A video is being made now (2.7). */
+        @Volatile
+        var recordingNow = false
+            private set
+
+        const val ACTION_RECORD = "net.brawlzone.bubble.RECORD"
+        /** On the consent screen: this session is for a video. On its answer: the whole screen is shared. */
+        const val EXTRA_RECORD = "record"
+        const val EXTRA_WHOLE = "whole"
         const val EXTRA_CODE = "code"
         const val EXTRA_DATA = "data"
 
@@ -446,9 +483,70 @@ class DraftReader(
         askNow()
     }
 
+    // ---- recording (2.7) ----------------------------------------------------
+
+    /** Record, or stop: the bubble's menu, the notification and the app all come here. */
+    fun toggleRecord() {
+        val s = session
+        // On its way: a second tap is the same wish.
+        if (s?.starting == true) return
+        if (s?.recording == true) {
+            playAfter = false
+            s.stopRecording()
+            recordingEnded()
+            return
+        }
+        if (!allowed(context) || consentPending) return
+        if (!ScreenRecorder.hasRoom()) {
+            playAfter = false
+            host.onRecorded(null)
+            return
+        }
+        // A session that shares one app only would leave the picks out of the video, and
+        // one without the sound permission would be silent: both need a new question.
+        if (s?.live == true && s.whole && ScreenRecorder.canHear(context)) {
+            startRecording()
+            return
+        }
+        quickLosses = 0
+        askNow(record = true)
+    }
+
+    /** The test build's: the system's end of the session, without waiting for the system. */
+    fun testLose() {
+        session?.testLose()
+    }
+
+    private fun startRecording() {
+        val s = session ?: return
+        s.record(
+            onStarted = { ok ->
+                if (ok) {
+                    recordingNow = true
+                    Stats.event(context, "app_record_start", mapOf("sound" to ScreenRecorder.canHear(context)))
+                    host.onRecording(true)
+                } else {
+                    host.onRecorded(false)
+                }
+            },
+            onDone = { uri ->
+                Stats.event(context, "app_record_end", mapOf("saved" to (uri != null)))
+                // Broken off by itself (a full phone): the bubble still says it is recording.
+                if (session?.recording != true) recordingEnded()
+                host.onRecorded(uri != null)
+            },
+        )
+    }
+
+    private fun recordingEnded() {
+        if (!recordingNow) return
+        recordingNow = false
+        host.onRecording(false)
+    }
+
     /** Android's question, unless a session is up or the question is already showing. */
-    fun askNow() {
-        if (!allowed(context) || session?.live == true || consentPending) return
+    fun askNow(record: Boolean = false) {
+        if (!allowed(context) || (session?.live == true && !record) || consentPending) return
         if (quickLosses >= 2) {
             Log.w(TAG, "two sessions died at once; not asking again this time")
             setStatus(Status.STOPPED)
@@ -461,26 +559,35 @@ class DraftReader(
         // the answer comes back, whatever it is.
         host.hideOverlays(true)
         val ok = runCatching {
-            context.startActivity(Intent(context, ReaderConsentActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            context.startActivity(Intent(context, ReaderConsentActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(EXTRA_RECORD, record))
         }.onFailure { Log.w(TAG, "consent screen did not start", it) }.isSuccess
         if (!ok) {
             consentPending = false
             host.hideOverlays(false)
-            setStatus(Status.STOPPED)
+            setStatus(if (session?.live == true) Status.WAITING else Status.STOPPED)
             return
         }
-        main.postDelayed({
-            if (consentPending) {
-                consentPending = false
-                host.hideOverlays(false)
-                if (session?.live != true) setStatus(Status.STOPPED)
-            }
-        }, CONSENT_TIMEOUT_MS)
+        main.removeCallbacks(noAnswer)
+        main.postDelayed(noAnswer, CONSENT_TIMEOUT_MS)
+    }
+
+    /**
+     * No answer came back. One timer, started over by every question: the
+     * first question's used to run out during the second, and a video asked
+     * for within a minute of the bubble's start was dropped without a word.
+     */
+    private val noAnswer = Runnable {
+        if (consentPending) {
+            consentPending = false
+            host.hideOverlays(false)
+            setStatus(if (session?.live == true) Status.WAITING else Status.STOPPED)
+        }
     }
 
     /** The answer came back yes (ReaderConsentActivity, through the service). */
     fun onGranted(intent: Intent) {
         consentPending = false
+        main.removeCallbacks(noAnswer)
         host.hideOverlays(false)
         val code = intent.getIntExtra(EXTRA_CODE, 0)
         val data: Intent? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -502,6 +609,7 @@ class DraftReader(
         session?.retire()
         session = null
         val s = ScreenScan(context, main, ++sessions)
+        s.whole = intent.getBooleanExtra(EXTRA_WHOLE, false)
         s.onLost = { lost -> if (session === lost) onLost(lost) }
         val (w, h, dpi) = host.screen()
         if (!s.start(code, data, w, h, dpi)) {
@@ -522,12 +630,15 @@ class DraftReader(
         Stats.event(context, "app_reader_session")
         prepareSoon()
         startLoop()
+        // Asked for a video: the answer says so itself, however long it took.
+        if (intent.getBooleanExtra(EXTRA_RECORD, false)) startRecording()
     }
 
     fun onDenied() {
         consentPending = false
+        main.removeCallbacks(noAnswer)
         host.hideOverlays(false)
-        if (session?.live != true) setStatus(Status.STOPPED)
+        setStatus(if (session?.live == true) Status.WAITING else Status.STOPPED)
     }
 
     private fun onLost(lost: ScreenScan) {
@@ -536,14 +647,19 @@ class DraftReader(
         Log.i(TAG, "session ${lost.id} ended by the system after ${alive}ms")
         session = null
         running = false
+        recordingEnded()
         report("system")
         host.foreground(false)
         setStatus(Status.STOPPED)
+        host.onLost()
     }
 
     /** Ends the session on our side (turned off, the bubble closing). */
     fun stop(next: Status = Status.OFF) {
         running = false
+        // The bubble closing takes the process with it: the file has to be closed first.
+        session?.stopRecording(waitMs = 2_500)
+        recordingEnded()
         session?.retire()
         val had = session != null
         session = null

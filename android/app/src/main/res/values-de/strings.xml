@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Reaktionen: %1$s und %2$d weitere</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">Die Ranked-Tierlist über deinem Spiel</string>
+    <string name="tagline_short">Ranked-Draft-Helfer</string>
     <string name="status_on">Bubble an</string>
     <string name="status_off">Bubble aus</string>
     <string name="status_perm">Berechtigung fehlt</string>
@@ -648,8 +648,6 @@
     <string name="start_title">Deine ersten 3 Tage</string>
     <string name="start_reward">Schaff alle drei und schalte den Neuling-Ring frei.</string>
     <string name="start_bubble">Nutze die Bubble in einem Match</string>
-    <string name="start_goal">Wähle ein tägliches Siegziel</string>
-    <string name="start_share">Teile deine Rangkarte</string>
     <string name="start_claim">Neuling-Ring holen</string>
     <string name="start_claimed">Neuling-Ring freigeschaltet. Er ist jetzt an deiner Bubble.</string>
     <string name="start_hide">Ausblenden</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d diese Woche</string>
     <string name="card_down">−%1$d diese Woche</string>
     <string name="card_same">Wie letzte Woche</string>
-    <string name="card_from_log">Aus den letzten %1$d Kämpfen</string>
-    <string name="card_few">Spiel ein paar 3-gegen-3-Matches, dann ist die Karte fertig.</string>
+    <string name="card_few">Spiel ein paar Ranked-Matches, dann ist die Karte fertig.</string>
     <string name="card_finish">Karten-Finish</string>
     <string name="card_finish_body">Folie, die sich mit deinem Handy bewegt. Freunde sehen sie auch.</string>
     <string name="card_finish_get">Diese Finishes holen</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Draft-Leser einschalten</string>
     <string name="lost_reader">Der Draft-Leser zeigt dir bessere Picks, während du draftest.</string>
     <string name="onb_step1_row">Such das in der Liste, tippe darauf und schalte es ein</string>
+    <string name="record_start">Aufnehmen</string>
+    <string name="record_stop">Aufnahme beenden</string>
+    <string name="record_title">Nimm deine Spiele auf</string>
+    <string name="record_body">Speichert ein Video deines Bildschirms auf dem Handy, mit den Picks und dem Ton des Spiels. Der Draft-Leser läuft weiter.</string>
+    <string name="record_explain">Android fragt, ob Audio aufgenommen und der ganze Bildschirm geteilt werden darf. Das Audio ist der Ton des Spiels, nie dein Mikrofon. Das Video bleibt auf deinem Handy. Benachrichtigungen, die aufpoppen, sind darin zu sehen.</string>
+    <string name="record_on">Aufnahme läuft. Halte die Blase gedrückt, um sie zu beenden.</string>
+    <string name="record_saved">Video in deiner Galerie gespeichert.</string>
+    <string name="record_failed">Das Video konnte nicht gespeichert werden.</string>
+    <string name="record_space">Nicht genug freier Speicher für die Aufnahme.</string>
+    <string name="bar_title">Werte-Leiste</string>
+    <string name="bar_body">Rang, Bilanz und K/D über dem Spiel. Zieh sie, wohin du willst.</string>
+    <string name="bar_hide">Werte-Leiste ausblenden</string>
+    <string name="bar_recording">Beim Aufnehmen anzeigen</string>
+    <string name="bar_recording_body">Deine Werte sind auch im Video.</string>
+    <string name="bar_pick">Was sie zeigt</string>
+    <string name="bar_note">Nach einem Match zeigt sie Elo-Änderung, Kills und Tode. Im Draft ist sie weg, solange der Draft-Leser an ist.</string>
+    <string name="reader_stopped">Draft-Leser gestoppt. Tippen zum Neustarten.</string>
+    <string name="start_daily">Schließ eine Tages-Challenge ab</string>
+    <string name="start_battle">Öffne ein Match im Kampfverlauf</string>
+    <string name="recap_drafts">Draft-Leser: %1$d Drafts gelesen, %2$d von %3$d gewonnen</string>
+    <string name="recap_picked">Mit einem der besten Picks: %1$d von %2$d gewonnen</string>
+    <string name="recap_last">Als du zuletzt gespielt hast</string>
+    <string name="news_bar">Werte-Leiste über dem Spiel: Elo, Bilanz von heute und K/D</string>
+    <string name="news_ranked">Spielerkarten zählen jetzt nur noch Ranked</string>
+    <string name="news_record">Nimm deine Matches auf, während der Draft-Leser läuft</string>
+    <string name="news_recap">Sieh nach dem Spielen, wie deine Drafts liefen</string>
+    <string name="reader_is_on">Der Draft-Leser ist an</string>
+    <string name="reader_is_on_body">Er startet, sobald dein Draft beginnt.</string>
+    <string name="reader_is_off">Der Draft-Leser ist aus</string>
+    <string name="reader_turn_off">Ausschalten</string>
+    <string name="reader_asks">Android fragt bei jedem Start der Bubble, ob du deinen Bildschirm teilst.</string>
+    <string name="whynot_title">Was hat dich abgehalten?</string>
+    <string name="whynot_price">Der Preis</string>
+    <string name="whynot_what">Ich weiß nicht genau, was ich bekomme</string>
+    <string name="whynot_pay">Ich kann bei Google Play nicht bezahlen</string>
+    <string name="whynot_later">Ich schaue nur</string>
 </resources>

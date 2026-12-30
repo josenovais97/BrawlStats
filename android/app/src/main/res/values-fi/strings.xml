@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Reagoivat: %1$s ja %2$d muuta</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">Rankattujen tier-lista pelin päällä</string>
+    <string name="tagline_short">Rankattujen draft-apuri</string>
     <string name="status_on">Kupla päällä</string>
     <string name="status_off">Kupla pois</string>
     <string name="status_perm">Lupa puuttuu</string>
@@ -648,8 +648,6 @@
     <string name="start_title">Ensimmäiset 3 päivääsi</string>
     <string name="start_reward">Tee kaikki kolme ja avaa Tulokas-rengas.</string>
     <string name="start_bubble">Käytä kuplaa ottelussa</string>
-    <string name="start_goal">Valitse päivittäinen voittotavoite</string>
-    <string name="start_share">Jaa tasokorttisi</string>
     <string name="start_claim">Lunasta Tulokas-rengas</string>
     <string name="start_claimed">Tulokas-rengas avattu. Se on nyt kuplassasi.</string>
     <string name="start_hide">Piilota</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d tällä viikolla</string>
     <string name="card_down">−%1$d tällä viikolla</string>
     <string name="card_same">Sama kuin viime viikolla</string>
-    <string name="card_from_log">Viimeisistä taisteluista: %1$d</string>
-    <string name="card_few">Pelaa muutama 3v3-peli, niin kortti on valmis.</string>
+    <string name="card_few">Pelaa muutama rankattu ottelu, niin kortti on valmis.</string>
     <string name="card_finish">Kortin pinta</string>
     <string name="card_finish_body">Folio, joka liikkuu puhelimen mukana. Kaveritkin näkevät sen.</string>
     <string name="card_finish_get">Hanki nämä pinnat</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Käynnistä draftin lukija</string>
     <string name="lost_reader">Draftin lukija näyttää parempia valintoja draftin aikana.</string>
     <string name="onb_step1_row">Etsi tämä luettelosta, napauta ja ota käyttöön</string>
+    <string name="record_start">Tallenna</string>
+    <string name="record_stop">Lopeta tallennus</string>
+    <string name="record_title">Tallenna pelisi</string>
+    <string name="record_body">Tallentaa puhelimeesi videon näytöstä, valintojen ja pelin äänen kanssa. Draftin lukija toimii koko ajan.</string>
+    <string name="record_explain">Android pyytää lupaa tallentaa ääntä ja jakaa koko näytön. Ääni on pelin ääni, ei koskaan mikrofonisi. Video pysyy puhelimessasi. Näytölle tulevat ilmoitukset näkyvät videossa.</string>
+    <string name="record_on">Tallennetaan. Lopeta pitämällä kuplaa painettuna.</string>
+    <string name="record_saved">Video tallennettu galleriaan.</string>
+    <string name="record_failed">Videota ei voitu tallentaa.</string>
+    <string name="record_space">Vapaa tila ei riitä tallennukseen.</string>
+    <string name="bar_title">Tilastopalkki</string>
+    <string name="bar_body">Rankkisi, tuloksesi ja K/D pelin päällä. Vedä se minne haluat.</string>
+    <string name="bar_hide">Piilota tilastopalkki</string>
+    <string name="bar_recording">Näytä, kun tallennan</string>
+    <string name="bar_recording_body">Lukusi näkyvät myös videolla.</string>
+    <string name="bar_pick">Mitä se näyttää</string>
+    <string name="bar_note">Ottelun jälkeen se näyttää Elo-muutoksen, tapot ja kuolemat. Se piiloutuu drafteissa, kun draftin lukija on päällä.</string>
+    <string name="reader_stopped">Draftin lukija pysähtyi. Käynnistä uudelleen napauttamalla.</string>
+    <string name="start_daily">Ratkaise päivän haaste</string>
+    <string name="start_battle">Avaa ottelu Taisteluhistoriasta</string>
+    <string name="recap_drafts">Draftin lukija: draftteja %1$d, voittoja %2$d/%3$d</string>
+    <string name="recap_picked">Yhdellä parhaista valinnoista: voittoja %1$d/%2$d</string>
+    <string name="recap_last">Kun viimeksi pelasit</string>
+    <string name="news_bar">Tilastopalkki pelin päällä: Elo, päivän tulos ja K/D</string>
+    <string name="news_ranked">Pelaajakortit laskevat nyt vain rankatut ottelut</string>
+    <string name="news_record">Tallenna ottelusi, kun draftin lukija toimii</string>
+    <string name="news_recap">Katso pelin jälkeen, miten draftisi menivät</string>
+    <string name="reader_is_on">Draftin lukija on päällä</string>
+    <string name="reader_is_on_body">Se aloittaa, kun draftisi avautuu.</string>
+    <string name="reader_is_off">Draftin lukija on pois päältä</string>
+    <string name="reader_turn_off">Sammuta</string>
+    <string name="reader_asks">Android pyytää jakamaan näytön aina, kun kupla käynnistyy.</string>
+    <string name="whynot_title">Mikä sai sinut pysähtymään?</string>
+    <string name="whynot_price">Hinta</string>
+    <string name="whynot_what">En ole varma, mitä saan</string>
+    <string name="whynot_pay">En voi maksaa Google Playssa</string>
+    <string name="whynot_later">Katselen vain</string>
 </resources>

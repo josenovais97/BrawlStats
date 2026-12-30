@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">Reakcje: %1$s i %2$d innych</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">Tier lista rankingowa nad twoją grą</string>
+    <string name="tagline_short">Pomocnik draftu w trybie rankingowym</string>
     <string name="status_on">Bańka włączona</string>
     <string name="status_off">Bańka wyłączona</string>
     <string name="status_perm">Potrzebne uprawnienie</string>
@@ -648,8 +648,6 @@
     <string name="start_title">Twoje pierwsze 3 dni</string>
     <string name="start_reward">Zrób wszystkie trzy i odblokuj pierścień Nowicjusza.</string>
     <string name="start_bubble">Użyj bańki w meczu</string>
-    <string name="start_goal">Wybierz dzienny cel wygranych</string>
-    <string name="start_share">Udostępnij kartę rangi</string>
     <string name="start_claim">Odbierz pierścień Nowicjusza</string>
     <string name="start_claimed">Pierścień Nowicjusza odblokowany. Jest już na twojej bańce.</string>
     <string name="start_hide">Ukryj</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d w tym tygodniu</string>
     <string name="card_down">−%1$d w tym tygodniu</string>
     <string name="card_same">Tak jak tydzień temu</string>
-    <string name="card_from_log">Z ostatnich walk: %1$d</string>
-    <string name="card_few">Zagraj kilka meczów 3 na 3 i karta będzie gotowa.</string>
+    <string name="card_few">Zagraj kilka meczów rankingowych i karta będzie gotowa.</string>
     <string name="card_finish">Wykończenie karty</string>
     <string name="card_finish_body">Folia, która porusza się z telefonem. Znajomi też ją widzą.</string>
     <string name="card_finish_get">Zdobądź te wykończenia</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">Włącz czytnik draftu</string>
     <string name="lost_reader">Czytnik draftu pokazuje lepsze wybory w trakcie draftu.</string>
     <string name="onb_step1_row">Znajdź to na liście, dotknij i włącz</string>
+    <string name="record_start">Nagraj</string>
+    <string name="record_stop">Zatrzymaj nagrywanie</string>
+    <string name="record_title">Nagrywaj swoje mecze</string>
+    <string name="record_body">Zapisuje na telefonie wideo z ekranu, z podpowiedziami i dźwiękiem gry. Czytnik draftu dalej działa.</string>
+    <string name="record_explain">Android zapyta o nagrywanie dźwięku i udostępnienie całego ekranu. Nagrywany jest dźwięk gry, nigdy mikrofon. Wideo zostaje na telefonie. Powiadomienia, które się pojawią, będą na nagraniu.</string>
+    <string name="record_on">Nagrywanie. Przytrzymaj dymek, aby zatrzymać.</string>
+    <string name="record_saved">Wideo zapisane w galerii.</string>
+    <string name="record_failed">Nie udało się zapisać wideo.</string>
+    <string name="record_space">Za mało wolnego miejsca, aby nagrywać.</string>
+    <string name="bar_title">Pasek statystyk</string>
+    <string name="bar_body">Twoja ranga, bilans i K/D nad grą. Przeciągnij go, gdzie chcesz.</string>
+    <string name="bar_hide">Ukryj pasek statystyk</string>
+    <string name="bar_recording">Pokaż, gdy nagrywam</string>
+    <string name="bar_recording_body">Twoje liczby będą też na filmie.</string>
+    <string name="bar_pick">Co pokazuje</string>
+    <string name="bar_note">Po meczu pokazuje zmianę Elo, zabójstwa i śmierci. Znika w draftach, gdy czytnik draftu jest włączony.</string>
+    <string name="reader_stopped">Czytnik draftu się zatrzymał. Dotknij, aby uruchomić go ponownie.</string>
+    <string name="start_daily">Ukończ wyzwanie dnia</string>
+    <string name="start_battle">Otwórz mecz w Historii bitew</string>
+    <string name="recap_drafts">Czytnik draftu: drafty: %1$d, wygrane: %2$d z %3$d</string>
+    <string name="recap_picked">Z jednym z najlepszych picków: wygrane: %1$d z %2$d</string>
+    <string name="recap_last">Twoja ostatnia gra</string>
+    <string name="news_bar">Pasek statystyk nad grą: Elo, dzisiejszy bilans i K/D</string>
+    <string name="news_ranked">Karty gracza liczą teraz tylko mecze rankingowe</string>
+    <string name="news_record">Nagrywaj mecze, gdy działa czytnik draftu</string>
+    <string name="news_recap">Zobacz po grze, jak poszły twoje drafty</string>
+    <string name="reader_is_on">Czytnik draftu jest włączony</string>
+    <string name="reader_is_on_body">Zaczyna, gdy otworzy się draft.</string>
+    <string name="reader_is_off">Czytnik draftu jest wyłączony</string>
+    <string name="reader_turn_off">Wyłącz</string>
+    <string name="reader_asks">Android prosi o udostępnienie ekranu przy każdym uruchomieniu bańki.</string>
+    <string name="whynot_title">Co cię powstrzymało?</string>
+    <string name="whynot_price">Cena</string>
+    <string name="whynot_what">Nie wiem dokładnie, co dostanę</string>
+    <string name="whynot_pay">Nie mogę zapłacić w Google Play</string>
+    <string name="whynot_later">Tylko oglądam</string>
 </resources>

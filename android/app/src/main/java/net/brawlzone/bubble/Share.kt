@@ -287,6 +287,5 @@ object Share {
         send.clipData = ClipData.newRawUri("", uri)
         runCatching { activity.startActivity(Intent.createChooser(send, null)) }
         // 1.47: one of the first days' three things (Start).
-        Start.noteShared(activity)
     }
 }

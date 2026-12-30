@@ -162,6 +162,27 @@ test('an account with a hole gets a step that names what the coins buy', () => {
   assert.match(out.steps[0].icon, /^https:\/\/\S+\/4\.png$/);
 });
 
+test('a Fan Kit icon arrives as a full address', async () => {
+  const { bubblePlan } = await import('@/lib/bubble-plan');
+  const { fankitIcon } = await import('@/lib/fankit-icons');
+  const path = fankitIcon(16000000);
+  assert.ok(path?.startsWith('/'), 'the Fan Kit index holds site paths');
+  const out = bubblePlan({
+    plan: {
+      steps: [{ brawlerId: 16000000, name: 'SHELLY', power: 9, coins: 2925, covers: ['Gem Grab'], secures: [] }],
+      totalCoins: 2925,
+      modes: 2,
+      coveredBefore: 1,
+      coveredAfter: 2,
+      banSafeBefore: 0,
+      banSafeAfter: 0,
+      readiness: [],
+    },
+    coverage: { covered: 1, banSafe: 0, modes: 2 },
+  });
+  assert.match(out?.steps[0]?.icon ?? '', /^https:\/\/\S+\/fankit\/icon\//);
+});
+
 /*
  * The other languages (app 1.28). A template that lost a placeholder ships a
  * sentence with a hole in it and cannot be patched in the app, so every one is

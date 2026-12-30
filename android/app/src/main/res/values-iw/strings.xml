@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">תגובות: %1$s ועוד %2$d</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">רשימת הדירוג של משחקי הדירוג מעל המשחק</string>
+    <string name="tagline_short">עוזר דראפט למשחקי דירוג</string>
     <string name="status_on">הבועה פועלת</string>
     <string name="status_off">הבועה כבויה</string>
     <string name="status_perm">נדרשת הרשאה</string>
@@ -648,8 +648,6 @@
     <string name="start_title">3 הימים הראשונים שלך</string>
     <string name="start_reward">השלימו את שלושתם כדי לפתוח את טבעת הטירון.</string>
     <string name="start_bubble">השתמשו בבועה במשחק</string>
-    <string name="start_goal">בחרו יעד ניצחונות יומי</string>
-    <string name="start_share">שתפו את כרטיס הדרגה</string>
     <string name="start_claim">קבלו את טבעת הטירון</string>
     <string name="start_claimed">טבעת הטירון נפתחה. היא על הבועה שלכם עכשיו.</string>
     <string name="start_hide">הסתרה</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">+%1$d השבוע</string>
     <string name="card_down">−%1$d השבוע</string>
     <string name="card_same">כמו בשבוע שעבר</string>
-    <string name="card_from_log">מתוך %1$d הקרבות האחרונים</string>
-    <string name="card_few">שחקו כמה משחקי 3v3 והכרטיס יהיה מוכן.</string>
+    <string name="card_few">שחקו כמה משחקי דירוג והכרטיס יהיה מוכן.</string>
     <string name="card_finish">גימור הכרטיס</string>
     <string name="card_finish_body">ברק שזז עם הטלפון. גם החברים רואים אותו.</string>
     <string name="card_finish_get">קבלו את הגימורים האלה</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">הפעלת קורא הדראפט</string>
     <string name="lost_reader">קורא הדראפט מציג בחירות טובות יותר בזמן הדראפט.</string>
     <string name="onb_step1_row">מצאו את זה ברשימה, הקישו והפעילו</string>
+    <string name="record_start">הקלטה</string>
+    <string name="record_stop">עצירת ההקלטה</string>
+    <string name="record_title">הקליטו את המשחקים שלכם</string>
+    <string name="record_body">שומר בטלפון סרטון של המסך, עם הבחירות המומלצות וצלילי המשחק. קורא הדראפט ממשיך לעבוד.</string>
+    <string name="record_explain">Android יבקש להקליט אודיו ולשתף את כל המסך. האודיו הוא הצליל של המשחק, אף פעם לא המיקרופון. הסרטון נשאר בטלפון. התראות שיקפצו יופיעו בו.</string>
+    <string name="record_on">מקליט. לחצו לחיצה ארוכה על הבועה כדי לעצור.</string>
+    <string name="record_saved">הסרטון נשמר בגלריה.</string>
+    <string name="record_failed">לא ניתן היה לשמור את הסרטון.</string>
+    <string name="record_space">אין מספיק מקום פנוי להקלטה.</string>
+    <string name="bar_title">סרגל נתונים</string>
+    <string name="bar_body">הדרגה, המאזן וה-K/D שלכם מעל המשחק. גררו אותו לכל מקום.</string>
+    <string name="bar_hide">הסתרת סרגל הנתונים</string>
+    <string name="bar_recording">הצגה בזמן הקלטה</string>
+    <string name="bar_recording_body">המספרים שלכם מופיעים גם בסרטון.</string>
+    <string name="bar_pick">מה הוא מציג</string>
+    <string name="bar_note">אחרי משחק הוא מציג את שינוי האלו, ההריגות והמיתות. הוא מוסתר בזמן דראפט כשקורא הדראפט פועל.</string>
+    <string name="reader_stopped">קורא הדראפט נעצר. הקישו כדי להפעיל מחדש.</string>
+    <string name="start_daily">סיימו אתגר יומי</string>
+    <string name="start_battle">פתחו משחק בהיסטוריית קרבות</string>
+    <string name="recap_drafts">קורא הדראפט: %1$d דראפטים, %2$d ניצחונות מתוך %3$d</string>
+    <string name="recap_picked">עם אחת הבחירות הטובות שלו: %1$d ניצחונות מתוך %2$d</string>
+    <string name="recap_last">הפעם האחרונה ששיחקתם</string>
+    <string name="news_bar">סרגל נתונים מעל המשחק: אלו, המאזן של היום ו-K/D</string>
+    <string name="news_ranked">כרטיסי שחקן סופרים עכשיו רק משחקי דירוג</string>
+    <string name="news_record">הקליטו משחקים בזמן שקורא הדראפט עובד</string>
+    <string name="news_recap">ראו איך הלכו הדראפטים שלכם אחרי המשחק</string>
+    <string name="reader_is_on">קורא הדראפט פועל</string>
+    <string name="reader_is_on_body">הוא מתחיל כשהדראפט שלך נפתח.</string>
+    <string name="reader_is_off">קורא הדראפט כבוי</string>
+    <string name="reader_turn_off">כיבוי</string>
+    <string name="reader_asks">בכל הפעלה של הבועה Android מבקש לשתף את המסך.</string>
+    <string name="whynot_title">מה עצר אותך?</string>
+    <string name="whynot_price">המחיר</string>
+    <string name="whynot_what">לא ברור לי מה אקבל</string>
+    <string name="whynot_pay">אין לי אפשרות לשלם ב-Google Play</string>
+    <string name="whynot_later">סתם בדקתי</string>
 </resources>

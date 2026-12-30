@@ -391,7 +391,7 @@
     <string name="feed_reacted_more">回应：%1$s 等 %2$d 人</string>
 
     <!-- 1.43: tabs, Play, Today, Last game, insights, teammates, notification settings, widgets -->
-    <string name="tagline_short">悬浮在游戏上的排位赛强度榜</string>
+    <string name="tagline_short">排位赛选角助手</string>
     <string name="status_on">悬浮球已开启</string>
     <string name="status_off">悬浮球已关闭</string>
     <string name="status_perm">需要权限</string>
@@ -648,8 +648,6 @@
     <string name="start_title">前 3 天</string>
     <string name="start_reward">完成全部三项，解锁新秀光环。</string>
     <string name="start_bubble">在对局中使用悬浮球</string>
-    <string name="start_goal">选一个每日胜场目标</string>
-    <string name="start_share">分享你的段位卡</string>
     <string name="start_claim">领取新秀光环</string>
     <string name="start_claimed">新秀光环已解锁，已经戴在你的悬浮球上。</string>
     <string name="start_hide">隐藏</string>
@@ -1022,8 +1020,7 @@
     <string name="card_up">本周 +%1$d</string>
     <string name="card_down">本周 −%1$d</string>
     <string name="card_same">和上周一样</string>
-    <string name="card_from_log">来自最近 %1$d 场战斗</string>
-    <string name="card_few">打几场 3v3，卡就准备好了。</string>
+    <string name="card_few">打几场排位赛，卡就准备好了。</string>
     <string name="card_finish">卡面工艺</string>
     <string name="card_finish_body">随手机转动的闪光，好友也能看到。</string>
     <string name="card_finish_get">获取这些卡面</string>
@@ -1341,4 +1338,40 @@
     <string name="reader_turn_on">开启选角读取</string>
     <string name="lost_reader">选角读取会在选人时显示更好的选择。</string>
     <string name="onb_step1_row">在列表中找到它，点按并开启</string>
+    <string name="record_start">录制</string>
+    <string name="record_stop">停止录制</string>
+    <string name="record_title">录制你的对局</string>
+    <string name="record_body">把屏幕视频保存到手机，包含推荐选择和游戏声音。选秀读取会继续工作。</string>
+    <string name="record_explain">Android 会请求录制音频和共享整个屏幕。录制的是游戏声音，绝不会使用你的麦克风。视频只保存在你的手机上。弹出的通知会出现在视频里。</string>
+    <string name="record_on">正在录制。长按气泡即可停止。</string>
+    <string name="record_saved">视频已保存到相册。</string>
+    <string name="record_failed">视频无法保存。</string>
+    <string name="record_space">剩余空间不足，无法录制。</string>
+    <string name="bar_title">数据条</string>
+    <string name="bar_body">在游戏上方显示你的段位、战绩和 K/D，可拖到任意位置。</string>
+    <string name="bar_hide">隐藏数据条</string>
+    <string name="bar_recording">录制时显示</string>
+    <string name="bar_recording_body">你的数据也会出现在视频里。</string>
+    <string name="bar_pick">显示内容</string>
+    <string name="bar_note">比赛结束后显示分数变化、击杀和死亡。开启选角读取时，选角阶段会自动隐藏。</string>
+    <string name="reader_stopped">选角读取已停止。点按重新启动。</string>
+    <string name="start_daily">完成一个每日挑战</string>
+    <string name="start_battle">在战斗记录中打开一场比赛</string>
+    <string name="recap_drafts">选角读取：读取 %1$d 次，%3$d 场胜 %2$d 场</string>
+    <string name="recap_picked">选用推荐英雄时：%2$d 场胜 %1$d 场</string>
+    <string name="recap_last">你上次游戏</string>
+    <string name="news_bar">游戏上方的数据条：分数、今日战绩和 K/D</string>
+    <string name="news_ranked">玩家卡现在只统计排位赛</string>
+    <string name="news_record">使用选角读取的同时录制比赛</string>
+    <string name="news_recap">打完后查看你的选角表现</string>
+    <string name="reader_is_on">选角读取已开启</string>
+    <string name="reader_is_on_body">选角开始时自动读取。</string>
+    <string name="reader_is_off">选角读取已关闭</string>
+    <string name="reader_turn_off">关闭</string>
+    <string name="reader_asks">每次启动悬浮球时，Android 都会请求共享屏幕。</string>
+    <string name="whynot_title">是什么让你停下了？</string>
+    <string name="whynot_price">价格</string>
+    <string name="whynot_what">不太清楚能得到什么</string>
+    <string name="whynot_pay">无法在 Google Play 付款</string>
+    <string name="whynot_later">只是看看</string>
 </resources>

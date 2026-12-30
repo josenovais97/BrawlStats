@@ -40,7 +40,19 @@ class ScreenScan(
 
     private var projection: MediaProjection? = null
     private var display: VirtualDisplay? = null
+    @Volatile
     private var reader: ImageReader? = null
+
+    /** The session's own surface, put aside while a recording feeds the reader through another (ScreenRecorder). */
+    private var plain: ImageReader? = null
+    private var recorder: ScreenRecorder? = null
+    private var screenLong = 0
+    private var screenShort = 0
+    private var screenDpi = 0
+    val recording: Boolean get() = recorder != null
+
+    /** Whether the whole screen is shared for sure, so that the bubble's own picks are in a video (2.7). */
+    var whole = false
     var width = 0
         private set
     var height = 0
@@ -100,6 +112,9 @@ class ScreenScan(
             val (w, h) = scaled(long, short)
             width = w
             height = h
+            screenLong = long
+            screenShort = short
+            screenDpi = dpi
             val r = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2)
             reader = r
             display = p.createVirtualDisplay(
@@ -112,6 +127,78 @@ class ScreenScan(
             release()
             false
         }
+    }
+
+    /** Stopped with the callback still on, so it is told like an end by the system (the test build's). */
+    fun testLose() {
+        runCatching { projection?.stop() }
+    }
+
+    /** A video is being prepared: the encoders take a moment, and seconds on a slow phone. */
+    var starting = false
+        private set
+
+    /**
+     * Starts a video of this session (2.7). The one display Android allows
+     * draws into the recorder, which hands frames on to the reader. The
+     * encoders open on a thread of their own; both answers come on the main
+     * thread, and [onDone] only after a start that worked.
+     */
+    @androidx.annotation.RequiresApi(android.os.Build.VERSION_CODES.Q)
+    fun record(onStarted: (Boolean) -> Unit, onDone: (android.net.Uri?) -> Unit) {
+        val p = projection
+        if (p == null || display == null || !live || recorder != null || starting) return onStarted(false)
+        starting = true
+        Thread({
+            var on = false
+            val fed = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+            val rec = runCatching {
+                val (w, h) = ScreenRecorder.size(screenLong, screenShort) ?: return@runCatching null
+                ScreenRecorder(context, p, w, h, fed.surface, width, height) { uri ->
+                    // A read may still be on its last frame.
+                    handler.postDelayed({ close(fed) }, 2_000)
+                    if (on) onDone(uri)
+                }.takeIf { it.start() }
+            }.onFailure { Log.w(TAG, "recorder did not open", it) }.getOrNull()
+            handler.post {
+                starting = false
+                val d = display
+                if (rec == null) {
+                    close(fed)
+                    onStarted(false)
+                } else if (d == null || !live) {
+                    // The session ended while the encoders opened.
+                    rec.stop()
+                    onStarted(false)
+                } else {
+                    rec.onBroken = { stopRecording() }
+                    recorder = rec
+                    plain = reader
+                    reader = fed
+                    on = runCatching {
+                        d.resize(rec.width, rec.height, scaledDpi(screenDpi, screenLong, rec.width))
+                        d.surface = rec.input
+                    }.onFailure { Log.w(TAG, "display would not record", it) }.isSuccess
+                    if (!on) stopRecording()
+                    Log.i(TAG, "recording ${if (on) "started" else "refused"}: ${rec.width}x${rec.height}")
+                    onStarted(on)
+                }
+            }
+        }, "bubble-record-open").start()
+    }
+
+    /** Ends the video and gives the reader the display back. The file is ready when record's onDone says so. */
+    fun stopRecording(waitMs: Long = 0) {
+        val rec = recorder ?: return
+        recorder = null
+        runCatching {
+            display?.surface = plain?.surface
+            display?.resize(width, height, scaledDpi(screenDpi, screenLong, width))
+        }.onFailure { Log.w(TAG, "display did not go back", it) }
+        reader = plain
+        plain = null
+        rec.stop()
+        if (waitMs > 0) rec.await(waitMs)
     }
 
     /** Frames taken and empty looks since the last [counts], for the test build's log. */
@@ -145,7 +232,9 @@ class ScreenScan(
     var unchanged = false
         private set
 
-    fun latest(probe: (Sampler) -> Boolean): DraftCore.Image? {
+    fun latest(probe: (Sampler) -> Boolean): DraftCore.Image? = synchronized(inUse) { read(probe) }
+
+    private fun read(probe: (Sampler) -> Boolean): DraftCore.Image? {
         unchanged = false
         val r = reader ?: return null
         if (!live) return null
@@ -216,15 +305,30 @@ class ScreenScan(
     }
 
     fun release() {
+        stopRecording()
         runCatching { display?.release() }
         runCatching {
             projection?.unregisterCallback(callback)
             projection?.stop()
         }
-        runCatching { reader?.close() }
+        val r = reader
         display = null
         projection = null
         reader = null
+        r?.let { close(it) }
+    }
+
+    /** Held while a frame's pixels are being read. */
+    private val inUse = Any()
+
+    /**
+     * Closing a reader frees its frames at once, also the one the reading
+     * thread is copying: the whole app went down with it, now and then, when
+     * a recording took over from a running reader (SIGSEGV in Sampler.full,
+     * 2026-12-29). So it waits for that read, and not on the main thread.
+     */
+    private fun close(r: ImageReader) {
+        Thread({ synchronized(inUse) { runCatching { r.close() } } }, "bubble-reader-close").start()
     }
 
     companion object {

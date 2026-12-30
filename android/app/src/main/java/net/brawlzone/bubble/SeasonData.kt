@@ -83,6 +83,10 @@ object SeasonData {
         return System.currentTimeMillis() - prefs(context).getLong("at_${key(context, tag, which)}", 0L) > STALE_MS
     }
 
+    /** When [last] was asked for, or 0 (2.7, GameBar). */
+    fun askedAt(context: Context, which: String): Long =
+        prefs(context).getLong("at_${key(context, Account.tag(context), which)}", 0L)
+
     /** Off the main thread. Null when there is no tag or the site did not answer. */
     fun fetch(context: Context, which: String): Data? {
         val tag = Account.tag(context).ifEmpty { return null }

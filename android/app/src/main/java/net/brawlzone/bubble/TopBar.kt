@@ -103,7 +103,7 @@ internal class HomeTile(
     val onTap: () -> Unit,
 )
 
-internal fun MainActivity.homeTile(t: HomeTile): View = FrameLayout(this).apply {
+internal fun android.app.Activity.homeTile(t: HomeTile): View = FrameLayout(this).apply {
     background = android.graphics.drawable.GradientDrawable(
         android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
         intArrayOf(BattleUi.mix(0xFFFFFFFF.toInt(), t.color, 0.16f), t.color, BattleUi.mix(Ui.OUTLINE, t.color, 0.42f)),
@@ -158,7 +158,7 @@ internal fun MainActivity.homeTile(t: HomeTile): View = FrameLayout(this).apply 
 }
 
 /** Two tiles to a row, the same height side by side. */
-internal fun MainActivity.homeGrid(tiles: List<HomeTile>): LinearLayout = Ui.column(this, 10).apply {
+internal fun android.app.Activity.homeGrid(tiles: List<HomeTile>): LinearLayout = Ui.column(this, 10).apply {
     for (pair in tiles.chunked(2)) addView(
         Ui.row(this@homeGrid, 10).apply {
             gravity = Gravity.TOP

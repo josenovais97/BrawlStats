@@ -104,6 +104,7 @@ class BubbleService : Service() {
                     // 1.42: a new theme repaints the ring and the panel's accent.
                     BubbleLook.KEY_THEME -> {
                         rebuildBubble()
+                        syncBar()
                         panelWeb?.evaluateJavascript("window.__bzTheme&&window.__bzTheme('${BubbleLook.theme(this).id}')", null)
                         if (panelRoot != null) dressPanel()
                     }
@@ -112,6 +113,7 @@ class BubbleService : Service() {
                         scheduleRest()
                     }
                     BubbleLook.KEY_STREAK -> applyStreak(runCatching { Review.streak(this) }.getOrNull())
+                    GameBar.KEY_ON, GameBar.KEY_ITEMS, GameBar.KEY_RECORDING -> syncBar()
                 }
             }
         }
@@ -253,6 +255,8 @@ class BubbleService : Service() {
                 },
                 panelRect(),
                 if (panel == null) strip?.rect() else null,
+                if (panel == null) bar?.rect() else null,
+                stoppedRect(),
             )
 
             override fun panelRect(): android.graphics.Rect? {
@@ -274,16 +278,35 @@ class BubbleService : Service() {
                 panel?.visibility = v
                 bubble?.visibility = v
                 strip?.hide(hide || panel != null)
+                bar?.hide(hide || panel != null)
+                stoppedPill?.visibility = v
             }
 
             override fun onStatus(status: DraftReader.Status) {
                 if (status == DraftReader.Status.WAITING) help.warm()
                 // Views on the main thread, whichever thread the status changed on; posts keep their order.
                 val reading = status == DraftReader.Status.DRAFT
-                handler.post { paintReadingLed(reading) }
+                handler.post {
+                    // Reading again (or turned off): nothing to restart.
+                    if (status != DraftReader.Status.STOPPED && status != DraftReader.Status.CONSENT) readerBack()
+                    paintReadingLed(reading)
+                }
             }
 
             override fun onBoard(board: DraftReader.Board?) = onDraft(board)
+
+            override fun onLost() = readerStopped()
+
+            override fun onRecording(on: Boolean) {
+                // The notification carries the stop button for as long as it records.
+                enterForeground()
+                if (on) toast(str(R.string.record_on))
+                syncBar()
+            }
+
+            override fun onRecorded(saved: Boolean?) = toast(
+                str(when (saved) { true -> R.string.record_saved; false -> R.string.record_failed; null -> R.string.record_space }),
+            )
         })
     }
 
@@ -312,7 +335,9 @@ class BubbleService : Service() {
     }
 
     private fun onDraft(board: DraftReader.Board?) {
+        val was = draftNow != null
         draftNow = board
+        if (was != (board != null)) syncBar()
         if (board == null || !landscape) {
             strip?.remove()
             if (helpReady) help.update(null)
@@ -342,6 +367,7 @@ class BubbleService : Service() {
         }
 
         showBubble()
+        syncBar()
         BubbleLook.prefs(this).registerOnSharedPreferenceChangeListener(lookListener)
         AppLang.prefs(this).registerOnSharedPreferenceChangeListener(langListener)
         running = true
@@ -407,9 +433,126 @@ class BubbleService : Service() {
                 paintSessionBadge(session)
                 maybeTilt(losses)
                 applyStreak(streak)
+                syncBar()
             }
             if (found != null) handler.post { onNewReview(found) }
         }.start()
+    }
+
+    // ------------------------------------------------------------ the stats bar (2.7)
+
+    private var bar: GameBar? = null
+    private var barAsked = 0
+
+    /** Up when the player wants it, in the game's landscape and out of a draft; its numbers are read again every time. */
+    private fun syncBar() {
+        val asked = ++barAsked
+        val wanted = bubble != null && landscape && draftNow == null &&
+            (GameBar.on(this) || DraftReader.recordingNow && GameBar.whenRecording(this))
+        if (!wanted) {
+            bar?.remove()
+            barResult = null
+            return
+        }
+        val app = applicationContext
+        Thread {
+            fun put() {
+                val n = runCatching { GameBar.read(app) }.getOrNull() ?: return
+                handler.post {
+                    // Something changed meanwhile: a newer look is on its way.
+                    if (asked != barAsked || bubble == null) return@post
+                    val b = bar ?: GameBar(this, windows, overlayType(), handler, ::str).also { bar = it }
+                    b.hide(panel != null)
+                    b.show(n, screenW, screenH)
+                    barResult?.let { b.ended(it) }
+                    barResult = null
+                }
+            }
+            put()
+            if (SeasonData.isStale(app, SeasonPages.NOW) && runCatching { SeasonData.fetch(app, SeasonPages.NOW) }.getOrNull() != null) put()
+        }.start()
+    }
+
+    /** A match that ended while the bar was away (a draft had begun): not told late. */
+    private var barResult: GameBar.Result? = null
+
+    // ------------------------------------------------------------ the reader stopped (2.7)
+
+    private var stoppedPill: View? = null
+    private var readerLost = false
+    private val hideStopped = Runnable { removeStopped() }
+
+    /**
+     * Android ended the reader (the screen locked, the stop chip): 27 of 79
+     * sessions in a week ended so, and nothing said it until the next draft
+     * came without picks. A line by the bubble restarts it; after that a red
+     * light stays on the bubble until it reads again.
+     */
+    private fun readerStopped() {
+        readerLost = true
+        paintReadingLed(false)
+        removeStopped()
+        val params = bubbleParams ?: return
+        val onLeft = params.x + params.width / 2 < screenW / 2
+        val pill = TextView(this).apply {
+            text = str(R.string.reader_stopped)
+            setTextColor(Color.WHITE)
+            textSize = 13f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(14).toFloat()
+                setColor(0xF2101733.toInt())
+                setStroke(dp(2), 0xFFFF5C72.toInt())
+            }
+            setOnClickListener {
+                buzz(it)
+                removeStopped()
+                Stats.event(this@BubbleService, "app_reader_restart")
+                reader.turnOn()
+            }
+        }
+        val lp = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, overlayType(),
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.TRANSLUCENT,
+        ).apply {
+            gravity = Gravity.TOP or (if (onLeft) Gravity.LEFT else Gravity.RIGHT)
+            x = if (onLeft) params.x + params.width else (screenW - params.x).coerceAtLeast(0)
+            y = params.y.coerceIn(0, (screenH - dp(60)).coerceAtLeast(0))
+        }
+        runCatching { windows.addView(pill, lp) }.onSuccess { stoppedPill = pill }
+        countStopped()
+    }
+
+    /** Its time only runs with the screen on: locking the phone is what most often ends the reader. */
+    private fun countStopped() {
+        handler.removeCallbacks(hideStopped)
+        handler.removeCallbacks(waitStopped)
+        if (stoppedPill == null) return
+        if (getSystemService(PowerManager::class.java)?.isInteractive == false) handler.postDelayed(waitStopped, 2_000L)
+        else handler.postDelayed(hideStopped, STOPPED_SHOW_MS)
+    }
+    private val waitStopped = Runnable { countStopped() }
+
+    private fun removeStopped() {
+        handler.removeCallbacks(hideStopped)
+        handler.removeCallbacks(waitStopped)
+        stoppedPill?.let { runCatching { windows.removeView(it) } }
+        stoppedPill = null
+    }
+
+    private fun stoppedRect(): android.graphics.Rect? {
+        val v = stoppedPill?.takeIf { it.visibility == View.VISIBLE && it.width > 0 } ?: return null
+        val at = IntArray(2)
+        v.getLocationOnScreen(at)
+        return android.graphics.Rect(at[0], at[1], at[0] + v.width, at[1] + v.height)
+    }
+
+    private fun readerBack() {
+        readerLost = false
+        removeStopped()
     }
 
     private fun onNewReview(found: Review.Found) {
@@ -418,6 +561,15 @@ class BubbleService : Service() {
         reviewWin = found.win
         paintReviewBadge()
         pulseBubble(found.win)
+        // 2.7: on the stats bar too, if it is up; never late, after a draft that has begun.
+        val r = GameBar.result(found)
+        if (bar?.up == true) {
+            bar?.ended(r)
+            // The new elo, counted up to on the bar.
+            syncBar()
+        } else if (draftNow == null) {
+            barResult = r
+        }
         // Already open (rare: the game just ended with the panel up): show it now.
         if (panel != null && panelLoaded) applyPendingReview()
         if (panel == null) celebrate(found)
@@ -489,7 +641,7 @@ class BubbleService : Service() {
         reviewBadge?.let { host.removeView(it) }
         reviewBadge = null
         if (reviewPending == null) {
-            if (readingOn) paintReadingLed()
+            if (readingOn || readerLost) paintReadingLed()
             return
         }
         host.clipToPadding = false
@@ -515,7 +667,7 @@ class BubbleService : Service() {
         }
         host.addView(dot, lp)
         reviewBadge = dot
-        if (readingOn) paintReadingLed()
+        if (readingOn || readerLost) paintReadingLed()
     }
 
     /**
@@ -584,7 +736,9 @@ class BubbleService : Service() {
         val host = bubble as? FrameLayout
         readingLed?.let { led -> (led.parent as? FrameLayout)?.removeView(led) }
         readingLed = null
-        if (!on || host == null) return
+        // 2.7: red and still while the reader is stopped and should not be.
+        val lost = !on && readerLost
+        if (!on && !lost || host == null) return
         val params = bubbleParams ?: return
         // Absolute sides: the bubble's edge is a place on the screen, whatever the language's direction.
         val onLeftEdge = params.x + params.width / 2 < screenW / 2
@@ -595,7 +749,7 @@ class BubbleService : Service() {
         val glow = View(this).apply {
             background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
-                setColor(0x99FF9A1F.toInt())
+                setColor(if (lost) 0x99FF3B4E.toInt() else 0x99FF9A1F.toInt())
             }
         }
         val dot = View(this).apply {
@@ -603,14 +757,14 @@ class BubbleService : Service() {
                 shape = GradientDrawable.OVAL
                 setGradientType(GradientDrawable.RADIAL_GRADIENT)
                 setGradientRadius(dotSize * 0.62f)
-                setColors(intArrayOf(0xFFFFE6B5.toInt(), 0xFFFF9A1F.toInt(), 0xFFE56500.toInt()))
+                setColors(if (lost) intArrayOf(0xFFFFC2C8.toInt(), 0xFFFF3B4E.toInt(), 0xFFB00020.toInt()) else intArrayOf(0xFFFFE6B5.toInt(), 0xFFFF9A1F.toInt(), 0xFFE56500.toInt()))
                 setStroke(dp(1.5), 0xFF050A1F.toInt())
             }
         }
         val led = FrameLayout(this).apply {
             elevation = dp(10).toFloat()
             outlineProvider = null
-            contentDescription = str(R.string.reader_led)
+            contentDescription = str(if (lost) R.string.reader_stopped else R.string.reader_led)
             addView(glow, FrameLayout.LayoutParams(glowSize, glowSize, Gravity.CENTER))
             addView(dot, FrameLayout.LayoutParams(dotSize, dotSize, Gravity.CENTER))
         }
@@ -628,6 +782,7 @@ class BubbleService : Service() {
             },
         )
         readingLed = led
+        if (lost) return
         readingPulse = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 650
             repeatMode = ValueAnimator.REVERSE
@@ -742,6 +897,8 @@ class BubbleService : Service() {
             // 2.4: the answer to "share your screen?" (ReaderConsentActivity).
             DraftReader.ACTION_GRANTED -> if (bubble != null) reader.onGranted(intent!!) else enterForeground(false)
             DraftReader.ACTION_TURN_ON -> if (bubble != null) reader.turnOn()
+            DraftReader.ACTION_TURN_OFF -> if (bubble != null) reader.setWanted(false)
+            DraftReader.ACTION_RECORD -> if (bubble != null) reader.toggleRecord()
             DraftReader.ACTION_DENIED -> if (bubble != null) reader.onDenied()
             // From the notification's Panel action: the same thing as tapping
             // the bubble, for a reader whose hand is already in the shade.
@@ -778,6 +935,19 @@ class BubbleService : Service() {
             // 2.4, test build: the map list the panel sends, for a phone that cannot load the panel.
             ACTION_TEST_MAPS -> if (bubble != null && BuildConfig.BUILD_TYPE == "qa") {
                 intent?.getStringExtra("json")?.takeIf { it.length <= 20_000 }?.let { reader.setMaps(it) }
+                // 2.7: the session ends as if Android had ended it.
+                if (intent?.getStringExtra("lose") == "1") reader.testLose()
+                // 2.7: the stats bar with numbers to look at ("elo,wins,losses,moved"), then a match that ended.
+                intent?.getStringExtra("bar")?.split(',')?.mapNotNull { it.toIntOrNull() }?.takeIf { it.size == 4 }?.let { (elo, wins, losses, moved) ->
+                    val ended = intent.getStringExtra("ended") == "1"
+                    Thread {
+                        val n = GameBar.sample(List(22) { i -> "Rank ${i + 1}" }, elo, wins, losses, moved, 1.61)
+                        handler.post {
+                            if (ended) bar?.ended(GameBar.Result(true, 100, 2, 1))
+                            bar?.show(n, screenW, screenH)
+                        }
+                    }.start()
+                }
                 // The emulator check has no draft with all six in: the one on screen, with these enemies ("none": no
                 // enemy yet) and this map; since 2.6 also another brawler of the player's ("mine"), or the bans ("banning" 1).
                 intent?.getStringExtra("foes")?.let { ids ->
@@ -795,6 +965,7 @@ class BubbleService : Service() {
                 when (intent?.getStringExtra("page")) {
                     "maps" -> MapsActivity::class.java
                     "reader" -> ReaderActivity::class.java
+                    "bar" -> BarActivity::class.java
                     "stuck" -> StuckActivity::class.java
                     "supporter" -> SupporterActivity::class.java
                     else -> null
@@ -821,6 +992,9 @@ class BubbleService : Service() {
         if (helpReady) runCatching { help.close() }
         hideQuickMenu()
         hideTiltCard()
+        removeStopped()
+        bar?.remove()
+        bar = null
         runCatching { fx.clear() }
         runCatching { aura.clearAll() }
         BubbleLook.prefs(this).unregisterOnSharedPreferenceChangeListener(lookListener)
@@ -1030,7 +1204,7 @@ class BubbleService : Service() {
                         }
                         dragging -> {
                             snapToEdge(host, params)
-                            if (readingOn) paintReadingLed()
+                            if (readingOn || readerLost) paintReadingLed()
                         }
                         else -> {
                             buzz(host)
@@ -1262,13 +1436,18 @@ class BubbleService : Service() {
         hideQuickMenu()
         removePanel()
         val params = bubbleParams ?: return
-        val items = listOf(
+        // Supporters, like the reader it shares the screen with. First while it records: that is what the menu is opened for.
+        val record = if (DraftReader.allowed(this)) "record" to (if (DraftReader.recordingNow) R.string.record_stop else R.string.record_start) else null
+        val items = listOfNotNull(
+            record.takeIf { DraftReader.recordingNow },
             "draft" to R.string.menu_draft,
             "counters" to R.string.menu_counters,
             "meta" to R.string.menu_meta,
             "trophies" to R.string.menu_trophies,
             "history" to R.string.menu_history,
             "season" to R.string.menu_season,
+            "bar" to (if (GameBar.on(this)) R.string.bar_hide else R.string.bar_title),
+            record.takeIf { !DraftReader.recordingNow },
         )
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -1299,7 +1478,12 @@ class BubbleService : Service() {
                     setOnClickListener {
                         buzz(it)
                         hideQuickMenu()
-                        if (key == "season") {
+                        if (key == "record") {
+                            Stats.event(this@BubbleService, "app_record_tap", mapOf("from" to "bubble", "on" to DraftReader.recordingNow))
+                            reader.toggleRecord()
+                        } else if (key == "bar") {
+                            GameBar.setOn(this@BubbleService, !GameBar.on(this@BubbleService), "bubble")
+                        } else if (key == "season") {
                             runCatching {
                                 startActivity(Intent(this@BubbleService, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                             }
@@ -1322,7 +1506,7 @@ class BubbleService : Service() {
         ).apply {
             gravity = Gravity.TOP or (if (onLeft) Gravity.START else Gravity.END)
             x = if (onLeft) params.x + params.width else (screenW - params.x).coerceAtLeast(0)
-            y = params.y.coerceIn(0, (screenH - dp(260)).coerceAtLeast(0))
+            y = params.y.coerceIn(0, (screenH - dp(340)).coerceAtLeast(0))
         }
         column.setOnTouchListener { _, e ->
             if (e.actionMasked == MotionEvent.ACTION_OUTSIDE) {
@@ -1615,6 +1799,7 @@ class BubbleService : Service() {
             params.x = if (params.x + params.width / 2 < screenW / 2) 0 else screenW - params.width
             bubble?.let { runCatching { windows.updateViewLayout(it, params) } }
             aura.follow(params)
+            syncBar()
             // Untucked by the snap above; it rests again in a moment.
             bubbleArt?.alpha = 1f
             resting = false
@@ -1667,6 +1852,7 @@ class BubbleService : Service() {
         panel = null
         panelParams = null
         strip?.hide(false)
+        bar?.hide(false)
     }
 
     /** Lets go of the kept panel and its WebView. Only when the service ends. */
@@ -1705,6 +1891,7 @@ class BubbleService : Service() {
         panelParams = null
         val generation = ++panelGeneration
         strip?.hide(false)
+        bar?.hide(false)
         Log.d(TAG, "collapsePanel: animating out")
 
         val bp = bubbleParams
@@ -2107,6 +2294,8 @@ class BubbleService : Service() {
         val params = bubbleParams ?: return
         // The panel has the whole draft; the strip waits under it.
         strip?.hide(true)
+        bar?.hide(true)
+        removeStopped()
         // 1.47: the report note and effects make way for the panel.
         runCatching { fx.clear() }
         // One more draft with the bubble, for the review prompt (1.40).
@@ -2703,6 +2892,10 @@ class BubbleService : Service() {
             .addAction(Notification.Action.Builder(null as Icon?, str(R.string.notification_panel), panel).build())
             .addAction(Notification.Action.Builder(null as Icon?, str(R.string.stop), stop).build())
             .setOngoing(true)
+        if (DraftReader.recordingNow) {
+            val record = PendingIntent.getService(this, 4, Intent(this, BubbleService::class.java).setAction(DraftReader.ACTION_RECORD), PendingIntent.FLAG_IMMUTABLE)
+            builder.addAction(Notification.Action.Builder(null as Icon?, str(R.string.record_stop), record).build())
+        }
         // Test builds only, never translated: what the draft reader named, to send.
         // An activity, not the service: Android 12 refuses activities started
         // from a service a notification button ran.
@@ -2738,6 +2931,8 @@ class BubbleService : Service() {
         /** Tilt guard (1.41): this many Ranked losses in a row, at most so often a day, shown so long. */
         private const val TILT_AFTER = 3
         private const val TILT_PER_DAY = 2
+        /** How long "reader stopped" stands by the bubble. */
+        private const val STOPPED_SHOW_MS = 45_000L
         private const val TILT_SHOW_MS = 15_000L
         private const val TILT_PREFS = "brawlzone-tilt"
         const val ACTION_OPEN_PANEL = "net.brawlzone.bubble.OPEN_PANEL"

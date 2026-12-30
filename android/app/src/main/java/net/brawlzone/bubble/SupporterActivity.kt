@@ -51,6 +51,8 @@ class SupporterActivity : AppCompatActivity() {
     private var active = false
     /** Bought while this page was open (1.53): the hero says welcome. */
     private var welcome = false
+    /** The last closed purchase already asked about (Ads.closedAt). */
+    private var askedAt = 0L
     private val handler = Handler(Looper.getMainLooper())
 
     /** The things to try on, each with whether it is the one worn now, so a tap moves the mark and rebuilds nothing. */
@@ -64,6 +66,7 @@ class SupporterActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         active = Supporter.active(this)
+        askedAt = Ads.closedAt
         ring = Rings.byId(intent.getStringExtra(RING)) ?: Rings.byId(BubbleLook.ring(this))?.takeIf { active } ?: Rings.SUPPORTERS[1]
         theme = BubbleLook.THEMES.firstOrNull { it.id == intent.getStringExtra(THEME) } ?: BubbleLook.theme(this)
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -136,6 +139,13 @@ class SupporterActivity : AppCompatActivity() {
                     stage.postDelayed({ if (!isFinishing && !isDestroyed) burst("crowns") }, 2200)
                 }
             }
+            // 2.7: back from Google's sheet without buying: one question, once (WhyNot).
+            if (!now && Ads.closedAt > askedAt) {
+                askedAt = Ads.closedAt
+                if (WhyNot.due(this@SupporterActivity)) WhyNot.ask(this@SupporterActivity, from) {
+                    ReaderActivity.open(this@SupporterActivity, "why_not")
+                }
+            }
             if (--left > 0) handler.postDelayed(this, 1000)
         }
     }
@@ -162,6 +172,11 @@ class SupporterActivity : AppCompatActivity() {
     private fun paint() {
         content.removeAllViews()
         cells.clear()
+        // 2.7: whoever came for the draft reader sees it at work before anything else.
+        // 11 of the 51 who came that way in December 2026 tapped Buy.
+        // Everyone else too, but those who came for a ring or a theme: it is what most buyers came for.
+        val forReader = !active && !welcome && intent.getStringExtra(RING) == null && intent.getStringExtra(THEME) == null && DraftReader.supported()
+        if (forReader) showcase()
         hero()
         intent.getStringExtra(LEAD)?.takeIf { it.isNotEmpty() && !active }?.let { lead ->
             content.addView(
@@ -178,7 +193,7 @@ class SupporterActivity : AppCompatActivity() {
             readerStart()
             hub()
         } else {
-            showcase()
+            if (!forReader) showcase()
             // 2.5: their own games and draws first, then the table.
             waiting()
             compare()
@@ -360,6 +375,7 @@ class SupporterActivity : AppCompatActivity() {
             Triple(getString(R.string.reader_title), "–", "✓"),
             Triple(getString(R.string.plan_title), "–", "✓"),
             Triple(getString(R.string.score_title), "–", "✓"),
+            Triple(getString(R.string.record_title), "–", "✓"),
             Triple(getString(R.string.stuck_title), getString(R.string.stuck_cmp_free), getString(R.string.stuck_cmp_sup)),
             Triple(getString(R.string.pool_title), getString(R.string.pool_cmp_free), getString(R.string.pool_cmp_sup)),
             Triple(getString(R.string.cmp_ads), getString(R.string.cmp_ads_free), getString(R.string.cmp_ads_sup)),
@@ -380,7 +396,7 @@ class SupporterActivity : AppCompatActivity() {
             line(label, free, sup)
         }
         // 2.5: the eight that matter most, the rest behind a tap: seventeen rows hid everything under them.
-        val first = 8
+        val first = 9
         add(if (allRows) rows else rows.take(first))
         if (!allRows) {
             lateinit var more: View
@@ -636,6 +652,7 @@ class SupporterActivity : AppCompatActivity() {
             val rows = listOf(
                 // 2.4: the draft reader, first because it is the one that plays for you.
                 R.drawable.fk_draft to R.string.sup_reader,
+                R.drawable.fk_eyes to R.string.record_title,
                 R.drawable.fk_up to R.string.sup_plan,
                 R.drawable.fk_shield to R.string.sup_no_ads,
                 // 1.53 (owner 2026-12-14).
@@ -656,7 +673,7 @@ class SupporterActivity : AppCompatActivity() {
                 R.drawable.pin_goat to R.string.sup_reactions,
             )
             // 1.53: the table above already has ads, games, giveaway, stories and XP.
-            val inTable = setOf(R.string.sup_no_ads, R.string.sup_kept, R.string.sup_giveaway, R.string.sup_year, R.string.sup_month, R.string.sup_xp, R.string.sup_card, R.string.sup_skins)
+            val inTable = setOf(R.string.sup_no_ads, R.string.sup_kept, R.string.sup_giveaway, R.string.sup_year, R.string.sup_month, R.string.sup_xp, R.string.sup_card, R.string.sup_skins, R.string.record_title)
             for ((icon, text) in rows.filter { active || it.second !in inTable }) addView(
                 Ui.row(this@SupporterActivity, 11).apply {
                     addView(Ui.icon(this@SupporterActivity, icon, 28))

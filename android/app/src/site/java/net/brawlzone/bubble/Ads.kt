@@ -81,6 +81,9 @@ object Ads {
     @Suppress("UNUSED_PARAMETER")
     fun showGift(activity: Activity, onReward: () -> Unit, onClosed: () -> Unit = {}): Boolean = false
 
+    /** Nothing to buy, so nothing closed (2.7). */
+    val closedAt: Long get() = 0L
+
     /** No full-screen ads in the site build (2.3). */
     fun loadBetween(activity: Activity) = Unit
 

@@ -343,12 +343,13 @@
             <ImageView
                 android:id="@+id/onb_img3"
                 android:layout_width="match_parent"
-                android:layout_height="220dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:adjustViewBounds="true"
                 android:background="@drawable/field"
                 android:contentDescription="@null"
                 android:padding="2dp"
-                android:scaleType="centerCrop"
+                android:scaleType="fitCenter"
                 android:src="@drawable/onb_panel" />
 
             <Button

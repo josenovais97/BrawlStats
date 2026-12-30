@@ -109,7 +109,7 @@ internal object PassText {
             Pass.Kind.BRAWLERS -> getString(R.string.q_brawlers)
             Pass.Kind.MODES -> getString(R.string.q_modes)
             Pass.Kind.GOAL -> getString(R.string.q_goal)
-            Pass.Kind.MODE_WIN -> getString(R.string.q_mode_win, Me.last(this)?.modes?.get(q.mode ?: "") ?: q.mode ?: "")
+            Pass.Kind.MODE_WIN -> getString(R.string.q_mode_win, Me.last(this)?.modes?.get(q.mode ?: "") ?: q.mode?.let { Feed.modeName(this, it) } ?: "")
             Pass.Kind.MAIN -> getString(R.string.q_main)
             Pass.Kind.CLEAN_WIN -> getString(R.string.q_clean_win)
             Pass.Kind.KILLS -> getString(R.string.q_kills)

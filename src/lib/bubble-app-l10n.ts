@@ -16,7 +16,10 @@ export async function appNames(code: string | null | undefined): Promise<(englis
   const locale = lang?.code ?? 'en';
   return (english: string) => {
     const local = names[nameKey(english)];
-    return titleCaseIn(local ?? english, local ? locale : 'en');
+    if (local) return titleCaseIn(local, locale);
+    // English comes two ways: brawlers in capitals ("EL PRIMO"), maps already
+    // cased ("Ring of Fire"), which casing every word would turn into "Ring Of Fire".
+    return english === english.toUpperCase() ? titleCaseIn(english, 'en') : english;
   };
 }
 
