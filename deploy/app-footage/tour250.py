@@ -210,8 +210,11 @@ NAV = {'home': 88, 'season': 268, 'builds': 448, 'feed': 628, 'squad': 808, 'pro
 
 def nav(name, wait=3.5):
     for _ in range(3):  # a stray tap can have opened a page over the tabs
-        if 'MainActivity' in sh('dumpsys activity activities | grep -m1 topResumedActivity'):
+        on = sh('dumpsys activity activities | grep -m1 topResumedActivity')
+        if 'MainActivity' in on:
             break
+        if 'net.brawlzone' not in on:  # one back too many leaves the app: the tabs' taps then land on the launcher
+            say('left the app, opening it again'); front(6); continue
         say('not on the tabs, going back')
         sh('input keyevent 4'); time.sleep(1.5)
     tap(f'nav_{name}', wait=wait, xy=(NAV[name], NAV_Y))
@@ -275,6 +278,9 @@ def walk(p):
     def squad():
         nav('squad', wait=6); page(p + 'd_squad', 5)
     step(p + 'squad', squad)
+    # 2.7: the two tabs the walk never reached.
+    step(p + 'builds', lambda: (nav('builds', wait=10), page(p + 'e_builds', 4)))
+    step(p + 'profile', lambda: (nav('profile', wait=10), page(p + 'e_profile', 4)))
 
 
 def rest(p):
