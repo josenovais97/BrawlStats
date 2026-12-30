@@ -44,6 +44,8 @@ internal object Rating {
         val stats: List<Stat>,
         /** Null in an answer from before the rank set the range. */
         val band: Band? = null,
+        /** The first day with a game in the card (YYYY-MM-DD, 2.7.1); null from an older site. */
+        val from: String? = null,
     ) {
         val ready get() = overall > 0 && stats.size == STATS.size
         fun stat(key: String) = stats.firstOrNull { it.key == key }
@@ -81,10 +83,10 @@ internal object Rating {
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun url(context: Context, tag: String): String {
+    fun url(context: Context, tag: String, since: String? = null): String {
         // A Supporter's own pick of brawler, also while their badge is hidden and the site does not know it.
         val pick = if (tag == Account.tag(context) && Supporter.active(context)) Supporter.cover(context) else 0
-        return "${Http.SITE}/api/bubble/rating?tag=$tag&lang=${AppLang.current(context)}" + if (pick > 0) "&b=$pick" else ""
+        return "${Http.SITE}/api/bubble/rating?tag=$tag&lang=${AppLang.current(context)}" + (if (pick > 0) "&b=$pick" else "") + (if (since != null) "&since=$since" else "")
     }
 
     /** How a card is finished here: the player's own from this phone, a friend's as the site says. */
@@ -130,8 +132,11 @@ internal object Rating {
                 val next = r.optJSONObject("next")
                 Band(text(r, "rank") ?: "", r.optInt("from"), r.optInt("to"), next?.let { text(it, "rank") }, next?.optInt("from", 0) ?: 0, next?.let { text(it, "icon") }?.takeIf { it.startsWith("https://") })
             }?.takeIf { it.rank.isNotEmpty() && it.to > it.from },
+            from = c?.let { text(it, "from") }?.takeIf { DAY.matches(it) },
         )
     }
+
+    private val DAY = Regex("""\d{4}-\d{2}-\d{2}""")
 
     /** The last answer for a tag, the player's or a friend's. */
     fun last(context: Context, tag: String): Data? =
@@ -156,6 +161,17 @@ internal object Rating {
             note(context, tag, LocalDate.now().toEpochDay(), data.overall)
         }
         return data
+    }
+
+    /**
+     * A card from `since` on (YYYY-MM-DD), for a comparison on the same days
+     * (2.7.1). Off the main thread, and never kept: the saved card and its line
+     * stay the four weeks'.
+     */
+    fun fetchSince(context: Context, tag: String, since: String): Data? {
+        if (!Account.isValid(tag) || !DAY.matches(since)) return null
+        val body = Http.get(url(context, tag, since)).takeIf { it.code == 200 }?.body ?: return null
+        return runCatching { parse(body) }.getOrNull()
     }
 
     /** From the hourly check: the player's own card once or twice a day, so its line has a point a day. */

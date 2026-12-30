@@ -36,6 +36,7 @@ import net.brawlzone.bubble.Ui.below
 import net.brawlzone.bubble.Ui.grow
 import java.io.File
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -315,7 +316,7 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
         if (mine) {
             rest.addView(Ui.button(this, getString(R.string.card_share)) { share() }.below(12))
         } else {
-            Rating.last(this, Account.tag(this))?.takeIf { it.ready }?.let { versus(it, d) }
+            Rating.last(this, Account.tag(this))?.takeIf { it.ready }?.let { compare(it, d) }
         }
         range(d)
         numbers(d)
@@ -567,8 +568,41 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
         setOnClickListener { open(this@PlayerCardActivity, d.tag, "card_squad") }
     }
 
-    /** The player's numbers beside the friend's: the better one in gold. */
-    private fun versus(me: Rating.Data, them: Rating.Data) {
+    /**
+     * The player beside the friend on the same days (2.7.1, owner: four weeks of
+     * yours beside one good evening of a friend you always play with said
+     * nothing). A card the site has fewer days of starts later: the other side
+     * is asked again from that day. Until it answers the place stays empty.
+     */
+    private fun compare(me: Rating.Data, them: Rating.Data) {
+        val holder = Ui.column(this)
+        rest.addView(holder.below(12))
+        val a = me.from
+        val b = them.from
+        if (a == null || b == null || a == b) {
+            holder.addView(versus(me, them, null))
+            return
+        }
+        val later = maxOf(a, b)
+        val app = applicationContext
+        Thread {
+            val again = runCatching { Rating.fetchSince(app, if (later == b) me.tag else them.tag, later) }.getOrNull()?.takeIf { it.ready }
+            runOnUiThread {
+                // Drawn again meanwhile (a fresher card): that pass made its own.
+                if (isFinishing || isDestroyed || holder.parent == null) return@runOnUiThread
+                holder.addView(
+                    when {
+                        again == null -> versus(me, them, null)
+                        later == b -> versus(again, them, later)
+                        else -> versus(me, again, later)
+                    },
+                )
+            }
+        }.start()
+    }
+
+    /** The player's numbers beside the friend's, the better one in gold; `since` when both count the same days. */
+    private fun versus(me: Rating.Data, them: Rating.Data, since: String?): View {
         val box = Ui.card(this, 9)
         fun row(left: Int, label: String, icon: Int?, right: Int, large: Boolean = false) = box.addView(
             Ui.row(this, 8).apply {
@@ -589,6 +623,13 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
             },
         )
         row(me.overall, getString(R.string.card_vs, them.name), null, them.overall, large = true)
+        if (since != null) {
+            val locale = AppLang.locale(AppLang.current(this))
+            val day = runCatching {
+                LocalDate.parse(since).format(DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMM"), locale))
+            }.getOrDefault(since)
+            box.addView(Ui.text(this, getString(R.string.card_same_days, day), 12.5f, Ui.MUTED).apply { gravity = Gravity.CENTER })
+        }
         if (me.rankIndex >= 0 && them.rankIndex >= 0) box.addView(
             Ui.row(this, 8).apply {
                 gravity = Gravity.CENTER_VERTICAL
@@ -605,7 +646,7 @@ class PlayerCardActivity : AppCompatActivity(), SensorEventListener {
             },
         )
         for (k in Rating.STATS) row(me.stat(k.key)?.score ?: 0, getString(k.label), k.icon, them.stat(k.key)?.score ?: 0)
-        rest.addView(box.below(12))
+        return box
     }
 
     // ------------------------------------------------------------------- turning it

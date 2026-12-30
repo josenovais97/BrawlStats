@@ -1374,4 +1374,5 @@
     <string name="whynot_what">Saya tak pasti apa yang saya dapat</string>
     <string name="whynot_pay">Saya tak boleh bayar di Google Play</string>
     <string name="whynot_later">Tengok-tengok saja</string>
+    <string name="card_same_days">Hari yang sama untuk kedua-duanya: sejak %1$s</string>
 </resources>

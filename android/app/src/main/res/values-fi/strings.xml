@@ -1374,4 +1374,5 @@
     <string name="whynot_what">En ole varma, mitä saan</string>
     <string name="whynot_pay">En voi maksaa Google Playssa</string>
     <string name="whynot_later">Katselen vain</string>
+    <string name="card_same_days">Samat päivät molemmille: %1$s alkaen</string>
 </resources>
