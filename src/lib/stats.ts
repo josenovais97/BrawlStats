@@ -1206,6 +1206,39 @@ export async function recordLookup(reading: {
   }
 }
 
+/**
+ * A player whose Player Card was opened in the app joins the sampling pool
+ * like a looked-up profile, within the same hourly allowance, so their card
+ * fills four weeks instead of staying at the log's last 25 battles (owner,
+ * 2026-12-30). Only new players: a known one is left alone, since an elo
+ * written between two sampler readings restarts its pairing (recordLookup).
+ */
+export async function followPlayer(reading: {
+  tag: string;
+  name?: string;
+  trophies: number;
+  iconId?: number;
+  rankedElo?: number;
+  rankedRankName?: string;
+  highestRankedElo?: number;
+  highestRankedRankName?: string;
+}): Promise<void> {
+  const prisma = getPrisma();
+  if (!prisma || !reading.tag || isOptedOut(reading.tag)) return;
+  try {
+    const known = await prisma.sampledPlayer.findUnique({ where: { tag: reading.tag }, select: { tag: true } });
+    if (known || !admitNewLookup()) return;
+    const { tag, name, trophies, ...standing } = reading;
+    await prisma.sampledPlayer.upsert({
+      where: { tag },
+      create: { tag, name, trophies, source: 'lookup', ...standing },
+      update: {},
+    });
+  } catch (error) {
+    swallow('followPlayer', error);
+  }
+}
+
 /** Midnight UTC today, matching the `@db.Date` columns. */
 function todayUtcDate(): Date {
   return new Date(`${toIsoDate(new Date())}T00:00:00.000Z`);

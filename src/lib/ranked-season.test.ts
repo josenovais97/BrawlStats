@@ -9,6 +9,7 @@ import {
   gamesFromLog,
   logTime,
   mergeGames,
+  rowsForMissingDays,
   seasonView,
   streaks,
   type RankedGame,
@@ -131,4 +132,37 @@ test('with no stored season the log is all there is', () => {
 test('the first day of a season is not trusted for Elo: the reset falls inside it', () => {
   assert.equal(firstSureDay('2026-11-19'), '2026-11-20');
   assert.equal(firstSureDay('2026-12-31'), '2027-01-01');
+});
+
+test('kept games fill only the days nothing stored covers, before the log', () => {
+  const at = (day: string, hour = 12) => Date.parse(`${day}T${String(hour).padStart(2, '0')}:00:00Z`);
+  const fight = { kills: 2, deaths: 1, damage: 9000, healing: 0, seconds: 120, star: false };
+  const seen = [
+    game(at('2026-12-11'), true, { combat: fight }),
+    game(at('2026-12-11', 13), false, { combat: { ...fight, star: true } }),
+    game(at('2026-12-11', 14), true, { brawlerId: 7, combat: null }),
+    game(at('2026-12-12'), true, { combat: fight }), // a stored row's day
+    game(at('2026-12-13'), true, { combat: fight }), // a stored game's day
+    game(at('2026-12-29', 9), true, { combat: fight }), // the log's first day
+    game(at('2026-12-30'), true, { combat: fight }), // after it
+  ];
+  const out = rowsForMissingDays(seen, {
+    rows: [{ day: '2026-12-12' }],
+    stored: [game(at('2026-12-13', 20), false)],
+    log: [game(at('2026-12-29', 18), true), game(at('2026-12-30', 8), false)],
+  });
+  assert.deepEqual(
+    out.rows.sort((a, b) => a.brawlerId - b.brawlerId),
+    [
+      { day: '2026-12-11', brawlerId: 1, games: 2, wins: 1 },
+      { day: '2026-12-11', brawlerId: 7, games: 1, wins: 1 },
+    ],
+  );
+  assert.equal(out.combat.length, 1, 'the game without numbers counts as a game only');
+  assert.deepEqual(
+    { day: out.combat[0].day, games: out.combat[0].games, kills: out.combat[0].kills, deaths: out.combat[0].deaths, stars: out.combat[0].stars, seconds: out.combat[0].seconds },
+    { day: '2026-12-11', games: 2, kills: 4, deaths: 2, stars: 1, seconds: 240 },
+  );
+  // With no log, every uncovered day is filled.
+  assert.equal(rowsForMissingDays(seen, { rows: [], stored: [], log: [] }).rows.reduce((n, r) => n + r.games, 0), seen.length);
 });

@@ -1,11 +1,11 @@
 import 'server-only';
 
 import { getBattleLog } from '@/lib/bs-api';
-import { type CombatTotals } from '@/lib/combat';
+import { NO_COMBAT, addTotals, type CombatTotals } from '@/lib/combat';
 import { gamesSeenInKept } from '@/lib/kept-games';
-import { MIN_RATING_GAMES, MIN_SCALE_GAMES, RATING_DAYS, poolSize, ratingScale, type RatingScale, type RatingSums } from '@/lib/player-rating';
+import { MIN_RATING_GAMES, MIN_SCALE_GAMES, RATING_DAYS, poolSize, ratingScale, sinceDayIn, type RatingScale, type RatingSums } from '@/lib/player-rating';
 import { getPrisma } from '@/lib/prisma';
-import { gamesFromLog, mergeGames, seasonView } from '@/lib/ranked-season';
+import { gamesFromLog, mergeGames, rowsForMissingDays, seasonView, type SeasonView } from '@/lib/ranked-season';
 import { getPlayerRankedSeason, precomputed, windowStartUtc } from '@/lib/stats';
 
 /** What an average player does with a brawler in a game (`damage` a second). */
@@ -109,30 +109,49 @@ export interface PlayerSums {
   sums: RatingSums;
   /** The most played brawler in those games. */
   main: number | null;
+  /** The first day with a game in them: a comparison asks the other card for the same days (2.7.1). */
+  from: string | null;
 }
 
 /**
  * One player's games in the window: what the sampler kept plus the live log,
- * or for a player it does not follow, the log plus the Supporters' kept games.
- * Ranked only (owner, 2026-12-29): with too few Ranked games there is no card.
+ * with the Supporters' kept games for days nothing else covers (all of them
+ * for a player the sampler does not follow). `since` (YYYY-MM-DD) narrows the
+ * window, for a comparison on the same days. Ranked only (owner, 2026-12-29):
+ * with too few Ranked games there is no card.
  */
-export async function playerSums(tag: string, average: StoredScale['average']): Promise<PlayerSums | null> {
+export async function playerSums(tag: string, average: StoredScale['average'], since?: string | null): Promise<PlayerSums | null> {
   const day = (ms: number) => new Date(ms).toISOString().slice(0, 10);
   const now = Date.now();
-  const from = day(now - (RATING_DAYS - 1) * 86_400_000);
-  const [data, log] = await Promise.all([
-    getPlayerRankedSeason(tag, from, day(now + 86_400_000)),
-    getBattleLog(tag).then((r) => r.items).catch(() => []),
-  ]);
-  const since = Date.parse(`${from}T00:00:00Z`);
-  const live = gamesFromLog(log, tag).filter((g) => g.time >= since);
+  const from = sinceDayIn(since, day(now - (RATING_DAYS - 1) * 86_400_000), day(now));
+  const start = Date.parse(`${from}T00:00:00Z`);
   // The log is the last 25 battles. For a player the site does not follow that
   // was the whole card, so a friend's one good evening stood against four weeks
   // of the Supporter they always play with (owner, 2026-12-30). The games kept
   // for Supporters they played with or against fill in the rest of the window.
-  const seen = data?.rows.length ? [] : await gamesSeenInKept(tag, since).catch(() => []);
-  const view = seasonView(data?.rows ?? [], data?.games ?? [], seen.length ? mergeGames(seen, live) : live, now, data?.combat ?? []);
+  const [data, log, seen] = await Promise.all([
+    getPlayerRankedSeason(tag, from, day(now + 86_400_000)),
+    getBattleLog(tag).then((r) => r.items).catch(() => []),
+    gamesSeenInKept(tag, start).catch(() => []),
+  ]);
+  const live = gamesFromLog(log, tag).filter((g) => g.time >= start);
+  const rows = data?.rows ?? [];
+  const stored = data?.games ?? [];
+  let view: SeasonView;
+  let byBrawler: Map<number, CombatTotals>;
+  if (rows.length === 0) {
+    view = seasonView([], stored, seen.length ? mergeGames(seen, live) : live, now, data?.combat ?? []);
+    byBrawler = view.combat.byBrawler;
+  } else {
+    // Followed, perhaps only since yesterday: the days before come from the kept games.
+    const fill = rowsForMissingDays(seen, { rows, stored, log: live });
+    view = seasonView([...rows, ...fill.rows], stored, live, now, data?.combat ?? []);
+    // Those days have no single game and no stored day sums, so their numbers are added whole.
+    byBrawler = new Map(view.combat.byBrawler);
+    for (const d of fill.combat) byBrawler.set(d.brawlerId, addTotals(byBrawler.get(d.brawlerId) ?? NO_COMBAT, d));
+  }
   const most = (m: Map<number, CombatTotals>) => [...m].sort((a, b) => b[1].games - a[1].games)[0]?.[0] ?? null;
-  const ranked = sumsOf(view.combat.byBrawler, average, view.games, view.wins);
-  return ranked.games >= MIN_RATING_GAMES ? { sums: ranked, main: most(view.combat.byBrawler) } : null;
+  const ranked = sumsOf(byBrawler, average, view.games, view.wins);
+  const first = view.days.find((d) => d.games > 0)?.day ?? null;
+  return ranked.games >= MIN_RATING_GAMES ? { sums: ranked, main: most(byBrawler), from: first } : null;
 }

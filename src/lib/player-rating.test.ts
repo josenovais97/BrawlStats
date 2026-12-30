@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { RATING_STATS, placeOn, poolSize, rate, ratingBand, ratingScale, ratingValues, scoreOf, type RatingSums } from '@/lib/player-rating';
+import { RATING_STATS, placeOn, poolSize, rate, ratingBand, ratingScale, ratingValues, scoreOf, sinceDayIn, type RatingSums } from '@/lib/player-rating';
 import { RANK_ELO_FLOORS } from '@/lib/ranked-elo';
 
 /** An average player over `games` games, changed by `over`. */
@@ -82,4 +82,13 @@ test('places and pools', () => {
   assert.equal(poolSize([20]), 1);
   assert.ok(Math.abs(poolSize([5, 5, 5, 5]) - 4) < 1e-9);
   assert.ok(poolSize([97, 1, 1, 1]) < 1.3);
+});
+
+test('a comparison starts inside the window and never in the future', () => {
+  assert.equal(sinceDayIn('2026-12-29', '2026-12-03', '2026-12-30'), '2026-12-29');
+  assert.equal(sinceDayIn('2026-12-30', '2026-12-03', '2026-12-30'), '2026-12-30');
+  assert.equal(sinceDayIn('2026-11-01', '2026-12-03', '2026-12-30'), '2026-12-03', 'before the window: the window');
+  assert.equal(sinceDayIn('2026-12-31', '2026-12-03', '2026-12-30'), '2026-12-03', 'in the future: the window');
+  assert.equal(sinceDayIn('29/12/2026', '2026-12-03', '2026-12-30'), '2026-12-03');
+  assert.equal(sinceDayIn(null, '2026-12-03', '2026-12-30'), '2026-12-03');
 });

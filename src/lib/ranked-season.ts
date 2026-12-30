@@ -12,7 +12,7 @@
  */
 
 import { battleModeOf } from '@/lib/battle-mode';
-import { combatFromLog, playerCombat, type CombatDay, type GameCombat, type PlayerCombat } from '@/lib/combat';
+import { NO_COMBAT, addGame, combatFromLog, playerCombat, type CombatDay, type GameCombat, type PlayerCombat } from '@/lib/combat';
 import type { BSBattleLogEntry } from '@/types/brawlstars';
 
 export const RANKED_TYPES = new Set(['soloRanked', 'teamRanked']);
@@ -103,6 +103,35 @@ export function mergeGames(stored: RankedGame[], log: RankedGame[]): RankedGame[
   const numbers = new Map(log.filter((g) => g.combat).map((g) => [Math.round(g.time / 1000), g.combat]));
   const known = stored.map((g) => (g.combat ? g : { ...g, combat: numbers.get(Math.round(g.time / 1000)) ?? null }));
   return [...known, ...extra].sort((a, b) => b.time - a.time);
+}
+
+/**
+ * Days the stored rows have nothing for, from games seen elsewhere (the
+ * Supporters' kept archives), as rows and day sums: a player the sampler has
+ * just started following keeps the weeks their card already had. Only days
+ * with no stored row or game and before the log's oldest game, the log
+ * reaching back from now without a gap, so no game is counted twice.
+ */
+export function rowsForMissingDays(
+  seen: RankedGame[],
+  have: { rows: { day: string }[]; stored: RankedGame[]; log: RankedGame[] },
+): { rows: { day: string; brawlerId: number; games: number; wins: number }[]; combat: CombatDay[] } {
+  const dayOf = (time: number) => new Date(time).toISOString().slice(0, 10);
+  const taken = new Set([...have.rows.map((r) => r.day), ...have.stored.map((g) => dayOf(g.time))]);
+  const logFrom = have.log.length ? dayOf(Math.min(...have.log.map((g) => g.time))) : null;
+  const rows = new Map<string, { day: string; brawlerId: number; games: number; wins: number }>();
+  const combat = new Map<string, CombatDay>();
+  for (const g of seen) {
+    const day = dayOf(g.time);
+    if (taken.has(day) || (logFrom !== null && day >= logFrom)) continue;
+    const key = `${day} ${g.brawlerId}`;
+    const row = rows.get(key) ?? { day, brawlerId: g.brawlerId, games: 0, wins: 0 };
+    row.games += 1;
+    row.wins += g.win ? 1 : 0;
+    rows.set(key, row);
+    if (g.combat) combat.set(key, { ...addGame(combat.get(key) ?? NO_COMBAT, g.combat), day, brawlerId: g.brawlerId });
+  }
+  return { rows: [...rows.values()], combat: [...combat.values()] };
 }
 
 /** Season totals per brawler with the log's unsampled games added on. */

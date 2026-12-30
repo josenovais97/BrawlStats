@@ -27,6 +27,11 @@ export const MIN_SCALE_GAMES = 20;
 /** Days of games a card looks at. */
 export const RATING_DAYS = 28;
 
+/** A day a comparison may start from: inside the window, not in the future. */
+export function sinceDayIn(since: string | null | undefined, windowFrom: string, today: string): string {
+  return since && /^\d{4}-\d{2}-\d{2}$/.test(since) && since > windowFrom && since <= today ? since : windowFrom;
+}
+
 /** One player's games in the window, as sums. `x*` is what an average player would have. */
 export interface RatingSums {
   /** Games with numbers. */

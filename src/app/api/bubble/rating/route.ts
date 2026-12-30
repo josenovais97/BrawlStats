@@ -14,6 +14,7 @@ import { getRatingScale, playerSums } from '@/lib/player-rating-data';
 import { RANK_ELO_FLOORS, rankProgress } from '@/lib/ranked-elo';
 import { okResponse } from '@/lib/route-helpers';
 import { SITE_URL } from '@/lib/site';
+import { followPlayer } from '@/lib/stats';
 import { normalizeTag } from '@/lib/tags';
 import type { BABrawler } from '@/types/brawlapi';
 
@@ -25,6 +26,11 @@ import type { BABrawler } from '@/types/brawlapi';
  * `card: null` is a player with too few Ranked games; the app then says so. A
  * Supporter's card takes their profile's theme and cover brawler, which the
  * app already sends (lib/bubble-supporter).
+ *
+ * `since` (YYYY-MM-DD, 2.7.1) is a comparison's: the card counts only the days
+ * from then, the other card's first day (`card.from`), so two friends who play
+ * together are measured on the same games. Such a card is not kept as the
+ * player's last one.
  */
 
 export const dynamic = 'force-dynamic';
@@ -59,7 +65,8 @@ export async function GET(request: NextRequest) {
 
   const progress = rankProgress(player.rankedElo ?? null);
   const rankIndex = progress ? RANK_ELO_FLOORS.findIndex(([n]) => n === progress.rank.toUpperCase()) : -1;
-  const mine = await playerSums(tag, stored.average);
+  const since = params.get('since');
+  const mine = await playerSums(tag, stored.average, since);
   const rating = mine ? rate(mine.sums, stored.scale, progress?.elo ?? null) : null;
 
   // The brawler on the card: a Supporter's own pick, else the most played one
@@ -94,7 +101,7 @@ export async function GET(request: NextRequest) {
     theme: supporter?.theme ?? null,
     // How many players the stats are placed among, and how far back they look.
     players: stored.scale.players,
-    days: RATING_DAYS,
+    days: since && mine?.from ? Math.max(1, Math.round((Date.now() - Date.parse(`${mine.from}T00:00:00Z`)) / 86_400_000) + 1) : RATING_DAYS,
     card:
       rating && mine
         ? {
@@ -111,13 +118,30 @@ export async function GET(request: NextRequest) {
             type: rating.type,
             games: mine.sums.games,
             basis: 'ranked',
+            // The first day with a game in this card; with `since`, the day asked for or later.
+            from: mine.from,
             // s is the score on the card, t the share of players at or above it ("Top 12%").
             stats: RATING_STATS.map((k) => ({ k, s: rating.stats[k].score, t: Math.max(1, Math.round((1 - rating.stats[k].place) * 100)) })),
           }
         : null,
   };
-  rememberBubble('rating', tag, body).catch(() => {
-    /* A lost copy only matters during the next outage. */
+  if (!since) {
+    rememberBubble('rating', tag, body).catch(() => {
+      /* A lost copy only matters during the next outage. */
+    });
+  }
+  // A card someone opened is a player worth following: four weeks next time (lib/stats followPlayer).
+  followPlayer({
+    tag,
+    name: player.name,
+    trophies: player.trophies,
+    iconId: player.icon?.id,
+    rankedElo: player.rankedElo,
+    rankedRankName: player.rankedRankName,
+    highestRankedElo: player.highestAllTimeRankedElo,
+    highestRankedRankName: player.highestAllTimeRankedRankName,
+  }).catch(() => {
+    /* Never let following fail the card. */
   });
   return okResponse(body, 600);
 }
