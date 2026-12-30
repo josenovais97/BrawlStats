@@ -275,6 +275,10 @@ def walk(p):
     def squad():
         nav('squad', wait=6); page(p + 'd_squad', 5)
     step(p + 'squad', squad)
+
+
+def rest(p):
+    stop(); front(12)
     if p == 's_':
         def match():
             nav('feed', wait=6)
@@ -320,7 +324,7 @@ def walk(p):
 def more(p):
     """The pages with an activity of their own."""
     for name, act, n, wait in (('k_stuck', 'StuckActivity', 2, 10), ('l_maps', 'MapsActivity', 1, 6), ('l_pool', 'PoolActivity', 2, 12), ('m_reader', 'ReaderActivity', 1, 14), ('n_levels', 'LevelsActivity', 2, 7),
-                               ('o_weekly', 'WeeklyActivity', 1, 7), ('p_outdraft', 'OutdraftActivity', 1, 7), ('q_year', 'YearActivity', 0, 8), ('r_card', 'PlayerCardActivity', 4, 8)):
+                               ('o_weekly', 'WeeklyActivity', 1, 7), ('p_outdraft', 'OutdraftActivity', 1, 7), ('q_year', 'YearActivity', 0, 8), ('r_card', 'PlayerCardActivity', 4, 8), ('t_bar', 'BarActivity', 1, 6)):
         def one():
             sh(f"am start -n {PKG}/{APP}.{act} --es from tour --es tag {own}"); time.sleep(wait)
             page(p + name, n); back()
@@ -337,6 +341,8 @@ if os.path.exists(f'{HERE}/only-stats'):
 else:
     if os.environ.get('HALF', 'walk') == 'walk':
         walk(PART)
+    elif os.environ.get('HALF') == 'rest':
+        rest(PART)
     else:
         front(12)
         more(PART)
@@ -348,7 +354,7 @@ def onboarding():
     sh(f"am start -n {PKG}/{APP}.OnboardingActivity"); time.sleep(6)
     page('o_onboarding', 2)
     prefs('brawlzone-onboarding', '<boolean name="done" value="true" />')
-if PART == 'f_':
+if PART == 'f_' and os.environ.get('HALF') != 'walk':
     step('onboarding', onboarding)
 sh('input keyevent 3')
 

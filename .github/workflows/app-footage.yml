@@ -8,13 +8,13 @@ name: App footage
 
 on:
   push:
-    branches: [app-260-tour]
+    branches: [app-270-tour]
 
 permissions:
   contents: write
 
 concurrency:
-  group: app-260-tour
+  group: app-270-tour
   cancel-in-progress: true
 
 jobs:
@@ -25,10 +25,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: google_apis, script: tour250.py, tag: app-260-tour-s1, apk: bubble-wip-260, part: s_, half: walk }
-          - { image: google_apis, script: tour250.py, tag: app-260-tour-s2, apk: bubble-wip-260, part: s_, half: more }
-          - { image: google_apis, script: tour250.py, tag: app-260-tour-f1, apk: bubble-wip-260, part: f_, half: walk }
-          - { image: google_apis, script: tour250.py, tag: app-260-tour-f2, apk: bubble-wip-260, part: f_, half: more }
+          - { image: google_apis, script: tour250.py, tag: app-270-tour-s1, apk: bubble-next-270, part: s_, half: walk }
+          - { image: google_apis, script: tour250.py, tag: app-270-tour-s2, apk: bubble-next-270, part: s_, half: rest }
+          - { image: google_apis, script: tour250.py, tag: app-270-tour-s3, apk: bubble-next-270, part: s_, half: more }
+          - { image: google_apis, script: tour250.py, tag: app-270-tour-f1, apk: bubble-next-270, part: f_, half: walk }
+          - { image: google_apis, script: tour250.py, tag: app-270-tour-f2, apk: bubble-next-270, part: f_, half: rest }
+          - { image: google_apis, script: tour250.py, tag: app-270-tour-f3, apk: bubble-next-270, part: f_, half: more }
     steps:
       - uses: actions/checkout@v5
 
