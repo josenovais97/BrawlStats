@@ -351,6 +351,31 @@ board('duel-b', BROCK_ID, 'reads after the second video')
 time.sleep(2)
 shot('30_draft')
 result('bar away in a draft', over(BAR) is None, str(over(BAR)))
+# 2.7.1: the arrow at the end of the draft bar opens the next best picks over it; a tap on them closes them.
+STRIP = lambda w, h: 74 <= h <= 121 and 500 < w < 1600
+MORE = lambda w, h: 85 < h < 330 and w > 500 and not 74 <= h <= 121
+strip = over(STRIP)
+result('draft bar up', strip is not None, str(strip))
+if strip is not None:
+    sh(f'input tap {strip[2] - 88} {(strip[1] + strip[3]) // 2}')
+    time.sleep(3)
+    shot('30_more')
+    more = over(MORE)
+    result('the arrow opens more picks', more is not None and more[3] <= strip[1], str(more))
+    board('duel-a', EDGAR_ID, 'reads with the list open')
+    time.sleep(3)
+    shot('30_more_next')
+    more = over(MORE)
+    if more is None:
+        strip = over(STRIP)
+        sh(f'input tap {strip[2] - 88} {(strip[1] + strip[3]) // 2}')
+        time.sleep(3)
+        more = over(MORE)
+    if more is not None:
+        sh(f'input tap {(more[0] + more[2]) // 2} {(more[1] + more[3]) // 2}')
+        time.sleep(3)
+    shot('30_more_closed')
+    result('a tap closes the list', more is not None and over(MORE) is None and over(STRIP) is not None, str(over(STRIP)))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=0x2f6b4f:s=2424x1080', '-frames:v', '1', 'plain.png'])
 put('plain.png', 'files/backdrop.png')
 sh(f'am start -W -n {BACK} -f 0x10008000', t=60)
@@ -372,7 +397,19 @@ if bar is not None:
     time.sleep(2)
     moved = over(BAR)
     shot('31_moved')
-    result('bar can be dragged', moved is not None and abs(moved[0] - bar[0] + 500) < 80, str(moved))
+    result('bar can be dragged', moved is not None and abs((moved[0] + moved[2]) // 2 - x + 500) < 80, str(moved))
+    # 2.7.1: dropped on the X it goes, and the switch with it.
+    if moved is not None:
+        mx, my = (moved[0] + moved[2]) // 2, (moved[1] + moved[3]) // 2
+        tx, ty = 1212, 1080 - 273
+        drag = subprocess.Popen(['adb', 'shell', f'input motionevent DOWN {mx} {my}; input motionevent MOVE {mx + 60} {my + 60}; sleep 1; input motionevent MOVE {tx} {ty}; sleep 4; input motionevent UP {tx} {ty}'])
+        time.sleep(4)
+        shot('31_on_x')
+        drag.wait(timeout=60)
+        time.sleep(2)
+        shot('31_closed')
+        off = 'name="bar_on" value="false"' in sh(f'run-as {PKG} cat shared_prefs/brawlzone-bubble-look.xml')
+        result('dropped on the X it closes', over(BAR) is None and off, f'{over(BAR)} off {off}')
 
 # ---- the reader ended from outside: the button by the bubble starts it again
 sh(f'am startservice -n {SVC} -a {APP}.TEST_MAPS --es lose 1')
