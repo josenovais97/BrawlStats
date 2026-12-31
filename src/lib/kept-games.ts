@@ -51,6 +51,20 @@ export function scrubbed(game: BattleGame, hidden: (tag: string) => boolean): Ba
 
 const named = (g: BattleGame) => g.mine.some((p) => p.n !== undefined);
 
+/**
+ * One game per battle time, the one with the players' names if either has
+ * them. A log can hold the same time twice (2026-12-30), and one INSERT may
+ * not touch a row twice: it failed, and with it everyone after that player.
+ */
+export function onePerTime(games: readonly BattleGame[]): BattleGame[] {
+  const by = new Map<string, BattleGame>();
+  for (const g of games) {
+    const had = by.get(g.t);
+    if (!had || (!named(had) && named(g))) by.set(g.t, g);
+  }
+  return [...by.values()];
+}
+
 const counted = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0;
 
 /**
@@ -143,7 +157,7 @@ export async function keptAmong(tags: readonly string[]): Promise<Set<string>> {
 export async function saveKept(tag: string, games: readonly BattleGame[]): Promise<number> {
   const prisma = getPrisma();
   if (!prisma || games.length === 0 || isOptedOut(tag)) return 0;
-  const rows = games.flatMap((g) => {
+  const rows = onePerTime(games).flatMap((g) => {
     const at = battleIso(g.t);
     return at ? [{ t: g.t, at, named: named(g), game: g }] : [];
   });
@@ -183,7 +197,11 @@ export async function keepAll(): Promise<{ tags: number; added: number; failed: 
   let failed = 0;
   const tags = await keptTags();
   for (const tag of tags) {
-    const r = await keepOne(tag);
+    // One player's trouble is not the others': their games are only 25 deep.
+    const r = await keepOne(tag).catch((e: unknown) => {
+      console.error('[keep-games] a tag failed:', e instanceof Error ? e.message : e);
+      return { added: 0, error: 'failed' };
+    });
     added += r.added;
     if (r.error) failed++;
   }

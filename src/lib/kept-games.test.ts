@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import type { BattleGame } from '@/lib/bubble-battles';
-import { battleIso, scrubbed, seenFrom } from '@/lib/kept-games';
+import { battleIso, onePerTime, scrubbed, seenFrom } from '@/lib/kept-games';
 
 test('a battle log time reads as an ISO time', () => {
   assert.equal(battleIso('20261210T095636.000Z'), '2026-12-10T09:56:36.000Z');
@@ -71,4 +71,12 @@ test("a kept game reads from a friend's side: their brawler, their numbers, thei
   assert.equal(seenFrom({ ...game, win: null }, 'FRIEND'), null, 'a draw is not decided');
   assert.equal(seenFrom({ ...game, kind: 'T' }, 'FRIEND'), null, 'trophy games do not count');
   assert.equal(seenFrom({ ...game, s: null }, 'FRIEND')?.combat, null, 'no length, no damage a second');
+});
+
+test('two games at one time are kept as one, the one with the names', () => {
+  const at = (t: string, n?: string) => ({ t, mine: [{ b: 1, ...(n ? { n } : {}) }], foes: [] }) as unknown as BattleGame;
+  const a = '20261230T180000.000Z';
+  const b = '20261230T181000.000Z';
+  const kept = onePerTime([at(a), at(b, 'X'), at(a, 'Y'), at(b)]);
+  assert.deepEqual(kept.map((g) => [g.t, g.mine[0].n]), [[a, 'Y'], [b, 'X']]);
 });
