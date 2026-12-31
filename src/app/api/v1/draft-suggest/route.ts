@@ -31,8 +31,9 @@ import type { RankedMapPick } from '@/types/stats';
  * the rank's whole list of the map, so the bar can still show its number and
  * warn about it. Only for a map with a list at the rank.
  *
- * `rest=1` (optional, Bubble 2.7.1) adds `rest`: every other brawler with a
- * number on the map at the rank, scored the same way, best first. The picks
+ * `rest=1` (optional, Bubble 2.7.1) adds `rest`: every other brawler with as
+ * many games on the map at the rank as the least played pick, scored the same
+ * way, best first. The picks
  * keep only the ones over 50% there, about 23 of the roster, and a player with
  * sixteen brawlers at Power 11 was left with three or four of them.
  *
@@ -176,7 +177,11 @@ export async function GET(request: NextRequest) {
         ? (await getBracketMapEveryone(bracket, map.mapName).catch(() => [])).filter((p) => !taken.has(p.brawlerId) && !others.has(p.brawlerId))
         : [];
     const own = mine ? everyone.find((p) => p.brawlerId === mine) : undefined;
-    const rest = wantsRest ? everyone.map(score).sort((a, b) => b.total - a.total) : undefined;
+    // Held to the picks' own floor on games: Trunk stood at 61%, over every pick, on 48 of them.
+    const least = Math.min(...map.picks.map((p) => p.decidedSampleSize));
+    const rest = wantsRest
+      ? everyone.filter((p) => p.decidedSampleSize >= least).map(score).sort((a, b) => b.total - a.total)
+      : undefined;
 
     /*
      * Safe first picks, only while the enemy has picked nothing: once they
