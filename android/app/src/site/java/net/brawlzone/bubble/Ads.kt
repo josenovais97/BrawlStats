@@ -83,6 +83,7 @@ object Ads {
 
     /** Nothing to buy, so nothing closed (2.7). */
     val closedAt: Long get() = 0L
+    fun closedBefore(context: Context): Boolean = false
 
     /** No full-screen ads in the site build (2.3). */
     fun loadBetween(activity: Activity) = Unit

@@ -1348,7 +1348,7 @@
     <string name="record_failed">Video kaydedilemedi.</string>
     <string name="record_space">Kayıt için yeterli boş alan yok.</string>
     <string name="bar_title">İstatistik çubuğu</string>
-    <string name="bar_body">Rütben, skorun ve K/D oranın oyunun üstünde. İstediğin yere sürükle.</string>
+    <string name="bar_body">Rütben, skorun ve K/D oranın oyunun üstünde. İstediğin yere sürükle, kapatmak için X üzerine bırak.</string>
     <string name="bar_hide">İstatistik çubuğunu gizle</string>
     <string name="bar_recording">Kayıt yaparken göster</string>
     <string name="bar_recording_body">Sayıların videoda da görünür.</string>
@@ -1374,4 +1374,9 @@
     <string name="whynot_what">Ne alacağımdan emin değilim</string>
     <string name="whynot_pay">Google Play’de ödeme yapamıyorum</string>
     <string name="whynot_later">Sadece bakıyorum</string>
+    <string name="card_same_days">İkisi için aynı günler: %1$s tarihinden beri</string>
+    <string name="bar_closed">Çubuk kapatıldı. Geri getirmek için baloncuğa basılı tut.</string>
+    <string name="strip_more">Daha fazla seçim</string>
+    <string name="ads_play_old">Google Play Store uygulaman bunu satın almak için çok eski. Güncelle ve tekrar dene.</string>
+    <string name="ads_no_pay">Google Play bu telefonda veya hesapta ödeme alamıyor.</string>
 </resources>

@@ -1348,7 +1348,7 @@
     <string name="record_failed">Nie udało się zapisać wideo.</string>
     <string name="record_space">Za mało wolnego miejsca, aby nagrywać.</string>
     <string name="bar_title">Pasek statystyk</string>
-    <string name="bar_body">Twoja ranga, bilans i K/D nad grą. Przeciągnij go, gdzie chcesz.</string>
+    <string name="bar_body">Twoja ranga, bilans i K/D nad grą. Przeciągnij go, gdzie chcesz, albo na X, aby zamknąć.</string>
     <string name="bar_hide">Ukryj pasek statystyk</string>
     <string name="bar_recording">Pokaż, gdy nagrywam</string>
     <string name="bar_recording_body">Twoje liczby będą też na filmie.</string>
@@ -1374,4 +1374,9 @@
     <string name="whynot_what">Nie wiem dokładnie, co dostanę</string>
     <string name="whynot_pay">Nie mogę zapłacić w Google Play</string>
     <string name="whynot_later">Tylko oglądam</string>
+    <string name="card_same_days">Te same dni dla obu: od %1$s</string>
+    <string name="bar_closed">Pasek zamknięty. Przytrzymaj bąbelek, aby go przywrócić.</string>
+    <string name="strip_more">Więcej picków</string>
+    <string name="ads_play_old">Twoja aplikacja Sklep Google Play jest za stara na ten zakup. Zaktualizuj ją i spróbuj ponownie.</string>
+    <string name="ads_no_pay">Google Play nie może przyjąć płatności na tym telefonie lub koncie.</string>
 </resources>

@@ -1348,7 +1348,7 @@
     <string name="record_failed">Das Video konnte nicht gespeichert werden.</string>
     <string name="record_space">Nicht genug freier Speicher für die Aufnahme.</string>
     <string name="bar_title">Werte-Leiste</string>
-    <string name="bar_body">Rang, Bilanz und K/D über dem Spiel. Zieh sie, wohin du willst.</string>
+    <string name="bar_body">Rang, Bilanz und K/D über dem Spiel. Zieh sie, wohin du willst, oder auf das X, um sie zu schließen.</string>
     <string name="bar_hide">Werte-Leiste ausblenden</string>
     <string name="bar_recording">Beim Aufnehmen anzeigen</string>
     <string name="bar_recording_body">Deine Werte sind auch im Video.</string>
@@ -1374,4 +1374,9 @@
     <string name="whynot_what">Ich weiß nicht genau, was ich bekomme</string>
     <string name="whynot_pay">Ich kann bei Google Play nicht bezahlen</string>
     <string name="whynot_later">Ich schaue nur</string>
+    <string name="card_same_days">Gleiche Tage für beide: seit %1$s</string>
+    <string name="bar_closed">Leiste geschlossen. Halte die Bubble gedrückt, um sie zurückzuholen.</string>
+    <string name="strip_more">Mehr Picks</string>
+    <string name="ads_play_old">Deine Google Play Store App ist zu alt für diesen Kauf. Aktualisiere sie und versuch es noch mal.</string>
+    <string name="ads_no_pay">Google Play kann auf diesem Handy oder Konto keine Zahlungen annehmen.</string>
 </resources>

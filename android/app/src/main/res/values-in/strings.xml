@@ -1348,7 +1348,7 @@
     <string name="record_failed">Video tidak bisa disimpan.</string>
     <string name="record_space">Ruang kosong tidak cukup untuk merekam.</string>
     <string name="bar_title">Bilah statistik</string>
-    <string name="bar_body">Rank, rekor, dan K/D-mu di atas game. Geser ke mana saja.</string>
+    <string name="bar_body">Rank, rekor, dan K/D-mu di atas game. Geser ke mana saja, atau ke X untuk menutupnya.</string>
     <string name="bar_hide">Sembunyikan bilah statistik</string>
     <string name="bar_recording">Tampilkan saat merekam</string>
     <string name="bar_recording_body">Angkamu juga ada di video.</string>
@@ -1374,4 +1374,9 @@
     <string name="whynot_what">Aku belum yakin apa yang kudapat</string>
     <string name="whynot_pay">Aku tidak bisa bayar di Google Play</string>
     <string name="whynot_later">Cuma lihat-lihat</string>
+    <string name="card_same_days">Hari yang sama untuk keduanya: sejak %1$s</string>
+    <string name="bar_closed">Bar ditutup. Tahan bubble untuk memunculkannya lagi.</string>
+    <string name="strip_more">Pick lainnya</string>
+    <string name="ads_play_old">Aplikasi Google Play Store-mu terlalu lama untuk membeli ini. Perbarui, lalu coba lagi.</string>
+    <string name="ads_no_pay">Google Play tidak bisa menerima pembayaran di ponsel atau akun ini.</string>
 </resources>

@@ -1348,7 +1348,7 @@
     <string name="record_failed">No se pudo guardar el vídeo.</string>
     <string name="record_space">No hay espacio suficiente para grabar.</string>
     <string name="bar_title">Barra de datos</string>
-    <string name="bar_body">Tu rango, tu récord y tu K/D sobre el juego. Arrástrala donde quieras.</string>
+    <string name="bar_body">Tu rango, tu récord y tu K/D sobre el juego. Arrástrala donde quieras, o a la X para cerrarla.</string>
     <string name="bar_hide">Ocultar barra de datos</string>
     <string name="bar_recording">Mostrarla cuando grabo</string>
     <string name="bar_recording_body">Tus números también salen en el vídeo.</string>
@@ -1374,4 +1374,9 @@
     <string name="whynot_what">No tengo claro qué incluye</string>
     <string name="whynot_pay">No puedo pagar en Google Play</string>
     <string name="whynot_later">Solo estaba mirando</string>
+    <string name="card_same_days">Mismos días para los dos: desde el %1$s</string>
+    <string name="bar_closed">Barra cerrada. Mantén pulsada la burbuja para recuperarla.</string>
+    <string name="strip_more">Más picks</string>
+    <string name="ads_play_old">Tu app Google Play Store es demasiado antigua para comprar esto. Actualízala e inténtalo de nuevo.</string>
+    <string name="ads_no_pay">Google Play no puede cobrar en este teléfono o cuenta.</string>
 </resources>

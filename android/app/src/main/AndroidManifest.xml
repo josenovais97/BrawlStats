@@ -20,6 +20,12 @@
       the game's sound. The microphone is never opened.
     -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!--
+      2.7.1: without this, RECORD_AUDIO makes Google Play treat a microphone as
+      required and hide the app from devices without one (13 on the 2.7
+      upload). Recording works there too, without sound.
+    -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
 

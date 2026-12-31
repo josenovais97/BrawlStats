@@ -255,6 +255,7 @@ class BubbleService : Service() {
                 },
                 panelRect(),
                 if (panel == null) strip?.rect() else null,
+                if (panel == null) strip?.moreRect() else null,
                 if (panel == null) bar?.rect() else null,
                 stoppedRect(),
             )
@@ -301,6 +302,8 @@ class BubbleService : Service() {
                 // The notification carries the stop button for as long as it records.
                 enterForeground()
                 if (on) toast(str(R.string.record_on))
+                // A new recording: the bar closed in the last one is back.
+                barClosed = false
                 syncBar()
             }
 
@@ -443,12 +446,33 @@ class BubbleService : Service() {
 
     private var bar: GameBar? = null
     private var barAsked = 0
+    /** 2.7.1: dropped on the X while only a recording had it up: away until the next one. */
+    private var barClosed = false
+
+    private val barDrop = object : GameBar.Drop {
+        override fun over(x: Float, y: Float): Boolean {
+            showCloseTarget()
+            // By the finger, not the bar: it is as wide as the X's whole surroundings, and rests just under it.
+            val over = kotlin.math.hypot(x - screenW / 2f, y - (screenH - dp(72) - dp(32))) < dp(56)
+            setCloseTargetActive(over)
+            return over
+        }
+
+        override fun hide() = hideCloseTarget()
+
+        override fun closed() {
+            buzz(bubble, "success")
+            barClosed = true
+            if (GameBar.on(this@BubbleService)) GameBar.setOn(this@BubbleService, false, "drag") else syncBar()
+            toast(str(R.string.bar_closed))
+        }
+    }
 
     /** Up when the player wants it, in the game's landscape and out of a draft; its numbers are read again every time. */
     private fun syncBar() {
         val asked = ++barAsked
         val wanted = bubble != null && landscape && draftNow == null &&
-            (GameBar.on(this) || DraftReader.recordingNow && GameBar.whenRecording(this))
+            (GameBar.on(this) || DraftReader.recordingNow && GameBar.whenRecording(this) && !barClosed)
         if (!wanted) {
             bar?.remove()
             barResult = null
@@ -461,7 +485,7 @@ class BubbleService : Service() {
                 handler.post {
                     // Something changed meanwhile: a newer look is on its way.
                     if (asked != barAsked || bubble == null) return@post
-                    val b = bar ?: GameBar(this, windows, overlayType(), handler, ::str).also { bar = it }
+                    val b = bar ?: GameBar(this, windows, overlayType(), handler, ::str, barDrop).also { bar = it }
                     b.hide(panel != null)
                     b.show(n, screenW, screenH)
                     barResult?.let { b.ended(it) }

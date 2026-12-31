@@ -1348,7 +1348,7 @@
     <string name="record_failed">Не удалось сохранить видео.</string>
     <string name="record_space">Недостаточно места для записи.</string>
     <string name="bar_title">Панель статистики</string>
-    <string name="bar_body">Ранг, счёт и K/D поверх игры. Перетащи куда хочешь.</string>
+    <string name="bar_body">Ранг, счёт и K/D поверх игры. Перетащи куда хочешь или на X, чтобы закрыть.</string>
     <string name="bar_hide">Скрыть панель статистики</string>
     <string name="bar_recording">Показывать при записи</string>
     <string name="bar_recording_body">Твои цифры будут и на видео.</string>
@@ -1374,4 +1374,9 @@
     <string name="whynot_what">Не до конца понятно, что я получу</string>
     <string name="whynot_pay">Не могу оплатить в Google Play</string>
     <string name="whynot_later">Просто смотрю</string>
+    <string name="card_same_days">Одни и те же дни для обоих: с %1$s</string>
+    <string name="bar_closed">Панель закрыта. Удерживай пузырь, чтобы вернуть её.</string>
+    <string name="strip_more">Ещё пики</string>
+    <string name="ads_play_old">Твоё приложение Google Play Маркет слишком старое для покупки. Обнови его и попробуй снова.</string>
+    <string name="ads_no_pay">Google Play не может принять оплату на этом телефоне или аккаунте.</string>
 </resources>
