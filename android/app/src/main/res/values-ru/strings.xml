@@ -1377,4 +1377,6 @@
     <string name="card_same_days">Одни и те же дни для обоих: с %1$s</string>
     <string name="bar_closed">Панель закрыта. Удерживай пузырь, чтобы вернуть её.</string>
     <string name="strip_more">Ещё пики</string>
+    <string name="ads_play_old">Твоё приложение Google Play Маркет слишком старое для покупки. Обнови его и попробуй снова.</string>
+    <string name="ads_no_pay">Google Play не может принять оплату на этом телефоне или аккаунте.</string>
 </resources>

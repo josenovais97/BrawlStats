@@ -279,6 +279,8 @@ private fun MainActivity.paintHomeViews(me: Me.Data?, tag: String) {
 internal fun MainActivity.paintAdsOffer() {
     val card = findViewById<View>(R.id.ads_offer) ?: return
     val prefs = getSharedPreferences(Tabs.PREFS, android.content.Context.MODE_PRIVATE)
+    // 2.7.1: they opened Google's sheet and closed it: the offer is back the day after, whatever "not now" said.
+    if (Ads.closedBefore(this)) prefs.edit().remove(Tabs.KEY_ADS_OFFER_UNTIL).apply()
     // 2.7: the draft reader shown at work, in place of this card, wherever it can run.
     val reader = LostPick.wanted(this) && Welcome.wasBubbleUsed(this) &&
         findViewById<View>(R.id.home_lost)?.visibility != View.VISIBLE &&

@@ -1377,4 +1377,6 @@
     <string name="card_same_days">Samat päivät molemmille: %1$s alkaen</string>
     <string name="bar_closed">Palkki suljettu. Pidä kuplaa painettuna, niin saat sen takaisin.</string>
     <string name="strip_more">Lisää valintoja</string>
+    <string name="ads_play_old">Google Play Kauppa -sovelluksesi on liian vanha tähän ostoon. Päivitä se ja yritä uudelleen.</string>
+    <string name="ads_no_pay">Google Play ei voi ottaa maksuja vastaan tällä puhelimella tai tilillä.</string>
 </resources>

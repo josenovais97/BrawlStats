@@ -107,6 +107,7 @@ object Ads {
         private set
     /** Play's last answer to a connection or a price, for why Buy failed. */
     private var lastAnswer = 0
+    private const val KEY_CLOSED_DAY = "sheet_closed_day"
     private const val BUY_AGAIN_MS = 1_500L
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -763,11 +764,13 @@ object Ads {
                 BillingResponseCode.ITEM_ALREADY_OWNED -> checkOwned(app) { owned -> if (owned == true) say(R.string.ads_restored) }
                 BillingResponseCode.USER_CANCELED -> {
                     closedAt = android.os.SystemClock.elapsedRealtime()
+                    // Home brings the offer back tomorrow, once (2.7.1): 4 of 6 buyers had closed the sheet before.
+                    prefs(app).edit().putLong(KEY_CLOSED_DAY, java.time.LocalDate.now().toEpochDay()).apply()
                     outcome(app, "closed")
                 }
                 else -> {
                     outcome(app, "error_${result.responseCode}")
-                    say(R.string.ads_unavailable)
+                    say(reason(result.responseCode))
                 }
             }
         }
@@ -778,6 +781,24 @@ object Ads {
      * the price, or refused by Play, which need three different fixes.
      */
     private fun outcome(app: Context, result: String) = Stats.event(app, "app_buy_result", mapOf("result" to result))
+
+    /**
+     * What to tell them (2.7.1): "try again in a moment" sent a player in
+     * Brazil round in circles, whose Play Store was too old to sell anything.
+     */
+    private fun reason(code: Int?): Int = when (code) {
+        BillingResponseCode.FEATURE_NOT_SUPPORTED -> R.string.ads_play_old
+        BillingResponseCode.BILLING_UNAVAILABLE -> R.string.ads_no_pay
+        else -> R.string.ads_unavailable
+    }
+
+    /** Google's sheet was closed without buying on a day before today: true once, for Home. */
+    fun closedBefore(context: Context): Boolean {
+        val day = prefs(context).getLong(KEY_CLOSED_DAY, 0L)
+        if (day == 0L || java.time.LocalDate.now().toEpochDay() <= day) return false
+        prefs(context).edit().remove(KEY_CLOSED_DAY).apply()
+        return !removed(context)
+    }
 
     private fun connect(app: Context, then: () -> Unit, failed: () -> Unit = {}) {
         val client = billing ?: BillingClient.newBuilder(app)
@@ -943,7 +964,7 @@ object Ads {
             }
             buyingSince = 0L
             Stats.event(app, "app_buy_result", mapOf("result" to result, "code" to lastAnswer))
-            say(R.string.ads_unavailable)
+            say(reason(lastAnswer))
         }
         connect(app, then = {
             val launch = launch@{
@@ -966,7 +987,7 @@ object Ads {
                     BillingResponseCode.ITEM_ALREADY_OWNED -> checkOwned(app) { owned -> if (owned == true) say(R.string.ads_restored) }
                     else -> {
                         outcome(app, "error_${result?.responseCode}")
-                        say(R.string.ads_unavailable)
+                        say(reason(result?.responseCode))
                     }
                 }
             }

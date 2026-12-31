@@ -1377,4 +1377,6 @@
     <string name="card_same_days">Mismos días para los dos: desde el %1$s</string>
     <string name="bar_closed">Barra cerrada. Mantén pulsada la burbuja para recuperarla.</string>
     <string name="strip_more">Más picks</string>
+    <string name="ads_play_old">Tu app Google Play Store es demasiado antigua para comprar esto. Actualízala e inténtalo de nuevo.</string>
+    <string name="ads_no_pay">Google Play no puede cobrar en este teléfono o cuenta.</string>
 </resources>

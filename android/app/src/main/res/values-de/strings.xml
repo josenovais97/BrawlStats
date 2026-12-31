@@ -1377,4 +1377,6 @@
     <string name="card_same_days">Gleiche Tage für beide: seit %1$s</string>
     <string name="bar_closed">Leiste geschlossen. Halte die Bubble gedrückt, um sie zurückzuholen.</string>
     <string name="strip_more">Mehr Picks</string>
+    <string name="ads_play_old">Deine Google Play Store App ist zu alt für diesen Kauf. Aktualisiere sie und versuch es noch mal.</string>
+    <string name="ads_no_pay">Google Play kann auf diesem Handy oder Konto keine Zahlungen annehmen.</string>
 </resources>

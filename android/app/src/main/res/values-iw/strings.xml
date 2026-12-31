@@ -1377,4 +1377,6 @@
     <string name="card_same_days">אותם ימים לשניכם: מאז %1$s</string>
     <string name="bar_closed">הסרגל נסגר. לחצו לחיצה ארוכה על הבועה כדי להחזיר אותו.</string>
     <string name="strip_more">עוד בחירות</string>
+    <string name="ads_play_old">אפליקציית חנות Google Play שלכם ישנה מדי לרכישה הזאת. עדכנו אותה ונסו שוב.</string>
+    <string name="ads_no_pay">‏Google Play לא יכול לקבל תשלומים בטלפון או בחשבון הזה.</string>
 </resources>

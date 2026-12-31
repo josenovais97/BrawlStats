@@ -1377,4 +1377,6 @@
     <string name="card_same_days">İkisi için aynı günler: %1$s tarihinden beri</string>
     <string name="bar_closed">Çubuk kapatıldı. Geri getirmek için baloncuğa basılı tut.</string>
     <string name="strip_more">Daha fazla seçim</string>
+    <string name="ads_play_old">Google Play Store uygulaman bunu satın almak için çok eski. Güncelle ve tekrar dene.</string>
+    <string name="ads_no_pay">Google Play bu telefonda veya hesapta ödeme alamıyor.</string>
 </resources>

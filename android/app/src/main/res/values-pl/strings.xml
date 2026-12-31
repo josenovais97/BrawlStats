@@ -1377,4 +1377,6 @@
     <string name="card_same_days">Te same dni dla obu: od %1$s</string>
     <string name="bar_closed">Pasek zamknięty. Przytrzymaj bąbelek, aby go przywrócić.</string>
     <string name="strip_more">Więcej picków</string>
+    <string name="ads_play_old">Twoja aplikacja Sklep Google Play jest za stara na ten zakup. Zaktualizuj ją i spróbuj ponownie.</string>
+    <string name="ads_no_pay">Google Play nie może przyjąć płatności na tym telefonie lub koncie.</string>
 </resources>

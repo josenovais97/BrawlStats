@@ -1377,4 +1377,6 @@
     <string name="card_same_days">两人统计同样的日期：自%1$s起</string>
     <string name="bar_closed">数据栏已关闭。长按气泡可重新打开。</string>
     <string name="strip_more">更多选择</string>
+    <string name="ads_play_old">你的 Google Play 商店应用版本过旧，无法购买。请更新后重试。</string>
+    <string name="ads_no_pay">Google Play 无法在此手机或帐号上收款。</string>
 </resources>

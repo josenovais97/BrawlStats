@@ -1377,4 +1377,6 @@
     <string name="card_same_days">Mêmes jours pour les deux : depuis le %1$s</string>
     <string name="bar_closed">Barre fermée. Reste appuyé sur la bulle pour la remettre.</string>
     <string name="strip_more">Plus de picks</string>
+    <string name="ads_play_old">Ton appli Google Play Store est trop ancienne pour cet achat. Mets-la à jour, puis réessaie.</string>
+    <string name="ads_no_pay">Google Play ne peut pas accepter de paiement sur ce téléphone ou ce compte.</string>
 </resources>

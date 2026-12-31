@@ -1377,4 +1377,6 @@
     <string name="card_same_days">Cùng các ngày cho cả hai: từ %1$s</string>
     <string name="bar_closed">Đã đóng thanh chỉ số. Giữ bong bóng để mở lại.</string>
     <string name="strip_more">Thêm lựa chọn</string>
+    <string name="ads_play_old">Ứng dụng Cửa hàng Google Play của bạn quá cũ để mua mục này. Hãy cập nhật rồi thử lại.</string>
+    <string name="ads_no_pay">Google Play không thể nhận thanh toán trên điện thoại hoặc tài khoản này.</string>
 </resources>
