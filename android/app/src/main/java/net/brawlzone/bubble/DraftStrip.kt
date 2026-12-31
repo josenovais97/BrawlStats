@@ -346,7 +346,7 @@ internal class DraftStrip(
     }
 
     /** Opens the next best over the bar, and closes them: the bar's whole height to tap, like the rank. */
-    private fun moreButton(size: Int): View = word(if (opened) "\u25BE" else "\u25B4", Color.WHITE, 18f).apply {
+    private fun moreButton(size: Int): View = word(if (opened) "\u25BE" else "\u25B4", GOLD, 28f).apply {
         gravity = Gravity.CENTER
         minimumHeight = size + dp(6)
         minHeight = size + dp(6)
