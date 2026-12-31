@@ -42,7 +42,17 @@ internal class GameBar(
     private val overlayType: Int,
     private val handler: Handler,
     private val text: (Int) -> String,
+    private val drop: Drop,
 ) {
+    /** 2.7.1: the X the bubble is closed on; the bar dropped there goes too. */
+    interface Drop {
+        /** The bar is being dragged, the finger at this place: shows the X; whether it is over it. */
+        fun over(x: Float, y: Float): Boolean
+        /** The drag is done. */
+        fun hide()
+        fun closed()
+    }
+
     /** What the bar says; a null is left out. */
     data class Numbers(
         val rankIndex: Int?,
@@ -234,6 +244,11 @@ internal class GameBar(
         handler.removeCallbacks(back)
         result = null
         root?.let { runCatching { windows.removeView(it) } }
+        // Taken away under the finger (a draft began): no X left behind.
+        if (dragging) {
+            dragging = false
+            drop.hide()
+        }
         root = null
         params = null
     }
@@ -291,15 +306,25 @@ internal class GameBar(
                     startY = p.y
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    if (!dragging && abs(e.rawX - fromX) + abs(e.rawY - fromY) > dp(10)) dragging = true
+                    // Taken away under the finger: no new drag of a bar that is gone.
+                    if (root === view && !dragging && abs(e.rawX - fromX) + abs(e.rawY - fromY) > dp(10)) dragging = true
                     if (dragging) {
                         p.x = (startX + e.rawX - fromX).roundToInt().coerceIn(0, (screenW - view.width).coerceAtLeast(0))
                         p.y = (startY + e.rawY - fromY).roundToInt().coerceIn(0, (screenH - p.height).coerceAtLeast(0))
                         runCatching { windows.updateViewLayout(view, p) }
+                        view.alpha = if (drop.over(e.rawX, e.rawY)) 0.5f else 1f
                     }
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (dragging) {
                     dragging = false
+                    view.alpha = 1f
+                    val close = e.actionMasked == MotionEvent.ACTION_UP && drop.over(e.rawX, e.rawY)
+                    drop.hide()
+                    // Where it stood before is kept for the next time.
+                    if (close) {
+                        drop.closed()
+                        return@setOnTouchListener true
+                    }
                     prefs(context).edit()
                         .putFloat(KEY_X, (p.x + view.width / 2f) / screenW.coerceAtLeast(1))
                         .putFloat(KEY_Y, p.y.toFloat() / (screenH - p.height).coerceAtLeast(1))

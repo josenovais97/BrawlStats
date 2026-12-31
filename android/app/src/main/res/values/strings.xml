@@ -1359,7 +1359,7 @@
     <string name="record_failed">The video could not be saved.</string>
     <string name="record_space">Not enough free space to record.</string>
     <string name="bar_title">Stats bar</string>
-    <string name="bar_body">Your rank, record and K/D over the game. Drag it anywhere.</string>
+    <string name="bar_body">Your rank, record and K/D over the game. Drag it anywhere, or onto the X to close it.</string>
     <string name="bar_hide">Hide stats bar</string>
     <string name="bar_recording">Show it when I record</string>
     <string name="bar_recording_body">Your numbers are in the video too.</string>
@@ -1386,4 +1386,6 @@
     <string name="whynot_pay">I can\'t pay on Google Play</string>
     <string name="whynot_later">Just looking</string>
     <string name="card_same_days">Same days for both: since %1$s</string>
+    <string name="bar_closed">Stats bar closed. Hold the bubble to bring it back.</string>
+    <string name="strip_more">More picks</string>
 </resources>

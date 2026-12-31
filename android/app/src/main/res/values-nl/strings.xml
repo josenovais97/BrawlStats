@@ -1348,7 +1348,7 @@
     <string name="record_failed">De video kon niet worden opgeslagen.</string>
     <string name="record_space">Niet genoeg vrije ruimte om op te nemen.</string>
     <string name="bar_title">Statistiekenbalk</string>
-    <string name="bar_body">Je rang, score en K/D over het spel. Sleep hem waar je wilt.</string>
+    <string name="bar_body">Je rang, score en K/D over het spel. Sleep hem waar je wilt, of naar de X om te sluiten.</string>
     <string name="bar_hide">Statistiekenbalk verbergen</string>
     <string name="bar_recording">Tonen als ik opneem</string>
     <string name="bar_recording_body">Je cijfers staan ook in de video.</string>
@@ -1375,4 +1375,6 @@
     <string name="whynot_pay">Ik kan niet betalen via Google Play</string>
     <string name="whynot_later">Ik kijk alleen even</string>
     <string name="card_same_days">Dezelfde dagen voor allebei: sinds %1$s</string>
+    <string name="bar_closed">Balk gesloten. Houd de bubbel ingedrukt om hem terug te halen.</string>
+    <string name="strip_more">Meer picks</string>
 </resources>

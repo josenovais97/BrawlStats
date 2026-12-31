@@ -28,6 +28,10 @@ import kotlin.math.roundToInt
  *
  * 2.6: a pick says why under its number ("Counters Gigi", "Safest pick"), as
  * room allows: a pick that would not fit with its reason comes without it.
+ *
+ * 2.7.1 (owner: "sometimes i don't want any of them"): an arrow at its end
+ * opens the next best ones in rows above it, over the foot of the grid. They
+ * go with a tap, or once the player has chosen a brawler.
  */
 internal class DraftStrip(
     private val context: Context,
@@ -53,6 +57,12 @@ internal class DraftStrip(
     /** The ranks are shown in place of the picks, to choose one. */
     private var choosing = false
     private var screen = 0
+    /** The next best are open over the bar, in a window of their own. */
+    private var opened = false
+    private var list: LinearLayout? = null
+    private var listParams: WindowManager.LayoutParams? = null
+    /** Those the bar had no room for, best first. */
+    private var rest: List<DraftHelp.Face> = emptyList()
 
     /** Where it stands on the screen, for the reader to leave out. */
     fun rect(): Rect? {
@@ -61,13 +71,25 @@ internal class DraftStrip(
         return Rect(p.x, p.y, p.x + v.width, p.y + v.height)
     }
 
+    /** The same for the open list of more picks. */
+    fun moreRect(): Rect? {
+        val p = listParams?.takeIf { list?.visibility == View.VISIBLE } ?: return null
+        return Rect(p.x, p.y, p.x + p.width, p.y + p.height)
+    }
+
     /** Out of sight for a moment (the panel is open, a clean look), without losing what it says. */
     fun hide(away: Boolean) {
         hidden = away
         root?.visibility = if (away) View.INVISIBLE else View.VISIBLE
+        list?.visibility = if (away) View.INVISIBLE else View.VISIBLE
     }
 
-    fun show(a: DraftHelp.Answer, screenW: Int) {
+    fun show(next: DraftHelp.Answer, screenW: Int) {
+        // The next best are on their way: the ones from before until then, so an open list does not blink.
+        val a = if (next.more != null) next else {
+            val there = (next.picks + next.bans).map { it.id }.toSet() + next.board.gone + setOfNotNull(next.board.mine)
+            next.with(answer?.more?.filter { it.id !in there })
+        }
         answer = a
         screen = screenW
         val b = a.board
@@ -100,6 +122,72 @@ internal class DraftStrip(
             view.alpha = 0f
             runCatching { windows.addView(view, p) }.onSuccess { added = view; view.animate().alpha(1f).setDuration(160).start() }.onFailure { root = null }
         }
+        if (added === view) showMore(p, room) else closeMore()
+    }
+
+    /** The rest in rows over the bar, or nothing when the arrow is not open. */
+    private fun showMore(bar: WindowManager.LayoutParams, room: Int) {
+        if (!opened || choosing || rest.isEmpty()) return closeMore()
+        val pad = dp(4)
+        val columns = ((room - 2 * pad) / dp(CELL)).coerceIn(2, 6)
+        val cell = (room - 2 * pad) / columns
+        val shown = rest.take(columns * ROWS)
+        val inner = bar.height - dp(8)
+        val box = list ?: LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutDirection = View.LAYOUT_DIRECTION_LTR
+            setPadding(pad, pad, pad, pad)
+            background = frame()
+            // Read and done: a tap frees the grid under it.
+            setOnClickListener { toggleMore(false) }
+        }
+        box.removeAllViews()
+        val banning = answer?.board?.banning == true
+        for (line in shown.chunked(columns)) {
+            box.addView(
+                LinearLayout(context).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    for (f in line) addView(
+                        face(f, inner, first = false, tone = if (banning) RED_TEXT else Color.WHITE, why = reason(f), tall = bar.height, wide = cell - inner - dp(12)),
+                        LinearLayout.LayoutParams(cell, LinearLayout.LayoutParams.WRAP_CONTENT),
+                    )
+                },
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, bar.height),
+            )
+        }
+        val p = listParams ?: WindowManager.LayoutParams(0, 0, overlayType, bar.flags, PixelFormat.TRANSLUCENT).also { it.gravity = Gravity.TOP or Gravity.LEFT }
+        p.width = minOf(shown.size, columns) * cell + 2 * pad
+        p.height = (shown.size + columns - 1) / columns * bar.height + 2 * pad
+        p.x = bar.x
+        p.y = (bar.y - dp(4) - p.height).coerceAtLeast(0)
+        box.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
+        if (list === box) {
+            runCatching { windows.updateViewLayout(box, p) }
+        } else {
+            box.alpha = 0f
+            runCatching { windows.addView(box, p) }.onSuccess {
+                list = box
+                listParams = p
+                box.animate().alpha(1f).setDuration(120).start()
+            }
+        }
+    }
+
+    private fun closeMore() {
+        list?.let { v ->
+            v.animate().cancel()
+            runCatching { windows.removeView(v) }
+        }
+        list = null
+        listParams = null
+    }
+
+    private fun toggleMore(on: Boolean) {
+        opened = on
+        if (on) Stats.event(context, "app_strip_more")
+        // Not under the finger's own event: the bar is filled anew.
+        root?.post { answer?.let { show(it, screen) } }
     }
 
     /** At once, before the new numbers: nobody who was just banned or picked, and nothing from the draft before. */
@@ -111,8 +199,10 @@ internal class DraftStrip(
         }
         val gone = b.gone + setOfNotNull(b.mine)
         val same = !b.asks(a.board)
+        // They chose: the grid is theirs again.
+        if (b.mine != null && b.mine != a.board.mine) opened = false
         // A choice changed to another of the picks: its number is known already.
-        val own = (listOfNotNull(a.mine) + a.picks).firstOrNull { it.id == b.mine && it.id !in b.gone }
+        val own = (listOfNotNull(a.mine) + a.picks + a.more.orEmpty()).firstOrNull { it.id == b.mine && it.id !in b.gone }
             // A pick's reason is not a word on their choice: that comes with the next numbers.
             ?.let { if (it === a.mine) it else DraftHelp.Face(it.id, it.name, it.rate, it.art) }
         // 2.6: a reason about a brawler who is no longer there goes now, not with the next numbers.
@@ -120,7 +210,7 @@ internal class DraftStrip(
         show(
             DraftHelp.Answer(
                 b, a.picks.filter { it.id !in gone }.map(::fresh), a.bans.filter { it.id !in gone }, a.chance.takeIf { same }, a.maps, a.plan.takeIf { same },
-                mine = own?.let(::fresh), rank = a.rank, badge = a.badge, ranks = a.ranks,
+                mine = own?.let(::fresh), rank = a.rank, badge = a.badge, ranks = a.ranks, more = a.more?.filter { it.id !in gone }?.map(::fresh),
             ),
             screenW,
         )
@@ -136,6 +226,9 @@ internal class DraftStrip(
         root = null
         row = null
         choosing = false
+        opened = false
+        rest = emptyList()
+        closeMore()
     }
 
     /** False when there is nothing to say. */
@@ -145,6 +238,7 @@ internal class DraftStrip(
         if (faces.isEmpty() && a.mine == null && a.chance == null && a.plan == null && a.board.map != null) return false
         val line = row ?: build()
         line.removeAllViews()
+        rest = emptyList()
         val inner = height - dp(8)
         var used = dp(8)
         val own = a.mine?.takeIf { !banning }
@@ -182,8 +276,11 @@ internal class DraftStrip(
         val chance = a.chance?.let { c ->
             word(text(R.string.strip_team) + "  " + (c * 100).roundToInt() + "%", if (c >= 0.5) GREEN else RED_TEXT).apply { measure(0, 0) }
         }
-        val keep = chance?.let { it.measuredWidth + dp(12) } ?: 0
+        // The arrow's place is kept while there may be more than fits.
+        val arrow = if (faces.size > 1 || !a.more.isNullOrEmpty()) dp(MORE_WIDE + 8) else 0
+        val keep = (chance?.let { it.measuredWidth + dp(12) } ?: 0) + arrow
         val gap = dp(if (tight) 5 else 8)
+        var shown = 0
         for ((i, f) in faces.withIndex()) {
             fun make(why: String?) = face(f, inner, first = i == 0 && !banning, tone = if (banning) RED_TEXT else if (i == 0) GOLD else Color.WHITE, why = why, tall = height).apply {
                 measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
@@ -194,7 +291,10 @@ internal class DraftStrip(
             if (why != null && used + v.measuredWidth + gap + keep > room) v = make(null)
             if (i > 0 && used + v.measuredWidth + gap + keep > room) break
             add(v)
+            shown++
         }
+        rest = faces.drop(shown) + a.more.orEmpty()
+        if (rest.isNotEmpty()) add(moreButton(inner))
         a.plan?.let { p ->
             /** Its word and pictures, or nothing of it when they do not all fit. */
             fun part(word: Int, color: Int, faces: List<DraftHelp.Face>) {
@@ -231,16 +331,29 @@ internal class DraftStrip(
             isHorizontalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
             isFillViewport = true
-            background = GradientDrawable().apply {
-                cornerRadius = dp(9).toFloat()
-                setColor(0xF0101426.toInt())
-                setStroke(dp(1.5), 0xFF05070F.toInt())
-            }
+            background = frame()
             clipToOutline = true
             addView(line, android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT))
         }
         row = line
         return line
+    }
+
+    private fun frame() = GradientDrawable().apply {
+        cornerRadius = dp(9).toFloat()
+        setColor(0xF0101426.toInt())
+        setStroke(dp(1.5), 0xFF05070F.toInt())
+    }
+
+    /** Opens the next best over the bar, and closes them: the bar's whole height to tap, like the rank. */
+    private fun moreButton(size: Int): View = word(if (opened) "\u25BE" else "\u25B4", Color.WHITE, 18f).apply {
+        gravity = Gravity.CENTER
+        minimumHeight = size + dp(6)
+        minHeight = size + dp(6)
+        minWidth = dp(MORE_WIDE)
+        contentDescription = this@DraftStrip.text(R.string.strip_more)
+        background = GradientDrawable().apply { cornerRadius = dp(7).toFloat(); setColor(0xFF2A3358.toInt()) }
+        setOnClickListener { toggleMore(!opened) }
     }
 
     private fun word(value: String, color: Int, size: Float = 13f) = TextView(context).apply {
@@ -324,7 +437,7 @@ internal class DraftStrip(
     }
 
     /** [why] under the number, both sized to the bar's height [tall] so the two lines always fit in it. */
-    private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int, frame: Int = GOLD, why: String? = null, tall: Int = 0) = LinearLayout(context).apply {
+    private fun face(f: DraftHelp.Face, size: Int, first: Boolean, tone: Int, frame: Int = GOLD, why: String? = null, tall: Int = 0, wide: Int = dp(WHY_WIDE)) = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         val rate = if (f.rate < 0) "" else "${(f.rate * 100).roundToInt()}%"
@@ -355,7 +468,7 @@ internal class DraftStrip(
                 addView(
                     word(why, tint(f.why?.kind)).apply {
                         setTextSize(TypedValue.COMPLEX_UNIT_PX, px(10.5f, 0.30f))
-                        maxWidth = dp(WHY_WIDE)
+                        maxWidth = wide
                         ellipsize = TextUtils.TruncateAt.END
                     },
                 )
@@ -380,5 +493,9 @@ internal class DraftStrip(
         private val WHY = 0xFFB3BEEA.toInt()
         /** The widest a reason gets before it is cut short. */
         private const val WHY_WIDE = 100
+        /** The arrow's width, the least a pick gets in the open list, and the most rows it has. */
+        private const val MORE_WIDE = 44
+        private const val CELL = 125
+        private const val ROWS = 3
     }
 }

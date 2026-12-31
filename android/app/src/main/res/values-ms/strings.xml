@@ -1348,7 +1348,7 @@
     <string name="record_failed">Video tidak dapat disimpan.</string>
     <string name="record_space">Ruang kosong tidak cukup untuk merakam.</string>
     <string name="bar_title">Bar statistik</string>
-    <string name="bar_body">Rank, rekod dan K/D anda di atas permainan. Seret ke mana-mana.</string>
+    <string name="bar_body">Rank, rekod dan K/D anda di atas permainan. Seret ke mana-mana, atau ke X untuk menutupnya.</string>
     <string name="bar_hide">Sembunyi bar statistik</string>
     <string name="bar_recording">Tunjuk semasa saya merakam</string>
     <string name="bar_recording_body">Angka anda juga ada dalam video.</string>
@@ -1375,4 +1375,6 @@
     <string name="whynot_pay">Saya tak boleh bayar di Google Play</string>
     <string name="whynot_later">Tengok-tengok saja</string>
     <string name="card_same_days">Hari yang sama untuk kedua-duanya: sejak %1$s</string>
+    <string name="bar_closed">Bar ditutup. Tekan lama bubble untuk memaparkannya semula.</string>
+    <string name="strip_more">Lagi pilihan</string>
 </resources>

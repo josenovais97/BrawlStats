@@ -1348,7 +1348,7 @@
     <string name="record_failed">บันทึกวิดีโอไม่ได้</string>
     <string name="record_space">พื้นที่ว่างไม่พอสำหรับการบันทึก</string>
     <string name="bar_title">แถบสถิติ</string>
-    <string name="bar_body">แรงก์ ผลแพ้ชนะ และ K/D ของคุณบนหน้าเกม ลากไปวางตรงไหนก็ได้</string>
+    <string name="bar_body">แรงก์ ผลแพ้ชนะ และ K/D ของคุณบนหน้าเกม ลากไปวางตรงไหนก็ได้ หรือลากไปที่ X เพื่อปิด</string>
     <string name="bar_hide">ซ่อนแถบสถิติ</string>
     <string name="bar_recording">แสดงเมื่ออัดวิดีโอ</string>
     <string name="bar_recording_body">ตัวเลขของคุณจะอยู่ในวิดีโอด้วย</string>
@@ -1375,4 +1375,6 @@
     <string name="whynot_pay">จ่ายผ่าน Google Play ไม่ได้</string>
     <string name="whynot_later">แค่ดูเฉยๆ</string>
     <string name="card_same_days">วันเดียวกันทั้งสองคน: ตั้งแต่ %1$s</string>
+    <string name="bar_closed">ปิดแถบแล้ว กดบับเบิลค้างไว้เพื่อเปิดอีกครั้ง</string>
+    <string name="strip_more">ตัวเลือกเพิ่มเติม</string>
 </resources>

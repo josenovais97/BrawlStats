@@ -1348,7 +1348,7 @@
     <string name="record_failed">לא ניתן היה לשמור את הסרטון.</string>
     <string name="record_space">אין מספיק מקום פנוי להקלטה.</string>
     <string name="bar_title">סרגל נתונים</string>
-    <string name="bar_body">הדרגה, המאזן וה-K/D שלכם מעל המשחק. גררו אותו לכל מקום.</string>
+    <string name="bar_body">הדרגה, המאזן וה-K/D שלכם מעל המשחק. גררו אותו לכל מקום, או אל ה-X כדי לסגור.</string>
     <string name="bar_hide">הסתרת סרגל הנתונים</string>
     <string name="bar_recording">הצגה בזמן הקלטה</string>
     <string name="bar_recording_body">המספרים שלכם מופיעים גם בסרטון.</string>
@@ -1375,4 +1375,6 @@
     <string name="whynot_pay">אין לי אפשרות לשלם ב-Google Play</string>
     <string name="whynot_later">סתם בדקתי</string>
     <string name="card_same_days">אותם ימים לשניכם: מאז %1$s</string>
+    <string name="bar_closed">הסרגל נסגר. לחצו לחיצה ארוכה על הבועה כדי להחזיר אותו.</string>
+    <string name="strip_more">עוד בחירות</string>
 </resources>
