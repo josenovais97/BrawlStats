@@ -448,8 +448,9 @@ yes = find(texts('35_ask'), 'Start', 'Start now', 'Share screen')
 if yes is not None:
     # One app was shared: a video asks for the whole screen, and starts from our own window.
     tap_node(yes, wait=8)
-    sh(REC)
-    log_has('recording closed', 60)
+# Without the question (Android 11) it is recording already: stopped either way.
+sh(REC)
+log_has('recording closed', 60)
 adb('logcat', '-b', 'main', '-c')
 sh('input keyevent 3')
 time.sleep(4)
