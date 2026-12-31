@@ -5941,6 +5941,16 @@ export const TR: Record<string, string> = {
     "7 veya 30 günlük istatistikler: brawler, harita ve rakibe göre.",
   "Shorter, cleaner pages.":
     "Daha kısa, daha sade sayfalar.",
+  "Draft bar: tap the arrow to see more picks.":
+    "Draft çubuğu: daha fazla seçim için oka dokun.",
+  "Stats bar: drag it onto the X to close it.":
+    "İstatistik çubuğu: kapatmak için X üzerine sürükle.",
+  "Player Cards: you and a friend are compared on the same days.":
+    "Player Card: sen ve arkadaşın aynı günler üzerinden karşılaştırılırsınız.",
+  "Friends' cards count more of their games.":
+    "Arkadaşlarının kartları maçlarından daha fazlasını sayar.",
+  "Available on more devices.":
+    "Daha fazla cihazda kullanılabilir.",
   "Stats bar: your elo, today's record and K/D over the game. Free.":
     "İstatistik çubuğu: elon, bugünkü skorun ve K/D oranın oyunun üstünde. Ücretsiz.",
   "Supporters: record your games, with your stats on the video.":

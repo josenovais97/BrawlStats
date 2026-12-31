@@ -5942,6 +5942,16 @@ export const RU: Record<string, string> = {
     "Статистика за 7 или 30 дней: по бойцам, картам и соперникам.",
   "Shorter, cleaner pages.":
     "Страницы короче и понятнее.",
+  "Draft bar: tap the arrow to see more picks.":
+    "Панель драфта: нажми на стрелку, чтобы увидеть больше пиков.",
+  "Stats bar: drag it onto the X to close it.":
+    "Панель статистики: перетащи на X, чтобы закрыть.",
+  "Player Cards: you and a friend are compared on the same days.":
+    "Player Card: ты и друг сравниваетесь за одни и те же дни.",
+  "Friends' cards count more of their games.":
+    "Карточки друзей учитывают больше их боёв.",
+  "Available on more devices.":
+    "Работает на большем числе устройств.",
   "Stats bar: your elo, today's record and K/D over the game. Free.":
     "Панель статистики: эло, счёт за сегодня и K/D поверх игры. Бесплатно.",
   "Supporters: record your games, with your stats on the video.":

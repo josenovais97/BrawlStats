@@ -13,12 +13,12 @@
  */
 export const BUBBLE_APP = {
   /** Matches `versionName` in the app's build.gradle.kts. */
-  version: '2.7',
+  version: '2.7.1',
   /** Matches `versionCode`; Android upgrades compare this, not the name. */
-  versionCode: 75,
+  versionCode: 77,
   /** Android 8.0. Matches `minSdk = 26`. */
   minAndroid: '8.0',
-  released: '2026-12-30',
+  released: '2026-12-31',
 } as const;
 
 /** One shipped version and what changed in it. */
@@ -42,6 +42,18 @@ export interface BubbleRelease {
  * number, not on the name, so it is the one that has to be right.
  */
 export const BUBBLE_CHANGELOG: BubbleRelease[] = [
+  {
+    version: '2.7.1',
+    versionCode: 77,
+    date: '2026-12-31',
+    changes: [
+      "Draft bar: tap the arrow to see more picks.",
+      "Stats bar: drag it onto the X to close it.",
+      "Player Cards: you and a friend are compared on the same days.",
+      "Friends' cards count more of their games.",
+      "Available on more devices.",
+    ],
+  },
   {
     version: '2.7',
     versionCode: 75,

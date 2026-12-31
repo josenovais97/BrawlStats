@@ -5941,6 +5941,16 @@ export const PT: Record<string, string> = {
     "Estatísticas de 7 ou 30 dias, por brawler, mapa e rival.",
   "Shorter, cleaner pages.":
     "Páginas mais curtas e limpas.",
+  "Draft bar: tap the arrow to see more picks.":
+    "Barra de draft: toque na seta para ver mais picks.",
+  "Stats bar: drag it onto the X to close it.":
+    "Barra de stats: arraste até o X para fechar.",
+  "Player Cards: you and a friend are compared on the same days.":
+    "Player Cards: você e um amigo são comparados nos mesmos dias.",
+  "Friends' cards count more of their games.":
+    "Os cards dos amigos contam mais partidas deles.",
+  "Available on more devices.":
+    "Disponível em mais aparelhos.",
   "Stats bar: your elo, today's record and K/D over the game. Free.":
     "Barra de stats: seu elo, o placar do dia e o K/D por cima do jogo. Grátis.",
   "Supporters: record your games, with your stats on the video.":
