@@ -160,7 +160,7 @@ MINE = json.load(open(f'{HERE}/duel-roster.json'))
 json.dump({'tag': '00000', 'p': MINE, 'f': []}, open('roster.json', 'w'))
 put('roster.json', 'files/roster.json')
 put(f'{HERE}/duel-a.png', 'files/backdrop.png')
-prefs('brawlzone-reader', '<boolean name="on" value="true" /><string name="rank">mythic</string>')
+prefs('brawlzone-reader', '<boolean name="on" value="true" /><boolean name="own" value="false" /><string name="rank">mythic</string>')
 put(f'{HERE}/maps-mythic.json', 'files/maps-mythic-en.json')
 put(f'{HERE}/outdraft-mythic.json', 'files/outdraft-mythic-en.json')
 # 2.7's stats bar, with an elo of its own to look for.
@@ -367,7 +367,7 @@ if strip is not None:
     shot('30_more_next')
     more = over(MORE)
     if more is None:
-        strip = over(STRIP)
+        strip = over(STRIP) or (0, 983, 2012, 1069)
         sh(f'input tap {strip[2] - 88} {(strip[1] + strip[3]) // 2}')
         time.sleep(3)
         more = over(MORE)
