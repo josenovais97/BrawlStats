@@ -31,6 +31,11 @@ import type { RankedMapPick } from '@/types/stats';
  * the rank's whole list of the map, so the bar can still show its number and
  * warn about it. Only for a map with a list at the rank.
  *
+ * `rest=1` (optional, Bubble 2.7.1) adds `rest`: every other brawler with a
+ * number on the map at the rank, scored the same way, best first. The picks
+ * keep only the ones over 50% there, about 23 of the roster, and a player with
+ * sixteen brawlers at Power 11 was left with three or four of them.
+ *
  * What to pick, given a map and who has already been taken.
  *
  * The same three numbers the site's draft helper adds up — the brawler's
@@ -101,6 +106,7 @@ export async function GET(request: NextRequest) {
     const asked = Number(params.get('n'));
     const count = Number.isInteger(asked) && asked > 0 ? Math.min(asked, MOST) : RETURN;
     const mine = ids(params.get('mine'))[0];
+    const wantsRest = params.get('rest') === '1';
 
     /*
      * The map first, because it is the floor everything else adjusts. `only`
@@ -163,11 +169,14 @@ export async function GET(request: NextRequest) {
       .sort((a, b) => b.total - a.total)
       .slice(0, count);
 
-    // The player's own brawler when it is not a pick: from the rank's whole list of the map (see `mine` above).
-    const own =
-      mine && bracket !== undefined && map === rankMap && !taken.has(mine) && !picks.some((p) => p.brawlerId === mine)
-        ? (await getBracketMapEveryone(bracket, map.mapName).catch(() => [])).find((p) => p.brawlerId === mine)
-        : undefined;
+    // The rank's whole list of the map, for the player's own brawler when it is not a pick and for `rest` (see above).
+    const others = new Set(picks.map((p) => p.brawlerId));
+    const everyone =
+      bracket !== undefined && map === rankMap && (wantsRest || (mine && !taken.has(mine) && !others.has(mine)))
+        ? (await getBracketMapEveryone(bracket, map.mapName).catch(() => [])).filter((p) => !taken.has(p.brawlerId) && !others.has(p.brawlerId))
+        : [];
+    const own = mine ? everyone.find((p) => p.brawlerId === mine) : undefined;
+    const rest = wantsRest ? everyone.map(score).sort((a, b) => b.total - a.total) : undefined;
 
     /*
      * Safe first picks, only while the enemy has picked nothing: once they
@@ -179,7 +188,7 @@ export async function GET(request: NextRequest) {
         ? await getSafePicks(map.picks.filter((p) => !taken.has(p.brawlerId)), bracket).catch(() => [])
         : [];
 
-    return okResponse({ mapName: map.mapName, mode: map.mode, picks, safe, ...(own ? { mine: score(own) } : {}) }, 300);
+    return okResponse({ mapName: map.mapName, mode: map.mode, picks, safe, ...(own ? { mine: score(own) } : {}), ...(rest ? { rest } : {}) }, 300);
   } catch (error) {
     return errorResponse(error);
   }
