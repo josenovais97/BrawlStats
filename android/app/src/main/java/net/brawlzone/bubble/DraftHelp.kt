@@ -24,8 +24,10 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
      * The picks left, best first, the site's safest first picks (only while the
      * enemy has shown nothing), and the player's own brawler when it is not
      * among the picks (2.6: below average on the map, which the picks leave out).
+     * [low]: everyone else, for the bar's arrow only (2.7.1): of the site's
+     * picks a player can often field three or four, all on the bar already.
      */
-    private class Left(val options: List<PickWhy.Option>, val safe: List<Int>, val mine: PickWhy.Option? = null)
+    private class Left(val options: List<PickWhy.Option>, val safe: List<Int>, val mine: PickWhy.Option? = null, val low: List<PickWhy.Option> = emptyList())
 
     /** The match plan: who is hard on the player's brawler, who is easy, and its build's pictures. */
     class Plan(val hard: List<Face>, val easy: List<Face>, val build: List<Face>) {
@@ -147,7 +149,11 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val rows = chosen.map { it.first.id to it.first.total }
         val reasons = chosen.mapNotNull { (o, w) -> w?.let { o.id to it } }.toMap()
         val picks = faces(rows.take(SHOWN), reasons)
-        val rest = rows.drop(SHOWN)
+        val roster = if (DraftReader.ownOnly(app)) Owned.last(app) else null
+        val low = left.low.filter { it.id != board.mine && (roster == null || roster.canPick(it.id)) }
+        // Good reasons first, as on the bar; without one, what speaks against it.
+        val lowWhy = PickWhy.choose(low, emptyList(), withEach, null, low.size).mapNotNull { (o, w) -> (w ?: PickWhy.warn(o))?.let { o.id to it } }.toMap()
+        val rest = (rows.drop(SHOWN) + low.map { it.id to it.total }).sortedByDescending { it.second }.take(MORE)
         // Their own choice stands first, with what it is worth and a word on it (2.6: PickWhy.check); the others after it.
         // A brawler too few play here has no number: it is still theirs, shown without one.
         val own = board.mine?.takeIf { open && it !in board.gone }?.let { m ->
@@ -162,7 +168,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         send(answer(picks, worth = worth, own = own, more = if (rest.isEmpty()) emptyList() else null))
         if (mine != ticket) return
         // After the bar is up: the first time, their pictures are a download each.
-        val more = faces(rest, reasons)
+        val more = faces(rest, lowWhy + reasons)
         if (more.isNotEmpty()) send(answer(picks, worth = worth, own = own, more = more))
         if (mine != ticket || team.isEmpty() || board.enemies.isEmpty()) return
         val chance = chance(board, key, team)
@@ -172,7 +178,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
     }
 
     private fun picks(board: DraftReader.Board, map: String, team: List<Int>): Left {
-        val q = query(map) + list("enemies", board.enemies) + list("allies", team) + list("bans", board.bans) + list("mine", listOfNotNull(board.mine)) + "&n=60"
+        val q = query(map) + list("enemies", board.enemies) + list("allies", team) + list("bans", board.bans) + list("mine", listOfNotNull(board.mine)) + "&n=60&rest=1"
         val all = Http.get("${Http.SITE}/api/v1/draft-suggest?$q").takeIf { it.code == 200 }?.body?.let { body ->
             runCatching { read(JSONObject(body)) }.getOrNull()
         }?.takeIf { it.options.isNotEmpty() } ?: offline(map)?.let { (d, b) ->
@@ -181,7 +187,7 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
                 b.pool.map { local(d, b, it, board.enemies) }.sortedByDescending { it.total }, emptyList(),
             )
         } ?: Left(emptyList(), emptyList())
-        return Left(all.options.filter { it.id !in board.gone }, all.safe.filter { it !in board.gone }, all.mine)
+        return Left(all.options.filter { it.id !in board.gone }, all.safe.filter { it !in board.gone }, all.mine, all.low.filter { it.id !in board.gone })
     }
 
     /** A pick from the numbers Outdraft keeps on the phone: its map rate, its worth against [enemies], and its best and worst matchups. */
@@ -219,7 +225,8 @@ internal class DraftHelp(context: Context, private val main: Handler, private va
         val a = j.getJSONArray("picks")
         val options = (0 until a.length()).map { option(a.getJSONObject(it)) }
         val safe = j.optJSONArray("safe")?.let { s -> (0 until s.length()).mapNotNull { s.optJSONObject(it)?.optInt("brawlerId")?.takeIf { id -> id > 0 } } }.orEmpty()
-        return Left(options, safe, j.optJSONObject("mine")?.let { runCatching { option(it) }.getOrNull() })
+        return Left(options, safe, j.optJSONObject("mine")?.let { runCatching { option(it) }.getOrNull() },
+            j.optJSONArray("rest")?.let { r -> (0 until r.length()).mapNotNull { runCatching { option(r.getJSONObject(it)) }.getOrNull() } }.orEmpty())
     }
 
     /**
