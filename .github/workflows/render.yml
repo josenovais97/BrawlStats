@@ -1,0 +1,86 @@
+# Renders a Remotion video on GitHub's runner instead of the box (2026-12-09,
+# owner: "why don't we do it with github?"; the box is 2 Ampere cores, Oracle
+# halved the free tier in June 2026, and a 40-second film took ~45 minutes).
+#
+# brawlzone-render-gh puts this file at .github/workflows/render.yml in a
+# one-commit branch render-<id> (one per render, deleted at the end), next to
+# job/: the render's folder and the
+# motion code as one tar, encrypted with the RENDER_KEY secret (the Fan Kit
+# headline font travels in it, so nothing readable is ever public). The video
+# goes back the same way: encrypted, as the release render-<id>, which the box
+# downloads and decrypts; a later render deletes it. A failed render
+# publishes the same release with only <id>.fail in it, so the box stops
+# waiting and renders on its own.
+# Lives only on the render branches, so it never starts a site deploy.
+name: Render
+
+on:
+  push:
+    branches: ['render-*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      IMAGE: mcr.microsoft.com/playwright:v1.49.1-noble
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Unpack
+        env:
+          RENDER_KEY: ${{ secrets.RENDER_KEY }}
+        run: |
+          [ -n "$RENDER_KEY" ] || { echo "::error::the RENDER_KEY secret is missing"; exit 1; }
+          echo "ID=$(cat job/id)" >> "$GITHUB_ENV"
+          mkdir -p w out
+          cat job/bundle.part* | openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:RENDER_KEY | tar -xz -C w
+          ls w w/motion
+
+      - uses: actions/cache@v4
+        with:
+          path: w/motion/node_modules
+          key: motion-${{ hashFiles('w/motion/package-lock.json') }}-1
+
+      - name: Render
+        run: |
+          # The same image as on the box, so fonts (emoji too) and Chrome match.
+          D="docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -e npm_config_cache=/tmp/npm -v $PWD/w:/w -w /w/motion $IMAGE"
+          [ -x w/motion/node_modules/.bin/remotion ] || $D npm ci --no-audit --no-fund
+          $D ./node_modules/.bin/remotion browser ensure > /dev/null
+          start=$(date +%s)
+          $D sh -c "MOTION_CONCURRENCY=$(nproc) node render.mjs video /w/plan /w/silent.mp4" > out/render.log 2>&1 || { tail -c 3000 out/render.log | grep -v '^\s*at ' | tail -20; exit 1; }
+          echo "rendered in $(( $(date +%s) - start ))s on $(nproc) cores" | tee -a out/render.log
+          ls -la w/silent.mp4
+
+      - name: Publish
+        env:
+          RENDER_KEY: ${{ secrets.RENDER_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:RENDER_KEY -in w/silent.mp4 -out "out/$ID.mp4.enc"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:RENDER_KEY -in out/render.log -out "out/$ID.log.enc"
+          # renders older than two hours: collected long ago
+          gh release list --limit 50 --json tagName,createdAt \
+            -q '.[] | select(.tagName | startswith("render-")) | select((now - (.createdAt | fromdateiso8601)) > 7200) | .tagName' \
+            | while read -r t; do gh release delete "$t" --yes --cleanup-tag || true; done
+          gh release create "render-$ID" "out/$ID.mp4.enc" "out/$ID.log.enc" --target "$GITHUB_SHA" --prerelease --title "render $ID" --notes "Encrypted render output, collected and deleted by the box."
+
+      - name: Tell the box it failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID=$(cat job/id); echo "render failed, see the Actions log" > "$ID.fail"
+          gh release create "render-$ID" "$ID.fail" --target "$GITHUB_SHA" --prerelease --title "render $ID (failed)" --notes "Failed render." || true
+
+      - name: Drop the branch
+        if: always()
+        run: git push -q origin --delete "$GITHUB_REF_NAME" || true
